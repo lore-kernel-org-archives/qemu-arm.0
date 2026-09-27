@@ -1,36 +1,36 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E81606A333
-	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 15:45:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A37DC606A336
+	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 15:45:22 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xaxMH-0000Wj-DI; Tue, 08 Dec 2026 10:44:02 -0500
+	id 1xaxMq-0001Uu-1C; Tue, 08 Dec 2026 10:44:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <outgoing@sr.ht>)
- id 1xaxM5-0008Fo-8H; Tue, 08 Dec 2026 10:43:51 -0500
+ id 1xaxMA-0008Mt-0A; Tue, 08 Dec 2026 10:43:54 -0500
 Received: from mail-a.sr.ht ([46.23.81.152])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <outgoing@sr.ht>)
- id 1xaxLy-00034f-Fs; Tue, 08 Dec 2026 10:43:47 -0500
-DKIM-Signature: a=rsa-sha256; bh=PXvnmgROiuNqcq2mSEGYpn92OoROv+xJqNag8NT9zXg=; 
+ id 1xaxM6-0004Dd-PJ; Tue, 08 Dec 2026 10:43:53 -0500
+DKIM-Signature: a=rsa-sha256; bh=wqect5o1xNm5yjnKY+3L8ZWfod4Rv9Aq1ykWVRUw+c8=; 
  c=simple/simple; d=git.sr.ht;
  h=From:Date:Subject:Reply-to:In-Reply-To:To:Cc; q=dns/txt; s=20240113;
  t=1796744608; v=1;
- b=R3Lyhn8e2ExuwUuLDpMGkstXSuMO9SsuKQuIIGvxElFcOwqq50OhieZh0rrLCkoKi4vHi2/h
- JCbkAg6QRXI23T4YilLIzhO1ir2OGI1Tu8oaczWx5Ry2SPzH7lSfBxIwk1c2SksvESyoAKN6MMX
- kEV57My3YAV4/S5vu0x2Kdh6+G0+K8rZDpqcGCw7K1edhWjJ9cjbfanVQn9gZ16mdLf0iM1sl7H
- y+p9g9euPdrJolOnoxVtoudYcwncwJ2DdmD6W3bs0Mu/BTxbLFaa76VN4+boGUGpXLEj2TcYy5K
- Coq9dU19PN2h1mZ5GbutisorpndnewzW5JifP3iCfw6sA==
+ b=ExUMU31SfYoWYCdm0nKu+bhp3W5Jv3pxukv6ZbIUkJnST0uO8W6bKVxJpKuO3zJ1VcBc/svE
+ wpD7ZAMAqi5+mqU/QIq7Oxi4mKZP/mBa0Bm5imNnEqKgACP3CTHKIFGWlDutQ+/aKHjUdZDRwFV
+ QmOAYajcc1RxwiRFKioLmaIIpZzwIeHBQ7GiL8nDCy7ikhouNxx+2CZROPopZXspSLGyyXJ99ij
+ zWD4ziLMiDZQPe2vWE3LojBGW9u7sD+XTlF+5TBkuJOgBT3ss+sxvUN9PDdIt9iQDtEHbiGGijh
+ c91So1vrkcvO9vtbWeuDR+EP+OZ67ZyBk6n/si2B//c1A==
 Received: from git.sr.ht (unknown [46.23.81.155])
- by mail-a.sr.ht (Postfix) with ESMTPSA id 3B7752341A;
+ by mail-a.sr.ht (Postfix) with ESMTPSA id 821E72341C;
  Tue, 08 Dec 2026 15:43:28 +0000 (UTC)
 From: ~mohammadodeh <mohammadodeh@git.sr.ht>
 Date: Sun, 27 Sep 2026 10:32:38 +0300
-Subject: [PATCH qemu v3 3/7] hw/arm: Add STM32L496G-DISCO machine
-Message-ID: <179674460733.22433.6969676084491424800-3@git.sr.ht>
+Subject: [PATCH qemu v3 5/7] hw/arm: Add GPIOI to the STM32L496 SoC
+Message-ID: <179674460733.22433.6969676084491424800-5@git.sr.ht>
 X-Mailer: git.sr.ht
 In-Reply-To: <179674460733.22433.6969676084491424800-0@git.sr.ht>
 To: qemu-devel@nongnu.org
@@ -77,403 +77,397 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mohammad Odeh <mohammad.odeh@exalt.ps>
 
-Model the STM32L496xG memory layout, including the SRAM2 alias
-that follows SRAM1. Wire the board MX25R6435F to QuadSPI.
+Select the GPIO port count per SoC. Create the GPIOI clock and
+route port I through SYSCFG only on the L496.
 
 Signed-off-by: Mohammad Odeh <mohammad.odeh@exalt.ps>
 ---
- MAINTAINERS                          |  7 ++
- docs/system/arm/stm32.rst            |  1 +
- docs/system/arm/stm32l496g-disco.rst | 44 +++++++++++++
- docs/system/target-arm.rst           |  1 +
- hw/arm/Kconfig                       |  7 ++
- hw/arm/meson.build                   |  1 +
- hw/arm/stm32l496g-disco.c            | 95 ++++++++++++++++++++++++++++
- hw/arm/stm32l4x5_soc.c               | 34 ++++++++--
- include/hw/arm/stm32l4x5_soc.h       |  7 +-
- 9 files changed, 191 insertions(+), 6 deletions(-)
- create mode 100644 docs/system/arm/stm32l496g-disco.rst
- create mode 100644 hw/arm/stm32l496g-disco.c
+ hw/arm/stm32l4x5_soc.c                    | 33 +++++++++++--------
+ hw/misc/stm32l4x5_rcc.c                   | 40 +++++++++++++++--------
+ hw/misc/stm32l4x5_syscfg.c                | 19 +++++++++--
+ include/hw/arm/stm32l4x5_soc.h            |  3 +-
+ include/hw/gpio/stm32l4x5_gpio.h          |  3 +-
+ include/hw/misc/stm32l4x5_rcc.h           |  4 +++
+ include/hw/misc/stm32l4x5_rcc_internals.h |  9 ++++-
+ include/hw/misc/stm32l4x5_syscfg.h        |  1 +
+ 8 files changed, 80 insertions(+), 32 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 7a820703f8..7e114f0698 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -1123,6 +1123,13 @@ F: hw/ssi/stm32l4x5_quadspi.c
- F: include/hw/*/stm32l4x5_*.h
- F: tests/qtest/stm32l4x5*
-=20
-+STM32L496G-DISCO
-+M: Mohammad Odeh <zephyr@exalt.ps>
-+L: qemu-arm@nongnu.org
-+S: Maintained
-+F: hw/arm/stm32l496g-disco.c
-+F: docs/system/arm/stm32l496g-disco.rst
-+
- STM32VLDISCOVERY
- M: Alexandre Iooss <erdnaxe@crans.org>
- L: qemu-arm@nongnu.org
-diff --git a/docs/system/arm/stm32.rst b/docs/system/arm/stm32.rst
-index 23b03f9029..70746f8e79 100644
---- a/docs/system/arm/stm32.rst
-+++ b/docs/system/arm/stm32.rst
-@@ -23,6 +23,7 @@ The following machines are based on this Arm Cortex-M4F chi=
-p :
- - ``netduinoplus2``     Netduino Plus 2 board with STM32F405RGT6 microcontro=
-ller
- - ``olimex-stm32-h405`` Olimex STM32 H405 board with STM32F405RGT6 microcont=
-roller
- - ``b-l475e-iot01a``     :doc:`B-L475E-IOT01A IoT Node </system/arm/b-l475e-=
-iot01a>` board with STM32L475VG microcontroller
-+- ``stm32l496g-disco``   :doc:`STM32L496G-DISCO Discovery Kit </system/arm/s=
-tm32l496g-disco>` board with STM32L496AG microcontroller
-=20
- There are many other STM32 series that are currently not supported by QEMU.
-=20
-diff --git a/docs/system/arm/stm32l496g-disco.rst b/docs/system/arm/stm32l496=
-g-disco.rst
-new file mode 100644
-index 0000000000..00900c09e6
---- /dev/null
-+++ b/docs/system/arm/stm32l496g-disco.rst
-@@ -0,0 +1,44 @@
-+.. SPDX-License-Identifier: GPL-2.0-or-later
-+
-+STM32L496G-DISCO Discovery Kit (``stm32l496g-disco``)
-+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D
-+
-+The STM32L496G-DISCO Discovery Kit uses an STM32L496AG microcontroller with
-+an Arm Cortex-M4F core, 1 MiB of internal flash, 256 KiB of SRAM1, and 64 KiB
-+of SRAM2. SRAM2 is accessible at both ``0x10000000`` and ``0x20040000``.
-+The second address places SRAM2 directly after SRAM1.
-+
-+Supported devices
-+-----------------
-+
-+The machine initially supports the devices shared with the STM32L4x5 model:
-+
-+- Cortex-M4F processor
-+- Internal flash and SRAM
-+- Reset and clock control
-+- EXTI and system configuration controllers
-+- GPIO ports A through H
-+- USART1, USART2, USART3, UART4, UART5, and LPUART1
-+- QuadSPI controller in indirect mode
-+- MX25R6435F QuadSPI flash
-+
-+Missing devices
-+---------------
-+
-+The following board features are not currently modeled:
-+
-+- GPIO port I
-+- Timers, RTC, watchdogs, ADC, and DAC
-+- I2C, SPI, SDMMC, USB, and FMC controllers
-+- On-board display, joystick, and sensors
-+
-+Boot options
-+------------
-+
-+USART2 is the console used by the Zephyr board configuration. It is QEMU's
-+second serial backend, so start a Zephyr image with:
-+
-+.. code-block:: bash
-+
-+   qemu-system-arm -M stm32l496g-disco -kernel zephyr.elf \
-+     -nographic -serial null -serial stdio
-diff --git a/docs/system/target-arm.rst b/docs/system/target-arm.rst
-index 260cd7e4d6..c7d9947655 100644
---- a/docs/system/target-arm.rst
-+++ b/docs/system/target-arm.rst
-@@ -82,6 +82,7 @@ Board-specific documentation
-    arm/aspeed
-    arm/bananapi_m2u.rst
-    arm/b-l475e-iot01a.rst
-+   arm/stm32l496g-disco.rst
-    arm/sabrelite
-    arm/digic
-    arm/cubieboard
-diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
-index 94a01c412b..5faa5d4ee1 100644
---- a/hw/arm/Kconfig
-+++ b/hw/arm/Kconfig
-@@ -389,6 +389,13 @@ config B_L475E_IOT01A
-     select STM32L4X5_SOC
-     imply DM163
-=20
-+config STM32L496G_DISCO
-+    bool
-+    default y
-+    depends on TCG && ARM
-+    select STM32L4X5_SOC
-+    select SSI_M25P80
-+
- config STM32L4X5_SOC
-     bool
-     select ARM_V7M
-diff --git a/hw/arm/meson.build b/hw/arm/meson.build
-index f3c1b0e00f..bc6d8ff86b 100644
---- a/hw/arm/meson.build
-+++ b/hw/arm/meson.build
-@@ -35,6 +35,7 @@ arm_common_ss.add(when: 'CONFIG_STM32F100_SOC', if_true: fi=
-les('stm32f100_soc.c'
- arm_common_ss.add(when: 'CONFIG_STM32F205_SOC', if_true: files('stm32f205_so=
-c.c'))
- arm_common_ss.add(when: 'CONFIG_STM32F405_SOC', if_true: files('stm32f405_so=
-c.c'))
- arm_common_ss.add(when: 'CONFIG_B_L475E_IOT01A', if_true: files('b-l475e-iot=
-01a.c'))
-+arm_common_ss.add(when: 'CONFIG_STM32L496G_DISCO', if_true: files('stm32l496=
-g-disco.c'))
- arm_common_ss.add(when: 'CONFIG_STM32L4X5_SOC', if_true: files('stm32l4x5_so=
-c.c'))
- arm_common_ss.add(when: 'CONFIG_XLNX_ZYNQMP_ARM', if_true: files('xlnx-zynqm=
-p.c', 'xlnx-zcu102.c'))
- arm_common_ss.add(when: 'CONFIG_XLNX_VERSAL', if_true: files('xlnx-versal.c'=
-, 'xlnx-versal-virt.c'))
-diff --git a/hw/arm/stm32l496g-disco.c b/hw/arm/stm32l496g-disco.c
-new file mode 100644
-index 0000000000..2b16e1fa4a
---- /dev/null
-+++ b/hw/arm/stm32l496g-disco.c
-@@ -0,0 +1,95 @@
-+/*
-+ * STM32L496G-DISCO Discovery Kit machine
-+ *
-+ * Copyright (c) 2026 EXALT Technologies
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+/*
-+ * The reference used is the STMicroelectronics UM2160 user manual for the
-+ * Discovery kit with STM32L496AG MCU and the RM0351 reference manual.
-+ */
-+
-+#include "qemu/osdep.h"
-+#include "qapi/error.h"
-+#include "hw/arm/armv7m.h"
-+#include "hw/arm/boot.h"
-+#include "hw/arm/stm32l4x5_soc.h"
-+#include "hw/core/boards.h"
-+#include "hw/core/qdev-properties.h"
-+#include "hw/core/irq.h"
-+#include "hw/ssi/ssi.h"
-+#include "system/blockdev.h"
-+
-+#define TYPE_STM32L496G_DISCO MACHINE_TYPE_NAME("stm32l496g-disco")
-+OBJECT_DECLARE_SIMPLE_TYPE(Stm32l496gDiscoMachineState,
-+                           STM32L496G_DISCO)
-+
-+typedef struct Stm32l496gDiscoMachineState {
-+    MachineState parent_obj;
-+
-+    Stm32l4x5SocState soc;
-+} Stm32l496gDiscoMachineState;
-+
-+static void stm32l496g_disco_init(MachineState *machine)
-+{
-+    Stm32l496gDiscoMachineState *s =3D STM32L496G_DISCO(machine);
-+    const Stm32l4x5SocClass *sc;
-+    DeviceState *flash;
-+    DriveInfo *dinfo;
-+    BusState *bus;
-+    qemu_irq flash_cs;
-+
-+    object_initialize_child(OBJECT(machine), "soc", &s->soc,
-+                            TYPE_STM32L496XG_SOC);
-+    sysbus_realize(SYS_BUS_DEVICE(&s->soc), &error_fatal);
-+
-+    bus =3D qdev_get_child_bus(DEVICE(&s->soc.quadspi), "ssi");
-+    flash =3D qdev_new("mx25r6435f");
-+    dinfo =3D drive_get(IF_MTD, 0, 0);
-+    if (dinfo) {
-+        qdev_prop_set_drive_err(flash, "drive", blk_by_legacy_dinfo(dinfo),
-+                                &error_fatal);
-+    }
-+    qdev_realize_and_unref(flash, bus, &error_fatal);
-+
-+    flash_cs =3D qdev_get_gpio_in_named(flash, SSI_GPIO_CS, 0);
-+    qdev_connect_gpio_out_named(DEVICE(&s->soc.quadspi), "cs", 0,
-+                                flash_cs);
-+    qemu_set_irq(flash_cs, 1);
-+
-+    sc =3D STM32L4X5_SOC_GET_CLASS(&s->soc);
-+    armv7m_load_kernel(s->soc.armv7m.cpu, machine->kernel_filename, 0,
-+                       sc->flash_size);
-+}
-+
-+static void stm32l496g_disco_machine_init(ObjectClass *oc, const void *data)
-+{
-+    MachineClass *mc =3D MACHINE_CLASS(oc);
-+    static const char *machine_valid_cpu_types[] =3D {
-+        ARM_CPU_TYPE_NAME("cortex-m4"),
-+        NULL
-+    };
-+
-+    mc->desc =3D "STM32L496G-DISCO Discovery Kit (Cortex-M4)";
-+    mc->init =3D stm32l496g_disco_init;
-+    mc->valid_cpu_types =3D machine_valid_cpu_types;
-+
-+    /* SRAM is allocated by the SoC. */
-+    mc->default_ram_size =3D 0;
-+}
-+
-+static void stm32l496g_disco_machine_register_types(void)
-+{
-+    static const TypeInfo machine_type =3D {
-+        .name =3D TYPE_STM32L496G_DISCO,
-+        .parent =3D TYPE_MACHINE,
-+        .instance_size =3D sizeof(Stm32l496gDiscoMachineState),
-+        .class_init =3D stm32l496g_disco_machine_init,
-+    };
-+
-+    type_register_static(&machine_type);
-+}
-+
-+type_init(stm32l496g_disco_machine_register_types)
 diff --git a/hw/arm/stm32l4x5_soc.c b/hw/arm/stm32l4x5_soc.c
-index d91d18e88b..249001121d 100644
+index 249001121d..4a01b47aee 100644
 --- a/hw/arm/stm32l4x5_soc.c
 +++ b/hw/arm/stm32l4x5_soc.c
-@@ -1,5 +1,5 @@
- /*
-- * STM32L4x5 SoC family
-+ * STM32L4x5 and STM32L4x6 SoC model
-  *
-  * Copyright (c) 2023-2024 Arnaud Minier <arnaud.minier@telecom-paris.fr>
-  * Copyright (c) 2023-2024 In=C3=A8s Varhol <ines.varhol@telecom-paris.fr>
-@@ -35,9 +35,7 @@
+@@ -111,7 +111,7 @@ static const struct {
+     uint32_t moder_reset;
+     uint32_t ospeedr_reset;
+     uint32_t pupdr_reset;
+-} stm32l4x5_gpio_cfg[NUM_GPIOS] =3D {
++} stm32l4x5_gpio_cfg[STM32L4X6_NUM_GPIO_PORTS] =3D {
+     { 0x48000000, 0xABFFFFFF, 0x0C000000, 0x64000000 },
+     { 0x48000400, 0xFFFFFEBF, 0x00000000, 0x00000100 },
+     { 0x48000800, 0xFFFFFFFF, 0x00000000, 0x00000000 },
+@@ -120,6 +120,7 @@ static const struct {
+     { 0x48001400, 0xFFFFFFFF, 0x00000000, 0x00000000 },
+     { 0x48001800, 0xFFFFFFFF, 0x00000000, 0x00000000 },
+     { 0x48001C00, 0x0000000F, 0x00000000, 0x00000000 },
++    { 0x48002000, 0x00FFFFFF, 0x00000000, 0x00000000 },
+ };
 =20
- #define FLASH_BASE_ADDRESS 0x08000000
- #define SRAM1_BASE_ADDRESS 0x20000000
--#define SRAM1_SIZE (96 * KiB)
- #define SRAM2_BASE_ADDRESS 0x10000000
--#define SRAM2_SIZE (32 * KiB)
-=20
- #define EXTI_ADDR 0x40010400
- #define SYSCFG_ADDR 0x40010000
-@@ -189,17 +187,25 @@ static void stm32l4x5_soc_realize(DeviceState *dev_soc,=
- Error **errp)
-     memory_region_add_subregion(system_memory, FLASH_BASE_ADDRESS, &s->flash=
-);
-     memory_region_add_subregion(system_memory, 0, &s->flash_alias);
-=20
--    if (!memory_region_init_ram(&s->sram1, OBJECT(dev_soc), "SRAM1", SRAM1_S=
-IZE,
-+    if (!memory_region_init_ram(&s->sram1, OBJECT(dev_soc), "SRAM1",
-+                                sc->sram1_size,
-                                 errp)) {
-         return;
-     }
-     memory_region_add_subregion(system_memory, SRAM1_BASE_ADDRESS, &s->sram1=
-);
-=20
--    if (!memory_region_init_ram(&s->sram2, OBJECT(dev_soc), "SRAM2", SRAM2_S=
-IZE,
-+    if (!memory_region_init_ram(&s->sram2, OBJECT(dev_soc), "SRAM2",
-+                                sc->sram2_size,
-                                 errp)) {
-         return;
-     }
-     memory_region_add_subregion(system_memory, SRAM2_BASE_ADDRESS, &s->sram2=
-);
-+    if (sc->sram2_alias_addr) {
-+        memory_region_init_alias(&s->sram2_alias, OBJECT(dev_soc),
-+                                 "sram2-alias", &s->sram2, 0, sc->sram2_size=
-);
-+        memory_region_add_subregion(system_memory, sc->sram2_alias_addr,
-+                                    &s->sram2_alias);
-+    }
-=20
-     object_initialize_child(OBJECT(dev_soc), "armv7m", &s->armv7m, TYPE_ARMV=
-7M);
-     armv7m =3D DEVICE(&s->armv7m);
-@@ -456,11 +462,15 @@ static void stm32l4x5_soc_class_init(ObjectClass *klass=
-, const void *data)
+ static const hwaddr usart_addr[] =3D {
+@@ -137,6 +138,7 @@ static const hwaddr uart_addr[] =3D {
+ static void stm32l4x5_soc_initfn(Object *obj)
  {
+     Stm32l4x5SocState *s =3D STM32L4X5_SOC(obj);
++    const Stm32l4x5SocClass *sc =3D STM32L4X5_SOC_GET_CLASS(obj);
 =20
-     DeviceClass *dc =3D DEVICE_CLASS(klass);
-+    Stm32l4x5SocClass *ssc =3D STM32L4X5_SOC_CLASS(klass);
+     object_initialize_child(obj, "exti", &s->exti, TYPE_STM32L4X5_EXTI);
+     for (unsigned i =3D 0; i < NUM_EXTI_OR_GATES; i++) {
+@@ -148,7 +150,7 @@ static void stm32l4x5_soc_initfn(Object *obj)
+     object_initialize_child(obj, "quadspi", &s->quadspi,
+                             TYPE_STM32L4X5_QUADSPI);
 =20
-     dc->realize =3D stm32l4x5_soc_realize;
-     /* Reason: Mapped at fixed location on the system bus */
-     dc->user_creatable =3D false;
-     /* No vmstate or reset required: device has no internal state */
+-    for (unsigned i =3D 0; i < NUM_GPIOS; i++) {
++    for (unsigned i =3D 0; i < sc->num_gpio_ports; i++) {
+         g_autofree char *name =3D g_strdup_printf("gpio%c", 'a' + i);
+         object_initialize_child(obj, name, &s->gpio[i], TYPE_STM32L4X5_GPIO);
+     }
+@@ -223,8 +225,18 @@ static void stm32l4x5_soc_realize(DeviceState *dev_soc, =
+Error **errp)
+         return;
+     }
+=20
++    /* Realize RCC before GPIOs so the optional GPIOI clock is available. */
++    qdev_prop_set_bit(DEVICE(&s->rcc), "has-gpioi",
++                      sc->num_gpio_ports =3D=3D STM32L4X6_NUM_GPIO_PORTS);
++    busdev =3D SYS_BUS_DEVICE(&s->rcc);
++    if (!sysbus_realize(busdev, errp)) {
++        return;
++    }
++    sysbus_mmio_map(busdev, 0, RCC_BASE_ADDRESS);
++    sysbus_connect_irq(busdev, 0, qdev_get_gpio_in(armv7m, RCC_IRQ));
 +
-+    ssc->sram1_size =3D 96 * KiB;
-+    ssc->sram2_size =3D 32 * KiB;
+     /* GPIOs */
+-    for (unsigned i =3D 0; i < NUM_GPIOS; i++) {
++    for (unsigned i =3D 0; i < sc->num_gpio_ports; i++) {
+         g_autofree char *name =3D g_strdup_printf("%c", 'A' + i);
+         dev =3D DEVICE(&s->gpio[i]);
+         qdev_prop_set_string(dev, "name", name);
+@@ -247,6 +259,8 @@ static void stm32l4x5_soc_realize(DeviceState *dev_soc, E=
+rror **errp)
+=20
+     /* System configuration controller */
+     busdev =3D SYS_BUS_DEVICE(&s->syscfg);
++    qdev_prop_set_uint32(DEVICE(&s->syscfg), "num-gpio-ports",
++                         sc->num_gpio_ports);
+     qdev_connect_clock_in(DEVICE(&s->syscfg), "clk",
+         qdev_get_clock_out(DEVICE(&(s->rcc)), "syscfg-out"));
+     if (!sysbus_realize(busdev, errp)) {
+@@ -254,7 +268,7 @@ static void stm32l4x5_soc_realize(DeviceState *dev_soc, E=
+rror **errp)
+     }
+     sysbus_mmio_map(busdev, 0, SYSCFG_ADDR);
+=20
+-    for (unsigned i =3D 0; i < NUM_GPIOS; i++) {
++    for (unsigned i =3D 0; i < sc->num_gpio_ports; i++) {
+         for (unsigned j =3D 0; j < GPIO_NUM_PINS; j++) {
+             pin_index =3D GPIO_NUM_PINS * i + j;
+             qdev_connect_gpio_out(DEVICE(&s->gpio[i]), j,
+@@ -316,14 +330,6 @@ static void stm32l4x5_soc_realize(DeviceState *dev_soc, =
+Error **errp)
+                               qdev_get_gpio_in(DEVICE(&s->exti), i));
+     }
+=20
+-    /* RCC device */
+-    busdev =3D SYS_BUS_DEVICE(&s->rcc);
+-    if (!sysbus_realize(busdev, errp)) {
+-        return;
+-    }
+-    sysbus_mmio_map(busdev, 0, RCC_BASE_ADDRESS);
+-    sysbus_connect_irq(busdev, 0, qdev_get_gpio_in(armv7m, RCC_IRQ));
+-
+     /* QuadSPI controller */
+     dev =3D DEVICE(&s->quadspi);
+     qdev_connect_clock_in(dev, "clk",
+@@ -447,7 +453,6 @@ static void stm32l4x5_soc_realize(DeviceState *dev_soc, E=
+rror **errp)
+     /* RESERVED:    0x40024400, 0x7FDBC00 */
+=20
+     /* AHB2 BUS */
+-    /* RESERVED:    0x48002000, 0x7FDBC00 */
+     create_unimplemented_device("OTG_FS",    0x50000000, 0x40000);
+     create_unimplemented_device("ADC",       0x50040000, 0x400);
+     /* RESERVED:    0x50040400, 0x20400 */
+@@ -471,6 +476,7 @@ static void stm32l4x5_soc_class_init(ObjectClass *klass, =
+const void *data)
+=20
+     ssc->sram1_size =3D 96 * KiB;
+     ssc->sram2_size =3D 32 * KiB;
++    ssc->num_gpio_ports =3D STM32L4X5_NUM_GPIO_PORTS;
  }
 =20
  static void stm32l4x5xc_soc_class_init(ObjectClass *oc, const void *data)
-@@ -484,6 +494,16 @@ static void stm32l4x5xg_soc_class_init(ObjectClass *oc, =
-const void *data)
-     ssc->flash_size =3D 1 * MiB;
+@@ -502,6 +508,7 @@ static void stm32l496xg_soc_class_init(ObjectClass *oc, c=
+onst void *data)
+     ssc->sram1_size =3D 256 * KiB;
+     ssc->sram2_size =3D 64 * KiB;
+     ssc->sram2_alias_addr =3D 0x20040000;
++    ssc->num_gpio_ports =3D STM32L4X6_NUM_GPIO_PORTS;
  }
 =20
-+static void stm32l496xg_soc_class_init(ObjectClass *oc, const void *data)
+ static const TypeInfo stm32l4x5_soc_types[] =3D {
+diff --git a/hw/misc/stm32l4x5_rcc.c b/hw/misc/stm32l4x5_rcc.c
+index 8509587134..21f8a804c2 100644
+--- a/hw/misc/stm32l4x5_rcc.c
++++ b/hw/misc/stm32l4x5_rcc.c
+@@ -643,7 +643,6 @@ static void rcc_update_ahb2enr(Stm32l4x5RccState *s)
+     /* DCMIEN: reserved for STM32L475xx */
+     AHB2ENR_SET_ENABLE(ADC);
+     AHB2ENR_SET_ENABLE(OTGFS);
+-    /* GPIOIEN: reserved for STM32L475xx */
+     AHB2ENR_SET_ENABLE(GPIOA);
+     AHB2ENR_SET_ENABLE(GPIOB);
+     AHB2ENR_SET_ENABLE(GPIOC);
+@@ -652,6 +651,9 @@ static void rcc_update_ahb2enr(Stm32l4x5RccState *s)
+     AHB2ENR_SET_ENABLE(GPIOF);
+     AHB2ENR_SET_ENABLE(GPIOG);
+     AHB2ENR_SET_ENABLE(GPIOH);
++    if (s->has_gpioi) {
++        AHB2ENR_SET_ENABLE(GPIOI);
++    }
+=20
+     #undef AHB2ENR_SET_ENABLE
+ }
+@@ -1254,6 +1256,21 @@ static const ClockPortInitArray stm32l4x5_rcc_clocks =
+=3D {
+ };
+=20
+=20
++static void rcc_init_clock_mux(Stm32l4x5RccState *s, RccClockMux id)
 +{
-+    Stm32l4x5SocClass *ssc =3D STM32L4X5_SOC_CLASS(oc);
++    const char *name =3D CLOCK_MUX_INIT_INFO[id].name;
++    RccClockMuxState *mux =3D &s->clock_muxes[id];
 +
-+    ssc->flash_size =3D 1 * MiB;
-+    ssc->sram1_size =3D 256 * KiB;
-+    ssc->sram2_size =3D 64 * KiB;
-+    ssc->sram2_alias_addr =3D 0x20040000;
++    object_initialize_child(OBJECT(s), name, mux, TYPE_RCC_CLOCK_MUX);
++    set_clock_mux_init_info(mux, id);
++
++    if (!CLOCK_MUX_INIT_INFO[id].hidden) {
++        /* Expose the mux output as an RCC output. */
++        g_autofree char *alias =3D g_strdup_printf("%s-out", name);
++        qdev_alias_clock(DEVICE(mux), "out", DEVICE(s), alias);
++    }
 +}
 +
- static const TypeInfo stm32l4x5_soc_types[] =3D {
-     {
-         .name           =3D TYPE_STM32L4X5XC_SOC,
-@@ -497,6 +517,10 @@ static const TypeInfo stm32l4x5_soc_types[] =3D {
-         .name           =3D TYPE_STM32L4X5XG_SOC,
-         .parent         =3D TYPE_STM32L4X5_SOC,
-         .class_init     =3D stm32l4x5xg_soc_class_init,
-+    }, {
-+        .name           =3D TYPE_STM32L496XG_SOC,
-+        .parent         =3D TYPE_STM32L4X5_SOC,
-+        .class_init     =3D stm32l496xg_soc_class_init,
-     }, {
-         .name           =3D TYPE_STM32L4X5_SOC,
-         .parent         =3D TYPE_SYS_BUS_DEVICE,
+ static void stm32l4x5_rcc_init(Object *obj)
+ {
+     Stm32l4x5RccState *s =3D STM32L4X5_RCC(obj);
+@@ -1274,18 +1291,8 @@ static void stm32l4x5_rcc_init(Object *obj)
+     }
+=20
+     for (i =3D 0; i < RCC_NUM_CLOCK_MUX; i++) {
+-        char *alias;
+-
+-        object_initialize_child(obj, CLOCK_MUX_INIT_INFO[i].name,
+-                                &s->clock_muxes[i],
+-                                TYPE_RCC_CLOCK_MUX);
+-        set_clock_mux_init_info(&s->clock_muxes[i], i);
+-
+-        if (!CLOCK_MUX_INIT_INFO[i].hidden) {
+-            /* Expose muxes output as RCC outputs */
+-            alias =3D g_strdup_printf("%s-out", CLOCK_MUX_INIT_INFO[i].name);
+-            qdev_alias_clock(DEVICE(&s->clock_muxes[i]), "out", DEVICE(obj),=
+ alias);
+-            g_free(alias);
++        if (i !=3D RCC_CLOCK_MUX_GPIOI) {
++            rcc_init_clock_mux(s, i);
+         }
+     }
+=20
+@@ -1413,6 +1420,12 @@ static void stm32l4x5_rcc_realize(DeviceState *dev, Er=
+ror **errp)
+     for (i =3D 0; i < RCC_NUM_CLOCK_MUX; i++) {
+         RccClockMuxState *clock_mux =3D &s->clock_muxes[i];
+=20
++        if (i =3D=3D RCC_CLOCK_MUX_GPIOI) {
++            if (!s->has_gpioi) {
++                continue;
++            }
++            rcc_init_clock_mux(s, i);
++        }
+         connect_mux_sources(s, clock_mux, CLOCK_MUX_INIT_INFO[i].src_mapping=
+);
+=20
+         if (!qdev_realize(DEVICE(clock_mux), NULL, errp)) {
+@@ -1431,6 +1444,7 @@ static void stm32l4x5_rcc_realize(DeviceState *dev, Err=
+or **errp)
+ }
+=20
+ static const Property stm32l4x5_rcc_properties[] =3D {
++    DEFINE_PROP_BOOL("has-gpioi", Stm32l4x5RccState, has_gpioi, false),
+     DEFINE_PROP_UINT64("hse_frequency", Stm32l4x5RccState,
+         hse_frequency, HSE_DEFAULT_FRQ),
+     DEFINE_PROP_UINT64("sai1_extclk_frequency", Stm32l4x5RccState,
+diff --git a/hw/misc/stm32l4x5_syscfg.c b/hw/misc/stm32l4x5_syscfg.c
+index 52495610d1..0f0eeb3e00 100644
+--- a/hw/misc/stm32l4x5_syscfg.c
++++ b/hw/misc/stm32l4x5_syscfg.c
+@@ -28,6 +28,7 @@
+ #include "migration/vmstate.h"
+ #include "hw/core/clock.h"
+ #include "hw/core/qdev-clock.h"
++#include "hw/core/qdev-properties.h"
+ #include "qapi/error.h"
+ #include "hw/misc/stm32l4x5_syscfg.h"
+ #include "hw/gpio/stm32l4x5_gpio.h"
+@@ -94,7 +95,7 @@ static void stm32l4x5_syscfg_set_irq(void *opaque, int irq,=
+ int level)
+     const int exticr_reg =3D line / NUM_LINES_PER_EXTICR_REG;
+     const int startbit =3D (line % NUM_LINES_PER_EXTICR_REG) * 4;
+=20
+-    g_assert(gpio < NUM_GPIOS);
++    g_assert(gpio < s->num_gpio_ports);
+     trace_stm32l4x5_syscfg_set_irq(gpio, line, level);
+=20
+     if (extract32(s->exticr[exticr_reg], startbit, 4) =3D=3D gpio) {
+@@ -225,8 +226,6 @@ static void stm32l4x5_syscfg_init(Object *obj)
+                           TYPE_STM32L4X5_SYSCFG, 0x400);
+     sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->mmio);
+=20
+-    qdev_init_gpio_in(DEVICE(obj), stm32l4x5_syscfg_set_irq,
+-                      GPIO_NUM_PINS * NUM_GPIOS);
+     qdev_init_gpio_out(DEVICE(obj), s->gpio_out, GPIO_NUM_PINS);
+     s->clk =3D qdev_init_clock_in(DEVICE(s), "clk", NULL, s, 0);
+ }
+@@ -238,8 +237,21 @@ static void stm32l4x5_syscfg_realize(DeviceState *dev, E=
+rror **errp)
+         error_setg(errp, "SYSCFG: clk input must be connected");
+         return;
+     }
++    if (s->num_gpio_ports < STM32L4X5_NUM_GPIO_PORTS ||
++        s->num_gpio_ports > STM32L4X6_NUM_GPIO_PORTS) {
++        error_setg(errp, "SYSCFG: invalid GPIO port count %" PRIu32,
++                   s->num_gpio_ports);
++        return;
++    }
++    qdev_init_gpio_in(dev, stm32l4x5_syscfg_set_irq,
++                      GPIO_NUM_PINS * s->num_gpio_ports);
+ }
+=20
++static const Property stm32l4x5_syscfg_properties[] =3D {
++    DEFINE_PROP_UINT32("num-gpio-ports", Stm32l4x5SyscfgState, num_gpio_port=
+s,
++                       STM32L4X5_NUM_GPIO_PORTS),
++};
++
+ static const VMStateDescription vmstate_stm32l4x5_syscfg =3D {
+     .name =3D TYPE_STM32L4X5_SYSCFG,
+     .version_id =3D 2,
+@@ -266,6 +278,7 @@ static void stm32l4x5_syscfg_class_init(ObjectClass *klas=
+s, const void *data)
+=20
+     dc->vmsd =3D &vmstate_stm32l4x5_syscfg;
+     dc->realize =3D stm32l4x5_syscfg_realize;
++    device_class_set_props(dc, stm32l4x5_syscfg_properties);
+     rc->phases.hold =3D stm32l4x5_syscfg_hold_reset;
+ }
+=20
 diff --git a/include/hw/arm/stm32l4x5_soc.h b/include/hw/arm/stm32l4x5_soc.h
-index 5b5e817ee7..e3f7a18197 100644
+index e3f7a18197..bb3f820414 100644
 --- a/include/hw/arm/stm32l4x5_soc.h
 +++ b/include/hw/arm/stm32l4x5_soc.h
-@@ -1,5 +1,5 @@
- /*
-- * STM32L4x5 SoC family
-+ * STM32L4x5 and STM32L4x6 SoC model
-  *
-  * Copyright (c) 2023 Arnaud Minier <arnaud.minier@telecom-paris.fr>
-  * Copyright (c) 2023 In=C3=A8s Varhol <ines.varhol@telecom-paris.fr>
-@@ -39,6 +39,7 @@
- #define TYPE_STM32L4X5XC_SOC "stm32l4x5xc-soc"
- #define TYPE_STM32L4X5XE_SOC "stm32l4x5xe-soc"
- #define TYPE_STM32L4X5XG_SOC "stm32l4x5xg-soc"
-+#define TYPE_STM32L496XG_SOC "stm32l496xg-soc"
- OBJECT_DECLARE_TYPE(Stm32l4x5SocState, Stm32l4x5SocClass, STM32L4X5_SOC)
-=20
- #define NUM_EXTI_OR_GATES 4
-@@ -63,6 +64,7 @@ struct Stm32l4x5SocState {
-=20
-     MemoryRegion sram1;
-     MemoryRegion sram2;
-+    MemoryRegion sram2_alias;
-     MemoryRegion flash;
-     MemoryRegion flash_alias;
- };
-@@ -71,6 +73,9 @@ struct Stm32l4x5SocClass {
-     SysBusDeviceClass parent_class;
-=20
-     size_t flash_size;
-+    size_t sram1_size;
-+    size_t sram2_size;
-+    hwaddr sram2_alias_addr;
+@@ -56,7 +56,7 @@ struct Stm32l4x5SocState {
+     OrIRQState exti_or_gates[NUM_EXTI_OR_GATES];
+     Stm32l4x5SyscfgState syscfg;
+     Stm32l4x5RccState rcc;
+-    Stm32l4x5GpioState gpio[NUM_GPIOS];
++    Stm32l4x5GpioState gpio[STM32L4X6_NUM_GPIO_PORTS];
+     Stm32l4x5UsartBaseState usart[STM_NUM_USARTS];
+     Stm32l4x5QuadSpiState quadspi;
+     Stm32l4x5UsartBaseState uart[STM_NUM_UARTS];
+@@ -76,6 +76,7 @@ struct Stm32l4x5SocClass {
+     size_t sram1_size;
+     size_t sram2_size;
+     hwaddr sram2_alias_addr;
++    uint32_t num_gpio_ports;
  };
 =20
  #endif
+diff --git a/include/hw/gpio/stm32l4x5_gpio.h b/include/hw/gpio/stm32l4x5_gpi=
+o.h
+index 6219754129..f140113cd2 100644
+--- a/include/hw/gpio/stm32l4x5_gpio.h
++++ b/include/hw/gpio/stm32l4x5_gpio.h
+@@ -25,7 +25,8 @@
+ #define TYPE_STM32L4X5_GPIO "stm32l4x5-gpio"
+ OBJECT_DECLARE_SIMPLE_TYPE(Stm32l4x5GpioState, STM32L4X5_GPIO)
+=20
+-#define NUM_GPIOS 8
++#define STM32L4X5_NUM_GPIO_PORTS 8
++#define STM32L4X6_NUM_GPIO_PORTS 9
+ #define GPIO_NUM_PINS 16
+=20
+ struct Stm32l4x5GpioState {
+diff --git a/include/hw/misc/stm32l4x5_rcc.h b/include/hw/misc/stm32l4x5_rcc.h
+index 64ead11b3d..a274bc216c 100644
+--- a/include/hw/misc/stm32l4x5_rcc.h
++++ b/include/hw/misc/stm32l4x5_rcc.h
+@@ -130,6 +130,9 @@ typedef enum RccClockMux {
+     /* - OTHER */
+     RCC_CLOCK_MUX_CORTEX_FCLK,
+=20
++    /* Optional AHB2 clock, appended to preserve existing mux IDs. */
++    RCC_CLOCK_MUX_GPIOI,
++
+     RCC_NUM_CLOCK_MUX
+ } RccClockMux;
+=20
+@@ -231,6 +234,7 @@ struct Stm32l4x5RccState {
+     RccClockMuxState clock_muxes[RCC_NUM_CLOCK_MUX];
+=20
+     qemu_irq irq;
++    bool has_gpioi;
+     uint64_t hse_frequency;
+     uint64_t sai1_extclk_frequency;
+     uint64_t sai2_extclk_frequency;
+diff --git a/include/hw/misc/stm32l4x5_rcc_internals.h b/include/hw/misc/stm3=
+2l4x5_rcc_internals.h
+index 1e044604c8..b30f551b67 100644
+--- a/include/hw/misc/stm32l4x5_rcc_internals.h
++++ b/include/hw/misc/stm32l4x5_rcc_internals.h
+@@ -147,7 +147,7 @@ REG32(AHB2ENR, 0x4C)
+     /* DCMIEN: reserved for STM32L475xx */
+     FIELD(AHB2ENR, ADCEN, 13, 1)
+     FIELD(AHB2ENR, OTGFSEN, 12, 1)
+-    /* GPIOIEN: reserved for STM32L475xx */
++    FIELD(AHB2ENR, GPIOIEN, 8, 1)
+     FIELD(AHB2ENR, GPIOHEN, 7, 1)
+     FIELD(AHB2ENR, GPIOGEN, 6, 1)
+     FIELD(AHB2ENR, GPIOFEN, 5, 1)
+@@ -830,6 +830,13 @@ static const ClockMuxInitInfo CLOCK_MUX_INIT_INFO[] =3D {
+         },
+         FILL_DEFAULT_INIT_DISABLED,
+     },
++    [RCC_CLOCK_MUX_GPIOI] =3D {
++        .name =3D "gpioi",
++        .src_mapping =3D {
++            RCC_CLOCK_MUX_SRC_HCLK,
++        },
++        FILL_DEFAULT_INIT_DISABLED,
++    },
+     [RCC_CLOCK_MUX_QSPI] =3D {
+         .name =3D "qspi",
+         .src_mapping =3D {
+diff --git a/include/hw/misc/stm32l4x5_syscfg.h b/include/hw/misc/stm32l4x5_s=
+yscfg.h
+index d83b4c0723..70fbb7a38e 100644
+--- a/include/hw/misc/stm32l4x5_syscfg.h
++++ b/include/hw/misc/stm32l4x5_syscfg.h
+@@ -38,6 +38,7 @@ struct Stm32l4x5SyscfgState {
+=20
+     MemoryRegion mmio;
+=20
++    uint32_t num_gpio_ports;
+     uint32_t memrmp;
+     uint32_t cfgr1;
+     uint32_t exticr[SYSCFG_NUM_EXTICR];
 --=20
 2.49.1
 

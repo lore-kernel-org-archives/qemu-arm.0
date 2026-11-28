@@ -1,32 +1,32 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03DBD606A323
-	for <qemu-arm@archiver.kernel.org>; Sat, 28 Nov 2026 19:43:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0ECA606A31C
+	for <qemu-arm@archiver.kernel.org>; Sat, 28 Nov 2026 19:44:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=qTsn49K9
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=PjUdtCxf
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xXOKS-0005Op-KI; Sat, 28 Nov 2026 14:43:24 -0500
+	id 1xXOKj-00067L-V6; Sat, 28 Nov 2026 14:43:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKO-0005LG-0Y; Sat, 28 Nov 2026 14:43:20 -0500
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
+ id 1xXOKP-0005NH-UW; Sat, 28 Nov 2026 14:43:22 -0500
+Received: from smtp47.tsinghua.edu.cn ([101.6.4.71] helo=tsinghua.edu.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKJ-0000xZ-Qz; Sat, 28 Nov 2026 14:43:19 -0500
+ id 1xXOKL-0001P4-Sw; Sat, 28 Nov 2026 14:43:21 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
  Date:Message-ID:In-Reply-To:References:MIME-Version:
- Content-Transfer-Encoding; bh=VukgmGQGZr4MvrSxWB/IM+Ifrl2HHulFsU
- elCg6qpXo=; b=qTsn49K9CTVS4T7V0uDNUwTmst8hWu/DEZiVz4OXVKl7KbdyKF
- G227vjm5wzf0h4quWX5UMb35X7HqHRBK5nvWfglbWmzKi4JUL2UzdR+gvqxKzRyS
- eEEGvv5tgnJCfqlGKApFhgOEuG3LvQOIdx9ScQ/OMIIiB/tw6SsbDQFr8=
+ Content-Transfer-Encoding; bh=w/x7Kll+MVY52frhUd7wUlS98wpiyY3KPP
+ SV033EDxg=; b=PjUdtCxfTyocd9wwU4EzwHWvhblVB/NvzWwGdQ4D4/onk+OYO8
+ fZIDXLkBnxnuTY9Zo5wQXws5KDWL6U+2syT3Pxnzy329vnCdmVzDjSdssyJOymor
+ MH9OXa9SwP3b5CFDJ77f889H42igBxg3TxsPpiTHPRx/LhBvTHeNcu3U8=
 Received: from ubuntu (unknown [183.173.19.62])
- by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S3;
- Sun, 29 Nov 2026 03:43:06 +0800 (CST)
+ by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S14;
+ Sun, 29 Nov 2026 03:43:13 +0800 (CST)
 From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 To: qemu-devel@nongnu.org
 Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
@@ -40,44 +40,42 @@ Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
  Chao Liu <chao.liu@processmission.com>,
  "Michael S. Tsirkin" <mst@redhat.com>, bin.meng@processmission.com,
  tangtao1634@phytium.com.cn
-Subject: [PATCH v2 01/20] hw/char/dw8250: implement the UART status register
-Date: Sun, 29 Nov 2026 03:42:40 +0800
-Message-ID: <e5b4867a457e5e2adaf17ea82781b13fce5d3489.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+Subject: [PATCH v2 12/20] hw/misc: add the RK3588 OTP controller
+Date: Sun, 29 Nov 2026 03:42:51 +0800
+Message-ID: <98f797e34d03764e42b76062b744504cd874daef.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S3
-X-Coremail-Antispam: 1UD129KBjvJXoW3Jw4kWrykKrW8Zw1rJF1DKFg_yoW7Aw4rpr
- 4YkFZ5tF4vyF43W34fta43t3yfX3yxGr1jkr43WFZYqFWUCw4rtry3ZF4aqryDZrs5tr45
- Xr1DJw129a4qqr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUdFb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
- 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
- 8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
- 64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcV
- CY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280
- aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20x
- vEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj
- 6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7
- I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v2
- 6r4a6rW5MxkIecxEwVAFwVWrMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r
- 4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF
- 67AKxVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2I
- x0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2
- z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnU
- UI43ZEXa7xRXzVjUUUUUU==
+X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S14
+X-Coremail-Antispam: 1UD129KBjvJXoWxtFyDAFWDZFykXFykuFyUJrb_yoWfCw15pr
+ n5Cry5GrWkGF47ZrZ3tFnxtF45Jan7Ww1jv3yfAFyayFW3tFy5KF4qgayYyFZ7XrW8ur18
+ u39Fg3yYqr47Xw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnRJUUUHv14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+ rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
+ kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
+ z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
+ 4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4U
+ JVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64
+ xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j
+ 6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI
+ 8I648v4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_GFv_Wrylc2xSY4AK
+ 67AK6rWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67
+ AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5MIIY
+ rxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14
+ v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j
+ 6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjTRG6
+ wZDUUUU
 X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
-Received-SPF: pass client-ip=162.243.164.118;
- envelope-from=w-yf22@mails.tsinghua.edu.cn;
- helo=zg8tmtyylji0my4xnjqumte4.icoremail.net
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+Received-SPF: pass client-ip=101.6.4.71;
+ envelope-from=w-yf22@mails.tsinghua.edu.cn; helo=tsinghua.edu.cn
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -99,153 +97,280 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chao Liu <chao.liu@processmission.com>
 
-The Rock 5B machine runs a vendor U-Boot and Linux that read the UART
-status register to check the transmitter and FIFO state. Implement the
-register.
+Add a model of the RK3588 OTP automatic read interface that U-Boot uses
+for CPU identity and device-tree initialization. The OTP array starts
+unprogrammed: a read command fills up to four data registers with zero
+words and sets a write-one-to-clear completion status bit. Commands
+outside the 1024-word array are rejected as guest errors.
 
 Signed-off-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 ---
- hw/char/dw8250.c         | 35 +++++++++++++++++++++++++++++++++++
- hw/char/serial.c         | 21 ---------------------
- include/hw/char/serial.h | 25 +++++++++++++++++++++++++
- 3 files changed, 60 insertions(+), 21 deletions(-)
+ MAINTAINERS             |   1 +
+ hw/arm/rk3588.c         |  23 ++++++-
+ hw/misc/meson.build     |   4 +-
+ hw/misc/rockchip_otp.c  | 146 ++++++++++++++++++++++++++++++++++++++++
+ include/hw/arm/rk3588.h |   1 +
+ 5 files changed, 173 insertions(+), 2 deletions(-)
+ create mode 100644 hw/misc/rockchip_otp.c
 
-diff --git a/hw/char/dw8250.c b/hw/char/dw8250.c
-index 50baeae62c..80ace7f7a7 100644
---- a/hw/char/dw8250.c
-+++ b/hw/char/dw8250.c
-@@ -6,6 +6,7 @@
-  */
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 32a8c71821..bcbaa090e8 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1066,6 +1066,7 @@ L: qemu-arm@nongnu.org
+ S: Maintained
+ F: hw/arm/rk3588.c
+ F: hw/misc/rockchip_cru.c
++F: hw/misc/rockchip_otp.c
+ F: hw/timer/rockchip-hptimer.c
+ F: include/hw/arm/rk3588.h
+ F: include/hw/timer/rockchip-hptimer.h
+diff --git a/hw/arm/rk3588.c b/hw/arm/rk3588.c
+index 6e7cafea1c..acd9149933 100644
+--- a/hw/arm/rk3588.c
++++ b/hw/arm/rk3588.c
+@@ -42,6 +42,7 @@ enum {
+     RK3588_DEV_GIC_DIST,
+     RK3588_DEV_GIC_REDIST,
+     RK3588_DEV_CRU,
++    RK3588_DEV_OTP,
+     RK3588_DEV_UART1,
+     RK3588_DEV_UART2,
+     RK3588_DEV_UART3,
+@@ -58,6 +59,7 @@ static const MemMapEntry rk3588_memmap[] = {
+     [RK3588_DEV_GIC_DIST]   = { 0xfe600000, 0x00010000 },
+     [RK3588_DEV_GIC_REDIST] = { 0xfe680000, 0x00100000 },
+     [RK3588_DEV_CRU]        = { 0xfd7c0000, 0x0005c000 },
++    [RK3588_DEV_OTP]        = { 0xfecc0000, 0x00000400 },
+     [RK3588_DEV_UART1]      = { 0xfeb40000, 0x00010000 },
+     [RK3588_DEV_UART2]      = { 0xfeb50000, 0x00010000 },
+     [RK3588_DEV_UART3]      = { 0xfeb60000, 0x00010000 },
+@@ -111,7 +113,6 @@ static const UnimplementedDeviceConfig rk3588_unimpl_devices[] = {
+     RK3588_UNIMPLEMENTED("gpio4", 0xfec50000, 64 * KiB),
+     RK3588_UNIMPLEMENTED("i2c6", 0xfec80000, 64 * KiB),
+     RK3588_UNIMPLEMENTED("i2c7", 0xfec90000, 64 * KiB),
+-    RK3588_UNIMPLEMENTED("otp-ns", 0xfecc0000, 64 * KiB),
+     RK3588_UNIMPLEMENTED("dmac2", 0xfed10000, 64 * KiB),
+     { }
+ };
+@@ -217,6 +218,21 @@ static bool rk3588_soc_create_cru(RK3588SoCState *s, Error **errp)
+     return true;
+ }
  
- #include "qemu/osdep.h"
-+#include "qemu/bitops.h"
- #include "qemu/log.h"
- #include "qapi/error.h"
- #include "hw/char/dw8250.h"
-@@ -14,20 +15,54 @@
- 
- #define DW_UART_REGION_SIZE 0x100
- 
-+#define DW_UART_USR   (0x7C >> 2) /* UART Status Register */
- #define DW_UART_RE_EN (0xB4 >> 2) /* Receiver Output Enable Register */
- #define DW_UART_DLF   (0xC0 >> 2) /* Divisor Latch Fraction Register */
- #define DW_UART_CPR   (0xF4 >> 2) /* Component Parameter Register */
- #define DW_UART_UCV   (0xF8 >> 2) /* UART Component Version */
- #define DW_UART_CTR   (0xFC >> 2) /* Component Type Register */
- 
-+/* UART Status Register bits */
-+#define DW_UART_USR_BUSY BIT(0) /* UART busy */
-+#define DW_UART_USR_TFNF BIT(1) /* Transmit FIFO not full */
-+#define DW_UART_USR_TFE  BIT(2) /* Transmit FIFO empty */
-+#define DW_UART_USR_RFNE BIT(3) /* Receive FIFO not empty */
-+#define DW_UART_USR_RFF  BIT(4) /* Receive FIFO full */
++static bool rk3588_soc_create_otp(RK3588SoCState *s, Error **errp)
++{
++    SysBusDevice *otp = SYS_BUS_DEVICE(s->otp);
 +
- #define DW_UART_UCV_VALUE 0x3332332A /* "323*" -> v3.23a */
- #define DW_UART_CTR_VALUE 0x44570110 /* "DW" */
- 
- static uint64_t dw8250_ext_read(void *opaque, hwaddr addr, unsigned int size)
- {
-     DW8250State *s = opaque;
-+    SerialState *serial = &s->serial_mm.serial;
- 
-     switch (addr >> s->regshift) {
-+    case DW_UART_USR: {
-+        bool fifo_enabled = serial->fcr & UART_FCR_FE;
-+        bool thr_empty = serial->lsr & UART_LSR_THRE;
-+        bool tx_idle = serial->lsr & UART_LSR_TEMT;
-+        bool rx_ready = serial->lsr & UART_LSR_DR;
-+        bool tx_empty;
-+        bool tx_full;
-+        bool rx_full;
-+
-+        if (fifo_enabled) {
-+            tx_empty = fifo8_is_empty(&serial->xmit_fifo);
-+            tx_full = fifo8_is_full(&serial->xmit_fifo);
-+            rx_full = fifo8_is_full(&serial->recv_fifo);
-+        } else {
-+            tx_empty = thr_empty;
-+            tx_full = !thr_empty;
-+            rx_full = rx_ready;
-+        }
-+
-+        return (!tx_idle ? DW_UART_USR_BUSY : 0) |
-+               (!tx_full ? DW_UART_USR_TFNF : 0) |
-+               (tx_empty ? DW_UART_USR_TFE : 0) |
-+               (rx_ready ? DW_UART_USR_RFNE : 0) |
-+               (rx_full ? DW_UART_USR_RFF : 0);
++    if (!sysbus_realize(otp, errp)) {
++        return false;
 +    }
-     case DW_UART_UCV:
-         return DW_UART_UCV_VALUE;
-     case DW_UART_CPR:
-diff --git a/hw/char/serial.c b/hw/char/serial.c
-index fefd2cf9fc..0a9821945c 100644
---- a/hw/char/serial.c
-+++ b/hw/char/serial.c
-@@ -84,27 +84,6 @@
- #define UART_MSR_DCTS       0x01    /* Delta CTS */
- #define UART_MSR_ANY_DELTA  0x0F    /* Any of the delta bits! */
- 
--#define UART_LSR_TEMT       0x40    /* Transmitter empty */
--#define UART_LSR_THRE       0x20    /* Transmit-hold-register empty */
--#define UART_LSR_BI         0x10    /* Break interrupt indicator */
--#define UART_LSR_FE         0x08    /* Frame error indicator */
--#define UART_LSR_PE         0x04    /* Parity error indicator */
--#define UART_LSR_OE         0x02    /* Overrun error indicator */
--#define UART_LSR_DR         0x01    /* Receiver data ready */
--#define UART_LSR_INT_ANY    0x1E    /* Any of the lsr-interrupt-triggering status bits */
--
--/* Interrupt trigger levels. The byte-counts are for 16550A - in newer UARTs the byte-count for each ITL is higher. */
--
--#define UART_FCR_ITL_1      0x00 /* 1 byte ITL */
--#define UART_FCR_ITL_2      0x40 /* 4 bytes ITL */
--#define UART_FCR_ITL_3      0x80 /* 8 bytes ITL */
--#define UART_FCR_ITL_4      0xC0 /* 14 bytes ITL */
--
--#define UART_FCR_DMS        0x08    /* DMA Mode Select */
--#define UART_FCR_XFR        0x04    /* XMIT Fifo Reset */
--#define UART_FCR_RFR        0x02    /* RCVR Fifo Reset */
--#define UART_FCR_FE         0x01    /* FIFO Enable */
--
- #define MAX_XMIT_RETRY      4
- 
- static void serial_receive1(void *opaque, const uint8_t *buf, int size);
-diff --git a/include/hw/char/serial.h b/include/hw/char/serial.h
-index ea82ffac47..6bb6dad980 100644
---- a/include/hw/char/serial.h
-+++ b/include/hw/char/serial.h
-@@ -34,6 +34,31 @@
- 
- #define UART_FIFO_LENGTH    16      /* 16550A Fifo Length */
- 
-+#define UART_LSR_TEMT       0x40    /* Transmitter empty */
-+#define UART_LSR_THRE       0x20    /* Transmit-hold-register empty */
-+#define UART_LSR_BI         0x10    /* Break interrupt indicator */
-+#define UART_LSR_FE         0x08    /* Frame error indicator */
-+#define UART_LSR_PE         0x04    /* Parity error indicator */
-+#define UART_LSR_OE         0x02    /* Overrun error indicator */
-+#define UART_LSR_DR         0x01    /* Receiver data ready */
-+/* Any of the lsr-interrupt-triggering status bits */
-+#define UART_LSR_INT_ANY    0x1E
 +
++    memory_region_add_subregion(s->memory,
++        rk3588_memmap[RK3588_DEV_OTP].base,
++        sysbus_mmio_get_region(otp, 0));
++
++    return true;
++}
++
+ static bool rk3588_soc_create_uart(RK3588SoCState *s, Error **errp)
+ {
+     for (unsigned int i = RK3588_FIRST_UART; i < RK3588_NUM_UARTS; i++) {
+@@ -291,6 +307,7 @@ static void rk3588_soc_realize(DeviceState *dev, Error **errp)
+ 
+     if (!rk3588_soc_create_gic(s, errp) ||
+         !rk3588_soc_create_cru(s, errp) ||
++        !rk3588_soc_create_otp(s, errp) ||
+         !rk3588_soc_create_uart(s, errp) ||
+         !rk3588_soc_create_hptimer(s, errp)) {
+         return;
+@@ -342,6 +359,10 @@ static void rk3588_soc_instance_init(Object *obj)
+     object_property_add_child(obj, "cru", OBJECT(s->cru));
+     object_unref(OBJECT(s->cru));
+ 
++    s->otp = qdev_new("rockchip-otp");
++    object_property_add_child(obj, "otp", OBJECT(s->otp));
++    object_unref(OBJECT(s->otp));
++
+     s->hptimer = qdev_new(TYPE_ROCKCHIP_HPTIMER);
+     object_property_add_child(obj, "hptimer", OBJECT(s->hptimer));
+     object_unref(OBJECT(s->hptimer));
+diff --git a/hw/misc/meson.build b/hw/misc/meson.build
+index 374af9331b..51c09b056e 100644
+--- a/hw/misc/meson.build
++++ b/hw/misc/meson.build
+@@ -183,4 +183,6 @@ system_ss.add(when: 'CONFIG_AXIADO_CLK', if_true: files('axiado_clk.c'))
+ # Qualcomm Hexagon DSP subsystems
+ system_ss.add(when: 'CONFIG_QCOM_QDSP6SS_CLK', if_true: files('qcom-qdsp6ss-clk.c'))
+ 
+-system_ss.add(when: 'CONFIG_RK3588', if_true: files('rockchip_cru.c'))
++system_ss.add(when: 'CONFIG_RK3588', if_true: files(
++  'rockchip_cru.c',
++  'rockchip_otp.c'))
+diff --git a/hw/misc/rockchip_otp.c b/hw/misc/rockchip_otp.c
+new file mode 100644
+index 0000000000..81e402fdcc
+--- /dev/null
++++ b/hw/misc/rockchip_otp.c
+@@ -0,0 +1,146 @@
 +/*
-+ * Interrupt trigger levels. The byte-counts are for 16550A - in newer UARTs
-+ * the byte-count for each ITL is higher.
++ * Rockchip OTP
++ *
++ * Copyright (C) 2026 Process Mission
++ *
++ * Authors:
++ *    Chao Liu <chao.liu@processmission.com>
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ *
++ * The automatic read interface exposes a bank of unprogrammed OTP words.
++ * Each read command fills the data registers and sets the read-done status;
++ * the status is cleared by a write-one-to-clear acknowledgement.
 + */
 +
-+#define UART_FCR_ITL_1      0x00 /* 1 byte ITL */
-+#define UART_FCR_ITL_2      0x40 /* 4 bytes ITL */
-+#define UART_FCR_ITL_3      0x80 /* 8 bytes ITL */
-+#define UART_FCR_ITL_4      0xC0 /* 14 bytes ITL */
++#include "qemu/osdep.h"
++#include "qemu/bitops.h"
++#include "qemu/module.h"
++#include "qemu/log.h"
++#include "hw/core/register.h"
++#include "hw/core/sysbus.h"
++#include "qom/object.h"
 +
-+#define UART_FCR_DMS        0x08    /* DMA Mode Select */
-+#define UART_FCR_XFR        0x04    /* XMIT Fifo Reset */
-+#define UART_FCR_RFR        0x02    /* RCVR Fifo Reset */
-+#define UART_FCR_FE         0x01    /* FIFO Enable */
++#define TYPE_ROCKCHIP_OTP "rockchip-otp"
++OBJECT_DECLARE_SIMPLE_TYPE(RockchipOTPState, ROCKCHIP_OTP)
 +
- struct SerialState {
-     DeviceState parent;
- 
++/* Size of the OTP window in the RK3588 address map. */
++#define ROCKCHIP_OTP_SIZE 0x400
++/* Highest byte address described by rockchip_otp_regs_info[]. */
++#define ROCKCHIP_OTP_MAX_REG 0x84
++#define ROCKCHIP_OTP_NUM_REGS \
++    ((ROCKCHIP_OTP_MAX_REG / sizeof(uint32_t)) + 1)
++/* Number of 32-bit words in the OTP array. */
++#define ROCKCHIP_OTP_NUM_WORDS 1024
++
++struct RockchipOTPState {
++    SysBusDevice parent_obj;
++
++    RegisterInfo regs_info[ROCKCHIP_OTP_NUM_REGS];
++    uint32_t regs[ROCKCHIP_OTP_NUM_REGS];
++};
++
++REG32(AUTO_CTRL, 0x04)
++REG32(AUTO_EN, 0x08)
++REG32(DOUT0, 0x20)
++REG32(DOUT1, 0x24)
++REG32(DOUT2, 0x28)
++REG32(DOUT3, 0x2c)
++REG32(INT_STATUS, 0x84)
++
++/* INT_STATUS: a read has finished. */
++#define ROCKCHIP_OTP_INT_STATUS_READ_DONE BIT(1)
++
++static void rockchip_otp_auto_read(RegisterInfo *reg, uint64_t value)
++{
++    RockchipOTPState *s = ROCKCHIP_OTP(reg->opaque);
++
++    if (value & 1) {
++        uint32_t control = s->regs[R_AUTO_CTRL];
++        unsigned int address = control >> 16;
++        unsigned int count = (control >> 8) & 0xff;
++
++        s->regs[R_AUTO_EN] = 0;
++        if (count == 0 || count > 4 ||
++            address + count > ROCKCHIP_OTP_NUM_WORDS) {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "rockchip-otp: invalid read command\n");
++            return;
++        }
++        /* Unprogrammed fuse words read as zero. */
++        for (unsigned int i = 0; i < count; i++) {
++            s->regs[R_DOUT0 + i] = 0;
++        }
++        s->regs[R_INT_STATUS] |= ROCKCHIP_OTP_INT_STATUS_READ_DONE;
++    }
++}
++
++static const RegisterAccessInfo rockchip_otp_regs_info[] = {
++    { .name = "AUTO_CTRL", .addr = A_AUTO_CTRL },
++    { .name = "AUTO_EN", .addr = A_AUTO_EN,
++      .ro = ~1U, .post_write = rockchip_otp_auto_read },
++    { .name = "DOUT0", .addr = A_DOUT0, .ro = UINT32_MAX },
++    { .name = "DOUT1", .addr = A_DOUT1, .ro = UINT32_MAX },
++    { .name = "DOUT2", .addr = A_DOUT2, .ro = UINT32_MAX },
++    { .name = "DOUT3", .addr = A_DOUT3, .ro = UINT32_MAX },
++    { .name = "INT_STATUS", .addr = A_INT_STATUS,
++      .ro = ~ROCKCHIP_OTP_INT_STATUS_READ_DONE,
++      .w1c = ROCKCHIP_OTP_INT_STATUS_READ_DONE },
++};
++
++static const MemoryRegionOps rockchip_otp_ops = {
++    .read = register_read_memory,
++    .write = register_write_memory,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = {
++        .min_access_size = 4,
++        .max_access_size = 4,
++    },
++    .impl = {
++        .min_access_size = 4,
++        .max_access_size = 4,
++    },
++};
++
++static void rockchip_otp_reset(DeviceState *dev)
++{
++    RockchipOTPState *s = ROCKCHIP_OTP(dev);
++
++    for (int i = 0; i < ARRAY_SIZE(s->regs_info); i++) {
++        register_reset(&s->regs_info[i]);
++    }
++}
++
++static void rockchip_otp_init(Object *obj)
++{
++    RockchipOTPState *s = ROCKCHIP_OTP(obj);
++    RegisterInfoArray *reg_array;
++
++    reg_array = register_init_block32(
++        DEVICE(obj), rockchip_otp_regs_info, ARRAY_SIZE(rockchip_otp_regs_info),
++        s->regs_info, s->regs, &rockchip_otp_ops, false, ROCKCHIP_OTP_SIZE);
++
++    sysbus_init_mmio(SYS_BUS_DEVICE(obj), &reg_array->mem);
++}
++
++static void rockchip_otp_class_init(ObjectClass *oc, const void *data)
++{
++    DeviceClass *dc = DEVICE_CLASS(oc);
++
++    device_class_set_legacy_reset(dc, rockchip_otp_reset);
++}
++
++static const TypeInfo rockchip_otp_type_info = {
++    .name = TYPE_ROCKCHIP_OTP,
++    .parent = TYPE_SYS_BUS_DEVICE,
++    .instance_size = sizeof(RockchipOTPState),
++    .instance_init = rockchip_otp_init,
++    .class_init = rockchip_otp_class_init,
++};
++
++static void rockchip_otp_register_types(void)
++{
++    type_register_static(&rockchip_otp_type_info);
++}
++
++type_init(rockchip_otp_register_types)
+diff --git a/include/hw/arm/rk3588.h b/include/hw/arm/rk3588.h
+index 18c66b6bae..1f854043de 100644
+--- a/include/hw/arm/rk3588.h
++++ b/include/hw/arm/rk3588.h
+@@ -53,6 +53,7 @@ struct RK3588SoCState {
+     GICv3State gic;
+     DW8250State uart[RK3588_NUM_UARTS];
+     DeviceState *cru;
++    DeviceState *otp;
+     MemoryRegion *memory;
+     MemoryRegion sram;
+     DeviceState *hptimer;
 -- 
 2.53.0
 

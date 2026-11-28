@@ -1,32 +1,32 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E76606A31C
-	for <qemu-arm@archiver.kernel.org>; Sat, 28 Nov 2026 19:47:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13496606A31C
+	for <qemu-arm@archiver.kernel.org>; Sat, 28 Nov 2026 19:47:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OmAJphwY
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=U00hD5eq
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xXOKi-00066r-UJ; Sat, 28 Nov 2026 14:43:40 -0500
+	id 1xXOKa-0005qs-PB; Sat, 28 Nov 2026 14:43:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKS-0005Od-1l; Sat, 28 Nov 2026 14:43:24 -0500
-Received: from smtp46.tsinghua.edu.cn ([101.6.4.70] helo=tsinghua.edu.cn)
+ id 1xXOKO-0005M0-Lv; Sat, 28 Nov 2026 14:43:20 -0500
+Received: from smtp47.tsinghua.edu.cn ([101.6.4.71] helo=tsinghua.edu.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKP-0001db-4e; Sat, 28 Nov 2026 14:43:23 -0500
+ id 1xXOKL-0001Ah-FT; Sat, 28 Nov 2026 14:43:20 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
  Date:Message-ID:In-Reply-To:References:MIME-Version:
- Content-Transfer-Encoding; bh=XRM7ZTivcOgu0OCn4Sr4E0B/sknylFmGtW
- 6WZO+Fs9A=; b=OmAJphwYMH3DPA7JucU9WvRt0Evp0iYoHhu4FZCF+teSTCCbu/
- dKqKUHZNE3w/42OQyc+y3QPzJsT8VRQUbP43VYUrNxva/CEg/GyfQjTOBZBjvo1h
- BhQLwD3vr5UyPasGTpgNdjEBtlLQ8LrybfOgUgQCrqOYKQ2AIRBE5SL8Y=
+ Content-Transfer-Encoding; bh=MrOFOM10dJrCSc/nlQW5fG6uoum/l+B+uV
+ Gs3Jx6GNo=; b=U00hD5eqL34nG8y0XbWZ13kuimXdillanFO63lbHrx93WCoHs1
+ moW8ygiCW3zXisIupQB7Wd4PHOUEzI5cWv5ywnKyiWtgJTSmlsd/x9l08SyAzByl
+ Hw1qiYo607AfVGXvuxPO5iafG9n+JM66su0Zj0LOkc/41ja/VQ9xjqNWU=
 Received: from ubuntu (unknown [183.173.19.62])
- by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S18;
- Sun, 29 Nov 2026 03:43:16 +0800 (CST)
+ by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S8;
+ Sun, 29 Nov 2026 03:43:09 +0800 (CST)
 From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 To: qemu-devel@nongnu.org
 Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
@@ -40,36 +40,36 @@ Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
  Chao Liu <chao.liu@processmission.com>,
  "Michael S. Tsirkin" <mst@redhat.com>, bin.meng@processmission.com,
  tangtao1634@phytium.com.cn
-Subject: [PATCH v2 16/20] hw/arm: add Radxa ROCK 5B board
-Date: Sun, 29 Nov 2026 03:42:55 +0800
-Message-ID: <b6fb59f666fb545ddeda159eb2aefa3550cfa8c1.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+Subject: [PATCH v2 06/20] hw/arm: add the Rockchip RK3588 SoC
+Date: Sun, 29 Nov 2026 03:42:45 +0800
+Message-ID: <423a773d98a993923f072f69d1bdb5aa7d21323f.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S18
-X-Coremail-Antispam: 1UD129KBjvJXoW3Xw1ktrWUXFWDGr15ur47twb_yoW3ZFy8pF
- 15C3s7WrZ7WF4a9w4fXFyj9a15Xw4v9a4jqr1fu3sYyF9rtr1j9r48t34Fka9rWr4qya15
- CrZ3Xr1Sq3W5XaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUHq14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S8
+X-Coremail-Antispam: 1UD129KBjvJXoW3JFWrJw1kJFW7Gw4DArWrXwb_yoW3XFW8pF
+ 1DCr98GFWDKFW3A3ySqr4SqF1rJan2grWjqay7ur9ayay3tw1jyr12vF43Ca47WrsrCr15
+ G39Iqw4Ygrs5XF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnRJUUUHv14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
  rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
  kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
- z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
- 4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26F4U
- JVW0owAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFc
- xC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr0_
- Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2
- IErcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVW8ZVWrXwCY02Avz4vE
- 14v_WwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14
- v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_WrylIxkG
- c2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI
- 0_Gr1j6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_
- Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x0pR0_M
- -UUUUU=
+ z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
+ 4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4U
+ JVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64
+ xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j
+ 6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI
+ 8I648v4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_GFv_Wrylc2xSY4AK
+ 67AK6rWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67
+ AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5MIIY
+ rxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14
+ v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j
+ 6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjTRG6
+ wZDUUUU
 X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
-Received-SPF: pass client-ip=101.6.4.70;
+Received-SPF: pass client-ip=101.6.4.71;
  envelope-from=w-yf22@mails.tsinghua.edu.cn; helo=tsinghua.edu.cn
 X-Spam_score_int: -19
 X-Spam_score: -2.0
@@ -98,68 +98,71 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chao Liu <chao.liu@processmission.com>
 
-Add initial support for the Radxa ROCK 5B board, which uses the RK3588
-SoC and 128 MiB to 16 GiB of DRAM. Support direct Linux booting.
-
-The first -serial option drives UART2, the debug console on the ROCK 5B
-header. Further -serial options connect to UART1 and UART3 through UART9
-in that order.
+Add the RK3588 SoC container with four Cortex-A55 and four Cortex-A76
+CPUs, the system memory link and on-chip SRAM.
 
 Signed-off-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 ---
- MAINTAINERS        |   1 +
- hw/arm/Kconfig     |   6 ++
- hw/arm/meson.build |   1 +
- hw/arm/rock-5b.c   | 200 +++++++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 208 insertions(+)
- create mode 100644 hw/arm/rock-5b.c
+ MAINTAINERS             |   8 +++
+ hw/arm/Kconfig          |   4 ++
+ hw/arm/meson.build      |   2 +
+ hw/arm/rk3588.c         | 149 ++++++++++++++++++++++++++++++++++++++++
+ include/hw/arm/rk3588.h |  51 ++++++++++++++
+ 5 files changed, 214 insertions(+)
+ create mode 100644 hw/arm/rk3588.c
+ create mode 100644 include/hw/arm/rk3588.h
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index f0dac01ebd..e5360538ec 100644
+index 037c93cba5..ee7258829d 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -1065,6 +1065,7 @@ M: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
- L: qemu-arm@nongnu.org
- S: Maintained
- F: hw/arm/rk3588.c
-+F: hw/arm/rock-5b.c
- F: hw/misc/rockchip_cru.c
- F: hw/misc/rockchip_otp.c
- F: hw/misc/rk3588-scmci.c
+@@ -1059,6 +1059,14 @@ F: include/hw/intc/realview_gic.h
+ F: docs/system/arm/realview.rst
+ F: tests/functional/arm/test_realview.py
+ 
++Rockchip RK3588
++M: Chao Liu <chao.liu@processmission.com>
++M: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
++L: qemu-arm@nongnu.org
++S: Maintained
++F: hw/arm/rk3588.c
++F: include/hw/arm/rk3588.h
++
+ SABRELITE / i.MX6
+ M: Peter Maydell <peter.maydell@linaro.org>
+ R: Jean-Christophe Dubois <jcd@tribudubois.net>
 diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
-index eaa55eae29..40f7de823c 100644
+index e9f796f718..79b66de041 100644
 --- a/hw/arm/Kconfig
 +++ b/hw/arm/Kconfig
-@@ -783,3 +783,9 @@ config RK3588
-     select REGISTER
-     select ROCKCHIP_SFC
-     select UNIMP
+@@ -774,3 +774,7 @@ config AXIADO_EVK
+     default y
+     depends on TCG && ARM
+     select AXIADO_SOC
 +
-+config ROCK5B
++config RK3588
 +    bool
-+    default y
-+    depends on TCG && AARCH64
-+    select RK3588
++    select CPU_CLUSTER
 diff --git a/hw/arm/meson.build b/hw/arm/meson.build
-index 70c835814f..9af1e01037 100644
+index f3c1b0e00f..70c835814f 100644
 --- a/hw/arm/meson.build
 +++ b/hw/arm/meson.build
-@@ -121,5 +121,6 @@ arm_common_ss.add(when: ['CONFIG_AXIADO_EVK', 'TARGET_AARCH64'], if_true: files(
+@@ -120,4 +120,6 @@ arm_common_ss.add(when: ['CONFIG_AXIADO_EVK', 'TARGET_AARCH64'], if_true: files(
+ 
  arm_common_ss.add(files('boot.c'))
  
- arm_common_ss.add(when: 'CONFIG_RK3588', if_true: files('rk3588.c'))
-+arm_common_ss.add(when: 'CONFIG_ROCK5B', if_true: files('rock-5b.c'))
- 
++arm_common_ss.add(when: 'CONFIG_RK3588', if_true: files('rk3588.c'))
++
  hw_common_arch += {'arm': arm_common_ss}
-diff --git a/hw/arm/rock-5b.c b/hw/arm/rock-5b.c
+diff --git a/hw/arm/rk3588.c b/hw/arm/rk3588.c
 new file mode 100644
-index 0000000000..7906d53175
+index 0000000000..1e6f44433c
 --- /dev/null
-+++ b/hw/arm/rock-5b.c
-@@ -0,0 +1,200 @@
++++ b/hw/arm/rk3588.c
+@@ -0,0 +1,149 @@
 +/*
-+ * Radxa ROCK 5B Board emulation
++ * Rockchip RK3588 SoC
 + *
 + * Copyright (C) 2026 Process Mission
 + *
@@ -167,197 +170,203 @@ index 0000000000..7906d53175
 + *    Chao Liu <chao.liu@processmission.com>
 + *
 + * SPDX-License-Identifier: GPL-2.0-or-later
++ *
 + */
 +
 +#include "qemu/osdep.h"
-+#include "qemu/error-report.h"
 +#include "qemu/module.h"
 +#include "qemu/units.h"
 +#include "qapi/error.h"
-+#include "hw/arm/boot.h"
 +#include "hw/arm/rk3588.h"
-+#include "hw/core/boards.h"
-+#include "hw/core/qdev-properties-system.h"
-+#include "system/address-spaces.h"
-+#include "system/device_tree.h"
-+#include "system/kvm.h"
-+#include "system/qtest.h"
-+#include "system/system.h"
++#include "hw/core/qdev-properties.h"
++#include "hw/core/sysbus.h"
++#include "hw/cpu/cluster.h"
++#include "migration/vmstate.h"
 +
-+#define TYPE_ROCK5B_MACHINE MACHINE_TYPE_NAME("rock-5b")
-+OBJECT_DECLARE_SIMPLE_TYPE(Rock5BMachineState, ROCK5B_MACHINE)
++/* MPIDR Aff0 values per Aff1: 1 (one CPU per RK3588 cluster). */
++#define RK3588_MPIDR_AFF0_PER_AFF1   (1)
 +
-+enum {
-+    ROCK5B_LOW_RAM,
-+    ROCK5B_HIGH_RAM,
++#define RK3588_CNTFRQ                24000000
++
++/* The RK3588 CPU map has one A55 quad cluster and two A76 dual clusters. */
++static const struct {
++    unsigned int num_cpus;
++    const char *cpu_type;
++} rk3588_cpu_clusters[] = {
++    [RK3588_CLUSTER_A55] = {
++        .num_cpus = RK3588_A55_CPUS,
++        .cpu_type = ARM_CPU_TYPE_NAME("cortex-a55"),
++    },
++    [RK3588_CLUSTER_A76_0] = {
++        .num_cpus = RK3588_A76_CPUS_PER_CLUSTER,
++        .cpu_type = ARM_CPU_TYPE_NAME("cortex-a76"),
++    },
++    [RK3588_CLUSTER_A76_1] = {
++        .num_cpus = RK3588_A76_CPUS_PER_CLUSTER,
++        .cpu_type = ARM_CPU_TYPE_NAME("cortex-a76"),
++    },
 +};
 +
-+static const MemMapEntry rock5b_memmap[] = {
-+    [ROCK5B_LOW_RAM]  = { 0x000000000, 0x0f0000000 },
-+    [ROCK5B_HIGH_RAM] = { 0x100000000, 0x310000000 },
-+};
++G_STATIC_ASSERT(ARRAY_SIZE(rk3588_cpu_clusters) == RK3588_CLUSTER_COUNT);
 +
-+/* Match the low-memory reservation made by Rockchip U-Boot for BL31. */
-+#define ROCK5B_FIRMWARE_RESERVED_SIZE (2 * MiB)
-+/* UART2 drives the board's debug header. */
-+#define ROCK5B_CONSOLE_UART 2
-+
-+struct Rock5BMachineState {
-+    MachineState parent_obj;
-+
-+    RK3588SoCState soc;
-+    MemoryRegion low_ram;
-+    MemoryRegion high_ram;
-+    uint64_t low_ram_size;
-+    uint64_t high_ram_size;
-+    struct arm_boot_info binfo;
-+};
-+
-+/*
-+ * The first -serial option drives the debug console; further options
-+ * connect to the remaining UARTs in index order.
-+ */
-+static void rock5b_connect_serial(Rock5BMachineState *s)
++static void rk3588_soc_realize(DeviceState *dev, Error **errp)
 +{
-+    unsigned int hd = 1;
++    RK3588SoCState *s = RK3588_SOC(dev);
 +
-+    /* UART0 in the PMU power domain is not modeled. */
-+    for (unsigned int i = 1; i < RK3588_NUM_UARTS; i++) {
-+        g_autofree char *prop = g_strdup_printf("uart%u-chardev", i);
-+
-+        qdev_prop_set_chr(DEVICE(&s->soc), prop,
-+                          serial_hd(i == ROCK5B_CONSOLE_UART ? 0 : hd++));
-+    }
-+}
-+
-+/*
-+ * arm_load_dtb() replaces the memory nodes with a single node for low RAM;
-+ * add the RAM above the peripheral hole.
-+ */
-+static void rock5b_modify_dtb(const struct arm_boot_info *binfo, void *fdt)
-+{
-+    const Rock5BMachineState *s = container_of(binfo, Rock5BMachineState,
-+                                               binfo);
-+    hwaddr base = rock5b_memmap[ROCK5B_HIGH_RAM].base;
-+    g_autofree char *node = NULL;
-+    uint32_t acells, scells;
-+
-+    if (!s->high_ram_size) {
++    if (!s->memory) {
++        error_setg(errp, "rk3588: memory link is required");
 +        return;
 +    }
 +
-+    acells = qemu_fdt_getprop_cell(fdt, "/", "#address-cells", NULL,
-+                                   &error_fatal);
-+    scells = qemu_fdt_getprop_cell(fdt, "/", "#size-cells", NULL,
-+                                   &error_fatal);
-+    node = g_strdup_printf("/memory@%" HWADDR_PRIx, base);
-+    qemu_fdt_add_subnode(fdt, node);
-+    qemu_fdt_setprop_string(fdt, node, "device_type", "memory");
-+    if (qemu_fdt_setprop_sized_cells(fdt, node, "reg", acells, base,
-+                                     scells, s->high_ram_size) < 0) {
-+        error_report("rock-5b: device tree cells cannot describe RAM "
-+                     "above 4 GiB");
-+        exit(EXIT_FAILURE);
-+    }
-+}
-+
-+/*
-+ * arm_load_kernel() enters Linux at EL2, keeps the SMC PSCI conduit and
-+ * registers the CPU reset handlers.
-+ */
-+static void rock5b_direct_boot(Rock5BMachineState *s)
-+{
-+    s->binfo.ram_size = s->low_ram_size - ROCK5B_FIRMWARE_RESERVED_SIZE;
-+    s->binfo.loader_start = ROCK5B_FIRMWARE_RESERVED_SIZE;
-+    s->binfo.board_id = -1;
-+    s->binfo.psci_conduit = QEMU_PSCI_CONDUIT_SMC;
-+    s->binfo.modify_dtb = rock5b_modify_dtb;
-+    arm_load_kernel(&s->soc.cpu[0], MACHINE(s), &s->binfo);
-+}
-+
-+static void rock5b_init(MachineState *ms)
-+{
-+    Rock5BMachineState *s = ROCK5B_MACHINE(ms);
-+
-+    if (ms->ram_size < 128 * MiB || ms->ram_size > 16 * GiB) {
-+        error_report("rock-5b: memory size must be between "
-+                     "128 MiB and 16 GiB");
-+        exit(EXIT_FAILURE);
-+    }
-+
-+    if (kvm_enabled()) {
-+        error_report("rock-5b: KVM is not supported");
-+        exit(EXIT_FAILURE);
-+    }
-+
-+    if (ms->firmware) {
-+        error_report("rock-5b: -bios is not supported");
-+        exit(EXIT_FAILURE);
-+    }
-+    if (ms->kernel_filename) {
-+        if (!ms->dtb) {
-+            error_report("rock-5b: direct Linux boot requires -dtb");
-+            exit(EXIT_FAILURE);
++    for (unsigned int c = 0; c < RK3588_CLUSTER_COUNT; c++) {
++        if (!qdev_realize(DEVICE(&s->cluster[c]), NULL, errp)) {
++            return;
 +        }
-+    } else if (!qtest_enabled()) {
-+        error_report("rock-5b: supply a Linux kernel with -kernel");
-+        exit(EXIT_FAILURE);
 +    }
 +
-+    /* Initialize the SoC object. */
-+    object_initialize_child(OBJECT(s), "soc", &s->soc, TYPE_RK3588_SOC);
-+    object_property_set_link(OBJECT(&s->soc), "memory",
-+                             OBJECT(get_system_memory()), &error_abort);
-+    rock5b_connect_serial(s);
-+    qdev_realize(DEVICE(&s->soc), NULL, &error_fatal);
++    for (unsigned int n = 0; n < RK3588_NUM_CPUS; n++) {
++        ARMCPU *cpu = &s->cpu[n];
++        uint64_t mpidr = arm_build_mp_affinity(n, RK3588_MPIDR_AFF0_PER_AFF1);
 +
-+    s->low_ram_size = MIN(ms->ram_size,
-+                          rock5b_memmap[ROCK5B_LOW_RAM].size);
-+    s->high_ram_size = ms->ram_size - s->low_ram_size;
-+    memory_region_init_alias(&s->low_ram, OBJECT(s), "rock-5b.low-ram",
-+                             ms->ram, 0, s->low_ram_size);
-+    memory_region_add_subregion(get_system_memory(),
-+                                rock5b_memmap[ROCK5B_LOW_RAM].base,
-+                                &s->low_ram);
-+    if (s->high_ram_size) {
-+        memory_region_init_alias(&s->high_ram, OBJECT(s),
-+                                 "rock-5b.high-ram", ms->ram,
-+                                 s->low_ram_size, s->high_ram_size);
-+        memory_region_add_subregion(get_system_memory(),
-+                                    rock5b_memmap[ROCK5B_HIGH_RAM].base,
-+                                    &s->high_ram);
++        CPU(cpu)->cpu_index = n;
++        object_property_set_int(OBJECT(cpu), "mp-affinity", mpidr,
++                                &error_abort);
++        object_property_set_int(OBJECT(cpu), "cntfrq", RK3588_CNTFRQ,
++                                &error_abort);
++        object_property_set_link(OBJECT(cpu), "memory",
++                                 OBJECT(s->memory), &error_abort);
++        if (n > 0) {
++            object_property_set_bool(OBJECT(cpu), "start-powered-off", true,
++                                     &error_abort);
++        }
++
++        if (!qdev_realize(DEVICE(cpu), NULL, errp)) {
++            return;
++        }
 +    }
 +
-+    rock5b_direct_boot(s);
++    if (!memory_region_init_ram(&s->sram, OBJECT(s), "rk3588.sram",
++                                MiB, errp)) {
++        return;
++    }
++    memory_region_add_subregion(s->memory, RK3588_SRAM_BASE, &s->sram);
 +}
 +
-+static void rock5b_class_init(ObjectClass *oc, const void *data)
++static void rk3588_soc_instance_init(Object *obj)
 +{
-+    MachineClass *mc = MACHINE_CLASS(oc);
++    RK3588SoCState *s = RK3588_SOC(obj);
++    unsigned int n = 0;
 +
-+    mc->desc = "Radxa ROCK 5B";
-+    mc->init = rock5b_init;
-+    mc->default_ram_size = 2 * GiB;
-+    mc->default_ram_id = "rock-5b.ram";
-+    mc->min_cpus = RK3588_NUM_CPUS;
-+    mc->default_cpus = RK3588_NUM_CPUS;
-+    mc->max_cpus = RK3588_NUM_CPUS;
-+    mc->default_cpu_type = ARM_CPU_TYPE_NAME("cortex-a55");
++    for (unsigned int c = 0; c < RK3588_CLUSTER_COUNT; c++) {
++        g_autofree char *cluster_name = g_strdup_printf("cluster%u", c);
++
++        object_initialize_child(obj, cluster_name, &s->cluster[c],
++                                TYPE_CPU_CLUSTER);
++        qdev_prop_set_uint32(DEVICE(&s->cluster[c]), "cluster-id", c);
++
++        for (unsigned int i = 0; i < rk3588_cpu_clusters[c].num_cpus; i++) {
++            g_autofree char *name = g_strdup_printf("cpu%u", n);
++
++            object_initialize_child(OBJECT(&s->cluster[c]), name,
++                                    &s->cpu[n],
++                                    rk3588_cpu_clusters[c].cpu_type);
++            n++;
++        }
++    }
 +}
 +
-+static const TypeInfo rock5b_typeinfo = {
-+    .name = TYPE_ROCK5B_MACHINE,
-+    .parent = TYPE_MACHINE,
-+    .instance_size = sizeof(Rock5BMachineState),
-+    .class_init = rock5b_class_init,
++static const Property rk3588_soc_properties[] = {
++    DEFINE_PROP_LINK("memory", RK3588SoCState, memory, TYPE_MEMORY_REGION,
++                     MemoryRegion *),
 +};
 +
-+static void rock5b_register_types(void)
++static const VMStateDescription vmstate_rk3588_soc = {
++    .name = TYPE_RK3588_SOC,
++    .unmigratable = true,
++};
++
++static void rk3588_soc_class_init(ObjectClass *oc, const void *data)
 +{
-+    type_register_static(&rock5b_typeinfo);
++    DeviceClass *dc = DEVICE_CLASS(oc);
++
++    dc->realize = rk3588_soc_realize;
++    dc->desc = "Rockchip RK3588";
++    dc->vmsd = &vmstate_rk3588_soc;
++    dc->user_creatable = false;
++    device_class_set_props(dc, rk3588_soc_properties);
 +}
 +
-+type_init(rock5b_register_types)
++static const TypeInfo rk3588_soc_typeinfo = {
++    .name = TYPE_RK3588_SOC,
++    .parent = TYPE_DEVICE,
++    .instance_size = sizeof(RK3588SoCState),
++    .class_init = rk3588_soc_class_init,
++    .instance_init = rk3588_soc_instance_init,
++};
++
++static void rk3588_soc_register_types(void)
++{
++    type_register_static(&rk3588_soc_typeinfo);
++}
++
++type_init(rk3588_soc_register_types)
+diff --git a/include/hw/arm/rk3588.h b/include/hw/arm/rk3588.h
+new file mode 100644
+index 0000000000..450af3d282
+--- /dev/null
++++ b/include/hw/arm/rk3588.h
+@@ -0,0 +1,51 @@
++/*
++ * Rockchip RK3588 SoC
++ *
++ * Copyright (C) 2026 Process Mission
++ *
++ * Authors:
++ *    Chao Liu <chao.liu@processmission.com>
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ *
++ */
++
++#ifndef HW_ARM_RK3588_H
++#define HW_ARM_RK3588_H
++
++#include "qom/object.h"
++#include "target/arm/cpu.h"
++#include "hw/core/qdev.h"
++#include "hw/cpu/cluster.h"
++#include "system/memory.h"
++
++#define TYPE_RK3588_SOC "rockchip.rk3588.soc"
++OBJECT_DECLARE_SIMPLE_TYPE(RK3588SoCState, RK3588_SOC)
++
++#define RK3588_A55_CPUS              (4)
++#define RK3588_A76_CPUS_PER_CLUSTER  (2)
++
++typedef enum RK3588CpuClusterId {
++    RK3588_CLUSTER_A55,
++    RK3588_CLUSTER_A76_0,
++    RK3588_CLUSTER_A76_1,
++    RK3588_CLUSTER_COUNT,
++} RK3588CpuClusterId;
++
++#define RK3588_NUM_CPUS (RK3588_A55_CPUS + \
++    RK3588_A76_CPUS_PER_CLUSTER * (RK3588_CLUSTER_COUNT - 1))
++
++#define RK3588_SRAM_BASE             0xff000000
++
++struct RK3588SoCState {
++    /*< private >*/
++    DeviceState parent_obj;
++
++    /*< public >*/
++    ARMCPU cpu[RK3588_NUM_CPUS];
++    CPUClusterState cluster[RK3588_CLUSTER_COUNT];
++    MemoryRegion *memory;
++    MemoryRegion sram;
++};
++
++#endif /* HW_ARM_RK3588_H */
 -- 
 2.53.0
 

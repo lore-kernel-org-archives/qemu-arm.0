@@ -1,32 +1,32 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52398606A31C
-	for <qemu-arm@archiver.kernel.org>; Sat, 28 Nov 2026 19:46:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B260606A31C
+	for <qemu-arm@archiver.kernel.org>; Sat, 28 Nov 2026 19:46:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=FvRpO5lv
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LLcIn8VD
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xXOKh-00064i-B8; Sat, 28 Nov 2026 14:43:39 -0500
+	id 1xXOKO-0005LP-0U; Sat, 28 Nov 2026 14:43:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKR-0005OX-IT; Sat, 28 Nov 2026 14:43:24 -0500
-Received: from smtp46.tsinghua.edu.cn ([101.6.4.70] helo=tsinghua.edu.cn)
+ id 1xXOKM-0005IJ-I4; Sat, 28 Nov 2026 14:43:18 -0500
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net ([46.101.248.176])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKN-0001GW-1P; Sat, 28 Nov 2026 14:43:23 -0500
+ id 1xXOKJ-00012e-T1; Sat, 28 Nov 2026 14:43:18 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
  Date:Message-ID:In-Reply-To:References:MIME-Version:
- Content-Transfer-Encoding; bh=2SWNT7v3tEDFZOqDDAN47C5J5oQna6laFe
- goAVnZBPg=; b=FvRpO5lvUrx9C81eRPwehH8MgpH9NL+hXyfAZVDNAul/F8HPtv
- Sl6psFhPAGSxOHVFWRqf7H8MwVNVnWZ8VWq/87w4+2I93NltmiYJu70oXHVklu63
- 2GL/oH2pDceREDQ9ZwKGDwcA0KE0S19/biZYPhQfleYU4MdWPxqWgxsK0=
+ Content-Transfer-Encoding; bh=uyB2d7JldGTrGzC0YCKTHJcf0w2QHiOdrC
+ M0jtxiBRA=; b=LLcIn8VDvx3rjg+ExWT3qbA/Gz8e72nHdNTIyJjfsToAftCdTs
+ sNISjwjfKJI+HkyCevO+kmzIDpqgpJboz/+0j9l4QhdB8qDQI9uUI002ZRrT/ziD
+ 1EjvgGhVqMlZJXDK9M7bdIEndpCXW5MnrAh86lDX1kgRyognr9gZ+8Xu4=
 Received: from ubuntu (unknown [183.173.19.62])
- by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S12;
- Sun, 29 Nov 2026 03:43:12 +0800 (CST)
+ by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S5;
+ Sun, 29 Nov 2026 03:43:07 +0800 (CST)
 From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 To: qemu-devel@nongnu.org
 Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
@@ -40,42 +40,43 @@ Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
  Chao Liu <chao.liu@processmission.com>,
  "Michael S. Tsirkin" <mst@redhat.com>, bin.meng@processmission.com,
  tangtao1634@phytium.com.cn
-Subject: [PATCH v2 10/20] hw/arm/rk3588: add the UARTs
-Date: Sun, 29 Nov 2026 03:42:49 +0800
-Message-ID: <0b13151391c30a6a74bdbed1e1a0471d20783028.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+Subject: [PATCH v2 03/20] target/arm: report SMCCC v1.1 support
+Date: Sun, 29 Nov 2026 03:42:42 +0800
+Message-ID: <db45bc71c29a9011781a6e983ad89255d15f9e91.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S12
-X-Coremail-Antispam: 1UD129KBjvJXoWxtFy7ur15tFyfZFy5tr4ktFb_yoWxGw47pr
- 1DCrZ8GrWkGa13A3ySyr43KF43Jan2k34j9a4fKryDJayYqr1ktr12vFWjyFWxWrW7tr45
- JrZFqr4Yqa1UWaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUHv14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
- rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
- kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
- z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
- 4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4U
- JVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64
- xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j
- 6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI
- 8I648v4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_GFv_Wrylc2xSY4AK
- 67AK6rWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67
- AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5MIIY
- rxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14
- v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j
- 6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjTRG6
- wZDUUUU
+X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S5
+X-Coremail-Antispam: 1UD129KBjvJXoWxCr1DCw4DXF47uF47KF48Zwb_yoW5JFWkpF
+ W5Xrn8GryxX343Ga9xArWUZF15Ga9YkFn0yr47t3W8Wws8Jry5CrZ0g3ZakFZ8K39xua9r
+ AF12vr13KFWkXwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnRJUUUHF14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+ rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JrWl82xGYIkIc2
+ x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
+ Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UM2
+ 8EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4U
+ JwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0V
+ AKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr0_Gr1l
+ Ox8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErc
+ IFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVW8ZVWrXwCY02Avz4vE14v_
+ WwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r
+ 1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_WrylIxkGc2Ij
+ 64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr
+ 0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI
+ 42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjTRXcTPDUUUU
 X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
-Received-SPF: pass client-ip=101.6.4.70;
- envelope-from=w-yf22@mails.tsinghua.edu.cn; helo=tsinghua.edu.cn
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+Received-SPF: pass client-ip=46.101.248.176;
+ envelope-from=w-yf22@mails.tsinghua.edu.cn;
+ helo=zg8tndyumtaxlji0oc4xnzya.icoremail.net
+X-Spam_score_int: -26
+X-Spam_score: -2.7
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_PASS=-0.001,
+X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -91,186 +92,75 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Chao Liu <chao.liu@processmission.com>
 
-Instantiate DW8250 UARTs for UART1 through UART9. They start at
-0xfeb40000 with a 64 KiB stride, use GIC SPIs 332 through 340 and run
-from a 24 MHz reference clock. UART0 in the PMU power domain remains an
-unimplemented device.
+Guests use the SMCCC version call to select the conduit for firmware
+services such as SCMI.  QEMU reports PSCI 1.1 but rejects the SMCCC
+version call, so a guest running with the SMC PSCI conduit never
+initializes SMCCC and cannot use SCMI over SMC.
 
-Expose each UART's chardev property on the SoC so that boards can
-connect their serial ports.
+Advertise SMCCC 1.1 through PSCI_FEATURES and the SMCCC version call.
 
 Signed-off-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 ---
- hw/arm/Kconfig          |  1 +
- hw/arm/rk3588.c         | 69 +++++++++++++++++++++++++++++++++++------
- include/hw/arm/rk3588.h |  5 +++
- 3 files changed, 66 insertions(+), 9 deletions(-)
+ target/arm/kvm-consts.h |  5 +++++
+ target/arm/tcg/psci.c   | 15 +++++++++++++++
+ 2 files changed, 20 insertions(+)
 
-diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
-index 73e1154040..b22d0ce4f6 100644
---- a/hw/arm/Kconfig
-+++ b/hw/arm/Kconfig
-@@ -779,4 +779,5 @@ config RK3588
-     bool
-     select ARM_GIC
-     select CPU_CLUSTER
-+    select DW8250
-     select UNIMP
-diff --git a/hw/arm/rk3588.c b/hw/arm/rk3588.c
-index 3682cf275b..3dbd579806 100644
---- a/hw/arm/rk3588.c
-+++ b/hw/arm/rk3588.c
-@@ -32,15 +32,39 @@
+diff --git a/target/arm/kvm-consts.h b/target/arm/kvm-consts.h
+index 9fba3e886d..ab64c91888 100644
+--- a/target/arm/kvm-consts.h
++++ b/target/arm/kvm-consts.h
+@@ -88,6 +88,11 @@ MISMATCH_CHECK(QEMU_PSCI_0_2_FN64_CPU_ON, PSCI_0_2_FN64_CPU_ON);
+ MISMATCH_CHECK(QEMU_PSCI_0_2_FN64_MIGRATE, PSCI_0_2_FN64_MIGRATE);
+ MISMATCH_CHECK(QEMU_PSCI_1_0_FN_PSCI_FEATURES, PSCI_1_0_FN_PSCI_FEATURES);
  
- #define RK3588_GIC_NUM_IRQS          512
- 
-+/* UART1-UART9 are modeled; UART0 in the PMU power domain is unimplemented. */
-+#define RK3588_FIRST_UART            (1)
-+#define RK3588_UART1_SPI             332
-+#define RK3588_UART_CLOCK            24000000
-+#define RK3588_UART_BAUD_BASE        (RK3588_UART_CLOCK / 16)
++/* SMCCC architecture calls. */
++#define QEMU_SMCCC_VERSION_FUNC_ID                0x80000000
++#define QEMU_SMCCC_ARCH_FEATURES_FUNC_ID          0x80000001
++#define QEMU_SMCCC_VERSION_1_1                     QEMU_PSCI_VERSION_1_1
 +
- enum {
-     RK3588_DEV_GIC_DIST,
-     RK3588_DEV_GIC_REDIST,
-+    RK3588_DEV_UART1,
-+    RK3588_DEV_UART2,
-+    RK3588_DEV_UART3,
-+    RK3588_DEV_UART4,
-+    RK3588_DEV_UART5,
-+    RK3588_DEV_UART6,
-+    RK3588_DEV_UART7,
-+    RK3588_DEV_UART8,
-+    RK3588_DEV_UART9,
- };
+ /* PSCI v0.2 return values used by TCG emulation of PSCI */
  
- /* Memory map of the modeled peripherals. */
- static const MemMapEntry rk3588_memmap[] = {
-     [RK3588_DEV_GIC_DIST]   = { 0xfe600000, 0x00010000 },
-     [RK3588_DEV_GIC_REDIST] = { 0xfe680000, 0x00100000 },
-+    [RK3588_DEV_UART1]      = { 0xfeb40000, 0x00010000 },
-+    [RK3588_DEV_UART2]      = { 0xfeb50000, 0x00010000 },
-+    [RK3588_DEV_UART3]      = { 0xfeb60000, 0x00010000 },
-+    [RK3588_DEV_UART4]      = { 0xfeb70000, 0x00010000 },
-+    [RK3588_DEV_UART5]      = { 0xfeb80000, 0x00010000 },
-+    [RK3588_DEV_UART6]      = { 0xfeb90000, 0x00010000 },
-+    [RK3588_DEV_UART7]      = { 0xfeba0000, 0x00010000 },
-+    [RK3588_DEV_UART8]      = { 0xfebb0000, 0x00010000 },
-+    [RK3588_DEV_UART9]      = { 0xfebc0000, 0x00010000 },
- };
- 
- #define RK3588_UNIMPLEMENTED(name, base, size) \
-@@ -85,15 +109,6 @@ static const UnimplementedDeviceConfig rk3588_unimpl_devices[] = {
-     RK3588_UNIMPLEMENTED("timer-ns0", 0xfeae0000, 32 * KiB),
-     RK3588_UNIMPLEMENTED("wdt-ns", 0xfeaf0000, 64 * KiB),
-     RK3588_UNIMPLEMENTED("spi2", 0xfeb20000, 64 * KiB),
--    RK3588_UNIMPLEMENTED("uart1", 0xfeb40000, 64 * KiB),
--    RK3588_UNIMPLEMENTED("uart2", 0xfeb50000, 64 * KiB),
--    RK3588_UNIMPLEMENTED("uart3", 0xfeb60000, 64 * KiB),
--    RK3588_UNIMPLEMENTED("uart4", 0xfeb70000, 64 * KiB),
--    RK3588_UNIMPLEMENTED("uart5", 0xfeb80000, 64 * KiB),
--    RK3588_UNIMPLEMENTED("uart6", 0xfeb90000, 64 * KiB),
--    RK3588_UNIMPLEMENTED("uart7", 0xfeba0000, 64 * KiB),
--    RK3588_UNIMPLEMENTED("uart8", 0xfebb0000, 64 * KiB),
--    RK3588_UNIMPLEMENTED("uart9", 0xfebc0000, 64 * KiB),
-     RK3588_UNIMPLEMENTED("gpio1", 0xfec20000, 64 * KiB),
-     RK3588_UNIMPLEMENTED("gpio2", 0xfec30000, 64 * KiB),
-     RK3588_UNIMPLEMENTED("gpio3", 0xfec40000, 64 * KiB),
-@@ -191,6 +206,28 @@ static bool rk3588_soc_create_gic(RK3588SoCState *s, Error **errp)
-     return true;
- }
- 
-+static bool rk3588_soc_create_uart(RK3588SoCState *s, Error **errp)
-+{
-+    for (unsigned int i = RK3588_FIRST_UART; i < RK3588_NUM_UARTS; i++) {
-+        SysBusDevice *uart = SYS_BUS_DEVICE(&s->uart[i]);
-+        unsigned int n = i - RK3588_FIRST_UART;
-+
-+        qdev_prop_set_uint32(DEVICE(uart), "baudbase", RK3588_UART_BAUD_BASE);
-+        if (!sysbus_realize(uart, errp)) {
-+            return false;
+ /* No Trusted OS migration to worry about when offlining CPUs */
+diff --git a/target/arm/tcg/psci.c b/target/arm/tcg/psci.c
+index d8e01df762..81ca2fbb44 100644
+--- a/target/arm/tcg/psci.c
++++ b/target/arm/tcg/psci.c
+@@ -95,6 +95,20 @@ void arm_handle_psci_call(ARMCPU *cpu)
+     case QEMU_PSCI_0_2_FN_PSCI_VERSION:
+         ret = QEMU_PSCI_VERSION_1_1;
+         break;
++    case QEMU_SMCCC_VERSION_FUNC_ID:
++        ret = QEMU_SMCCC_VERSION_1_1;
++        break;
++    case QEMU_SMCCC_ARCH_FEATURES_FUNC_ID:
++        switch ((uint32_t)param[1]) {
++        case QEMU_SMCCC_VERSION_FUNC_ID:
++        case QEMU_SMCCC_ARCH_FEATURES_FUNC_ID:
++            ret = 0;
++            break;
++        default:
++            ret = QEMU_PSCI_RET_NOT_SUPPORTED;
++            break;
 +        }
-+
-+        memory_region_add_subregion(s->memory,
-+            rk3588_memmap[RK3588_DEV_UART1 + n].base,
-+            sysbus_mmio_get_region(uart, 0));
-+        sysbus_connect_irq(uart, 0,
-+                           qdev_get_gpio_in(DEVICE(&s->gic),
-+                                            RK3588_UART1_SPI + n));
-+    }
-+
-+    return true;
-+}
-+
- static bool rk3588_soc_create_hptimer(RK3588SoCState *s, Error **errp)
- {
-     SysBusDevice *hptimer = SYS_BUS_DEVICE(s->hptimer);
-@@ -245,6 +282,11 @@ static void rk3588_soc_realize(DeviceState *dev, Error **errp)
-         !rk3588_soc_create_hptimer(s, errp)) {
-         return;
-     }
-+
-+    if (!rk3588_soc_create_uart(s, errp)) {
-+        return;
-+    }
-+
-     create_unimplemented_devices(OBJECT(s), s->memory, rk3588_unimpl_devices);
- 
-     if (!memory_region_init_ram(&s->sram, OBJECT(s), "rk3588.sram",
-@@ -278,6 +320,15 @@ static void rk3588_soc_instance_init(Object *obj)
- 
-     object_initialize_child(obj, "gic", &s->gic, TYPE_ARM_GICV3);
- 
-+    for (unsigned int i = RK3588_FIRST_UART; i < RK3588_NUM_UARTS; i++) {
-+        g_autofree char *name = g_strdup_printf("uart%u", i);
-+        g_autofree char *alias = g_strdup_printf("uart%u-chardev", i);
-+
-+        object_initialize_child(obj, name, &s->uart[i], TYPE_DW8250);
-+        object_property_add_alias(obj, alias, OBJECT(&s->uart[i]),
-+                                  "chardev");
-+    }
-+
-     s->hptimer = qdev_new(TYPE_ROCKCHIP_HPTIMER);
-     object_property_add_child(obj, "hptimer", OBJECT(s->hptimer));
-     object_unref(OBJECT(s->hptimer));
-diff --git a/include/hw/arm/rk3588.h b/include/hw/arm/rk3588.h
-index fcb9ef5964..61fa616795 100644
---- a/include/hw/arm/rk3588.h
-+++ b/include/hw/arm/rk3588.h
-@@ -15,6 +15,7 @@
- 
- #include "qom/object.h"
- #include "target/arm/cpu.h"
-+#include "hw/char/dw8250.h"
- #include "hw/core/qdev.h"
- #include "hw/cpu/cluster.h"
- #include "hw/intc/arm_gicv3.h"
-@@ -36,6 +37,9 @@ typedef enum RK3588CpuClusterId {
- #define RK3588_NUM_CPUS (RK3588_A55_CPUS + \
-     RK3588_A76_CPUS_PER_CLUSTER * (RK3588_CLUSTER_COUNT - 1))
- 
-+/* UART1-UART9 are modeled; UART0 in the PMU power domain is unimplemented. */
-+#define RK3588_NUM_UARTS             (10)
-+
- #define RK3588_SRAM_BASE             0xff000000
- #define RK3588_HPTIMER_BASE          0xfd8c8000
- 
-@@ -47,6 +51,7 @@ struct RK3588SoCState {
-     ARMCPU cpu[RK3588_NUM_CPUS];
-     CPUClusterState cluster[RK3588_CLUSTER_COUNT];
-     GICv3State gic;
-+    DW8250State uart[RK3588_NUM_UARTS];
-     MemoryRegion *memory;
-     MemoryRegion sram;
-     DeviceState *hptimer;
++        break;
+     case QEMU_PSCI_0_2_FN_MIGRATE_INFO_TYPE:
+         ret = QEMU_PSCI_0_2_RET_TOS_MIGRATION_NOT_REQUIRED; /* No trusted OS */
+         break;
+@@ -177,6 +191,7 @@ void arm_handle_psci_call(ARMCPU *cpu)
+     case QEMU_PSCI_1_0_FN_PSCI_FEATURES:
+         switch (param[1]) {
+         case QEMU_PSCI_0_2_FN_PSCI_VERSION:
++        case QEMU_SMCCC_VERSION_FUNC_ID:
+         case QEMU_PSCI_0_2_FN_MIGRATE_INFO_TYPE:
+         case QEMU_PSCI_0_2_FN_AFFINITY_INFO:
+         case QEMU_PSCI_0_2_FN64_AFFINITY_INFO:
 -- 
 2.53.0
 

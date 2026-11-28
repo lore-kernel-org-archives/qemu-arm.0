@@ -1,104 +1,84 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88E12606A31C
-	for <qemu-arm@archiver.kernel.org>; Sat, 28 Nov 2026 16:39:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03DBD606A323
+	for <qemu-arm@archiver.kernel.org>; Sat, 28 Nov 2026 19:43:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=KC7SFF4D
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=qTsn49K9
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xXLRC-0001eK-MH; Sat, 28 Nov 2026 11:38:10 -0500
+	id 1xXOKS-0005Op-KI; Sat, 28 Nov 2026 14:43:24 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xXLR1-0001Zs-MV
- for qemu-arm@nongnu.org; Sat, 28 Nov 2026 11:37:59 -0500
-Received: from mail-yw1-x112b.google.com ([2607:f8b0:4864:20::112b])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xXLQy-0002Fb-Bx
- for qemu-arm@nongnu.org; Sat, 28 Nov 2026 11:37:59 -0500
-Received: by mail-yw1-x112b.google.com with SMTP id
- 00721157ae682-8b51389f58cso97578257b3.3
- for <qemu-arm@nongnu.org>; Sat, 28 Nov 2026 08:37:56 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
+ id 1xXOKO-0005LG-0Y; Sat, 28 Nov 2026 14:43:20 -0500
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
+ id 1xXOKJ-0000xZ-Qz; Sat, 28 Nov 2026 14:43:19 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1795883875; x=1796488675; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=Meb7fIYlWwvLLnhadWjh4JtDDK0c6uZgWQakFhNQxgw=;
- b=KC7SFF4DgdfC9MDV+P4GA+oW2QG+/sANT+IkPpu+3vvm+YK1HNYULDyaeIG7pEywGx
- u/G9pVTZo3nhW896wrLiRb9rFayoDBFuWlgT9r8fQfWT1oE9bF20T1EYs4AMYQj/H+7I
- 3IUB0/jWH1eDeAUKwWAfqZp/E0p0MXbSC/WfKqUtrzpi9OnTui90ZVinN/88BmBG34JR
- U6Fhzw5EifbkxNg/HNzs7h7u7Kf9tc5/1bIdJyTba3eRO05v3luRJVC2qNSpIji9VAup
- hSq6iHwIUBjCKtffCZVWktPqCWGx0btpNAf+zi/6k4tGlJhvDQ3aW2q5LSjsLqnY6UnO
- fzxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795883875; x=1796488675;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=Meb7fIYlWwvLLnhadWjh4JtDDK0c6uZgWQakFhNQxgw=;
- b=cWPKq/ewghrZyEm8bBLo4ZPy0s+df05ygqcW+fIv8I1zHQd9tuXiXn7b2UGEKFHLdG
- MU+ScXUx2riLT83npTyIJ6gNXm2PRyVMvEFolz0ZLNw6hM3psZuEDmCeYnoWgH/p6/3I
- GQiIa5VZSj0zpiZvfqSSHf6VzVcg7JRy22diHH0EaTVrjauPikvHiuoePIA2Lt9uAD22
- QHUWtDVQphc1NZFnCxVkLLdwStPMqCTCmJADh3UJXG2/FycGCfxWbKX+ikCpgDngrV2R
- 8e9oyZVHsohCFOAYIxfl/+uB93nAmcwgLl+sR/p+NPH0pooNh8s9b8rjQ2G9n3/ndQk9
- 0DOA==
-X-Forwarded-Encrypted: i=1;
- AL+hErHF/S0s2jGR4x/eMTgskLPLJk23cMKtKfOY9zePx58CGcnc8WCsPaB1R1REJL5NfLZgRXCymN6e2A==@nongnu.org
-X-Gm-Message-State: APuU4Z/wExZSQNHvjt2jKg47bmZkt7qN/wIdA5RlQ+laBKKH3ijGl62I
- wwcm3yeKgjfpMIy0dR1yifHdEBdYBakJkkm4GqL/tDbfgyXqGT0osPBzUzOMl8lHxhA=
-X-Gm-Gg: AZFdTZd3FajkOYolG7GZMbYNwyfKvSwjjHwmLiqoPNgboApxUpw4zQO4VZZoYTS/6TT
- bU7yU+z6ry0Ou2+PpwMxZEY48/AvkyF6xq8+eNdRrlricvYQmHlea/wj3ApMvnDiU4DJRbwvjnc
- KPCfwchmC8jH9TBdVLeygtBjVdemx8XhgPEC6DiGAwQqbIOwMtjMUgYT4uo1VyYOMYlhYHbIjuG
- Ojoc22tj6amj5F7nk8yy9La9/djFqjOalbSMnuhxP11qLjwsRjypAyV99x/4Mzngmm16Os0h5Dn
- w2/4432LfqGrgfLuIUaQU9qU+NExvCUbMWyt6N5Kt1NZje+g7xyL8AqGMW8SiwyPT85BbqeqXPS
- 6dKcVdHUqUt7X5manW6AK+ZqUgpl8iK1xt+vS2K6E56/HBWbocsxwlD1FLyGKWxl1ejd/uvaNlT
- wLa64LmqlWviamWFzLaaHo3EPC+RV7LCuQBlB//lwvJ9nLC+/zuZyfpab215tPRPnVcQCv8mZ30
- mtdoeM3xAdet9BCnec3iM4UFf5PmHsqHxAtaj6/mvZR/AAROZtgq+M8PJ3jjqvf2rXnTsig0SuW
- Vo1qLWGUc3hv4R8hIQ5u8qQqKqQgemspulA7hiWpmm8VRA5+KtdfUqBT1FNE9LJ+fFKSILjWlZv
- Ohmli0/29
-X-Received: by 2002:a05:690c:445:b0:8b5:9d75:1855 with SMTP id
- 00721157ae682-8b59d751d05mr10123987b3.28.1795883875242; 
- Sat, 28 Nov 2026 08:37:55 -0800 (PST)
-Received: from [192.168.2.129] ([2600:1700:220:59e0:5675:77c5:ae62:545e])
- by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b5201ba5c1sm108442047b3.3.2026.11.28.08.37.54
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 28 Nov 2026 08:37:54 -0800 (PST)
-From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Date: Sat, 28 Nov 2026 10:37:38 -0600
-Subject: [PATCH v3 1/2] test/qtest/aspeed_smc-test: Send write enable
- before each page program command
+ d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+ Date:Message-ID:In-Reply-To:References:MIME-Version:
+ Content-Transfer-Encoding; bh=VukgmGQGZr4MvrSxWB/IM+Ifrl2HHulFsU
+ elCg6qpXo=; b=qTsn49K9CTVS4T7V0uDNUwTmst8hWu/DEZiVz4OXVKl7KbdyKF
+ G227vjm5wzf0h4quWX5UMb35X7HqHRBK5nvWfglbWmzKi4JUL2UzdR+gvqxKzRyS
+ eEEGvv5tgnJCfqlGKApFhgOEuG3LvQOIdx9ScQ/OMIIiB/tw6SsbDQFr8=
+Received: from ubuntu (unknown [183.173.19.62])
+ by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S3;
+ Sun, 29 Nov 2026 03:43:06 +0800 (CST)
+From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
+To: qemu-devel@nongnu.org
+Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
+ qemu-block@nongnu.org, kvm@vger.kernel.org,
+ Peter Maydell <peter.maydell@linaro.org>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Paolo Bonzini <pbonzini@redhat.com>,
+ Alistair Francis <alistair@alistair23.me>, Kevin Wolf <kwolf@redhat.com>,
+ Hanna Reitz <hreitz@redhat.com>, Kuan-Wei Chiu <visitorckw@gmail.com>,
+ =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
+ Chao Liu <chao.liu@processmission.com>,
+ "Michael S. Tsirkin" <mst@redhat.com>, bin.meng@processmission.com,
+ tangtao1634@phytium.com.cn
+Subject: [PATCH v2 01/20] hw/char/dw8250: implement the UART status register
+Date: Sun, 29 Nov 2026 03:42:40 +0800
+Message-ID: <e5b4867a457e5e2adaf17ea82781b13fce5d3489.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261128-m25p80_write_enable_fix-v3-1-3868feabf9a8@oss.tenstorrent.com>
-References: <20261128-m25p80_write_enable_fix-v3-0-3868feabf9a8@oss.tenstorrent.com>
-In-Reply-To: <20261128-m25p80_write_enable_fix-v3-0-3868feabf9a8@oss.tenstorrent.com>
-To: qemu-devel@nongnu.org
-Cc: =?utf-8?q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>, 
- Peter Maydell <peter.maydell@linaro.org>, 
- Jamin Lin <jamin_lin@aspeedtech.com>, Kane Chen <kane_chen@aspeedtech.com>, 
- Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>, 
- Paolo Bonzini <pbonzini@redhat.com>, qemu-arm@nongnu.org, 
- Alistair Francis <alistair@alistair23.me>, Kevin Wolf <kwolf@redhat.com>, 
- Hanna Reitz <hreitz@redhat.com>, qemu-block@nongnu.org, 
- Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, 
- qemu-stable@nongnu.org, Alistair Francis <alistair.francis@wdc.com>
-X-Mailer: b4 0.15.1
-Received-SPF: pass client-ip=2607:f8b0:4864:20::112b;
- envelope-from=asrinivasan@tenstorrent.com; helo=mail-yw1-x112b.google.com
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S3
+X-Coremail-Antispam: 1UD129KBjvJXoW3Jw4kWrykKrW8Zw1rJF1DKFg_yoW7Aw4rpr
+ 4YkFZ5tF4vyF43W34fta43t3yfX3yxGr1jkr43WFZYqFWUCw4rtry3ZF4aqryDZrs5tr45
+ Xr1DJw129a4qqr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnRJUUUdFb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+ 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+ 8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
+ 64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcV
+ CY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280
+ aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20x
+ vEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj
+ 6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7
+ I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v2
+ 6r4a6rW5MxkIecxEwVAFwVWrMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r
+ 4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF
+ 67AKxVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2I
+ x0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2
+ z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnU
+ UI43ZEXa7xRXzVjUUUUUU==
+X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
+Received-SPF: pass client-ip=162.243.164.118;
+ envelope-from=w-yf22@mails.tsinghua.edu.cn;
+ helo=zg8tmtyylji0my4xnjqumte4.icoremail.net
+X-Spam_score_int: -26
+X-Spam_score: -2.7
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -110,85 +90,163 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The M25P80 specification [1] dictates that a write enable (WREN) must
-be sent before a page program (PP), and that the write enable latch
-(WEL) is reset at some point before the PP command has finished.
+From: Chao Liu <chao.liu@processmission.com>
 
-The current tests that make use of page program send WREN only once at
-the beginning, before issuing multiple PP commands. The m25p80
-implementation in QEMU doesn't deassert WEL at the end of each PP
-operation (so this isn't an issue currently), but real hardware would
-unset WEL at the end of the first PP command the second PP command would
-fail. Update the tests to send WREN before each PP command.
+The Rock 5B machine runs a vendor U-Boot and Linux that read the UART
+status register to check the transmitter and FIFO state. Implement the
+register.
 
-The current m25p80 model does not reset the WEL at the end of each PP
-command. This is a bug, and a subsequent commit will fix this.
-
-[1] https://www.alldatasheet.com/datasheet-pdf/download/22807/STMICROELECTRONICS/M25P80.html
-
-Fixes: 3e62a32ddb89 ("test/qtest: Introduce a new aspeed-smc-utils.c to place common testcases")
-Cc: qemu-stable@nongnu.org
-Acked-by: Alistair Francis <alistair.francis@wdc.com>
-Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Signed-off-by: Chao Liu <chao.liu@processmission.com>
+Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 ---
- tests/qtest/aspeed-smc-utils.c | 24 ++++++++++++++++++------
- 1 file changed, 18 insertions(+), 6 deletions(-)
+ hw/char/dw8250.c         | 35 +++++++++++++++++++++++++++++++++++
+ hw/char/serial.c         | 21 ---------------------
+ include/hw/char/serial.h | 25 +++++++++++++++++++++++++
+ 3 files changed, 60 insertions(+), 21 deletions(-)
 
-diff --git a/tests/qtest/aspeed-smc-utils.c b/tests/qtest/aspeed-smc-utils.c
-index 146332240d..d83fe92153 100644
---- a/tests/qtest/aspeed-smc-utils.c
-+++ b/tests/qtest/aspeed-smc-utils.c
-@@ -221,9 +221,17 @@ typedef void (*read_page_mem_fn)(const AspeedSMCTestData *data,
- static void write_page_mem(const AspeedSMCTestData *data, uint32_t addr,
-                            uint32_t write_value)
- {
--    spi_ctrl_setmode(data, CTRL_WRITEMODE, PP);
--
-+    /*
-+     * Direct mode (AHB) writes deassert CS after each PP,
-+     * which clears WEL. Re-send WREN before each PP
-+     */
-     for (int i = 0; i < FLASH_PAGE_SIZE / 4; i++) {
-+        spi_ctrl_start_user(data);
-+        flash_writeb(data, 0, WREN);
-+        spi_ctrl_stop_user(data);
-+
-+        spi_ctrl_setmode(data, CTRL_WRITEMODE, PP);
-+
-         flash_writel(data, addr + i * 4, write_value);
-     }
- }
-@@ -465,13 +473,17 @@ void aspeed_smc_test_write_page_mem(const void *data)
-     spi_conf(test_data, 1 << (CONF_ENABLE_W0 + test_data->cs));
-     spi_ctrl_start_user(test_data);
-     flash_writeb(test_data, 0, EN_4BYTE_ADDR);
--    flash_writeb(test_data, 0, WREN);
-     spi_ctrl_stop_user(test_data);
+diff --git a/hw/char/dw8250.c b/hw/char/dw8250.c
+index 50baeae62c..80ace7f7a7 100644
+--- a/hw/char/dw8250.c
++++ b/hw/char/dw8250.c
+@@ -6,6 +6,7 @@
+  */
  
--    /* move out USER mode to use direct writes to the AHB bus */
--    spi_ctrl_setmode(test_data, CTRL_WRITEMODE, PP);
+ #include "qemu/osdep.h"
++#include "qemu/bitops.h"
+ #include "qemu/log.h"
+ #include "qapi/error.h"
+ #include "hw/char/dw8250.h"
+@@ -14,20 +15,54 @@
+ 
+ #define DW_UART_REGION_SIZE 0x100
+ 
++#define DW_UART_USR   (0x7C >> 2) /* UART Status Register */
+ #define DW_UART_RE_EN (0xB4 >> 2) /* Receiver Output Enable Register */
+ #define DW_UART_DLF   (0xC0 >> 2) /* Divisor Latch Fraction Register */
+ #define DW_UART_CPR   (0xF4 >> 2) /* Component Parameter Register */
+ #define DW_UART_UCV   (0xF8 >> 2) /* UART Component Version */
+ #define DW_UART_CTR   (0xFC >> 2) /* Component Type Register */
+ 
++/* UART Status Register bits */
++#define DW_UART_USR_BUSY BIT(0) /* UART busy */
++#define DW_UART_USR_TFNF BIT(1) /* Transmit FIFO not full */
++#define DW_UART_USR_TFE  BIT(2) /* Transmit FIFO empty */
++#define DW_UART_USR_RFNE BIT(3) /* Receive FIFO not empty */
++#define DW_UART_USR_RFF  BIT(4) /* Receive FIFO full */
++
+ #define DW_UART_UCV_VALUE 0x3332332A /* "323*" -> v3.23a */
+ #define DW_UART_CTR_VALUE 0x44570110 /* "DW" */
+ 
+ static uint64_t dw8250_ext_read(void *opaque, hwaddr addr, unsigned int size)
+ {
+     DW8250State *s = opaque;
++    SerialState *serial = &s->serial_mm.serial;
+ 
+     switch (addr >> s->regshift) {
++    case DW_UART_USR: {
++        bool fifo_enabled = serial->fcr & UART_FCR_FE;
++        bool thr_empty = serial->lsr & UART_LSR_THRE;
++        bool tx_idle = serial->lsr & UART_LSR_TEMT;
++        bool rx_ready = serial->lsr & UART_LSR_DR;
++        bool tx_empty;
++        bool tx_full;
++        bool rx_full;
++
++        if (fifo_enabled) {
++            tx_empty = fifo8_is_empty(&serial->xmit_fifo);
++            tx_full = fifo8_is_full(&serial->xmit_fifo);
++            rx_full = fifo8_is_full(&serial->recv_fifo);
++        } else {
++            tx_empty = thr_empty;
++            tx_full = !thr_empty;
++            rx_full = rx_ready;
++        }
++
++        return (!tx_idle ? DW_UART_USR_BUSY : 0) |
++               (!tx_full ? DW_UART_USR_TFNF : 0) |
++               (tx_empty ? DW_UART_USR_TFE : 0) |
++               (rx_ready ? DW_UART_USR_RFNE : 0) |
++               (rx_full ? DW_UART_USR_RFF : 0);
++    }
+     case DW_UART_UCV:
+         return DW_UART_UCV_VALUE;
+     case DW_UART_CPR:
+diff --git a/hw/char/serial.c b/hw/char/serial.c
+index fefd2cf9fc..0a9821945c 100644
+--- a/hw/char/serial.c
++++ b/hw/char/serial.c
+@@ -84,27 +84,6 @@
+ #define UART_MSR_DCTS       0x01    /* Delta CTS */
+ #define UART_MSR_ANY_DELTA  0x0F    /* Any of the delta bits! */
+ 
+-#define UART_LSR_TEMT       0x40    /* Transmitter empty */
+-#define UART_LSR_THRE       0x20    /* Transmit-hold-register empty */
+-#define UART_LSR_BI         0x10    /* Break interrupt indicator */
+-#define UART_LSR_FE         0x08    /* Frame error indicator */
+-#define UART_LSR_PE         0x04    /* Parity error indicator */
+-#define UART_LSR_OE         0x02    /* Overrun error indicator */
+-#define UART_LSR_DR         0x01    /* Receiver data ready */
+-#define UART_LSR_INT_ANY    0x1E    /* Any of the lsr-interrupt-triggering status bits */
 -
-     for (i = 0; i < FLASH_PAGE_SIZE / 4; i++) {
-+        /* Send WREN before each PP as WEL is cleared */
-+        spi_ctrl_start_user(test_data);
-+        flash_writeb(test_data, 0, WREN);
-+        spi_ctrl_stop_user(test_data);
+-/* Interrupt trigger levels. The byte-counts are for 16550A - in newer UARTs the byte-count for each ITL is higher. */
+-
+-#define UART_FCR_ITL_1      0x00 /* 1 byte ITL */
+-#define UART_FCR_ITL_2      0x40 /* 4 bytes ITL */
+-#define UART_FCR_ITL_3      0x80 /* 8 bytes ITL */
+-#define UART_FCR_ITL_4      0xC0 /* 14 bytes ITL */
+-
+-#define UART_FCR_DMS        0x08    /* DMA Mode Select */
+-#define UART_FCR_XFR        0x04    /* XMIT Fifo Reset */
+-#define UART_FCR_RFR        0x02    /* RCVR Fifo Reset */
+-#define UART_FCR_FE         0x01    /* FIFO Enable */
+-
+ #define MAX_XMIT_RETRY      4
+ 
+ static void serial_receive1(void *opaque, const uint8_t *buf, int size);
+diff --git a/include/hw/char/serial.h b/include/hw/char/serial.h
+index ea82ffac47..6bb6dad980 100644
+--- a/include/hw/char/serial.h
++++ b/include/hw/char/serial.h
+@@ -34,6 +34,31 @@
+ 
+ #define UART_FIFO_LENGTH    16      /* 16550A Fifo Length */
+ 
++#define UART_LSR_TEMT       0x40    /* Transmitter empty */
++#define UART_LSR_THRE       0x20    /* Transmit-hold-register empty */
++#define UART_LSR_BI         0x10    /* Break interrupt indicator */
++#define UART_LSR_FE         0x08    /* Frame error indicator */
++#define UART_LSR_PE         0x04    /* Parity error indicator */
++#define UART_LSR_OE         0x02    /* Overrun error indicator */
++#define UART_LSR_DR         0x01    /* Receiver data ready */
++/* Any of the lsr-interrupt-triggering status bits */
++#define UART_LSR_INT_ANY    0x1E
 +
-+        /* Switch to direct mode to execute PP */
-+        spi_ctrl_setmode(test_data, CTRL_WRITEMODE, PP);
++/*
++ * Interrupt trigger levels. The byte-counts are for 16550A - in newer UARTs
++ * the byte-count for each ITL is higher.
++ */
 +
-         flash_writel(test_data, my_page_addr + i * 4,
-                make_be32(my_page_addr + i * 4));
-     }
-
++#define UART_FCR_ITL_1      0x00 /* 1 byte ITL */
++#define UART_FCR_ITL_2      0x40 /* 4 bytes ITL */
++#define UART_FCR_ITL_3      0x80 /* 8 bytes ITL */
++#define UART_FCR_ITL_4      0xC0 /* 14 bytes ITL */
++
++#define UART_FCR_DMS        0x08    /* DMA Mode Select */
++#define UART_FCR_XFR        0x04    /* XMIT Fifo Reset */
++#define UART_FCR_RFR        0x02    /* RCVR Fifo Reset */
++#define UART_FCR_FE         0x01    /* FIFO Enable */
++
+ struct SerialState {
+     DeviceState parent;
+ 
 -- 
-2.43.0
+2.53.0
 
 

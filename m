@@ -1,83 +1,97 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DB70606A31C
-	for <qemu-arm@archiver.kernel.org>; Sat, 28 Nov 2026 19:48:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C02606A31C
+	for <qemu-arm@archiver.kernel.org>; Sun, 29 Nov 2026 01:03:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=f6rSnBdh
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tQjnlS8k
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xXOOZ-0005jQ-3j; Sat, 28 Nov 2026 14:47:39 -0500
+	id 1xXTKX-0004Xx-38; Sat, 28 Nov 2026 20:03:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOOW-0005fb-OH; Sat, 28 Nov 2026 14:47:36 -0500
-Received: from smtp46.tsinghua.edu.cn ([101.6.4.70] helo=tsinghua.edu.cn)
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOOT-00031N-BO; Sat, 28 Nov 2026 14:47:36 -0500
+ (Exim 4.90_1) (envelope-from <ralerrdirsardx@gmail.com>)
+ id 1xXR3c-0000oN-0Y
+ for qemu-arm@nongnu.org; Sat, 28 Nov 2026 17:38:12 -0500
+Received: from mail-ej1-x629.google.com ([2a00:1450:4864:20::629])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <ralerrdirsardx@gmail.com>)
+ id 1xXR3a-0000qx-00
+ for qemu-arm@nongnu.org; Sat, 28 Nov 2026 17:38:11 -0500
+Received: by mail-ej1-x629.google.com with SMTP id
+ a640c23a62f3a-c5118deebcfso1380005066b.1
+ for <qemu-arm@nongnu.org>; Sat, 28 Nov 2026 14:38:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
- Date:Message-ID:In-Reply-To:References:MIME-Version:
- Content-Transfer-Encoding; bh=vebmJNPowZVtw1g2FtSrGPfu/e2H82/KAr
- RnB82s9pk=; b=f6rSnBdhHwlZsutuu3jZsXuaUhfVRgubTAgLkV5isHFZh8TOsV
- 8NR91hcTgR1XtLfdpQHsUn5NvloCHyk/UXejIkmi76p7vq90se3JeYWFgjRpG/fF
- qlgXxyAHGQNLMFcqdaVHAIrmS2NWI/vbWaiV1cYIPbn9vAsndMvZ6p0pQ=
-Received: from ubuntu (unknown [183.173.19.62])
- by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S21;
- Sun, 29 Nov 2026 03:43:18 +0800 (CST)
-From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
+ d=gmail.com; s=20260707; t=1795905487; x=1796510287; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=573weiyl1f9e6lLf77mly0WBESZq53mRWviZvrQ2tLg=;
+ b=tQjnlS8kqGxNtKqa3r9A4DtDbacdLZv0kjm5xOFXHJyZmZqT59kDP9NP8qvuDabsDY
+ OGTJlqsYxuibMxEW88QFOLTNJZgEgDLadu7O78KxS97umthJ6M5c8gSPyThnYHn7Fzsv
+ wV4MSOPEQdUUazbh7oqy365Wk78/VY8X/xe6lm124HlIWb1bTm89FnGg68sl3jVXH7jf
+ 3aiyh3EyhqRYtfaHtVC5Q9TYyGZzEzdgcRScHm55xAxdNrZtjO2k/tj89D5GV3p5HD2z
+ gaAu4CU2JhokpLL4Emzuc2bx/F82LLhKKSojkZXbuI/g5QTx7D/m5q4U7NidOEjdQz1I
+ I4nQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1795905487; x=1796510287;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=573weiyl1f9e6lLf77mly0WBESZq53mRWviZvrQ2tLg=;
+ b=oxvVWSsLlk7MepZB/SWHoH0Ei0IH7bVmMsaobyvN3taS8B6QxS534qDgyQTWZkCmp0
+ WfxejpkeMofVd5BPsLOnN3Pk1O4UBZ5idOO2FJLSH3jccu7TX+T10wo2mu5RALkAlNKC
+ DY79JGc1lK5WX7xrcU7F3AyQMJBV/YXQaMR/3bOXAFO+puGVXVU+IlMMsfHp0PAe/0Tz
+ V+N3B7n+rzVf/gjrXG5+5jVCHwU5wWilPMe7UyUQ5XUSGJCxsEm4PHppt8KywY1zRYRc
+ 4Q3DAjVeIoX0m6zU6LXK/htNM/7xpgD044PxnOMjd7fs2XntXc7zDcGaM0h3YeJbsGah
+ TEWQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGgiJ7QkYwQuxznZhBPCMHPSVUtfZV9y9uD9EDQkCMQERYyN+MyRcaYpesEPOhSH6AbrNeMVRwpug==@nongnu.org
+X-Gm-Message-State: APuU4Z+Tfld7asz5a3LpCxocOrsMe7FfUjPtiNRoBze8SLzEDobW1pxa
+ Fpo5kW/YsoGQFUEJdcLu+MuYzKRmsxDSXhd/KShDMFDY8AwnYnotwfUk
+X-Gm-Gg: AZFdTZfpJs2RtzLLb2Fhzyu4fS2Aa1K1n8ZzwRTxbbwlB5F/MP69OXcVgBTLM/c4L1P
+ VSsLhiv+1pgacHYjuj2gcg4nCBvmN2jbokzxbiwnY4E3KICWcXp4xe98UjAash/SEC1KVR4UQ3J
+ gNy8oHXsf4kRvJCmTeyuh20AXoCJXaWx/wjWUmGb7X6xGZz2F9nrJUAwWuh4HsP5/yPuVzCRbyE
+ 8w+lxfMaJZRnIDE6f9GqnWjy9LUt0QfgWkdunfjBOe8IRhyuzzZzo3fQ03Z8fk+XMDn+1BcmTXy
+ OJXkIgD50DVMRziuN3p58GJVAyDZAwKFz4px8zau29g67+JgdtBssBelLJ4N1h9GPnD2XMZO7kv
+ mHKKTC0c+AJpUW8ja90qfea+oH1e9/tYe0YNtJbgBHvD5A4sR6cnHRKhvnBa+TmyrGOkUN6VXo8
+ vD99JTQPDBdmOckTkp6zFgXOoRvdhY6RatSXa6dG0nbjBRpqITK8+0VvVo1qmLYSNXv8YesabiQ
+ v3lTSwx/Fr+sQZzLAK78hPxItFCt+U2OB97P5ud6y+Txa4DJTcPB4tx0NhBPkDM3jZNOuJkOGLp
+ 6uHu3QyKFNv+IBSKKLoJ7XwpCyPvoidlDOqNhYwqnyMVDOnbyCgasu1pbWAQbRlSUNf9J7YLpTf
+ KRLmHsQZeThbOXJT8
+X-Received: by 2002:a17:906:dc91:b0:c40:231:6ea1 with SMTP id
+ a640c23a62f3a-c513ac48cd7mr2169873366b.43.1795905487379; 
+ Sat, 28 Nov 2026 14:38:07 -0800 (PST)
+Received: from qblck ([163.245.50.18]) by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c513b01e242sm973537666b.82.2026.11.28.14.38.05
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 28 Nov 2026 14:38:06 -0800 (PST)
+From: Artemii Mashanov <ralerrdirsardx@gmail.com>
 To: qemu-devel@nongnu.org
-Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
- qemu-block@nongnu.org, kvm@vger.kernel.org,
- Peter Maydell <peter.maydell@linaro.org>,
+Cc: Artemii Mashanov <ralerrdirsardx@gmail.com>,
+ Laurent Vivier <laurent@vivier.eu>, Helge Deller <deller@gmx.de>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Paolo Bonzini <pbonzini@redhat.com>,
- Alistair Francis <alistair@alistair23.me>, Kevin Wolf <kwolf@redhat.com>,
- Hanna Reitz <hreitz@redhat.com>, Kuan-Wei Chiu <visitorckw@gmail.com>,
- =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
- Chao Liu <chao.liu@processmission.com>,
- "Michael S. Tsirkin" <mst@redhat.com>, bin.meng@processmission.com,
- tangtao1634@phytium.com.cn
-Subject: [PATCH v2 19/20] tests/functional: add ROCK 5B boot tests
-Date: Sun, 29 Nov 2026 03:42:58 +0800
-Message-ID: <8cd4501fe456862b5d1a00fa8f41aeff67412811.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
-References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+ Peter Maydell <peter.maydell@linaro.org>,
+ =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
+ qemu-arm@nongnu.org
+Subject: [PATCH] linux-user: retry ignored ELF load hints for PIE executables
+Date: Sun, 29 Nov 2026 01:37:49 +0300
+Message-ID: <20261128223749.347734-1-ralerrdirsardx@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S21
-X-Coremail-Antispam: 1UD129KBjvJXoWxKw1rCw4UKr48CFy5tw1xGrg_yoWxXr4rpw
- 4UCr1UKr4xGF18Jr1IkFs7uF4rAw4vkFW7Jr42grZa9wnxJF1Igry5Kr10ka43Xr9Yvasa
- kasYqr4xKFWUCaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUHq14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
- rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
- kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
- z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
- 4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26F4U
- JVW0owAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFc
- xC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr0_
- Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2
- IErcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVW8ZVWrXwCY02Avz4vE
- 14v_WwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14
- v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_WrylIxkG
- c2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI
- 0_Gr1j6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_
- Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x0pR0_M
- -UUUUU=
-X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
-Received-SPF: pass client-ip=101.6.4.70;
- envelope-from=w-yf22@mails.tsinghua.edu.cn; helo=tsinghua.edu.cn
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+Received-SPF: pass client-ip=2a00:1450:4864:20::629;
+ envelope-from=ralerrdirsardx@gmail.com; helo=mail-ej1-x629.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_PASS=-0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Sat, 28 Nov 2026 20:03:43 -0500
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -88,185 +102,156 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chao Liu <chao.liu@processmission.com>
+On x86_64 hosts that cannot map the preferred AArch64 ET_DYN base,
+mmap() may place the main image near qemu's host mappings, causing
+subsequent brk growth to fail.
 
-Add tests for both boot methods, direct Linux booting and firmware
-booting, and check that the boot flow works for each of them.
+Retry with lower page-aligned hints for main ET_DYN images without
+reserved guest address space. Add an AArch64 static pie regression
+for heap growth, memory access and restoration of the original break.
+Allow individual TCG tests to select static PIE linking.
 
-Signed-off-by: Chao Liu <chao.liu@processmission.com>
-Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4645
+Signed-off-by: Artemii Mashanov <ralerrdirsardx@gmail.com>
 ---
- MAINTAINERS                              |   1 +
- tests/functional/aarch64/meson.build     |   2 +
- tests/functional/aarch64/test_rock_5b.py | 118 +++++++++++++++++++++++
- 3 files changed, 121 insertions(+)
- create mode 100755 tests/functional/aarch64/test_rock_5b.py
+ linux-user/elfload.c                | 24 +++++++++++++++++-------
+ tests/tcg/aarch64/meson.build       |  1 +
+ tests/tcg/meson.build               |  6 ++++--
+ tests/tcg/multiarch/linux/brk-pie.c | 28 ++++++++++++++++++++++++++++
+ 4 files changed, 50 insertions(+), 9 deletions(-)
+ create mode 100644 tests/tcg/multiarch/linux/brk-pie.c
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index e5360538ec..c0b8723c1d 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -1074,6 +1074,7 @@ F: hw/timer/rockchip-hptimer.c
- F: include/hw/arm/rk3588.h
- F: include/hw/misc/rk3588-scmci.h
- F: include/hw/timer/rockchip-hptimer.h
-+F: tests/functional/aarch64/test_rock_5b.py
+diff --git a/linux-user/elfload.c b/linux-user/elfload.c
+index c188fa0..f45326a 100644
+--- a/linux-user/elfload.c
++++ b/linux-user/elfload.c
+@@ -934,7 +934,7 @@ static void load_elf_image(const char *image_name, const ImageSource *src,
+ {
+     g_autofree struct elf_phdr *phdr = NULL;
+     PGBRange range = { -1, 0 };
+-    abi_ulong load_addr, load_bias, error, align;
++    abi_ulong load_addr, load_bias, error, align, mmap_hint;
+     size_t reserve_size, align_size;
+     int i, prot_exec;
+     Error *err = NULL;
+@@ -1073,12 +1073,22 @@ static void load_elf_image(const char *image_name, const ImageSource *src,
+         align_size += align - 1;
+     }
  
- SABRELITE / i.MX6
- M: Peter Maydell <peter.maydell@linaro.org>
-diff --git a/tests/functional/aarch64/meson.build b/tests/functional/aarch64/meson.build
-index f0881bed16..d6b79314e6 100644
---- a/tests/functional/aarch64/meson.build
-+++ b/tests/functional/aarch64/meson.build
-@@ -11,6 +11,7 @@ test_aarch64_timeouts = {
-   'reverse_debug' : 180,
-   'rme_virt' : 1200,
-   'rme_sbsaref' : 1200,
-+  'rock_5b' : 180,
-   'sbsaref_alpine' : 1200,
-   'sbsaref_freebsd' : 720,
-   'smmu' : 720,
-@@ -45,6 +46,7 @@ tests_aarch64_system_thorough = [
-   'reverse_debug',
-   'rme_virt',
-   'rme_sbsaref',
-+  'rock_5b',
-   'sbsaref',
-   'sbsaref_alpine',
-   'sbsaref_freebsd',
-diff --git a/tests/functional/aarch64/test_rock_5b.py b/tests/functional/aarch64/test_rock_5b.py
-new file mode 100755
-index 0000000000..5789cfb2c2
+-    load_addr = target_mmap(load_addr, align_size, PROT_NONE,
+-                            MAP_PRIVATE | MAP_ANON | MAP_NORESERVE |
+-                            (ehdr->e_type == ET_EXEC ? MAP_FIXED_NOREPLACE : 0),
+-                            -1, 0);
+-    if (load_addr == -1) {
+-        goto exit_mmap;
++    mmap_hint = load_addr;
++    for (;;) {
++        load_addr = target_mmap(mmap_hint, align_size, PROT_NONE,
++                                MAP_PRIVATE | MAP_ANON | MAP_NORESERVE |
++                                (ehdr->e_type == ET_EXEC
++                                 ? MAP_FIXED_NOREPLACE : 0),
++                                -1, 0);
++        if (load_addr == -1) {
++            goto exit_mmap;
++        }
++        if (ehdr->e_type != ET_DYN || pinterp_name == NULL || reserved_va ||
++            load_addr == mmap_hint || mmap_hint == 0) {
++            break;
++        }
++        target_munmap(load_addr, align_size);
++        mmap_hint = (mmap_hint / 2) & TARGET_PAGE_MASK;
+     }
+ 
+     if (align_size != reserve_size) {
+diff --git a/tests/tcg/aarch64/meson.build b/tests/tcg/aarch64/meson.build
+index 2033356..14e9d78 100644
+--- a/tests/tcg/aarch64/meson.build
++++ b/tests/tcg/aarch64/meson.build
+@@ -8,6 +8,7 @@ tests += tcg_tests['multiarch-linux-user']['tests']
+ # Base architecture tests
+ tests += {
+   '../arm/fcvt.c': {'cflags': '-lm', 'expected_output': 'fcvt.ref'},
++  '../multiarch/linux/brk-pie.c': {'static_pie': true},
+   'pcalign-a64.c': {},
+   'lse2-fault.c': {},
+   'test-2248.c': {},
+diff --git a/tests/tcg/meson.build b/tests/tcg/meson.build
+index 01c0aaf..9c9698e 100644
+--- a/tests/tcg/meson.build
++++ b/tests/tcg/meson.build
+@@ -35,6 +35,7 @@ tcg_tests = {}
+ #           'exe_name': ['provide an alternative binary name'],
+ #           'test_name': ['provide an alternative test name'],
+ #           'cflags': ['additional cflags to compile test', ...],
++#           'static_pie': false,
+ #           'depends': [meson_dependency, ...],
+ #           'cc_feat': 'feature name, must be present in cc_feat_cflags',
+ #           'qemu_args': ['qemu command line flags', ...],
+@@ -325,7 +326,7 @@ foreach target, plan: tcg_tests
+       foreach key, _ : setup
+         allowed = ['exe_name', 'env_var', 'expected_output', 'cc_feat', 'cflags',
+                    'depends', 'gdb_feat', 'gdb_test', 'plugin_test', 'protocol',
+-                   'qemu_args', 'test_name', 'wrapper']
++                   'qemu_args', 'static_pie', 'test_name', 'wrapper']
+         if key not in allowed
+           error('unknown tcg setup entry \'' + key + '\' for test ' + src +
+                 ' (possible: [' + ', '.join(allowed) + '])')
+@@ -438,10 +439,11 @@ foreach target, plan: tcg_tests
+ 
+       # build executable if needed
+       if exe_name not in built_tests
++        link_flag = setup.get('static_pie', false) ? '-static-pie' : '-static'
+         exe = custom_target(exe_name + '.test',
+                             input: file,
+                             command: [cc, '@INPUT@',
+-                                      '-o', '@OUTPUT@', '-static',
++                                      '-o', '@OUTPUT@', link_flag,
+                                       '-MMD', '-MF', '@DEPFILE@',
+                                       '-Wall', '-Werror',
+                                       '-O0', '-g', '-fno-strict-aliasing',
+diff --git a/tests/tcg/multiarch/linux/brk-pie.c b/tests/tcg/multiarch/linux/brk-pie.c
+new file mode 100644
+index 0000000..a3736ad
 --- /dev/null
-+++ b/tests/functional/aarch64/test_rock_5b.py
-@@ -0,0 +1,118 @@
-+# Functional test for ROCK 5B SPL, U-Boot and direct Linux boot
-+#
-+# Copyright (C) 2026 Process Mission
-+# SPDX-License-Identifier: GPL-2.0-or-later
++++ b/tests/tcg/multiarch/linux/brk-pie.c
+@@ -0,0 +1,28 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
 +
-+from qemu_test import Asset, QemuSystemTest, skipIfMissingCommands
-+from qemu_test import exec_command, exec_command_and_wait_for_pattern
-+from qemu_test import wait_for_console_pattern
++#define _DEFAULT_SOURCE
++#include <assert.h>
++#include <unistd.h>
 +
++int main(void)
++{
++    enum { SIZE = 64 * 1024 };
++    void *initial = sbrk(0);
++    /* Keep heap accesses observable to the compiler. */
++    volatile unsigned char *heap = initial;
 +
-+class Rock5BMachine(QemuSystemTest):
++    assert(initial != (void *)-1);
++    assert(sbrk(SIZE) == initial);
++    assert(sbrk(0) == (char *)initial + SIZE);
 +
-+    ASSET_IMAGE = Asset(
-+        ('https://github.com/processmission/qemu-machine-images/releases/'
-+         'download/v1.2.0/aarch64-rock-5b-v1.2.0.tar.zst'),
-+        'bbec789f25a5e87adb1aeabf58294551d2a26bbf076e0041935f307a9492ce6f')
++    for (unsigned int i = 0; i < SIZE; i++) {
++        heap[i] = i;
++    }
++    for (unsigned int i = 0; i < SIZE; i++) {
++        assert(heap[i] == (unsigned char)i);
++    }
 +
-+    UBOOT_PATTERNS = ('U-Boot SPL 2025.01',
-+                      'Trying to boot from SPI',
-+                      'U-Boot 2025.01',
-+                      'SF: Detected xt25f128',
-+                      'SF: 12582912 bytes @ 0x400000 Read: OK',
-+                      'Starting kernel')
-+    LINUX_PATTERNS = ('Booting Linux on physical CPU',)
-+    LINUX_APPEND = ('console=ttyS2,1500000n8 '
-+                    'earlycon=uart8250,mmio32,0xfeb50000 '
-+                    'rdinit=/init')
-+
-+    def _extract_images(self) -> None:
-+        self.require_accelerator('tcg')
-+        self.set_machine('rock-5b')
-+        archive = self.uncompress(self.ASSET_IMAGE, target='images.tar',
-+                                  format='zstd')
-+        self.archive_extract(archive, format='tar')
-+
-+    def _boot_and_login(self, patterns: tuple[str, ...]) -> None:
-+        for pattern in patterns + ('rock5b login:',):
-+            wait_for_console_pattern(self, pattern, 'Kernel panic')
-+        exec_command_and_wait_for_pattern(self, 'root', '# ')
-+
-+    def _check_guest(self, command: str) -> None:
-+        # Split the marker so an echoed command cannot satisfy the check.
-+        exec_command_and_wait_for_pattern(
-+            self,
-+            command + " && printf '\\nROCK5B_%s\\n' OK"
-+                      " || printf '\\nROCK5B_%s\\n' FAIL",
-+            'ROCK5B_OK', 'ROCK5B_FAIL')
-+        wait_for_console_pattern(self, '# ')
-+
-+    def _check_board(self) -> None:
-+        self._check_guest('test "$(uname -m)" = aarch64')
-+        self._check_guest('test "$(grep -c ^processor /proc/cpuinfo)" -eq 8')
-+        self._check_guest('test -c /dev/ttyS2 && '
-+                          'test -d /sys/devices/system/cpu/cpu7')
-+        self._check_guest(
-+            'test "$(tr -d \'\\000\' < /proc/device-tree/model)" '
-+            '= \'Radxa ROCK 5B\'')
-+        self._check_guest(
-+            "tr '\\000' '\\n' < /proc/device-tree/compatible | "
-+            "grep -qx 'radxa,rock-5b'")
-+        self._check_guest(
-+            "printf 'rock5b-boot\\n' > /root/boot-check && "
-+            'test "$(cat /root/boot-check)" = rock5b-boot')
-+
-+    def _reboot_and_poweroff(self, patterns: tuple[str, ...]) -> None:
-+        exec_command(self, 'reboot -f')
-+        self._boot_and_login(patterns)
-+        self._check_guest('test "$(grep -c ^processor /proc/cpuinfo)" -eq 8')
-+        self._check_guest('test ! -e /root/boot-check')
-+
-+        exec_command_and_wait_for_pattern(self, 'poweroff -f',
-+                                          'reboot: Power down')
-+        self.vm.wait()
-+        self.assertEqual(self.vm.exitcode(), 0)
-+
-+    @skipIfMissingCommands('zstd')
-+    def test_flash_boot(self) -> None:
-+        self._extract_images()
-+        firmware = self.scratch_file('images', 'u-boot-spl.bin')
-+        flash = self.scratch_file('images', 'spi-nor.img')
-+
-+        self.vm.set_console()
-+        self.vm.add_args('-accel', 'tcg', '-m', '2G', '-smp', '8',
-+                         '-bios', firmware,
-+                         '-drive', f'if=mtd,index=0,file={flash},'
-+                                   'format=raw,snapshot=on')
-+        self.vm.launch()
-+        self._boot_and_login(self.UBOOT_PATTERNS)
-+        self._check_board()
-+        self._reboot_and_poweroff(self.UBOOT_PATTERNS)
-+
-+    @skipIfMissingCommands('zstd')
-+    def test_direct_boot(self) -> None:
-+        self._extract_images()
-+
-+        self.vm.set_console()
-+        # 5 GiB of RAM continues above the peripheral hole at 0x100000000.
-+        self.vm.add_args('-accel', 'tcg', '-m', '5G', '-smp', '8',
-+                         '-kernel', self.scratch_file('images', 'Image'),
-+                         '-initrd',
-+                         self.scratch_file('images', 'rootfs.cpio.gz'),
-+                         '-dtb',
-+                         self.scratch_file('images', 'rk3588-rock-5b.dtb'),
-+                         '-append', self.LINUX_APPEND)
-+        self.vm.launch()
-+        self._boot_and_login(self.LINUX_PATTERNS)
-+        self._check_board()
-+        self._check_guest('grep -q rdinit=/init /proc/cmdline')
-+        self._check_guest('test -d /proc/device-tree/memory@100000000')
-+        # Low RAM ends at 0xf0000000, which is 3932160 KiB.
-+        self._check_guest(
-+            'test "$(awk \'/^MemTotal/ {print $2}\' /proc/meminfo)" '
-+            '-gt 3932160')
-+        self._reboot_and_poweroff(self.LINUX_PATTERNS)
-+
-+
-+if __name__ == '__main__':
-+    QemuSystemTest.main()
++    assert(sbrk(-SIZE) == (char *)initial + SIZE);
++    assert(sbrk(0) == initial);
++    return 0;
++}
 -- 
-2.53.0
+2.56.0
 
 

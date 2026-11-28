@@ -1,64 +1,104 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D80C606A31C
-	for <qemu-arm@archiver.kernel.org>; Sat, 28 Nov 2026 13:43:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 240EF606A31C
+	for <qemu-arm@archiver.kernel.org>; Sat, 28 Nov 2026 16:38:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nifty.com header.i=@nifty.com header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=OSrFQYrp
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=ftZapUPA
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xXIhs-0004Sm-8S; Sat, 28 Nov 2026 08:43:14 -0500
+	id 1xXLRE-0001f2-4w; Sat, 28 Nov 2026 11:38:12 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <yoshinori.sato@nifty.com>)
- id 1xXIh9-00049P-69; Sat, 28 Nov 2026 08:42:31 -0500
-Received: from mta-snd-w10.mail.nifty.com ([106.153.227.42])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <yoshinori.sato@nifty.com>)
- id 1xXIh5-0007lR-UQ; Sat, 28 Nov 2026 08:42:26 -0500
-Received: from sakura.ysato.name by mta-snd-w10.mail.nifty.com with ESMTP
- id <20261128134205868.SXNG.44671.sakura.ysato.name@nifty.com>;
- Sat, 28 Nov 2026 22:42:05 +0900
-Received: from SIOS1075.ysato.ml (ZM005235.ppp.dion.ne.jp [222.8.5.235])
- by sakura.ysato.name (Postfix) with ESMTPSA id 1BED51C023F;
- Sat, 28 Nov 2026 22:42:05 +0900 (JST)
-Date: Sat, 28 Nov 2026 22:42:02 +0900
-Message-ID: <877bhx8445.wl-yoshinori.sato@nifty.com>
-From: yoshinori.sato@nifty.com
-To: Philippe =?ISO-8859-1?Q?Mathieu-Daud=E9?= <philmd@oss.qualcomm.com>
-Cc: qemu-devel@nongnu.org, Richard Henderson <richard.henderson@linaro.org>,
- qemu-riscv@nongnu.org, qemu-s390x@nongnu.org, qemu-arm@nongnu.org,
- qemu-ppc@nongnu.org, Anton Johansson <anjo@rev.ng>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Subject: Re: [PATCH 18/24] target/rx: Use 64-bit TB flags
-In-Reply-To: <20261126233604.67722-19-philmd@oss.qualcomm.com>
-References: <20261126233604.67722-1-philmd@oss.qualcomm.com>
- <20261126233604.67722-19-philmd@oss.qualcomm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?ISO-8859-4?Q?Goj=F2?=) APEL-LB/10.8 EasyPG/1.0.0
- Emacs/30.1 (x86_64-pc-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+ (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
+ id 1xXLR4-0001b2-97
+ for qemu-arm@nongnu.org; Sat, 28 Nov 2026 11:38:02 -0500
+Received: from mail-yw1-x1130.google.com ([2607:f8b0:4864:20::1130])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
+ id 1xXLQz-0002Fs-9s
+ for qemu-arm@nongnu.org; Sat, 28 Nov 2026 11:38:01 -0500
+Received: by mail-yw1-x1130.google.com with SMTP id
+ 00721157ae682-8b4f4095a7aso79426517b3.0
+ for <qemu-arm@nongnu.org>; Sat, 28 Nov 2026 08:37:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=tenstorrent.com; s=google; t=1795883876; x=1796488676; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=zjDSjVSaQv5onZy9G9AdiSofPPT37pH5ZbfoqbnGSeA=;
+ b=ftZapUPAQNuKEgMBAyKhZoBTkxGupyd/3mGR1oMbIdrVDToxrLMEZuxwOVTxmGKoMJ
+ Fz6c8zGaXwNpID8lGgykn8IhSen73fHt2s96yVpiD0CExEMPNKrX8pWNg6YNAcxKg9gR
+ MS2+hiTHpcAScpIDbiL1jUX0N6kEIAXZQiIpcvHfCkZrVJmVxKFoGrLYFBRtbTW+1iQp
+ zK15kXr2mcHtoKUW8sdnZiVZCEhzTUaQ1lxxUZ+tzP0QyewJKwG5FWG1QT3mmlBR9NCw
+ Q8gEFHa+NoqOIgo7v2KMNAanuGunHqqvqgKKRnePJIJPjx6AcJ4AH3EmSBfOuB97On8Z
+ sDtA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1795883876; x=1796488676;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=zjDSjVSaQv5onZy9G9AdiSofPPT37pH5ZbfoqbnGSeA=;
+ b=LitX6/J3ypvEDGEgqdG/HNvWvfbGpSzvDeHV/ynK1tzEBumI8DdF+JswtR7Sbrd6Ig
+ 0UHxfKG/KFWjSvKWPsqoHSi210cJRO99/b+awqskmEjN6uaqA267UC2PdOZfVT5GeAeg
+ rmWOkzEF8UL8ghE06FP3yWNMkD3OmmQnw4pUPkfEbTfGdp/XA7MajOdWGD8cO43+EEfe
+ ID+bLgjZfOcxfn+CWR4GOLzoFBe+nVOlJHLBUtEbcMG3fHpX1tMY2axsvufjIceHv5LT
+ uU+BsU1r9c/4gF0DzxOTSgAngUyfAhSXwa6JoH3+HqURFBybuEVQP8zZkap7HWZetbzf
+ yzfQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErH0XxvORd4XvvAEKjWU8xdrp463d8bwALpOzXpVg7MDT3iuKZvA9brU1ZghvYrEhpoNw1lsS27u9w==@nongnu.org
+X-Gm-Message-State: APuU4Z86L9jMcQZvQgLQhTJgXTM8JvZvTVvlQduRLrMlwU0HkNMfccej
+ zsxG7WXd8TFKObyfBBZJRKfmbo2riyWopM01zsnraxqTpj0Qvj1irh+FK0gbplI8ieQ=
+X-Gm-Gg: AZFdTZdWHX+ko00ZdHk32dFbSJf7LMUi8dRWCosYyU7VwawPKBt/Y4MxAMc0BaZlxsU
+ C/N9aYwKX5snwJuKMYLThBXhZb7hvrQJCYopIDFU2c0lKsvtqgpxLf07miRL9aHSJrdcVMXcNlo
+ fMfRJNabqIUggXwEchNvJADrbNEA7nG5CKpBeiyjw+miyqCfhYABXtspch7Vzupv3t6ryOVCvJw
+ JJ2qmilO7jnD+aXA8f1utkvhsNOYEAUjKB93vGXHC+F3kY/mM6bfI2yQu8b/glaIS0cLT9Xrx2/
+ c5PDfBJOv36c9EG53kkAYJSiqAprZBgPn3WyaCGresRC/n4tAb0O0CQw4lGfCKMOo3QuYbrkFIH
+ TQl6xRkz6SfNNic1QOJfVHusfZ6lVyXxryzZchLkG4xW96uxFdBu7lTBDnLfQSeuc67L0iHDe/Q
+ rlocLxXRx1FGEnkuO052g/aezOk9HshyXGqiD7vQPaBPxrCwRyYLJKEyI4aN918IYJMWRcJ+9Nh
+ iOyNFk0BVq/mqKDlwo6OLVUM/fOk+5sruQQKJChfWuHs1E9ko821g54buG6vMr6yXT8hT/e8all
+ Vn9QD2sK+ePY2VxfuVJkqhwvVT0TtKWi9tVwBDwhGW7USjTw/AcE/yBFTJNV4i3vbxO92VMMzTi
+ GxN1HZbOp
+X-Received: by 2002:a05:690c:a83:b0:8b0:d785:b850 with SMTP id
+ 00721157ae682-8b5204ce4eamr140234567b3.29.1795883876210; 
+ Sat, 28 Nov 2026 08:37:56 -0800 (PST)
+Received: from [192.168.2.129] ([2600:1700:220:59e0:5675:77c5:ae62:545e])
+ by smtp.gmail.com with ESMTPSA id
+ 00721157ae682-8b5201ba5c1sm108442047b3.3.2026.11.28.08.37.55
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 28 Nov 2026 08:37:55 -0800 (PST)
+From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Date: Sat, 28 Nov 2026 10:37:39 -0600
+Subject: [PATCH v3 2/2] m25p80: Clear write_enable after page program and
+ flash erase operation
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nifty.com;
- s=default-1th84yt82rvi; t=1795873325; 
- bh=2QxJ8EOd0yW7UfhD5Z+id61adViZFEFAT4R6yTW9Vnw=;
- h=Date:From:To:Cc:Subject:In-Reply-To;
- b=OSrFQYrpHWqYg7yv6VsoGrQWOdu4AWEqAORToPXClXhUAkNk+406lvIyQZfltozUuqbFrDnP
- V6tp2TzZ1Phl3NGD/XHuTcaYDZ2hG3K4+GOis481EPY8V5BMYoe4Wpn4Ir6IsgbOS/y7wPhuOv
- uN8OzX3+5yPqsW91pcpV5q7s+RYZxPpZpRcyC39jsvPCbQKRsbI9rZq5et1esNOKVi6q/lbPxV
- Hdz6vona8WtdgEsPu5VbrlWbWI8RaO0SnryzzUWxvpSpKVsDnBV3Bo44SM5THmzWgLkO3YakoW
- VNwmJGRX/7bYVhBmLNMTi5Qa5Tc4YQjb9HeKHg1pNE4fIOnQ==
-Received-SPF: pass client-ip=106.153.227.42;
- envelope-from=yoshinori.sato@nifty.com; helo=mta-snd-w10.mail.nifty.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261128-m25p80_write_enable_fix-v3-2-3868feabf9a8@oss.tenstorrent.com>
+References: <20261128-m25p80_write_enable_fix-v3-0-3868feabf9a8@oss.tenstorrent.com>
+In-Reply-To: <20261128-m25p80_write_enable_fix-v3-0-3868feabf9a8@oss.tenstorrent.com>
+To: qemu-devel@nongnu.org
+Cc: =?utf-8?q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>, 
+ Peter Maydell <peter.maydell@linaro.org>, 
+ Jamin Lin <jamin_lin@aspeedtech.com>, Kane Chen <kane_chen@aspeedtech.com>, 
+ Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, qemu-arm@nongnu.org, 
+ Alistair Francis <alistair@alistair23.me>, Kevin Wolf <kwolf@redhat.com>, 
+ Hanna Reitz <hreitz@redhat.com>, qemu-block@nongnu.org, 
+ Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, 
+ qemu-stable@nongnu.org, Alistair Francis <alistair.francis@wdc.com>
+X-Mailer: b4 0.15.1
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1130;
+ envelope-from=asrinivasan@tenstorrent.com; helo=mail-yw1-x1130.google.com
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -70,124 +110,60 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 27 Nov 2026 08:35:56 +0900,
-Philippe Mathieu-Daud=E9 wrote:
->=20
-> TranslationBlock::flags and TCGTBCPUState::flags are now
-> 64-bit, use matching types for the values derived from them.
->=20
-> Signed-off-by: Philippe Mathieu-Daud=E9 <philmd@oss.qualcomm.com>
-> ---
->  target/rx/cpu.c       |  6 +++---
->  target/rx/translate.c | 16 ++++++++--------
->  2 files changed, 11 insertions(+), 11 deletions(-)
->=20
-> diff --git a/target/rx/cpu.c b/target/rx/cpu.c
-> index c35a98f7cefa..dba253bda9b1 100644
-> --- a/target/rx/cpu.c
-> +++ b/target/rx/cpu.c
-> @@ -47,10 +47,10 @@ static vaddr rx_cpu_get_pc(CPUState *cs)
->  static TCGTBCPUState rx_get_tb_cpu_state(CPUState *cs)
->  {
->      CPURXState *env =3D cpu_env(cs);
-> -    uint32_t flags =3D 0;
-> +    uint64_t flags =3D 0;
-> =20
-> -    flags =3D FIELD_DP32(flags, PSW, PM, env->psw_pm);
-> -    flags =3D FIELD_DP32(flags, PSW, U, env->psw_u);
-> +    flags =3D FIELD_DP64(flags, PSW, PM, env->psw_pm);
-> +    flags =3D FIELD_DP64(flags, PSW, U, env->psw_u);
-> =20
->      return (TCGTBCPUState){ .pc =3D env->pc, .flags =3D flags };
->  }
-> diff --git a/target/rx/translate.c b/target/rx/translate.c
-> index 1bacc7adf929..69547c83cc05 100644
-> --- a/target/rx/translate.c
-> +++ b/target/rx/translate.c
-> @@ -36,7 +36,7 @@ typedef struct DisasContext {
->      DisasContextBase base;
->      CPURXState *env;
->      uint32_t pc;
-> -    uint32_t tb_flags;
-> +    uint64_t tb_flags;
->  } DisasContext;
-> =20
->  typedef struct DisasCompare {
-> @@ -243,7 +243,7 @@ static TCGv_i32 rx_load_source(DisasContext *ctx, TCG=
-v_i32 mem,
->  /* Processor mode check */
->  static int is_privileged(DisasContext *ctx, int is_exception)
->  {
-> -    if (FIELD_EX32(ctx->tb_flags, PSW, PM)) {
-> +    if (FIELD_EX64(ctx->tb_flags, PSW, PM)) {
->          if (is_exception) {
->              gen_helper_raise_privilege_violation(tcg_env);
->          }
-> @@ -332,7 +332,7 @@ static void move_from_cr(DisasContext *ctx, TCGv_i32 =
-ret, int cr, uint32_t pc)
->          tcg_gen_movi_i32(ret, pc);
->          break;
->      case 2:     /* USP */
-> -        if (FIELD_EX32(ctx->tb_flags, PSW, U)) {
-> +        if (FIELD_EX64(ctx->tb_flags, PSW, U)) {
->              tcg_gen_mov_i32(ret, cpu_sp);
->          } else {
->              tcg_gen_mov_i32(ret, cpu_usp);
-> @@ -348,7 +348,7 @@ static void move_from_cr(DisasContext *ctx, TCGv_i32 =
-ret, int cr, uint32_t pc)
->          tcg_gen_mov_i32(ret, cpu_bpc);
->          break;
->      case 10:    /* ISP */
-> -        if (FIELD_EX32(ctx->tb_flags, PSW, U)) {
-> +        if (FIELD_EX64(ctx->tb_flags, PSW, U)) {
->              tcg_gen_mov_i32(ret, cpu_isp);
->          } else {
->              tcg_gen_mov_i32(ret, cpu_sp);
-> @@ -386,7 +386,7 @@ static void move_to_cr(DisasContext *ctx, TCGv_i32 va=
-l, int cr)
->          break;
->      /* case 1: to PC not supported */
->      case 2:     /* USP */
-> -        if (FIELD_EX32(ctx->tb_flags, PSW, U)) {
-> +        if (FIELD_EX64(ctx->tb_flags, PSW, U)) {
->              tcg_gen_mov_i32(cpu_sp, val);
->          } else {
->              tcg_gen_mov_i32(cpu_usp, val);
-> @@ -402,7 +402,7 @@ static void move_to_cr(DisasContext *ctx, TCGv_i32 va=
-l, int cr)
->          tcg_gen_mov_i32(cpu_bpc, val);
->          break;
->      case 10:    /* ISP */
-> -        if (FIELD_EX32(ctx->tb_flags, PSW, U)) {
-> +        if (FIELD_EX64(ctx->tb_flags, PSW, U)) {
->              tcg_gen_mov_i32(cpu_isp, val);
->          } else {
->              tcg_gen_mov_i32(cpu_sp, val);
-> @@ -2080,8 +2080,8 @@ static void clrsetpsw(DisasContext *ctx, int cb, in=
-t val)
->              ctx->base.is_jmp =3D DISAS_UPDATE;
->              break;
->          case PSW_U:
-> -            if (FIELD_EX32(ctx->tb_flags, PSW, U) !=3D val) {
-> -                ctx->tb_flags =3D FIELD_DP32(ctx->tb_flags, PSW, U, val);
-> +            if (FIELD_EX64(ctx->tb_flags, PSW, U) !=3D val) {
-> +                ctx->tb_flags =3D FIELD_DP64(ctx->tb_flags, PSW, U, val);
->                  tcg_gen_movi_i32(cpu_psw_u, val);
->                  tcg_gen_mov_i32(val ? cpu_isp : cpu_usp, cpu_sp);
->                  tcg_gen_mov_i32(cpu_sp, val ? cpu_usp : cpu_isp);
-> --=20
-> 2.55.0
->=20
+NOR flash drivers in EDK2[1] and its forks[2] poll for write enable
+(WEL) to be deasserted at the end of a SPI operation to indicate that
+the operation has been completed. The m25p80 spec[3] indicates that real
+hardware would desassert WEL at the end of page program and erase
+operations.
 
-Reviewed-by: Yoshinori Sato <yoshinori.sato@nifty.com>
+The m25p80 model does not deassert WEL at the end of these operations.
+Update the model to do so to match hardware behaviour.
 
---=20
-Yosinori Sato
+[1] https://github.com/tianocore/edk2/blob/3c890c11dfdb5908dcbc84f977dddc6c6d43789f/MdeModulePkg/Bus/Spi/SpiNorFlashJedecSfdp/SpiNorFlash.c#L987
+[2] https://github.com/spacemit-com/edk2-platforms/blob/0b8b7182d8a20a771b97a487d0e6f4ab89fb3492/Silicon/Spacemit/Drivers/Spi/SpiNorFlashDxe/SpiNorFlashDxe.c#L532
+[3] https://www.alldatasheet.com/datasheet-pdf/download/22807/STMICROELECTRONICS/M25P80.html
+
+Fixes: 82a2499011a7 ("m25p80: Initial implementation of SPI flash device")
+Cc: qemu-stable@nongnu.org
+Acked-by: Alistair Francis <alistair.francis@wdc.com>
+Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+---
+ hw/block/m25p80.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/hw/block/m25p80.c b/hw/block/m25p80.c
+index 545e0b5728..cedfec67a2 100644
+--- a/hw/block/m25p80.c
++++ b/hw/block/m25p80.c
+@@ -650,6 +650,8 @@ static void flash_erase(Flash *s, int offset, FlashCMD cmd)
+     }
+     memset(s->storage + offset, 0xff, len);
+     flash_sync_area(s, offset, len);
++
++    s->write_enable = false;
+ }
+ 
+ static inline void flash_sync_dirty(Flash *s, int64_t newpage)
+@@ -1599,6 +1601,10 @@ static int m25p80_cs(SSIPeripheral *ss, bool select)
+         if (s->state == STATE_COLLECTING_VAR_LEN_DATA) {
+             complete_collecting_data(s);
+         }
++        /* Deassert WEL at the end of a non-AAI page program */
++        if (s->state == STATE_PAGE_PROGRAM && !s->aai_enable) {
++            s->write_enable = false;
++        }
+         s->len = 0;
+         s->pos = 0;
+         s->state = STATE_IDLE;
+
+-- 
+2.43.0
+
 

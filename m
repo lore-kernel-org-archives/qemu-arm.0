@@ -1,104 +1,103 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA8C606A31C
-	for <qemu-arm@archiver.kernel.org>; Sat, 28 Nov 2026 06:27:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBD2D606A31C
+	for <qemu-arm@archiver.kernel.org>; Sat, 28 Nov 2026 13:18:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wMal4bYy
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ou11SPBR
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xXBuC-0004W3-2A; Sat, 28 Nov 2026 01:27:28 -0500
+	id 1xXIJF-0002IN-CK; Sat, 28 Nov 2026 08:17:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <haseebashraf091@gmail.com>)
- id 1xXBuA-0004TV-Hx
- for qemu-arm@nongnu.org; Sat, 28 Nov 2026 01:27:27 -0500
-Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
+ (Exim 4.90_1) (envelope-from <visitorckw@gmail.com>)
+ id 1xXIJD-0002Gy-5H
+ for qemu-arm@nongnu.org; Sat, 28 Nov 2026 08:17:43 -0500
+Received: from mail-pj1-x1036.google.com ([2607:f8b0:4864:20::1036])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <haseebashraf091@gmail.com>)
- id 1xXBu9-0001tY-2q
- for qemu-arm@nongnu.org; Sat, 28 Nov 2026 01:27:26 -0500
-Received: by mail-wm1-x332.google.com with SMTP id
- 5b1f17b1804b1-4bba5e17cbeso32703125e9.1
- for <qemu-arm@nongnu.org>; Fri, 27 Nov 2026 22:27:24 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <visitorckw@gmail.com>)
+ id 1xXIJA-0006JU-Ol
+ for qemu-arm@nongnu.org; Sat, 28 Nov 2026 08:17:42 -0500
+Received: by mail-pj1-x1036.google.com with SMTP id
+ 98e67ed59e1d1-3b51a9606e8so1644142a91.3
+ for <qemu-arm@nongnu.org>; Sat, 28 Nov 2026 05:17:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795847243; x=1796452043; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=wcZBeuMIMZGh5V5Nkisgmrflj3EBBSr6rcajrufM/Cw=;
- b=wMal4bYyhw9L2rLHaTHSiHHr0Pq4jmtpj4dSgaaYAhBbUdl9TX3bJnr2oWAsyNKyMk
- cUN7K/Zt+6PfOMtgbJs39d0/E4T/XuogKSUg1veQ+9fAGTc7apm9B90RnXLJtv0wqd2j
- Babx+dnn+5SfVFXBKkeZ+5QCiCUKtvm4YgkxhMwnEPiWCf9Uk8wOxq0djFftE9iQh5J3
- Jx8ealg7bksFb48T5zDPwCwOPlWZYdra9seNEmNUg++zZvBJgxhv/GsqMIGan3R6qU9d
- 4dJoiS+zXueXSAnXNYYkKdkZ+E78O5X96BegHN62JVQV12jKQGOAJQ957PbBK/cWwPk0
- pZzQ==
+ d=gmail.com; s=20260707; t=1795871859; x=1796476659; darn=nongnu.org;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=S0GFwwrmJhga3R7OxlWrI+x6aHk28V7QKxhtZCFO+7g=;
+ b=Ou11SPBR8ohi8mKhpMlR2OYjiCtDvv45NMOqLrW8yFdeSTWdKt9pQ7Xw0G92mgBTtE
+ R27BJhb+5h99wuGQxpd6AzvdcipY+4DceRc97S98weLap3fXOTuSdgMNSSEFE4wbQM2F
+ e8bgF7b0kAx4xALut8hcS/+WbrY0qh6UV87VUu2cYOQYP2QTvR6iwrWKWvfvBavTArGj
+ na3yT0OnSPsK3H3ZhZRMRydKXBtX6GHHCRtK4yOMC7moIoJpqjp4nCc7QPXbXW780fe3
+ 7bxIcHLYPIbjXYejYfeFD1CgYk2r3YNQd9FDoOq/bieAVlwVSIKmubE19DRvcjzTQyi4
+ AmJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795847243; x=1796452043;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=wcZBeuMIMZGh5V5Nkisgmrflj3EBBSr6rcajrufM/Cw=;
- b=mI01BUo/HDI/0zD01NxlZ4KNqCoXnhbaFDXzxzNd2vTOGoFSY5TWdJNYTBHoBn/0Hw
- voAUy11JigpAy1w19JzrGFEPK6a9rES53EK5zQrnktelRrnBszpTUi34nciaIqL2c/Xe
- qsuIt6jnZm2e4gedrw9YapVrY4noP4f0sSrfsyscmEY6qaNSTBI+4gnEx3b1JNeKqAhr
- DBoUI7vSdQWNtJifAjMA6okt2rGXlnbbgRhQpyWNvptC8F5ob4VSjwQoTK5x/3P8KjfN
- NlvAFMRsvbGDknDOrcXi2wIJikHNIR1JvmCTAYjzMehe5tIPRIGfMVCqC/oJQCCEbCKp
- nhvw==
+ d=1e100.net; s=20260707; t=1795871859; x=1796476659;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=S0GFwwrmJhga3R7OxlWrI+x6aHk28V7QKxhtZCFO+7g=;
+ b=uOfhITOrLjtYI7A+CKE5ao4cbL1RCDN5++FU1pn4sufUZK3tYGHoxkIj4oMgNXfG8c
+ mbzLT+c9b2jdTZTWJWkH38qXM7uCBDC+l5QmB7VUASnApmrn2zzw8CvThd2b5ZAoRaUd
+ 6F57cFS4BaJa4KFh7uiUO2GCWq7mhtz0nRjisgbnsOMhFF/ow1PsuyjHSZ/G7O+aBMte
+ HCJUC4CJ1Wz0TVzTzK49YNYivDZsAc0mjdVsP+tu3CmVSKAeIRKQLs/R+SI9qI/gU4sn
+ AeCDnVPn3fnX3vQCKor6+tewdZDZk6m3YwP/oCDKjMhpX28QUABObmCzuXpHJEmmcku4
+ 0fnw==
 X-Forwarded-Encrypted: i=1;
- AL+hErG/GfizzgwDeoAJMVQgCFJHAYqghXRqpdyEBm/gS1WTXHclMdSLouCCId5v67m9DARKRhV1H3Rhww==@nongnu.org
-X-Gm-Message-State: APuU4Z/GBoacQl8VlWUTtRKIM3f1KwZbM0hBQGxDkfiQRZec0TRJ/LuV
- WqKOi27FyHZxjyl3lBnVp1EpwM6eBXC0S8yTjcuXqG7j0nW+aSdE7S24
-X-Gm-Gg: AZFdTZc8SfbJOisDq0+YlozbRIO53NP/U6hf/o0EKJjFAXHPjwK8pdWKEI3FsL3oZlK
- MVwoplByrRGh+D9kyQ5ShNeoTT3FeXNaDwG1v6rJ2lz/0GYXhI0erMmsGTLxuXK+h5VKoIZyUoi
- FBhvo0g5P3O3EyGmxK8HcR8FfZUNh+pY9oGlGKnGBOKUxB1hzySm3G7+nODkzjBnU88OsmOZz8k
- aFop012pkhOaQyKEvol5K3vS9nKxc3HLrR7nb1DoA4r417PGClrwPgRORSX753PxQsT6CBUqI48
- GIpnbNLc6kbPMt8fvgiDK0GbH9M3G5WY2C/3botsnbhcxrK1e87sBxGL5swF9pLRjA8fcEdj69T
- /2gbt6Q7k1cYBtputqhUxcczZlRKN2KQfJne9BHKuC/QEHxNUj/L8vwb+C+1mHYdOaMlHMSDw+G
- BF4gHWE5EkM8ZTKmFCAwAzrhLR4NBQCCoio3g/gTAYxcB4BAq05SvJFwCVv4rO150pP9TRqqU/m
- HStyIWvuoVWZDr0N+aR06I8aKuos7/80K7QCSyV6l8C8AfKGay6SmkzzdEZgrD1YV8QvGS1AJr2
- fAr7QgJO+a1qsjNUMnKRq2EDMkDHLF5tVPdajlEMEJ9GmBcEgei1f0ySc3aWS/6D8OeC/DLuLlS
- QKCnrc4pXfpG9BmkXegfAnzaE
-X-Received: by 2002:a05:600c:1d8c:b0:4a1:c5eb:b445 with SMTP id
- 5b1f17b1804b1-4bb88820436mr553100495e9.35.1795847242750; 
- Fri, 27 Nov 2026 22:27:22 -0800 (PST)
-Received: from PKL-HASEEBA-LT.. ([39.36.25.192])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb884a15absm685756885e9.9.2026.11.27.22.27.18
+ AL+hErFQWDqPFiUYN3eD27jRVdOQUzBwkSx3OKO1cle/qiVJY6AAkflPGKV/LAO3a9oX2HnO4OyQAkWT9A==@nongnu.org
+X-Gm-Message-State: APuU4Z+/DFHo8/OAzzzTUccfcK4OAM3QuH7Y2DmD8DuI9Sxmu46bEI9S
+ x49IyvWeUGprKfZbm0P6N1Sdt7pzvpDMv+/KVx/DAatULxamp7wYQwjg
+X-Gm-Gg: AZFdTZf7swzUh3Pn/QMo+Ne3wMVV2cV/7t4bfjiAYf67jIZIVEEb0LmNP8l2SlxwQf5
+ V5EvrFGa3z+t4aPz8Gu8dj5eqUPAi1NVde/0iTGY/oYybconcwsdlxB9LZB8t/qoswtPOvr7qQa
+ W2eiyzVsxl8GWki9yYVtW5iqzwGp6MJiiiWs5cCU2zFOhpkLmJt17x3g/8qS1GqWhRN+1EsIcS8
+ JpaAhDACHRHEFZ4JlYR0WIV5bJu2s0QlNb1KadxAMvolFL2NHA+mH2m/oILmzCQ30WTvuk6oX/v
+ SENSQrjepa6FWNzgA6v3MgT0XfG/zzCsFl3IOmplqHOkeQbtsxrZm24YXGQaRP5e7/rul0njwSt
+ EvcK1MDI0KvCBDuVcWEf3bA/dHr9FP/58QiLqSqT+YhgQfYlVI1yF0ZLGRJhIE7ovoVm+tVS+DY
+ B8nrIoJv40A6plYWxL8VuVXiTfO8iwpYioFhm16pB1qSLr5maPOG4XPpBahIcsxSUlN/q0wAwmx
+ xYvw4Fpo+SixoEW6mfxgJKxc9tecisyWdsJ7OLeHWeVcQHVkRT52ex7DNFbqL0fU6hHjJn7AEcp
+ 73po0EcGECPOEGsJgXjn5P8PXFfzcw==
+X-Received: by 2002:a17:90b:560f:b0:3b4:60aa:9b74 with SMTP id
+ 98e67ed59e1d1-3b460aaa7efmr21512719a91.65.1795871858755; 
+ Sat, 28 Nov 2026 05:17:38 -0800 (PST)
+Received: from google.com ([118.150.148.19]) by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b44b6fe711sm19306724a91.1.2026.11.28.05.17.34
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 27 Nov 2026 22:27:22 -0800 (PST)
-From: Haseeb Ashraf <haseebashraf091@gmail.com>
-To: Mohamed Mediouni <mohamed@unpredictable.fr>
-Cc: Haseeb Ashraf <haseebashraf091@gmail.com>, Eric Auger <eauger@redhat.com>,
- Eric Auger <eric.auger@redhat.com>,
- Khushit Shah <khushit.shah@nutanix.com>,
- Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
- qemu-devel@nongnu.org, kvm@vger.kernel.org,
- Haseeb Ashraf <haseeb.ashraf@siemens.com>, Marc Zyngier <maz@kernel.org>,
+ Sat, 28 Nov 2026 05:17:37 -0800 (PST)
+Date: Sat, 28 Nov 2026 21:17:33 +0800
+From: Kuan-Wei Chiu <visitorckw@gmail.com>
+To: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org, qemu-block@nongnu.org,
+ kvm@vger.kernel.org, Peter Maydell <peter.maydell@linaro.org>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  Paolo Bonzini <pbonzini@redhat.com>,
- Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
-Subject: Re: [RFC PATCH v3 0/3] arm/kvm: select an nVHE-only EL2 with
- SYSREG_ID_AA64MMFR1_EL1_VH
-Date: Sat, 28 Nov 2026 11:27:15 +0500
-Message-ID: <20261128062715.130056-1-haseebashraf091@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <9746F4BB-6688-4B39-AC6E-DC0295599927@unpredictable.fr>
-References: <9746F4BB-6688-4B39-AC6E-DC0295599927@unpredictable.fr>
+ Alistair Francis <alistair@alistair23.me>,
+ Kevin Wolf <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>,
+ =?iso-8859-1?Q?Marc-Andr=E9?= Lureau <marcandre.lureau@redhat.com>,
+ bin.meng@processmission.com, tangtao1634@phytium.com.cn,
+ Chao Liu <chao.liu@processmission.com>
+Subject: Re: [RFC PATCH 01/20] hw/char/dw8250: implement the UART status
+ register
+Message-ID: <awrUbRVDRJWkfjD1@google.com>
+References: <cover.1794555588.git.w-yf22@mails.tsinghua.edu.cn>
+ <b5f1bddaaa4e4d16aaba94267475140c8e6be74b.1794555589.git.w-yf22@mails.tsinghua.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::332;
- envelope-from=haseebashraf091@gmail.com; helo=mail-wm1-x332.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <b5f1bddaaa4e4d16aaba94267475140c8e6be74b.1794555589.git.w-yf22@mails.tsinghua.edu.cn>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1036;
+ envelope-from=visitorckw@gmail.com; helo=mail-pj1-x1036.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -110,49 +109,110 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi all,
+On Fri, Nov 13, 2026 at 05:47:35PM +0800, Yifan Wang wrote:
+> From: Chao Liu <chao.liu@processmission.com>
+> 
+> The Rock 5B machine runs a vendor U-Boot and Linux that read the UART
+> status register to check the transmitter and FIFO state. Implement the
+> register.
+> 
+> Signed-off-by: Chao Liu <chao.liu@processmission.com>
+> Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
+> ---
+>  hw/char/dw8250.c | 43 +++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 43 insertions(+)
+> 
+> diff --git a/hw/char/dw8250.c b/hw/char/dw8250.c
+> index 50baeae62c..4f9a8ea989 100644
+> --- a/hw/char/dw8250.c
+> +++ b/hw/char/dw8250.c
+> @@ -6,6 +6,7 @@
+>   */
+>  
+>  #include "qemu/osdep.h"
+> +#include "qemu/bitops.h"
+>  #include "qemu/log.h"
+>  #include "qapi/error.h"
+>  #include "hw/char/dw8250.h"
+> @@ -14,20 +15,62 @@
+>  
+>  #define DW_UART_REGION_SIZE 0x100
+>  
+> +#define DW_UART_USR   (0x7C >> 2) /* UART Status Register */
+>  #define DW_UART_RE_EN (0xB4 >> 2) /* Receiver Output Enable Register */
+>  #define DW_UART_DLF   (0xC0 >> 2) /* Divisor Latch Fraction Register */
+>  #define DW_UART_CPR   (0xF4 >> 2) /* Component Parameter Register */
+>  #define DW_UART_UCV   (0xF8 >> 2) /* UART Component Version */
+>  #define DW_UART_CTR   (0xFC >> 2) /* Component Type Register */
+>  
+> +/* UART Status Register bits */
+> +#define DW_UART_USR_BUSY BIT(0) /* UART busy */
+> +#define DW_UART_USR_TFNF BIT(1) /* Transmit FIFO not full */
+> +#define DW_UART_USR_TFE  BIT(2) /* Transmit FIFO empty */
+> +#define DW_UART_USR_RFNE BIT(3) /* Receive FIFO not empty */
+> +#define DW_UART_USR_RFF  BIT(4) /* Receive FIFO full */
+> +
+> +/* FIFO Control Register bits */
+> +#define DW_UART_FCR_FIFO_EN BIT(0) /* FIFO enable */
+> +
+> +/* Line Status Register bits */
+> +#define DW_UART_LSR_DR   BIT(0) /* Receiver data ready */
+> +#define DW_UART_LSR_THRE BIT(5) /* Transmitter holding register empty */
+> +#define DW_UART_LSR_TEMT BIT(6) /* Transmitter empty */
 
-Thanks for the feedback.
+Aren't these standard 16550A register bits already defined in
+hw/char/serial.c?
 
-For the ID-register cache, I can drop
-kvm_arm_refresh_e2h0_idregs() from this series and let Eric's SYSREG
-series refresh the affected ID registers generically after property
-write-back. Please let me know if that is preferred.
+Regards,
+Kuan-Wei
 
-Regarding the interface, there appear to be two possible directions:
-
-1. Keep VH in the SYSREG framework with an explicit init-time
-   exception, as in the current RFC; or
-
-2. Introduce a higher-level CPU property:
-
-     -cpu host,vhe=on|off|auto
-
-   Here, on would require VHE, off would require nVHE/E2H=0, and auto
-   would retain the accelerator's default behavior.
-
-The first approach follows the SYSREG_<REG>_<FIELD> model, but VH
-differs from ordinary writable ID-register fields because its selection
-takes effect during vCPU initialization. The second approach keeps that
-implementation detail out of the SYSREG interface and lets each
-accelerator evaluate the requested mode before vCPU creation. That may
-also make future HVF support less awkward, as Mohamed noted.
-
-Since v1 used the separate-property approach and Marc objected to it,
-while the current approach adds an init-time exception to Eric's
-framework, I would appreciate guidance from the maintainers on which
-direction they prefer.
-
-For now, I will wait for that design decision before posting v4 and
-will adjust the implementation accordingly.
-
-Thanks,
-Haseeb
+> +
+>  #define DW_UART_UCV_VALUE 0x3332332A /* "323*" -> v3.23a */
+>  #define DW_UART_CTR_VALUE 0x44570110 /* "DW" */
+>  
+>  static uint64_t dw8250_ext_read(void *opaque, hwaddr addr, unsigned int size)
+>  {
+>      DW8250State *s = opaque;
+> +    SerialState *serial = &s->serial_mm.serial;
+>  
+>      switch (addr >> s->regshift) {
+> +    case DW_UART_USR: {
+> +        bool fifo_enabled = serial->fcr & DW_UART_FCR_FIFO_EN;
+> +        bool thr_empty = serial->lsr & DW_UART_LSR_THRE;
+> +        bool tx_idle = serial->lsr & DW_UART_LSR_TEMT;
+> +        bool rx_ready = serial->lsr & DW_UART_LSR_DR;
+> +        bool tx_empty;
+> +        bool tx_full;
+> +        bool rx_full;
+> +
+> +        if (fifo_enabled) {
+> +            tx_empty = fifo8_is_empty(&serial->xmit_fifo);
+> +            tx_full = fifo8_is_full(&serial->xmit_fifo);
+> +            rx_full = fifo8_is_full(&serial->recv_fifo);
+> +        } else {
+> +            tx_empty = thr_empty;
+> +            tx_full = !thr_empty;
+> +            rx_full = rx_ready;
+> +        }
+> +
+> +        return (!tx_idle ? DW_UART_USR_BUSY : 0) |
+> +               (!tx_full ? DW_UART_USR_TFNF : 0) |
+> +               (tx_empty ? DW_UART_USR_TFE : 0) |
+> +               (rx_ready ? DW_UART_USR_RFNE : 0) |
+> +               (rx_full ? DW_UART_USR_RFF : 0);
+> +    }
+>      case DW_UART_UCV:
+>          return DW_UART_UCV_VALUE;
+>      case DW_UART_CPR:
+> -- 
+> 2.53.0
+> 
 

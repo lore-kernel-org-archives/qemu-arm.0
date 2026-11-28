@@ -1,31 +1,31 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77B3E606A321
-	for <qemu-arm@archiver.kernel.org>; Sat, 28 Nov 2026 19:46:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD04E606A31C
+	for <qemu-arm@archiver.kernel.org>; Sat, 28 Nov 2026 19:46:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=STqeVaFe
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=VlLlHUT/
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xXOKX-0005i6-6G; Sat, 28 Nov 2026 14:43:30 -0500
+	id 1xXOKk-00067c-7D; Sat, 28 Nov 2026 14:43:42 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKO-0005LS-4y; Sat, 28 Nov 2026 14:43:20 -0500
-Received: from azure-sdnproxy.icoremail.net ([13.75.44.102])
+ id 1xXOKQ-0005NP-5T; Sat, 28 Nov 2026 14:43:22 -0500
+Received: from smtp46.tsinghua.edu.cn ([101.6.4.70] helo=tsinghua.edu.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKK-00014W-KV; Sat, 28 Nov 2026 14:43:19 -0500
+ id 1xXOKM-00016C-IX; Sat, 28 Nov 2026 14:43:21 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
  Date:Message-ID:In-Reply-To:References:MIME-Version:
- Content-Transfer-Encoding; bh=ax6hLLxE1ym9tJj32/Q10/YDqv7M4rFIiU
- 2hc0iz3eA=; b=STqeVaFeoz/ejcej13XOnKUrUvm2YiTddV9vlTb8HxgmL8eAGZ
- kwFMlCurKbi6uk/Oa/89hMDXdUk+oOTS0Turil7Sk3OtDAsCnKQ4gqveqdeBz3di
- uppDVsoUcxo53YEDYLFVeYH87uAtlb9DtnaC8preA4coZkbECeer0zINM=
+ Content-Transfer-Encoding; bh=N5VyuwywxYeQt1TFqrmH7Sf1fwm3CODr3N
+ eZApedmlI=; b=VlLlHUT/Y+KHYJntKg1sKkFm7ZPkYbKeITfi6lEEJMEPHZRenm
+ N+FX1goPSoCMsrMVPTD7cIkj3nHRqa4HNYv5Idp07wvATSikARwI+Epxoo6JQQwi
+ GjGe4zhmnDUbr11vKX1IOqOKiQf1uV7FTbYIMb+O74T9xb9A6tJBhFCrI=
 Received: from ubuntu (unknown [183.173.19.62])
- by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S6;
+ by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S7;
  Sun, 29 Nov 2026 03:43:08 +0800 (CST)
 From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 To: qemu-devel@nongnu.org
@@ -40,20 +40,20 @@ Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
  Chao Liu <chao.liu@processmission.com>,
  "Michael S. Tsirkin" <mst@redhat.com>, bin.meng@processmission.com,
  tangtao1634@phytium.com.cn
-Subject: [PATCH v2 04/20] target/arm: allow machines to handle SMC calls
-Date: Sun, 29 Nov 2026 03:42:43 +0800
-Message-ID: <f55a524d2e15188663249caef0f8d3431d3e99c0.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+Subject: [PATCH v2 05/20] hw/block/m25p80: add the XTX XT25F128 SPI NOR flash
+Date: Sun, 29 Nov 2026 03:42:44 +0800
+Message-ID: <1a99df75e0be4b768ef2de79ac6e8260ca31f97a.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S6
-X-Coremail-Antispam: 1UD129KBjvJXoWxtF4fWw4kKF48Gr17JrWUurg_yoW7tw1fpF
- Z8Cr98ur4kKa4av34fCF17tF43Ca1kWrW0y39FgrWFyw17ZryFkr1Dta43KFW5Gr4UuF15
- ZF4Fvr4F93W5X37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUHS14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S7
+X-Coremail-Antispam: 1UD129KBjvJXoWxCryDZr4rAw1xXFy7Kw4Uurg_yoWrGF45pr
+ 4DXan8Kr4FqF17Cw4fuayxZr1UZr9Fq3yxKw4Fqw1SgFW7Gwn8Zr1kCrW8KF97ur9ay3Wr
+ CFs8WrsxWan5J37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnRJUUUHv14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
  rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
  kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
  z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
@@ -64,19 +64,19 @@ X-Coremail-Antispam: 1UD129KBjvJXoWxtF4fWw4kKF48Gr17JrWUurg_yoW7tw1fpF
  8I648v4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_GFv_Wrylc2xSY4AK
  67AK6rWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67
  AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5MIIY
- rxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14
- v26F4j6r4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_
- Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7sR_VWlP
- UUUUU==
+ rxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14
+ v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j
+ 6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjTRG6
+ wZDUUUU
 X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
-Received-SPF: pass client-ip=13.75.44.102;
- envelope-from=w-yf22@mails.tsinghua.edu.cn; helo=azure-sdnproxy.icoremail.net
+Received-SPF: pass client-ip=101.6.4.70;
+ envelope-from=w-yf22@mails.tsinghua.edu.cn; helo=tsinghua.edu.cn
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
 X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, RCVD_IN_MSPIKE_H2=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -98,193 +98,132 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chao Liu <chao.liu@processmission.com>
 
-Some machines model firmware services which use vendor SMC function IDs
-while QEMU provides PSCI through the same SMC conduit.  There is
-currently no way for such a machine to take over a call before the PSCI
-path handles it.
-
-Add a small registry for SMC function ID handlers.  Machines can
-register a handler which inspects the call and returns whether it was
-handled, without changing the behavior of existing callers.
+Add the 16 MiB XTX XT25F128 SPI NOR flash to m25p80 with JEDEC ID
+0b 40 18, 64 KiB sectors and 4 KiB erase. XTX parts handle the status
+registers, the quad enable bit and the read dummy cycles like Winbond
+parts.
 
 Signed-off-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 ---
- MAINTAINERS              |  1 +
- include/hw/arm/arm-smc.h | 31 ++++++++++++++++
- target/arm/helper.c      | 80 ++++++++++++++++++++++++++++++++++++++++
- target/arm/internals.h   |  3 ++
- 4 files changed, 115 insertions(+)
- create mode 100644 include/hw/arm/arm-smc.h
+ hw/block/m25p80.c | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 9e001a85ee..037c93cba5 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -222,6 +222,7 @@ F: tests/tcg/arm/
- F: tests/tcg/aarch64/
- F: tests/qtest/arm-cpu-features.c
- F: hw/arm/
-+F: include/hw/arm/arm-smc.h
- F: hw/cpu/a*mpcore.c
- F: include/hw/cpu/a*mpcore.h
- F: docs/system/target-arm.rst
-diff --git a/include/hw/arm/arm-smc.h b/include/hw/arm/arm-smc.h
-new file mode 100644
-index 0000000000..e27d64218f
---- /dev/null
-+++ b/include/hw/arm/arm-smc.h
-@@ -0,0 +1,31 @@
-+/*
-+ * ARM SMC call dispatch
-+ *
-+ * Board and SoC models can register handlers for vendor or firmware
-+ * SMC calling convention function IDs. Under TCG, dispatch follows the
-+ * architectural trap checks and precedes exception delivery and QEMU's
-+ * PSCI emulation, so firmware services can share the SMC conduit with PSCI.
-+ *
-+ * Copyright (C) 2026 Process Mission
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+#ifndef HW_ARM_ARM_SMC_H
-+#define HW_ARM_ARM_SMC_H
-+
-+typedef bool (*ARMSCMCHandler)(const uint64_t args[8], uint64_t *ret,
-+                              void *opaque);
-+
-+/*
-+ * Register a handler for one SMCCC function ID.  The handler returns
-+ * true when it has handled the call and set *ret. args contains the
-+ * caller's x0-x7 or zero-extended r0-r7; the ARM dispatcher writes *ret
-+ * to x0/r0 and preserves the other registers. Returns 0 on success and
-+ * a negative value if the function ID is already registered.
-+ */
-+int arm_register_smc_handler(uint64_t func_id, ARMSCMCHandler handler,
-+                             void *opaque);
-+void arm_unregister_smc_handler(uint64_t func_id, ARMSCMCHandler handler);
-+
-+#endif /* HW_ARM_ARM_SMC_H */
-diff --git a/target/arm/helper.c b/target/arm/helper.c
-index f413b15eb7..61645fefa6 100644
---- a/target/arm/helper.c
-+++ b/target/arm/helper.c
-@@ -36,6 +36,7 @@
- #include "cpregs.h"
- #include "target/arm/gtimer.h"
- #include "qemu/plugin.h"
-+#include "hw/arm/arm-smc.h"
- 
- static void switch_mode(CPUARMState *env, int mode);
- #ifndef CONFIG_USER_ONLY
-@@ -9815,6 +9816,78 @@ static void arm_cpu_do_interrupt_aarch64(CPUState *cs)
-                   new_el, env->pc, pstate_read(env));
+diff --git a/hw/block/m25p80.c b/hw/block/m25p80.c
+index 92e67fdc5e..b14375e834 100644
+--- a/hw/block/m25p80.c
++++ b/hw/block/m25p80.c
+@@ -356,6 +356,7 @@ static const FlashPartInfo known_devices[] = {
+     { INFO("w25q32dw",    0xef6016,      0,  64 << 10,  64, ER_4K) },
+     { INFO("w25q33pw",    0xef6016,      0,  64 << 10,  64, ER_4K | ER_32K),
+       .sfdp_read = m25p80_sfdp_w25q33pw },
++    { INFO("xt25f128",    0x0b4018,      0,  64 << 10, 256, ER_4K) },
+     { INFO("w25x64",      0xef3017,      0,  64 << 10, 128, ER_4K) },
+     { INFO("w25q64",      0xef4017,      0,  64 << 10, 128, ER_4K) },
+     { INFO("w25q80",      0xef5014,      0,  64 << 10,  16, ER_4K) },
+@@ -468,6 +469,7 @@ typedef enum {
+     MAN_MACRONIX,
+     MAN_NUMONYX,
+     MAN_WINBOND,
++    MAN_XTX,
+     MAN_SST,
+     MAN_ISSI,
+     MAN_GENERIC,
+@@ -545,6 +547,8 @@ static inline Manufacturer get_man(Flash *s)
+         return MAN_NUMONYX;
+     case 0xEF:
+         return MAN_WINBOND;
++    case 0x0B:
++        return MAN_XTX;
+     case 0x01:
+         return MAN_SPANSION;
+     case 0xC2:
+@@ -652,6 +656,9 @@ static void flash_erase(Flash *s, int offset, FlashCMD cmd)
+     }
+     memset(s->storage + offset, 0xff, len);
+     flash_sync_area(s, offset, len);
++    if (get_man(s) == MAN_XTX) {
++        s->write_enable = false;
++    }
  }
  
-+typedef struct ARMSCMCHandlerEntry {
-+    uint64_t func_id;
-+    ARMSCMCHandler handler;
-+    void *opaque;
-+    QTAILQ_ENTRY(ARMSCMCHandlerEntry) node;
-+} ARMSCMCHandlerEntry;
-+
-+static QTAILQ_HEAD(, ARMSCMCHandlerEntry) arm_smc_handlers =
-+    QTAILQ_HEAD_INITIALIZER(arm_smc_handlers);
-+
-+int arm_register_smc_handler(uint64_t func_id, ARMSCMCHandler handler,
-+                             void *opaque)
-+{
-+    ARMSCMCHandlerEntry *entry;
-+
-+    QTAILQ_FOREACH(entry, &arm_smc_handlers, node) {
-+        if (entry->func_id == func_id) {
-+            return -1;
-+        }
-+    }
-+
-+    entry = g_new0(ARMSCMCHandlerEntry, 1);
-+    entry->func_id = func_id;
-+    entry->handler = handler;
-+    entry->opaque = opaque;
-+    QTAILQ_INSERT_TAIL(&arm_smc_handlers, entry, node);
-+
-+    return 0;
-+}
-+
-+void arm_unregister_smc_handler(uint64_t func_id, ARMSCMCHandler handler)
-+{
-+    ARMSCMCHandlerEntry *entry, *next;
-+
-+    QTAILQ_FOREACH_SAFE(entry, &arm_smc_handlers, node, next) {
-+        if (entry->func_id == func_id && entry->handler == handler) {
-+            QTAILQ_REMOVE(&arm_smc_handlers, entry, node);
-+            g_free(entry);
-+            return;
-+        }
-+    }
-+}
-+
-+bool arm_smc_handle_call(ARMCPU *cpu)
-+{
-+    CPUARMState *env = &cpu->env;
-+    uint64_t func_id = is_a64(env) ? env->xregs[0] : env->regs[0];
-+    ARMSCMCHandlerEntry *entry;
-+
-+    QTAILQ_FOREACH(entry, &arm_smc_handlers, node) {
-+        uint64_t args[8], ret;
-+
-+        if (entry->func_id != func_id) {
-+            continue;
-+        }
-+        for (size_t i = 0; i < ARRAY_SIZE(args); i++) {
-+            args[i] = is_a64(env) ? env->xregs[i] : env->regs[i];
-+        }
-+        if (!entry->handler(args, &ret, entry->opaque)) {
-+            return false;
-+        }
-+        if (is_a64(env)) {
-+            env->xregs[0] = ret;
-+        } else {
-+            env->regs[0] = ret;
-+        }
-+        return true;
-+    }
-+
-+    return false;
-+}
-+
- /*
-  * Do semihosting call and set the appropriate return value. All the
-  * permission and validity checks have been done at translate time.
-@@ -9873,6 +9946,13 @@ void arm_cpu_do_interrupt(CPUState *cs)
-                       env->exception.syndrome);
-     }
+ static inline void flash_sync_dirty(Flash *s, int64_t newpage)
+@@ -821,6 +828,7 @@ static void complete_collecting_data(Flash *s)
+             }
+             break;
+         case MAN_WINBOND:
++        case MAN_XTX:
+             if (s->len > 1) {
+                 s->quad_enable = !!(s->data[1] & 0x02);
+             }
+@@ -835,6 +843,7 @@ static void complete_collecting_data(Flash *s)
+     case WRSR2:
+         switch (get_man(s)) {
+         case MAN_WINBOND:
++        case MAN_XTX:
+             s->quad_enable = !!(s->data[0] & 0x02);
+             break;
+         default:
+@@ -1086,6 +1095,7 @@ static void decode_fast_read_cmd(Flash *s)
+         s->needed_bytes += 1;
+         break;
+     case MAN_WINBOND:
++    case MAN_XTX:
+         s->needed_bytes += 1;
+         break;
+     case MAN_NUMONYX:
+@@ -1124,6 +1134,7 @@ static void decode_dio_read_cmd(Flash *s)
+     /* Dummy cycles modeled with bytes writes instead of bits */
+     switch (get_man(s)) {
+     case MAN_WINBOND:
++    case MAN_XTX:
+         s->needed_bytes += WINBOND_CONTINUOUS_READ_MODE_CMD_LEN;
+         break;
+     case MAN_SPANSION:
+@@ -1160,6 +1171,7 @@ static void decode_qio_read_cmd(Flash *s)
+     /* Dummy cycles modeled with bytes writes instead of bits */
+     switch (get_man(s)) {
+     case MAN_WINBOND:
++    case MAN_XTX:
+         s->needed_bytes += WINBOND_CONTINUOUS_READ_MODE_CMD_LEN;
+         s->needed_bytes += 2;
+         break;
+@@ -1338,6 +1350,7 @@ static void decode_new_cmd(Flash *s, uint32_t value)
+             s->state = STATE_COLLECTING_VAR_LEN_DATA;
+             break;
+         case MAN_WINBOND:
++        case MAN_XTX:
+             s->needed_bytes = 2;
+             s->state = STATE_COLLECTING_VAR_LEN_DATA;
+             break;
+@@ -1364,6 +1377,7 @@ static void decode_new_cmd(Flash *s, uint32_t value)
  
-+    if (tcg_enabled() && cs->exception_index == EXCP_SMC &&
-+        arm_smc_handle_call(cpu)) {
-+        qemu_log_mask(CPU_LOG_INT, "...handled as SMC handler call\n");
-+        qemu_plugin_vcpu_hostcall_cb(cs, last_pc);
-+        return;
-+    }
-+
-     if (tcg_enabled() && arm_is_psci_call(cpu, cs->exception_index)) {
-         arm_handle_psci_call(cpu);
-         qemu_log_mask(CPU_LOG_INT, "...handled as PSCI call\n");
-diff --git a/target/arm/internals.h b/target/arm/internals.h
-index 033d6d66da..4c6825b201 100644
---- a/target/arm/internals.h
-+++ b/target/arm/internals.h
-@@ -717,6 +717,9 @@ bool arm_is_psci_call(ARMCPU *cpu, int excp_type);
- /* Actually handle a PSCI call */
- void arm_handle_psci_call(ARMCPU *cpu);
- 
-+/* Dispatch a registered SMC handler call, if any. */
-+bool arm_smc_handle_call(ARMCPU *cpu);
-+
- /**
-  * arm_clear_exclusive: clear the exclusive monitor
-  * @env: CPU env
+         switch (get_man(s)) {
+         case MAN_WINBOND:
++        case MAN_XTX:
+             s->needed_bytes = 1;
+             s->state = STATE_COLLECTING_DATA;
+             s->pos = 0;
+@@ -1543,6 +1557,7 @@ static void decode_new_cmd(Flash *s, uint32_t value)
+             s->quad_enable = true;
+             break;
+         case MAN_WINBOND:
++        case MAN_XTX:
+             s->data[0] = (!!s->quad_enable) << 1;
+             s->pos = 0;
+             s->len = 1;
+@@ -1602,6 +1617,11 @@ static int m25p80_cs(SSIPeripheral *ss, bool select)
+         if (s->state == STATE_COLLECTING_VAR_LEN_DATA) {
+             complete_collecting_data(s);
+         }
++        if (get_man(s) == MAN_XTX &&
++            s->state == STATE_PAGE_PROGRAM &&
++            s->cmd_in_progress != AAI_WP) {
++            s->write_enable = false;
++        }
+         s->len = 0;
+         s->pos = 0;
+         s->state = STATE_IDLE;
 -- 
 2.53.0
 

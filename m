@@ -1,97 +1,68 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C02606A31C
-	for <qemu-arm@archiver.kernel.org>; Sun, 29 Nov 2026 01:03:56 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tQjnlS8k
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 869D8606A323
+	for <qemu-arm@archiver.kernel.org>; Sun, 29 Nov 2026 12:54:35 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xXTKX-0004Xx-38; Sat, 28 Nov 2026 20:03:49 -0500
+	id 1xXeQ8-0001wv-Vr; Sun, 29 Nov 2026 07:54:22 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ralerrdirsardx@gmail.com>)
- id 1xXR3c-0000oN-0Y
- for qemu-arm@nongnu.org; Sat, 28 Nov 2026 17:38:12 -0500
-Received: from mail-ej1-x629.google.com ([2a00:1450:4864:20::629])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <ralerrdirsardx@gmail.com>)
- id 1xXR3a-0000qx-00
- for qemu-arm@nongnu.org; Sat, 28 Nov 2026 17:38:11 -0500
-Received: by mail-ej1-x629.google.com with SMTP id
- a640c23a62f3a-c5118deebcfso1380005066b.1
- for <qemu-arm@nongnu.org>; Sat, 28 Nov 2026 14:38:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795905487; x=1796510287; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=573weiyl1f9e6lLf77mly0WBESZq53mRWviZvrQ2tLg=;
- b=tQjnlS8kqGxNtKqa3r9A4DtDbacdLZv0kjm5xOFXHJyZmZqT59kDP9NP8qvuDabsDY
- OGTJlqsYxuibMxEW88QFOLTNJZgEgDLadu7O78KxS97umthJ6M5c8gSPyThnYHn7Fzsv
- wV4MSOPEQdUUazbh7oqy365Wk78/VY8X/xe6lm124HlIWb1bTm89FnGg68sl3jVXH7jf
- 3aiyh3EyhqRYtfaHtVC5Q9TYyGZzEzdgcRScHm55xAxdNrZtjO2k/tj89D5GV3p5HD2z
- gaAu4CU2JhokpLL4Emzuc2bx/F82LLhKKSojkZXbuI/g5QTx7D/m5q4U7NidOEjdQz1I
- I4nQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795905487; x=1796510287;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=573weiyl1f9e6lLf77mly0WBESZq53mRWviZvrQ2tLg=;
- b=oxvVWSsLlk7MepZB/SWHoH0Ei0IH7bVmMsaobyvN3taS8B6QxS534qDgyQTWZkCmp0
- WfxejpkeMofVd5BPsLOnN3Pk1O4UBZ5idOO2FJLSH3jccu7TX+T10wo2mu5RALkAlNKC
- DY79JGc1lK5WX7xrcU7F3AyQMJBV/YXQaMR/3bOXAFO+puGVXVU+IlMMsfHp0PAe/0Tz
- V+N3B7n+rzVf/gjrXG5+5jVCHwU5wWilPMe7UyUQ5XUSGJCxsEm4PHppt8KywY1zRYRc
- 4Q3DAjVeIoX0m6zU6LXK/htNM/7xpgD044PxnOMjd7fs2XntXc7zDcGaM0h3YeJbsGah
- TEWQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErGgiJ7QkYwQuxznZhBPCMHPSVUtfZV9y9uD9EDQkCMQERYyN+MyRcaYpesEPOhSH6AbrNeMVRwpug==@nongnu.org
-X-Gm-Message-State: APuU4Z+Tfld7asz5a3LpCxocOrsMe7FfUjPtiNRoBze8SLzEDobW1pxa
- Fpo5kW/YsoGQFUEJdcLu+MuYzKRmsxDSXhd/KShDMFDY8AwnYnotwfUk
-X-Gm-Gg: AZFdTZfpJs2RtzLLb2Fhzyu4fS2Aa1K1n8ZzwRTxbbwlB5F/MP69OXcVgBTLM/c4L1P
- VSsLhiv+1pgacHYjuj2gcg4nCBvmN2jbokzxbiwnY4E3KICWcXp4xe98UjAash/SEC1KVR4UQ3J
- gNy8oHXsf4kRvJCmTeyuh20AXoCJXaWx/wjWUmGb7X6xGZz2F9nrJUAwWuh4HsP5/yPuVzCRbyE
- 8w+lxfMaJZRnIDE6f9GqnWjy9LUt0QfgWkdunfjBOe8IRhyuzzZzo3fQ03Z8fk+XMDn+1BcmTXy
- OJXkIgD50DVMRziuN3p58GJVAyDZAwKFz4px8zau29g67+JgdtBssBelLJ4N1h9GPnD2XMZO7kv
- mHKKTC0c+AJpUW8ja90qfea+oH1e9/tYe0YNtJbgBHvD5A4sR6cnHRKhvnBa+TmyrGOkUN6VXo8
- vD99JTQPDBdmOckTkp6zFgXOoRvdhY6RatSXa6dG0nbjBRpqITK8+0VvVo1qmLYSNXv8YesabiQ
- v3lTSwx/Fr+sQZzLAK78hPxItFCt+U2OB97P5ud6y+Txa4DJTcPB4tx0NhBPkDM3jZNOuJkOGLp
- 6uHu3QyKFNv+IBSKKLoJ7XwpCyPvoidlDOqNhYwqnyMVDOnbyCgasu1pbWAQbRlSUNf9J7YLpTf
- KRLmHsQZeThbOXJT8
-X-Received: by 2002:a17:906:dc91:b0:c40:231:6ea1 with SMTP id
- a640c23a62f3a-c513ac48cd7mr2169873366b.43.1795905487379; 
- Sat, 28 Nov 2026 14:38:07 -0800 (PST)
-Received: from qblck ([163.245.50.18]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c513b01e242sm973537666b.82.2026.11.28.14.38.05
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 28 Nov 2026 14:38:06 -0800 (PST)
-From: Artemii Mashanov <ralerrdirsardx@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: Artemii Mashanov <ralerrdirsardx@gmail.com>,
- Laurent Vivier <laurent@vivier.eu>, Helge Deller <deller@gmx.de>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Peter Maydell <peter.maydell@linaro.org>,
- =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
- qemu-arm@nongnu.org
-Subject: [PATCH] linux-user: retry ignored ELF load hints for PIE executables
-Date: Sun, 29 Nov 2026 01:37:49 +0300
-Message-ID: <20261128223749.347734-1-ralerrdirsardx@gmail.com>
-X-Mailer: git-send-email 2.56.0
+ (Exim 4.90_1) (envelope-from <bp@alien8.de>) id 1xXTld-0000m2-2f
+ for qemu-arm@nongnu.org; Sat, 28 Nov 2026 20:31:50 -0500
+Received: from mail.alien8.de ([2a01:4f9:3051:3f93::2])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <bp@alien8.de>) id 1xXTlb-0001yE-24
+ for qemu-arm@nongnu.org; Sat, 28 Nov 2026 20:31:48 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+ by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 8783140E01F2; 
+ Sun, 29 Nov 2026 01:31:31 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+ by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+ with ESMTP id gi_CGWn2x8c5; Sun, 29 Nov 2026 01:31:28 +0000 (UTC)
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest
+ SHA256) (No client certificate requested)
+ by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id E7D3540E0140;
+ Sun, 29 Nov 2026 01:31:18 +0000 (UTC)
+Date: Sat, 28 Nov 2026 17:31:15 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Konstantin Ryabitsev <konstantin@linuxfoundation.org>,
+ Philippe =?utf-8?Q?Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+Cc: helpdesk@kernel.org, Tony Luck <tony.luck@intel.com>,
+ Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>,
+ Markus Armbruster <armbru@redhat.com>, qemu-arm@nongnu.org
+Subject: [PATCH] MAINTAINERS: Switch to new ras-tools ML  (was: [PATCH]
+ MAINTAINERS: Remove linux-edac)
+Message-ID: <20261129013115.GAawuAY1pLVOxJqe8e@fat_crate.local>
+References: <20260629230756.GCakL6zDDd_g8DIeGD@fat_crate.local>
+ <akN99Ov2ngf2BwbG@redhat.com>
+ <20260630192154.GBakQXUjMfaPrpc6-u@fat_crate.local>
+ <20260703152529.GBakfUaQdmKSLZfqrt@fat_crate.local>
+ <20260707095119.4d1107af@foz.lan> <20260707100003.74d18e79@foz.lan>
+ <20260707194418.GDak1XEuwUK0K8Xh6f@fat_crate.local>
+ <20260710073326.03f40a8e@foz.lan>
+ <20261110025449.GGavKHedulqXnOjuzo@fat_crate.local>
+ <20261128-married-shrewd-junglefowl-3fae96@toolbx>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::629;
- envelope-from=ralerrdirsardx@gmail.com; helo=mail-ej1-x629.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261128-married-shrewd-junglefowl-3fae96@toolbx>
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a01:4f9:3051:3f93::2; envelope-from=bp@alien8.de;
+ helo=mail.alien8.de
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Sat, 28 Nov 2026 20:03:43 -0500
+X-Mailman-Approved-At: Sun, 29 Nov 2026 07:54:17 -0500
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,156 +73,79 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On x86_64 hosts that cannot map the preferred AArch64 ET_DYN base,
-mmap() may place the main image near qemu's host mappings, causing
-subsequent brk growth to fail.
+On Sat, Nov 28, 2026 at 02:21:29AM -0500, Konstantin Ryabitsev wrote:
+> On Mon, Nov 09, 2026 at 06:54:49PM -0800, Borislav Petkov wrote:
+> > Forwarding to helpdesk@
+>=20
+> Sorry it took so long -- this kept getting lost. The good news is that
+> ras-tools@lists.linux.dev is now a list and is ready to go:
+>=20
+> https://lore.kernel.org/ras-tools/
 
-Retry with lower page-aligned hints for main ET_DYN images without
-reserved guest address space. Add an AArch64 static pie regression
-for heap growth, memory access and restoration of the original break.
-Allow individual TCG tests to select static PIE linking.
+Thanks Konstantin, much appreciated.
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4645
-Signed-off-by: Artemii Mashanov <ralerrdirsardx@gmail.com>
+Here's an updated patch:
+
 ---
- linux-user/elfload.c                | 24 +++++++++++++++++-------
- tests/tcg/aarch64/meson.build       |  1 +
- tests/tcg/meson.build               |  6 ++++--
- tests/tcg/multiarch/linux/brk-pie.c | 28 ++++++++++++++++++++++++++++
- 4 files changed, 50 insertions(+), 9 deletions(-)
- create mode 100644 tests/tcg/multiarch/linux/brk-pie.c
+From: "Borislav Petkov (AMD)" <bp@alien8.de>
+Date: Fri, 3 Jul 2026 08:19:53 -0700
+Subject: [PATCH] MAINTAINERS: Switch to new ras-tools ML
+MIME-Version: 1.0
+Content-Type: text/plain; charset=3DUTF-8
+Content-Transfer-Encoding: 8bit
 
-diff --git a/linux-user/elfload.c b/linux-user/elfload.c
-index c188fa0..f45326a 100644
---- a/linux-user/elfload.c
-+++ b/linux-user/elfload.c
-@@ -934,7 +934,7 @@ static void load_elf_image(const char *image_name, const ImageSource *src,
- {
-     g_autofree struct elf_phdr *phdr = NULL;
-     PGBRange range = { -1, 0 };
--    abi_ulong load_addr, load_bias, error, align;
-+    abi_ulong load_addr, load_bias, error, align, mmap_hint;
-     size_t reserve_size, align_size;
-     int i, prot_exec;
-     Error *err = NULL;
-@@ -1073,12 +1073,22 @@ static void load_elf_image(const char *image_name, const ImageSource *src,
-         align_size += align - 1;
-     }
- 
--    load_addr = target_mmap(load_addr, align_size, PROT_NONE,
--                            MAP_PRIVATE | MAP_ANON | MAP_NORESERVE |
--                            (ehdr->e_type == ET_EXEC ? MAP_FIXED_NOREPLACE : 0),
--                            -1, 0);
--    if (load_addr == -1) {
--        goto exit_mmap;
-+    mmap_hint = load_addr;
-+    for (;;) {
-+        load_addr = target_mmap(mmap_hint, align_size, PROT_NONE,
-+                                MAP_PRIVATE | MAP_ANON | MAP_NORESERVE |
-+                                (ehdr->e_type == ET_EXEC
-+                                 ? MAP_FIXED_NOREPLACE : 0),
-+                                -1, 0);
-+        if (load_addr == -1) {
-+            goto exit_mmap;
-+        }
-+        if (ehdr->e_type != ET_DYN || pinterp_name == NULL || reserved_va ||
-+            load_addr == mmap_hint || mmap_hint == 0) {
-+            break;
-+        }
-+        target_munmap(load_addr, align_size);
-+        mmap_hint = (mmap_hint / 2) & TARGET_PAGE_MASK;
-     }
- 
-     if (align_size != reserve_size) {
-diff --git a/tests/tcg/aarch64/meson.build b/tests/tcg/aarch64/meson.build
-index 2033356..14e9d78 100644
---- a/tests/tcg/aarch64/meson.build
-+++ b/tests/tcg/aarch64/meson.build
-@@ -8,6 +8,7 @@ tests += tcg_tests['multiarch-linux-user']['tests']
- # Base architecture tests
- tests += {
-   '../arm/fcvt.c': {'cflags': '-lm', 'expected_output': 'fcvt.ref'},
-+  '../multiarch/linux/brk-pie.c': {'static_pie': true},
-   'pcalign-a64.c': {},
-   'lse2-fault.c': {},
-   'test-2248.c': {},
-diff --git a/tests/tcg/meson.build b/tests/tcg/meson.build
-index 01c0aaf..9c9698e 100644
---- a/tests/tcg/meson.build
-+++ b/tests/tcg/meson.build
-@@ -35,6 +35,7 @@ tcg_tests = {}
- #           'exe_name': ['provide an alternative binary name'],
- #           'test_name': ['provide an alternative test name'],
- #           'cflags': ['additional cflags to compile test', ...],
-+#           'static_pie': false,
- #           'depends': [meson_dependency, ...],
- #           'cc_feat': 'feature name, must be present in cc_feat_cflags',
- #           'qemu_args': ['qemu command line flags', ...],
-@@ -325,7 +326,7 @@ foreach target, plan: tcg_tests
-       foreach key, _ : setup
-         allowed = ['exe_name', 'env_var', 'expected_output', 'cc_feat', 'cflags',
-                    'depends', 'gdb_feat', 'gdb_test', 'plugin_test', 'protocol',
--                   'qemu_args', 'test_name', 'wrapper']
-+                   'qemu_args', 'static_pie', 'test_name', 'wrapper']
-         if key not in allowed
-           error('unknown tcg setup entry \'' + key + '\' for test ' + src +
-                 ' (possible: [' + ', '.join(allowed) + '])')
-@@ -438,10 +439,11 @@ foreach target, plan: tcg_tests
- 
-       # build executable if needed
-       if exe_name not in built_tests
-+        link_flag = setup.get('static_pie', false) ? '-static-pie' : '-static'
-         exe = custom_target(exe_name + '.test',
-                             input: file,
-                             command: [cc, '@INPUT@',
--                                      '-o', '@OUTPUT@', '-static',
-+                                      '-o', '@OUTPUT@', link_flag,
-                                       '-MMD', '-MF', '@DEPFILE@',
-                                       '-Wall', '-Werror',
-                                       '-O0', '-g', '-fno-strict-aliasing',
-diff --git a/tests/tcg/multiarch/linux/brk-pie.c b/tests/tcg/multiarch/linux/brk-pie.c
-new file mode 100644
-index 0000000..a3736ad
---- /dev/null
-+++ b/tests/tcg/multiarch/linux/brk-pie.c
-@@ -0,0 +1,28 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+
-+#define _DEFAULT_SOURCE
-+#include <assert.h>
-+#include <unistd.h>
-+
-+int main(void)
-+{
-+    enum { SIZE = 64 * 1024 };
-+    void *initial = sbrk(0);
-+    /* Keep heap accesses observable to the compiler. */
-+    volatile unsigned char *heap = initial;
-+
-+    assert(initial != (void *)-1);
-+    assert(sbrk(SIZE) == initial);
-+    assert(sbrk(0) == (char *)initial + SIZE);
-+
-+    for (unsigned int i = 0; i < SIZE; i++) {
-+        heap[i] = i;
-+    }
-+    for (unsigned int i = 0; i < SIZE; i++) {
-+        assert(heap[i] == (unsigned char)i);
-+    }
-+
-+    assert(sbrk(-SIZE) == (char *)initial + SIZE);
-+    assert(sbrk(0) == initial);
-+    return 0;
-+}
--- 
-2.56.0
+The commit
 
+  4c5e70b9a427 ("MAINTAINERS: update HEST maintainership entries")
+
+added a linux kernel mailing list (linux-edac) which gets CCed
+automatically with qemu patches. This is absolutely confusing and it
+should not happen. Qemu should have its own ras mailing list where stuff
+like that goes. And now that it does, switch to it.
+
+Cc: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+Cc: Markus Armbruster <armbru@redhat.com>
+Cc: "Philippe Mathieu-Daud=C3=A9" <philmd@oss.qualcomm.com>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+---
+ MAINTAINERS | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 9e001a85ee3b..0a8afb4460ae 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -2371,7 +2371,7 @@ F: docs/devel/testing/acpi-bits.rst
+=20
+ ACPI/HEST/GHES
+ M: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+-L: linux-edac@vger.kernel.org
++L: ras-tools@lists.linux.dev
+ L: qemu-arm@nongnu.org
+ S: Maintained
+ F: hw/acpi/ghes.c
+@@ -2380,7 +2380,7 @@ F: docs/specs/acpi_hest_ghes.rst
+=20
+ ACPI/HEST/GHES/ARM processor CPER
+ M: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+-L: linux-edac@vger.kernel.org
++L: ras-tools@lists.linux.dev
+ S: Maintained
+ F: hw/acpi/ghes_cper.c
+ F: hw/acpi/ghes_cper_stub.c
+--=20
+2.53.0
+
+--=20
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
 

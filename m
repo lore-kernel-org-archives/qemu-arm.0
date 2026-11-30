@@ -1,84 +1,83 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67E66606A32D
-	for <qemu-arm@archiver.kernel.org>; Mon, 30 Nov 2026 14:21:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E030606A320
+	for <qemu-arm@archiver.kernel.org>; Mon, 30 Nov 2026 14:21:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZrhkBmWj
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gwk1WOy1
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xY2EL-0004O7-4i; Mon, 30 Nov 2026 09:19:45 -0500
+	id 1xY2EL-0004OW-Ia; Mon, 30 Nov 2026 09:19:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xY2EI-0004L6-RT
- for qemu-arm@nongnu.org; Mon, 30 Nov 2026 09:19:42 -0500
+ id 1xY2EJ-0004LQ-JS
+ for qemu-arm@nongnu.org; Mon, 30 Nov 2026 09:19:43 -0500
 Received: from mail-pl1-x62c.google.com ([2607:f8b0:4864:20::62c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xY2EE-0002M7-Iy
- for qemu-arm@nongnu.org; Mon, 30 Nov 2026 09:19:42 -0500
+ id 1xY2EF-0002MK-Gx
+ for qemu-arm@nongnu.org; Mon, 30 Nov 2026 09:19:43 -0500
 Received: by mail-pl1-x62c.google.com with SMTP id
- d9443c01a7336-2f06ff94acfso49438675ad.0
+ d9443c01a7336-2f0621eec70so75861245ad.2
  for <qemu-arm@nongnu.org>; Mon, 30 Nov 2026 06:19:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796048377; x=1796653177; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796048378; x=1796653178; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=BL7Khawadop6SMlV4pt4npwVXtVz9vKi8YqpKlyMoWc=;
- b=ZrhkBmWj/XVqDsvsAMx4pLma9lOZdnZMOsM0iuWDc3H7PoMAZ8AR5rWZzL6d1S0iYu
- ppg1S9QtWKgBJQplDkj62HeXtJ1Bb/apf8ZP8XsSlNWybfkUaoMKy+NGLAmzC7eDaBTh
- PdF3ZPLRkny1sNzVJva98w/pNFuqgdLp+4jiQ92rfwjXvL1j1QFfLROp5pxmr8+P/PLF
- SWC0rIEzZXtF042FUCX+SwF80yD+u82OzH8TjPsFjkCjC78XP72G9TS8kaLW3/r/sXuW
- 47xRzE0pqMr4S/z46DbZb/nsvI2DTrRDp//Rd7fFDnnNvCrCdcvp7r4GS74YxgFk/fNK
- HAPw==
+ bh=OuoU1SZdbXoEyLxQT6gyqRHuE8x21PcF8pRw+PP3Qfo=;
+ b=gwk1WOy11HJuXGmDK88s+8u4m32Wt98AK9MwQIb+oOzQRffsdPenqWfAVPY4aszfTF
+ mxncABiyEmRWjb1gFjnUtyFyFOhEnZ4wmZ13KfrGK9/Ol+Z6JL+LCSti/mYjO7jYPBUJ
+ uoQEzAzzLY7ROwGr/goVTuz1ratWpetScOeaTO/RdIIfGWoPaKAXgGErybHRBVdXkOF1
+ WvIJdrYpx1bXicFBirPLsp8dturUxJWkI4a0BYdQ22Pfe/sUoFQBNjw7arYA+WO4iER8
+ WJeYMP5jNYrlZXV4x02zcPPQic6+GIwf5U0PVM+IamOu3Uuv5YG9BjLT5nrMeZtTNL7v
+ ZVHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796048377; x=1796653177;
+ d=1e100.net; s=20260707; t=1796048378; x=1796653178;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=BL7Khawadop6SMlV4pt4npwVXtVz9vKi8YqpKlyMoWc=;
- b=dp8tBMoXkTjrrALTLcwKxQczenKYfVExjRDVwqOXQsiogK3ZrW0ZmMnQFDNwm4WjcE
- 18DbNPc/uQbmbkK//CQKAie9NIso1R6Z8WIjH8IG6cMuILtCKB4TwvJ6WsTF3RkKO9Vf
- 68Z9Alb2peBI11muKwKwR280N3lJYwfK+q0WFiPq/CBTU8G5J+z9dts64FCJuNAwWgTd
- onWav5j98RQLS39zC/IAQKsn9uhAai0kij7czdY7V/PxO61Bnpd8XdOkiM6ScJiGTvbG
- Cjqqq27g9cwQbvGMx2bgsx35nK/VhR9n7X7h9y4uD6m0pIDrULtsB9/FaCM3kE/ufH2Q
- Y/sw==
+ bh=OuoU1SZdbXoEyLxQT6gyqRHuE8x21PcF8pRw+PP3Qfo=;
+ b=fu7EpfBR6lFfLG96pPkBtfsraKpSV71z9ifeRqH1L461gmnDsCmQ58NQg+BnYdy/M7
+ cLTYGFTgSjyzWLWlGlO0RD/5uCXnmpoXNsZDuTwcIuqnKeWYrdhBM7SaRJMerVJKPnPK
+ y85gctQGW2Dlep1Jia9bjgmk7ReO2Z+Ekk/Pw2c0HUyhSCx7BGuRsQdMdcAYHCqrpJ+C
+ gZ8nGe37EMustgEMldAqUOEQn/fiwufkjLY9omBq7YXOVoo0ut2osywNUpdHkKD/c8SF
+ TcFict0s9RCgLIb41mkr3qiN26xCezp9sCvwUjFshyK3ANoSbHQO4ecu55fnL2ZUa5lv
+ bhUg==
 X-Forwarded-Encrypted: i=1;
- AL+hErE89NMqhsHqz9QOuwDd7fWRbS+ng3EoFH+2ozY+4n10yLzjGVALdYAUayF0Nqm9HPk18wax0Oi+4Q==@nongnu.org
-X-Gm-Message-State: APuU4Z844tiq67k1R6GbK2Kxg+bAnyCxsOGCBmlD9AXWQhTLX0QGTaCj
- OcIHi7q5JYO6ODDlkWF51KTmZx+B35bAoFELNhM9lIy3r8TtTCnXkZiU
-X-Gm-Gg: AZFdTZcKQXL6dTApk5hq8aqa7H6F7og19YKZj1UFXElVOFMgcktz9DeD01VmFFG9iPA
- nFLxFYpGiIkA86eY+PyZ0AeqYKNW7B9Fnn2FbLjxVPahYZ9tVZ0/3dxd4c9zj+tVqckU0K7MfGs
- S+nrA30oU+VRZqKGoAYP0PBF+4AgbUEtjJu8smos3OWQfx6abxa8c6RYlVGfDloPRvc4Mk6LXe/
- xa0Gy1DGdcKBRjRjbmsEuH4VRH7Q+/bNZOPdXkZkaULyGFGaK5wr67ImnbnIZcvQ/ahM7ct9skA
- G62jfly05oj2wp/aqLhCkBnWw+BESkttGYxl2XdlPqd5rSFmUd/EjTZfLEnjt4LQz4/F3zbvOc4
- szcOZ4pBL4+kzdewjradcfEJqsGMDl0AJbioQrIguqke6YbBy4W3vOBAdADmKbZ8VZipCnTJ5dW
- Jw4Wp7E5WD5yFrA5EJVMXoWQR9Dx8lNf5APt8FDEU7+4qZwQI4ZEt+e6oC4iwbKhiTREEpLhSJZ
- e4IDsz29IK7S5FvwyB8oXD1R0zBoQrkpdH6KEyaolkuIKKF9KPlR2zP5HDCHzA/A4e97UDK+eTP
- WgJaWkG92KpqY9PQTui0gygafJpCBVKUXw2HdrCQyA9rvo2IzFlEYtS7+W2YuJ/Cm0ZpWWBWdzv
- TdfEcC7N4IR4daF5PHKmK/7Vuggm+uhw=
-X-Received: by 2002:a17:903:4586:b0:2dd:ad73:5b6d with SMTP id
- d9443c01a7336-2f03f1452bemr321636235ad.29.1796048377008; 
+ AL+hErEQQT3sL48QCZKfhu31x6BbV2kT+e3z4Is537mE6yI1Ftn/Q3hhG1/Vdd91O8599tGwre7cF25lvQ==@nongnu.org
+X-Gm-Message-State: APuU4Z+JxDxRTL8xuHcX+O1fer/CWKuOtwmymcbnd0hI+m/0Bss0uceN
+ jLvIuo58N5WxUtnwQMn8r0ET2hgB43T8IYuXhqCvQ/+NsS3dO1fJ+sJm
+X-Gm-Gg: AZFdTZcTW7REcGPedkLtd73eQJZOcKdq1nkY9OLsiWrO3le51lxGBIhbVZFGkrTzBWO
+ cTUeWjL3llumXJ3He7aP/dO0fMiH+IwaFyRc6OZZobhMzwP/zt7PLRrkj1HpwMr7wIGW4vtzNRn
+ UgeoonjLzWLoY4n2zQCOCIQRSNGw/0dLKjVGAEQmWAn8Hr/6C/J4UAr18F3zp0x/RK6hr+SdfIl
+ y5hMIneGUs7TkLuNsCenxXJ6wyI2g/281TEbQ0XTSyK22bNi8OwxsnLzXQ4L2ROJVcxxRQXxB+6
+ DYYIaTOMLXkpMtor6j3vilZ0Bxf6N331V+4gqGIbbpyGewmgeb3yb6Si+t+RtLdjmztgKhcNftY
+ eQlep229naGsCdTZcsfJ/VYGadcybqSlxc0gr12hc79C2wwUH0FrI3sVBuObIYhEcwpB18PGz5D
+ nE/AjgFaE0mD9EnkA/npxS1SbEXt8AQxR+FaVAjn8Wx8EOPD4j+KL+KyjPX6dt8HeWMo0eJATsA
+ ZZLg2Mv8jG2qyulPp7Xj/fRdwQiB0Hi2RTfjnFzOdz6Wmyzm6Qm/zu3rKm0vQv20UWKAL+D6Pxr
+ evmi1j4M+g81hk9bARBhDUKvFCM7clbcSidkTHLaMc5X330lU/YOuBQqT4ApkpfA+4dewzm6YTL
+ Fvi6v/6CAZN/lwo8NDGJl6luGOZYAmpA=
+X-Received: by 2002:a17:902:ea08:b0:2f0:4667:7e36 with SMTP id
+ d9443c01a7336-2f046677fc9mr350082585ad.23.1796048377977; 
  Mon, 30 Nov 2026 06:19:37 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f03ee84027sm166407645ad.7.2026.11.30.06.19.35
+ d9443c01a7336-2f03ee84027sm166407645ad.7.2026.11.30.06.19.37
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 06:19:36 -0800 (PST)
+ Mon, 30 Nov 2026 06:19:37 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Mon, 30 Nov 2026 14:19:31 +0000
-Subject: [PATCH 1/8] hw/sd/allwinner-sdhost: Convert to Resettable
- interface
+Date: Mon, 30 Nov 2026 14:19:32 +0000
+Subject: [PATCH 2/8] hw/sd/bcm2835_sdhost: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-sd-resettable-v1-1-363b45b4769d@gmail.com>
+Message-Id: <20261130-sd-resettable-v1-2-363b45b4769d@gmail.com>
 References: <20261130-sd-resettable-v1-0-363b45b4769d@gmail.com>
 In-Reply-To: <20261130-sd-resettable-v1-0-363b45b4769d@gmail.com>
 To: qemu-devel@nongnu.org
@@ -121,40 +120,40 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Replace the deprecated device_class_set_legacy_reset() with the
 Resettable interface by implementing the hold phase in
-allwinner_sdhost_reset_hold().
+bcm2835_sdhost_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/sd/allwinner-sdhost.c | 7 ++++---
+ hw/sd/bcm2835_sdhost.c | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/sd/allwinner-sdhost.c b/hw/sd/allwinner-sdhost.c
-index 87bb7df..2becd08 100644
---- a/hw/sd/allwinner-sdhost.c
-+++ b/hw/sd/allwinner-sdhost.c
-@@ -835,9 +835,9 @@ static void allwinner_sdhost_realize(DeviceState *dev, Error **errp)
-     address_space_init(&s->dma_as, s->dma_mr, "sdhost-dma");
+diff --git a/hw/sd/bcm2835_sdhost.c b/hw/sd/bcm2835_sdhost.c
+index 2736aa1..e549b57 100644
+--- a/hw/sd/bcm2835_sdhost.c
++++ b/hw/sd/bcm2835_sdhost.c
+@@ -409,9 +409,9 @@ static void bcm2835_sdhost_init(Object *obj)
+     sysbus_init_irq(SYS_BUS_DEVICE(s), &s->irq);
  }
  
--static void allwinner_sdhost_reset(DeviceState *dev)
-+static void allwinner_sdhost_reset_hold(Object *obj, ResetType type)
+-static void bcm2835_sdhost_reset(DeviceState *dev)
++static void bcm2835_sdhost_reset_hold(Object *obj, ResetType type)
  {
--    AwSdHostState *s = AW_SDHOST(dev);
-+    AwSdHostState *s = AW_SDHOST(obj);
-     AwSdHostClass *sc = AW_SDHOST_GET_CLASS(s);
+-    BCM2835SDHostState *s = BCM2835_SDHOST(dev);
++    BCM2835SDHostState *s = BCM2835_SDHOST(obj);
  
-     s->global_ctl = REG_SD_GCTL_RST;
-@@ -896,8 +896,9 @@ static void allwinner_sdhost_bus_class_init(ObjectClass *klass,
- static void allwinner_sdhost_class_init(ObjectClass *klass, const void *data)
+     s->cmd = 0;
+     s->cmdarg = 0;
+@@ -428,8 +428,9 @@ static void bcm2835_sdhost_reset(DeviceState *dev)
+ static void bcm2835_sdhost_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
--    device_class_set_legacy_reset(dc, allwinner_sdhost_reset);
-+    rc->phases.hold = allwinner_sdhost_reset_hold;
-     dc->vmsd = &vmstate_allwinner_sdhost;
-     dc->realize = allwinner_sdhost_realize;
-     device_class_set_props(dc, allwinner_sdhost_properties);
+-    device_class_set_legacy_reset(dc, bcm2835_sdhost_reset);
++    rc->phases.hold = bcm2835_sdhost_reset_hold;
+     dc->vmsd = &vmstate_bcm2835_sdhost;
+ }
+ 
 
 -- 
 2.53.0

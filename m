@@ -1,68 +1,75 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 869D8606A323
-	for <qemu-arm@archiver.kernel.org>; Sun, 29 Nov 2026 12:54:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E0D0606A325
+	for <qemu-arm@archiver.kernel.org>; Mon, 30 Nov 2026 01:02:57 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xXeQ8-0001wv-Vr; Sun, 29 Nov 2026 07:54:22 -0500
+	id 1xXpmh-0003SS-Up; Sun, 29 Nov 2026 20:02:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <bp@alien8.de>) id 1xXTld-0000m2-2f
- for qemu-arm@nongnu.org; Sat, 28 Nov 2026 20:31:50 -0500
-Received: from mail.alien8.de ([2a01:4f9:3051:3f93::2])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <bp@alien8.de>) id 1xXTlb-0001yE-24
- for qemu-arm@nongnu.org; Sat, 28 Nov 2026 20:31:48 -0500
-Received: from localhost (localhost.localdomain [127.0.0.1])
- by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 8783140E01F2; 
- Sun, 29 Nov 2026 01:31:31 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
- by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
- with ESMTP id gi_CGWn2x8c5; Sun, 29 Nov 2026 01:31:28 +0000 (UTC)
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest
- SHA256) (No client certificate requested)
- by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id E7D3540E0140;
- Sun, 29 Nov 2026 01:31:18 +0000 (UTC)
-Date: Sat, 28 Nov 2026 17:31:15 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Konstantin Ryabitsev <konstantin@linuxfoundation.org>,
- Philippe =?utf-8?Q?Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
-Cc: helpdesk@kernel.org, Tony Luck <tony.luck@intel.com>,
- Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>,
- Markus Armbruster <armbru@redhat.com>, qemu-arm@nongnu.org
-Subject: [PATCH] MAINTAINERS: Switch to new ras-tools ML  (was: [PATCH]
- MAINTAINERS: Remove linux-edac)
-Message-ID: <20261129013115.GAawuAY1pLVOxJqe8e@fat_crate.local>
-References: <20260629230756.GCakL6zDDd_g8DIeGD@fat_crate.local>
- <akN99Ov2ngf2BwbG@redhat.com>
- <20260630192154.GBakQXUjMfaPrpc6-u@fat_crate.local>
- <20260703152529.GBakfUaQdmKSLZfqrt@fat_crate.local>
- <20260707095119.4d1107af@foz.lan> <20260707100003.74d18e79@foz.lan>
- <20260707194418.GDak1XEuwUK0K8Xh6f@fat_crate.local>
- <20260710073326.03f40a8e@foz.lan>
- <20261110025449.GGavKHedulqXnOjuzo@fat_crate.local>
- <20261128-married-shrewd-junglefowl-3fae96@toolbx>
+ (Exim 4.90_1) (envelope-from <maobibo@loongson.cn>)
+ id 1xXpmZ-0003Rn-S1; Sun, 29 Nov 2026 20:02:17 -0500
+Received: from mail.loongson.cn ([114.242.206.163])
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <maobibo@loongson.cn>)
+ id 1xXpmW-0001TU-0d; Sun, 29 Nov 2026 20:02:15 -0500
+Received: from loongson.cn (unknown [10.20.42.62])
+ by gateway (Coremail) with SMTP id _____8Bx69EGywxr5RkkAA--.36096S3;
+ Mon, 30 Nov 2026 09:01:59 +0800 (CST)
+Received: from [127.0.0.1] (unknown [127.0.0.1])
+ by front1 (Coremail) with SMTP id qMiowJAxlMwFywxrfiQ4AA--.18227S2;
+ Mon, 30 Nov 2026 09:01:58 +0800 (CST)
+Subject: Re: [PATCH 10/24] target/loongarch: Use 64-bit TB flags
+To: =?UTF-8?Q?Philippe_Mathieu-Daud=c3=a9?= <philmd@oss.qualcomm.com>,
+ qemu-devel@nongnu.org
+Cc: Richard Henderson <richard.henderson@linaro.org>, qemu-riscv@nongnu.org,
+ qemu-s390x@nongnu.org, qemu-arm@nongnu.org, qemu-ppc@nongnu.org,
+ Anton Johansson <anjo@rev.ng>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Song Gao <17746591750@163.com>, Xianglai Li <lixianglai@loongson.cn>
+References: <20261126233604.67722-1-philmd@oss.qualcomm.com>
+ <20261126233604.67722-11-philmd@oss.qualcomm.com>
+From: Bibo Mao <maobibo@loongson.cn>
+Message-ID: <064a05bd-9416-580b-a6ac-3676a9820a3a@loongson.cn>
+Date: Mon, 30 Nov 2026 09:03:08 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261128-married-shrewd-junglefowl-3fae96@toolbx>
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a01:4f9:3051:3f93::2; envelope-from=bp@alien8.de;
- helo=mail.alien8.de
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+In-Reply-To: <20261126233604.67722-11-philmd@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: qMiowJAxlMwFywxrfiQ4AA--.18227S2
+X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
+X-Coremail-Antispam: 1Uk129KBj9xXoWrtFyrtrykCF1xJw45urWkZrc_yoWDWFc_GF
+ Wxurn3Cr4vg3ZF9ay09r98AF1ft3WIkFnavF98XF1ku345Jrs09w4q9wn5Cr4Y9FWxAry5
+ Aa9xWr909F1avosvyTuYvTs0mTUanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUj1kv1TuYvT
+ s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
+ cSsGvfJTRUUUbDkYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
+ vaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
+ w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
+ W8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r1j6r4UM28EF7xvwVC2z280aVCY1x0267AKxVW8
+ JVW8Jr1ln4kS14v26r1Y6r17M2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2
+ x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1D
+ McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7
+ I2V7IY0VAS07AlzVAYIcxG8wCY1x0262kKe7AKxVWUAVWUtwCF04k20xvY0x0EwIxGrwCF
+ x2IqxVCFs4IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r
+ 1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij
+ 64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr
+ 0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF
+ 0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU82ZX5UUUUU==
+Received-SPF: pass client-ip=114.242.206.163; envelope-from=maobibo@loongson.cn;
+ helo=mail.loongson.cn
+X-Spam_score_int: -35
+X-Spam_score: -3.6
+X-Spam_bar: ---
+X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-1.724,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Sun, 29 Nov 2026 07:54:17 -0500
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -73,79 +80,39 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Nov 28, 2026 at 02:21:29AM -0500, Konstantin Ryabitsev wrote:
-> On Mon, Nov 09, 2026 at 06:54:49PM -0800, Borislav Petkov wrote:
-> > Forwarding to helpdesk@
->=20
-> Sorry it took so long -- this kept getting lost. The good news is that
-> ras-tools@lists.linux.dev is now a list and is ready to go:
->=20
-> https://lore.kernel.org/ras-tools/
 
-Thanks Konstantin, much appreciated.
 
-Here's an updated patch:
+On 2026/11/27 上午7:35, Philippe Mathieu-Daudé wrote:
+> TranslationBlock::flags and TCGTBCPUState::flags are now
+> 64-bit, use matching types for the values derived from them.
+> 
+> Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+> ---
+>   target/loongarch/tcg/tcg_cpu.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/target/loongarch/tcg/tcg_cpu.c b/target/loongarch/tcg/tcg_cpu.c
+> index 0549506035f3..743b682f1fb0 100644
+> --- a/target/loongarch/tcg/tcg_cpu.c
+> +++ b/target/loongarch/tcg/tcg_cpu.c
+> @@ -236,7 +236,7 @@ static TCGTBCPUState loongarch_get_tb_cpu_state(CPUState *cs)
+>   {
+>       CPULoongArchState *env = cpu_env(cs);
+>       CPUSysState *sys = env_sys(env);
+> -    uint32_t flags;
+> +    uint64_t flags;
+>   
+>       flags = sys->CSR_CRMD & (R_CSR_CRMD_PLV_MASK | R_CSR_CRMD_PG_MASK);
+>       flags |= FIELD_EX64(sys->CSR_EUEN, CSR_EUEN, FPE) * HW_FLAGS_EUEN_FPE;
+> 
+Reviewed-by: Bibo Mao <maobibo@loongson.cn>
 
----
-From: "Borislav Petkov (AMD)" <bp@alien8.de>
-Date: Fri, 3 Jul 2026 08:19:53 -0700
-Subject: [PATCH] MAINTAINERS: Switch to new ras-tools ML
-MIME-Version: 1.0
-Content-Type: text/plain; charset=3DUTF-8
-Content-Transfer-Encoding: 8bit
-
-The commit
-
-  4c5e70b9a427 ("MAINTAINERS: update HEST maintainership entries")
-
-added a linux kernel mailing list (linux-edac) which gets CCed
-automatically with qemu patches. This is absolutely confusing and it
-should not happen. Qemu should have its own ras mailing list where stuff
-like that goes. And now that it does, switch to it.
-
-Cc: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
-Cc: Markus Armbruster <armbru@redhat.com>
-Cc: "Philippe Mathieu-Daud=C3=A9" <philmd@oss.qualcomm.com>
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
----
- MAINTAINERS | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 9e001a85ee3b..0a8afb4460ae 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -2371,7 +2371,7 @@ F: docs/devel/testing/acpi-bits.rst
-=20
- ACPI/HEST/GHES
- M: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
--L: linux-edac@vger.kernel.org
-+L: ras-tools@lists.linux.dev
- L: qemu-arm@nongnu.org
- S: Maintained
- F: hw/acpi/ghes.c
-@@ -2380,7 +2380,7 @@ F: docs/specs/acpi_hest_ghes.rst
-=20
- ACPI/HEST/GHES/ARM processor CPER
- M: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
--L: linux-edac@vger.kernel.org
-+L: ras-tools@lists.linux.dev
- S: Maintained
- F: hw/acpi/ghes_cper.c
- F: hw/acpi/ghes_cper_stub.c
---=20
-2.53.0
-
---=20
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
 

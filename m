@@ -1,92 +1,146 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36D73606A31A
-	for <qemu-arm@archiver.kernel.org>; Mon, 30 Nov 2026 20:48:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B63F6606A31A
+	for <qemu-arm@archiver.kernel.org>; Mon, 30 Nov 2026 21:43:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=unpredictable.fr header.i=@unpredictable.fr header.a=rsa-sha256 header.s=sig1 header.b=UpZmk8NX
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DNCaJup+;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kjkVNzg5
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xY8IR-0000FP-0o; Mon, 30 Nov 2026 15:48:23 -0500
+	id 1xY99I-0003yL-IU; Mon, 30 Nov 2026 16:43:00 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
- id 1xY8IQ-0000FF-8p
- for qemu-arm@nongnu.org; Mon, 30 Nov 2026 15:48:22 -0500
-Received: from ci-2003d-snip6-11.eps.apple.com ([2a01:b747:3005:200::2b]
- helo=outbound.ci.icloud.com)
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xY99D-0003vI-NF
+ for qemu-arm@nongnu.org; Mon, 30 Nov 2026 16:42:55 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
- id 1xY8IO-000472-8g
- for qemu-arm@nongnu.org; Mon, 30 Nov 2026 15:48:22 -0500
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
- by p00-icloudmta-asmtp-us-central-1k-100-percent-11 (Postfix) with ESMTPS id
- 966C418000C1; Mon, 30 Nov 2026 20:48:15 +0000 (UTC)
-X-ICL-RepId: 01a22e37-2465-7299-ac75-1c74cbb73e43
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unpredictable.fr;
- s=sig1; t=1796071697; x=1827607697;
- bh=HvyoQriQEixR0r641YkkF3Q0m7iSo0ORgG70AlQ1YCk=;
- h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme;
- b=UpZmk8NXRpLwNy3GhbWfq8AB3kHK1lMzBBJeid5eHsQvfx+xm7x5g0Hc+bV/J4Gdqy7C6QMrJpDpqIaMUIcyz9if/6waTrrxV2mmI1ZVipwHk2gjqepdd0G5hWXtc+aVLJAUlKdiX300L8V/Uacv/Vn/th6QpK+wV5VUhRQII3vXVuVHis/GzVLuNgrp4AwGRiUe17kwW1OJ+63fprVy24KhlClm8SuwfQ1lVdwzG91ClAGPngBEn4ZzLezGJvzZafYcImmBjx6qFfaf9ITPJAZGFOOOmqCMBZIcukt43/zg5eqvI9tAZSV2qqUAItOcLeqhJ64EV6KJMj1p+CQqJw==
-mail-alias-created-date: 1752046281608
-Received: from localhost.localdomain (unknown [17.57.156.36])
- by p00-icloudmta-asmtp-us-central-1k-100-percent-11 (Postfix) with ESMTPSA id
- 61E8118002F2; Mon, 30 Nov 2026 20:48:14 +0000 (UTC)
-From: Mohamed Mediouni <mohamed@unpredictable.fr>
-To: qemu-devel@nongnu.org
-Cc: qemu-arm@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
- Mohamed Mediouni <mohamed.mediouni@linaro.org>
-Subject: [PATCH] hw/intc: gicv2m: disable KVM integration when not using KVM
-Date: Mon, 30 Nov 2026 21:48:11 +0100
-Message-ID: <20261130204811.60370-1-mohamed@unpredictable.fr>
-X-Mailer: git-send-email 2.54.0
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xY99C-0001z3-4H
+ for qemu-arm@nongnu.org; Mon, 30 Nov 2026 16:42:55 -0500
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6AUKQKsD3838646
+ for <qemu-arm@nongnu.org>; Mon, 30 Nov 2026 21:42:52 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ lBtQPqa+z5XoStTqHRPcPJ5tBX6gqO4REBDXdOt0nX4=; b=DNCaJup+/6mSywFx
+ 0tWAnB6isF1Vr+nQxRXFV2MJ3CiiTAkzP+yiVbwv3ZSPFu07GCn/4O/Qtx9cONmt
+ irnmweyBLr7/JQy1p5S6ThxwuHOEUAK+llZN6RQCqBMWTMMou8z6GGFY+tbqev+1
+ 7zvEloeWiPc7QfZmI+n8A1dC7OlOEyJMNx+R2SvCjwack5XkLo63SrkexeD1dHXW
+ H2XwqSYOMu1M/H3ghfAZ4yQEEf+rk3sRDQkMdxcjbVZ5KgoiW4N7qcO96mMAfZkI
+ pAlkzHz30QG80n6JjIt95+mc4TjCpk/uU4KPEInCDYMQbPT6beYroftTXmvyDlEH
+ fI30eg==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
+ [209.85.222.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j96c0txr7-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-arm@nongnu.org>; Mon, 30 Nov 2026 21:42:52 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id
+ af79cd13be357-949b0d322fbso1478868585a.3
+ for <qemu-arm@nongnu.org>; Mon, 30 Nov 2026 13:42:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1796074972; x=1796679772; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from:references
+ :cc:to:content-language:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=lBtQPqa+z5XoStTqHRPcPJ5tBX6gqO4REBDXdOt0nX4=;
+ b=kjkVNzg5lfaW1ydooBHHmcXBsrYpF4fuNGllsLfrQ0T3LmL8y5qBpIDl/bB9Wnx2Nl
+ EP9nfx99hFE7TzpcUccddvKMyzvl0gc505+YO4KoaLg18TygQiTDaq4zCD3LSOLvQEmY
+ 1Yg2OhDh74YSpvly/O1cyRSB4EYRaizfenrWWOi0RIMp6LeEMDV64cnFH+T4NbFjiKm1
+ teANOIokXitD2RGeJ3nSg8XDPe1PZcR55oIFIn/JXIE66LVxRJH8Y0VS2KQ2t8Ie3uAu
+ 71S8rwaf4g7xedg24DBmod7LVni7cOAxJ7F0ZddHiIBP8UY5LXbFG84q30huZ8k4ptzN
+ G7PA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796074972; x=1796679772;
+ h=content-transfer-encoding:content-type:in-reply-to:from:references
+ :cc:to:content-language:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=lBtQPqa+z5XoStTqHRPcPJ5tBX6gqO4REBDXdOt0nX4=;
+ b=OID193qlKM+g9+tdxfWIVUT0yg/Xqc/mqQFm2tyKGTQaj/qmaUHpcFQNlRTfaLi3cr
+ hIqgqOA6omFsW0TgfZ3nbruxkwJxWY68kNcQiD5jy65aJvd1A6sYV770xSxqP6PomlNn
+ J/qs6W0Qz6kDQz6ftrgEZ7Vw5urM95bfmZv2TCdw/K9JDN6pSk0qDkMzvxfmey/wTrTw
+ OJyHueIwdqd7jDM4+MT5Fwm5nS8YvNAwexcT/zwBWjSIsCbD8S3t1X8RmHEw5wwSCpA/
+ pds1iWhjjWWPIKSRzXrekjkNt2cIpy+iwCS83pJU0g5qk/VKY1kBckLZwDe9TIYUO/yx
+ JE4g==
+X-Gm-Message-State: APuU4Z+j1m0u2XIrnDXHG0qAH0ruruCdr5B9b8RnRNtvP/I1sRcDhgPw
+ qqof55FZ77iB+gPvHtTcmdwtTXwtPVMKexvThX488jBzC/EAVGp6Qp714QVlnoezk7OGHJu3XCn
+ MoeX0UhFSXDFJTIQ40Z090+rRH4mVF1U821sblbcBgxxOGArD58TAOec=
+X-Gm-Gg: AZFdTZeFkTs1v/iDYjyvHqUlN6mh8A/GmTjKcDGlRoy6FaW3qLBIH43oTArmt/FQuCY
+ 6FTCuTXQXTX0u3YN34x/dHnTyGfHnG4YLg+Zr6U2GFQnlRFl+gFUzcAp8ppvONNyLfHKmhpS0Bf
+ xNEG/drUqYLlPSByCzNj21eYgBVNN7BDT3l7SO4rFNT36EGYiSnBCmAAaLTzEcr6pBmgf6QUwCN
+ 1awuFlJihceZK91NAN7TMLwOOSsEWHRHsgiBIgh0jR53R23+gYygJJ3IjsBY5z8Nj9JQiyut3Vi
+ wwYJs3O7LZjBzdbqwYIs1vSHL/VMrpXG/Mg/fKKyCz+IMBOojDeU8jFHwWUHJY+UeThnh8ACVCf
+ wuE9s+nLiL4DTTeuhj9pSO7NcR9ig56OPM0Hi+i1C5Z2MgxC36GRjrn5gmDtkchz01+8SfWWHvR
+ MaXwqQWO/ZZ84nBEIGCxqypa+kTz3a+Cs=
+X-Received: by 2002:a05:620a:28c9:b0:93e:c12c:f128 with SMTP id
+ af79cd13be357-949bab0bfd7mr6322121185a.67.1796074971665; 
+ Mon, 30 Nov 2026 13:42:51 -0800 (PST)
+X-Received: by 2002:a05:620a:28c9:b0:93e:c12c:f128 with SMTP id
+ af79cd13be357-949bab0bfd7mr6322116485a.67.1796074971100; 
+ Mon, 30 Nov 2026 13:42:51 -0800 (PST)
+Received: from [192.168.1.14] (alyon-655-1-564-32.w80-9.abo.wanadoo.fr.
+ [80.9.105.32]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bb895f7bc1sm379333595e9.3.2026.11.30.13.42.49
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 30 Nov 2026 13:42:49 -0800 (PST)
+Message-ID: <b4712d6c-7759-4a93-97b7-c0ec1984fc1d@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 22:42:48 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] hw/intc: gicv2m: disable KVM integration when not using
+ KVM
+Content-Language: en-US
+To: Mohamed Mediouni <mohamed@unpredictable.fr>, qemu-devel@nongnu.org
+Cc: qemu-arm@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
+ Mohamed Mediouni <mohamed.mediouni@linaro.org>
+References: <20261130204811.60370-1-mohamed@unpredictable.fr>
+From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+In-Reply-To: <20261130204811.60370-1-mohamed@unpredictable.fr>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Authority-Info-Out: v=2.4 cv=crsOAF4i c=1 sm=1 tr=0 ts=6b0de10f
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=HxOO8S7qDNDRVQTpMkN7:22 a=y_sQRuLYfanAyLy2Fkar:22 a=p0WdMEafAAAA:8
- a=KKAkSRfTAAAA:8 a=BEwsS9CMkYWyUqLp96QA:9 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4MyBTYWx0ZWRfXwNunLdNzX5W+
- MQCylATJKOTiKSPqIZZV7QWY1zcob+TuUGTGeBkNJjALadgffg2cOyvUmdOX0acZCQDzaKE2F+1
- fDKlkRHUy4W+oLZB+pkjiv4MNUQGN7A=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4MyBTYWx0ZWRfX7sV3OyViAzLF
- TsjWwQtcjM5YM/WadZFWxQvPosrs6gQwnIxAsT6U+LCJoYcye3kL8SRdRYV7U8q4PI/2PoOXYWd
- /H7vGe3mQo9Z2RMGimKybWCdLfB2wiM3PXPkfFL6k7C/C8hQP3stYYfzTsxkKcNv52sqO5mnleB
- GzrIHwSRIHXtcFe4pM+ToLsVDcP5bbZpPM6bib9C19rwkOgyrvCNLLlM6UyjfDFWxenE6IWP2LP
- a+hfW2DFbr+cgmhI+CicGXpHc/g+QgOuzEZw+migXU1XfmcM3e4PwUpsdtIj0lfOBXspPxJeLii
- kYAArstXa6ZkeDvUaH2mm+nipQSo7nEM8isJDcq97L4w3mK0dQpfFumi2HpxlI=
-X-Proofpoint-GUID: QVTFfipkfSRQpdxhXEuuRa2bc3AAGKqH
-X-Proofpoint-ORIG-GUID: QVTFfipkfSRQpdxhXEuuRa2bc3AAGKqH
-X-JNJ: AAAAAAABVqAfSTRuK3YgnJ6xt8D6yzVGRy04um27LNQaRatDWrxZDWtfFH/z3y2h27XTy9
- /JOjX6KpWDO4YqKRZLRX0TWNsOyxHQgviyp+l2ow1xzp8iVDKi1ldeIf+0UPVSZvH6bTd4
- e3msQyV2LRAdCUAApqxe3D7uilk2IBbQcMSzDSebJsmg2ndmr4VyEL7GPFHyud15TdylJ6
- douDYvpNk4422qdc2kpHPUuXBLxbq+MyRvev7IrMgTTpWcu9LX/vI8heHQVkg84412tg1h
- eH4SReyQrZs1hG1ZOp5g1dK1p1kZZOFQ5ytpl9HI0BNinHyRXhqBo6A/RE5z13gLqeIEe2
- N3RREa3P6GLmiJ0kOQRIouvIcwS1hr13JCyRGNcxyt5gltBEUSozpJX7wL1GL0R62gXbEk
- oNWIrPAuSWlXfHwYs33fyhGztTmHBBGm7pHACawrJ/wW0hizY4FYWbo8WB3bNbgweAY5Ie
- q9Ygx3lyB8aNkTVFHAy82mMg9yZ/UYorq9vJJ43JShtL5OLZIJhPJ3bBhewFl0cp+Q668q
- hhb6JEfKcVQYHPBUVV2VwCtuKDusmEEaIv2m8A30dnMai6YZlxLR1yI+CyhgMb+yIfLkHI
- t9H3RNMXilHWD/rMAdsgwepIRjXotTOp9+DwwY4aqumlUuQkuNRsjJI+nfe8ecKNbXI/xO
- B4ynDHOx92MFTSfQTXxJgwxQWZ3uDlvTIo0bqsB1QbNRBhBOOGfvjUCylzpCMQg/jWsaxE
- GcuyHkOTzDF8Tr5a695+fy/7fryXyFCAtZdcJTiI6RJ3Moti01ArppEEf+xL7FkGvrNnG7
- S5R3K73NzfXVXJtWH4gXfj23UTHiSF0mNzth6pNoAHhxh8dfuX00nqSAuJdBVxpbJmYccP
- ua/ak3Mu4GLu1S4NUxt9Qfg3BRNdpHRqa4Hp9g0U1KK8nJZozs3Tm8XmQHrEcnEIKJsmI8
- uA1Mqq77RSqSLF8OKQ7My0QEkrqfdhmzQrUtbMutTiDPVx6bURWWX6hm5/EbVvCZ5GF9r7
- ZNrbw+OsPmy7pqzKfeeuYyGihYw7NRUwDASM6lkytU25NJNkq3obY+pDElJQUyukvxdhq+
- aIsP3lrd35ezdE7xNyErfUELqR4ZRCk6V0K+akWdsO0IOWRTX18LmXH2203U44Svp1KGsm
- 4d3rhVpz50z9Ac73+KWe01n26iwTfprZeE4k0xBSBlod7cZbp7+h3s3yH3rYDvfv4bZ1Lz
- rwuuF8wMXJTIGGD81y3y
-Received-SPF: pass client-ip=2a01:b747:3005:200::2b;
- envelope-from=mohamed@unpredictable.fr; helo=outbound.ci.icloud.com
-X-Spam_score_int: -4
-X-Spam_score: -0.5
-X-Spam_bar: /
-X-Spam_report: (-0.5 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001, SUBJECT_DRUG_GAP_L=1.561 autolearn=no autolearn_force=no
+X-Proofpoint-GUID: Kchxa9-eRQbjy9k18FdgvKpftXunzmgA
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4NyBTYWx0ZWRfXxe2wCt97e5/p
+ 3DC3D+8XdlAw+tA/vlLA1xFipJRdEEcIDtWL9spGralVqyxdXkwVjNvWJ2Nt7UPb/GAOC3nfHLy
+ zwmPyoLrxMrr1h55LeZ7QxFgUIwxyo0=
+X-Authority-Analysis: v=2.4 cv=OvnaWC/t c=1 sm=1 tr=0 ts=6b0deddc cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=lZDquRDjqjh+6htrSBzAZQ==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=p0WdMEafAAAA:8 a=VwQbUJbxAAAA:8 a=KKAkSRfTAAAA:8 a=EUspDBNiAAAA:8
+ a=LfsA7Cq2GQzuzbZ-N0YA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=PEH46H7Ffwr30OY-TuGO:22 a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4NyBTYWx0ZWRfXwu6X30nq2msj
+ dtEwvavnwhbTntVPI9onACEzoeLF2R6X7CSzXksttRBpO+31znHhT9DiN3/H0mSz7AO0G8o6GpA
+ uGroFD9PX0FQg4c1ejcUMYTjiFA0dDl//1+4RakyCBnZWGSY3EOvzZiqZs104drkzus3NklJyFi
+ x7Wi0daahSLDC1I0iOocZaMH5SduLwxB1hhy6IOQUXnHUgei5E6OhQxvNySqdAQADKxOd1rMGs1
+ GpHgGweco9Lnzs6NrBEneY8WOUCIuJVfj8ijnWQqmJEB//lgcokNijsIA5jKDVxmxHRkRu6Q5w+
+ i8bTDCwMFdfeOnBhOAM8GEddsBNw1NCJ5CyNvrCPdMHIJVYnl7bP+eEqb/5S4G3xn0EoFm8rZfp
+ 0th0y6Qbk26g+SuxUPJYmU2bhpgB7AM1OCcfUMQInK7maaoF+P+ZJzNmJvWGXlD1cRkOLcWxymA
+ qVFPRjYTt+LJDFkykfw==
+X-Proofpoint-ORIG-GUID: Kchxa9-eRQbjy9k18FdgvKpftXunzmgA
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 priorityscore=1501 malwarescore=0 clxscore=1015 suspectscore=0
+ lowpriorityscore=0 adultscore=0 impostorscore=0 spamscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300087
+Received-SPF: pass client-ip=205.220.180.131;
+ envelope-from=philmd@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
+X-Spam_score_int: -11
+X-Spam_score: -1.2
+X-Spam_bar: -
+X-Spam_report: (-1.2 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ SUBJECT_DRUG_GAP_L=1.561 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -98,44 +152,50 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
 	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,SUBJECT_DRUG_GAP_L,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+On 30/11/26 21:48, Mohamed Mediouni wrote:
+> From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+> 
+> Fix an issue where KVM's irqfd code path used
+> despite KVM being disabled.
+> 
+> Fixes: 9718e4ae3 ("arm_gicv2m: set kvm_gsi_direct_mapping and kvm_msi_via_irqfd_allowed")
+> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5022
+> Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+> ---
+>   hw/intc/arm_gicv2m.c | 6 ++++--
+>   1 file changed, 4 insertions(+), 2 deletions(-)
+> 
+> diff --git a/hw/intc/arm_gicv2m.c b/hw/intc/arm_gicv2m.c
+> index b343e17ca5..c05ab7860a 100644
+> --- a/hw/intc/arm_gicv2m.c
+> +++ b/hw/intc/arm_gicv2m.c
+> @@ -156,8 +156,10 @@ static void gicv2m_realize(DeviceState *dev, Error **errp)
+>       }
+>   
+>       msi_nonbroken = true;
+> -    kvm_gsi_direct_mapping = true;
+> -    kvm_msi_via_irqfd_allowed = kvm_irqfds_enabled();
+> +    if (kvm_enabled()) {
+> +        kvm_gsi_direct_mapping = true;
+> +        kvm_msi_via_irqfd_allowed = kvm_irqfds_enabled();
+> +    }
+>   }
 
-Fix an issue where KVM's irqfd code path used
-despite KVM being disabled.
+https://lore.kernel.org/qemu-devel/20250308230917.18907-10-philmd@linaro.org/
+but 4e365e7d2a212580e7c17ee5a784db792b9d752d was merged.
 
-Fixes: 9718e4ae3 ("arm_gicv2m: set kvm_gsi_direct_mapping and kvm_msi_via_irqfd_allowed")
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5022
-Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
----
- hw/intc/arm_gicv2m.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Discussed with Cédric during the year, kvm_irqfds_enabled()
+should be accel_irqfds_enabled(). (Generally we shouldn't
+have accel-specific calls in common code). Anyhow meanwhile:
 
-diff --git a/hw/intc/arm_gicv2m.c b/hw/intc/arm_gicv2m.c
-index b343e17ca5..c05ab7860a 100644
---- a/hw/intc/arm_gicv2m.c
-+++ b/hw/intc/arm_gicv2m.c
-@@ -156,8 +156,10 @@ static void gicv2m_realize(DeviceState *dev, Error **errp)
-     }
- 
-     msi_nonbroken = true;
--    kvm_gsi_direct_mapping = true;
--    kvm_msi_via_irqfd_allowed = kvm_irqfds_enabled();
-+    if (kvm_enabled()) {
-+        kvm_gsi_direct_mapping = true;
-+        kvm_msi_via_irqfd_allowed = kvm_irqfds_enabled();
-+    }
- }
- 
- static void gicv2m_init(Object *obj)
--- 
-2.54.0 (Apple Git-157)
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 
 

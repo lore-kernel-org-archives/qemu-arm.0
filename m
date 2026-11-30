@@ -1,98 +1,97 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38E28606A337
-	for <qemu-arm@archiver.kernel.org>; Mon, 30 Nov 2026 11:19:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 094E5606A689
+	for <qemu-arm@archiver.kernel.org>; Mon, 30 Nov 2026 11:34:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gcH4ItUV
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xbNfbspR
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xXzPS-0004KJ-27; Mon, 30 Nov 2026 06:19:02 -0500
+	id 1xXzeI-0004Zb-Ju; Mon, 30 Nov 2026 06:34:22 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <bmeng.cn@gmail.com>)
- id 1xXzPP-0004JJ-NT
- for qemu-arm@nongnu.org; Mon, 30 Nov 2026 06:18:59 -0500
-Received: from mail-yw1-x112d.google.com ([2607:f8b0:4864:20::112d])
+ id 1xXzeC-0004YJ-KL
+ for qemu-arm@nongnu.org; Mon, 30 Nov 2026 06:34:18 -0500
+Received: from mail-yw1-x1136.google.com ([2607:f8b0:4864:20::1136])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <bmeng.cn@gmail.com>)
- id 1xXzPN-0001B5-So
- for qemu-arm@nongnu.org; Mon, 30 Nov 2026 06:18:59 -0500
-Received: by mail-yw1-x112d.google.com with SMTP id
- 00721157ae682-8b4ea3c5afaso68670687b3.1
- for <qemu-arm@nongnu.org>; Mon, 30 Nov 2026 03:18:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796037536; cv=none;
+ id 1xXzeB-0004Je-4H
+ for qemu-arm@nongnu.org; Mon, 30 Nov 2026 06:34:16 -0500
+Received: by mail-yw1-x1136.google.com with SMTP id
+ 00721157ae682-8b4d26094beso84533307b3.1
+ for <qemu-arm@nongnu.org>; Mon, 30 Nov 2026 03:34:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796038454; cv=none;
  d=google.com; s=arc-20260327;
- b=C/yZPDZFR96fSIkCPccknFWYNGdDV51B7l8bbikO/DiITlEHqyINjbCq/onyq1Vr9a
- gLz2Ay7OWUs1571kR253+HO6Y67RcaOgNqcw73ch/IL+bI65k9owcUmyVXA2HwWOk2UZ
- qug9BeCpBbvr9ZmV6RIGIkBO6jKvb9nucrn1YaRxNAB7IKIRtw70EeB/q/puzMrJ8R8g
- uKCTzVFbjjGrcN3kcjWvzKLzeIOQuNuQKFQCa3RNUHGGS5f0TnBMX/zfGV2DzETrUHwj
- 1ry3DKvR6iJJInHBtO2IePsIGPjqfRhtAUOd8tLIMy4cUIrzHbu0RkxqHn9jH5ZoQe+/
- DoLQ==
+ b=goXl6I7ffQNAkcbLLTC1B2XgKeulcD5mvuae12osXu6bOpBXWMoA0QqFSh8v0ocpik
+ DAP05GwwAYl6xP3+C7dFpohCVbJJo5AeS/52sE+z1rudWfAB/aVGRxRGv+AkjpeEOLPf
+ +DYJYyl8dbTn8Zk6afC/KyzSDV2TJPxvzxt3OvcPn93YN8ySbNheyDDRiW2ryo/dcEWZ
+ 6bLwIJmhxWP+BCn75fsJOreRXH+v94FDtWNNgaThd01DPbqDWHAbTD+b9TDZCy1r8KyE
+ vRPSEeMm8XxPdFOCRjkLGMrvAtzaIlU17hJsptfA19bhUlZcetdwKV7g8jA9M16Eb4B8
+ qfiA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=uEkeOs01JZB29kELP87V9GwBU6VeLZaZmwFbjDtOjmY=;
- fh=+1TSqEwLZ7nwfCYV/KJNQ7b7ThEcuNyIzgmyZdrkKUM=;
- b=Jr6kAn7I+Rk1/TejVMP2EbnDiQj9a3cskhKOO8RbAvpXUu0xAZ3NfExPrhVOOHZV1R
- lqKJMnWykln1GCbqbRY5qzvJhkgkrihtJQHIGB5tei6U/5Tx8K6V3i0CX0NcauGBzqu4
- sxuKlyo2DIU4HmzaPYaJcpyae6lMVjGlMe7itK4yQ7b6tlSq5nGz8rZG7SRpq/jt5Hgg
- 76859VZML3RXZm5UKsmrYk8VKzRnqubYYGo61DuOshCgDfTXGldjC3eQjsgKrE+v7dvn
- jdHnr9pe9NWwJQqm9SS/UyIC6RDWVkMwSLjNj1JvFPzqfamLdGeFuZW4ZboSw4DMaH7I
- Kfmg==; darn=nongnu.org
+ bh=cdXoGgBzAoVIWj5tW2Nai/BNVWxh5OrUpY/Lt8yEmPE=;
+ fh=d+0Vm3V5yZzJkzskIm9LNZH7f4yzG0msLD7tewS1o7A=;
+ b=AQcnF4DJTpDMjwgbueJQfvab51yUcFg99FVcdxFJgOIGYUMm95rPbQeENvRHBRh73l
+ ZtdVfkpLHtOfm2mCcmyvYCOGnTaDlfpfPymPFlvbJhA/Weo0ehEANEnEX7p/GVciqfVP
+ 0Gs07tBOSNoz4lmgTOaagqEaQ23cbv2eyungV0M7iwdtY7/bZ/urL0QQi+AjHIl11koL
+ AqkmvkC4nhlyNmto0hGE83+JI5tPeygVYw0AsrSwPp0TQ9/wJ06K+8LeUeorFljMzE8g
+ NYyjBR/haLhbgNTxZqjbi+W0PUtD9JGlWqroGkoozmSv09Z5rhy4O+hfiPyGUHIW7T4S
+ CxPQ==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796037536; x=1796642336; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796038454; x=1796643254; darn=nongnu.org;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=uEkeOs01JZB29kELP87V9GwBU6VeLZaZmwFbjDtOjmY=;
- b=gcH4ItUVWrWwfH+4zrgUNmA1ILi57IdyvyVGQSdesGiV23kRgrfRvpRC5im+n5AhtQ
- wu+EQyGPEYuRKdi9pKQyyn/nbvS8gNJCqRJfnmwLQblXgzWKpBCBmNy0IshuKcf1A59X
- zjjIpyPHua5BevFmv47ZrEOFOzbEBUD0kAOXIzYi1UwIvZ6Gt/eGY+ikiL+nsO8aH2Sm
- 7TmumXvX+hzzEwgzX+2h2nLTDCeEc6JdrOJmIISGxM7142+DbdgNmkXeeTdQcUi7ABp2
- +hd0G6TNxoEaR7NshJE5qI/bD2p1ZEOqskrjXTzdBrq3y82ChU1iZfhFPt8voICaYHek
- 6+9g==
+ bh=cdXoGgBzAoVIWj5tW2Nai/BNVWxh5OrUpY/Lt8yEmPE=;
+ b=xbNfbspRd4rPwYI9YNj++hkl5tSMN3Fao0gHr/Q98D5cMNIsMvbYlg0r+l0BVSIFgF
+ 1EExKlUIoYhNoCsNTWqXlIPpa0SI/hAriPy7MddFIUHX45RF5rbP6MmfGuV+in6f0spy
+ Im0n60gtDF5CzTkEQGTIAQ9YUgTtu0KqOmi3ZwSVDELZJ3pPvowEJT0myWEaJbhxm+nz
+ oeOxxneaIIBgmEvfOAIhu2ly4xzWyHlwXr55HwV2kv87zVKykWjRI+ZXdXDws9Ltdnk7
+ 2SI5H6jvtnZ4C1vdD2Yu8+YgcMD8G4XOmNdT/O3nEQ6o05tM0DaMF7ai310RL694NLnA
+ EuVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796037536; x=1796642336;
+ d=1e100.net; s=20260707; t=1796038454; x=1796643254;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=uEkeOs01JZB29kELP87V9GwBU6VeLZaZmwFbjDtOjmY=;
- b=BdzG1GEmfSWc95TXqGhLHxHVIsWyCNLOLMf5DZdf59gFVUeCHWU+v/lECT8egx1G0V
- RNSvs9Awy1yAtkP6Zfxni7kgtA2nk0cTX3v51hzNdO5SaejPw7q8VRlvbMDmPha2Oi5k
- Inntv3WH05LYsIg+CQ7dpjaHVo8VeK71O7oE3jBRAxsBxI5jYRSsaEFfGS48kBBdybcE
- hmljgIJQBcvuP4OcbFJ06m7pwLIe3I0zWgBJNx6V1VsM9phYyGGCMsxmMBZvZzERjEof
- GzAkDui5sj0ax2pb2w/0TXP7TRRwZfrFSsFbOv/y5q/Y25vWJ47TrUjkTFOvYHgf+/Pk
- GcrA==
+ bh=cdXoGgBzAoVIWj5tW2Nai/BNVWxh5OrUpY/Lt8yEmPE=;
+ b=X+Gkopy3FBZhnJjKh4nAt/vlpeopjR9dIxeBAZNl0d0EcueI7tFbcJtizZGHd/3QgG
+ Ivn7YzmS31iWci+E/mM2hf6Q5i9o9Tnhmb1OhFEMOMxh6lL0hXLlPIiD+ZOxNn7eBFGB
+ ycz3v3WCSwIy2i9cdi6szTLoZWNW19VDCZIvvwv6tk9CL2kbLFbXKLtlYTW8C40eY9sP
+ mGTgRG5GTFy2CXQLXNZHqP1EfkGL3GoVh7ZGpLBiM8Zb3C5b/7pqTB523j8Fh43HhSmI
+ LjBQ8/rSEplqvwPyDoP5u2DwNIu1W50Pqhai3h0mKUk7ck4LHrV/iTlPknkJ1yMqMn2u
+ DlpA==
 X-Forwarded-Encrypted: i=1;
- AL+hErFnBDaLhWeRu1sZMfMtSOP/0XwHtBPrYiVN/ii/xBROYTYmhMio5yVasAj/9QxEcqLX2ZIR4rjxjg==@nongnu.org
-X-Gm-Message-State: APuU4Z/jPhSXrkikJjcuaDuZoO6x+KSgKG9NcdmGSkvRvOkkNvsWBS1z
- yQPASY4AVy08eL0lxeWNb/cYU4k9lAfD/d/0QmWnztZJU1+cRZPeQsNMzJXoprmxLqmKX7GyOEI
- f0ny2WAUNCHGk9CS9eYYRACq5gZsIL90=
-X-Gm-Gg: AZFdTZdAOoMWuGnV/nzIL9HLpge2mqVOvDQj2sF8SD76y1tfbNyGdxatLG7dglhlAOc
- NEigyd4GixagwKCPQgRftqbrH235vf5g/lTFufEmzj//1s8b4ouG0RmzwnMq9noRAiPlK6dWc3N
- JlhPr6IwaCBEjXXne+N/RC9cYWbIksaTnSmIjbfBrySFrgBCan6OkjYE32f6rfO25JJcwiSHwO6
- +dyM1w2o8dTfB4XN6hnvFgyvPqLOtJAqjkI4jCYYHC9RaMUNTSza7BmsvuJbPd+hCwLATxzlx5L
- CKCTSzoAmPVAHlBZ265LLX8Ze3ZcT1y8focYbjJNytDiMDv8UPiuLqKueKubkPbPbh5dtkh1ArY
- s3bkW/qAn6NKaVgEhoyEY0xFoBnTZ1dD+yl5zdlyFlxtI48bYJiJZAKrQ1i1m5UGbuZM=
-X-Received: by 2002:a05:690c:370a:b0:8b3:90df:6264 with SMTP id
- 00721157ae682-8b52032cae7mr111479037b3.1.1796037536318; Mon, 30 Nov 2026
- 03:18:56 -0800 (PST)
+ AL+hErGi0YVAAlz0PXw6Syp0BCPShFTeJ7aJdmNTGb+frdPJtV4U0/JET18QmA6WR2Yy02W902/J57G7tQ==@nongnu.org
+X-Gm-Message-State: APuU4Z+iRd01kN18P512b0HdikIJrPQdvsCO5ipdxwIsYDYwvz8F9eTa
+ xZVxnTzHVy0aWGDXN5ewstzt2FDucJ1QhbL48ClPZJj7NXZYz+O8G3A/HTpPB3f+YGZ0gPslwyS
+ 7Jhq146NYGma/C93dAnwcydPCKK6UbuU=
+X-Gm-Gg: AZFdTZeC04Uo9mKwjfywC0eQHv9+vHnLu15XpTOGkLBZyo3fYsfMpx+Ek8sDwoDdS5C
+ O+6r68+tRq7fz4qMgepQyyvqwxP1EWlQSK3AEeAMbS9D1kVx7e6U6ibkuG7XqDhknUCjdW+8jDZ
+ 7aTu358uDBiGBqHQMM4RTZW6wzGHoiljKlJKsN5op5XesriOp9Re809doMEXgr7ZbEiEa0M4zME
+ 1LyRb7B6Q5zw/95k5Vnwvs3Jap5RuxmHYxZYpBKg2aYXvkPfLOnl7wu5KhPWHfTaw7d+VbQP82E
+ Ni4a0KO2xtJGzV7gaGnXNGNTUZzgLA18CE+q2vWmw3g6JcYA0yZ87lZnN6lDkFCFq1tvQOF3B58
+ yt/uKZSXPqr728FbnHki7Jcf+AotluAiAvzFkQgCOzspDucXeBUiNIy5m8AJM/1y/tqM=
+X-Received: by 2002:a05:690c:e17:b0:8b4:ccfc:e38b with SMTP id
+ 00721157ae682-8b52049683emr139037267b3.24.1796038453848; Mon, 30 Nov 2026
+ 03:34:13 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
- <e5b4867a457e5e2adaf17ea82781b13fce5d3489.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
-In-Reply-To: <e5b4867a457e5e2adaf17ea82781b13fce5d3489.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+ <369a0eac27aee26b517c022307594994f6ace13d.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+In-Reply-To: <369a0eac27aee26b517c022307594994f6ace13d.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 From: Bin Meng <bmeng.cn@gmail.com>
-Date: Mon, 30 Nov 2026 19:18:45 +0800
-X-Gm-Features: Aa3M54pU-JzQMRZWqJnaB-3T8QgG8m3jqibEdYowcdJQZsGUmTUxdxhHJpQBIMo
-Message-ID: <CAEUhbmWfearOFhrBp5EG6bkccmx-tqXoTgjZ5GLJGB7opw_nUA@mail.gmail.com>
-Subject: Re: [PATCH v2 01/20] hw/char/dw8250: implement the UART status
- register
+Date: Mon, 30 Nov 2026 19:34:00 +0800
+X-Gm-Features: Aa3M54oZDPUpqMM1f5a8_SXFG6aO9GYhZNPYXXv-OWWJxvD7EBaKtgncWfUjbEw
+Message-ID: <CAEUhbmWi7E2oWcAVZQVgoqs+en0pewu30iakp3udVe8aYaVgbw@mail.gmail.com>
+Subject: Re: [PATCH v2 02/20] hw/char/dw8250: expose the baudbase property
 To: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org, qemu-block@nongnu.org, 
  kvm@vger.kernel.org, Peter Maydell <peter.maydell@linaro.org>, 
@@ -105,8 +104,8 @@ Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org, qemu-block@nongnu.org,
  bin.meng@processmission.com, tangtao1634@phytium.com.cn
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::112d;
- envelope-from=bmeng.cn@gmail.com; helo=mail-yw1-x112d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1136;
+ envelope-from=bmeng.cn@gmail.com; helo=mail-yw1-x1136.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -138,166 +137,17 @@ du.cn> wrote:
 >
 > From: Chao Liu <chao.liu@processmission.com>
 >
-> The Rock 5B machine runs a vendor U-Boot and Linux that read the UART
-> status register to check the transmitter and FIFO state. Implement the
-> register.
-
-Worth mentioning the reason why moving some macros from serial.c to serial.=
-h
-
+> The RK3588 SoC clocks its UARTs at 24 MHz, so the embedded serial
+> device needs a matching baud base to calculate the guest baud rate
+> correctly. Alias the serial-mm baudbase property on the DW8250 device
+> so that the SoC model can set it.
 >
 > Signed-off-by: Chao Liu <chao.liu@processmission.com>
 > Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 > ---
->  hw/char/dw8250.c         | 35 +++++++++++++++++++++++++++++++++++
->  hw/char/serial.c         | 21 ---------------------
->  include/hw/char/serial.h | 25 +++++++++++++++++++++++++
->  3 files changed, 60 insertions(+), 21 deletions(-)
+>  hw/char/dw8250.c | 2 ++
+>  1 file changed, 2 insertions(+)
 >
-> diff --git a/hw/char/dw8250.c b/hw/char/dw8250.c
-> index 50baeae62c..80ace7f7a7 100644
-> --- a/hw/char/dw8250.c
-> +++ b/hw/char/dw8250.c
-> @@ -6,6 +6,7 @@
->   */
->
->  #include "qemu/osdep.h"
-> +#include "qemu/bitops.h"
->  #include "qemu/log.h"
->  #include "qapi/error.h"
->  #include "hw/char/dw8250.h"
-> @@ -14,20 +15,54 @@
->
->  #define DW_UART_REGION_SIZE 0x100
->
-> +#define DW_UART_USR   (0x7C >> 2) /* UART Status Register */
->  #define DW_UART_RE_EN (0xB4 >> 2) /* Receiver Output Enable Register */
->  #define DW_UART_DLF   (0xC0 >> 2) /* Divisor Latch Fraction Register */
->  #define DW_UART_CPR   (0xF4 >> 2) /* Component Parameter Register */
->  #define DW_UART_UCV   (0xF8 >> 2) /* UART Component Version */
->  #define DW_UART_CTR   (0xFC >> 2) /* Component Type Register */
->
-> +/* UART Status Register bits */
-> +#define DW_UART_USR_BUSY BIT(0) /* UART busy */
-> +#define DW_UART_USR_TFNF BIT(1) /* Transmit FIFO not full */
-> +#define DW_UART_USR_TFE  BIT(2) /* Transmit FIFO empty */
-> +#define DW_UART_USR_RFNE BIT(3) /* Receive FIFO not empty */
-> +#define DW_UART_USR_RFF  BIT(4) /* Receive FIFO full */
-> +
->  #define DW_UART_UCV_VALUE 0x3332332A /* "323*" -> v3.23a */
->  #define DW_UART_CTR_VALUE 0x44570110 /* "DW" */
->
->  static uint64_t dw8250_ext_read(void *opaque, hwaddr addr, unsigned int =
-size)
->  {
->      DW8250State *s =3D opaque;
-> +    SerialState *serial =3D &s->serial_mm.serial;
->
->      switch (addr >> s->regshift) {
-> +    case DW_UART_USR: {
-> +        bool fifo_enabled =3D serial->fcr & UART_FCR_FE;
-> +        bool thr_empty =3D serial->lsr & UART_LSR_THRE;
-> +        bool tx_idle =3D serial->lsr & UART_LSR_TEMT;
-> +        bool rx_ready =3D serial->lsr & UART_LSR_DR;
-> +        bool tx_empty;
-> +        bool tx_full;
-> +        bool rx_full;
-> +
-> +        if (fifo_enabled) {
-> +            tx_empty =3D fifo8_is_empty(&serial->xmit_fifo);
-> +            tx_full =3D fifo8_is_full(&serial->xmit_fifo);
-> +            rx_full =3D fifo8_is_full(&serial->recv_fifo);
-> +        } else {
-> +            tx_empty =3D thr_empty;
-> +            tx_full =3D !thr_empty;
-> +            rx_full =3D rx_ready;
-> +        }
-> +
-> +        return (!tx_idle ? DW_UART_USR_BUSY : 0) |
-> +               (!tx_full ? DW_UART_USR_TFNF : 0) |
-> +               (tx_empty ? DW_UART_USR_TFE : 0) |
-> +               (rx_ready ? DW_UART_USR_RFNE : 0) |
-> +               (rx_full ? DW_UART_USR_RFF : 0);
-> +    }
->      case DW_UART_UCV:
->          return DW_UART_UCV_VALUE;
->      case DW_UART_CPR:
-> diff --git a/hw/char/serial.c b/hw/char/serial.c
-> index fefd2cf9fc..0a9821945c 100644
-> --- a/hw/char/serial.c
-> +++ b/hw/char/serial.c
-> @@ -84,27 +84,6 @@
->  #define UART_MSR_DCTS       0x01    /* Delta CTS */
->  #define UART_MSR_ANY_DELTA  0x0F    /* Any of the delta bits! */
->
-> -#define UART_LSR_TEMT       0x40    /* Transmitter empty */
-> -#define UART_LSR_THRE       0x20    /* Transmit-hold-register empty */
-> -#define UART_LSR_BI         0x10    /* Break interrupt indicator */
-> -#define UART_LSR_FE         0x08    /* Frame error indicator */
-> -#define UART_LSR_PE         0x04    /* Parity error indicator */
-> -#define UART_LSR_OE         0x02    /* Overrun error indicator */
-> -#define UART_LSR_DR         0x01    /* Receiver data ready */
-> -#define UART_LSR_INT_ANY    0x1E    /* Any of the lsr-interrupt-triggeri=
-ng status bits */
-> -
-> -/* Interrupt trigger levels. The byte-counts are for 16550A - in newer U=
-ARTs the byte-count for each ITL is higher. */
-> -
-> -#define UART_FCR_ITL_1      0x00 /* 1 byte ITL */
-> -#define UART_FCR_ITL_2      0x40 /* 4 bytes ITL */
-> -#define UART_FCR_ITL_3      0x80 /* 8 bytes ITL */
-> -#define UART_FCR_ITL_4      0xC0 /* 14 bytes ITL */
-> -
-> -#define UART_FCR_DMS        0x08    /* DMA Mode Select */
-> -#define UART_FCR_XFR        0x04    /* XMIT Fifo Reset */
-> -#define UART_FCR_RFR        0x02    /* RCVR Fifo Reset */
-> -#define UART_FCR_FE         0x01    /* FIFO Enable */
-> -
->  #define MAX_XMIT_RETRY      4
->
->  static void serial_receive1(void *opaque, const uint8_t *buf, int size);
-> diff --git a/include/hw/char/serial.h b/include/hw/char/serial.h
-> index ea82ffac47..6bb6dad980 100644
-> --- a/include/hw/char/serial.h
-> +++ b/include/hw/char/serial.h
-> @@ -34,6 +34,31 @@
->
->  #define UART_FIFO_LENGTH    16      /* 16550A Fifo Length */
->
-> +#define UART_LSR_TEMT       0x40    /* Transmitter empty */
-> +#define UART_LSR_THRE       0x20    /* Transmit-hold-register empty */
-> +#define UART_LSR_BI         0x10    /* Break interrupt indicator */
-> +#define UART_LSR_FE         0x08    /* Frame error indicator */
-> +#define UART_LSR_PE         0x04    /* Parity error indicator */
-> +#define UART_LSR_OE         0x02    /* Overrun error indicator */
-> +#define UART_LSR_DR         0x01    /* Receiver data ready */
-> +/* Any of the lsr-interrupt-triggering status bits */
-> +#define UART_LSR_INT_ANY    0x1E
-> +
-> +/*
-> + * Interrupt trigger levels. The byte-counts are for 16550A - in newer U=
-ARTs
-> + * the byte-count for each ITL is higher.
-> + */
-> +
-> +#define UART_FCR_ITL_1      0x00 /* 1 byte ITL */
-> +#define UART_FCR_ITL_2      0x40 /* 4 bytes ITL */
-> +#define UART_FCR_ITL_3      0x80 /* 8 bytes ITL */
-> +#define UART_FCR_ITL_4      0xC0 /* 14 bytes ITL */
 
-nits: please make the /* */ block indentation aligned with other 2 blocks
-
-> +
-> +#define UART_FCR_DMS        0x08    /* DMA Mode Select */
-> +#define UART_FCR_XFR        0x04    /* XMIT Fifo Reset */
-> +#define UART_FCR_RFR        0x02    /* RCVR Fifo Reset */
-> +#define UART_FCR_FE         0x01    /* FIFO Enable */
-> +
->  struct SerialState {
->      DeviceState parent;
->
-> --
-
-With above fixed,
 Reviewed-by: Bin Meng <bin.meng@processmission.com>
 

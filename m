@@ -1,99 +1,112 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7DB606A31C
-	for <qemu-arm@archiver.kernel.org>; Mon, 30 Nov 2026 13:05:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 594AB606A325
+	for <qemu-arm@archiver.kernel.org>; Mon, 30 Nov 2026 13:16:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Wo0xMivh
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=g+5zx83G
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xY14V-0008No-66; Mon, 30 Nov 2026 08:05:31 -0500
+	id 1xY1EI-0001vw-IF; Mon, 30 Nov 2026 08:15:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xY14L-0008Kf-Lp
- for qemu-arm@nongnu.org; Mon, 30 Nov 2026 08:05:25 -0500
-Received: from mail-yx1-xb131.google.com ([2607:f8b0:4864:20::b131])
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xY1EF-0001tb-0u
+ for qemu-arm@nongnu.org; Mon, 30 Nov 2026 08:15:35 -0500
+Received: from mail-wr1-x430.google.com ([2a00:1450:4864:20::430])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xY14H-0001mq-Fp
- for qemu-arm@nongnu.org; Mon, 30 Nov 2026 08:05:20 -0500
-Received: by mail-yx1-xb131.google.com with SMTP id
- 956f58d0204a3-67db8985419so12678937d50.1
- for <qemu-arm@nongnu.org>; Mon, 30 Nov 2026 05:05:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796043915; cv=none;
- d=google.com; s=arc-20260327;
- b=OYxt34LUG272VQR6kdcLKXXbz6767OTIXx7DIv+oWI9Ga0Ec3KPmX63dBg9zgd4hR7
- TijHnLopFe6Uw92A5BpvwJKZ+J12Zo/6dkr7XpQXjsujSt7iZgL1uBHxTBDeB0c4ebKf
- WhuLeaDV4kqB2KqbYMFOAmtcxiR2Z6k57vMyzzxIO92bUPOHcldwPUawbygggYCNJ1e5
- MsGvMKCF+l2QZN4K+yS+hUUrsdR1Z3MEqIGZfT7Hz88gEik+JSJLWKQV8bwxpj09zswx
- Gx9uabZ4v6uRSdaiBqEOgkLN1FUwODLH+oELsdfMU+LDkw6XmyCkqGdnXR3lG/bOm8vz
- SoUw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=eGl62zrKg7YIrEtLTGLFRZ6O5fqISKKzcPtGTyvTACA=;
- fh=8B92YbI60a4yotqrudIzugLuY9l+GXUMLQiKzFMkeZo=;
- b=IfcFL8wUjQEGy19g2qPZmztRmBLJplizbta/0/bsHwnIHX3Yb+LE9koeMQ1C+q2lRW
- TMR0uhOHujWv7+8PZYimgPUhnCT76KUsAzldB6sxwPUZDwJheVfgD1RwhxBlVUJgSIeP
- SzIh/jDqYn6ZLJvFvYoq43McmW1RpIbuKP1BjA7/Ftzaf/SZbRKAgQE0RhMcea9Req9F
- vN1UIP+Lu6E2M4az8P3DImZDzzKdbiwdqZs+JSV9CtxJmTW09UAfvmDWX4DbtP+/F0z8
- 65HhGolmc625Rr2JU8ELzxCBX6wxWXw1kNpd9cPTfDiExzXkpRYKUk7a9rsm6F3aQ9ws
- pjWA==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xY1EC-0005NO-LH
+ for qemu-arm@nongnu.org; Mon, 30 Nov 2026 08:15:34 -0500
+Received: by mail-wr1-x430.google.com with SMTP id
+ ffacd0b85a97d-4ad6219f7d8so9536541f8f.0
+ for <qemu-arm@nongnu.org>; Mon, 30 Nov 2026 05:15:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796043915; x=1796648715; darn=nongnu.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=eGl62zrKg7YIrEtLTGLFRZ6O5fqISKKzcPtGTyvTACA=;
- b=Wo0xMivhGzpvDfecawJd7ASvfVy6ZlZqsMx0Z5ir0SQZQTjXG+Oa1gp65kOR+8aovF
- Rhm2v//BsIotjAhJfZWDXv1UplDp5xkuxm2uFQFXfNf3UzjTvNdrodECbnh92s6FcmdT
- IoZhOhs+cY0V8Rlgxp2wQPVg0en1jOB7DM2JtKC/MSRFkBPitDoQbc6Zdpann6EwalXo
- p3UdlvYspWdddcMSQjA2toU3C2SEwcGvVy2meMRNLslsVNA/x4b18/4gCfi26amEZDp7
- E4usQNYaLvw9gpy+6Xhizw2bo6fWViKyYweOzpdzXMFkTkaC2U/H03+9M7SuM3P/PsAG
- VSGQ==
+ d=linaro.org; s=google; t=1796044531; x=1796649331; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=GtSxQaqeHa6BvAChWRGXsQFxgYTkNFKAVuPrU9vQu3o=;
+ b=g+5zx83G+DZGlsmNlI9JG7gx4F8o0LBTciYFiKPgOGE4rmoRFZFDxCffqWxuKnz+ty
+ cqclfx3seAAVDavJ+KVgXTmJLXnazzTknoPTshAxlJbox78e5qK+0WS0YF/F0+fzSEwa
+ kxWIVBCL/nG9XGZTfAt0EFWW1rHJMx3oRHAcSsNwjUvBUREBN/bBTkAdpE8vCOjmB2tq
+ wQpVxz9wHYwycnMEXmrrHxbqtJ0pNYyFsp8agUBrcKeY6ulZawlrenMcGiZN9aYpmC8a
+ xJTsZIafOpASxY7PvQ9iWQZPRsXuJvER6gvkZfJiJNCjoRAvRC2NugaWdAZuLuouvL1s
+ 1s9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796043915; x=1796648715;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=eGl62zrKg7YIrEtLTGLFRZ6O5fqISKKzcPtGTyvTACA=;
- b=0dVX4tsH8KprNxsya5Fpj0RP9mjpiUR4yrE3rYRZEkjoyJ3f/QEme1ieOIclC7aZfu
- nHLIeDMIELi1Rr40kZH4+pefFRVbP2GSbWBudwYr1gcjHsoMDSnYYdoQ63/YfTlwSHq7
- h1boxLFbfAp0xdfnsWg9oY57Az1GVGYIRP3TITX25Aohepzyuy3nHW9UPGhWB1WQEjDM
- eOdH5N5SzpJp+TT4RoB0aAZeoX8HWA81Lmw0lCmtdqMKqVzW5jfdEy/IplQTfhaS5rvy
- Ph9xzn92VoOA8lnWSJtdZPPEWvBRtzBb496uE9mDsNWWMcc9i4FkhcHJBVa68crkDPB4
- 5IoQ==
-X-Gm-Message-State: APuU4Z8hk+26k5RSN5XLaEqqqkUV5gnFQQ6Rdy+/Al5hFstDFFOSKvCB
- 9LecRR1y/lr9Mv4rv+dRf5FEEVOl6vZUkayijrrefylqwSptJ5lb3aHtRMBH095yfivH5YfB5Jh
- 9IQ8z9IJE9m5j16J1nHYomwu738kxp//DWIoCIkfIGQ==
-X-Gm-Gg: AZFdTZeScp2f3nxzXr6PClXDMBJIz3Mg3eVkWRJJTsz/V+0O0TIyOmSJqMFAhpbL0zU
- EhcFEr/ZY9FufZa9suOOLBK+y4hNe7YIfYl/pLNPNIBD2Yt8vnarnLUKVVU+Gf8NjmQt6jY60Fh
- I2zm+0r++PcAAxksYy5FMPft4ZdruRz5xCG9DCO3gh4tbwOYRSDsczAwxCDMH8ukdxGUeFvlx79
- 0k0c01PAhGgggEsuzIyl1H+gI4O1ckFsrAY9nlU4aiDbVXKBoUhvJEj602LHWCdYEoFyt4ulJfp
- P97FSSFHYD+0fn5HdGOovDwP6yh8VzFWwOGAClkddTq/RuefVzMiQ0OMNjJfllPSt3lEQ0a4U+1
- zZj0McZ42AHbinZ8nWnZb3X7zYhe5NT/2e9D80o6A4qPine9a5dwdn7xPhTN9yEbjyn6bTv1GAv
- nks33mVYC6XR3h2RR+oAipHF9nFWup+mgzSzp51+yA+7E=
-X-Received: by 2002:a05:690e:4842:b0:67a:2a79:deb3 with SMTP id
- 956f58d0204a3-67df44dca0cmr9863986d50.90.1796043914365; Mon, 30 Nov 2026
- 05:05:14 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796044531; x=1796649331;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=GtSxQaqeHa6BvAChWRGXsQFxgYTkNFKAVuPrU9vQu3o=;
+ b=xDw6g2nIuEBu7GlF1LqYdo4P+8ibVRG4/ky8rqRFOhCScyUjzxHczFgCUBV1goWi9d
+ YPU12oDxtfEc+7z+NQ5XkenC+QiCPFbGFdZFBaZwPa3tnOSkv6tzFQ++tvORH7G6AZ2i
+ 4FHAwSDDRh3q7yfkVdz9MgYW1LxpCju34oAbe4LgzNeKS32qww4OXz5Go2Zht8IXFGDl
+ 71sXDE9j6FvH5K6xe0hLioZbGt3K2//nIgpO3vM7GYWr9qKIGPFVGaHqwqqIYs1eg3kL
+ vbM9y0BMGhDReMxK0GLWBPoKIHbegtkxYkZ3Q7IMg8XLgYnHWvSGM21yW+DkyX6TtleT
+ ukuA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErG0rRyST2ByfsElvJ0B35wyzF/a6nEjjS9750YeF3RqpPMhUmUFiUNj1mlidPJWmpnryln+lQpGfg==@nongnu.org
+X-Gm-Message-State: APuU4Z9oK1wSR4qd0OMGLmLmgyryTgcum1DKfrUphh6tLP7f8/RKpGV7
+ e4a/yb/qOVonyHkACKvwZCVAfqfEAQAAItgRX3nfcu61Kd/WbLxKlFUfC1s8NajxL1Q=
+X-Gm-Gg: AZFdTZdYCWSWyWawak1SnF6AJ6NRvBKK+MkfqjClJbN8B25GfZx3px/EGoF8kR3H0rt
+ ixkpqtWkQYXr4vgYF1WWiyITY6g0E8O/7k5aSPFn8EUdKpHJ7Rr6CGru3sdrEPFs+QIXveMgIY2
+ +JLqW+EmwxAxEZGo+L0T82cBlqdJUp2+W0PpokgUTR2x//QRZ+2qTYaHINvdCc3WQikD+HYmarB
+ tuxeX605nxExLG9t9EwOMnI/gatBUIxxw+k6K5Nu9GNmezAdcz6S0T/NwkHuC3m4vHDa2i98ZMf
+ VWzuYehdFs5K5s0lyo5YjzdWvlyzLBpi7P9cKj8zvpH59w7FIeFmynNhehv26Njjh0uku/j23K/
+ HLPSxbdc0y2Vr7g1SkN0uIIEE7L5TwMZKiQTsUJgmMhJSIolPirSxECRng+BSkQ2z1Nb2Eev/j6
+ 1CS1mmypPjwgkS5tAALSiP7XlNFeAnp4twqWj+n0QDUHRqB4XN9sB2O+U3U/hQs2aau7Jggq2QT
+ FpeV/leBVCcHgF5iuxsf+0kiDCWGwIfWTufaODBPq5lM63mnmN0X+LVQIlfu5KfV3UQTUnuy+kP
+ ULXMsrrod4sW+GGiPoqe6BXgc91y
+X-Received: by 2002:a05:6000:184d:b0:4b7:66fb:b15d with SMTP id
+ ffacd0b85a97d-4b766fbb8b1mr41655640f8f.11.1796044530755; 
+ Mon, 30 Nov 2026 05:15:30 -0800 (PST)
+Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ab6c61f558sm66608086f8f.58.2026.11.30.05.15.27
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 30 Nov 2026 05:15:29 -0800 (PST)
+Received: from draig.lan (localhost [IPv6:::1])
+ by draig.lan (Postfix) with ESMTP id B95FD5FAE4;
+ Mon, 30 Nov 2026 13:15:24 +0000 (GMT)
+From: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: qemu-devel@nongnu.org
+Cc: =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
+ Peter Maydell <peter.maydell@linaro.org>,
+ =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
+ =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
+ Kuan-Wei Chiu <visitorckw@gmail.com>,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Weiwei Li <liwei1518@gmail.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Chao Liu <chao.liu@processmission.com>, Joel Stanley <joel@jms.id.au>,
+ Nicholas Piggin <npiggin@gmail.com>,
+ Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
+ Michael Ellerman <mpe@kernel.org>,
+ Portia Stephens <portias@oss.tenstorrent.com>,
+ Halil Pasic <pasic@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Eric Farman <farman@linux.ibm.com>,
+ Matthew Rosato <mjrosato@linux.ibm.com>,
+ "Michael S. Tsirkin" <mst@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+ Zhao Liu <zhao1.liu@intel.com>, qemu-arm@nongnu.org (open list:Virt),
+ qemu-riscv@nongnu.org (open list:RISC-V TCG CPUs),
+ qemu-s390x@nongnu.org (open list:S390 Virtio-ccw)
+Subject: [PULL 5/8] tests/functional: use immutable tuxboot kernel URLs
+Date: Mon, 30 Nov 2026 13:15:20 +0000
+Message-ID: <20261130131524.35590-6-alex.bennee@linaro.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261130131524.35590-1-alex.bennee@linaro.org>
+References: <20261130131524.35590-1-alex.bennee@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <179598212256.40590.12329204514708436028@burd.me>
-In-Reply-To: <179598212256.40590.12329204514708436028@burd.me>
-From: Peter Maydell <peter.maydell@linaro.org>
-Date: Mon, 30 Nov 2026 13:05:02 +0000
-X-Gm-Features: Aa3M54rdEAwPaXN04rbDfWtIAf6lIufaYJ6WnSIu86TUOBRWl-uRQWqILtE67MY
-Message-ID: <CAFEAcA_JOFf6_O6=w1DJOw_JCHSogzX0mhQKbnJFnV75Ziv1CQ@mail.gmail.com>
-Subject: Re: [PATCH] hw/arm/boot: add NUMA memory nodes to the DTB in
- ascending order
-To: Greg Burd <greg@burd.me>
-Cc: qemu-arm@nongnu.org, qemu-devel@nongnu.org
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b131;
- envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb131.google.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::430;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x430.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -112,40 +125,136 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 30 Nov 2026 at 12:26, Greg Burd <greg@burd.me> wrote:
->
-> arm_load_dtb() adds one /memory@<base> node per non-empty NUMA node,
-> in ascending address order, through fdt_add_memory_node() and
-> qemu_fdt_add_subnode().  libfdt's fdt_add_subnode() places each new
-> subnode right after its parent's properties, i.e., ahead of the subnodes
-> already there, so the finished device tree lists the memory nodes
-> highest address first.  For example, with two 1 GB nodes on virt:
->
->     memory@80000000 { numa-node-id = <0x01>; ... };
->     memory@40000000 { numa-node-id = <0x00>; ... };
->
-> The devicetree specification does not require any order, and Linux
-> reads every memory node whatever the order.  A guest that takes the
-> first memory node as the RAM that holds its image does depend on it,
-> though: the OSv unikernel looks up "/memory", gets memory@80000000
-> while it was loaded at 0x40000000, and hangs at boot whenever -numa
-> splits RAM into two or more nodes.  Without -numa there is a single
-> memory node and nothing changes.
+From: Marc-André Lureau <marcandre.lureau@redhat.com>
 
-How do we know that changing this isn't going to break something
-else that relies on what we currently do?
+tuxboot rebuilds the 6.18.54 kernel images in place, so the URLs
+without a datestamp now serve content that does not match the recorded
+hashes and the tuxrun tests fail to fetch their assets. Point the
+x86_64, arm64 and s390 tests at the immutable 20260930 snapshots and
+keep the hashes that were recorded against them, instead of implicitly
+switching to the rebuilt images.
 
-If the spec doesn't mandate ordering here then the obvious
-place to fix this would seem to be in the guest software that
-is incorrectly assuming ordering.
+Do the same for the riscv64 6.11.9 kernel assets, which still used
+non-datestamped URLs; their recorded hashes already match the 20241122
+snapshot.
 
-thanks
--- PMM
+Fixes: 8ac1aab21fca ("tests/functional: update arm64 tuxrun images")
+Fixes: 09961fafc5a0 ("tests/functional: update s390x tuxrun images")
+Fixes: 467c9eb7dd31 ("tests/functional: update x86_64 tuxrun images")
+Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
+Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
+Reviewed-by: Daniel P. Berrangé <berrange@redhat.com>
+Acked-by: Alex Bennée <alex.bennee@linaro.org>
+Reviewed-by: Kuan-Wei Chiu <visitorckw@gmail.com>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Message-ID: <20261112133320.418012-2-marcandre.lureau@redhat.com>
+Message-ID: <20261126143607.2374676-6-alex.bennee@linaro.org>
+Signed-off-by: Alex Bennée <alex.bennee@linaro.org>
+
+diff --git a/tests/functional/aarch64/test_tuxrun.py b/tests/functional/aarch64/test_tuxrun.py
+index 2ff321582d3..035984d8e3e 100755
+--- a/tests/functional/aarch64/test_tuxrun.py
++++ b/tests/functional/aarch64/test_tuxrun.py
+@@ -17,10 +17,10 @@
+ class TuxRunAarch64Test(TuxRunBaselineTest):
+ 
+     ASSET_ARM64_KERNEL = Asset(
+-        'https://storage.tuxboot.com/kernels/6.18.54/arm64/Image.gz',
++        'https://storage.tuxboot.com/kernels/20260930/6.18.54/arm64/Image.gz',
+         '39f4633bbcb444267d4d829bd28d8868a287c4c160cda64b0fd23fb090571c4e')
+     ASSET_ARM64_VMLINUX = Asset(
+-        'https://storage.tuxboot.com/kernels/6.18.54/arm64/vmlinux.xz',
++        'https://storage.tuxboot.com/kernels/20260930/6.18.54/arm64/vmlinux.xz',
+         '6487eb113ef6e841aedab6cb6fa704006377d68f64dd544570aa42f462a52b85')
+     ASSET_ARM64_ROOTFS = Asset(
+         'https://storage.tuxboot.com/buildroot/20260924/arm64/rootfs.ext4.zst',
+diff --git a/tests/functional/riscv64/test_milkv_duo.py b/tests/functional/riscv64/test_milkv_duo.py
+index 6a7e2a5d196..fdc83d7c828 100755
+--- a/tests/functional/riscv64/test_milkv_duo.py
++++ b/tests/functional/riscv64/test_milkv_duo.py
+@@ -14,11 +14,11 @@ class MilkvDuoMachine(LinuxKernelTest):
+     timeout = 120
+ 
+     ASSET_KERNEL = Asset(
+-        'https://storage.tuxboot.com/kernels/6.11.9/riscv64/Image',
++        'https://storage.tuxboot.com/kernels/20241122/6.11.9/riscv64/Image',
+         '174f8bb87f08961e54fa3fcd954a8e31f4645f6d6af4dd43983d5e9841490fb0'
+     )
+     ASSET_DTBS = Asset(
+-        'https://storage.tuxboot.com/kernels/6.11.9/riscv64/dtbs.tar.xz',
++        'https://storage.tuxboot.com/kernels/20241122/6.11.9/riscv64/dtbs.tar.xz',
+         '97e5e65a7e6c68303e53486af120c0846ee8df572e9c15f0c4dccb831d0cef4b'
+     )
+     ASSET_ROOTFS = Asset(
+diff --git a/tests/functional/riscv64/test_tt_atlantis.py b/tests/functional/riscv64/test_tt_atlantis.py
+index 48abd5cd27c..7cd5234432d 100755
+--- a/tests/functional/riscv64/test_tt_atlantis.py
++++ b/tests/functional/riscv64/test_tt_atlantis.py
+@@ -14,7 +14,7 @@
+ class TTAtlantis(LinuxKernelTest):
+ 
+     ASSET_KERNEL = Asset(
+-        'https://storage.tuxboot.com/kernels/6.11.9/riscv64/Image',
++        'https://storage.tuxboot.com/kernels/20241122/6.11.9/riscv64/Image',
+         '174f8bb87f08961e54fa3fcd954a8e31f4645f6d6af4dd43983d5e9841490fb0')
+     ASSET_ROOTFS = Asset(
+         ('https://github.com/groeck/linux-build-test/raw/'
+diff --git a/tests/functional/riscv64/test_tuxrun.py b/tests/functional/riscv64/test_tuxrun.py
+index 6203a45060c..b470c05300a 100755
+--- a/tests/functional/riscv64/test_tuxrun.py
++++ b/tests/functional/riscv64/test_tuxrun.py
+@@ -17,7 +17,7 @@
+ class TuxRunRiscV64Test(TuxRunBaselineTest):
+ 
+     ASSET_RISCV64_KERNEL = Asset(
+-        'https://storage.tuxboot.com/kernels/6.11.9/riscv64/Image',
++        'https://storage.tuxboot.com/kernels/20241122/6.11.9/riscv64/Image',
+         '174f8bb87f08961e54fa3fcd954a8e31f4645f6d6af4dd43983d5e9841490fb0')
+     ASSET_RISCV64_ROOTFS = Asset(
+         'https://storage.tuxboot.com/buildroot/20241119/riscv64/rootfs.ext4.zst',
+diff --git a/tests/functional/s390x/test_tuxrun.py b/tests/functional/s390x/test_tuxrun.py
+index 1dd662aaaf0..420e7146bb1 100755
+--- a/tests/functional/s390x/test_tuxrun.py
++++ b/tests/functional/s390x/test_tuxrun.py
+@@ -17,10 +17,10 @@
+ class TuxRunS390xTest(TuxRunBaselineTest):
+ 
+     ASSET_S390X_KERNEL = Asset(
+-        'https://storage.tuxboot.com/kernels/6.18.54/s390/bzImage',
++        'https://storage.tuxboot.com/kernels/20260930/6.18.54/s390/bzImage',
+         '5efeb31754b211440e1595ab11355bb006fe78a2c0604ed0a8c55c4598b71aec')
+     ASSET_S390X_VMLINUX = Asset(
+-        'https://storage.tuxboot.com/kernels/6.18.54/s390/vmlinux.xz',
++        'https://storage.tuxboot.com/kernels/20260930/6.18.54/s390/vmlinux.xz',
+         '5bbd4d34e0950f88053a9bfd16078896df4b1ee1696fc2ad62488e681a6bdd8e')
+     ASSET_S390X_ROOTFS = Asset(
+         'https://storage.tuxboot.com/buildroot/20260924/s390/rootfs.ext4.zst',
+diff --git a/tests/functional/x86_64/test_tuxrun.py b/tests/functional/x86_64/test_tuxrun.py
+index 1a1138d16ae..d2e6008ae70 100755
+--- a/tests/functional/x86_64/test_tuxrun.py
++++ b/tests/functional/x86_64/test_tuxrun.py
+@@ -17,10 +17,10 @@
+ class TuxRunX86Test(TuxRunBaselineTest):
+ 
+     ASSET_X86_64_KERNEL = Asset(
+-        'https://storage.tuxboot.com/kernels/6.18.54/x86_64/bzImage',
++        'https://storage.tuxboot.com/kernels/20260930/6.18.54/x86_64/bzImage',
+         '24a3ade610c2cc426ff821050de8a35930b0371357d94cc2c334abac6658552b')
+     ASSET_X86_64_VMLINUX = Asset(
+-        'https://storage.tuxboot.com/kernels/6.18.54/x86_64/vmlinux.xz',
++        'https://storage.tuxboot.com/kernels/20260930/6.18.54/x86_64/vmlinux.xz',
+         '77bf44cca48c9c1b9c142e16a2311d58b8ae3462b61bce44bcaf9243b5f26628')
+     ASSET_X86_64_ROOTFS = Asset(
+         'https://storage.tuxboot.com/buildroot/20260924/x86_64/rootfs.ext4.zst',
+-- 
+2.47.3
+
 

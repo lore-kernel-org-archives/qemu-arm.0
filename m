@@ -1,83 +1,83 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E030606A320
-	for <qemu-arm@archiver.kernel.org>; Mon, 30 Nov 2026 14:21:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AC59606A320
+	for <qemu-arm@archiver.kernel.org>; Mon, 30 Nov 2026 14:21:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gwk1WOy1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SmzY+CS4
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xY2EL-0004OW-Ia; Mon, 30 Nov 2026 09:19:45 -0500
+	id 1xY2ER-0004Vi-A5; Mon, 30 Nov 2026 09:19:51 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xY2EJ-0004LQ-JS
- for qemu-arm@nongnu.org; Mon, 30 Nov 2026 09:19:43 -0500
-Received: from mail-pl1-x62c.google.com ([2607:f8b0:4864:20::62c])
+ id 1xY2EM-0004QE-Ip
+ for qemu-arm@nongnu.org; Mon, 30 Nov 2026 09:19:47 -0500
+Received: from mail-pl1-x633.google.com ([2607:f8b0:4864:20::633])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xY2EF-0002MK-Gx
- for qemu-arm@nongnu.org; Mon, 30 Nov 2026 09:19:43 -0500
-Received: by mail-pl1-x62c.google.com with SMTP id
- d9443c01a7336-2f0621eec70so75861245ad.2
- for <qemu-arm@nongnu.org>; Mon, 30 Nov 2026 06:19:38 -0800 (PST)
+ id 1xY2EJ-0002O7-92
+ for qemu-arm@nongnu.org; Mon, 30 Nov 2026 09:19:46 -0500
+Received: by mail-pl1-x633.google.com with SMTP id
+ d9443c01a7336-2f046b0adc0so60245755ad.1
+ for <qemu-arm@nongnu.org>; Mon, 30 Nov 2026 06:19:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796048378; x=1796653178; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796048382; x=1796653182; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=OuoU1SZdbXoEyLxQT6gyqRHuE8x21PcF8pRw+PP3Qfo=;
- b=gwk1WOy11HJuXGmDK88s+8u4m32Wt98AK9MwQIb+oOzQRffsdPenqWfAVPY4aszfTF
- mxncABiyEmRWjb1gFjnUtyFyFOhEnZ4wmZ13KfrGK9/Ol+Z6JL+LCSti/mYjO7jYPBUJ
- uoQEzAzzLY7ROwGr/goVTuz1ratWpetScOeaTO/RdIIfGWoPaKAXgGErybHRBVdXkOF1
- WvIJdrYpx1bXicFBirPLsp8dturUxJWkI4a0BYdQ22Pfe/sUoFQBNjw7arYA+WO4iER8
- WJeYMP5jNYrlZXV4x02zcPPQic6+GIwf5U0PVM+IamOu3Uuv5YG9BjLT5nrMeZtTNL7v
- ZVHA==
+ bh=TQCx3+jG2kuVORCuPs5QWOUh+qGgfTYypY27IeC8Oeo=;
+ b=SmzY+CS4ad+N2tFpghg1xJ1oyXaFEnnk5fAsDF+iiyy9n4x5bWBOHkeXCvVTHw+zTx
+ ORybtDDF7yg7hWtAjpL+boA3A95f9Gf6Bc4Z5WoBC/nXfhYhDy+vE3+IFWEu4Tj9mYMP
+ CyNFVBwOlmm+7IcqnC7jDjCc+qlDSF5aVp0vE7NxPWF1OLFtJuKSiM+lyQ2RTcKSURlf
+ kOOcMUpRZwucMap7Cke4jul1VewRke32HFctJiaOVWEgQZqNMiXxr6u+4q7bNivHWHeW
+ jKozM5IlXz0+kNy95Fb2Wy+O3lqO4aodtmjRKwZ0pii6Q6qwRv5IrSvVgfFMFuxzdWxT
+ p5KQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796048378; x=1796653178;
+ d=1e100.net; s=20260707; t=1796048382; x=1796653182;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=OuoU1SZdbXoEyLxQT6gyqRHuE8x21PcF8pRw+PP3Qfo=;
- b=fu7EpfBR6lFfLG96pPkBtfsraKpSV71z9ifeRqH1L461gmnDsCmQ58NQg+BnYdy/M7
- cLTYGFTgSjyzWLWlGlO0RD/5uCXnmpoXNsZDuTwcIuqnKeWYrdhBM7SaRJMerVJKPnPK
- y85gctQGW2Dlep1Jia9bjgmk7ReO2Z+Ekk/Pw2c0HUyhSCx7BGuRsQdMdcAYHCqrpJ+C
- gZ8nGe37EMustgEMldAqUOEQn/fiwufkjLY9omBq7YXOVoo0ut2osywNUpdHkKD/c8SF
- TcFict0s9RCgLIb41mkr3qiN26xCezp9sCvwUjFshyK3ANoSbHQO4ecu55fnL2ZUa5lv
- bhUg==
+ bh=TQCx3+jG2kuVORCuPs5QWOUh+qGgfTYypY27IeC8Oeo=;
+ b=D5V1iFzyz41ikxTCnA6o4v0FU4BLBBmgtrN0mGQ2MORbbEFbz6YLRQeY4bUOJ1LcPv
+ ZhillAbtZzw4ubHqq0WYM0BzeHDw9O+8gHjq4zdgoCQJg7OjS8j51OWFuRjt4W8GneSe
+ YGV7WnLvlYLQXqavVaE/UwWQbUgp/bp78DmDrByIen4xXVGShMVd2WppoEEUJ3QPh49f
+ xHXiyisHo8RvkpZETckvLbSXWzS2hokb7tB7Mdtet590CVbdWO8tSgpculhI4Z6TlzcW
+ YjjTAXhJBpRzrPmlD4okYmVrf4TRsc+qVOk6LNfb0RzmeM10I9hFriauDaFs4BzX5BqE
+ tT8A==
 X-Forwarded-Encrypted: i=1;
- AL+hErEQQT3sL48QCZKfhu31x6BbV2kT+e3z4Is537mE6yI1Ftn/Q3hhG1/Vdd91O8599tGwre7cF25lvQ==@nongnu.org
-X-Gm-Message-State: APuU4Z+JxDxRTL8xuHcX+O1fer/CWKuOtwmymcbnd0hI+m/0Bss0uceN
- jLvIuo58N5WxUtnwQMn8r0ET2hgB43T8IYuXhqCvQ/+NsS3dO1fJ+sJm
-X-Gm-Gg: AZFdTZcTW7REcGPedkLtd73eQJZOcKdq1nkY9OLsiWrO3le51lxGBIhbVZFGkrTzBWO
- cTUeWjL3llumXJ3He7aP/dO0fMiH+IwaFyRc6OZZobhMzwP/zt7PLRrkj1HpwMr7wIGW4vtzNRn
- UgeoonjLzWLoY4n2zQCOCIQRSNGw/0dLKjVGAEQmWAn8Hr/6C/J4UAr18F3zp0x/RK6hr+SdfIl
- y5hMIneGUs7TkLuNsCenxXJ6wyI2g/281TEbQ0XTSyK22bNi8OwxsnLzXQ4L2ROJVcxxRQXxB+6
- DYYIaTOMLXkpMtor6j3vilZ0Bxf6N331V+4gqGIbbpyGewmgeb3yb6Si+t+RtLdjmztgKhcNftY
- eQlep229naGsCdTZcsfJ/VYGadcybqSlxc0gr12hc79C2wwUH0FrI3sVBuObIYhEcwpB18PGz5D
- nE/AjgFaE0mD9EnkA/npxS1SbEXt8AQxR+FaVAjn8Wx8EOPD4j+KL+KyjPX6dt8HeWMo0eJATsA
- ZZLg2Mv8jG2qyulPp7Xj/fRdwQiB0Hi2RTfjnFzOdz6Wmyzm6Qm/zu3rKm0vQv20UWKAL+D6Pxr
- evmi1j4M+g81hk9bARBhDUKvFCM7clbcSidkTHLaMc5X330lU/YOuBQqT4ApkpfA+4dewzm6YTL
- Fvi6v/6CAZN/lwo8NDGJl6luGOZYAmpA=
-X-Received: by 2002:a17:902:ea08:b0:2f0:4667:7e36 with SMTP id
- d9443c01a7336-2f046677fc9mr350082585ad.23.1796048377977; 
- Mon, 30 Nov 2026 06:19:37 -0800 (PST)
+ AL+hErEVGw3QonCZ/j53aQ4JhhR1Yy5aFJWVkU8NocJeP+U9V/JCx5YakjOkhGprymSm2QCoOGQXnwahUw==@nongnu.org
+X-Gm-Message-State: APuU4Z++gOHpruygo0C7c+Wd4THCBIlK6rFW+PwggOrpRYn9iLKlAEhd
+ 06+2Xn8HRliWdLzZGYxsYHeKfLRbeGkO+AWY9S06Uq8a8h/8XAUzblcw
+X-Gm-Gg: AZFdTZeDeUuWnA+aBahhXoq9T5xW47+SYUZ9AhBaLWZUwcDk8kUixzHaZF5yaHhTDid
+ vv+rEttzFXhQdh5Bi1D9h8R7LK1b2sWhrP/6izyTjAsXrOtAvyOWVl+hHrax17sFGj9q9V7Ao6Y
+ O+TGf159Ghl0n9s7JN6M9NnIBOKUY6yms+koj1zIrdWN/AEHBwhEYV7XWPFm3yHMCRk5QEP/N5b
+ dxNRNGhOCh2NzcNW/DgUhNGHLLdQdJ+ENH4UmF5uWfWcGMeSSnQGDOSwDfFDv8G2WY8HAD60+wx
+ o/+wXzjUoiykd3iAInMqppbBntTBSYemErF3wgtgrdIP5OM3xpS/XUMhqRk1VIums/fodSJbtua
+ SvoEQctdpLEWMKf9lJ8PKn7pPGjKY/fYX/N//obrPykBLg83NMPEMii5Jo3FS/FLvOSyu63s76r
+ m5Sd7+iHgztsBbYVDYt+dL+WSEy5lnuH4oPl+c/v2XXkLvJYWhmkwIoDBz3n1uenanKDHTJxxqY
+ J0bXOLNqqQlPkyR+CLEJouC2lIXPoWolmxDu/WXT+xqITACXf4WrNhJeL3Cgv1w+9Z49dK1AI94
+ 1QU0vkHyBgDBH+3H+J/9n6b3Yae6e+rwHyio4sf/GVjhCddRLGab75GFoHBiA0VModfzSExmHXW
+ KdMcbpidrrINlVoU1Lj+ckIqDfZ+q6Uw=
+X-Received: by 2002:a17:903:2c50:b0:2e9:6972:54d7 with SMTP id
+ d9443c01a7336-2f03f17e712mr298429175ad.52.1796048381828; 
+ Mon, 30 Nov 2026 06:19:41 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f03ee84027sm166407645ad.7.2026.11.30.06.19.37
+ d9443c01a7336-2f03ee84027sm166407645ad.7.2026.11.30.06.19.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 06:19:37 -0800 (PST)
+ Mon, 30 Nov 2026 06:19:41 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Mon, 30 Nov 2026 14:19:32 +0000
-Subject: [PATCH 2/8] hw/sd/bcm2835_sdhost: Convert to Resettable interface
+Date: Mon, 30 Nov 2026 14:19:36 +0000
+Subject: [PATCH 6/8] hw/sd/sd: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-sd-resettable-v1-2-363b45b4769d@gmail.com>
+Message-Id: <20261130-sd-resettable-v1-6-363b45b4769d@gmail.com>
 References: <20261130-sd-resettable-v1-0-363b45b4769d@gmail.com>
 In-Reply-To: <20261130-sd-resettable-v1-0-363b45b4769d@gmail.com>
 To: qemu-devel@nongnu.org
@@ -90,15 +90,15 @@ Cc: Peter Maydell <peter.maydell@linaro.org>,
  qemu-block@nongnu.org, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62c;
- envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x62c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::633;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x633.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -120,39 +120,69 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Replace the deprecated device_class_set_legacy_reset() with the
 Resettable interface by implementing the hold phase in
-bcm2835_sdhost_reset_hold().
+sd_reset_hold().
+
+Move the reset logic into sd_do_reset() so card insertion and CMD0
+handlers do not invoke the Resettable phase handler directly.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/sd/bcm2835_sdhost.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ hw/sd/sd.c | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/hw/sd/bcm2835_sdhost.c b/hw/sd/bcm2835_sdhost.c
-index 2736aa1..e549b57 100644
---- a/hw/sd/bcm2835_sdhost.c
-+++ b/hw/sd/bcm2835_sdhost.c
-@@ -409,9 +409,9 @@ static void bcm2835_sdhost_init(Object *obj)
-     sysbus_init_irq(SYS_BUS_DEVICE(s), &s->irq);
+diff --git a/hw/sd/sd.c b/hw/sd/sd.c
+index 81dd54b..8d2dd7e 100644
+--- a/hw/sd/sd.c
++++ b/hw/sd/sd.c
+@@ -911,9 +911,8 @@ static inline uint64_t sd_addr_to_wpnum(uint64_t addr)
+     return addr >> (HWBLOCK_SHIFT + SECTOR_SHIFT + WPGROUP_SHIFT);
  }
  
--static void bcm2835_sdhost_reset(DeviceState *dev)
-+static void bcm2835_sdhost_reset_hold(Object *obj, ResetType type)
+-static void sd_reset(DeviceState *dev)
++static void sd_do_reset(SDState *sd)
  {
--    BCM2835SDHostState *s = BCM2835_SDHOST(dev);
-+    BCM2835SDHostState *s = BCM2835_SDHOST(obj);
- 
-     s->cmd = 0;
-     s->cmdarg = 0;
-@@ -428,8 +428,9 @@ static void bcm2835_sdhost_reset(DeviceState *dev)
- static void bcm2835_sdhost_class_init(ObjectClass *klass, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(klass);
-+    ResettableClass *rc = RESETTABLE_CLASS(klass);
- 
--    device_class_set_legacy_reset(dc, bcm2835_sdhost_reset);
-+    rc->phases.hold = bcm2835_sdhost_reset_hold;
-     dc->vmsd = &vmstate_bcm2835_sdhost;
+-    SDState *sd = SDMMC_COMMON(dev);
+     SDCardClass *sc = SDMMC_COMMON_GET_CLASS(sd);
+     uint64_t size;
+     uint64_t sect;
+@@ -958,6 +957,11 @@ static void sd_reset(DeviceState *dev)
+     sd->multi_blk_cnt = 0;
  }
+ 
++static void sd_reset_hold(Object *obj, ResetType type)
++{
++    sd_do_reset(SDMMC_COMMON(obj));
++}
++
+ static bool sd_get_inserted(SDState *sd)
+ {
+     return sd->blk && blk_is_inserted(sd->blk);
+@@ -978,7 +982,7 @@ static void sd_cardchange(void *opaque, bool load, Error **errp)
+ 
+     if (inserted) {
+         trace_sdcard_inserted(readonly);
+-        sd_reset(dev);
++        sd_do_reset(sd);
+     } else {
+         trace_sdcard_ejected();
+     }
+@@ -1674,7 +1678,7 @@ static sd_rsp_type_t sd_cmd_GO_IDLE_STATE(SDState *sd, SDRequest req)
+     }
+     if (sd->state != sd_inactive_state) {
+         sd->state = sd_idle_state;
+-        sd_reset(DEVICE(sd));
++        sd_do_reset(sd);
+     }
+ 
+     return sd_is_spi(sd) ? sd_r1 : sd_r0;
+@@ -3252,7 +3256,7 @@ static void sdmmc_common_class_init(ObjectClass *klass, const void *data)
+ 
+     device_class_set_props(dc, sdmmc_common_properties);
+     dc->vmsd = &sd_vmstate;
+-    device_class_set_legacy_reset(dc, sd_reset);
++    RESETTABLE_CLASS(klass)->phases.hold = sd_reset_hold;
+     dc->bus_type = TYPE_SD_BUS;
+     set_bit(DEVICE_CATEGORY_STORAGE, dc->categories);
  
 
 -- 

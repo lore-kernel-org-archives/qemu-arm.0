@@ -1,119 +1,118 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 594AB606A325
-	for <qemu-arm@archiver.kernel.org>; Mon, 30 Nov 2026 13:16:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65965606A31C
+	for <qemu-arm@archiver.kernel.org>; Mon, 30 Nov 2026 13:36:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=g+5zx83G
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jaDyqaWp
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xY1EI-0001vw-IF; Mon, 30 Nov 2026 08:15:38 -0500
+	id 1xY1Xy-0005Pj-2y; Mon, 30 Nov 2026 08:35:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xY1EF-0001tb-0u
- for qemu-arm@nongnu.org; Mon, 30 Nov 2026 08:15:35 -0500
-Received: from mail-wr1-x430.google.com ([2a00:1450:4864:20::430])
+ (Exim 4.90_1) (envelope-from <bmeng.cn@gmail.com>)
+ id 1xY1Xv-0005Nf-Mb
+ for qemu-arm@nongnu.org; Mon, 30 Nov 2026 08:35:55 -0500
+Received: from mail-yx1-xb134.google.com ([2607:f8b0:4864:20::b134])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xY1EC-0005NO-LH
- for qemu-arm@nongnu.org; Mon, 30 Nov 2026 08:15:34 -0500
-Received: by mail-wr1-x430.google.com with SMTP id
- ffacd0b85a97d-4ad6219f7d8so9536541f8f.0
- for <qemu-arm@nongnu.org>; Mon, 30 Nov 2026 05:15:32 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <bmeng.cn@gmail.com>)
+ id 1xY1Xt-0005NI-Kv
+ for qemu-arm@nongnu.org; Mon, 30 Nov 2026 08:35:55 -0500
+Received: by mail-yx1-xb134.google.com with SMTP id
+ 956f58d0204a3-67db89857abso10687353d50.0
+ for <qemu-arm@nongnu.org>; Mon, 30 Nov 2026 05:35:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796045752; cv=none;
+ d=google.com; s=arc-20260327;
+ b=dvs9B9EfoB3nF2tQakD24HflMlA7JK5TlJFle7YBrLy+14/5kqKn2lrUb16IX4yXnm
+ vRVy67+zs7hUy0kVoV7fsp2KEx7sBjHSw2lLMQ3pDlk9QU4hKDQMLZNZ7PPltIDbOiIx
+ ZANAtWh6JqnrWH5JJ6gT3bPDC2SZkqNvK2yKMh0qBqaYLSV1GtTiJr5kD/RKWUpOzbAN
+ t+Ix9x+gCl7Ia+zWj2K/WQZ+3O8WCndIz0USjBfPugEaZ6ME5wigNpUCBKIsqQIj9a/O
+ nVCtVvwS+U1yu9P/n5Pb59WAlBoJQAPkZcSIE7y802udTmYxPqzbiUs0mb3xJdJHtdM3
+ f1GA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=2g0aAde4uTaPzVWRaL3XjlkRyaWA9qmoWQBEkPPX5wM=;
+ fh=7paCbergCPmgwgxs8F4saukfDXxbDLCMl+LQfrBiD3Q=;
+ b=plbSLN/YKrYwxlAiMLglwPXtwbf3wcRN6RMGdGjh8Wy/Xaju9VQXy/aYOHQrk4x37p
+ RnhCDzGu+GPOHNcCEYhAQ6U9XBORci2lLqO58iTMAvOw3x+1fN56KgxBt6AXFHj/jpky
+ emvmlyWfBz12qBw1zj9YeYf6O5cgdgglpa6+WUDdBsIg0iBIXytVRhSw0dtSUqSTscs7
+ qLfBJ6/6eXjrgbxxW2jX8GPh2ewRmKWaPw50BdPXYDdz3FWkzLd3AyARXk7LFebd0/rM
+ a7FO4YVXj7xBlJ7pakCurlaNY9dyv5VCARFFXMTznSCk3PGJF87HsmXDE78WTbRLns7c
+ InOw==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796044531; x=1796649331; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ d=gmail.com; s=20260707; t=1796045752; x=1796650552; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=GtSxQaqeHa6BvAChWRGXsQFxgYTkNFKAVuPrU9vQu3o=;
- b=g+5zx83G+DZGlsmNlI9JG7gx4F8o0LBTciYFiKPgOGE4rmoRFZFDxCffqWxuKnz+ty
- cqclfx3seAAVDavJ+KVgXTmJLXnazzTknoPTshAxlJbox78e5qK+0WS0YF/F0+fzSEwa
- kxWIVBCL/nG9XGZTfAt0EFWW1rHJMx3oRHAcSsNwjUvBUREBN/bBTkAdpE8vCOjmB2tq
- wQpVxz9wHYwycnMEXmrrHxbqtJ0pNYyFsp8agUBrcKeY6ulZawlrenMcGiZN9aYpmC8a
- xJTsZIafOpASxY7PvQ9iWQZPRsXuJvER6gvkZfJiJNCjoRAvRC2NugaWdAZuLuouvL1s
- 1s9g==
+ bh=2g0aAde4uTaPzVWRaL3XjlkRyaWA9qmoWQBEkPPX5wM=;
+ b=jaDyqaWpuati/I1qAPKaXIa4q1ti4LRI096JfQEyNH67PL8bD61ePR0xfvV0HEdbLj
+ 7cP30bjc4dn2Y8rT8Wg+UiKRzmtLch29h9C40vPDyzqDRTJ4cfqFNFf6GL4qmpWA1obp
+ criTzsphONYS9hEX9eEbBiBDH3Yr3PEGSSvLS1AGFcWjshsPebm3Iu8Gx86OOj+pd6RD
+ pIg+BrN/Vy+fmFP0HiEjVm3RfU1idwaBUggoHnXU2FaqJs7Lv+UgMUSQnqoSik0Tulh4
+ Z/jdv6zj/RqQAm4jaSqAcyTE1Euvwya2T+LjnwaB0fs27OQ7aeuY/hE5gywSN5NASK3f
+ VZ2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796044531; x=1796649331;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ d=1e100.net; s=20260707; t=1796045752; x=1796650552;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=GtSxQaqeHa6BvAChWRGXsQFxgYTkNFKAVuPrU9vQu3o=;
- b=xDw6g2nIuEBu7GlF1LqYdo4P+8ibVRG4/ky8rqRFOhCScyUjzxHczFgCUBV1goWi9d
- YPU12oDxtfEc+7z+NQ5XkenC+QiCPFbGFdZFBaZwPa3tnOSkv6tzFQ++tvORH7G6AZ2i
- 4FHAwSDDRh3q7yfkVdz9MgYW1LxpCju34oAbe4LgzNeKS32qww4OXz5Go2Zht8IXFGDl
- 71sXDE9j6FvH5K6xe0hLioZbGt3K2//nIgpO3vM7GYWr9qKIGPFVGaHqwqqIYs1eg3kL
- vbM9y0BMGhDReMxK0GLWBPoKIHbegtkxYkZ3Q7IMg8XLgYnHWvSGM21yW+DkyX6TtleT
- ukuA==
+ bh=2g0aAde4uTaPzVWRaL3XjlkRyaWA9qmoWQBEkPPX5wM=;
+ b=eV0hkX/hc3n6yQZPPuGGUEqh3O3SxKfA1ulhHefOwxBetaRBExTK4qGdi5qbao60m3
+ 03/97JkzV2jE28ZqK9Y7rDY2hXWB8obRwJpO8dNqNlReUXtABObgxX0OFsM69/hY9xs5
+ 2Ecti8ToiEx+49aMZ96Ce8FCJo6Y8Gl0kpUBHgMo0SjLYCqUyVPxGHOjBd7fT3qdrRZB
+ Z/O44IdoRYsLE4j9fvkiGiDnPMCHACNIiTImEKlS01WiK++PloYQ49KzXOP/eUZ8Qcyg
+ wyYlIj9KmTkSCj61Mbgb2XnEq/NWrEONFhK9TAK4f4TwGlGA7vCQyhIT/UvdcSW3OGkD
+ haZA==
 X-Forwarded-Encrypted: i=1;
- AL+hErG0rRyST2ByfsElvJ0B35wyzF/a6nEjjS9750YeF3RqpPMhUmUFiUNj1mlidPJWmpnryln+lQpGfg==@nongnu.org
-X-Gm-Message-State: APuU4Z9oK1wSR4qd0OMGLmLmgyryTgcum1DKfrUphh6tLP7f8/RKpGV7
- e4a/yb/qOVonyHkACKvwZCVAfqfEAQAAItgRX3nfcu61Kd/WbLxKlFUfC1s8NajxL1Q=
-X-Gm-Gg: AZFdTZdYCWSWyWawak1SnF6AJ6NRvBKK+MkfqjClJbN8B25GfZx3px/EGoF8kR3H0rt
- ixkpqtWkQYXr4vgYF1WWiyITY6g0E8O/7k5aSPFn8EUdKpHJ7Rr6CGru3sdrEPFs+QIXveMgIY2
- +JLqW+EmwxAxEZGo+L0T82cBlqdJUp2+W0PpokgUTR2x//QRZ+2qTYaHINvdCc3WQikD+HYmarB
- tuxeX605nxExLG9t9EwOMnI/gatBUIxxw+k6K5Nu9GNmezAdcz6S0T/NwkHuC3m4vHDa2i98ZMf
- VWzuYehdFs5K5s0lyo5YjzdWvlyzLBpi7P9cKj8zvpH59w7FIeFmynNhehv26Njjh0uku/j23K/
- HLPSxbdc0y2Vr7g1SkN0uIIEE7L5TwMZKiQTsUJgmMhJSIolPirSxECRng+BSkQ2z1Nb2Eev/j6
- 1CS1mmypPjwgkS5tAALSiP7XlNFeAnp4twqWj+n0QDUHRqB4XN9sB2O+U3U/hQs2aau7Jggq2QT
- FpeV/leBVCcHgF5iuxsf+0kiDCWGwIfWTufaODBPq5lM63mnmN0X+LVQIlfu5KfV3UQTUnuy+kP
- ULXMsrrod4sW+GGiPoqe6BXgc91y
-X-Received: by 2002:a05:6000:184d:b0:4b7:66fb:b15d with SMTP id
- ffacd0b85a97d-4b766fbb8b1mr41655640f8f.11.1796044530755; 
- Mon, 30 Nov 2026 05:15:30 -0800 (PST)
-Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6c61f558sm66608086f8f.58.2026.11.30.05.15.27
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 05:15:29 -0800 (PST)
-Received: from draig.lan (localhost [IPv6:::1])
- by draig.lan (Postfix) with ESMTP id B95FD5FAE4;
- Mon, 30 Nov 2026 13:15:24 +0000 (GMT)
-From: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
-To: qemu-devel@nongnu.org
-Cc: =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
- Peter Maydell <peter.maydell@linaro.org>,
- =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
- =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
- Kuan-Wei Chiu <visitorckw@gmail.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Palmer Dabbelt <palmer@dabbelt.com>, Weiwei Li <liwei1518@gmail.com>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>, Joel Stanley <joel@jms.id.au>,
- Nicholas Piggin <npiggin@gmail.com>,
- Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
- Michael Ellerman <mpe@kernel.org>,
- Portia Stephens <portias@oss.tenstorrent.com>,
- Halil Pasic <pasic@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Eric Farman <farman@linux.ibm.com>,
- Matthew Rosato <mjrosato@linux.ibm.com>,
- "Michael S. Tsirkin" <mst@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
- Zhao Liu <zhao1.liu@intel.com>, qemu-arm@nongnu.org (open list:Virt),
- qemu-riscv@nongnu.org (open list:RISC-V TCG CPUs),
- qemu-s390x@nongnu.org (open list:S390 Virtio-ccw)
-Subject: [PULL 5/8] tests/functional: use immutable tuxboot kernel URLs
-Date: Mon, 30 Nov 2026 13:15:20 +0000
-Message-ID: <20261130131524.35590-6-alex.bennee@linaro.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261130131524.35590-1-alex.bennee@linaro.org>
-References: <20261130131524.35590-1-alex.bennee@linaro.org>
+ AL+hErEVCeOetsT6golKh9+iivsIIajkDTPjdYX8WdR0DVV4Hiji2i1aOp7CC7qgHPhM2FzAlzyZ/lLELg==@nongnu.org
+X-Gm-Message-State: APuU4Z8I6nnIGNrZRPV5MOwDHOW9qWZw64L9SCGCgmt3Km/LQeHl0/Ba
+ xXL0arNBA9s1W9ITJJQ/NVRJ4uzYFMdoUeOrEjyJV+V5EbN9nZq+Q3PbMex3VM9u4iRsYfrZ4pr
+ TRZswoGN9yGyutNcGXZ72MYavVC66kqU=
+X-Gm-Gg: AZFdTZc0CPzHsriLOoslb/tXU8Wn1V7w/LXpWKgH6go8R4uSTPGjaouTOosF5f62cNU
+ 63QbMNaxlTMZEo8AJuLgicINHZ+mfUwSkzOCuJAvGH2A/fsw7CMty2vYQJXZPAXcUoRuYI57W9U
+ BpCSsCCa+gvv15uvyZk7HZk1cFbh2DVqAl0koRkvG8OAExDc/lGbWPBSr8a3OuZSHz0rvQycewz
+ AfzMmty4HvuyRdMxSvunwZoQmaezwTTG6TXMQ3QVohofSDk9N41ExsfHSKNGHC+6GnnFW2uiDsz
+ vmO4EP/9xhgDZsLZh1SXE2nrlCAmaWsYExNvx1wBCfxFAwVMsWQH5fJZehm4duUIeb73jZpwCu6
+ nMxocM4OHuZqE6MAe1KYNJ7tEznXgkRkvgv0SZulWzKMaqJ1YH/d2RrIlpCYiLdam1u4=
+X-Received: by 2002:a05:690e:1289:b0:67d:a676:262d with SMTP id
+ 956f58d0204a3-67df451c606mr14842464d50.148.1796045752159; Mon, 30 Nov 2026
+ 05:35:52 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::430;
- envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x430.google.com
+References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+ <db45bc71c29a9011781a6e983ad89255d15f9e91.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+In-Reply-To: <db45bc71c29a9011781a6e983ad89255d15f9e91.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+From: Bin Meng <bmeng.cn@gmail.com>
+Date: Mon, 30 Nov 2026 21:35:40 +0800
+X-Gm-Features: Aa3M54rA-HTTbkY-DwBR1YgxSueuZiDW8a_mWjTztFmfoqHZaqP-PX5XA3ccDGE
+Message-ID: <CAEUhbmU5YRkFs7nrM_q33GF6ccMpV4Zmvy7=Qvjb86kzjFVipg@mail.gmail.com>
+Subject: Re: [PATCH v2 03/20] target/arm: report SMCCC v1.1 support
+To: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org, qemu-block@nongnu.org, 
+ kvm@vger.kernel.org, Peter Maydell <peter.maydell@linaro.org>, 
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, 
+ Alistair Francis <alistair@alistair23.me>, Kevin Wolf <kwolf@redhat.com>, 
+ Hanna Reitz <hreitz@redhat.com>, Kuan-Wei Chiu <visitorckw@gmail.com>, 
+ =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>, 
+ Chao Liu <chao.liu@processmission.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
+ bin.meng@processmission.com, tangtao1634@phytium.com.cn
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b134;
+ envelope-from=bmeng.cn@gmail.com; helo=mail-yx1-xb134.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -125,136 +124,105 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Marc-André Lureau <marcandre.lureau@redhat.com>
+On Sun, Nov 29, 2026 at 3:43=E2=80=AFAM Yifan Wang <w-yf22@mails.tsinghua.e=
+du.cn> wrote:
+>
+> From: Chao Liu <chao.liu@processmission.com>
+>
+> Guests use the SMCCC version call to select the conduit for firmware
+> services such as SCMI.  QEMU reports PSCI 1.1 but rejects the SMCCC
+> version call, so a guest running with the SMC PSCI conduit never
+> initializes SMCCC and cannot use SCMI over SMC.
+>
+> Advertise SMCCC 1.1 through PSCI_FEATURES and the SMCCC version call.
+>
+> Signed-off-by: Chao Liu <chao.liu@processmission.com>
+> Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
+> ---
+>  target/arm/kvm-consts.h |  5 +++++
+>  target/arm/tcg/psci.c   | 15 +++++++++++++++
+>  2 files changed, 20 insertions(+)
+>
+> diff --git a/target/arm/kvm-consts.h b/target/arm/kvm-consts.h
+> index 9fba3e886d..ab64c91888 100644
+> --- a/target/arm/kvm-consts.h
+> +++ b/target/arm/kvm-consts.h
+> @@ -88,6 +88,11 @@ MISMATCH_CHECK(QEMU_PSCI_0_2_FN64_CPU_ON, PSCI_0_2_FN6=
+4_CPU_ON);
+>  MISMATCH_CHECK(QEMU_PSCI_0_2_FN64_MIGRATE, PSCI_0_2_FN64_MIGRATE);
+>  MISMATCH_CHECK(QEMU_PSCI_1_0_FN_PSCI_FEATURES, PSCI_1_0_FN_PSCI_FEATURES=
+);
+>
+> +/* SMCCC architecture calls. */
+> +#define QEMU_SMCCC_VERSION_FUNC_ID                0x80000000
+> +#define QEMU_SMCCC_ARCH_FEATURES_FUNC_ID          0x80000001
+> +#define QEMU_SMCCC_VERSION_1_1                     QEMU_PSCI_VERSION_1_1
+> +
+>  /* PSCI v0.2 return values used by TCG emulation of PSCI */
+>
+>  /* No Trusted OS migration to worry about when offlining CPUs */
+> diff --git a/target/arm/tcg/psci.c b/target/arm/tcg/psci.c
+> index d8e01df762..81ca2fbb44 100644
+> --- a/target/arm/tcg/psci.c
+> +++ b/target/arm/tcg/psci.c
+> @@ -95,6 +95,20 @@ void arm_handle_psci_call(ARMCPU *cpu)
+>      case QEMU_PSCI_0_2_FN_PSCI_VERSION:
+>          ret =3D QEMU_PSCI_VERSION_1_1;
+>          break;
+> +    case QEMU_SMCCC_VERSION_FUNC_ID:
+> +        ret =3D QEMU_SMCCC_VERSION_1_1;
+> +        break;
+> +    case QEMU_SMCCC_ARCH_FEATURES_FUNC_ID:
+> +        switch ((uint32_t)param[1]) {
+> +        case QEMU_SMCCC_VERSION_FUNC_ID:
+> +        case QEMU_SMCCC_ARCH_FEATURES_FUNC_ID:
+> +            ret =3D 0;
+> +            break;
+> +        default:
+> +            ret =3D QEMU_PSCI_RET_NOT_SUPPORTED;
+> +            break;
+> +        }
+> +        break;
+>      case QEMU_PSCI_0_2_FN_MIGRATE_INFO_TYPE:
+>          ret =3D QEMU_PSCI_0_2_RET_TOS_MIGRATION_NOT_REQUIRED; /* No trus=
+ted OS */
+>          break;
+> @@ -177,6 +191,7 @@ void arm_handle_psci_call(ARMCPU *cpu)
+>      case QEMU_PSCI_1_0_FN_PSCI_FEATURES:
+>          switch (param[1]) {
+>          case QEMU_PSCI_0_2_FN_PSCI_VERSION:
+> +        case QEMU_SMCCC_VERSION_FUNC_ID:
+>          case QEMU_PSCI_0_2_FN_MIGRATE_INFO_TYPE:
+>          case QEMU_PSCI_0_2_FN_AFFINITY_INFO:
+>          case QEMU_PSCI_0_2_FN64_AFFINITY_INFO:
+> --
 
-tuxboot rebuilds the 6.18.54 kernel images in place, so the URLs
-without a datestamp now serve content that does not match the recorded
-hashes and the tuxrun tests fail to fetch their assets. Point the
-x86_64, arm64 and s390 tests at the immutable 20260930 snapshots and
-keep the hashes that were recorded against them, instead of implicitly
-switching to the rebuilt images.
+This is exactly what I have met when I added Phytium E2000Q [1]
+support previously.
 
-Do the same for the riscv64 6.11.9 kernel assets, which still used
-non-datestamped URLs; their recorded hashes already match the 20241122
-snapshot.
+My understanding is that SMCCC v1.1 support is being added so that the
+kernel can use SCMI over SMC, with QEMU providing the firmware
+services. On real RK3588 hardware, these services are normally
+provided by TF-A BL31, whereas this series boots without running BL31.
 
-Fixes: 8ac1aab21fca ("tests/functional: update arm64 tuxrun images")
-Fixes: 09961fafc5a0 ("tests/functional: update s390x tuxrun images")
-Fixes: 467c9eb7dd31 ("tests/functional: update x86_64 tuxrun images")
-Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
-Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
-Reviewed-by: Daniel P. Berrangé <berrange@redhat.com>
-Acked-by: Alex Bennée <alex.bennee@linaro.org>
-Reviewed-by: Kuan-Wei Chiu <visitorckw@gmail.com>
-Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
-Message-ID: <20261112133320.418012-2-marcandre.lureau@redhat.com>
-Message-ID: <20261126143607.2374676-6-alex.bennee@linaro.org>
-Signed-off-by: Alex Bennée <alex.bennee@linaro.org>
+Patches 4 and 14 appear to follow from that choice: patch 4 allows
+machine models to register handlers for vendor SMC function IDs, and
+patch 14 uses that mechanism to implement the RK3588 SCMI Base and
+Clock protocols inside QEMU.
 
-diff --git a/tests/functional/aarch64/test_tuxrun.py b/tests/functional/aarch64/test_tuxrun.py
-index 2ff321582d3..035984d8e3e 100755
---- a/tests/functional/aarch64/test_tuxrun.py
-+++ b/tests/functional/aarch64/test_tuxrun.py
-@@ -17,10 +17,10 @@
- class TuxRunAarch64Test(TuxRunBaselineTest):
- 
-     ASSET_ARM64_KERNEL = Asset(
--        'https://storage.tuxboot.com/kernels/6.18.54/arm64/Image.gz',
-+        'https://storage.tuxboot.com/kernels/20260930/6.18.54/arm64/Image.gz',
-         '39f4633bbcb444267d4d829bd28d8868a287c4c160cda64b0fd23fb090571c4e')
-     ASSET_ARM64_VMLINUX = Asset(
--        'https://storage.tuxboot.com/kernels/6.18.54/arm64/vmlinux.xz',
-+        'https://storage.tuxboot.com/kernels/20260930/6.18.54/arm64/vmlinux.xz',
-         '6487eb113ef6e841aedab6cb6fa704006377d68f64dd544570aa42f462a52b85')
-     ASSET_ARM64_ROOTFS = Asset(
-         'https://storage.tuxboot.com/buildroot/20260924/arm64/rootfs.ext4.zst',
-diff --git a/tests/functional/riscv64/test_milkv_duo.py b/tests/functional/riscv64/test_milkv_duo.py
-index 6a7e2a5d196..fdc83d7c828 100755
---- a/tests/functional/riscv64/test_milkv_duo.py
-+++ b/tests/functional/riscv64/test_milkv_duo.py
-@@ -14,11 +14,11 @@ class MilkvDuoMachine(LinuxKernelTest):
-     timeout = 120
- 
-     ASSET_KERNEL = Asset(
--        'https://storage.tuxboot.com/kernels/6.11.9/riscv64/Image',
-+        'https://storage.tuxboot.com/kernels/20241122/6.11.9/riscv64/Image',
-         '174f8bb87f08961e54fa3fcd954a8e31f4645f6d6af4dd43983d5e9841490fb0'
-     )
-     ASSET_DTBS = Asset(
--        'https://storage.tuxboot.com/kernels/6.11.9/riscv64/dtbs.tar.xz',
-+        'https://storage.tuxboot.com/kernels/20241122/6.11.9/riscv64/dtbs.tar.xz',
-         '97e5e65a7e6c68303e53486af120c0846ee8df572e9c15f0c4dccb831d0cef4b'
-     )
-     ASSET_ROOTFS = Asset(
-diff --git a/tests/functional/riscv64/test_tt_atlantis.py b/tests/functional/riscv64/test_tt_atlantis.py
-index 48abd5cd27c..7cd5234432d 100755
---- a/tests/functional/riscv64/test_tt_atlantis.py
-+++ b/tests/functional/riscv64/test_tt_atlantis.py
-@@ -14,7 +14,7 @@
- class TTAtlantis(LinuxKernelTest):
- 
-     ASSET_KERNEL = Asset(
--        'https://storage.tuxboot.com/kernels/6.11.9/riscv64/Image',
-+        'https://storage.tuxboot.com/kernels/20241122/6.11.9/riscv64/Image',
-         '174f8bb87f08961e54fa3fcd954a8e31f4645f6d6af4dd43983d5e9841490fb0')
-     ASSET_ROOTFS = Asset(
-         ('https://github.com/groeck/linux-build-test/raw/'
-diff --git a/tests/functional/riscv64/test_tuxrun.py b/tests/functional/riscv64/test_tuxrun.py
-index 6203a45060c..b470c05300a 100755
---- a/tests/functional/riscv64/test_tuxrun.py
-+++ b/tests/functional/riscv64/test_tuxrun.py
-@@ -17,7 +17,7 @@
- class TuxRunRiscV64Test(TuxRunBaselineTest):
- 
-     ASSET_RISCV64_KERNEL = Asset(
--        'https://storage.tuxboot.com/kernels/6.11.9/riscv64/Image',
-+        'https://storage.tuxboot.com/kernels/20241122/6.11.9/riscv64/Image',
-         '174f8bb87f08961e54fa3fcd954a8e31f4645f6d6af4dd43983d5e9841490fb0')
-     ASSET_RISCV64_ROOTFS = Asset(
-         'https://storage.tuxboot.com/buildroot/20241119/riscv64/rootfs.ext4.zst',
-diff --git a/tests/functional/s390x/test_tuxrun.py b/tests/functional/s390x/test_tuxrun.py
-index 1dd662aaaf0..420e7146bb1 100755
---- a/tests/functional/s390x/test_tuxrun.py
-+++ b/tests/functional/s390x/test_tuxrun.py
-@@ -17,10 +17,10 @@
- class TuxRunS390xTest(TuxRunBaselineTest):
- 
-     ASSET_S390X_KERNEL = Asset(
--        'https://storage.tuxboot.com/kernels/6.18.54/s390/bzImage',
-+        'https://storage.tuxboot.com/kernels/20260930/6.18.54/s390/bzImage',
-         '5efeb31754b211440e1595ab11355bb006fe78a2c0604ed0a8c55c4598b71aec')
-     ASSET_S390X_VMLINUX = Asset(
--        'https://storage.tuxboot.com/kernels/6.18.54/s390/vmlinux.xz',
-+        'https://storage.tuxboot.com/kernels/20260930/6.18.54/s390/vmlinux.xz',
-         '5bbd4d34e0950f88053a9bfd16078896df4b1ee1696fc2ad62488e681a6bdd8e')
-     ASSET_S390X_ROOTFS = Asset(
-         'https://storage.tuxboot.com/buildroot/20260924/s390/rootfs.ext4.zst',
-diff --git a/tests/functional/x86_64/test_tuxrun.py b/tests/functional/x86_64/test_tuxrun.py
-index 1a1138d16ae..d2e6008ae70 100755
---- a/tests/functional/x86_64/test_tuxrun.py
-+++ b/tests/functional/x86_64/test_tuxrun.py
-@@ -17,10 +17,10 @@
- class TuxRunX86Test(TuxRunBaselineTest):
- 
-     ASSET_X86_64_KERNEL = Asset(
--        'https://storage.tuxboot.com/kernels/6.18.54/x86_64/bzImage',
-+        'https://storage.tuxboot.com/kernels/20260930/6.18.54/x86_64/bzImage',
-         '24a3ade610c2cc426ff821050de8a35930b0371357d94cc2c334abac6658552b')
-     ASSET_X86_64_VMLINUX = Asset(
--        'https://storage.tuxboot.com/kernels/6.18.54/x86_64/vmlinux.xz',
-+        'https://storage.tuxboot.com/kernels/20260930/6.18.54/x86_64/vmlinux.xz',
-         '77bf44cca48c9c1b9c142e16a2311d58b8ae3462b61bce44bcaf9243b5f26628')
-     ASSET_X86_64_ROOTFS = Asset(
-         'https://storage.tuxboot.com/buildroot/20260924/x86_64/rootfs.ext4.zst',
--- 
-2.47.3
+I suggest a BL31 boot path should be added so that BL31 provides these serv=
+ices.
 
+[1] <20260908104159.1621764-1-bin.meng@processmission.com>
+
+Regards,
+Bin
 

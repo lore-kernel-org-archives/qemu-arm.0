@@ -1,114 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAD20606A32C
-	for <qemu-arm@archiver.kernel.org>; Tue,  1 Dec 2026 11:32:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C52606A6A7
+	for <qemu-arm@archiver.kernel.org>; Tue,  1 Dec 2026 11:37:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GnlEPc/Z
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qE97JqeE
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xYM3q-0004WX-Ph; Tue, 01 Dec 2026 06:30:14 -0500
+	id 1xYMA5-0001gI-M3; Tue, 01 Dec 2026 06:36:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xYM3o-0004UY-Sf
- for qemu-arm@nongnu.org; Tue, 01 Dec 2026 06:30:12 -0500
-Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xYMA3-0001fQ-9S
+ for qemu-arm@nongnu.org; Tue, 01 Dec 2026 06:36:39 -0500
+Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xYM3l-0000LU-Hy
- for qemu-arm@nongnu.org; Tue, 01 Dec 2026 06:30:12 -0500
-Received: by mail-wm1-x331.google.com with SMTP id
- 5b1f17b1804b1-4bb702a7548so106333365e9.1
- for <qemu-arm@nongnu.org>; Tue, 01 Dec 2026 03:30:09 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xYMA0-0007MR-Kk
+ for qemu-arm@nongnu.org; Tue, 01 Dec 2026 06:36:39 -0500
+Received: by mail-wm1-x335.google.com with SMTP id
+ 5b1f17b1804b1-4bba60271d7so56649075e9.2
+ for <qemu-arm@nongnu.org>; Tue, 01 Dec 2026 03:36:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796124608; x=1796729408; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=9QUZA6GKmAsGzjJmX8JMTjYAy56JuEHAYqMz7g+icHo=;
- b=GnlEPc/ZGEZgoYueqAz6PttIKL/7Iur1d1UwD9/HYQgzZSvhAfeapkVv+P/Bmm1Ir1
- JwuXTjZDTJPNExZgCh4QoTP6XGXZSE9NoTkvKlBhT8pZ5/fzaP7FslDaHKl6y5lFaRXp
- /6EX1NRWbHvio6fYgL4+MQIX33JOV3w5W3OnlcLlK1tUvyde5n41rFpJ8RnyKm9Tvhp1
- F4pQkA/urgTQMtcpoNlmj1zUlVrhUsTFOJOoQg6rhzr++fr6Ern+I0AxB3rvd/bSPf5B
- UGExyckGvA2Jmc+dLygyegDx8LD1SO5Hno3Ck1qz2KKWinE1S4wVU7srEWOf+iVUJdEu
- CGcg==
+ d=linaro.org; s=google; t=1796124995; x=1796729795; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=YUK9a+PUjKNR/RE+U9t7hGt3C01xjIwwiWHdTsneGMg=;
+ b=qE97JqeEUOmFb+7txUbYWmOadN95+Vy+bnWmsXiz2A1pwS7Mo/lIb5g/Th2OXg4Zuh
+ ojSUFQl1FFDw7x62sCvsJ9Dek1xpttC3dLswp58AwQW32+kxkCn/8SpYBdqjzlIBH98R
+ AvltVyVNnx5Hn6EJlKW4bmQKOI2sM+qOFTRmP9/6tRVkPsmJPxO2WjY5BVk6HdlN61iJ
+ aCh1GMZxG46TnJ8VXrljwq4bL9lqQjgfa6rNfvEadK7Drzu9uIM1iHnsMcPaea2jwZVT
+ s3jSAUGIPhEHxqwhzXqqO+SdmmsQcRB2lf6TBOWsX3nIJW0tJbAYTS4SO4XTGv0VJneQ
+ 0EjA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796124608; x=1796729408;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=9QUZA6GKmAsGzjJmX8JMTjYAy56JuEHAYqMz7g+icHo=;
- b=JFSJqLB4oHzAArd3lnbbIrkJWP5ILaqH+OL6EgIAi+VtCboE9UOFgscb5JshSeqHpO
- YmYt1CuY8iyUV8WyiHofn1XPKcRCzbqkkGnmxNkJlR2jdPMLeuX8dWBjgN50+5oxG036
- HO/WEdbUrIRG/9ha/ntmkbwOXx2KaG4R5txe7MEUBL7DsMLygew4Tb1xOWT+9rStNYx7
- JOonmKbhBLcBHq82Iv/5x17Y7efCcw5H6c0xvCDxEqblvjTPxnhvRsb2N6L9WPKy8s9k
- 2VfdHoND+03Dvyqu3Mg7/3JNcqsEqxw0gIBN0oCetviU4kVvXVZif6kZYt868GW1LcJI
- 8iUg==
-X-Forwarded-Encrypted: i=1;
- AL+hErG3bw+3WkCIolcvk7g4WdxwyIwYGBG5+QXhTPX+bLH8KGwIrQKM/WowLNKtxYp69AwIqAXOFx/AfA==@nongnu.org
-X-Gm-Message-State: APuU4Z9WZdVv0YLFLn5+uFu/QY/7bjO5sRqR+9TLCc8WSRzqLgk1iblZ
- LchwUmPa2JP44SqKLhn9YRM71pqPFXbWnoO50RlTPf0OQs3RJpZczmLfqhhVm30AQOY=
-X-Gm-Gg: AZFdTZdmCpcsj4esAuIV2qdrJ57uUfRA1djXKtOH5GQmpSXSko8rquMzJO+l6usUJfG
- wL870z6l95hYX/f+iCBz79Kti6LcR/emnSG1vvni/0ulyQxGRcxt5hv786VAXFXHlXfR/u4L7ZU
- DtqSVieWXxjhg9AbJWs8rUVi5zkhmn+cYXmZc5xsuLzV350fb9sBlDQHhtI+52xTRR3EGe0oqFc
- i3bI61WhRQSJXieIpQhUYps4aL3g2weh2nnWSZXoOL8+a+E1859TXUcyxUj2lNE0iRBxx/TcfWH
- o4FFcTpOc06WU742gr6agNbB/+xsXikdsStOFB70fSstJJXHOgUojN/Gn5ycTPBWJiiqE7ngCdH
- 88icRglvFm8UzK/5vG47Aqwp4NM9bo4F6PFZ2OR8Sam/r1iT/4HKjY6z1nc1sRg4bg2JnzFoqmR
- NWWf6rcUQXf4wvWAVtFyfsD0Zd3/eFV42QWC6OXoOtgpHSzkrvC6U/wOmfx8gRkP+jSYy3NGqxp
- EAkr08SC9qiypc6HOHGfAr3aUCJQ3IFOEvxHxzVAd3+bn5SQvgcQxX9SdMEcbdCP18ovTiFIkQj
- FWh/YZrHWk4pJMo3L3NzQZ9uZivS
-X-Received: by 2002:a05:600c:3ba5:b0:4b0:a307:46f8 with SMTP id
- 5b1f17b1804b1-4bb8880f29bmr804001175e9.10.1796124607819; 
- Tue, 01 Dec 2026 03:30:07 -0800 (PST)
-Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb9067a0e6sm539866425e9.4.2026.12.01.03.30.06
+ d=1e100.net; s=20260707; t=1796124995; x=1796729795;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=YUK9a+PUjKNR/RE+U9t7hGt3C01xjIwwiWHdTsneGMg=;
+ b=IF0FBMHerIBEPzIOlxePqROx3WItEXgj2cso44aDdjRP/gnhiNdJi+rmeFovocFIKR
+ fGrASUrmZ02as7jHY6OtML+C+XyKbWclyt6FX+R7P3XxN5rJtq8GQ1+SQTq70QNUUYlN
+ vCSmIGTrjgSfsk3oy5OEIQ0HWMYpqfcA4aNrXcLKJDvJ2LBxvgHn4S7xdP8rlx5W2mcB
+ /PTJMp173wZ/aIFqx2h4uTtYrM1etSibliF64p5+Hssc2XjQNH+/T2XBfT+jw6ai04QN
+ 7f977D9WXFRIpYoLfHkM27aXdGdEQJR43ADPnCH6O+Y0PN6R5vTspTLZKC2HvZuMoOO9
+ b0Dw==
+X-Gm-Message-State: APuU4Z/xX5b/Z+kipbCpITSpcaJg8+8Xx0khIram7lIzDrcW+88nDJwH
+ J4rKNIphSojvpmEwooJVdJVY44cZKA2s3hmMHR6EyY045dqPtpsuofpYZB9sz35hhDXlE0Nfy56
+ xTHag
+X-Gm-Gg: AZFdTZcKXf/L3eIsaYXLBbvt3ydpGYfYywTo6vqZ/tS6NeDZVdfh5LvJhw+haGX/Kq/
+ mseAV78tjcRBL8TveE5YHj9bJTp6hsxPmuWrBCNgtg9DYUd0n2WfRz6puwOIHfLdX1MVBdh5cs8
+ Z9G8VzitWsfDEojohn8oWOttawGneTZm5U4C61uQ8+tGxI7hjWtwWR0i2Hc+wTAw6If143B4E/f
+ GJqcO5/PXxEPmD0+vPg9AghNnzXw1SQF1VrYw7R9x9a1YuXnqrrrjXIcN4GAb5xTe35V+to6vDu
+ FJn/eo5D6iW1D1nN1cXS7UnoD7GpQJdSzdT2I7UQlp98axPOjsZ6/0i1JIMrBqvIMrClvWy0P+h
+ ivviwo3quv2l66OYxYPaPSDIZSJp8SHKEKqfn30g/cujMbyXxCosDf+zOtYWtrBtGw3GxtigAKS
+ blVmPBn1l4pq89az8UICeoH3iJ4WXjkns1CWDEsqiWRBGcJBeUXCBN561j0joedAI4CGT/6aqOs
+ j7XVSA0otbgi2b4h+glVUNjyhSCsI1tYlweRcNTb+O4BMEqqAF+rZApccjFL1mzNEtUvYPWzO9Z
+ u9kAab00uVP490i3lIqwFCI5NqQyFlL5lL//vWCwnAtAg5GJ3Ld1LDkhRb2jhQlypRZKf+sxqd/
+ ywcivh+F51eUXvGnyYEOOWS7QRs+ab+0dgwdHuBuFmhhXmQMnbAkPU9Y=
+X-Received: by 2002:a05:600c:530e:b0:4b2:2ec5:8a2b with SMTP id
+ 5b1f17b1804b1-4bb887fe8f1mr708724005e9.10.1796124994841; 
+ Tue, 01 Dec 2026 03:36:34 -0800 (PST)
+Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ab6b110c3csm67695290f8f.36.2026.12.01.03.36.33
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 03:30:06 -0800 (PST)
-Received: from draig.lan (localhost [IPv6:::1])
- by draig.lan (Postfix) with ESMTP id 9C66F5F9CE;
- Tue, 01 Dec 2026 11:30:05 +0000 (GMT)
-From: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
-To: qemu-devel@nongnu.org
-Cc: Aurelien Jarno <aurelien@aurel32.net>,
- =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
- Chinmay Rath <rathc@linux.ibm.com>, Helge Deller <deller@gmx.de>,
- Chao Liu <chao.liu@processmission.com>, Weiwei Li <liwei1518@gmail.com>,
- David Hildenbrand <david@kernel.org>,
- =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- qemu-riscv@nongnu.org, qemu-s390x@nongnu.org,
- Brian Cain <brian.cain@oss.qualcomm.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Ilya Leoshkevich <iii@linux.ibm.com>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Song Gao <17746591750@163.com>, Palmer Dabbelt <palmer@dabbelt.com>,
- qemu-arm@nongnu.org, Stafford Horne <shorne@gmail.com>,
- Peter Maydell <peter.maydell@linaro.org>,
- Yoshinori Sato <yoshinori.sato@nifty.com>, qemu-ppc@nongnu.org,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Bibo Mao <maobibo@loongson.cn>, Xianglai Li <lixianglai@loongson.cn>,
- Laurent Vivier <laurent@vivier.eu>, Jiaxun Yang <jiaxun.yang@flygoat.com>,
- Richard Henderson <richard.henderson@linaro.org>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>,
- =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
- Nicholas Piggin <npiggin@gmail.com>, Aleksandar Rikalo <arikalo@gmail.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Glenn Miles <milesg@linux.ibm.com>
-Subject: [PATCH v2 2/6] scripts/tests: add regen-reference.sh
-Date: Tue,  1 Dec 2026 11:30:00 +0000
-Message-ID: <20261201113005.394788-3-alex.bennee@linaro.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201113005.394788-1-alex.bennee@linaro.org>
-References: <20261201113005.394788-1-alex.bennee@linaro.org>
+ Tue, 01 Dec 2026 03:36:34 -0800 (PST)
+From: Peter Maydell <peter.maydell@linaro.org>
+To: qemu-arm@nongnu.org,
+	qemu-devel@nongnu.org
+Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+Subject: [PATCH] hw/intc/arm_gicv5: Make lpi_cache hash value be L2 ISTE,
+ not pointer to it
+Date: Tue,  1 Dec 2026 11:36:33 +0000
+Message-ID: <20261201113633.1083586-1-peter.maydell@linaro.org>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::331;
- envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x331.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::335;
+ envelope-from=peter.maydell@linaro.org; helo=mail-wm1-x335.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -135,115 +107,161 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-While we should verify references with real hardware we don't have
-hardware for all cases. Since the meson conversion we've made
-reference files mandatory so lets include a helper script to make
-things a bit easier to update.
+The GICv5 model uses a hashtable to cache the L2 ISTE words for
+interrupts which are currently pending.  For this hashtable, the keys
+are GINT_TO_POINTER of the interrupt ID, and the values are pointers
+to allocated memory containing the L2 ISTE value.
 
-Signed-off-by: Alex Bennée <alex.bennee@linaro.org>
+Because the L2 ISTE value is only 32 bits, we can avoid the memory
+allocations by having the values be GINT_TO_POINTER of the L2 ISTE.
 
+If we ever wanted to use the architecturally permitted option to
+store implementation-specific metadata in guest memory in an L2 ISTE
+(which makes L2 ISTEs bigger than 32 bits) then we would need to
+return to having hash values be pointers to allocated memory, but it
+is unlikely that QEMU's implementation will ever need to do that.
+
+Suggested-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
 ---
-v2
-  - moved the refs to the next patch
+This for-12.0 patch cleans something up that Philippe pointed
+out during code review of a GICv5 bugfix patch.
 ---
- scripts/tests/regen-reference.sh | 87 ++++++++++++++++++++++++++++++++
- 1 file changed, 87 insertions(+)
- create mode 100755 scripts/tests/regen-reference.sh
+ hw/intc/arm_gicv5.c | 67 ++++++++++++++++++++-------------------------
+ 1 file changed, 30 insertions(+), 37 deletions(-)
 
-diff --git a/scripts/tests/regen-reference.sh b/scripts/tests/regen-reference.sh
-new file mode 100755
-index 00000000000..0600b56bef8
---- /dev/null
-+++ b/scripts/tests/regen-reference.sh
-@@ -0,0 +1,87 @@
-+#!/bin/sh
-+#
-+# Regenerate TCG test reference files.
-+#
-+# SPDX-License-Identifier: GPL-2.0-or-later
-+
-+set -eu
-+
-+usage() {
-+    cat <<EOF
-+Usage: ./run $(basename "$0") [-n] <test-name-or-stub>
-+
-+Regenerate TCG reference (.ref) files for tests matching <test-name-or-stub>.
-+This script must be executed from inside a QEMU build directory using the './run' wrapper.
-+
-+Options:
-+  -n         Dry run (print commands without executing or overwriting files)
-+  -h         Show this help message
-+EOF
-+    exit "${1:-1}"
-+}
-+
-+DRY_RUN=0
-+
-+while getopts "nh" opt; do
-+    case "$opt" in
-+        n) DRY_RUN=1 ;;
-+        h) usage 0 ;;
-+        *) usage 1 ;;
-+    esac
-+done
-+shift $((OPTIND - 1))
-+
-+if [ $# -lt 1 ]; then
-+    usage 1
-+fi
-+
-+TEST_PATTERN="$1"
-+
-+# Must be run using the ./run wrapper which provides MESON_SOURCE_ROOT and MESON_BUILD_ROOT
-+if [ -z "${MESON_SOURCE_ROOT:-}" ] || [ -z "${MESON_BUILD_ROOT:-}" ]; then
-+    echo "Error: MESON_SOURCE_ROOT or MESON_BUILD_ROOT is not set." >&2
-+    echo "This script must be executed from inside a build directory using the './run' wrapper, e.g.:" >&2
-+    echo "  cd <build-dir> && ./run \$PWD/../scripts/tests/regen-reference.sh ${TEST_PATTERN}" >&2
-+    exit 1
-+fi
-+
-+SRC_ROOT="$MESON_SOURCE_ROOT"
-+BUILD_DIR="$MESON_BUILD_ROOT"
-+
-+# Ensure we are inside the build directory
-+if [ ! -f "build.ninja" ] || [ "$(pwd -P)" != "$(cd "$BUILD_DIR" && pwd -P)" ]; then
-+    echo "Error: This script must be executed from inside the build directory." >&2
-+    echo "Please cd into your build directory and run via './run'." >&2
-+    exit 1
-+fi
-+
-+echo "!!! Warning: about to regenerate with TCG !!!"
-+echo "You should verify the real hardware generates the same reference files where you can"
-+
-+# Query meson test list
-+TEST_LIST=$(meson test --suite tcg --list "*${TEST_PATTERN}*" | grep -v "plugin")
-+
-+while IFS= read -r line; do
-+    case "$line" in
-+        *" / "*)
-+            test_name="${line##* / }"
-+            case "$test_name" in
-+                *-linux-user-*)
-+                    arch="${test_name%%-linux-user-*}"
-+                    test_base="${test_name#*-linux-user-}"
-+
-+                    qemu_bin="./qemu-${arch}"
-+                    test_bin="tests/tcg/${test_name}.test"
-+                    ref_file="${SRC_ROOT}/tests/tcg/${arch}/${test_base}.ref"
-+
-+                    echo "${qemu_bin} ${test_bin} > ${ref_file}"
-+                    if [ "$DRY_RUN" -eq 0 ]; then
-+                        "${qemu_bin}" "${test_bin}" > "${ref_file}"
-+                    fi
-+                    ;;
-+            esac
-+            ;;
-+    esac
-+done <<EOF
-+$TEST_LIST
-+EOF
+diff --git a/hw/intc/arm_gicv5.c b/hw/intc/arm_gicv5.c
+index 59b8596bf0c..5a923eae6cf 100644
+--- a/hw/intc/arm_gicv5.c
++++ b/hw/intc/arm_gicv5.c
+@@ -390,7 +390,7 @@ typedef struct GetHPPIUserData {
+ static void lpi_cache_get_hppi(gpointer key, gpointer value, gpointer user_data)
+ {
+     uint64_t id = GPOINTER_TO_INT(key);
+-    uint32_t l2_iste = *(uint32_t *)value;
++    uint32_t l2_iste = GPOINTER_TO_INT(value);
+     uint32_t prio, iaffid;
+     GetHPPIUserData *ud = user_data;
+ 
+@@ -646,12 +646,8 @@ static bool write_l2_iste_mem(GICv5Common *cs, const GICv5ISTConfig *cfg,
+ typedef struct L2_ISTE_Handle {
+     /* Guest memory address of the L2 ISTE; valid only if !hashed */
+     hwaddr l2_iste_addr;
+-    union {
+-        /* Actual L2_ISTE word; valid only if !hashed */
+-        uint32_t l2_iste;
+-        /* Pointer to L2 ISTE word; valid only if hashed */
+-        uint32_t *l2_iste_p;
+-    };
++    /* Actual L2_ISTE word */
++    uint32_t l2_iste;
+     uint32_t id;
+     /* True if this ISTE is currently in the cache */
+     bool hashed;
+@@ -674,22 +670,20 @@ static uint32_t *get_l2_iste(GICv5Common *cs, const GICv5ISTConfig *cfg,
+      * If the ISTE could not be read (typically because of a memory
+      * error), return NULL.
+      */
+-    uint32_t *hashvalue;
++    gpointer hashvalue;
+ 
+     if (!cfg->valid) {
+         /* Catch invalid config early, it has no lpi_cache */
+         return NULL;
+     }
+ 
+-    hashvalue = g_hash_table_lookup(cfg->lpi_cache,
+-                                    GINT_TO_POINTER(id));
+-
+     h->id = id;
+ 
+-    if (hashvalue) {
++    if (g_hash_table_lookup_extended(cfg->lpi_cache, GINT_TO_POINTER(id),
++                                     NULL, &hashvalue)) {
+         h->hashed = true;
+-        h->l2_iste_p = hashvalue;
+-        return hashvalue;
++        h->l2_iste = GPOINTER_TO_INT(hashvalue);
++        return &h->l2_iste;
+     }
+ 
+     h->hashed = false;
+@@ -708,32 +702,31 @@ static void put_l2_iste(GICv5Common *cs, const GICv5ISTConfig *cfg,
+      * Once this has been called the L2_ISTE_Handle @h and the pointer
+      * to the L2 ISTE word are no longer valid.
+      */
+-    if (h->hashed) {
+-        uint32_t l2_iste = *h->l2_iste_p;
+-        if (!FIELD_EX32(l2_iste, L2_ISTE, PENDING)) {
+-            /*
+-             * We just made this not pending: remove from hash table
+-             * and write back to memory.
+-             */
+-            hwaddr l2_iste_addr;
++    if (h->hashed && !FIELD_EX32(h->l2_iste, L2_ISTE, PENDING)) {
++        /*
++         * We just made this not pending: remove from hash table
++         * and write back to memory.
++         */
++        hwaddr l2_iste_addr;
+ 
+-            g_hash_table_remove(cfg->lpi_cache, GINT_TO_POINTER(h->id));
+-            if (get_l2_iste_addr(cs, cfg, h->id, &l2_iste_addr)) {
+-                write_l2_iste_mem(cs, cfg, l2_iste_addr, l2_iste);
+-                /* Writeback errors are ignored. */
+-            }
++        g_hash_table_remove(cfg->lpi_cache, GINT_TO_POINTER(h->id));
++        if (get_l2_iste_addr(cs, cfg, h->id, &l2_iste_addr)) {
++            write_l2_iste_mem(cs, cfg, l2_iste_addr, h->l2_iste);
++            /* Writeback errors are ignored. */
+         }
+         return;
+     }
+ 
+     if (FIELD_EX32(h->l2_iste, L2_ISTE, PENDING)) {
+         /*
+-         * We just made this pending: add it to the hash table, and
+-         * don't bother writing it back to memory.
++         * Either we just made this pending and need to add this to the
++         * hash table, or else it was already pending and we need to
++         * update the hash table with the altered l2_iste value.
++         * Either way, insert or update the hash table value, and don't
++         * bother writing it back to memory.
+          */
+-        uint32_t *hashvalue = g_new(uint32_t, 1);
+-        *hashvalue = h->l2_iste;
+-        g_hash_table_insert(cfg->lpi_cache, GINT_TO_POINTER(h->id), hashvalue);
++        g_hash_table_insert(cfg->lpi_cache, GINT_TO_POINTER(h->id),
++                            GINT_TO_POINTER(h->l2_iste));
+         return;
+     }
+     write_l2_iste_mem(cs, cfg, h->l2_iste_addr, h->l2_iste);
+@@ -1268,7 +1261,7 @@ static gboolean irs_clean_lpi_cache_entry(gpointer key, gpointer value,
+     CleanLPICacheUserData *ud = user_data;
+     hwaddr l2_iste_addr;
+     uint64_t id = GPOINTER_TO_INT(key);
+-    uint32_t l2_iste = *(uint32_t *)value;
++    uint32_t l2_iste = GPOINTER_TO_INT(value);
+ 
+     if (!get_l2_iste_addr(ud->cs, ud->cfg, id, &l2_iste_addr) ||
+         !write_l2_iste_mem(ud->cs, ud->cfg, l2_iste_addr, l2_iste)) {
+@@ -1394,11 +1387,11 @@ static void irs_ist_baser_write(GICv5 *s, GICv5Domain domain, uint64_t value)
+         if (!cfg->lpi_cache) {
+             /*
+              * Keys are GINT_TO_POINTER(intid), so we want the g_direct_hash
+-             * and g_direct_equal hash and equality functions. We don't
+-             * want to free the keys, but we do want to free the values
+-             * (which are pointer-to-uint32_t).
++             * and g_direct_equal hash and equality functions. Keys are
++             * GINT_TO_POINTER(L2_ISTE). We don't want the hash table to try
++             * to free either keys or values.
+              */
+-            cfg->lpi_cache = g_hash_table_new_full(NULL, NULL, NULL, g_free);
++            cfg->lpi_cache = g_hash_table_new(NULL, NULL);
+         }
+         cfg->valid = true;
+         trace_gicv5_ist_valid(domain_name[domain], cfg->base, cfg->id_bits,
 -- 
-2.47.3
+2.43.0
 
 

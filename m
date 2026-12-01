@@ -1,96 +1,90 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C09EE606A31A
-	for <qemu-arm@archiver.kernel.org>; Tue,  1 Dec 2026 00:05:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8DD4606A31A
+	for <qemu-arm@archiver.kernel.org>; Tue,  1 Dec 2026 00:05:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=unpredictable.fr header.i=@unpredictable.fr header.a=rsa-sha256 header.s=sig1 header.b=JUBSDH4q
+	dkim=pass (2048-bit key, unprotected) header.d=unpredictable.fr header.i=@unpredictable.fr header.a=rsa-sha256 header.s=sig1 header.b=a/DkH8cX
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xYBMX-0000Wc-Rj; Mon, 30 Nov 2026 19:04:50 -0500
+	id 1xYBN3-0000Zr-3I; Mon, 30 Nov 2026 19:05:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
- id 1xYBMP-0000Tv-0E
- for qemu-arm@nongnu.org; Mon, 30 Nov 2026 19:04:41 -0500
-Received: from ci-2006l-snip6-1.eps.apple.com ([2a01:b747:3005:201::72]
+ id 1xYBMW-0000Vi-Hw
+ for qemu-arm@nongnu.org; Mon, 30 Nov 2026 19:04:49 -0500
+Received: from ci-2006j-snip6-11.eps.apple.com ([2a01:b747:3005:201::67]
  helo=outbound.ci.icloud.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
- id 1xYBML-0001Dp-Q1
- for qemu-arm@nongnu.org; Mon, 30 Nov 2026 19:04:39 -0500
+ id 1xYBMQ-0001pY-On
+ for qemu-arm@nongnu.org; Mon, 30 Nov 2026 19:04:45 -0500
 Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
  by p00-icloudmta-asmtp-us-central-1k-20-percent-0 (Postfix) with ESMTPS id
- A2D1D1800D46; Tue, 01 Dec 2026 00:04:31 +0000 (UTC)
-X-ICL-RepId: 01a22eea-d45e-749a-9793-b7a73ce59174
+ 6DC47180094E; Tue, 01 Dec 2026 00:04:39 +0000 (UTC)
+X-ICL-RepId: 01a22eea-f337-7e19-a3e6-e04d5a46c12a
 Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unpredictable.fr;
- s=sig1; t=1796083474; x=1827619474;
- bh=zb3DISgXUfGIGy9obGyW3PH5IYBzH2eUxNV/zPALb9k=;
- h=From:To:Subject:Date:Message-ID:Content-Type:MIME-Version:x-icloud-hme;
- b=JUBSDH4qw6Cnammhs/Pq25HCUniVzo59E2POuyM28WUiOi7CgjNkRhYo4QFkPYJciLtviHm3rHQXqqLycavwXZYGwRbBmTg1n/vwCWHacEmL35ziYai5B4ndF5ZHp06K5yFIXIHd5DjQgwL9Eor3E9XIdr7vK1Cm0fOQDOpBVzgxr+K+hEIXqi4bKq7CIGvIL1ttGL6nXfjeMIcPKgptoKWNoQnMPS4weNRRH8wBHuxvVqzfp3lvJJH74SyPlktaQaqccDt/p9mVGXgfLIhbMK8ssUOnd9Pe1QDeY7bk3NmFtGgSPmzICOyMAMxA8lcdb5sRlSgW3qW1il1wkmpsRw==
+ s=sig1; t=1796083481; x=1827619481;
+ bh=1uPqmRLaksLu/TLFTzrwym2999LiVBZBoeMXw7IvlUU=;
+ h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme;
+ b=a/DkH8cXd6j1+D7TTrNl52e4XDnKkuH1iICIHG8o8n13S49Y6n5UTG6us0AZCbjyK8m2GjaTebZXelJzTTHmWzRzCGQDJjoeXJ6Hn6PvMiZqVWMTLOoRUqvzffCPSJ4J1szY22X4BZ8i+iGlm9YP7/QBcfoSyvbvf0TxtDOssBsXzMCt+HY2bWI4a+j8PmFk0WRrNIqKG3w4OVM5id+ZDT3eOG2zHTG5lJO0VIqXJj3OVLi+YN6tcd+1ZKHVUat3JAMR6bNX6smRfYTOsrtQK7t3hwtlA7Sx6dLury7QaYakBxxwNOyIFqKNJu0PYWxT0xUG8Jk4AW9UalFtLWGQIg==
 mail-alias-created-date: 1752046281608
 Received: from localhost.localdomain (unknown [17.57.156.36])
  by p00-icloudmta-asmtp-us-central-1k-20-percent-0 (Postfix) with ESMTPSA id
- BA92B1800173; Tue, 01 Dec 2026 00:04:29 +0000 (UTC)
+ 926B1180017A; Tue, 01 Dec 2026 00:04:37 +0000 (UTC)
 From: Mohamed Mediouni <mohamed@unpredictable.fr>
 To: qemu-devel@nongnu.org
 Cc: Peter Maydell <peter.maydell@linaro.org>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  Zhao Liu <zhao1.liu@intel.com>, qemu-arm@nongnu.org,
- Mohamed Mediouni <mohamed@unpredictable.fr>
-Subject: [RFC PATCH 00/11] Implementing FEAT_BTIE
-Date: Tue,  1 Dec 2026 01:04:15 +0100
-Message-ID: <20261201000426.84449-1-mohamed@unpredictable.fr>
+ Mohamed Mediouni <mohamed.mediouni@linaro.org>
+Subject: [RFC PATCH 07/11] target/arm: translate-a64: set BTYPE for b/bl
+Date: Tue,  1 Dec 2026 01:04:22 +0100
+Message-ID: <20261201000426.84449-8-mohamed@unpredictable.fr>
 X-Mailer: git-send-email 2.54.0
-Content-Type: text/plain; charset="utf-8"
+In-Reply-To: <20261201000426.84449-1-mohamed@unpredictable.fr>
+References: <20261201000426.84449-1-mohamed@unpredictable.fr>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: yfZSG79qRcnDMLkFRagjslBOLfyqBW4x
-X-Proofpoint-ORIG-GUID: yfZSG79qRcnDMLkFRagjslBOLfyqBW4x
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAwMCBTYWx0ZWRfXxchnru0+xPyQ
- wkUdixaJvJD71Ma5pYT/swYUGMfCokT5VdQc9V/B3SFDDEyLcrrNOzEh9mkRjCf21d4jkHniIhY
- 0TXAXrziLFyiRojUDzO39l1dVTMu7nk=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAwMCBTYWx0ZWRfX/k3oOtLuFXdi
- e1ZUpS0x/Nqy6K9/fJpnW6kwAwdcoHjGnk+C17xFthGsFhFWPvNaKGq0Yni4j8vLhKVf9oWNMAk
- 9NcwOoE2pxTom6lzsrAev/5v+ZklgXHL107W8PiiOqomHtCnLlEvhR2+1S04vEhw+JFSqQtplPO
- ho+WETWo2cCDIzMX2TGogiYuIHz+fXa6P3sGApS1kXe0NdoOC6H7wTN6Yot7Ye2ylejEX+ORa6H
- GzaNmGJI4YyKloPiMpUl5wPHGnsgIAtmJTND/KizsZ5phH7GQj4proedSaZr8oR4QTaG9HybTDK
- NO9uKym8o+l+rlCmsmBd2vO/FPi0rJVkTSWrZRJ9Ze7r1s9OKSYWfux3Lq+E3w=
-X-Authority-Info-Out: v=2.4 cv=aONlOr9m c=1 sm=1 tr=0 ts=6b0e0f10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAwMCBTYWx0ZWRfXxEA31QfnpNzS
+ sAIYySoAF6eXSpS32xURMBYJxYthnF2XdeskZ0ftfWAcMG2O3DIShn1W3D+DprmpTd4UPV+d+ad
+ +IU785LmVuRprkPgJXdbWdY+0pIXeUc=
+X-Proofpoint-GUID: tpFNZ87I1z-qB-EN7PRonP7WHnszO9Og
+X-Proofpoint-ORIG-GUID: tpFNZ87I1z-qB-EN7PRonP7WHnszO9Og
+X-Authority-Info-Out: v=2.4 cv=XqZvqlF9 c=1 sm=1 tr=0 ts=6b0e0f18
  cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22 a=DklAH-oqaN1iciwkUFA5:22
- a=7CQSdrXTAAAA:8 a=GRgLXJ7AYfwalpUdiFkA:9 a=QEXdDO2ut3YA:10
- a=a-qgeE7W1pNrGK8U0ZQC:22
-X-JNJ: AAAAAAABkC4JJB2Q09O32ctZvHork47kPkII+vRZkDWytJf/Y52KSW8iwe7enARhPVi3Hj
- 1FlFc5QqWest21KetcX8ZPEuK3XaqpfCvEfvYWH5tpVFrYEmr0z4rAxpDUKJHGPTRP/vyR
- g1wqXzsk9R83cf3TpDhIQ9cAWChVEF/ePRvMxx/qEdE5vUUICHAl6lAKaFLMk+2Ubjmif7
- jpNT1WoyO72YK/rWCOgsJdh5ktFb6UMtYTWwkZZGsmkM5FStXQ66fBpRXC/ifOI6quyE9Z
- HKTCE0KTCwHbQNQD48eWP1uPysidUC3MwXj44MUUpjbSsJGVvjrwhp4KF/ESU2Lwrg2B/D
- yCLG2WYC1wvaH1vQq33nYIUwWi2eOgXGzAPVRhCiVt7RXQ5WUqnZ9mutk9dIkESUqa9ZA4
- /Qce/6a+/faOOFqBXVQTegxAfmhEGdLdwMvQJQqkz6vezi1LUE5yNxpF2r8WsR98fs77e2
- 4/eMnnDB74HxJ5H7IPqg5bMc1557IbRRscDB3OfS7SIIntxxCw0Anc2+4zWeCVaHd1NN7t
- wvsbYxncgRL82nsaoZJGT2wCy0RiCBqeBQ7ASWwoQi6q+dD6ucpolhE0s0Td6yD8r2ygeC
- YnBKRsVCUlZOSu5JTH6RYv43yGSTbauz2JQMlM7JNX/EMKz7QCGC4QdaPGTaVoL4Viesx6
- yVq5IU2D1eee2N9uYMdkmTnYHce12RptU8DgSdhNJjzflCGWzDwLk+exqQTRZORtvnUnRa
- D2YEWyEZor875gz/LqZfHmcuFQioq4DXqrccD6s2lNevDGbPmXU0ngCZn2Gyw8GOvRen3v
- kz0dngJpAeM7pUtHdZcLiIkBVnu/JYGUG100MxbQLq1xgONQRG0+/Twr+2D0zWyKEfiUaE
- RlB8GiH3rq3PN2Hk+Tpsfo3pRHb+2yahUT3bFxj2cbhHzQML5sCSFHGwXGNKWzD+5ocFzc
- pXvjXy5UyDM/QCjNxmAmNv51eVR5Nv5DeJLP+Yd9vbqwZLSij7a5lfEmVKP1fe3CAQ7KUY
- iHBYxNh3s7D0bVMkgWfnwE+A1xYrm7KGfVgvhE8Nsv1xhPet6PWNProPiRG8LPCdrZ6sI5
- 8rxN8AJOBd/56X+LPNiCVqBhLwuJ8m1aowLfR26ylKpVA2ctFhb5oTApNYAxEBEkCurJG0
- QWYY7SmFOl1oCxrs5Gf9pQJ9GuPYO2acVuYKY4NMO4n1sDzTR+9uARPUXqLu5Tx0Gfx7lJ
- g1ei/86nAOS/rkNHz+7Y1VbVJ/gNufwBoczyJzuIXSz9THQ5Alk=
-Received-SPF: pass client-ip=2a01:b747:3005:201::72;
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=fajnDIswKVxD1YtQT70F:22 a=x1C4zziCqCbxjpHT2gcQ:22 a=KKAkSRfTAAAA:8
+ a=z1SIVPPqoCbIhsUs1IEA:9 a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAwMCBTYWx0ZWRfX617EHicSX65l
+ ocesfNfMlZkXA7YIOoD2Uq/5zfEtFG3JVvAt3RspEcHDwLfT0L00sAcvgRf8NC1C7YtH5+RotE5
+ 9vb1UJ08qnB6D3ZbRpnICNXR7ccDyNG4LZpd/X8mSV72kFQgK/2dIHRDtpwWKGe8oItIGa04a6J
+ sccvKRwXR07tpwwE0HAl/mJAua1bPXVpLWxkw83s80kB1UyslVVR3zqASMYHihIDVLHM/FNV4Rp
+ Ha6V9VQIMqE7iUqlMbvnaQFhOmaHJGI7dPbanPLF6Toch9OWzQW91dFKLrvrJxF6X7HAy9V4VeR
+ ST4uO5Uz9qZYnmpS+tg0MhEPrcHEnEOfoEM58xPNta0lhdnWK5laTKIlWyhN8A=
+X-JNJ: AAAAAAABz0Vj7I8TC/sRDgOA3beyU0gn/7lppGFWlcCspUSYCa2ivxaRinPYYkuJ76e/D4
+ sy1IzaYZwxnbj8SlBDsq/NNUkhEov55bHJPDYh1rre5SSXGgt8sakp9Vl/PSA7+h+SzfZg
+ YZoo4IkW9EXp3+dZ9+Y3jgJO4W//sYsrEXy6me09TlEQen8jkKlrMEgpX/PAppAdhKheDM
+ MIhD48L6ldWbsRUzxQPFQUFw+zGmlVeoZFi/n200q+qFFPmNw2pZ3pmp9KzvZWjcXRg7bD
+ tstTa3nF2V6skjFQ25zhCgsspbGDIUHN+jlqETsJDjZxkd4nwrfm4q9g8Kc2U5L9H/7nx8
+ mjNemrQzgf42NwNu3XiHpMciJtL5qvmZxk5kQqafXpnTqIF15bwsM1NBqYtJK/oY7H3/FD
+ d34rVTICSyCiEvbv/w5ZXP+xhg7DDkKcgqooIOjVAPuKeKbDJTXrEdwn4KSUtOjI4cQKyW
+ 59622QilTI8dnPkc274UmyfKCnmBXWyGcnB0UBs67cXXjkmryZP7qMdsCp/eLcjaC26rgB
+ yQvLCZhBsH60fsQMSnsYXjySjn+Mka2PLutVAnoiGf0c8nfulGDNLYSr/9akegImn3cnCM
+ Huiwl1iZP0EMxwMp9d4x6cJ9GXo0pN82mDsId8CdPp98DiwmSoUKWsR3hKmQoyP5vEOC2O
+ PmveCgcxVzCcL1BFgzjhleapgsisFPwj8P3j2bvkIt7bHgsB+1IOG12aTDr8wgO34yBred
+ igJHe+6fgrX4S42umW2cmlHgfiFYa0eMOLNgwN10cQ45y1c8I1t6AuuzC8bOFrovCFpMzP
+ fHN2hCb4WS/ptOF7T1gx
+Received-SPF: pass client-ip=2a01:b747:3005:201::67;
  envelope-from=mohamed@unpredictable.fr; helo=outbound.ci.icloud.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -102,48 +96,81 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-FEAT_BTIE is an Arm extension part of Future Architecture Technologies.
+From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 
-It has a high level overview documentation at:
-https://support.arm.com/documentation/109697/2026_09/Feature-descriptions/Future-Architecture-Technologies?lang=en
+FEAT_BTIE has BTI on PC-rel branches, add support.
 
-And is documented more in detail in the Arm FAT system register and instruction documentation,
-together with the pseudocode in the XML provided as part of the Exploration Tools.
+Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+---
+ target/arm/tcg/translate-a64.c | 34 ++++++++++++++++++++++++++++++++--
+ 1 file changed, 32 insertions(+), 2 deletions(-)
 
-FEAT_BTIE is a prerequisite for FEAT_S1POE2.
-
-Mohamed Mediouni (11):
-  target/arm: ptw: implement enhanced guarded page bit
-  target/arm: cpu: handle 3-bit BTYPE
-  target/arm: translate-a64: query whether the page is an EGP
-  target/arm: translate-a64: implementing btype_destination_ok for BTIE
-  target/arm: translate-a64: determine BTI state ahead of time
-  target/arm: translate-a64: set btype on returns
-  target/arm: translate-a64: set BTYPE for b/bl
-  target/arm: translate-a64: set BTYPE on conditional branches
-  target/arm: translate-a64: set BTYPE for an always taken B.cond
-  target/arm: translate-a64: rework BTI for BR
-  target/arm: cpu64: add FAT architecture
-
- include/hw/core/cpu.h            |   4 +
- target/arm/cpu-features.h        |   5 +
- target/arm/cpu.h                 |  12 +-
- target/arm/internals.h           |   1 +
- target/arm/ptw.c                 |  34 +++--
- target/arm/tcg/cpu64.c           |  21 ++++
- target/arm/tcg/helper-a64-defs.h |   3 +-
- target/arm/tcg/helper-a64.c      |  41 ++----
- target/arm/tcg/translate-a64.c   | 207 ++++++++++++++++++++++++++++---
- target/arm/tcg/translate.h       |   2 +
- 10 files changed, 265 insertions(+), 65 deletions(-)
-
+diff --git a/target/arm/tcg/translate-a64.c b/target/arm/tcg/translate-a64.c
+index 7c58cd7d5e..19f625f55c 100644
+--- a/target/arm/tcg/translate-a64.c
++++ b/target/arm/tcg/translate-a64.c
+@@ -1778,6 +1778,36 @@ static inline void gen_check_sp_alignment(DisasContext *s)
+      */
+ }
+ 
++static void set_btype_for_b(DisasContext *s, int64_t diff)
++{
++    if (dc_isar_feature(aa64_btie, s)) {
++        if (!s->btie) {
++            set_btype(s, 5);
++        } else if (diff >= -32768 && diff < 32768) {
++            /* small displacement: btype = 0 */
++        } else {
++            set_btype(s, 5);
++        }
++    } else {
++        /* no BTIE: btype = 0 */
++    }
++}
++
++static void set_btype_for_bl(DisasContext *s, int64_t diff)
++{
++    if (dc_isar_feature(aa64_btie, s)) {
++        if (!s->btie) {
++            set_btype(s, 6);
++        } else if (diff >= -32768 && diff < 32768) {
++            /* small displacement: btype = 0 */
++        } else {
++            set_btype(s, 6);
++        }
++    } else {
++        /* no BTIE: btype = 0 */
++    }
++}
++
+ /*
+  * The instruction disassembly implemented here matches
+  * the instruction encoding classifications in chapter C4
+@@ -1788,7 +1818,7 @@ static inline void gen_check_sp_alignment(DisasContext *s)
+ 
+ static bool trans_B(DisasContext *s, arg_i *a)
+ {
+-    reset_btype(s);
++    set_btype_for_b(s, a->imm);
+     return gen_direct_branch(s, a->imm);
+ }
+ 
+@@ -1802,7 +1832,7 @@ static bool trans_BL(DisasContext *s, arg_i *a)
+     }
+     tcg_gen_mov_i64(cpu_reg(s, 30), link);
+ 
+-    reset_btype(s);
++    set_btype_for_bl(s, a->imm);
+     return gen_direct_branch(s, a->imm);
+ }
+ 
 -- 
 2.54.0 (Apple Git-157)
 

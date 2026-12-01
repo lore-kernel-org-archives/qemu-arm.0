@@ -1,101 +1,111 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B8F3606A31A
-	for <qemu-arm@archiver.kernel.org>; Tue,  1 Dec 2026 12:33:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2085F606A325
+	for <qemu-arm@archiver.kernel.org>; Tue,  1 Dec 2026 13:00:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=gLFchJ/J
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vvZn+eQG
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xYN2R-0005NY-Q5; Tue, 01 Dec 2026 07:32:51 -0500
+	id 1xYNSu-0005PQ-MY; Tue, 01 Dec 2026 08:00:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jim.macarthur@linaro.org>)
- id 1xYN2Q-0005Mj-1H
- for qemu-arm@nongnu.org; Tue, 01 Dec 2026 07:32:50 -0500
-Received: from mail-wm1-x32e.google.com ([2a00:1450:4864:20::32e])
+ (Exim 4.90_1) (envelope-from <bmeng.cn@gmail.com>)
+ id 1xYNSn-0005M1-2N
+ for qemu-arm@nongnu.org; Tue, 01 Dec 2026 08:00:06 -0500
+Received: from mail-yx1-xb12d.google.com ([2607:f8b0:4864:20::b12d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <jim.macarthur@linaro.org>)
- id 1xYN2O-0002KC-CK
- for qemu-arm@nongnu.org; Tue, 01 Dec 2026 07:32:49 -0500
-Received: by mail-wm1-x32e.google.com with SMTP id
- 5b1f17b1804b1-4a207b02a2cso83849225e9.1
- for <qemu-arm@nongnu.org>; Tue, 01 Dec 2026 04:32:47 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <bmeng.cn@gmail.com>)
+ id 1xYNSj-0001vx-6i
+ for qemu-arm@nongnu.org; Tue, 01 Dec 2026 08:00:03 -0500
+Received: by mail-yx1-xb12d.google.com with SMTP id
+ 956f58d0204a3-67db23d8892so12474401d50.2
+ for <qemu-arm@nongnu.org>; Tue, 01 Dec 2026 04:59:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796129998; cv=none;
+ d=google.com; s=arc-20260327;
+ b=cfNk0dagscy4Yap5xh6iJj3VDbyeCIz5SCdFFuObYFXG+Lptt9LGjDydBvQY2PtsP+
+ KlqDuNFUrzLx1D2BhLTkZPqyJk6wPND8lQhQQUVFsjb2OlJxlXO0GBt/saZrwe2zw4ly
+ oH5xfswHiOaM8J8peGSvreF0yH+X+FQhSQoGHrytEMcX73VLuRdUpMhv8+NZTkOeK5fL
+ ubloUnK/SV+EN5QmL/9jI+P/VQKwauGd1857684qO62aGyX7rzg/2NmuT1++NmDa0tvM
+ yAOIP5LagqIKoaikSQ2YrNqSmB5r/N4eZifZmlh1jceP1ky1g1LXZ7jYIGIE3xcwouXj
+ tCXg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=g3FNA2I+3MS56jF/gLA2J18qTCo3djNSpVWF3fIj2VA=;
+ fh=GbbYPfBZgKkDejzv2FRBBg93l3zcGle3VyS2bGP5QX8=;
+ b=CedUfbzRDpHEMGnKN1BKZwSOLXocklLWWoz8s/bfEoJM4mXPVcAX5FDcEvG3VDd12w
+ pHBhy5v1KAEzF9hcyUWNnDrbyRr+YG3fOboSieeBQmDk7Uj5T8xJ1nbHRUMseFgSMOPa
+ DJQwtnW4UL/WL0Pa5YS0hGGWNv96sOV0Vzkk1z4xCTQCDKKVG0mVLEZ17EvSC6+0DdCH
+ usQzt16HvEtJSU4PWokSru/sR86F/GnNgRh90gLzzs+LJWG6mA4JbmthL812oNv6wz6E
+ 41xXq15q2WeiSqUsKsDcDDeg09TXJvR1lJHMVepqhtudR9Lm7B7ShNTK4HOy8crJrtSe
+ qUoA==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796128366; x=1796733166; darn=nongnu.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ d=gmail.com; s=20260707; t=1796129998; x=1796734798; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=NU8Aoi0PEbQoS5dABCdPUu053aKDKy9aeFamQZ7P8GY=;
- b=gLFchJ/JjETxuKmZN/C9M0N9PqBQe1R6fLORbLga4U9vNvI0WB2FwzjNhHil047ShO
- 6tt5e7/PWq4+WeFuRqyHW6M+9kYdTvlu3zSf9XKA15LclTdQsOoBKtcgr6MDM5/x+Zjx
- toMpQSlOOdgw6HKH7LkOLzzVaBee8riPdraLTlG/8QoTXB0lC9cJ9j6YKrNQMhtP5JjT
- DdTGtgzfInKGILMjJ0oudTckaioSYVNMRkZRgHnTHJ6VbL6T+CHWoCbZUBEx50vjtZDR
- E2oQC3aY2ARMnpaBGoWZl5enQV32pknUqrF09S6/CfKS4iclfKVfs0OqoVulRr9RI4h+
- M9Gg==
+ bh=g3FNA2I+3MS56jF/gLA2J18qTCo3djNSpVWF3fIj2VA=;
+ b=vvZn+eQG1MCeUqaUht8V4x6ofNrJjWhDsJP3fGjnkDJwHj/eH976tkPUWlhCSCA96W
+ QeI0Fy6SxWdSPN74i+w0FLEwkC7p43JJRyGGRd5je9IidM77dCgStg8d2H+cu0q3i3xj
+ 8n3LO/aIOeyDahN0zMtfvqDkDoiP3k/Xa2e72AfuVTuNr8TQuc5q6nM4y9zTte9v0AS7
+ k4qN2/EAAirxKThnKlifv3gOxtewK8IENrs+RZIzY2WsAdmQVJD4wTQaRq178zDUkigS
+ qN8twS9W/O49dklmZMW+JNkYKTYbMJvmD43hagn/MWz86yFrpNAAsCQJHXkLKsZZZnZy
+ R1ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796128366; x=1796733166;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
+ d=1e100.net; s=20260707; t=1796129998; x=1796734798;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=NU8Aoi0PEbQoS5dABCdPUu053aKDKy9aeFamQZ7P8GY=;
- b=LDgQRq2PFKAP50SHUuewn4H/PzX2MTy2W9OM1X/nWoL2BskhRqbcxiHeydMMSjJ+b4
- e3qCX9LQM7mtphS5QOPbudvkNO7NTzbh5tGWl8obA1U2rRBQGYh0Q/uRKxGUGJXOqvV8
- Q/1f4PbTQK6+dnefIIfMo9ubarF3JH5id68AWpMcoEJPNS9LtdOQlWziYYWTIZglq5TH
- D7Mg5PB6pKj8X0TuSCD9iKM6OrQpq3UT0BaEw9mJ4yXNCOxpu7x20HznP4lwkHMvjCrx
- AcjfHjVQBtqhcqbdyrlNfrr3OoEG/lFuNpsWTw89EpNHewaplDAJm6LSXV2CirZA+Kd1
- qxNw==
+ bh=g3FNA2I+3MS56jF/gLA2J18qTCo3djNSpVWF3fIj2VA=;
+ b=d3KEbFCOroXL3b73fyIEXeuLB1cgMqjjmkDiZ/VSxFmVrlK2zXnYRoO8IH00QrQvpU
+ 8hlF4LHVHiAU6j3uTKgvOlEBpD/XftYKr+4/9VUvovatu7jGO0CP3jNYYImManVRkB+d
+ 7TFdWoaYhddeyNpKvqyDrWv/lY1QV8R5msthGDEy7ryKkcpniEAqvrAFk/HBOtWMBLH6
+ Ir2y1qf5yEky+Z91rPDRaSNS4z2bIjQAmOPRdbcQQ7ML9O5EFlVQ2Gkqjkr/s6IcUgvv
+ UM7aIw76WZp5X+e1NOTtMqNrgyt/dq5qjy6G3cOp/7HV6b+eNzupQ8s6scXu7PkgFC4F
+ agOQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErF5NO4AyG/Xrx2rLC92XJ99pduXQbj/4dmfmnkMkbEf0FVRaFWXKgG3yDYsW8V8pLBiO7/L4F8LOg==@nongnu.org
-X-Gm-Message-State: APuU4Z8n6veHT/ON4mS0g4F4e3HlyxTxDKIqZikQHs0+URGoBKauezqN
- u1XWoHgOo6awHwgcynoCIdKx5/coE2h8basgH3fwr0k8VVBrgdhwhlj0BRkFPXzLpYg=
-X-Gm-Gg: AZFdTZd2p62zuljoS2YysGecCi3oxGS8fcNuF/AMvx0BDZ+Ee1q4oSTH1zg1DivZ+5X
- JwXO32lmbwC2KhaLNaPW41E9A9arkwXcdTq4JqYRDIUYSngEtNwtG3wuikhoVasj2preLzacw16
- Hm3aMNBl1b0KEXHq0pW/mWfvOVyntkzgqArkgg9Ik0OPGd251rdaaLUMtx1WmoARaTo3IbyvHaH
- zlQw+aFzhVrhz7vbARiv0XVb8ILVzoVIbn4LbxT4eSBEqsLni6RB8qos+vNBMjNa4r1HpVWmB2c
- R2Q9d+37c638/rAx1fh5ZoguPpQrIdGja2G/E4Xpmsm75hf5JauNoedv9SveUK+0mDi9P0vvg0G
- Y4T2l1816eVIfZrfNAyxGcO6kIc8slQ8V1X9pcbekPOZAMLZpj3KmXmXuHEzwbxY2/oIOYXa370
- Z1trzQD4jAOejAjSxOcOd2qV2O64Vu4jTgHEE6M2zfpUkV3xY+0+oBsyNVYTbbkFWxtT8bnzaOP
- FUEcbvDo793fsNMgLwYSnWwcIpB+ljbTjbqaZ1h+/zUVhtQiM0mQjVNZt0UIAhKA+zraAsmW0Wv
- o10ukrCd4vFUPkoS0xqgVztdwcDV3Zg=
-X-Received: by 2002:a05:600c:1d03:b0:4bb:6118:4f57 with SMTP id
- 5b1f17b1804b1-4bb888130cfmr832065505e9.18.1796128365777; 
- Tue, 01 Dec 2026 04:32:45 -0800 (PST)
-Received: from linaro.org ([2a10:d582:31e:0:98ce:7668:4de0:ee9c])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb9067846esm751938975e9.4.2026.12.01.04.32.44
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 04:32:45 -0800 (PST)
-Date: Tue, 1 Dec 2026 12:32:43 +0000
-From: Jim MacArthur <jim.macarthur@linaro.org>
-To: Tao Tang <tangtao1634@phytium.com.cn>
-Cc: Peter Maydell <peter.maydell@linaro.org>,
- Eric Auger <eric.auger@redhat.com>,
- Philippe =?iso-8859-1?Q?Mathieu-Daud=E9?= <philmd@oss.qualcomm.com>,
- qemu-devel@nongnu.org, qemu-arm@nongnu.org,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Mostafa Saleh <smostafa@google.com>,
- Chao Liu <chao.liu@processmission.com>,
- Chen Baozi <chenbaozi@phytium.com.cn>
-Subject: Re: [PATCH v6 16/35] hw/arm/smmuv3: Scope configuration invalidation
- by SEC_SID
-Message-ID: <aw6-azAh2gI7WdeC@linaro.org>
-References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
- <20261114161753.3645568-7-tangtao1634@phytium.com.cn>
+ AL+hErHubAxnaFefS05dpxbAdOMCVLREZmAj/NOrwbL1d2m1stU/r1PPsWB99whP0HGurGXK1fSJ7AaPRw==@nongnu.org
+X-Gm-Message-State: APuU4Z871Evnutbe2Js/MCQfNiojZHdZSS+S+dI4vthVIEsnv//pFE5+
+ 6G8MTt60X4isJjqvLYA7k/aA+FG8kf5hxbmNemRjP/05czK1ZrAk+0F5QUsOJunLkyHBcG+Anmh
+ NfWnbi8QnWxzLIWwrfadq/x7KnyVhj08=
+X-Gm-Gg: AZFdTZdPu5cffw4LXa5q/hRKo8IkNwnPrp0G9ZHwIALT/owM25Q9ipbGiYMRLlukDdm
+ D/Z67WiqoS5MKQfy+w23aJlVrIsuQ1XBf8l8IRGB0ZGsPlKA1wLtSJQqDgTi+NDi9wmcbDgj/bY
+ SDlF/qS2xPW87w75glHqCkfu1fOOYULQmfheu3g1A8DvkYobhk0TnfrOvk23mZ6W1fiMEc2E3uf
+ 1lYT3iYgkS4KEt+kLU03oBSedjEf0/qBUtGPABZaDv9IEdaZwyNYltK58I2UuUyUCh1Oyu5fqXg
+ rBWhODs04y7D/AuRTTmza78kaJSV8Qkb+HhUkAsKLRzQ10Xo9jvtV96mklYfeP7qCGrPUzTNZTK
+ neYn4I3asuc7d5wRZKewE9atwfzV6VncksiaQIy2/OT0CE5qsFngi4cNfhaihjhACMTI=
+X-Received: by 2002:a05:690e:1689:b0:67e:9b9c:e8f5 with SMTP id
+ 956f58d0204a3-67e9b9cf15cmr3201532d50.70.1796129998378; Tue, 01 Dec 2026
+ 04:59:58 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261114161753.3645568-7-tangtao1634@phytium.com.cn>
-Received-SPF: pass client-ip=2a00:1450:4864:20::32e;
- envelope-from=jim.macarthur@linaro.org; helo=mail-wm1-x32e.google.com
+References: <20261130-xlnx-csu-dma-cleanups-v1-0-6a56557f5428@gmail.com>
+ <20261130-xlnx-csu-dma-cleanups-v1-1-6a56557f5428@gmail.com>
+In-Reply-To: <20261130-xlnx-csu-dma-cleanups-v1-1-6a56557f5428@gmail.com>
+From: Bin Meng <bmeng.cn@gmail.com>
+Date: Tue, 1 Dec 2026 20:59:47 +0800
+X-Gm-Features: Aa3M54pNu_xJphooayQhdzCtlYngkf7VXwKs5-YWqvEQA1oDGM29zXCXu3ieNNA
+Message-ID: <CAEUhbmUUBW2P-iKetYiAsfiidjuxX2uWqOBzYYqUZqEXUDvOrw@mail.gmail.com>
+Subject: Re: [PATCH 1/2] hw/dma/xlnx_csu_dma: Use address_space_read() and
+ address_space_write()
+To: =?UTF-8?Q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+Cc: qemu-devel@nongnu.org, Alistair Francis <alistair@alistair23.me>, 
+ "Edgar E. Iglesias" <edgar.iglesias@gmail.com>,
+ Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b12d;
+ envelope-from=bmeng.cn@gmail.com; helo=mail-yx1-xb12d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -109,31 +119,26 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Nov 15, 2026 at 12:17:50AM +0800, Tao Tang wrote:
-> Configuration cache entries are keyed by device and SEC_SID, but command
-> invalidation must also select the matching security state.
-> 
-> Add SEC_SID-aware configuration cache invalidation helpers and use the
-> command queue state and command SSec field when processing CFGI commands.
-> Keep full-cache invalidation available for operations that require it.
-> Include the issuing and target SEC_SID values in the affected traces.
-> 
-> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
+On Mon, Nov 30, 2026 at 4:31=E2=80=AFPM Oscar Alejandro S=C3=A1nchez Lucero
+<aleszlucero@gmail.com> wrote:
+>
+> Replace address_space_rw() with constant direction arguments with
+> explicit address_space_read() and address_space_write() calls.
+>
+> Signed-off-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com=
+>
 > ---
->  include/hw/arm/smmu-common.h |  5 +++
->  hw/arm/smmu-common.c         | 82 +++++++++++++++++++++++++++++++++++-
->  hw/arm/smmuv3.c              | 18 ++++----
->  hw/arm/trace-events          |  9 ++--
->  4 files changed, 100 insertions(+), 14 deletions(-)
-> 
+>  hw/dma/xlnx_csu_dma.c | 12 ++++++------
+>  1 file changed, 6 insertions(+), 6 deletions(-)
+>
 
-Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
-
+Reviewed-by: Bin Meng <bin.meng@processmission.com>
 

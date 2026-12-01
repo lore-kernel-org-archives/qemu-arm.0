@@ -1,93 +1,90 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29EDF606A31A
-	for <qemu-arm@archiver.kernel.org>; Mon, 30 Nov 2026 22:51:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36CA9606A31A
+	for <qemu-arm@archiver.kernel.org>; Tue,  1 Dec 2026 00:05:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prt11nVb
+	dkim=pass (2048-bit key, unprotected) header.d=unpredictable.fr header.i=@unpredictable.fr header.a=rsa-sha256 header.s=sig1 header.b=uuULnxwm
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xYACq-0008B4-2o; Mon, 30 Nov 2026 17:50:44 -0500
+	id 1xYBMV-0000VP-2C; Mon, 30 Nov 2026 19:04:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ralerrdirsardx@gmail.com>)
- id 1xYACo-00089l-Aj
- for qemu-arm@nongnu.org; Mon, 30 Nov 2026 17:50:42 -0500
-Received: from mail-ej1-x62e.google.com ([2a00:1450:4864:20::62e])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <ralerrdirsardx@gmail.com>)
- id 1xYACl-0004KT-Jn
- for qemu-arm@nongnu.org; Mon, 30 Nov 2026 17:50:41 -0500
-Received: by mail-ej1-x62e.google.com with SMTP id
- a640c23a62f3a-c515369b627so1247704066b.1
- for <qemu-arm@nongnu.org>; Mon, 30 Nov 2026 14:50:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796079038; x=1796683838; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=u0x71e3xBOw37NfmbQjBFJeZtGhXoREpXqzL6JUojF8=;
- b=prt11nVbF3EIw9RN4APqAI9dMXmUU4OKls2fHDG8UYvja8P9lUEEFPK3pqAjVa270i
- ZfOlRmYVq99ILhLvf7Gnp1V0r7/2ESXwM0NYRm9QkLiUvmSKqREnG0X2eOryC4lyyErw
- O0anSMh3TXIyMOQd7e8wDirJfVctfGiCpTa1Laf0BdCdv4nZ7bPXCm7xDJqGFAdiN1ud
- kJoc9tgy1BT8SqMk8rV4E8An0dUSjMru18pE6KkZYkNj9VFwDlUOwfkOUvmnM7UUaSVg
- ElpNx5ehOVz9PUYxaMRRcBzFl+Zc0rreDVk4bg9iRmpfL4JMQF2gdZ57nPUDA0WKFOhy
- ZgQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796079038; x=1796683838;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=u0x71e3xBOw37NfmbQjBFJeZtGhXoREpXqzL6JUojF8=;
- b=DcTPZ/bcBet5uZwddax/2clIKbnQYzIv4hRljsrMhC6sucac7eUty6dxB2BY3zXJOh
- xQtoLXqzeMRoE1ptJE4gABjR8q8hcBJNPHvCFAP+ViZbsXM6K2f+K/ek6gyQkOxT77j2
- +HzdU2+DNHQQ3cObbYYqyBV+rLAyiZ9qCHqrJe+uBEWuq4adoQ83JQkjCt5F3LWjIKZ5
- FPqpcXJhf3JH7Afn2A4nXKcTw8tv4RF1AQyDKwCd75CzP++me9Kpldzk7h6zzYux/cez
- +rNI96ha61Q0P+krmg6OSCUnboUgXoSd7m5ooZ/6JYjax2ptzpkt8CQtrDxylZTYj35v
- cd0A==
-X-Gm-Message-State: APuU4Z8vl1W171quhNZSVqc+S8tQLeIYt/P32zp27kIMfZpwKYDnI/T8
- vRQ9PB3LLcG7ji+lr/s/0T6ENtdFnWQZ03p64kK5R/8Em5GHsGehG1Y/
-X-Gm-Gg: AZFdTZeAPvit30yktUMIB3zYLVKtsAuiL/FTU5jTRJg/WPL7KMZhv/jAmZGMKjDvL8m
- gsQiKpHdFPU5x6zcZj8t4nNtpHHViU6QgkNAVfcfMn2fVoDER65txTdGtqofqeVO4nT2yvSFdgd
- TI+AVBMuS1cRZYtABLLx99OtbPK77+0v7M1Si2OQwJSn8t05QWSy2/Kd1A2d6cbTn5L6EL8Pr2Q
- BO5qqNz+acTn7T9GPU8nr5iujTKZCnx+ZNYilCIaym+K4gW81JkEZq7YaJMPwEvvgbSBSqFb8AH
- ERs+/8Pimro2IRzn1uKfwQITpxIuLDbM3ZCqNmELuZsVJWwfc46V+cCHj3fkMraRowP8durokKP
- TD8rC2a+yKPN6TbuWbCeHVMmkTbm6m+wylaITYbso6opO6YQx9ikJIoF7SYN9klASX9+q4RvMx8
- 4V6Vebq0qnJIycJYvNvUb95gzH1dEAiUYENEAObXKan1BjdkkthDFIIc4+OWePf3CuitkOK9fTg
- XvIF5XfFAVIgLtNDCS2P8S6/ndtxOaDCMcq44gGmnuXx+AqLYkGfNnqRSCM7i9b+uzYLmMrsopJ
- tlXsju0kPdL8IXUUGamL7/OwJNiabNV3kJhwBlIGztbCKEUFmEG7H1EX2pRR2bh8usIRDsg+K3X
- 9n0GahX9WImM3bPIHiiSKfEJOZ4UkKXpUmXuizg==
-X-Received: by 2002:a17:907:fd15:b0:c50:f1c5:f815 with SMTP id
- a640c23a62f3a-c513ab49777mr2798866066b.31.1796079037611; 
- Mon, 30 Nov 2026 14:50:37 -0800 (PST)
-Received: from qblck ([163.245.50.18]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c513ae9dc7asm1211677866b.41.2026.11.30.14.50.36
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 14:50:37 -0800 (PST)
-From: raaller <ralerrdirsardx@gmail.com>
+ (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
+ id 1xYBMP-0000Tw-0N
+ for qemu-arm@nongnu.org; Mon, 30 Nov 2026 19:04:41 -0500
+Received: from ci-2006d-snip6-4.eps.apple.com ([2a01:b747:3005:201::25]
+ helo=outbound.ci.icloud.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
+ id 1xYBML-0001T2-Ud
+ for qemu-arm@nongnu.org; Mon, 30 Nov 2026 19:04:40 -0500
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+ by p00-icloudmta-asmtp-us-central-1k-20-percent-0 (Postfix) with ESMTPS id
+ CBD2E1800213; Tue, 01 Dec 2026 00:04:35 +0000 (UTC)
+X-ICL-RepId: 01a22eea-e528-7c98-8900-fd4e0a616c5b
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unpredictable.fr;
+ s=sig1; t=1796083477; x=1827619477;
+ bh=VGoibOBkHnhLRnyI0nIcHC/Q/LKjrUA4BmL2WKb+zTE=;
+ h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme;
+ b=uuULnxwm2ziqr5Hbs6gI4+r74TRUU38oYe4P4TKGOgaUTKIg/N4TqppxkN9RO6wtsnsUtxY//QUNx/oJbZ7nzhxslpplA3cM8m9+L64ko/xuvziaFrO6oNTf8AMSHgfbsMHEDjnWKQrwzrulOClPmtexuGsAYJLeJI7BcJyMaEGEKFZUgdMb/wH8C4sc7q5xcWYEWGlIi9ubGteyGzcRq1+tHlLAZ+3Fn4HAHP29XpomnYMvsWzvc94eKdSCpX1apUqmIaqdvy2VIfjN78dfZQ3vBHHC5a9ffXvyK5uyrctkDQjVHtyr/uTTEoWd/J0l9LmpeD56TDosQiz5fWKatg==
+mail-alias-created-date: 1752046281608
+Received: from localhost.localdomain (unknown [17.57.156.36])
+ by p00-icloudmta-asmtp-us-central-1k-20-percent-0 (Postfix) with ESMTPSA id
+ 40BC0180033D; Tue, 01 Dec 2026 00:04:34 +0000 (UTC)
+From: Mohamed Mediouni <mohamed@unpredictable.fr>
 To: qemu-devel@nongnu.org
-Cc: qemu-arm@nongnu.org, laurent@vivier.eu, deller@gmx.de,
- pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
- alex.bennee@linaro.org, Artemii Mashanov <ralerrdirsardx@gmail.com>
-Subject: [PATCH v2] linux-user: retry ignored ELF load hints for PIE
- executables
-Date: Tue,  1 Dec 2026 01:50:27 +0300
-Message-ID: <20261130225027.115785-1-ralerrdirsardx@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261128223749.347734-1-ralerrdirsardx@gmail.com>
-References: <20261128223749.347734-1-ralerrdirsardx@gmail.com>
+Cc: Peter Maydell <peter.maydell@linaro.org>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Zhao Liu <zhao1.liu@intel.com>, qemu-arm@nongnu.org,
+ Mohamed Mediouni <mohamed.mediouni@linaro.org>
+Subject: [RFC PATCH 04/11] target/arm: translate-a64: implementing
+ btype_destination_ok for BTIE
+Date: Tue,  1 Dec 2026 01:04:19 +0100
+Message-ID: <20261201000426.84449-5-mohamed@unpredictable.fr>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261201000426.84449-1-mohamed@unpredictable.fr>
+References: <20261201000426.84449-1-mohamed@unpredictable.fr>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::62e;
- envelope-from=ralerrdirsardx@gmail.com; helo=mail-ej1-x62e.google.com
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA5NiBTYWx0ZWRfX6V3BhE8kBAfZ
+ Z3YGL2r2y7oJ7LOoDKqY0BFx7Es1lV29kCMF5C+dc0EeYsUfm5ROOpHrmk96F8TY6Kgp6oamkJw
+ 4pkzg6TNI0cWKiuqVNY7zTju9Vki+Og=
+X-Proofpoint-GUID: BJlvRw8gElPZgqbdJzyLLPi1dOVy6S2s
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA5NiBTYWx0ZWRfX+2D97nHdqnGV
+ fbDQQUVyFIEHyzz2ZJuHBec3Z3yWMpQRRLQDjkmkSSXNf9LydvYwuBjAnTn9b8/uY3ZxxG7kvmd
+ RMTP4gfgs3o9wzwlYgHSLyq3H0jEJWuxZp8uj6b8xi7d0TDRC8PZOspq5dlQ/Un++PPEfwY7zEW
+ nVut7T/VXfpaW+ORxjT6DSjIyO1IC0FcmzVsz4naGDGLNiDfIpbJ6ww0l3P1Mnd8fF8PoAOQC61
+ GQwPDJ88syU5ayerXspj2sP1SvUb00FJZ2pLJWjj62PnjHbJbVbYRnIdx/e0vYOXeqv+fKCmFzl
+ Knyd/06ipPA32qsWs88BU8ezjPpURUBKt2J8vBuULIqWpbIYL1pGBgPp4U15lw=
+X-Proofpoint-ORIG-GUID: BJlvRw8gElPZgqbdJzyLLPi1dOVy6S2s
+X-Authority-Info-Out: v=2.4 cv=ZeqIpcVA c=1 sm=1 tr=0 ts=6b0e0f14
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=fajnDIswKVxD1YtQT70F:22 a=D0kUTowvKtqSzddxsic5:22 a=KKAkSRfTAAAA:8
+ a=pDN4P3QuyCPKnDRUtBAA:9 a=cvBusfyB2V15izCimMoJ:22
+X-JNJ: AAAAAAAB1lKdImSE7IV6aMKHn0R94qrIpMH8CHgm7NexVgAFnRTQtCLdKhDjioyhrO8nct
+ W6XSd23EIUwZtM9dggl/ZPpKhfdZRLYy2f22duuUny1Hhdt+qDTtnOUdskRBz9g5YPMTMe
+ CLQd0G3tewdKBVn61U/sfv5mWFohFzP2ExFhW7UgLJqgf/jaAa2nJJMF5lOif6rP/BLOrE
+ r3dYTWt1c1aMYV6rYHxAlYLjfSvv7qVpYBrBtu83FIS4CbcF/6ID5W794S4+8qVJT6d9NA
+ IUVfnrVe7mprtP42YxCVndHgeuZorIWyxB/OdF68v0w+0H7/88wvPqCd0zpwyUFqG5HqPl
+ MWWjGgOMRCISIc6vi1azYQ+iwbe4is4cOyRfoTNP8XvFlwjxjUR1OBft85oSKVAHbf/4Fb
+ r740J28cK+TGlbrYEW7HmiraCP2o9ie4OAstr3ggTnLnqZS3p1iJxX08WlG1DYs6hs6AKW
+ HT7DCSu8BQYgKRdpmnj47fPkgg/glhV9YUvN+/y3FT4W7tj9ZDoEZSj0WFTDOuUBsUj+03
+ v7iYOk2sSLnJjNBnP55/+JMI9Nq8SUxQN664u7wo6FBx32Zrsa+LvQogEHl92IhK16QF1t
+ DJrU39uPF32TJNsccTfKPXA2ROmUFoFnykiQBJJ5Ea+fkTo/O/udxiXCmM4df03mA5ES4O
+ n7TETNE3vzJzmGYVza1n9b45I0Z74K4y9doLE5U3InwMBeaFXngcWGbXWpsKUluKc2wr4g
+ olBrkvUjVCHwThnQuPQqfsXG4qDMG+eix9f2TaVPfvEMFoY71gLj6QfXixrng4WyS/EQqs
+ OQTS+f9kF4x61jiEjtCLFYcmNA==
+Received-SPF: pass client-ip=2a01:b747:3005:201::25;
+ envelope-from=mohamed@unpredictable.fr; helo=outbound.ci.icloud.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -100,213 +97,71 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Artemii Mashanov <ralerrdirsardx@gmail.com>
+From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 
-On x86_64 hosts that cannot map the preferred AArch64 ET_DYN base,
-mmap() may place the main image near QEMU's host mappings, causing
-subsequent brk growth to fail.
-
-Retry with lower page-aligned hints for main ET_DYN images without
-reserved guest address space. Add an AArch64 static PIE regression
-for heap growth, memory access and restoration of the original break.
-Allow individual TCG tests to select static PIE linking.
-
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4645
-Signed-off-by: Artemii Mashanov <ralerrdirsardx@gmail.com>
+Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 ---
- linux-user/elfload.c                | 24 +++++++++++++++++-------
- tests/tcg/aarch64/meson.build       |  1 +
- tests/tcg/meson.build               |  8 +++++---
- tests/tcg/multiarch/linux/brk-pie.c | 28 ++++++++++++++++++++++++++++
- 4 files changed, 51 insertions(+), 10 deletions(-)
- create mode 100644 tests/tcg/multiarch/linux/brk-pie.c
+ target/arm/tcg/translate-a64.c | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/linux-user/elfload.c b/linux-user/elfload.c
-index c188fa0..f45326a 100644
---- a/linux-user/elfload.c
-+++ b/linux-user/elfload.c
-@@ -934,7 +934,7 @@ static void load_elf_image(const char *image_name, const ImageSource *src,
- {
-     g_autofree struct elf_phdr *phdr = NULL;
-     PGBRange range = { -1, 0 };
--    abi_ulong load_addr, load_bias, error, align;
-+    abi_ulong load_addr, load_bias, error, align, mmap_hint;
-     size_t reserve_size, align_size;
-     int i, prot_exec;
-     Error *err = NULL;
-@@ -1073,12 +1073,22 @@ static void load_elf_image(const char *image_name, const ImageSource *src,
-         align_size += align - 1;
-     }
+diff --git a/target/arm/tcg/translate-a64.c b/target/arm/tcg/translate-a64.c
+index 12e4f366e3..1d2356b281 100644
+--- a/target/arm/tcg/translate-a64.c
++++ b/target/arm/tcg/translate-a64.c
+@@ -10982,6 +10982,34 @@ static bool trans_FAIL(DisasContext *s, arg_OK *a)
+     return true;
+ }
  
--    load_addr = target_mmap(load_addr, align_size, PROT_NONE,
--                            MAP_PRIVATE | MAP_ANON | MAP_NORESERVE |
--                            (ehdr->e_type == ET_EXEC ? MAP_FIXED_NOREPLACE : 0),
--                            -1, 0);
--    if (load_addr == -1) {
--        goto exit_mmap;
-+    mmap_hint = load_addr;
-+    for (;;) {
-+        load_addr = target_mmap(mmap_hint, align_size, PROT_NONE,
-+                                MAP_PRIVATE | MAP_ANON | MAP_NORESERVE |
-+                                (ehdr->e_type == ET_EXEC
-+                                 ? MAP_FIXED_NOREPLACE : 0),
-+                                -1, 0);
-+        if (load_addr == -1) {
-+            goto exit_mmap;
-+        }
-+        if (ehdr->e_type != ET_DYN || pinterp_name == NULL || reserved_va ||
-+            load_addr == mmap_hint || mmap_hint == 0) {
-+            break;
-+        }
-+        target_munmap(load_addr, align_size);
-+        mmap_hint = (mmap_hint / 2) & TARGET_PAGE_MASK;
-     }
- 
-     if (align_size != reserve_size) {
-diff --git a/tests/tcg/aarch64/meson.build b/tests/tcg/aarch64/meson.build
-index 2033356..e3aeb81 100644
---- a/tests/tcg/aarch64/meson.build
-+++ b/tests/tcg/aarch64/meson.build
-@@ -8,6 +8,7 @@ tests += tcg_tests['multiarch-linux-user']['tests']
- # Base architecture tests
- tests += {
-   '../arm/fcvt.c': {'cflags': '-lm', 'expected_output': 'fcvt.ref'},
-+  '../multiarch/linux/brk-pie.c': {'pie': true},
-   'pcalign-a64.c': {},
-   'lse2-fault.c': {},
-   'test-2248.c': {},
-diff --git a/tests/tcg/meson.build b/tests/tcg/meson.build
-index 01c0aaf..32e09a1 100644
---- a/tests/tcg/meson.build
-+++ b/tests/tcg/meson.build
-@@ -35,6 +35,7 @@ tcg_tests = {}
- #           'exe_name': ['provide an alternative binary name'],
- #           'test_name': ['provide an alternative test name'],
- #           'cflags': ['additional cflags to compile test', ...],
-+#           'pie': bool,  # compile executable as PIE, default to false
- #           'depends': [meson_dependency, ...],
- #           'cc_feat': 'feature name, must be present in cc_feat_cflags',
- #           'qemu_args': ['qemu command line flags', ...],
-@@ -324,8 +325,8 @@ foreach target, plan: tcg_tests
-       # return a clear error if user misspell a setup entry
-       foreach key, _ : setup
-         allowed = ['exe_name', 'env_var', 'expected_output', 'cc_feat', 'cflags',
--                   'depends', 'gdb_feat', 'gdb_test', 'plugin_test', 'protocol',
--                   'qemu_args', 'test_name', 'wrapper']
-+                   'depends', 'gdb_feat', 'gdb_test', 'pie', 'plugin_test',
-+                   'protocol', 'qemu_args', 'test_name', 'wrapper']
-         if key not in allowed
-           error('unknown tcg setup entry \'' + key + '\' for test ' + src +
-                 ' (possible: [' + ', '.join(allowed) + '])')
-@@ -438,10 +439,11 @@ foreach target, plan: tcg_tests
- 
-       # build executable if needed
-       if exe_name not in built_tests
-+        static_flag = setup.get('pie', false) ? '-static-pie' : '-static'
-         exe = custom_target(exe_name + '.test',
-                             input: file,
-                             command: [cc, '@INPUT@',
--                                      '-o', '@OUTPUT@', '-static',
-+                                      '-o', '@OUTPUT@', static_flag,
-                                       '-MMD', '-MF', '@DEPFILE@',
-                                       '-Wall', '-Werror',
-                                       '-O0', '-g', '-fno-strict-aliasing',
-diff --git a/tests/tcg/multiarch/linux/brk-pie.c b/tests/tcg/multiarch/linux/brk-pie.c
-new file mode 100644
-index 0000000..a3736ad
---- /dev/null
-+++ b/tests/tcg/multiarch/linux/brk-pie.c
-@@ -0,0 +1,28 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+
-+#define _DEFAULT_SOURCE
-+#include <assert.h>
-+#include <unistd.h>
-+
-+int main(void)
++/* BTIE variant of btype_destination_ok */
++static bool btype_destination_ok_btie(uint32_t insn, int btype)
 +{
-+    enum { SIZE = 64 * 1024 };
-+    void *initial = sbrk(0);
-+    /* Keep heap accesses observable to the compiler. */
-+    volatile unsigned char *heap = initial;
-+
-+    assert(initial != (void *)-1);
-+    assert(sbrk(SIZE) == initial);
-+    assert(sbrk(0) == (char *)initial + SIZE);
-+
-+    for (unsigned int i = 0; i < SIZE; i++) {
-+        heap[i] = i;
++    if ((insn & 0xfffff01fu) == 0xd503201fu) {
++        /* HINT space */
++        switch (extract32(insn, 5, 7)) {
++        case 0b011001: /* PACIASP */
++        case 0b011011: /* PACIBSP */
++        case 0b100010: /* BTI c */
++            return btype == 0b110 || btype == 0b010;
++        case 0b100000: /* BTI r */
++            return btype == 0b100;
++        case 0b100100: /* BTI j */
++            return btype == 0b011 || btype == 0b101 || btype == 0b001;
++        case 0b100110: /* BTI jc */
++            return btype == 0b101 || btype == 0b110 || btype < 0b100;
++        }
++    } else {
++        switch (insn & 0xffe0001fu) {
++        case 0xd4200000u: /* BRK */
++        case 0xd4400000u: /* HLT */
++            /* Give priority to the breakpoint exception.  */
++            return true;
++        }
 +    }
-+    for (unsigned int i = 0; i < SIZE; i++) {
-+        assert(heap[i] == (unsigned char)i);
-+    }
-+
-+    assert(sbrk(-SIZE) == (char *)initial + SIZE);
-+    assert(sbrk(0) == initial);
-+    return 0;
++    return false;
 +}
-
-Interdiff against v1:
-  diff --git a/tests/tcg/aarch64/meson.build b/tests/tcg/aarch64/meson.build
-  index 14e9d78..e3aeb81 100644
-  --- a/tests/tcg/aarch64/meson.build
-  +++ b/tests/tcg/aarch64/meson.build
-  @@ -8,7 +8,7 @@ tests += tcg_tests['multiarch-linux-user']['tests']
-   # Base architecture tests
-   tests += {
-     '../arm/fcvt.c': {'cflags': '-lm', 'expected_output': 'fcvt.ref'},
-  -  '../multiarch/linux/brk-pie.c': {'static_pie': true},
-  +  '../multiarch/linux/brk-pie.c': {'pie': true},
-     'pcalign-a64.c': {},
-     'lse2-fault.c': {},
-     'test-2248.c': {},
-  diff --git a/tests/tcg/meson.build b/tests/tcg/meson.build
-  index 9c9698e..32e09a1 100644
-  --- a/tests/tcg/meson.build
-  +++ b/tests/tcg/meson.build
-  @@ -35,7 +35,7 @@ tcg_tests = {}
-   #           'exe_name': ['provide an alternative binary name'],
-   #           'test_name': ['provide an alternative test name'],
-   #           'cflags': ['additional cflags to compile test', ...],
-  -#           'static_pie': false,
-  +#           'pie': bool,  # compile executable as PIE, default to false
-   #           'depends': [meson_dependency, ...],
-   #           'cc_feat': 'feature name, must be present in cc_feat_cflags',
-   #           'qemu_args': ['qemu command line flags', ...],
-  @@ -325,8 +325,8 @@ foreach target, plan: tcg_tests
-         # return a clear error if user misspell a setup entry
-         foreach key, _ : setup
-           allowed = ['exe_name', 'env_var', 'expected_output', 'cc_feat', 'cflags',
-  -                   'depends', 'gdb_feat', 'gdb_test', 'plugin_test', 'protocol',
-  -                   'qemu_args', 'static_pie', 'test_name', 'wrapper']
-  +                   'depends', 'gdb_feat', 'gdb_test', 'pie', 'plugin_test',
-  +                   'protocol', 'qemu_args', 'test_name', 'wrapper']
-           if key not in allowed
-             error('unknown tcg setup entry \'' + key + '\' for test ' + src +
-                   ' (possible: [' + ', '.join(allowed) + '])')
-  @@ -439,11 +439,11 @@ foreach target, plan: tcg_tests
-   
-         # build executable if needed
-         if exe_name not in built_tests
-  -        link_flag = setup.get('static_pie', false) ? '-static-pie' : '-static'
-  +        static_flag = setup.get('pie', false) ? '-static-pie' : '-static'
-           exe = custom_target(exe_name + '.test',
-                               input: file,
-                               command: [cc, '@INPUT@',
-  -                                      '-o', '@OUTPUT@', link_flag,
-  +                                      '-o', '@OUTPUT@', static_flag,
-                                         '-MMD', '-MF', '@DEPFILE@',
-                                         '-Wall', '-Werror',
-                                         '-O0', '-g', '-fno-strict-aliasing',
++
+ /**
+  * btype_destination_ok:
+  * @insn: The instruction at the branch destination
+@@ -11001,6 +11029,10 @@ static bool trans_FAIL(DisasContext *s, arg_OK *a)
+  */
+ static bool btype_destination_ok(uint32_t insn, bool bt, int btype, bool btie)
+ {
++    if (btie) {
++        return btype_destination_ok_btie(insn, btype);
++    }
++
+     if ((insn & 0xfffff01fu) == 0xd503201fu) {
+         /* HINT space */
+         switch (extract32(insn, 5, 7)) {
 -- 
-2.56.0
+2.54.0 (Apple Git-157)
 
 

@@ -1,83 +1,83 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4725606A31A
-	for <qemu-arm@archiver.kernel.org>; Tue,  1 Dec 2026 19:22:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71CFF606A31A
+	for <qemu-arm@archiver.kernel.org>; Tue,  1 Dec 2026 19:22:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jr1m3zf3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bKloZ+np
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xYTQ1-0003av-Oa; Tue, 01 Dec 2026 14:21:37 -0500
+	id 1xYTQ3-0003c5-Ku; Tue, 01 Dec 2026 14:21:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYTPy-0003Y0-DV
- for qemu-arm@nongnu.org; Tue, 01 Dec 2026 14:21:34 -0500
-Received: from mail-pg1-x533.google.com ([2607:f8b0:4864:20::533])
+ id 1xYTPx-0003X6-9X
+ for qemu-arm@nongnu.org; Tue, 01 Dec 2026 14:21:33 -0500
+Received: from mail-pj1-x102a.google.com ([2607:f8b0:4864:20::102a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYTPu-0003kx-Om
- for qemu-arm@nongnu.org; Tue, 01 Dec 2026 14:21:34 -0500
-Received: by mail-pg1-x533.google.com with SMTP id
- 41be03b00d2f7-cc4be0e5351so7759694a12.0
- for <qemu-arm@nongnu.org>; Tue, 01 Dec 2026 11:21:30 -0800 (PST)
+ id 1xYTPu-0003kg-1z
+ for qemu-arm@nongnu.org; Tue, 01 Dec 2026 14:21:32 -0500
+Received: by mail-pj1-x102a.google.com with SMTP id
+ 98e67ed59e1d1-3b40d23e1adso7929722a91.0
+ for <qemu-arm@nongnu.org>; Tue, 01 Dec 2026 11:21:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796152889; x=1796757689; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796152888; x=1796757688; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=PkzH5P3FJqlfVOPtpxZiFmwy4sh8pU5DohDMOnTGzdw=;
- b=Jr1m3zf3M3XOhCKpL1bS4kQkxp8ZRMB/+B6LbAw1p5gAeHx5RWsZd4JAHjuDFV70I6
- mrrBMm4Bm/5ELC4mbJSwTpOLHrKRnP/tewzS1MDX4gWwQpjxG5YGvSHXNRrNQ9KLeC79
- dI+uKaJGG81oCfa6grxEpE/i3odiKsjGBARbi0hGGf5Q2rxQwzMzME7oCGeDyKIJae4P
- IrQaOum9jhZWQnkwh1qMGJ+DT02CBwrhBUMSxeAnbbZsiFUtUD85D4RlFQAnQd2+zSeO
- lEbRU4lOPBL1lNka3J23uFbSsQXWyBGKV8r5AgvUqrOvGFO4Wg/WdKQVz4fRuxtwnERd
- fKPA==
+ bh=yRJRtQekqXXBKTgyNU2FLz0SQCwXSOkkIrnP/UX47RI=;
+ b=bKloZ+nptdYohAUfqY/TEb3HOXMZaf4BwUeGaadmeqdvJl5bM2q9l8+k60fgmdnS+d
+ c63mFF3kQh7S8hJb5xjqQHKhWTdKfO0XLT060oKxeH7UpHHsZI3ae0ZVVlzUQ2kbxIRm
+ jsVI/18LLEThZPrp2Uu6bHo1zeRaqgrLT4QEbqsuIgtaI/t+prDjnHvLsGiopftUaNCp
+ peTK0DxrDTJlxPcu2kyD+AnNqyUjV9L3DCKCatmXfommc7MbJFk3lcIip3/q+TcawaAN
+ L/+vt0v4Lxo3FknPm9znbRmcCv/i7gQTsLzNj+jKItuvA8ltt58iJyqvXjs4m9IiX/ja
+ dsXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796152889; x=1796757689;
+ d=1e100.net; s=20260707; t=1796152888; x=1796757688;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=PkzH5P3FJqlfVOPtpxZiFmwy4sh8pU5DohDMOnTGzdw=;
- b=Cna3KyC/BhP59LLbcfN0PjiegbA/6Oe7FY5iiAclWVh2v0hrvqQpxfYdZKZ/4xRW02
- r2/kNiOCTNfPuXA9gzXb++bDQ21QUobLAbQdg4w5yi4Yfzgz0t8nO49qGuaqeAQVG+dx
- 9ExXu1g8PcQqH5AejuYi2Rj+TKU3hDLVRuYyju7g7+VCcEl1ogUB2TBde+OegHbQo8od
- gmDc8+fbpBMm31SUaa4d9pLlBiZrpu4ma/8Ol0peklKXVlHX49c9rdHgOZ/gpXXxqkte
- KegEHoCuDYy3Sw/8HUE2riQ+teWez+JxDqbstr3yUcVCOk8M5eAuRfT/8okLmfybESC5
- 8+kA==
+ bh=yRJRtQekqXXBKTgyNU2FLz0SQCwXSOkkIrnP/UX47RI=;
+ b=O8SoSm+kk/Gyw2kmTHIs0bXybTO/t9jA+kut9hQgFH4x0efQsMgHW8PK0BWid1vt5j
+ z1Sky7R2Hujrg13yqZ/lS7GoPjiRwDgv5GPhqEs+Wow2SDuliNchxlB1aOTc3QZbDhLG
+ 2RlvJ+d+3xrcUyxCcNkWYc9BC3gCShR5OnMRPZLSTBlHc+BXHVMpBVIe424k1tx3UH6Y
+ 6dcBk5f5CLPGJkL6+lPs80SjHFH3nu8fts7KvGIt+sICNQSS4LtftR5fxh5F3dxh1/io
+ MIjI2eTobYNqJ77Ehk4RJboBVkDOmqboK8y/2h6+8rAtAXpYf8ieF4kUhVcDkBZOkGQM
+ wtSw==
 X-Forwarded-Encrypted: i=1;
- AL+hErHw2xdKkV+fO+9Oh1ETcBgPB+xdfWVqo4fJ8ZgfW+KVFjtVHk5Kh8hHCOZVhdHtRXXSOwcB/PmMTw==@nongnu.org
-X-Gm-Message-State: APuU4Z8mjRQf22AUtnkoLMPWOpISrFus39EYiWh7vnqWI4KxCOqmCuSJ
- RVhq7AywUjh33sHZCPaZGdWUsCGxH51GT+iPMa1RfS9vExiWfjo+r1om
-X-Gm-Gg: AZFdTZebNs8eTmOoVvMInNeEfwUSDWWXgT9CGTSOHHMqRNM9XZe1dW1xdoI613qsq/7
- T9zk5TuPg+s17ZyuJ5faPSjpbtMuXy6L9f8yQpzzGzI9tlroweHLomcdmwAFm7g377uy4cX32Ae
- oS24DO4HPxtqszSOnmqZR6sxoHFgERLmCk2BqsauE66SdOer5PvmnJ2i9CzXIFxQ4EbwrGtPku3
- uGMrZADvViaVaeC3ks5StTlF4N9oqNzczhNdO0RoAHvxwiqPLlSkCLRWnXjsda/VbjbYskJaw01
- AW/5u+6FvfbKlk1lbDp1BTcoaT9OkzQoOLM0rqlvehpWkeUbWQitR9gmUcC7cKwohN2V3cL/ajb
- 0uTPPSYDGcpz6eKgvflyVEv/VY7Bur7xrenDQN4pYIn2JDETzjYAJ95vQIhwxcp9q0Xv3g0ZKur
- XloWrE/1EJmMQFnfOmNTDqD2kvyaE0/lGNGM/bwI2gxoChf6O5acwwk2UKnPwNLXY4HXz3niaRM
- PN24wbTDrmCo2WpabtRT+HYBF/5siJ3gRx/ZTJbHkj4oggo8r+1/oPh2X9RyjcDkW/gagXb+7u0
- uSlgH6w+lcx/zaRoXtL+lrDPKctNqCkp45ln2W3VeMhUk4IG1PoBq+lhMDfuMIjXqjMh3VuLNTw
- FPr6qj2Jvg8redTrzgve0LHp7aVFNlI4=
-X-Received: by 2002:a17:90b:268f:b0:3b3:a421:7e00 with SMTP id
- 98e67ed59e1d1-3b41c8d4831mr35457968a91.16.1796152889286; 
- Tue, 01 Dec 2026 11:21:29 -0800 (PST)
+ AL+hErGmtPp5WxwxwpemeK+cAnPKXXk+Bq7732YBDDt6/jFOxshllkz60jOkICF3dQiHGUvHrR0NmUNF9Q==@nongnu.org
+X-Gm-Message-State: APuU4Z8oDM8/FSqO/laJGau8/4M4GRQYgr7Vpu4cTMpHhYmL8mbZxKzv
+ WqCXOtvcl5H4xuXCXBJOOhFOIQWLWRxvQbw4yySsYxXiI/McUuD398x8
+X-Gm-Gg: AZFdTZec/jg2RRuN9p6aAGszFOYaMz9Qpjmzu073aUbw9IGGhpb9PmHlrkFA3W2WOQx
+ 2j80cMrdRfAgAk1e92hhCQ1IuWgJxPEMothD+dzDivnLT1rLp9bwxa2sCkr3txv/gbynEeUx4cy
+ gFvOShjgVpYKg1WgQwG59avRL0FHvbaxczk0QFj5I6vindGOPaOFmAjHXhnslqu+Oxoke4DKEFE
+ ctozFMTPEZjH5+S0BMKGh/YTMV/rpVdyPBLMtB8sJkqnwQS787c3Rfo+gWO9LQN0iHEGqrPTfgs
+ B2/64a4mComm/xSFv6LCU0Qek5N4+ssUu0mzXzZ6KqhtxCRc5Sw7rhQj55VIxmSVBuTaWeGabsT
+ 1gXiIeY1c/Su5skiM1w2Gdad6T8WAd+EAfmlZDP+m9pF3U48CSNaKcaK8X37iOQGXgx8c3O2ub0
+ YsxfNUJO4ulaI631ynreK3NGgF+/pJcRvjSzATN3POCnGc/RjgvV4YUs33g+IaIs3CJR9/g/GA4
+ iJjCAUV5v1IdZ1nB3nBcQ/SVVCYcuBLtt1L5QGpiEFMKoqLW2YPnR0U7uksKfsBQoXPVVEucggl
+ E57idKjKDkgZWIo9BSy5D9qzk8bpXdcC3hliO7tqlOLBTZzmFQeFt5N/Km8JO7TlsOgGgTAp9BA
+ ePYcrsH0lMB3Ul5gq8I9v4Y3bWXNEJdI=
+X-Received: by 2002:a17:90b:2688:b0:3ac:ffb8:183b with SMTP id
+ 98e67ed59e1d1-3b41c97ab4emr37961730a91.51.1796152888361; 
+ Tue, 01 Dec 2026 11:21:28 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b56bb13205sm15511580a91.14.2026.12.01.11.21.28
+ 98e67ed59e1d1-3b56bb13205sm15511580a91.14.2026.12.01.11.21.27
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 11:21:28 -0800 (PST)
+ Tue, 01 Dec 2026 11:21:27 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Tue, 01 Dec 2026 19:21:25 +0000
-Subject: [PATCH 3/7] hw/rtc/goldfish_rtc: Convert to Resettable interface
+Date: Tue, 01 Dec 2026 19:21:24 +0000
+Subject: [PATCH 2/7] hw/rtc/exynos4210_rtc: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261201-rtc-resettable-v1-3-a447e795eaf6@gmail.com>
+Message-Id: <20261201-rtc-resettable-v1-2-a447e795eaf6@gmail.com>
 References: <20261201-rtc-resettable-v1-0-a447e795eaf6@gmail.com>
 In-Reply-To: <20261201-rtc-resettable-v1-0-a447e795eaf6@gmail.com>
 To: qemu-devel@nongnu.org
@@ -91,15 +91,15 @@ Cc: Peter Maydell <peter.maydell@linaro.org>,
  "Edgar E. Iglesias" <edgar.iglesias@gmail.com>, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::533;
- envelope-from=aleszlucero@gmail.com; helo=mail-pg1-x533.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102a;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x102a.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -121,40 +121,38 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Replace the deprecated device_class_set_legacy_reset() with the
 Resettable interface by implementing the hold phase in
-goldfish_rtc_reset_hold().
+exynos4210_rtc_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/rtc/goldfish_rtc.c | 7 ++++---
+ hw/rtc/exynos4210_rtc.c | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/rtc/goldfish_rtc.c b/hw/rtc/goldfish_rtc.c
-index 5354a6b..f57d021 100644
---- a/hw/rtc/goldfish_rtc.c
-+++ b/hw/rtc/goldfish_rtc.c
-@@ -236,9 +236,9 @@ static const VMStateDescription goldfish_rtc_vmstate = {
-     }
- };
- 
--static void goldfish_rtc_reset(DeviceState *dev)
-+static void goldfish_rtc_reset_hold(Object *obj, ResetType type)
+diff --git a/hw/rtc/exynos4210_rtc.c b/hw/rtc/exynos4210_rtc.c
+index 846839d..720b1c9 100644
+--- a/hw/rtc/exynos4210_rtc.c
++++ b/hw/rtc/exynos4210_rtc.c
+@@ -518,9 +518,9 @@ static void exynos4210_rtc_write(void *opaque, hwaddr offset,
+ /*
+  * Set default values to timer fields and registers
+  */
+-static void exynos4210_rtc_reset(DeviceState *d)
++static void exynos4210_rtc_reset_hold(Object *obj, ResetType type)
  {
--    GoldfishRTCState *s = GOLDFISH_RTC(dev);
-+    GoldfishRTCState *s = GOLDFISH_RTC(obj);
+-    Exynos4210RTCState *s = EXYNOS4210_RTC(d);
++    Exynos4210RTCState *s = EXYNOS4210_RTC(obj);
  
-     timer_del(s->timer);
-     s->alarm_next = 0;
-@@ -276,10 +276,11 @@ static const Property goldfish_rtc_properties[] = {
- static void goldfish_rtc_class_init(ObjectClass *klass, const void *data)
+     qemu_get_timedate(&s->current_tm, 0);
+ 
+@@ -595,8 +595,9 @@ static void exynos4210_rtc_finalize(Object *obj)
+ static void exynos4210_rtc_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     device_class_set_props(dc, goldfish_rtc_properties);
-     dc->realize = goldfish_rtc_realize;
--    device_class_set_legacy_reset(dc, goldfish_rtc_reset);
-+    rc->phases.hold = goldfish_rtc_reset_hold;
-     dc->vmsd = &goldfish_rtc_vmstate;
+-    device_class_set_legacy_reset(dc, exynos4210_rtc_reset);
++    rc->phases.hold = exynos4210_rtc_reset_hold;
+     dc->vmsd = &vmstate_exynos4210_rtc_state;
  }
  
 

@@ -1,61 +1,104 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AE89606A320
-	for <qemu-arm@archiver.kernel.org>; Tue,  1 Dec 2026 16:17:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 016F2606A6AE
+	for <qemu-arm@archiver.kernel.org>; Tue,  1 Dec 2026 16:22:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WKGKPQFy
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xYQXF-0002lC-04; Tue, 01 Dec 2026 11:16:53 -0500
+	id 1xYQbi-0007Rf-GE; Tue, 01 Dec 2026 11:21:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <outgoing@sr.ht>)
- id 1xYQWd-0002Sw-JV; Tue, 01 Dec 2026 11:16:19 -0500
-Received: from mail-a.sr.ht ([46.23.81.152])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <outgoing@sr.ht>)
- id 1xYQWY-0004oF-87; Tue, 01 Dec 2026 11:16:13 -0500
-DKIM-Signature: a=rsa-sha256; bh=5jvcAWUPTJiKjeglSd7D/PoDX7nsDpvguYX00w8U9NE=; 
- c=simple/simple; d=git.sr.ht;
- h=From:Date:Subject:Reply-to:In-Reply-To:To:Cc; q=dns/txt; s=20240113;
- t=1796141761; v=1;
- b=gAsGgU2rjD1mFAdAbmyQ3ay1cRGa7SxFa675GIkGwWiG26NIC4q/tjWLI7ICWVlwwBELzMu8
- h4onNEN2h7zyNZidiIwC+OLJp7JG6YH0uSNklJDrZiL3HFmHOOuJ4CnyuvIUvnGxa4yN9ucR1F3
- CGwizedrElJj+oySffCS6JRBn5RHo/8rCIH57sM5A0BJ5lBH340ct+BOwjJ1vvkTaFsh9TbxlgK
- CAjwOviFYSQyehGsflcsWfYJ1VsTqJ6U4rmogQAEKNcN9jN/xMyuhLF8p/weATmTpgvS+2b8+bZ
- h0Qczn6XhRQt4BtPdZc7xyyc2lCattH1EMrrA55ny2W+A==
-Received: from git.sr.ht (unknown [46.23.81.155])
- by mail-a.sr.ht (Postfix) with ESMTPSA id AB07123128;
- Tue, 01 Dec 2026 16:16:01 +0000 (UTC)
-From: ~mohammadodeh <mohammadodeh@git.sr.ht>
-Date: Sun, 27 Sep 2026 10:32:38 +0300
-Subject: [PATCH qemu v2 6/7] hw/arm: Configure STM32L4 EXTI lines per SoC
-Message-ID: <179614176044.3824.11954491795752883939-6@git.sr.ht>
-X-Mailer: git.sr.ht
-In-Reply-To: <179614176044.3824.11954491795752883939-0@git.sr.ht>
-To: qemu-devel@nongnu.org
-Cc: Alistair Francis <alistair@alistair23.me>,
- Alexandre Iooss <erdnaxe@crans.org>, Fabiano Rosas <farosas@suse.de>,
- Hanna Reitz <hreitz@redhat.com>, Kevin Wolf <kwolf@redhat.com>,
- Laurent Vivier <lvivier@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
- Peter Maydell <peter.maydell@linaro.org>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Samuel Tardieu <sam@rfc1149.net>, Mohammad Odeh <mohammad.odeh@exalt.ps>,
- Ramzi Qaabar <ramzi.qaabar@exalt.ps>, Sara Touqan <sara.touqan@exalt.ps>,
- Sarah Younis <sarah.younis@exalt.ps>, qemu-arm@nongnu.org,
- qemu-block@nongnu.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xYQbg-0007R6-T6
+ for qemu-arm@nongnu.org; Tue, 01 Dec 2026 11:21:28 -0500
+Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xYQbd-00086m-O1
+ for qemu-arm@nongnu.org; Tue, 01 Dec 2026 11:21:28 -0500
+Received: by mail-wm1-x331.google.com with SMTP id
+ 5b1f17b1804b1-4bb606491faso62313235e9.3
+ for <qemu-arm@nongnu.org>; Tue, 01 Dec 2026 08:21:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796142082; x=1796746882; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=03yK+MsjMqIR06ikvzMOd+XkEhRLSA9wFcQKVd3oUVM=;
+ b=WKGKPQFysXkrtwUwu4pcaxJ2DkZvUDvZ0UeAbWkd8j3lc0cUsZ0AW7HAN1YIXy2c3M
+ KRAniCB/XscFJ7BfN8tBSkQoFpHr/qcxYYGnoV4O64oyewMeyCtMo/KysrK0qpbN6fFQ
+ 6bgz1VFwjlLWhZGVPxHNDml0Nol+c7f7q3f/6OiTz7DWMqOmIghhc/qg7p/pkgN/6yYd
+ QRbO+nvja0Vnkw5/lUn4KXHKltA5G6cH12jvzb7yvkxb0uXT43+NF8kzr6VAbPjvsVhy
+ aNV8WvcXvbzcv3ylGK2JfKfF64FEnSbbSo6cyNkC96nSiHqijlPpKyHLsIz6suTf8rBS
+ gHPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796142082; x=1796746882;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=03yK+MsjMqIR06ikvzMOd+XkEhRLSA9wFcQKVd3oUVM=;
+ b=FpmnPZ+oW03ov+oDCxb2C7W+tDN+DS1E2B4Tf+4eszKTacpKbONEjXxclG3qThibL9
+ 7we4vkczCjBkX0SlQMcNDGLseUEqc8e7D7h84bH7Juv3KnEPq7IELvb0giLacgEARPym
+ p4xJ8+gptjq8nNeYUILuTBqNc0WYxd/DMWfJsD8aKb5v3tPnQHSIgnCgr9jOb3PE/w7G
+ eRc2iEkIycPXlmlzIKitoelxSgXG0Ed32s/F9pnQBmTRwlOX/uhI5IlYI2uGehTAoTqf
+ tMKAWJAbOvj3lv7oI7z/gZs+KjJVhMfIhbvrKSKcIuPJryx2A7lZnzvFYzWpguW8nfMQ
+ uK8Q==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHbyOSdwkI3i4gFpUy37NHL76LrNxBAjKn6aJhkxITi8rDQHsXdjQeDeXYqHV3Kzypt4QGxuI1RTg==@nongnu.org
+X-Gm-Message-State: APuU4Z/Ce1MzvVYNU3zCC6dHBsPuCCJiUvAI000COSL+hm/8GE5y68Te
+ MoTsj0cFyl42Xh73u/vjiiSkH4qGJz5Rmlz/Hjplku0DRsyHK+7DCCpm6vP3ZFQQ6cM=
+X-Gm-Gg: AZFdTZd45lWOrVuvhgWMDtbyLo27sv78TON/MYPn2VBT6j0yxN1ae+sm2HHs7dJcOge
+ ZMl4Wft2QU5O6AHxQqdn30y3/NMBVvOUcG0R30F2q5OQlnno6L5viWqdKv/IACfDroq7HU1Io6q
+ lUXfOQ3aZAY4dZiPD539sffCJKvDedEOFSJa9hYhhjvjRGJJ7Nysjm19mqQgVDvia3+NL5vrgVa
+ 6rlQiMvupRUsBcMERY2SbdIHS+aUfU2Jw0x8+UR3HrDFmzbSFmiCKVXE3Xa4etwAaiuGPP7Oo1T
+ 9qzycqGtYrS/1NCw9JnKYRI3BEeQNdOCH+Y/WuxN7+GBMvHyj6uD6BjRZam9c//mFpN8HVscuWk
+ e+XRRptlh3t+lIVjpgqqolBqBmDQwxTCxmgLV7E0ykOpaYc3NEe4qrib3hN4YpLIFbq5te1cMNy
+ bjQttmEGShwD3ThR+JoQbqPWrwQ/52qRcpyRhB1vtuvJzZjTdQREhke04QIA7h11I/giEAW7ItA
+ uLe3+M2S6lDnMF+8ZMpKCETWZOmGCb2ViewcE3bpl6JWFfHRJJVaMWqaTJh46T1KvDWp2orUues
+ X0qTW4iPeHHg2HKnAUbzTi9jQ5R1nBrAYxMsjwylsoxVQEfB5A==
+X-Received: by 2002:a05:600d:18:b0:4bb:abe2:bbce with SMTP id
+ 5b1f17b1804b1-4bbabe2bcc5mr292019895e9.29.1796142081502; 
+ Tue, 01 Dec 2026 08:21:21 -0800 (PST)
+Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bbb39dd4e7sm335543665e9.0.2026.12.01.08.21.17
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 01 Dec 2026 08:21:17 -0800 (PST)
+Received: from draig (localhost [IPv6:::1])
+ by draig.lan (Postfix) with ESMTP id 474865F7EC;
+ Tue, 01 Dec 2026 16:21:16 +0000 (GMT)
+From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: Daniel P. =?utf-8?Q?Berrang=C3=A9?= <berrange@redhat.com>
+Cc: qemu-devel@nongnu.org,  qemu-arm@nongnu.org,  Niek Linnenbank
+ <nieklinnenbank@gmail.com>,  Peter Maydell <peter.maydell@linaro.org>,
+ Philippe =?utf-8?Q?Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,  Brian
+ Cain <brian.cain@oss.qualcomm.com>,  Strahinja Jankovic
+ <strahinja.p.jankovic@gmail.com>,  Paolo Bonzini <pbonzini@redhat.com>,
+ Thomas Huth <thuth@redhat.com>
+Subject: Re: [PATCH for 11.2] tests/functional: update to newer sunxi
+ kernels again
+In-Reply-To: <20261201120644.2591936-1-berrange@redhat.com> ("Daniel P.
+ =?utf-8?Q?Berrang=C3=A9=22's?= message of "Tue, 1 Dec 2026 12:06:44 +0000")
+References: <20261201120644.2591936-1-berrange@redhat.com>
+User-Agent: mu4e 1.14.5-pre2; emacs 30.1
+Date: Tue, 01 Dec 2026 16:21:16 +0000
+Message-ID: <87pkvl2cqr.fsf@draig.linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Received-SPF: pass client-ip=46.23.81.152; envelope-from=outgoing@sr.ht;
- helo=mail-a.sr.ht
-X-Spam_score_int: 17
-X-Spam_score: 1.7
-X-Spam_bar: +
-X-Spam_report: (1.7 / 5.0 requ) BAYES_00=-1.9, DATE_IN_PAST_96_XX=3.405,
- DKIM_INVALID=0.1, DKIM_SIGNED=0.1, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::331;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x331.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -66,305 +109,275 @@ List-Post: <mailto:qemu-arm@nongnu.org>
 List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
-Reply-To: ~mohammadodeh <Mohammad.Odeh@exalt.ps>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-10.1 required=3.0 tests=BAYES_00,DATE_IN_PAST_96_XX,
-	DKIM_INVALID,DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mohammad Odeh <mohammad.odeh@exalt.ps>
+Daniel P. Berrang=C3=A9 <berrange@redhat.com> writes:
 
-Keep 40 EXTI lines on L4x5 and expose line 40 on the L496.
-Route the new I2C4 wakeup input to NVIC IRQ 83.
+> The recent update to 6.6.44 kernels did not survive long, before
+> armbian purged that version from their download site.
 
-Signed-off-by: Mohammad Odeh <mohammad.odeh@exalt.ps>
----
- hw/arm/stm32l4x5_soc.c           | 11 ++++--
- hw/misc/stm32l4x5_exti.c         | 68 ++++++++++++++++++++------------
- include/hw/arm/stm32l4x5_soc.h   |  1 +
- include/hw/misc/stm32l4x5_exti.h |  6 ++-
- 4 files changed, 55 insertions(+), 31 deletions(-)
+Are there stable kernels being updated a lot or have we ended up
+inadvertently tracking a testing/sid kernel?
 
-diff --git a/hw/arm/stm32l4x5_soc.c b/hw/arm/stm32l4x5_soc.c
-index 4a01b47aee..2052521a25 100644
---- a/hw/arm/stm32l4x5_soc.c
-+++ b/hw/arm/stm32l4x5_soc.c
-@@ -40,14 +40,13 @@
- #define EXTI_ADDR 0x40010400
- #define SYSCFG_ADDR 0x40010000
-=20
--#define NUM_EXTI_IRQ 40
- /* Match exti line connections with their CPU IRQ number */
- /* See Vector Table (Reference Manual p.396) */
- /*
-  * Some IRQs are connected to the same CPU IRQ (denoted by -1)
-  * and require an intermediary OR gate to function correctly.
-  */
--static const int exti_irq[NUM_EXTI_IRQ] =3D {
-+static const int exti_irq[STM32L4X6_EXTI_NUM_LINES] =3D {
-     6,                      /* GPIO[0]                 */
-     7,                      /* GPIO[1]                 */
-     8,                      /* GPIO[2]                 */
-@@ -74,7 +73,8 @@ static const int exti_irq[NUM_EXTI_IRQ] =3D {
-     66,                     /* LPTIM2, Direct          */
-     76,                     /* SWPMI1 wakeup, Direct   */
-     -1, -1, -1, -1,         /* PVM[1..4] OR gate 1     */
--    78                      /* LCD wakeup, Direct      */
-+    78,                     /* LCD wakeup, Direct      */
-+    83,                     /* I2C4 wakeup, Direct     */
- };
- #define RCC_BASE_ADDRESS 0x40021000
- #define RCC_IRQ 5
-@@ -281,6 +281,7 @@ static void stm32l4x5_soc_realize(DeviceState *dev_soc, E=
-rror **errp)
-=20
-     /* EXTI device */
-     busdev =3D SYS_BUS_DEVICE(&s->exti);
-+    qdev_prop_set_uint32(DEVICE(&s->exti), "num-lines", sc->num_exti_lines);
-     if (!sysbus_realize(busdev, errp)) {
-         return;
-     }
-@@ -317,7 +318,7 @@ static void stm32l4x5_soc_realize(DeviceState *dev_soc, E=
-rror **errp)
-     }
-=20
-     /* IRQs that don't require fan-in */
--    for (unsigned i =3D 0; i < NUM_EXTI_IRQ; i++) {
-+    for (unsigned i =3D 0; i < sc->num_exti_lines; i++) {
-         if (exti_irq[i] !=3D -1) {
-             sysbus_connect_irq(busdev, i,
-                                qdev_get_gpio_in(armv7m, exti_irq[i]));
-@@ -477,6 +478,7 @@ static void stm32l4x5_soc_class_init(ObjectClass *klass, =
-const void *data)
-     ssc->sram1_size =3D 96 * KiB;
-     ssc->sram2_size =3D 32 * KiB;
-     ssc->num_gpio_ports =3D STM32L4X5_NUM_GPIO_PORTS;
-+    ssc->num_exti_lines =3D STM32L4X5_EXTI_NUM_LINES;
- }
-=20
- static void stm32l4x5xc_soc_class_init(ObjectClass *oc, const void *data)
-@@ -509,6 +511,7 @@ static void stm32l496xg_soc_class_init(ObjectClass *oc, c=
-onst void *data)
-     ssc->sram2_size =3D 64 * KiB;
-     ssc->sram2_alias_addr =3D 0x20040000;
-     ssc->num_gpio_ports =3D STM32L4X6_NUM_GPIO_PORTS;
-+    ssc->num_exti_lines =3D STM32L4X6_EXTI_NUM_LINES;
- }
-=20
- static const TypeInfo stm32l4x5_soc_types[] =3D {
-diff --git a/hw/misc/stm32l4x5_exti.c b/hw/misc/stm32l4x5_exti.c
-index 8de4568de7..5d1b8d8422 100644
---- a/hw/misc/stm32l4x5_exti.c
-+++ b/hw/misc/stm32l4x5_exti.c
-@@ -24,8 +24,10 @@
-=20
- #include "qemu/osdep.h"
- #include "qemu/log.h"
-+#include "qapi/error.h"
- #include "trace.h"
- #include "hw/core/irq.h"
-+#include "hw/core/qdev-properties.h"
- #include "migration/vmstate.h"
- #include "hw/misc/stm32l4x5_exti.h"
-=20
-@@ -43,17 +45,11 @@
- #define EXTI_PR2    0x34
-=20
- #define EXTI_MAX_IRQ_PER_BANK 32
--#define EXTI_IRQS_BANK0  32
--#define EXTI_IRQS_BANK1  8
--
--static const unsigned irqs_per_bank[EXTI_NUM_REGISTER] =3D {
--    EXTI_IRQS_BANK0,
--    EXTI_IRQS_BANK1,
--};
-=20
- static const uint32_t exti_romask[EXTI_NUM_REGISTER] =3D {
-     0xff820000, /* 0b11111111_10000010_00000000_00000000 */
--    0x00000087, /* 0b00000000_00000000_00000000_10000111 */
-+    /* Bit 8 is EXTI40, the I2C4 wakeup line on L496. */
-+    0x00000187, /* 0b00000000_00000000_00000001_10000111 */
- };
-=20
- static unsigned regbank_index_by_irq(unsigned irq)
-@@ -66,14 +62,19 @@ static unsigned regbank_index_by_addr(hwaddr addr)
-     return addr >=3D EXTI_IMR2 ? 1 : 0;
- }
-=20
--static unsigned valid_mask(unsigned bank)
-+static unsigned lines_in_bank(const Stm32l4x5ExtiState *s, unsigned bank)
-+{
-+    return bank ? s->num_lines - EXTI_MAX_IRQ_PER_BANK : EXTI_MAX_IRQ_PER_BA=
-NK;
-+}
-+
-+static unsigned valid_mask(const Stm32l4x5ExtiState *s, unsigned bank)
- {
--    return MAKE_64BIT_MASK(0, irqs_per_bank[bank]);
-+    return MAKE_64BIT_MASK(0, lines_in_bank(s, bank));
- }
-=20
--static unsigned configurable_mask(unsigned bank)
-+static unsigned configurable_mask(const Stm32l4x5ExtiState *s, unsigned bank)
- {
--    return valid_mask(bank) & ~exti_romask[bank];
-+    return valid_mask(s, bank) & ~exti_romask[bank];
- }
-=20
- static void stm32l4x5_exti_reset_hold(Object *obj, ResetType type)
-@@ -81,7 +82,7 @@ static void stm32l4x5_exti_reset_hold(Object *obj, ResetTyp=
-e type)
-     Stm32l4x5ExtiState *s =3D STM32L4X5_EXTI(obj);
-=20
-     for (unsigned bank =3D 0; bank < EXTI_NUM_REGISTER; bank++) {
--        s->imr[bank] =3D exti_romask[bank];
-+        s->imr[bank] =3D exti_romask[bank] & valid_mask(s, bank);
-         s->emr[bank] =3D 0x00000000;
-         s->rtsr[bank] =3D 0x00000000;
-         s->ftsr[bank] =3D 0x00000000;
-@@ -184,28 +185,28 @@ static void stm32l4x5_exti_write(void *opaque, hwaddr a=
-ddr,
-     switch (addr) {
-     case EXTI_IMR1:
-     case EXTI_IMR2:
--        s->imr[bank] =3D val64 & valid_mask(bank);
-+        s->imr[bank] =3D val64 & valid_mask(s, bank);
-         return;
-     case EXTI_EMR1:
-     case EXTI_EMR2:
--        s->emr[bank] =3D val64 & valid_mask(bank);
-+        s->emr[bank] =3D val64 & valid_mask(s, bank);
-         return;
-     case EXTI_RTSR1:
-     case EXTI_RTSR2:
--        s->rtsr[bank] =3D val64 & configurable_mask(bank);
-+        s->rtsr[bank] =3D val64 & configurable_mask(s, bank);
-         return;
-     case EXTI_FTSR1:
-     case EXTI_FTSR2:
--        s->ftsr[bank] =3D val64 & configurable_mask(bank);
-+        s->ftsr[bank] =3D val64 & configurable_mask(s, bank);
-         return;
-     case EXTI_SWIER1:
-     case EXTI_SWIER2: {
--        const uint32_t set =3D val64 & configurable_mask(bank);
-+        const uint32_t set =3D val64 & configurable_mask(s, bank);
-         const uint32_t pend =3D set & ~s->swier[bank] & s->imr[bank] &
-                               ~s->pr[bank];
-         s->swier[bank] =3D set;
-         s->pr[bank] |=3D pend;
--        for (unsigned i =3D 0; i < irqs_per_bank[bank]; i++) {
-+        for (unsigned i =3D 0; i < lines_in_bank(s, bank); i++) {
-             if (extract32(pend, i, 1)) {
-                 qemu_irq_pulse(s->irq[i + 32 * bank]);
-             }
-@@ -214,7 +215,8 @@ static void stm32l4x5_exti_write(void *opaque, hwaddr add=
-r,
-     }
-     case EXTI_PR1:
-     case EXTI_PR2: {
--        const uint32_t cleared =3D s->pr[bank] & val64 & configurable_mask(b=
-ank);
-+        const uint32_t cleared =3D s->pr[bank] & val64 &
-+                                 configurable_mask(s, bank);
-         /* This bit is cleared by writing a 1 to it */
-         s->pr[bank] &=3D ~cleared;
-         /* Software triggered interrupts are cleared as well */
-@@ -244,17 +246,31 @@ static void stm32l4x5_exti_init(Object *obj)
- {
-     Stm32l4x5ExtiState *s =3D STM32L4X5_EXTI(obj);
-=20
--    for (size_t i =3D 0; i < EXTI_NUM_LINES; i++) {
--        sysbus_init_irq(SYS_BUS_DEVICE(obj), &s->irq[i]);
--    }
--
-     memory_region_init_io(&s->mmio, obj, &stm32l4x5_exti_ops, s,
-                           TYPE_STM32L4X5_EXTI, 0x400);
-     sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->mmio);
-+}
-=20
--    qdev_init_gpio_in(DEVICE(obj), stm32l4x5_exti_set_irq, EXTI_NUM_LINES);
-+static void stm32l4x5_exti_realize(DeviceState *dev, Error **errp)
-+{
-+    Stm32l4x5ExtiState *s =3D STM32L4X5_EXTI(dev);
-+
-+    if (s->num_lines < STM32L4X5_EXTI_NUM_LINES ||
-+        s->num_lines > STM32L4X6_EXTI_NUM_LINES) {
-+        error_setg(errp, "EXTI: invalid line count %" PRIu32, s->num_lines);
-+        return;
-+    }
-+    for (size_t i =3D 0; i < s->num_lines; i++) {
-+        sysbus_init_irq(SYS_BUS_DEVICE(dev), &s->irq[i]);
-+    }
-+    qdev_init_gpio_in(dev, stm32l4x5_exti_set_irq, s->num_lines);
- }
-=20
-+static const Property stm32l4x5_exti_properties[] =3D {
-+    DEFINE_PROP_UINT32("num-lines", Stm32l4x5ExtiState, num_lines,
-+                       STM32L4X5_EXTI_NUM_LINES),
-+};
-+
- static const VMStateDescription vmstate_stm32l4x5_exti =3D {
-     .name =3D TYPE_STM32L4X5_EXTI,
-     .version_id =3D 2,
-@@ -277,6 +293,8 @@ static void stm32l4x5_exti_class_init(ObjectClass *klass,=
- const void *data)
-     ResettableClass *rc =3D RESETTABLE_CLASS(klass);
-=20
-     dc->vmsd =3D &vmstate_stm32l4x5_exti;
-+    dc->realize =3D stm32l4x5_exti_realize;
-+    device_class_set_props(dc, stm32l4x5_exti_properties);
-     rc->phases.hold =3D stm32l4x5_exti_reset_hold;
- }
-=20
-diff --git a/include/hw/arm/stm32l4x5_soc.h b/include/hw/arm/stm32l4x5_soc.h
-index bb3f820414..0dcd90125e 100644
---- a/include/hw/arm/stm32l4x5_soc.h
-+++ b/include/hw/arm/stm32l4x5_soc.h
-@@ -77,6 +77,7 @@ struct Stm32l4x5SocClass {
-     size_t sram2_size;
-     hwaddr sram2_alias_addr;
-     uint32_t num_gpio_ports;
-+    uint32_t num_exti_lines;
- };
-=20
- #endif
-diff --git a/include/hw/misc/stm32l4x5_exti.h b/include/hw/misc/stm32l4x5_ext=
-i.h
-index 543662c7b9..49b6304b67 100644
---- a/include/hw/misc/stm32l4x5_exti.h
-+++ b/include/hw/misc/stm32l4x5_exti.h
-@@ -30,7 +30,8 @@
- #define TYPE_STM32L4X5_EXTI "stm32l4x5-exti"
- OBJECT_DECLARE_SIMPLE_TYPE(Stm32l4x5ExtiState, STM32L4X5_EXTI)
-=20
--#define EXTI_NUM_LINES 40
-+#define STM32L4X5_EXTI_NUM_LINES 40
-+#define STM32L4X6_EXTI_NUM_LINES 41
- #define EXTI_NUM_REGISTER 2
-=20
- struct Stm32l4x5ExtiState {
-@@ -38,6 +39,7 @@ struct Stm32l4x5ExtiState {
-=20
-     MemoryRegion mmio;
-=20
-+    uint32_t num_lines;
-     uint32_t imr[EXTI_NUM_REGISTER];
-     uint32_t emr[EXTI_NUM_REGISTER];
-     uint32_t rtsr[EXTI_NUM_REGISTER];
-@@ -47,7 +49,7 @@ struct Stm32l4x5ExtiState {
-=20
-     /* used for edge detection */
-     uint32_t irq_levels[EXTI_NUM_REGISTER];
--    qemu_irq irq[EXTI_NUM_LINES];
-+    qemu_irq irq[STM32L4X6_EXTI_NUM_LINES];
- };
-=20
- #endif
+>
+> Update to the newer 6.18.65 version that is the newest version
+> published which has 'linux-image-current' kernels for sunxi.
+>
+> The newer kernels do not detect a gmac device, possibly due to
+> the driver being disabled.
+>
+> Signed-off-by: Daniel P. Berrang=C3=A9 <berrange@redhat.com>
+> ---
+>  tests/functional/arm/test_bpim2u.py     | 26 ++++++++++++++-----------
+>  tests/functional/arm/test_cubieboard.py | 16 +++++++--------
+>  tests/functional/arm/test_orangepi.py   | 20 +++++++++----------
+>  tests/functional/arm/test_replay.py     | 12 ++++++------
+>  4 files changed, 39 insertions(+), 35 deletions(-)
+>
+> diff --git a/tests/functional/arm/test_bpim2u.py b/tests/functional/arm/t=
+est_bpim2u.py
+> index e6fd80ae9d0..69cb3e6f31f 100755
+> --- a/tests/functional/arm/test_bpim2u.py
+> +++ b/tests/functional/arm/test_bpim2u.py
+> @@ -10,14 +10,16 @@
+>  from qemu_test import skipBigDataTest
+>  from qemu_test.utils import image_pow2ceil_expand
+>=20=20
+> +from unittest import skip
+> +
+>=20=20
+>  class BananaPiMachine(LinuxKernelTest):
+>=20=20
+>      ASSET_DEB =3D Asset(
+> -        ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
+> -         'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
+> -         'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
+> -        'd960131bed01a8bf48882ff133a37826dfdce84138f9a82e0bea331ba795fe7=
+8')
+> +        ('https://apt.armbian.com/pool/main/l/linux-6.18.65/'
+> +         'linux-image-current-sunxi_26.11.4_armhf__6.18.65-'
+> +         'S4700-D7c7d-P2865-C70ca-H4b9e-HKff8b-V014b-Bdf9b-CVEfee3-R448a=
+.deb'),
+> +        '2884801a24fa8da60b8ee07ec7650c1cc73571a4013c0bf4a986c136bd07771=
+5')
+>=20=20
+>      ASSET_INITRD =3D Asset(
+>          ('https://github.com/groeck/linux-build-test/raw/'
+> @@ -38,8 +40,8 @@ class BananaPiMachine(LinuxKernelTest):
+>      def test_arm_bpim2u(self):
+>          self.set_machine('bpim2u')
+>          kernel_path =3D self.archive_extract(
+> -            self.ASSET_DEB, member=3D'boot/vmlinuz-6.6.44-current-sunxi')
+> -        dtb_path =3D ('usr/lib/linux-image-6.6.44-current-sunxi/'
+> +            self.ASSET_DEB, member=3D'boot/vmlinuz-6.18.65-current-sunxi=
+')
+> +        dtb_path =3D ('usr/lib/linux-image-6.18.65-current-sunxi/'
+>                      'sun8i-r40-bananapi-m2-ultra.dtb')
+>          dtb_path =3D self.archive_extract(self.ASSET_DEB, member=3Ddtb_p=
+ath)
+>=20=20
+> @@ -57,8 +59,8 @@ def test_arm_bpim2u(self):
+>      def test_arm_bpim2u_initrd(self):
+>          self.set_machine('bpim2u')
+>          kernel_path =3D self.archive_extract(
+> -            self.ASSET_DEB, member=3D'boot/vmlinuz-6.6.44-current-sunxi')
+> -        dtb_path =3D ('usr/lib/linux-image-6.6.44-current-sunxi/'
+> +            self.ASSET_DEB, member=3D'boot/vmlinuz-6.18.65-current-sunxi=
+')
+> +        dtb_path =3D ('usr/lib/linux-image-6.18.65-current-sunxi/'
+>                      'sun8i-r40-bananapi-m2-ultra.dtb')
+>          dtb_path =3D self.archive_extract(self.ASSET_DEB, member=3Ddtb_p=
+ath)
+>          initrd_path =3D self.uncompress(self.ASSET_INITRD)
+> @@ -84,14 +86,15 @@ def test_arm_bpim2u_initrd(self):
+>          # Wait for VM to shut down gracefully
+>          self.vm.wait()
+>=20=20
+> +    @skip("latest armbian sunxi kernels appear to be missing gmac driver=
+")
+>      def test_arm_bpim2u_gmac(self):
+>          self.set_machine('bpim2u')
+>          self.require_netdev('user')
+>=20=20
+>          deb_path =3D self.ASSET_DEB.fetch()
+>          kernel_path =3D self.archive_extract(
+> -            self.ASSET_DEB, member=3D'boot/vmlinuz-6.6.44-current-sunxi')
+> -        dtb_path =3D ('usr/lib/linux-image-6.6.44-current-sunxi/'
+> +            self.ASSET_DEB, member=3D'boot/vmlinuz-6.18.65-current-sunxi=
+')
+> +        dtb_path =3D ('usr/lib/linux-image-6.18.65-current-sunxi/'
+>                      'sun8i-r40-bananapi-m2-ultra.dtb')
+>          dtb_path =3D self.archive_extract(self.ASSET_DEB, member=3Ddtb_p=
+ath)
+>          rootfs_path =3D self.uncompress(self.ASSET_ROOTFS)
+> @@ -118,7 +121,8 @@ def test_arm_bpim2u_gmac(self):
+>          exec_command_and_wait_for_pattern(self, 'cat /proc/partitions',
+>                                                  'mmcblk')
+>          exec_command_and_wait_for_pattern(self, 'ifconfig eth0 up',
+> -                                                 'eth0: Link is Up')
+> +                                                 'eth0: Link is Up',
+> +                                                 'No such device')
+>          exec_command_and_wait_for_pattern(self, 'udhcpc eth0',
+>              'udhcpc: lease of 10.0.2.15 obtained')
+>          exec_command_and_wait_for_pattern(self, 'ping -c 3 10.0.2.2',
+> diff --git a/tests/functional/arm/test_cubieboard.py b/tests/functional/a=
+rm/test_cubieboard.py
+> index eeafc26f90d..83c654ad959 100755
+> --- a/tests/functional/arm/test_cubieboard.py
+> +++ b/tests/functional/arm/test_cubieboard.py
+> @@ -13,10 +13,10 @@
+>  class CubieboardMachine(LinuxKernelTest):
+>=20=20
+>      ASSET_DEB =3D Asset(
+> -        ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
+> -         'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
+> -         'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
+> -        'd960131bed01a8bf48882ff133a37826dfdce84138f9a82e0bea331ba795fe7=
+8')
+> +        ('https://apt.armbian.com/pool/main/l/linux-6.18.65/'
+> +         'linux-image-current-sunxi_26.11.4_armhf__6.18.65-'
+> +         'S4700-D7c7d-P2865-C70ca-H4b9e-HKff8b-V014b-Bdf9b-CVEfee3-R448a=
+.deb'),
+> +        '2884801a24fa8da60b8ee07ec7650c1cc73571a4013c0bf4a986c136bd07771=
+5')
+>=20=20
+>      ASSET_INITRD =3D Asset(
+>          ('https://github.com/groeck/linux-build-test/raw/'
+> @@ -38,8 +38,8 @@ class CubieboardMachine(LinuxKernelTest):
+>      def test_arm_cubieboard_initrd(self):
+>          self.set_machine('cubieboard')
+>          kernel_path =3D self.archive_extract(
+> -            self.ASSET_DEB, member=3D'boot/vmlinuz-6.6.44-current-sunxi')
+> -        dtb_path =3D ('usr/lib/linux-image-6.6.44-current-sunxi/' +
+> +            self.ASSET_DEB, member=3D'boot/vmlinuz-6.18.65-current-sunxi=
+')
+> +        dtb_path =3D ('usr/lib/linux-image-6.18.65-current-sunxi/' +
+>                      'sun4i-a10-cubieboard.dtb')
+>          dtb_path =3D self.archive_extract(self.ASSET_DEB, member=3Ddtb_p=
+ath)
+>          initrd_path =3D self.uncompress(self.ASSET_INITRD)
+> @@ -69,8 +69,8 @@ def test_arm_cubieboard_initrd(self):
+>      def test_arm_cubieboard_sata(self):
+>          self.set_machine('cubieboard')
+>          kernel_path =3D self.archive_extract(
+> -            self.ASSET_DEB, member=3D'boot/vmlinuz-6.6.44-current-sunxi')
+> -        dtb_path =3D ('usr/lib/linux-image-6.6.44-current-sunxi/' +
+> +            self.ASSET_DEB, member=3D'boot/vmlinuz-6.18.65-current-sunxi=
+')
+> +        dtb_path =3D ('usr/lib/linux-image-6.18.65-current-sunxi/' +
+>                      'sun4i-a10-cubieboard.dtb')
+>          dtb_path =3D self.archive_extract(self.ASSET_DEB, member=3Ddtb_p=
+ath)
+>=20=20
+> diff --git a/tests/functional/arm/test_orangepi.py b/tests/functional/arm=
+/test_orangepi.py
+> index c9cfdbd67aa..2c690a9dcf0 100755
+> --- a/tests/functional/arm/test_orangepi.py
+> +++ b/tests/functional/arm/test_orangepi.py
+> @@ -16,10 +16,10 @@
+>  class OrangePiMachine(LinuxKernelTest):
+>=20=20
+>      ASSET_DEB =3D Asset(
+> -        ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
+> -         'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
+> -         'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
+> -        'd960131bed01a8bf48882ff133a37826dfdce84138f9a82e0bea331ba795fe7=
+8')
+> +        ('https://apt.armbian.com/pool/main/l/linux-6.18.65/'
+> +         'linux-image-current-sunxi_26.11.4_armhf__6.18.65-'
+> +         'S4700-D7c7d-P2865-C70ca-H4b9e-HKff8b-V014b-Bdf9b-CVEfee3-R448a=
+.deb'),
+> +        '2884801a24fa8da60b8ee07ec7650c1cc73571a4013c0bf4a986c136bd07771=
+5')
+>=20=20
+>      ASSET_INITRD =3D Asset(
+>          ('https://github.com/groeck/linux-build-test/raw/'
+> @@ -50,8 +50,8 @@ class OrangePiMachine(LinuxKernelTest):
+>      def test_arm_orangepi(self):
+>          self.set_machine('orangepi-pc')
+>          kernel_path =3D self.archive_extract(
+> -            self.ASSET_DEB, member=3D'boot/vmlinuz-6.6.44-current-sunxi')
+> -        dtb_path =3D ('usr/lib/linux-image-6.6.44-current-sunxi/' +
+> +            self.ASSET_DEB, member=3D'boot/vmlinuz-6.18.65-current-sunxi=
+')
+> +        dtb_path =3D ('usr/lib/linux-image-6.18.65-current-sunxi/' +
+>                      'sun8i-h3-orangepi-pc.dtb')
+>          dtb_path =3D self.archive_extract(self.ASSET_DEB, member=3Ddtb_p=
+ath)
+>=20=20
+> @@ -69,8 +69,8 @@ def test_arm_orangepi(self):
+>      def test_arm_orangepi_initrd(self):
+>          self.set_machine('orangepi-pc')
+>          kernel_path =3D self.archive_extract(
+> -            self.ASSET_DEB, member=3D'boot/vmlinuz-6.6.44-current-sunxi')
+> -        dtb_path =3D ('usr/lib/linux-image-6.6.44-current-sunxi/' +
+> +            self.ASSET_DEB, member=3D'boot/vmlinuz-6.18.65-current-sunxi=
+')
+> +        dtb_path =3D ('usr/lib/linux-image-6.18.65-current-sunxi/' +
+>                      'sun8i-h3-orangepi-pc.dtb')
+>          dtb_path =3D self.archive_extract(self.ASSET_DEB, member=3Ddtb_p=
+ath)
+>          initrd_path =3D self.uncompress(self.ASSET_INITRD)
+> @@ -100,8 +100,8 @@ def test_arm_orangepi_sd(self):
+>          self.set_machine('orangepi-pc')
+>          self.require_netdev('user')
+>          kernel_path =3D self.archive_extract(
+> -            self.ASSET_DEB, member=3D'boot/vmlinuz-6.6.44-current-sunxi')
+> -        dtb_path =3D ('usr/lib/linux-image-6.6.44-current-sunxi/' +
+> +            self.ASSET_DEB, member=3D'boot/vmlinuz-6.18.65-current-sunxi=
+')
+> +        dtb_path =3D ('usr/lib/linux-image-6.18.65-current-sunxi/' +
+>                      'sun8i-h3-orangepi-pc.dtb')
+>          dtb_path =3D self.archive_extract(self.ASSET_DEB, member=3Ddtb_p=
+ath)
+>          rootfs_path =3D self.uncompress(self.ASSET_ROOTFS)
+> diff --git a/tests/functional/arm/test_replay.py b/tests/functional/arm/t=
+est_replay.py
+> index ee61f475930..b8015e2ee52 100755
+> --- a/tests/functional/arm/test_replay.py
+> +++ b/tests/functional/arm/test_replay.py
+> @@ -24,10 +24,10 @@ def test_virt(self):
+>          self.run_rr(kernel_path, kernel_command_line, console_pattern, s=
+hift=3D1)
+>=20=20
+>      ASSET_CUBIE_KERNEL =3D Asset(
+> -        ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
+> -         'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
+> -         'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
+> -        'd960131bed01a8bf48882ff133a37826dfdce84138f9a82e0bea331ba795fe7=
+8')
+> +        ('https://apt.armbian.com/pool/main/l/linux-6.18.65/'
+> +         'linux-image-current-sunxi_26.11.4_armhf__6.18.65-'
+> +         'S4700-D7c7d-P2865-C70ca-H4b9e-HKff8b-V014b-Bdf9b-CVEfee3-R448a=
+.deb'),
+> +        '2884801a24fa8da60b8ee07ec7650c1cc73571a4013c0bf4a986c136bd07771=
+5')
+>=20=20
+>      ASSET_CUBIE_INITRD =3D Asset(
+>          ('https://github.com/groeck/linux-build-test/raw/'
+> @@ -37,9 +37,9 @@ def test_virt(self):
+>      def test_cubieboard(self):
+>          self.set_machine('cubieboard')
+>          kernel_path =3D self.archive_extract(self.ASSET_CUBIE_KERNEL,
+> -            member=3D'boot/vmlinuz-6.6.44-current-sunxi')
+> +            member=3D'boot/vmlinuz-6.18.65-current-sunxi')
+>          dtb_path =3D self.archive_extract(self.ASSET_CUBIE_KERNEL,
+> -            member=3D'usr/lib/linux-image-6.6.44-current-sunxi/sun4i-a10=
+-cubieboard.dtb')
+> +            member=3D'usr/lib/linux-image-6.18.65-current-sunxi/sun4i-a1=
+0-cubieboard.dtb')
+>          initrd_path =3D self.uncompress(self.ASSET_CUBIE_INITRD)
+>=20=20
+>          kernel_command_line =3D (self.KERNEL_COMMON_COMMAND_LINE +
+
 --=20
-2.49.1
-
+Alex Benn=C3=A9e
+Virtualisation Tech Lead @ Linaro
 

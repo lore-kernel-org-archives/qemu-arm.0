@@ -1,66 +1,94 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1ED1606A32A
-	for <qemu-arm@archiver.kernel.org>; Tue,  1 Dec 2026 11:06:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FAC5606A325
+	for <qemu-arm@archiver.kernel.org>; Tue,  1 Dec 2026 11:27:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=LwBk8CIa
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pi0eS6ky
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xYLgz-00082d-7P; Tue, 01 Dec 2026 06:06:37 -0500
+	id 1xYM1B-0003U0-0c; Tue, 01 Dec 2026 06:27:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xYLgv-0007vw-T7; Tue, 01 Dec 2026 06:06:34 -0500
-Received: from canpmsgout06.his.huawei.com ([113.46.200.221])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xYLgr-0002J8-Q9; Tue, 01 Dec 2026 06:06:33 -0500
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
- c=relaxed/relaxed; q=dns/txt; h=From;
- bh=0qoBAvLYiYwKljJkjtv29InRyTJpkzlLFUfCjuDI/f4=;
- b=LwBk8CIa83tb6aP15LQmaf61pKoGkXK8DWWkYtPnm3bp9bUpVhDkrceUBgLNRiPBwViX93w4b
- wvu+Fhx/gcuZAGsw4sw4nn4tmx+d/aua3AIhPGa1cOvc1TZaIoHhT/jD7J94djGz033SFm7S+2V
- MY7StpmhAoHkt4pPq7l+whs=
-Received: from mail.maildlp.com (unknown [172.19.163.0])
- by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jdyjy59DgzRhS5;
- Tue,  1 Dec 2026 19:05:58 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 0236940537;
- Tue,  1 Dec 2026 19:06:21 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 1 Dec
- 2026 19:06:20 +0800
-Message-ID: <7505274d-c974-4f0a-883e-455f0f9d2b11@huawei.com>
-Date: Tue, 1 Dec 2026 19:06:19 +0800
+ (Exim 4.90_1) (envelope-from <shentey@gmail.com>) id 1xYM19-0003T6-EZ
+ for qemu-arm@nongnu.org; Tue, 01 Dec 2026 06:27:27 -0500
+Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <shentey@gmail.com>) id 1xYM17-0008RN-E6
+ for qemu-arm@nongnu.org; Tue, 01 Dec 2026 06:27:27 -0500
+Received: by mail-wm1-x32b.google.com with SMTP id
+ 5b1f17b1804b1-4bb61185057so73687165e9.1
+ for <qemu-arm@nongnu.org>; Tue, 01 Dec 2026 03:27:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796124443; x=1796729243; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id
+ :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=RTmOS99C7Pea2BnbxA5pPiXI313VKCgzNtrn5fcUbfE=;
+ b=pi0eS6kygTx60zmn+3/3M20Kui/C8tBPyIshx8ElrGixOHUqsOLnokjLk50oKTiHN9
+ MyRVKPRK3jhNIrmrAsoS3y/L3+klHMWBDZI6ZY7tRsl3MwPOufsLkOO103NJ7G9drJrL
+ kbbmxCknmlw9rYeriFe2YWDdYCCKJ+IEhWTChyRNZsKFIaeJLciUICpHGsAVhtvD/PKq
+ OmE/t1gdsIQj9rvoXErx4oXhu3pqbIf8lfRa2s+9/U5ggDGV6G5F8dh3llyyqHMZF6CH
+ +127xTeu1mul2k40NSQR4mtkKqBSukNOTFw6ax1hP4UdSrd8skU+9PezifbAhDKG2cW8
+ ptVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796124443; x=1796729243;
+ h=content-transfer-encoding:content-type:mime-version:message-id
+ :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=RTmOS99C7Pea2BnbxA5pPiXI313VKCgzNtrn5fcUbfE=;
+ b=YPES0flaJMw5OrpwDsA92YYuwVgXJQzRcANsJmrnXu6/gFZXoLoUXiiDEV7NuHi1RP
+ T9jzHpri9o6y5okxpvTz7L/UkbCAADCkNcZaDXcEbl+ltAfzr9Hz5GKhDaaSLLSs8xNo
+ yiD2m1J0M2PsZlfDh39IkhblNHoMVSVYWVWuYhUhyilKWH1mB9zVlL2Rej9t69SGwOrC
+ DQZg6MG1946L1NwMho5LMcz+eZQ9AbzhsA/7nCr2+8ryiSzP+5zXpVkPy3EFoR13vyys
+ YauE8UcsgLK4XF3Da722u60XyUDyNmycD0gMivUak9fJQ+VYcAUs9rDUC9psGPCASjE6
+ wQ0A==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHktaVGg1qo+yBfQ/8VgiGoryR9Nx52jhbj9whyeOHCmOxPZjAQEGh4NP50NwbK3VGqtx2LGCALcQ==@nongnu.org
+X-Gm-Message-State: APuU4Z/Za7ITql7vxuDArzs+v8cHjReypOXT37ufl9j51jdtBgs4rIO7
+ DhTVi0wICqEL91wcNrcOhxZ6BtpBOFHvarHQaES/f6Lqx30u9nE8C8ON
+X-Gm-Gg: AZFdTZePMHa9HG3NROSQI/7xdNXT4UsDE1DhQw9BQfin+uhYWctjSW88RifDsGtmvmx
+ DKHJyJ0GLTzYdMXv2izipTOvc9Xsg644V6HA9mGGcQJhs4S/o1kdy2R+0Bu3nc0OYWjwqVFjQ96
+ uUD+q3ioWWSMjIq42jtai4rssFZSSaYUafMwpJAHvXjLA5JKT+ycuWSdgsRnNSnGXNkten2gHAf
+ nah2RzFh5SQXrfZTdkk1K66lQvHooiuujlX/nolHYBqpAvou/q+M6QNAJtukLC4NVemq+fQXbYD
+ aCJe3yaUxqmXgkVdrjVpyVaSQGXC0ePdWOLqOf9A0yFpbmcZ0DNH8kp/GPBjLe7kgexVHTd7dbD
+ 9oslIkr5EX4J6SZNvSaNvsuvWa3J64iVvpAjH/8t72TDpyx8Zxm30mygu9Djbtc6tfaXLuDA83j
+ hSjgf3dPCibvLpKR+OolrgzIGC428KZ2IZBkiPotT3h0GTBC91JbbphXhVf5jKE8UPg3F/QyqeZ
+ TFMS06SqaOsKGLCsSenNoWmMjAtROMueSMI9Fyhi522mgQ1ZKboC6qwdwZVawcxQqWeBVLBgK7v
+ upkymyLnFAoOT28FA9tPVPmmgiMTPiPSmg==
+X-Received: by 2002:a05:600c:4f07:b0:4bb:5dbf:af06 with SMTP id
+ 5b1f17b1804b1-4bb88804d58mr835418445e9.9.1796124443034; 
+ Tue, 01 Dec 2026 03:27:23 -0800 (PST)
+Received: from ehlo.thunderbird.net ([62.214.191.67])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bb8538b3a7sm1119022475e9.3.2026.12.01.03.27.22
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 01 Dec 2026 03:27:22 -0800 (PST)
+Date: Tue, 01 Dec 2026 11:27:08 +0000
+From: Bernhard Beschow <shentey@gmail.com>
+To: qemu-devel@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
+ qemu-arm@nongnu.org
+CC: Jean-Christophe Dubois <jcd@tribudubois.net>
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_for-11=2E2=5D_hw/watchdog/wdt=5Fimx2=3A_Fix?=
+ =?US-ASCII?Q?_migration_when_pretimeout-support_not_enabled?=
+In-Reply-To: <20261116114641.1799526-1-peter.maydell@linaro.org>
+References: <20261116114641.1799526-1-peter.maydell@linaro.org>
+Message-ID: <94080B33-8976-43C3-A6FA-55BF5380577F@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 08/37] hw/arm/mpam: Add mpam-msc-cache MSC subtype
-To: Jonathan Cameron <jic23@kernel.org>, Jinjie Ruan <2118537295@qq.com>
-CC: <anisinha@redhat.com>, <armbru@redhat.com>, <eblake@redhat.com>,
- <imammedo@redhat.com>, <michael.roth@amd.com>, <mst@redhat.com>,
- <pbonzini@redhat.com>, <peter.maydell@linaro.org>, <qemu-devel@nongnu.org>,
- <qemu-arm@nongnu.org>
-References: <20261016094733.1898485-1-2118537295@qq.com>
- <tencent_1A2B9A692313EC887BB7C152CC339DC74808@qq.com>
- <20261103010920.4e76f408@jic23-hlaptop>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <20261103010920.4e76f408@jic23-hlaptop>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.221;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout06.his.huawei.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::32b;
+ envelope-from=shentey@gmail.com; helo=mail-wm1-x32b.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -73,134 +101,104 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Am 16=2E November 2026 11:46:41 UTC schrieb Peter Maydell <peter=2Emaydell@=
+linaro=2Eorg>:
+>The wdt_imx2 device has optional support for pretimeouts, which are
+>present on most i=2EMX SoCs but not on i=2EMX31=2E  If the QOM property
+>'pretimeout-support' is not set to true then we don't create the
+>ptimer associated with that feature=2E  However, the migration vmstate
+>unconditionally lists that ptimer, with the result that trying to
+>save the vmstate of an i=2EMX31-based machine like "kzm" will hit an
+>assertion=2E
+>
+>Move the migration of 'itimer' into its own subsection which we only
+>send when pretimeout support is enabled=2E
+>
+>This bug has existed in the code for a long time, but it was hidden
+>until commit d9abd0253be ("hw/watchdog/wdt_imx2: Remove redundant
+>attributes)" because a bug in the VMSTATE_PTIMER() macro together
+>with the fact that the vmstate_imx2_wdt version_id was 0 meant that
+>we weren't trying to migrate the device's ptimers at all, and so
+>we avoided the assertion (but didn't migrate correctly)=2E
+>
+>This is a migration compatibility break for this device, but it isn't
+>used in any versioned machine types, and we've already decided to
+>break compat on it this release cycle=2E
+>
+>Fixes: daca13d495a11 ("hw/watchdog: Implement full i=2EMX watchdog suppor=
+t")
+>Resolves: https://gitlab=2Ecom/qemu-project/qemu/-/work_items/4876
+>Signed-off-by: Peter Maydell <peter=2Emaydell@linaro=2Eorg>
 
+Sorry for missing this patxh so far=2E The approach LGTM=2E
 
-在 2026/11/3 9:09, Jonathan Cameron 写道:
-> On Fri, 16 Oct 2026 17:47:02 +0800
-> Jinjie Ruan <2118537295@qq.com> wrote:
-> 
->> From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
->>
->> Add the mpam-msc-cache subtype for cache components, with the
->> cache-level/cache-type/cpu properties the board uses to place the
->> MSC in the cache topology.  Its realize assembles the cache
->> identity view of MPAMF_IDR (same as the memory side, plus SP4=0
->> for RME) and IIDR/AIDR; the CPOR/CCAP/PRI feature bits arrive
->> with their respective partitioning patches.
->>
->> Based on an RFC series by Jonathan Cameron.
->>
->> Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
->> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> Very similar comments to previous as you might expect.
-> 
->> ---
->>  hw/arm/mpam.c | 87 +++++++++++++++++++++++++++++++++++++++++++++++++++
->>  1 file changed, 87 insertions(+)
->>
->> diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
->> index 8a85c3b..17ca286 100644
->> --- a/hw/arm/mpam.c
->> +++ b/hw/arm/mpam.c
->> @@ -264,11 +264,22 @@ typedef struct MPAMMSCMemState {
->>      MPAMMSCState parent;
->>  } MPAMMSCMemState;
->>  
->> +typedef struct MPAMMSCCacheState {
->> +    MPAMMSCState parent;
->> +    uint8_t cache_level;
->> +    uint8_t cache_type;
->> +    uint16_t cpu;
->> +
->> +} MPAMMSCCacheState;
->> +
->>  DECLARE_INSTANCE_CHECKER(MPAMMSCState, MPAM_MSC_DEVICE, TYPE_MPAM_MSC);
->>  
->>  DECLARE_INSTANCE_CHECKER(MPAMMSCMemState, MPAM_MSC_MEM_DEVICE,
->>                           TYPE_MPAM_MSC_MEM);
->>  
->> +DECLARE_INSTANCE_CHECKER(MPAMMSCCacheState, MPAM_MSC_CACHE_DEVICE,
->> +                         TYPE_MPAM_MSC_CACHE);
->> +
->>  static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset,
->>                                    unsigned size)
->>  {
->> @@ -420,12 +431,72 @@ static void mpam_msc_mem_realize(DeviceState *dev, Error **errp)
->>      }
->>  }
->>  
->> +static void mpam_msc_cache_realize(DeviceState *dev, Error **errp)
->> +{
->> +    MPAMMSCState *s = MPAM_MSC_DEVICE(dev);
->> +    int i;
->> +
->> +    mpam_msc_realize(dev, errp);
->> +
->> +    for (i = 0; i < s->num_ris; i++) {
->     for (int i = 0;...
-> 
->> +        Mpamf *mpamf = &s->mpamf[i];
->> +
->> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, PART_ID_MAX,
->> +                                s->num_partid - 1);
->> +        /* No PCMG for now */
->> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, PMG_MAX, 0);
->> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, EXT, 1);
->> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_RIS, s->num_ris > 1);
->> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, RIS_MAX,
->> +                                  s->num_ris > 1 ? s->num_ris - 1 : 0);
->> +
->> +        /* Optional - test with and without */
-> 
-> Same as before.
-> 
->> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_ESR, 1);
->> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_EXTD_ESR,
->> +                                s->num_ris > 1);
->> +
->> +        /* We won't implement any implementation specific stuff */
->> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, NO_IMPL_PART, 1);
->> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, NO_IMPL_MSMON, 1);
->> +
->> +        /* Need to implement for RME */
->> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, SP4, 0);
->> +
->> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_PARTID_NRW,
->> +                                s->num_int_partid < s->num_partid);
->> +
->> +        mpamf->iidr = FIELD_DP32(mpamf->iidr, MPAMF_IIDR, IMPLEMENTER,
->> +                                 MPAM_IIDR_IMPLEMENTER);
->> +        mpamf->iidr = FIELD_DP32(mpamf->iidr, MPAMF_IIDR, REVISION, 0);
->> +        mpamf->iidr = FIELD_DP32(mpamf->iidr, MPAMF_IIDR, VARIANT, 0);
->> +        /* FIXME get allocation for this emulation */
-> 
-> Follow through from previous.
-
-will fix them all.
-
-> 
->> +        mpamf->iidr = FIELD_DP32(mpamf->iidr, MPAMF_IIDR, PRODUCT_ID, 42);
->> +
->> +        mpamf->aidr = FIELD_DP32(mpamf->aidr, MPAMF_AIDR, ARCH_MINOR_REV, 1);
->> +        mpamf->aidr = FIELD_DP32(mpamf->aidr, MPAMF_AIDR, ARCH_MAJOR_REV, 1);
->> +
->> +        if (s->num_int_partid < s->num_partid) {
->> +            mpamf->partid_nrw_idr = FIELD_DP32(mpamf->partid_nrw_idr,
->> +                                               MPAMF_PARTID_NRW_IDR,
->> +                                               INTPARTID_MAX,
->> +                                               s->num_int_partid - 1);
->> +        }
->> +        /* TODO: Initialize all on as if firmware had done it for us */
->> +    }
->> +}
-> 
-
+Acked-by: Bernhard Beschow <shentey@gmail=2Ecom>
+>---
+>Based-on: 20261106163657=2E3825938-1-peter=2Emaydell@linaro=2Eorg
+>("Fix 'version' arg of VMSTATE_PTIMER")
+> -- the patch in that which sets minimum_version_id to 1 in
+>    the wdt_imx2 vmstate would otherwise be a conflict
+>---
+> hw/watchdog/wdt_imx2=2Ec | 28 +++++++++++++++++++++++++---
+> 1 file changed, 25 insertions(+), 3 deletions(-)
+>
+>diff --git a/hw/watchdog/wdt_imx2=2Ec b/hw/watchdog/wdt_imx2=2Ec
+>index abb8edfae25=2E=2Eb4196de7021 100644
+>--- a/hw/watchdog/wdt_imx2=2Ec
+>+++ b/hw/watchdog/wdt_imx2=2Ec
+>@@ -221,13 +221,31 @@ static const MemoryRegionOps imx2_wdt_ops =3D {
+>     },
+> };
+>=20
+>-static const VMStateDescription vmstate_imx2_wdt =3D {
+>-    =2Ename =3D "imx2=2Ewdt",
+>+static bool pretimeout_state_needed(void *opaque)
+>+{
+>+    /* The itimer is only present if pretimeout-support is enabled */
+>+    IMX2WdtState *s =3D opaque;
+>+
+>+    return s->pretimeout_support;
+>+}
+>+
+>+static const VMStateDescription vmstate_imx2_wdt_pretimeout =3D {
+>+    =2Ename =3D "imx2=2Ewdt/pretimeout",
+>     =2Eversion_id =3D 1,
+>     =2Eminimum_version_id =3D 1,
+>+    =2Eneeded =3D pretimeout_state_needed,
+>+    =2Efields =3D (const VMStateField[]) {
+>+        VMSTATE_PTIMER(itimer, IMX2WdtState),
+>+        VMSTATE_END_OF_LIST()
+>+    }
+>+};
+>+
+>+static const VMStateDescription vmstate_imx2_wdt =3D {
+>+    =2Ename =3D "imx2=2Ewdt",
+>+    =2Eversion_id =3D 2,
+>+    =2Eminimum_version_id =3D 2,
+>     =2Efields =3D (const VMStateField[]) {
+>         VMSTATE_PTIMER(timer, IMX2WdtState),
+>-        VMSTATE_PTIMER(itimer, IMX2WdtState),
+>         VMSTATE_BOOL(wicr_locked, IMX2WdtState),
+>         VMSTATE_BOOL(wcr_locked, IMX2WdtState),
+>         VMSTATE_UINT16(wcr, IMX2WdtState),
+>@@ -236,6 +254,10 @@ static const VMStateDescription vmstate_imx2_wdt =3D=
+ {
+>         VMSTATE_UINT16(wmcr, IMX2WdtState),
+>         VMSTATE_UINT16(wicr, IMX2WdtState),
+>         VMSTATE_END_OF_LIST()
+>+    },
+>+    =2Esubsections =3D (const VMStateDescription * const []) {
+>+        &vmstate_imx2_wdt_pretimeout,
+>+        NULL
+>     }
+> };
+>=20
 

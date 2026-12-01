@@ -1,110 +1,111 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 145CF606A332
-	for <qemu-arm@archiver.kernel.org>; Tue,  1 Dec 2026 15:25:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2081E606A320
+	for <qemu-arm@archiver.kernel.org>; Tue,  1 Dec 2026 15:25:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=buRObIKU
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Hq++Fmd2
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xYPjF-0001n2-6x; Tue, 01 Dec 2026 10:25:13 -0500
+	id 1xYPjA-0001bO-VO; Tue, 01 Dec 2026 10:25:08 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <tcalifano@redhat.com>)
- id 1xYPDo-0003z9-0t
- for qemu-arm@nongnu.org; Tue, 01 Dec 2026 09:52:44 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ id 1xYPFG-0004b7-5h
+ for qemu-arm@nongnu.org; Tue, 01 Dec 2026 09:54:24 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <tcalifano@redhat.com>)
- id 1xYPDm-0004oi-M7
- for qemu-arm@nongnu.org; Tue, 01 Dec 2026 09:52:43 -0500
+ id 1xYPFE-0004yy-Jv
+ for qemu-arm@nongnu.org; Tue, 01 Dec 2026 09:54:13 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796136761;
+ s=mimecast20190719; t=1796136851;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=vAm198ZO0MPUHjugxtnUYTgm/NnLnQZ6i8HsKDPPHXc=;
- b=buRObIKUoiTVqD7sraRqU3HCwpnZaYY4RLBVAf6JYldtB27/Xnr7YgERqvtae4tdE7vIuz
- oByeKXMdxPVFcsyycz5pfPXY6e4Q9T6VxVKwG+Cixia2fNwlxW/wyYy7wm8r6kuNUD+QsD
- hwAhIL82cbs5YgzHUROP0gL3+WdwvKw=
+ bh=+uuwM2Y0y6KFeKmI6SezlbiqjCuhlCODr0Y0eht5Sz4=;
+ b=Hq++Fmd2ypzil7UkZH7SXXKIu6UF1VcS6YN/djA4fSx4FcRdQvjqgASLZKc87rUu+e+UQ6
+ V8wBLVtEbNo/r9MLHOGHuq8gNS61wjEUKgBLar8w30IK9NfW0vLC/SUUFNP2zId01KyjGx
+ I9kwOHaxTtrErRCtEQeyZujJMF9Hj68=
 X-MC-Rep: binary re single
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-433-EC75ttbdNAKz9JrUqfd9Gg-1; Tue, 1 Dec 2026 14:52:38 +0000
-X-MC-Unique: EC75ttbdNAKz9JrUqfd9Gg-1
-X-Mimecast-MFC-AGG-ID: EC75ttbdNAKz9JrUqfd9Gg_1796136757
-Received: by mail-wr1-f69.google.com with SMTP id
- ffacd0b85a97d-4bbc86e1eb0so5441003f8f.0
- for <qemu-arm@nongnu.org>; Tue, 01 Dec 2026 06:52:37 -0800 (PST)
+ us-mta-688-Hl7mjpEEMYq8nBe8na2xrw-1; Tue, 1 Dec 2026 14:54:10 +0000
+X-MC-Unique: Hl7mjpEEMYq8nBe8na2xrw-1
+X-Mimecast-MFC-AGG-ID: Hl7mjpEEMYq8nBe8na2xrw_1796136849
+Received: by mail-wm1-f69.google.com with SMTP id
+ 5b1f17b1804b1-4bb64c99bb8so103816085e9.1
+ for <qemu-arm@nongnu.org>; Tue, 01 Dec 2026 06:54:10 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796136757; x=1796741557;
+ d=1e100.net; s=20260707; t=1796136849; x=1796741649;
  h=in-reply-to:references:to:from:subject:cc:message-id:date
  :content-type:content-transfer-encoding:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=vAm198ZO0MPUHjugxtnUYTgm/NnLnQZ6i8HsKDPPHXc=;
- b=n+CcusBhGDpWRm31AXwvm5yffcnFIwaR21fAnG5pWJOCIOoU3G8HGGUZSlCllwk2s0
- glOJnyxcDlMoZU++kpGJjL6hWEeLg1HWcSSX2n4K2IqBGKl2Zqq9ryq3S+t8chMcuQQ4
- 1GApzuxCkYzXRgkgVMA88iAMFvQPI4S5P7qre8QHDFQZUdK9foPZ8nHhKQFIHaEuda+C
- ib0p498yxjWwsgC45+1V4ayLAOVlMmbtQYvN9NFkyYxlzKjDUB2yEKjY2+dw4I6Z2tnZ
- +rdmDTTxaTmmxrbqNC1MJoiWnDwPTR9ynrq2oVFZKQvCD2lk/q/WYzB8BcNlSm9Wwbyj
- bCRg==
+ bh=+uuwM2Y0y6KFeKmI6SezlbiqjCuhlCODr0Y0eht5Sz4=;
+ b=ENXKY2JCB+mAoG8YDaY+jSjPlV/dA/HYEzazoWpIsy9graklJQsnlUTqgsjxi2uikv
+ CchMVNnc3URx9wUV3nD22ChEvIieSa+jNgcrSf0SITHlhBnMedbDSYLuupQjkhlJcLGt
+ kEqzkEAoDj+J7xetKZqV4qzfmyPjNZPK0pcbGUBOQNp7PPl9xslb92rMq1KhRIiyHiIP
+ yC81ssL8s+qbegfH3c7YY9+gpR6DBmEswyfxn2+ecOS46RqPMlnaDmn7/t6HYZowTXIq
+ hvwgas+TLWsVoPsTcNrprVl65Yt7ZfQj+JRqiOHrqGWMDpWqQebmp2ZXnN+HwBNBsvEm
+ ppcg==
 X-Forwarded-Encrypted: i=1;
- AL+hErHR11N4mrOOh0QSddhP6VyL4F+ryJqIHQq1nuykREgr6GKwOZ3yGlEs/4Cbp7XxtV9O+LbstV4MVA==@nongnu.org
-X-Gm-Message-State: APuU4Z8VOxp/i+3IOmXMR2g3IJyBvUBVutiNtiH9hMixORPVH9WjuvWJ
- K/VEFwq+/5+SIBi6n9saIAUbtpAFZsaWdk/+y50ENW+zFdMqCbr22w1dspkmJpFG4xhysnqZbrD
- 2AnxUgZYjTMIvuLvsefwftNzpTScgrgXpO0/3nUG4ZxEINYlG1l8whA==
-X-Gm-Gg: AZFdTZddi3sBFn2bjv6UQZvWO+KWMYOjgzf5PnwAsffynM7tJmVg4OYiWbRBw+EdKih
- EvTBTTxeR7xVIpvg97orVdkbiFrnbRl9VKzJH6CfVO2vh6YkzRFA6gR+8rueWF0ThadwWL740fr
- SzuBxgIl2wUDqWWikM/28MK1p7KE1Xg6YNTsb+1mONZ9mmSOF/R4t6egPNhmETLonOQyedCjgIn
- wHHi8KDh0BTGA0s0GSppwyEvkHzxntZZUS2qzs+uy9vERCgIMc1GnFKmBcfSAbVimiU7WcciKnf
- VgtQJqXjAaq/q/2xu69PJ3XDEQ9MKy/D9zRjxd+JH6mK1Qwk5v0fdXxxPPAWPRkTO/XEZcLGTWY
- Eb0QxgmvUjRMZ1V9AK1K6npzrIko9XR63rP4=
-X-Received: by 2002:a05:6000:290b:b0:4b7:8363:682 with SMTP id
- ffacd0b85a97d-4b7836306d3mr50604393f8f.16.1796136756816; 
- Tue, 01 Dec 2026 06:52:36 -0800 (PST)
-X-Received: by 2002:a05:6000:290b:b0:4b7:8363:682 with SMTP id
- ffacd0b85a97d-4b7836306d3mr50604345f8f.16.1796136756405; 
- Tue, 01 Dec 2026 06:52:36 -0800 (PST)
-Received: from localhost ([213.175.37.14]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab658e2c8csm72296354f8f.2.2026.12.01.06.52.35
+ AL+hErGXSSv/cYCPCaqYjC45kaRWPobNa4YtsexVGcaKxFbUyu8LKLw1+squjQ0hQAO4aFwlRQEWwxh1zQ==@nongnu.org
+X-Gm-Message-State: APuU4Z/SxKKzb5Sh73qYo5/pmA/sk0MmTAGBEKRzz1fxepD33SQnwlKF
+ lBeHWzP97A7wT2bNPCU3hom41zNTaixP1EhZQZPavHR1PsFKv9qr5Q+uYSzrELKBPukMfO6Db7w
+ +LQQCaHzHAL1gSdodBNQkgHjMOzwPxD9jeRFhz5Qw2a79Cc78l7Fjsw==
+X-Gm-Gg: AZFdTZfR++dntPff3kg1i5n5AllAq7jO9xWWhQJPDP9Pfwf8ku8eYDLXhKLi3YNWEGl
+ znUtZ1A2r8XAp3zvea7MdrXmJXFimoFJlzguXNQqlF34+C8JE4TpHxAbrz11L0+THoECNZoG0Ac
+ KD7TyTcF1gaYzEEsMw825W9u5Dl+48Gff1i2iAQztIP9aj8rlfFfp83LlSdIfHEZp7UKFDNJKAY
+ uUq6GhpQKkVGYLv+FoPAM173aU496RiKT75F5YoCgCjcki+e+okVA5hgK5JWhnObHZIKzgFwOXs
+ RMHe7HU/D4kDY/bIICPGppzdtXlCoHj0/elGWFoS9GFakhZ/C1UXd6IphasoIQd/6hkXFWshwgR
+ EXyh/iwjHTSObIAmYhFM5Nb0Kficnhv1UldY=
+X-Received: by 2002:a05:600c:530e:b0:4b2:2ec5:8a2b with SMTP id
+ 5b1f17b1804b1-4bb887fe8f1mr721333515e9.10.1796136849121; 
+ Tue, 01 Dec 2026 06:54:09 -0800 (PST)
+X-Received: by 2002:a05:600c:530e:b0:4b2:2ec5:8a2b with SMTP id
+ 5b1f17b1804b1-4bb887fe8f1mr721333095e9.10.1796136848756; 
+ Tue, 01 Dec 2026 06:54:08 -0800 (PST)
+Received: from localhost ([213.175.46.86]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bb906640a2sm623568375e9.0.2026.12.01.06.54.07
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 01 Dec 2026 06:52:36 -0800 (PST)
+ Tue, 01 Dec 2026 06:54:08 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-Date: Tue, 01 Dec 2026 15:52:35 +0100
-Message-Id: <DN9HCA5XJ3A8.29KTZLILHQNGO@redhat.com>
+Date: Tue, 01 Dec 2026 15:54:07 +0100
+Message-Id: <DN9HDGKPPQVG.30EEIFNZBYIAO@redhat.com>
 Cc: "Peter Maydell" <peter.maydell@linaro.org>, "Jean-Christophe Dubois"
  <jcd@tribudubois.net>, <qemu-arm@nongnu.org>, "Richard Henderson"
  <richard.henderson@linaro.org>, "Helge Deller" <deller@gmx.de>,
  <qemu-devel-bounces+tcalifano=redhat.com@nongnu.org>
-Subject: Re: [PATCH 06/11] hw/usb/hcd-uhci: Convert to Resettable interface
+Subject: Re: [PATCH 08/11] hw/usb/hcd-xhci-sysbus: Convert to Resettable
+ interface
 From: "Tommaso Califano" <tcalifano@redhat.com>
 To: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>,
  <qemu-devel@nongnu.org>
 X-Mailer: aerc 0.22.0
 References: <20261130-b4-usb-resettable-v1-0-2ee503f50c8a@gmail.com>
- <20261130-b4-usb-resettable-v1-6-2ee503f50c8a@gmail.com>
-In-Reply-To: <20261130-b4-usb-resettable-v1-6-2ee503f50c8a@gmail.com>
+ <20261130-b4-usb-resettable-v1-8-2ee503f50c8a@gmail.com>
+In-Reply-To: <20261130-b4-usb-resettable-v1-8-2ee503f50c8a@gmail.com>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: wLjxH7-5R-D96Q0Hm5bkEr7tGmRcqIiZYuFqOoqIkCs_1796136757
+X-Mimecast-MFC-PROC-ID: lFf4lctOTL8CkUFDBUsDFqjgwOPAYV-Jd2Unbgfv8U8_1796136849
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=tcalifano@redhat.com;
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=tcalifano@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Tue, 01 Dec 2026 10:24:58 -0500
+X-Mailman-Approved-At: Tue, 01 Dec 2026 10:25:00 -0500
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -124,10 +125,10 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 On Mon Nov 30, 2026 at 9:02 PM CET, Oscar Alejandro S=C3=A1nchez Lucero wro=
 te:
-> Extract the core reset logic into a uhci_reset() helper for internal
-> register-triggered resets, and replace the transitional
-> device_class_set_legacy_reset() wrapper with the ResettableClass
-> interface by implementing the hold phase in uhci_reset_hold().
+> Replace the transitional device_class_set_legacy_reset() wrapper with
+> the ResettableClass interface by implementing the hold phase in
+> xhci_sysbus_reset_hold(), keeping xhci_sysbus_reset() for external caller=
+s.
 >
 > Signed-off-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com=
 >
@@ -135,63 +136,33 @@ te:
 Reviewed-by: Tommaso Califano <tcalifano@redhat.com>
 
 > ---
->  hw/usb/hcd-uhci.c | 16 ++++++++++------
->  1 file changed, 10 insertions(+), 6 deletions(-)
+>  hw/usb/hcd-xhci-sysbus.c | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
 >
-> diff --git a/hw/usb/hcd-uhci.c b/hw/usb/hcd-uhci.c
-> index a7b9fe1..cfeeee8 100644
-> --- a/hw/usb/hcd-uhci.c
-> +++ b/hw/usb/hcd-uhci.c
-> @@ -302,10 +302,8 @@ static void uhci_update_irq(UHCIState *s)
->      qemu_set_irq(s->irq, level);
->  }
-> =20
-> -static void uhci_reset(DeviceState *dev)
-> +static void uhci_reset(UHCIState *s)
->  {
-> -    PCIDevice *d =3D PCI_DEVICE(dev);
-> -    UHCIState *s =3D UHCI(d);
->      uint8_t *pci_conf;
->      int i;
->      UHCIPort *port;
-> @@ -409,11 +407,11 @@ static void uhci_port_write(void *opaque, hwaddr ad=
-dr,
->                  port =3D &s->ports[i];
->                  usb_device_reset(port->port.dev);
->              }
-> -            uhci_reset(DEVICE(s));
-> +            uhci_reset(s);
->              return;
->          }
->          if (val & UHCI_CMD_HCRESET) {
-> -            uhci_reset(DEVICE(s));
-> +            uhci_reset(s);
->              return;
->          }
->          s->cmd =3D val;
-> @@ -1266,14 +1264,20 @@ static const Property uhci_properties_standalone[=
-] =3D {
->      DEFINE_PROP_UINT32("maxframes", UHCIState, maxframes, 128),
+> diff --git a/hw/usb/hcd-xhci-sysbus.c b/hw/usb/hcd-xhci-sysbus.c
+> index 8dd50fb..8c0d67b 100644
+> --- a/hw/usb/hcd-xhci-sysbus.c
+> +++ b/hw/usb/hcd-xhci-sysbus.c
+> @@ -97,11 +97,17 @@ static const VMStateDescription vmstate_xhci_sysbus =
+=3D {
+>      }
 >  };
 > =20
-> +static void uhci_reset_hold(Object *obj, ResetType type)
+> +static void xhci_sysbus_reset_hold(Object *obj, ResetType type)
 > +{
-> +    uhci_reset(UHCI(obj));
+> +    xhci_sysbus_reset(DEVICE(obj));
 > +}
 > +
->  static void uhci_class_init(ObjectClass *klass, const void *data)
+>  static void xhci_sysbus_class_init(ObjectClass *klass, const void *data)
 >  {
 >      DeviceClass *dc =3D DEVICE_CLASS(klass);
->      PCIDeviceClass *k =3D PCI_DEVICE_CLASS(klass);
 > +    ResettableClass *rc =3D RESETTABLE_CLASS(klass);
 > =20
->      k->class_id  =3D PCI_CLASS_SERIAL_USB;
->      dc->vmsd =3D &vmstate_uhci;
-> -    device_class_set_legacy_reset(dc, uhci_reset);
-> +    rc->phases.hold =3D uhci_reset_hold;
->      set_bit(DEVICE_CATEGORY_USB, dc->categories);
->  }
-> =20
+> -    device_class_set_legacy_reset(dc, xhci_sysbus_reset);
+> +    rc->phases.hold =3D xhci_sysbus_reset_hold;
+>      dc->realize =3D xhci_sysbus_realize;
+>      dc->vmsd =3D &vmstate_xhci_sysbus;
+>      device_class_set_props(dc, xhci_sysbus_props);
 
 
 

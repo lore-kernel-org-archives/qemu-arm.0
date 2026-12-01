@@ -1,95 +1,121 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FAC5606A325
-	for <qemu-arm@archiver.kernel.org>; Tue,  1 Dec 2026 11:27:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C1C9606A327
+	for <qemu-arm@archiver.kernel.org>; Tue,  1 Dec 2026 11:30:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pi0eS6ky
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Yg08dcaa
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xYM1B-0003U0-0c; Tue, 01 Dec 2026 06:27:29 -0500
+	id 1xYM3n-0004Tj-Gj; Tue, 01 Dec 2026 06:30:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <shentey@gmail.com>) id 1xYM19-0003T6-EZ
- for qemu-arm@nongnu.org; Tue, 01 Dec 2026 06:27:27 -0500
-Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xYM3m-0004Sg-P1
+ for qemu-arm@nongnu.org; Tue, 01 Dec 2026 06:30:10 -0500
+Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <shentey@gmail.com>) id 1xYM17-0008RN-E6
- for qemu-arm@nongnu.org; Tue, 01 Dec 2026 06:27:27 -0500
-Received: by mail-wm1-x32b.google.com with SMTP id
- 5b1f17b1804b1-4bb61185057so73687165e9.1
- for <qemu-arm@nongnu.org>; Tue, 01 Dec 2026 03:27:24 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xYM3l-0000LF-0t
+ for qemu-arm@nongnu.org; Tue, 01 Dec 2026 06:30:10 -0500
+Received: by mail-wm1-x336.google.com with SMTP id
+ 5b1f17b1804b1-4bb72b44a97so100982115e9.0
+ for <qemu-arm@nongnu.org>; Tue, 01 Dec 2026 03:30:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796124443; x=1796729243; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:message-id
- :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+ d=linaro.org; s=google; t=1796124607; x=1796729407; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=RTmOS99C7Pea2BnbxA5pPiXI313VKCgzNtrn5fcUbfE=;
- b=pi0eS6kygTx60zmn+3/3M20Kui/C8tBPyIshx8ElrGixOHUqsOLnokjLk50oKTiHN9
- MyRVKPRK3jhNIrmrAsoS3y/L3+klHMWBDZI6ZY7tRsl3MwPOufsLkOO103NJ7G9drJrL
- kbbmxCknmlw9rYeriFe2YWDdYCCKJ+IEhWTChyRNZsKFIaeJLciUICpHGsAVhtvD/PKq
- OmE/t1gdsIQj9rvoXErx4oXhu3pqbIf8lfRa2s+9/U5ggDGV6G5F8dh3llyyqHMZF6CH
- +127xTeu1mul2k40NSQR4mtkKqBSukNOTFw6ax1hP4UdSrd8skU+9PezifbAhDKG2cW8
- ptVA==
+ bh=bYl/Qv0npCXI1B7ezVkIEaP2SuNycC28Hntwy9cqgio=;
+ b=Yg08dcaauTSIFqnoj25+qxHcLvIWd5hi1mf9d/TlsvW+AYDtKWYCLkuiIp29fgfucg
+ Fsr70mUN8CRyw3kjPSOjOXCUy9LEQxGy/iKkZxFgkCzz5dnkcAD/Icl2XrPJVPL85xZS
+ iPqG7CTthE7l+Khu9hGTgOSJP+HrcCVfeo/9opdf50NOPzgaQGieHg+LuzxEcPATLFqo
+ IJqqmNQhCgFFSRL6OuXz2rlsEWVoiX6jPtTkhd6ooE7ZS/tbvu+b4o2QOSpeJvxplIZ+
+ ZNi884lPS3O4NuaAEgFsBCoNHOuWMWMdu7RyNQcH/xyCHdTmYMvumNKkmR09CJ6bEqVs
+ JMug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796124443; x=1796729243;
- h=content-transfer-encoding:content-type:mime-version:message-id
- :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+ d=1e100.net; s=20260707; t=1796124607; x=1796729407;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=RTmOS99C7Pea2BnbxA5pPiXI313VKCgzNtrn5fcUbfE=;
- b=YPES0flaJMw5OrpwDsA92YYuwVgXJQzRcANsJmrnXu6/gFZXoLoUXiiDEV7NuHi1RP
- T9jzHpri9o6y5okxpvTz7L/UkbCAADCkNcZaDXcEbl+ltAfzr9Hz5GKhDaaSLLSs8xNo
- yiD2m1J0M2PsZlfDh39IkhblNHoMVSVYWVWuYhUhyilKWH1mB9zVlL2Rej9t69SGwOrC
- DQZg6MG1946L1NwMho5LMcz+eZQ9AbzhsA/7nCr2+8ryiSzP+5zXpVkPy3EFoR13vyys
- YauE8UcsgLK4XF3Da722u60XyUDyNmycD0gMivUak9fJQ+VYcAUs9rDUC9psGPCASjE6
- wQ0A==
+ bh=bYl/Qv0npCXI1B7ezVkIEaP2SuNycC28Hntwy9cqgio=;
+ b=rsBB07N1hYyUNg4A1vXE7d+2d1fwtST083blnpOK0NbjVO8PPePDSTHzqDrnlPzEYU
+ Mc7ctgEUzTYCwWjFt2GFGKayvxGk8vuPezQTlQLj6KK75lVoxVjQuOUYXPh3Xjgisj+D
+ OHFdlc92FLhDe1mxMVW/qBYx3uZ1lvniFcy5g98rJAR3zkVHDkMrlxwpAFZOpJ5igSLc
+ 4fO0mIC0NaW4r73z1+iL+OvQeev+XPoPsIe1f//JFlFKmAzZ2YSJalybluQvTmc43Am1
+ dySZvDTzhZFu9p23jwTbV0wZyzz09z2l1UKz7WKF0Im68IMUtoeH7A8F2MYGyDLwkbXs
+ 43eg==
 X-Forwarded-Encrypted: i=1;
- AL+hErHktaVGg1qo+yBfQ/8VgiGoryR9Nx52jhbj9whyeOHCmOxPZjAQEGh4NP50NwbK3VGqtx2LGCALcQ==@nongnu.org
-X-Gm-Message-State: APuU4Z/Za7ITql7vxuDArzs+v8cHjReypOXT37ufl9j51jdtBgs4rIO7
- DhTVi0wICqEL91wcNrcOhxZ6BtpBOFHvarHQaES/f6Lqx30u9nE8C8ON
-X-Gm-Gg: AZFdTZePMHa9HG3NROSQI/7xdNXT4UsDE1DhQw9BQfin+uhYWctjSW88RifDsGtmvmx
- DKHJyJ0GLTzYdMXv2izipTOvc9Xsg644V6HA9mGGcQJhs4S/o1kdy2R+0Bu3nc0OYWjwqVFjQ96
- uUD+q3ioWWSMjIq42jtai4rssFZSSaYUafMwpJAHvXjLA5JKT+ycuWSdgsRnNSnGXNkten2gHAf
- nah2RzFh5SQXrfZTdkk1K66lQvHooiuujlX/nolHYBqpAvou/q+M6QNAJtukLC4NVemq+fQXbYD
- aCJe3yaUxqmXgkVdrjVpyVaSQGXC0ePdWOLqOf9A0yFpbmcZ0DNH8kp/GPBjLe7kgexVHTd7dbD
- 9oslIkr5EX4J6SZNvSaNvsuvWa3J64iVvpAjH/8t72TDpyx8Zxm30mygu9Djbtc6tfaXLuDA83j
- hSjgf3dPCibvLpKR+OolrgzIGC428KZ2IZBkiPotT3h0GTBC91JbbphXhVf5jKE8UPg3F/QyqeZ
- TFMS06SqaOsKGLCsSenNoWmMjAtROMueSMI9Fyhi522mgQ1ZKboC6qwdwZVawcxQqWeBVLBgK7v
- upkymyLnFAoOT28FA9tPVPmmgiMTPiPSmg==
-X-Received: by 2002:a05:600c:4f07:b0:4bb:5dbf:af06 with SMTP id
- 5b1f17b1804b1-4bb88804d58mr835418445e9.9.1796124443034; 
- Tue, 01 Dec 2026 03:27:23 -0800 (PST)
-Received: from ehlo.thunderbird.net ([62.214.191.67])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb8538b3a7sm1119022475e9.3.2026.12.01.03.27.22
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 01 Dec 2026 03:27:22 -0800 (PST)
-Date: Tue, 01 Dec 2026 11:27:08 +0000
-From: Bernhard Beschow <shentey@gmail.com>
-To: qemu-devel@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
- qemu-arm@nongnu.org
-CC: Jean-Christophe Dubois <jcd@tribudubois.net>
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_for-11=2E2=5D_hw/watchdog/wdt=5Fimx2=3A_Fix?=
- =?US-ASCII?Q?_migration_when_pretimeout-support_not_enabled?=
-In-Reply-To: <20261116114641.1799526-1-peter.maydell@linaro.org>
-References: <20261116114641.1799526-1-peter.maydell@linaro.org>
-Message-ID: <94080B33-8976-43C3-A6FA-55BF5380577F@gmail.com>
+ AL+hErHARvTtn7a3B22GTI1Wb0t2aij7KTTrSUEWDdWdMgDYwKd5/s/SLTmDgg/Fj5VmYhxX9268AlbDew==@nongnu.org
+X-Gm-Message-State: APuU4Z/oLbBP1PdBFNOR+u7WPFkpDwc9zxqdmrCYqKJdKv3N4RAcyfCP
+ PoZvJBUxEudbru0XLQrfKKmjJbeluO4SXqpoEAOg4BDSf6WVZGF8XGKTF3k7dbE4Gd0=
+X-Gm-Gg: AZFdTZcjtafGZAiarSTUbVtkDjcteDW52Wyv3kWZa2kf1P2KUsOrQgWkEFNnpZmtMvc
+ 06QGiKOiosk6aq6ztMuAupJhd/f79OUvh7WXabWEv4tE4fO+ukfBXW/Irym1lUVpO2FMqqMCGXm
+ JPv0umQCRepxbKn7yXlL0pJg1nb1ReHXWHftzAAPpJs0NrgxrLjtKFQW3ZBMHbnUtjRu0LW69Yi
+ NDpToJ/lKOBXJz07kD+a6IeVQMmTfVNpZFlVleyPLcY80X71wJF4lif41kI0A3onw1vgZUc3P5E
+ J6JmmU1igLJBsBmjEugt+iLWqsD0QhD8INeFcul2d029i+jcCqTXMAwxSXIaQE7GpoSsLz/7XXs
+ bb/u70mUYxNamrZwv1quFAPQkjtNvnRcg5mbLavz+HnVqLMlrLlHt5kfuULFeru7lB5Oh9F+erD
+ 7SEneNnjVyh5pz2gTAWrFT8rozmY2bFaQSIPY6p+AG6E7m+FybopYXD+tBtxTsT5WNkC5R3t3a+
+ fxK92yD7SKatKlCt+eOPLPwuSbNKD6dGeDLP7ThBUzTYOfJfsOzJx9dB3+ZzlrwzqXyeZ6G5l3m
+ fYpFawqao/FqEvHC8XcRoOqRrute
+X-Received: by 2002:a05:600c:c8c:b0:4b7:6942:39bd with SMTP id
+ 5b1f17b1804b1-4bb88820e06mr736906675e9.26.1796124607332; 
+ Tue, 01 Dec 2026 03:30:07 -0800 (PST)
+Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bbab390cf5sm582048355e9.7.2026.12.01.03.30.06
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 01 Dec 2026 03:30:06 -0800 (PST)
+Received: from draig.lan (localhost [IPv6:::1])
+ by draig.lan (Postfix) with ESMTP id 842EB5F915;
+ Tue, 01 Dec 2026 11:30:05 +0000 (GMT)
+From: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: qemu-devel@nongnu.org
+Cc: Aurelien Jarno <aurelien@aurel32.net>,
+ =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
+ Chinmay Rath <rathc@linux.ibm.com>, Helge Deller <deller@gmx.de>,
+ Chao Liu <chao.liu@processmission.com>, Weiwei Li <liwei1518@gmail.com>,
+ David Hildenbrand <david@kernel.org>,
+ =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
+ LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ qemu-riscv@nongnu.org, qemu-s390x@nongnu.org,
+ Brian Cain <brian.cain@oss.qualcomm.com>,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Ilya Leoshkevich <iii@linux.ibm.com>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Song Gao <17746591750@163.com>, Palmer Dabbelt <palmer@dabbelt.com>,
+ qemu-arm@nongnu.org, Stafford Horne <shorne@gmail.com>,
+ Peter Maydell <peter.maydell@linaro.org>,
+ Yoshinori Sato <yoshinori.sato@nifty.com>, qemu-ppc@nongnu.org,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Bibo Mao <maobibo@loongson.cn>, Xianglai Li <lixianglai@loongson.cn>,
+ Laurent Vivier <laurent@vivier.eu>, Jiaxun Yang <jiaxun.yang@flygoat.com>,
+ Richard Henderson <richard.henderson@linaro.org>,
+ Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
+ Nicholas Piggin <npiggin@gmail.com>, Aleksandar Rikalo <arikalo@gmail.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Glenn Miles <milesg@linux.ibm.com>
+Subject: [PATCH v2 1/6] meson: expose MESON_SOURCE_ROOT to scripts
+Date: Tue,  1 Dec 2026 11:29:59 +0000
+Message-ID: <20261201113005.394788-2-alex.bennee@linaro.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201113005.394788-1-alex.bennee@linaro.org>
+References: <20261201113005.394788-1-alex.bennee@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::32b;
- envelope-from=shentey@gmail.com; helo=mail-wm1-x32b.google.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::336;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x336.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -101,104 +127,36 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Am 16=2E November 2026 11:46:41 UTC schrieb Peter Maydell <peter=2Emaydell@=
-linaro=2Eorg>:
->The wdt_imx2 device has optional support for pretimeouts, which are
->present on most i=2EMX SoCs but not on i=2EMX31=2E  If the QOM property
->'pretimeout-support' is not set to true then we don't create the
->ptimer associated with that feature=2E  However, the migration vmstate
->unconditionally lists that ptimer, with the result that trying to
->save the vmstate of an i=2EMX31-based machine like "kzm" will hit an
->assertion=2E
->
->Move the migration of 'itimer' into its own subsection which we only
->send when pretimeout support is enabled=2E
->
->This bug has existed in the code for a long time, but it was hidden
->until commit d9abd0253be ("hw/watchdog/wdt_imx2: Remove redundant
->attributes)" because a bug in the VMSTATE_PTIMER() macro together
->with the fact that the vmstate_imx2_wdt version_id was 0 meant that
->we weren't trying to migrate the device's ptimers at all, and so
->we avoided the assertion (but didn't migrate correctly)=2E
->
->This is a migration compatibility break for this device, but it isn't
->used in any versioned machine types, and we've already decided to
->break compat on it this release cycle=2E
->
->Fixes: daca13d495a11 ("hw/watchdog: Implement full i=2EMX watchdog suppor=
-t")
->Resolves: https://gitlab=2Ecom/qemu-project/qemu/-/work_items/4876
->Signed-off-by: Peter Maydell <peter=2Emaydell@linaro=2Eorg>
+If we are mandating using the ./run wrapper when calling scripts we
+should also expose the source root to save scripts having to jump
+hoops to find it.
 
-Sorry for missing this patxh so far=2E The approach LGTM=2E
+Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Signed-off-by: Alex Bennée <alex.bennee@linaro.org>
+---
+ meson.build | 1 +
+ 1 file changed, 1 insertion(+)
 
-Acked-by: Bernhard Beschow <shentey@gmail=2Ecom>
->---
->Based-on: 20261106163657=2E3825938-1-peter=2Emaydell@linaro=2Eorg
->("Fix 'version' arg of VMSTATE_PTIMER")
-> -- the patch in that which sets minimum_version_id to 1 in
->    the wdt_imx2 vmstate would otherwise be a conflict
->---
-> hw/watchdog/wdt_imx2=2Ec | 28 +++++++++++++++++++++++++---
-> 1 file changed, 25 insertions(+), 3 deletions(-)
->
->diff --git a/hw/watchdog/wdt_imx2=2Ec b/hw/watchdog/wdt_imx2=2Ec
->index abb8edfae25=2E=2Eb4196de7021 100644
->--- a/hw/watchdog/wdt_imx2=2Ec
->+++ b/hw/watchdog/wdt_imx2=2Ec
->@@ -221,13 +221,31 @@ static const MemoryRegionOps imx2_wdt_ops =3D {
->     },
-> };
->=20
->-static const VMStateDescription vmstate_imx2_wdt =3D {
->-    =2Ename =3D "imx2=2Ewdt",
->+static bool pretimeout_state_needed(void *opaque)
->+{
->+    /* The itimer is only present if pretimeout-support is enabled */
->+    IMX2WdtState *s =3D opaque;
->+
->+    return s->pretimeout_support;
->+}
->+
->+static const VMStateDescription vmstate_imx2_wdt_pretimeout =3D {
->+    =2Ename =3D "imx2=2Ewdt/pretimeout",
->     =2Eversion_id =3D 1,
->     =2Eminimum_version_id =3D 1,
->+    =2Eneeded =3D pretimeout_state_needed,
->+    =2Efields =3D (const VMStateField[]) {
->+        VMSTATE_PTIMER(itimer, IMX2WdtState),
->+        VMSTATE_END_OF_LIST()
->+    }
->+};
->+
->+static const VMStateDescription vmstate_imx2_wdt =3D {
->+    =2Ename =3D "imx2=2Ewdt",
->+    =2Eversion_id =3D 2,
->+    =2Eminimum_version_id =3D 2,
->     =2Efields =3D (const VMStateField[]) {
->         VMSTATE_PTIMER(timer, IMX2WdtState),
->-        VMSTATE_PTIMER(itimer, IMX2WdtState),
->         VMSTATE_BOOL(wicr_locked, IMX2WdtState),
->         VMSTATE_BOOL(wcr_locked, IMX2WdtState),
->         VMSTATE_UINT16(wcr, IMX2WdtState),
->@@ -236,6 +254,10 @@ static const VMStateDescription vmstate_imx2_wdt =3D=
- {
->         VMSTATE_UINT16(wmcr, IMX2WdtState),
->         VMSTATE_UINT16(wicr, IMX2WdtState),
->         VMSTATE_END_OF_LIST()
->+    },
->+    =2Esubsections =3D (const VMStateDescription * const []) {
->+        &vmstate_imx2_wdt_pretimeout,
->+        NULL
->     }
-> };
->=20
+diff --git a/meson.build b/meson.build
+index f8dd3926dd8..a74e82222c9 100644
+--- a/meson.build
++++ b/meson.build
+@@ -3501,6 +3501,7 @@ config_host_h = configure_file(output: 'config-host.h', configuration: config_ho
+ genh += config_host_h
+ 
+ devenv = environment()
++devenv.set('MESON_SOURCE_ROOT', meson.project_source_root())
+ devenv.set('MESON_BUILD_ROOT', meson.project_build_root())
+ devenv.set('VIRTUAL_ENV', meson.project_build_root() / 'pyvenv')
+ devenv.prepend('PATH', meson.project_build_root() / 'pyvenv'/ 'bin')
+-- 
+2.47.3
+
 

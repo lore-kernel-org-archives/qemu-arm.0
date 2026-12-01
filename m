@@ -1,155 +1,68 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A6F1606A31A
-	for <qemu-arm@archiver.kernel.org>; Tue,  1 Dec 2026 09:05:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 339A6606A31A
+	for <qemu-arm@archiver.kernel.org>; Tue,  1 Dec 2026 10:14:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ewV/ODXV
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=5WF5vgdm
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xYJn2-0006iw-OU; Tue, 01 Dec 2026 04:04:44 -0500
+	id 1xYKpm-0001NE-Lh; Tue, 01 Dec 2026 05:11:39 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xYJn1-0006iG-9Y
- for qemu-arm@nongnu.org; Tue, 01 Dec 2026 04:04:43 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xYKpk-0001Lh-6t; Tue, 01 Dec 2026 05:11:36 -0500
+Received: from canpmsgout02.his.huawei.com ([113.46.200.217])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xYJmz-0005e3-2f
- for qemu-arm@nongnu.org; Tue, 01 Dec 2026 04:04:43 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796115881;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
- bh=W5YK8aUKA5JHKT10nfidK/zOPytHQTrsrlOAGmFHuJw=;
- b=ewV/ODXV45scxauxothEdEMJ2BtrvhfmcEUtr7VQXUcAZRqDUrvZ5aloVxZAFVfAuhYaDa
- k5rPjqk/YXicUWqdllgovbBBav37fbmTOJthYQ5O7UGrii68GCQ7gU2Ac84s8VLLTaEx7W
- gOtYhZbyZsIFoLp+sHIgPaJIlIMuVis=
-X-MC-Rep: binary re single
-Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com
- [209.85.218.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-624-Yq7DST24NbCbA_M6TwGdWA-1; Tue, 1 Dec 2026 09:04:37 +0000
-X-MC-Unique: Yq7DST24NbCbA_M6TwGdWA-1
-X-Mimecast-MFC-AGG-ID: Yq7DST24NbCbA_M6TwGdWA_1796115876
-Received: by mail-ej1-f69.google.com with SMTP id
- a640c23a62f3a-c5095dd1514so1028447266b.0
- for <qemu-arm@nongnu.org>; Tue, 01 Dec 2026 01:04:37 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796115876; x=1796720676;
- h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=W5YK8aUKA5JHKT10nfidK/zOPytHQTrsrlOAGmFHuJw=;
- b=s8GtgvD4O5qgi5EjGQx68ErxakZvJJABHFKgd4VVGfXXLwPXmTre81CsSZS8+vCtPJ
- CGayScbzka7WKWzsMiZutlI2ua05xCHEHiC1XLejLr7heJX4+IyZuT3a4DqDAw7qxcYk
- u419EM3yUyULGV+nvUn6ME9tVR0e4zw92bK0dtoq00jPvi7a4kvjfDAbkmldX/0j84Fg
- meNFingrs3Sx9fXj8jzV+l7TlwKcIeA4/jXglESuoNJk9sUoVeSyonzvk2Gb84BG/UnD
- Ol489Tc55aVJT1EW1fbxp80s+bpXSBlfyCGtgGZK+I85BEDedlo6NtVD7Z8Dy+67ZXsL
- u+uA==
-X-Forwarded-Encrypted: i=1;
- AL+hErFCnkGFKa3lvfLr+deTF4kAWcOwzbW6xX8njfLa0NDyWNbMDvRt3Kr8mD34mgAlkC6DnL8GYtwWcQ==@nongnu.org
-X-Gm-Message-State: APuU4Z+Ha/hOF0xc0SAhxO/RS6VuEJEJPRHWh0UqNCItPlqgADcBPJvz
- 39y3e3XoHF5f+5OhxVLiPr4FAehXGxsjjGlYSvjiVC1JHh32yTi6bhaeAcMET/oidlxm7mtOp4p
- u4vpQMiR0ypRqYzETZAxmxvTjO/aMPWW5xV3H9XlIdNKjolWaEjmVtQ==
-X-Gm-Gg: AZFdTZdZcOshfbl5yZIflLndsI2Nh9BJnleAcBDWYcMJ/JJRaoUXztGd4CpQh3Xq/D6
- 64XA4nlkbXnZ2Mm5UPhptuCCU2md4Sj7Bu4zwLmI9l0T/leQzpeZP886dC8fK+A8ONblpzYHhLn
- rP3Vw4C+uIAB9ae2r8MF1rmGkD9TMZrcBp3qrZkKXsmb2qYe/cPErzDLgK1hB/uTxnatmVlonHN
- l9Xo9tKX4NEI+p6BABeDXXIOl36sTPuC8pt1ign/qzdqP6PuUFXOc9zLA+Q1orwjb9Sn1xQPl0z
- cQTLkExzEgKzN34NBGC9snpgXHbd4v3udgv2eNTJdYb7VIuuXsByI8ltvVl/s3e5gKvxVnvXeWi
- 2YcpCAIlJbv/KKJ9pmJZQQFvdURuhFuOwEYf0i7UUUpQ=
-X-Received: by 2002:a17:906:4446:b0:c51:a127:efd0 with SMTP id
- a640c23a62f3a-c51a127f3abmr1252861466b.21.1796115876451; 
- Tue, 01 Dec 2026 01:04:36 -0800 (PST)
-X-Received: by 2002:a17:906:4446:b0:c51:a127:efd0 with SMTP id
- a640c23a62f3a-c51a127f3abmr1252859366b.21.1796115876039; 
- Tue, 01 Dec 2026 01:04:36 -0800 (PST)
-Received: from [192.168.0.9] ([47.64.113.95]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6c61e53asm76474513f8f.59.2026.12.01.01.04.34
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 01 Dec 2026 01:04:35 -0800 (PST)
-Message-ID: <083eb355-d3b5-4950-af5b-157fef57d4c6@redhat.com>
-Date: Tue, 1 Dec 2026 10:04:33 +0100
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xYKpg-0004RT-NT; Tue, 01 Dec 2026 05:11:35 -0500
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+ c=relaxed/relaxed; q=dns/txt; h=From;
+ bh=Zi+aitJ2GKgYr3y0dQRBYFsj0rahvHwHAsTzO9kpsAk=;
+ b=5WF5vgdma/sHFinS2aF9AAJo7uK9aQova/Q5JW18gY4uTCA1e8+1dAQDzmgu+G1IGOx8atb0d
+ i9QHRcufdEb+i0PRr4MONgDvoKQ15bAE71BghJ9YBd/oDMMYAw0lFNx4LmPaS+lgWR8A0IzdLzF
+ wpYYMuv41KzjR21fCYBPUY8=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+ by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jdxTH1DnpzcbMh;
+ Tue,  1 Dec 2026 18:09:55 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+ by mail.maildlp.com (Postfix) with ESMTPS id B8173202E6;
+ Tue,  1 Dec 2026 18:11:11 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 1 Dec
+ 2026 18:11:11 +0800
+Message-ID: <9ff1fccc-a803-47ae-9fce-8ce6d70e0372@huawei.com>
+Date: Tue, 1 Dec 2026 18:11:10 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH for-11.2] tests/functional: skip tests using deleted
- Armbian package
-To: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Cc: Brian Cain <brian.cain@oss.qualcomm.com>, qemu-devel@nongnu.org,
- qemu-arm@nongnu.org, =?UTF-8?Q?Daniel_P=2EBerrang=C3=A9?=
- <berrange@redhat.com>, Peter Maydell <peter.maydell@linaro.org>,
- Strahinja Jankovic <strahinja.p.jankovic@gmail.com>,
- Niek Linnenbank <nieklinnenbank@gmail.com>,
- Paolo Bonzini <pbonzini@redhat.com>
-References: <20261130162700.3580719-1-brian.cain@oss.qualcomm.com>
- <47c3dbf6-22d7-48c1-aace-888d58558252@oss.qualcomm.com>
- <87tsky45s4.fsf@draig.linaro.org>
- <69b696a1-4679-4d7c-ae72-cf3ec624f48e@oss.qualcomm.com>
-From: Thomas Huth <thuth@redhat.com>
-Autocrypt: addr=thuth@redhat.com; keydata=
- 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
-In-Reply-To: <69b696a1-4679-4d7c-ae72-cf3ec624f48e@oss.qualcomm.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: cw8J-xMYAfKh4OyMHCXuDJMCRND_6uM8WHZg6RudCgw_1796115876
-X-Mimecast-Originator: redhat.com
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [PATCH 07/37] hw/arm/mpam: Add mpam-msc-mem memory-side MSC
+ subtype
+To: Jonathan Cameron <jic23@kernel.org>, Jinjie Ruan <2118537295@qq.com>
+CC: <anisinha@redhat.com>, <armbru@redhat.com>, <eblake@redhat.com>,
+ <imammedo@redhat.com>, <michael.roth@amd.com>, <mst@redhat.com>,
+ <pbonzini@redhat.com>, <peter.maydell@linaro.org>, <qemu-devel@nongnu.org>,
+ <qemu-arm@nongnu.org>
+References: <20261016094733.1898485-1-2118537295@qq.com>
+ <tencent_2A6A4523CD66C21191EC56406A7866E2B805@qq.com>
+ <20261103010508.4e123573@jic23-hlaptop>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <20261103010508.4e123573@jic23-hlaptop>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=thuth@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
+Received-SPF: pass client-ip=113.46.200.217;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout02.his.huawei.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -161,59 +74,164 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Am 30.11.26 um 18:30 schrieb Philippe Mathieu-Daudé:
-> On 30/11/26 17:56, Alex BennÃ©e wrote:
->> Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com> writes:
+
+
+在 2026/11/3 9:05, Jonathan Cameron 写道:
+> On Fri, 16 Oct 2026 17:47:01 +0800
+> Jinjie Ruan <2118537295@qq.com> wrote:
+> 
+>> From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+
+
+Hi Jonathan,
+
 >>
->>> On 11/30/2026 8:27 AM, Brian Cain wrote:
->>>> Link: https://lore.kernel.org/qemu-devel/20261123170050.4166517-4- 
->>>> berrange@redhat.com/
->>>> Signed-off-by: Brian Cain <brian.cain@oss.qualcomm.com>
->>>> ---
->>>>   tests/functional/arm/test_bpim2u.py     | 22 ++++++++++++++--------
->>>>   tests/functional/arm/test_cubieboard.py | 15 ++++++++++-----
->>>>   tests/functional/arm/test_orangepi.py   | 19 ++++++++++++-------
->>>>   tests/functional/arm/test_replay.py     | 10 +++++++---
->>>>   4 files changed, 43 insertions(+), 23 deletions(-)
-> 
-> 
->>> I cached the asset at:
->>> https://github.com/p-b-o/qemu-tests-cache/releases/download/cache/
->>> d960131bed01a8bf48882ff133a37826dfdce84138f9a82e0bea331ba795fe78.deb
->>>
->>> I'll let the tests folks see if they want to use it, or update to
->>> another location.
+>> Add the mpam-msc-mem subtype for memory-side components.  Its
+>> realize assembles the identity view of MPAMF_IDR (PARTID space,
+>> optional RIS support, HAS_ESR/HAS_EXTD_ESR, HAS_PARTID_NRW when
+>> the internal PARTID space is smaller) plus IIDR/AIDR, and
+>> advertises no partitioning features yet: the bandwidth controls
+>> come with the MBW patch.
 >>
->> We should either update the tests to use an available package or drop
->> the tests completely. It looks like Armbian is still going so it would
->> at least be worth trying their trixie images.
+>> Based on an RFC series by Jonathan Cameron.
+>>
+>> Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+>> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 > 
-> These cases are useful for my area of maintenance please do not
-> drop them, it is still cached and working for maintainers and
-> developers to run tests since some time. OK to mark it skipped
-> on gitlab or if no cache available. It isn't because nobody is
-> willing to serve the files on public places that tests has to be
-> removed. This has be discussed over the last 5 years and there is
-> no official decision taken by the community on how to handle that.
+> Just some minor comments, mostly about comments I left lying around
+> that I now don't see any purpose in keeping.
+> 
+> 
+>> ---
+>>  hw/arm/mpam.c | 68 +++++++++++++++++++++++++++++++++++++++++++++++++++
+>>  1 file changed, 68 insertions(+)
+>>
+>> diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
+>> index b1d6472..8a85c3b 100644
+>> --- a/hw/arm/mpam.c
+>> +++ b/hw/arm/mpam.c
+>> @@ -260,8 +260,15 @@ typedef struct MPAMMSCState {
+>>  
+>>  } MPAMMSCState;
+>>  
+>> +typedef struct MPAMMSCMemState {
+>> +    MPAMMSCState parent;
+>> +} MPAMMSCMemState;
+>> +
+>>  DECLARE_INSTANCE_CHECKER(MPAMMSCState, MPAM_MSC_DEVICE, TYPE_MPAM_MSC);
+>>  
+>> +DECLARE_INSTANCE_CHECKER(MPAMMSCMemState, MPAM_MSC_MEM_DEVICE,
+>> +                         TYPE_MPAM_MSC_MEM);
+>> +
+>>  static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset,
+>>                                    unsigned size)
+>>  {
+>> @@ -367,6 +374,52 @@ static void mpam_msc_realize(DeviceState *dev, Error **errp)
+>>      sysbus_init_mmio(SYS_BUS_DEVICE(dev), &s->mr);
+>>  }
+>>  
+>> +static void mpam_msc_mem_realize(DeviceState *dev, Error **errp)
+>> +{    MPAMMSCState *s = MPAM_MSC_DEVICE(dev);
+>> +    int i;
+>> +
+>> +    mpam_msc_realize(dev, errp);
+>> +
+>> +    for (i = 0; i < s->num_ris; i++) {
+>     for (int i = 0; ..
 
-IMHO tests need to be reproducible by everybody, so if the asset is not 
-available in the internet anymore, it does not make too much sense to keep 
-the test around for private use. Otherwise we also won't know when a test 
-has been completely bitrotted unless one of the few private users tell us.
+OK.
 
-So we should either update this test to use Pierrick's copy, or update to a 
-newer version of the asset on armbian.com. Could anybody propose a patch, 
-please?
+> 
+>> +        Mpamf *mpamf = &s->mpamf[i];
+>> +
+>> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, PART_ID_MAX,
+>> +                                s->num_partid - 1);
+>> +        /* No PCMG for now */
+>> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, PMG_MAX, 0);
+>> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, EXT, 1);
+> 
+> I guess if being flexible this would emulate with and without
+> EXT, but meh, not sure it adds much value.
 
-  Thanks,
-   Thomas
+It seems that this EXT bit only affects whether MPAMF_IDR is 32-bit or
+64-bit?
+
+Maybe we implement it as 64-bit but use default values for the upper 32
+bits.
+
+> 
+>> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_RIS, s->num_ris > 1);
+>> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, RIS_MAX,
+>> +                                  s->num_ris > 1 ? s->num_ris - 1 : 0);
+>> +         /* Optional - test with and without */
+> 
+> Should drop that comment, or add the ability to test with and without
+
+OK, will drop the comment.
+
+> - honestly I'm not sure which field that was even referring too as
+> kind of applies to all the HAS_ ones.
+
+
+Does it mean that error reporting on invalid parameters is not implemented?
+
+> 
+> 
+>> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_ESR, 1);
+>> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_EXTD_ESR, 1);
+>> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_PARTID_NRW,
+>> +                                s->num_int_partid < s->num_partid);
+>> +
+>> +        /* We won't implement any implementation specific stuff */
+>> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, NO_IMPL_PART, 1);
+>> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, NO_IMPL_MSMON, 1);
+>> +
+>> +        mpamf->iidr = FIELD_DP64(mpamf->iidr, MPAMF_IIDR, IMPLEMENTER,
+>> +                                 MPAM_IIDR_IMPLEMENTER);
+>> +        mpamf->iidr = FIELD_DP64(mpamf->iidr, MPAMF_IIDR, REVISION, 0);
+>> +        mpamf->iidr = FIELD_DP64(mpamf->iidr, MPAMF_IIDR, VARIANT, 0);
+>> +        /* FIXME get allocation for this emulation */
+> 
+> That still needs fixing before this can be merged. If sticking to Hisilicon
+> implementer, need to get one set aside so it is never real hardware - just
+> in case we run into problems.
+> 
+> Or... Use implementer 0 which is reserved for software use on CPUs and
+> hence I assume is fine here?  Maybe then set the product ID to 'Q' like
+> the gicv2m emulation does?
+
+I will use 0  and 'Q' here.
+
+
+Thanks,
+Jinjie
+
+> 
+> 
+>> +        mpamf->iidr = FIELD_DP64(mpamf->iidr, MPAMF_IIDR, PRODUCT_ID, 42);
+> 
+> :)  I was clearly having one of those sorts of days.
+> 
+>> +
+>> +        mpamf->aidr = FIELD_DP64(mpamf->aidr, MPAMF_AIDR, ARCH_MINOR_REV, 1);
+>> +        mpamf->aidr = FIELD_DP64(mpamf->aidr, MPAMF_AIDR, ARCH_MAJOR_REV, 1);
+>> +
+>> +        if (s->num_int_partid < s->num_partid) {
+>> +            mpamf->partid_nrw_idr = FIELD_DP32(mpamf->partid_nrw_idr,
+>> +                                               MPAMF_PARTID_NRW_IDR,
+>> +                                               INTPARTID_MAX,
+>> +                                               s->num_int_partid - 1);
+>> +        }
+>> +    }
+>> +}
+> 
 
 

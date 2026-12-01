@@ -1,102 +1,112 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ADF9606A31A
-	for <qemu-arm@archiver.kernel.org>; Tue,  1 Dec 2026 00:09:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23CB6606A31A
+	for <qemu-arm@archiver.kernel.org>; Tue,  1 Dec 2026 01:12:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=unpredictable.fr header.i=@unpredictable.fr header.a=rsa-sha256 header.s=sig1 header.b=S8Os7bG7
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FjOC6P5M
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xYBRH-00066c-R0; Mon, 30 Nov 2026 19:09:44 -0500
+	id 1xYCPw-0007pf-JS; Mon, 30 Nov 2026 20:12:24 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
- id 1xYBRE-00065f-Qq
- for qemu-arm@nongnu.org; Mon, 30 Nov 2026 19:09:40 -0500
-Received: from ci-2002j-snip6-11.eps.apple.com ([2a01:b747:3005:206::67]
- helo=outbound.ci.icloud.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
- id 1xYBRC-0007fH-E4
- for qemu-arm@nongnu.org; Mon, 30 Nov 2026 19:09:40 -0500
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
- by p00-icloudmta-asmtp-us-central-1k-60-percent-0 (Postfix) with ESMTPS id
- DA45B180051D; Tue, 01 Dec 2026 00:09:36 +0000 (UTC)
-X-ICL-RepId: 01a22eef-7d13-7ff8-8583-0d9bb23d3596
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unpredictable.fr;
- s=sig1; t=1796083777; x=1827619777;
- bh=nvtqgSd3dJGfC2qzyyY6x/yOluRUlV/dzekxth0Rc1k=;
- h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme;
- b=S8Os7bG7fg7MW+6K94h48OZaSCXQScDqe5EBE2DORCohdcyDtxx+TT+9ewFJunFNBse7wiL5pOkEehyK/rb9NtjThTRJaoufDPVTb257+CeRCfnfFJjDUWA0mEVXWOk0Kg8AU/7RYSthBTb+cC5RgkiltEEjrkXySkrgr5mzv5OT6uFXPggozcJ4ofD5ZR4qnOKuZAXD51mMEvNbpYRJcUnbxxtByVwwsgKkESN7VgHmdLdRMpcQ2kkpp/r2AhumsRsdn+MJuidj/F9T57I4JNTkF82Kiw/tui+cqD4TpdeH04t16D7AKr1fwKJXnYdq5qs7z4C4AtWeO7J/GBjg/A==
-mail-alias-created-date: 1752046281608
-Received: from smtpclient.apple (unknown [17.57.156.36])
- by p00-icloudmta-asmtp-us-central-1k-60-percent-0 (Postfix) with ESMTPSA id
- CA6241800171; Tue, 01 Dec 2026 00:09:35 +0000 (UTC)
-Content-Type: text/plain;
-	charset=utf-8
+ (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
+ id 1xYBXl-0000Pq-Uf
+ for qemu-arm@nongnu.org; Mon, 30 Nov 2026 19:16:29 -0500
+Received: from mail-ot1-x331.google.com ([2607:f8b0:4864:20::331])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
+ id 1xYBXj-0007sf-OI
+ for qemu-arm@nongnu.org; Mon, 30 Nov 2026 19:16:25 -0500
+Received: by mail-ot1-x331.google.com with SMTP id
+ 46e09a7af769-8629ef8613aso4306664a34.3
+ for <qemu-arm@nongnu.org>; Mon, 30 Nov 2026 16:16:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796084177; cv=none;
+ d=google.com; s=arc-20260327;
+ b=UeOivzFS4lc04ZbjV4UfE8LiQfB4zmZ58TM/S81mq5SFvqrvu1XnKUwDj1TJ9T3tK4
+ TMuVmPmmIWQj8Za4le0abNKvaHmPf58r8LBH7VRS5bhH5PZITvM937zkTiUBNJYSnp2I
+ 7WazCZxyA2Kwd6LeO0mc0fF3w6HTFK9pQ2nKY+1G9ytV61RhujnTYiun1/d0/UNV3mwy
+ kXBIXSXrPdgzZ07wHn5AZJc2m538SAv07TNrhAIistTgpNR11eIej09nIHE3H6GzKnDi
+ U9lVPB78je6alc4dfWZ1p38I2OYlMkWt7+VUninq4ydliz5uAbRDdKfdht1B5JoP7d9E
+ t4IA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=Sxbp6VNo1xG7dW8/PdleK8dM0OhWe6w41D7M2aELcAk=;
+ fh=+u72eMa7g9yK79yFXmkuMtSSGvFc5BqwP5DJ/OMHNLc=;
+ b=GIi817FWcDhVnCpQ7axiPc8eSzyLMD56p97o5RRu65p+7qzc9ITmre0grliXSP3m24
+ pRLuwO+ixbNGBBkq6szuyxVUBpQEuXKZXPyawV1rg8TZldhWtfXnIuHWC0t1dui8oaq+
+ TYVfbuUWpgXi3WJVqj+oL8A3AdwJ5VscP6HSdoz8pPTpmhNdt6uHrvwXYg0BiOGS/EJ8
+ JQZ6jGB1OJJskhs6XQypmY/JMrddfHyOev1E/o7ZqEPGa7KzYxEM/PmwH6afylL3Ttsb
+ wKY81Y9DsZXd2gAnsyUIxLBNUbfHq01Wiz73X+BlH0hCGZC89Jwwvso7FVtHg+Y9pGu7
+ Fngw==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796084177; x=1796688977; darn=nongnu.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=Sxbp6VNo1xG7dW8/PdleK8dM0OhWe6w41D7M2aELcAk=;
+ b=FjOC6P5MIo8l1uOlEl/gE24KQ37rXoUZu2fqoGiMMZ7ZTUiaJZPIPoFnffAoP+gAqU
+ 2ju609E9oBCKpZju+XNPo3tl1Oaf4Ecs9a3IQhfhiGlhFvyhiEFhdRVP42VbeZICgkyM
+ KQKPBjS5nfued9jbtVkLPOJ0PFr9CDRH1NcskQqC8YsUnbVzPI6UPY9QAodj+yNbKnta
+ OoD+Si0iiaasXb8Tzt0g/D1YbM2s6zd5/7lKd18qOG9MuVbM7kp9mV1TFluC9qyNPD45
+ C28SrgREH/jtPpM9W7Td41BCvqoLnLbO7RFJxAjKx/vAmZmVWeu3uFX7FPUVeOt5UBzL
+ QJ9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796084177; x=1796688977;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=Sxbp6VNo1xG7dW8/PdleK8dM0OhWe6w41D7M2aELcAk=;
+ b=S5CMIF9RbmJigvdNkBW48HGvG2brKx9RaYMWudkZc2E/nal1Q7+PgXQG5YbT1e+uT7
+ hte3n3MhVJ4eOdxfVCNU1Ti37H70a3XR/kpWybwXxtbizK3LrCZtNJLNG7xcmFSknRFD
+ 8riWeQgglB3So5hZGsSz0JDQg3Q5YbWATCKR/kvgZ2VnQ8HhXMgE94SWWpzXM+Zegfeg
+ PE9353syi4uZ0p4a50A88UK+yKvxI0HXHKj3TbmxhvI8IVlcDXwmr9cOMoqZA+tnHdZh
+ DynNANtw06h/+wCgm3H9AdkanYAG5tgMHI06RsRDGnmrsCMK6oxpMDjD51MZtjavg/6J
+ Sx8g==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHAUH4jk9G95pB8lAkC/vRddOu130c89LZqg3tDhzCm80BIyrxtXB/GdrXgxbYCOt0DZ7HxURitlg==@nongnu.org
+X-Gm-Message-State: APuU4Z9ezpHG5nft6AagNfjsnN0LS5fEMmfMu4LZNnQd/Y/R3oRboXAu
+ wU8Y65B/hthqnzIBr8LZ6+nAtRwLdixar6h7pKxr9E9e9xNXc+OoFITGbcKor+z5LsuDcnN21VX
+ H0t6PXyBnTY6VxMFKjh023waHeKALJT3yvEQihEBBlw==
+X-Gm-Gg: AZFdTZekk5un3Ueh8H3QrtT93zsj6Macej14qGFU4fDvSjf698dyuRqk9lpLqcdffQw
+ H4Y7fD1m/maVHoNIqhRfnHxAdguxgcM+RycxJVkn3WNbrkpHSi1kMdGRrrqzauig6rB+7h6DIKe
+ hbruOnvZp3DjXkX+1HGpCNCJamUc45RrCFacGLWKZxgiIgxisEJMYp97LzoD7nHSyaQYZvilgbS
+ 0hae7n+Pqxh972pOJA9q37qLxMRZ3RmJTMxnHeEyQ0HG/tWnCY3xFVCxOJomobtE3LVJF0k8NVN
+ q+WTchkQa8+JKXSgbOyh8mKM4IdKqPHlRN91OL2Ro5JT/dAnBRLN5oLWcr3qq4x1fuGPAiS+1n4
+ 3uI3dnbXSIWvCqkOZu0GFTmI8zGVnMaxcAYa9zqJuB+ycbTo292mWEV1OjJMd6bd00Uv1fpPuWs
+ AqUYL/T41GT11KGHp9aURs63D3oAauEUjE
+X-Received: by 2002:a05:6808:4f48:b0:573:6ee8:2399 with SMTP id
+ 5614622812f47-57a0a211c71mr37749494b6e.19.1796084176029; Mon, 30 Nov 2026
+ 16:16:16 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [RFC PATCH 00/11] Implementing FEAT_BTIE
-From: Mohamed Mediouni <mohamed@unpredictable.fr>
-In-Reply-To: <20261201000426.84449-1-mohamed@unpredictable.fr>
-Date: Tue, 1 Dec 2026 01:09:23 +0100
-Cc: Peter Maydell <peter.maydell@linaro.org>,
- =?utf-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Zhao Liu <zhao1.liu@intel.com>, qemu-arm@nongnu.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <58AE46BB-3EE7-4504-B66E-73E5BCE134CC@unpredictable.fr>
+MIME-Version: 1.0
 References: <20261201000426.84449-1-mohamed@unpredictable.fr>
-To: qemu-devel@nongnu.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Authority-Info-Out: v=2.4 cv=AfgkjHXG c=1 sm=1 tr=0 ts=6b0e1041
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=51JdnUhQRHFq8RItG6ly:22 a=XqUgTU364RIWfhS-Fj-h:22
- a=7CQSdrXTAAAA:8 a=GaQpPoNlAAAA:8 a=KKAkSRfTAAAA:8 a=NEAV23lmAAAA:8
- a=_xgodEac6JEBEI2uCrgA:9 a=QEXdDO2ut3YA:10 a=a-qgeE7W1pNrGK8U0ZQC:22
- a=xF5q_uoM5gZT5J3czcBi:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-ORIG-GUID: HVR5V1fNfroEi_whKvYkchDkztztL4FG
-X-Proofpoint-GUID: HVR5V1fNfroEi_whKvYkchDkztztL4FG
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAwMCBTYWx0ZWRfXzvnP6U6M72hO
- GVWcHSPSn1K7iW4R6r8kKxdCl6eXwtwEYWFCdK7tNQ3eS22nlewjAM0Rn7hvNYK40NEeq0TIY79
- N1cukIQQCSxwbMhChCLdLoCg8tdw47k=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAwMCBTYWx0ZWRfX9WDjRmcXDbFo
- 0k50gGGC7MLcX9cTQYL/p+kFqeuVAfym+rSKopeY2d1gYWIUud4VgZEEmB0xb4Oe5DrmFc9NnC/
- yJtV+dpZm7BVRLu67Un2G927KUGKDg3CQoPz7/W1uAFs/LOCHLPpv1MomMyGT7nsfFCZ8IYmGHS
- SsYuJIO81UTXfi1sZse1PnrykT6mpwCCiyQBjoBikhwhDtN+SMXZ3J+PqslrnVJti7oPjfh8z+m
- IRQEZtRYTMhSw+pMqh65cK3XEHfU+gxqhlC1VMN4eJKpAPhrJgeB2Ka0v8Gouopin5CtF/ze+x6
- ArdrY6n9Ek4wnbLc9TlH2UGM3sFX9U36BtYaKREwsJdbCbJ/NOIjP942tDnHP4=
-X-JNJ: AAAAAAABoSpoSiD3r4+dxayFMBADzU9DksXZuq/ICPXfviw1f8tTa2CCmpmktaBtSElUJy
- gXGkhqg13mfQHMXiLWP+0Uh6Jo1+Xh077RHdRJnaXX0QoKbedZzcmDYUvuVkgv7uXqxVQM
- oIKUyPBGY3L62W6y7eaT/ttuiWBYUhU/IYPqnKqd49/atp8Kf4oPee0AAqzcvrqO1u3CDb
- 0Lo3mot/BQxrK02UHaY0/N+kcVarGK4AMMV3JCR5zL7l3J9+5An5L4vFb4SiUFU3hoy4wo
- ALr3lcoDKebG8H9X7ZYqRVpir39N7CR66PKu9rkkcc2a5vWmVo3gk2eUjykxYdENgpWOFA
- t5lPtEHgJ9pe1C7YOirPa26Snrs0axJKlFvgJyUW00vVdtHV2+K/7eHoUq8g9gTO2J8SGr
- IElOiyztMj5yyyLJ4MMNBgGJL6mzXbYQtkX3opo8MyFwxZZwWjF0QcIvUrcGTzLBstwSe+
- 7nFoIvFNWkT9CJfv6WW7GI2WMGVN6NNVhbQyEwK8nADFDWjj3wvSzADdmn/fLDKVuMXsPe
- XaE67RsOtzQ0pzqKuHujbEXFOdwvxBMx94cSXUs4KAW6nffWCXUuXcg8XVdIeu8y6jmmZe
- bGnzl1HiEPfbEY0ITwg9Iwkde0NT4Wpcq/wWHIYpGtJ5Px8olPHXairWDR+MNLJ3k3iDr0
- DFDgEtz5tDf24QFiUAbqs/ejY3+yk7R4KUfgnI6RD6VYPy9AMrYSfvEFGqVCqrD5rg1wHJ
- 5b+N8dl0kMhxyNOXghTDWXGtq6ZB73FYfp0TE87+7P2lK15aYGUUhM7twxlkesS2BVOXsd
- YN5VhJW3lUXhWFOjMTLw9T+puFhZUZO/tex7o+lVNWvuhwScTCGeFDdWbdSU8FwnkTOlk7
- Z84PaJ3XkFP8IZhrbwhHYo0dzrPPppPA2KAxZXIb4CfOXtkuRen6VLsOYcqive2IZs66Gf
- 7j7sXZc7dWOJxIyd5YxVI/L6PeLHUgE58FATRo2qsPF0aa2JL5E+1QFr2KLk4M+HZCKWok
- uwdPNpoxBLRWWSp8AWiCcDXiOzdx+e3mr0CaUCfHgAqg7tSb2bfXJXYjC5xpJaGydnL7lm
- gZnNo5KA0pgHobvQeRfho0X5DRL7yjrMrvZPkQ3R4/iUtEIZ8RPzwY2KAxADOMXdysbw+C
- JHhGvI8XhwYDIjkEbQNms5/iZIC/UWNNlWfiFX6bWIY0G4tOxWZgQznwCyhqEKApYLrNoC
- ePwIadxJiR3O4Ind3NnNySYA6Gx2sKZ0xL9MplMSKAF8lrIkhxD1SLmKwJjZJg9MLvIwzo
- SjctiNwdlZsCgCAiyhpJaN+OcxvJSa4wRVMPqIeinGiujEXwJem3qKn9QVBYemdu3Hxr7I
- lt4rcwR35iIxhdpe4nkCsiPHPDcdzdG4PJZ0uQ6zbQ==
-Received-SPF: pass client-ip=2a01:b747:3005:206::67;
- envelope-from=mohamed@unpredictable.fr; helo=outbound.ci.icloud.com
+ <20261201000426.84449-12-mohamed@unpredictable.fr>
+In-Reply-To: <20261201000426.84449-12-mohamed@unpredictable.fr>
+From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+Date: Tue, 1 Dec 2026 01:16:03 +0100
+X-Gm-Features: Aa3M54pHUq0MfTgbkmNglWtYcKMz5Br7wOkFy3l0H6o0xIYEUnT6ktI5DsgnOjw
+Message-ID: <CANB4M1jBdMmihfYgw7gCGtHoXAFTM2K4WkbX6oCnuvQRW8hW6w@mail.gmail.com>
+Subject: Re: [RFC PATCH 11/11] target/arm: cpu64: add FAT architecture
+To: Mohamed Mediouni <mohamed@unpredictable.fr>
+Cc: qemu-devel@nongnu.org, Peter Maydell <peter.maydell@linaro.org>, 
+ =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>, 
+ Zhao Liu <zhao1.liu@intel.com>, qemu-arm@nongnu.org
+Content-Type: multipart/alternative; boundary="0000000000004c9fe40661876f67"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::331;
+ envelope-from=mohamed.mediouni@linaro.org; helo=mail-ot1-x331.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Mon, 30 Nov 2026 20:12:21 -0500
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -107,71 +117,185 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+--0000000000004c9fe40661876f67
+Content-Type: text/plain; charset="UTF-8"
 
-
-> On 1. Dec 2026, at 01:04, Mohamed Mediouni <mohamed@unpredictable.fr> =
+On Tue, 1 Dec 2026 at 01:04, Mohamed Mediouni <mohamed@unpredictable.fr>
 wrote:
->=20
-> FEAT_BTIE is an Arm extension part of Future Architecture =
-Technologies.
->=20
-> It has a high level overview documentation at:
-> =
-https://support.arm.com/documentation/109697/2026_09/Feature-descriptions/=
-Future-Architecture-Technologies?lang=3Den
->=20
-> And is documented more in detail in the Arm FAT system register and =
-instruction documentation,
-> together with the pseudocode in the XML provided as part of the =
-Exploration Tools.
->=20
-> FEAT_BTIE is a prerequisite for FEAT_S1POE2.
 
-Oops, to clarify this patchset applies on top of Richard Henderson=E2=80=99=
-s=20
-target/arm: Use tcg_gen_goto_jc* for aarch64 series at
-=
-https://patchew.org/QEMU/20261030194318.319310-1-richard.henderson@linaro.=
-org/
+> From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+>
+> ARMvFAT contains features that are documented in the XML of Exploration
+> Tools,
+> but are not in the Arm ARM.
+>
+> Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+> ---
+>  target/arm/internals.h |  1 +
+>  target/arm/tcg/cpu64.c | 21 +++++++++++++++++++++
+>  2 files changed, 22 insertions(+)
+>
+> diff --git a/target/arm/internals.h b/target/arm/internals.h
+> index 033d6d66da..0c770f7ecb 100644
+> --- a/target/arm/internals.h
+> +++ b/target/arm/internals.h
+> @@ -1817,6 +1817,7 @@ void aarch64_cpu_pauth_finalize(ARMCPU *cpu, Error
+> **errp);
+>  void aarch64_cpu_lpa2_finalize(ARMCPU *cpu, Error **errp);
+>  void aarch64_max_v8_tcg_initfn(Object *obj);
+>  void aarch64_max_v9_tcg_initfn(Object *obj);
+> +void aarch64_max_fat_tcg_initfn(Object *obj);
+>  void aarch64_add_pauth_properties(Object *obj);
+>  void aarch64_add_sve_properties(Object *obj);
+>  void aarch64_add_sme_properties(Object *obj);
+> diff --git a/target/arm/tcg/cpu64.c b/target/arm/tcg/cpu64.c
+> index e46cdd3167..3c23e63ed9 100644
+> --- a/target/arm/tcg/cpu64.c
+> +++ b/target/arm/tcg/cpu64.c
+> @@ -1536,6 +1536,26 @@ void aarch64_max_v9_tcg_initfn(Object *obj)
+>                          cpu_max_set_l0gptsz, NULL, NULL);
+>  }
+>
+> +/*
+> + * -cpu x-max-fat: an ARMvFAT CPU with as many features enabled as
+> + * our emulation supports.
+> + *
+> + * The FAT version may be reused for other architectures. This is
+> + * not a stable target.
+> + */
+> +void aarch64_max_fat_tcg_initfn(Object *obj)
+> +{
+> +    ARMCPU *cpu = ARM_CPU(obj);
+> +    ARMISARegisters *isar = &cpu->isar;
+> +    uint64_t t;
+> +
+> +    aarch64_max_v9_tcg_initfn(obj);
+> +
+> +    t = GET_IDREG(isar, ID_AA64PFR1);
+> +    t = FIELD_DP64(t, ID_AA64PFR1, BT, 2); /* FEAT_BTIE */
+> +    SET_IDREG(isar, ID_AA64PFR0, t);
+>
 
-Did push a tag to GitHub at =
-https://github.com/mediouni-m/qemu/tree/btie-v1
+Oops,  to read ID_AA64PFR1 here.
 
->=20
-> Mohamed Mediouni (11):
->  target/arm: ptw: implement enhanced guarded page bit
->  target/arm: cpu: handle 3-bit BTYPE
->  target/arm: translate-a64: query whether the page is an EGP
->  target/arm: translate-a64: implementing btype_destination_ok for BTIE
->  target/arm: translate-a64: determine BTI state ahead of time
->  target/arm: translate-a64: set btype on returns
->  target/arm: translate-a64: set BTYPE for b/bl
->  target/arm: translate-a64: set BTYPE on conditional branches
->  target/arm: translate-a64: set BTYPE for an always taken B.cond
->  target/arm: translate-a64: rework BTI for BR
->  target/arm: cpu64: add FAT architecture
->=20
-> include/hw/core/cpu.h            |   4 +
-> target/arm/cpu-features.h        |   5 +
-> target/arm/cpu.h                 |  12 +-
-> target/arm/internals.h           |   1 +
-> target/arm/ptw.c                 |  34 +++--
-> target/arm/tcg/cpu64.c           |  21 ++++
-> target/arm/tcg/helper-a64-defs.h |   3 +-
-> target/arm/tcg/helper-a64.c      |  41 ++----
-> target/arm/tcg/translate-a64.c   | 207 ++++++++++++++++++++++++++++---
-> target/arm/tcg/translate.h       |   2 +
-> 10 files changed, 265 insertions(+), 65 deletions(-)
->=20
-> --=20
++}
+> +
+>  static const ARMCPUInfo aarch64_cpus[] = {
+>      { .name = "cortex-a35",         .initfn = aarch64_a35_initfn },
+>      { .name = "cortex-a55",         .initfn = aarch64_a55_initfn },
+> @@ -1552,6 +1572,7 @@ static const ARMCPUInfo aarch64_cpus[] = {
+>      { .name = "neoverse-v1",        .initfn = aarch64_neoverse_v1_initfn
+> },
+>      { .name = "neoverse-n2",        .initfn = aarch64_neoverse_n2_initfn
+> },
+>      { .name = "max-v9",             .initfn = aarch64_max_v9_tcg_initfn },
+> +    { .name = "x-max-fat",             .initfn =
+> aarch64_max_fat_tcg_initfn },
+>  };
+>
+>  static void aarch64_cpu_register_types(void)
+> --
 > 2.54.0 (Apple Git-157)
->=20
+>
+>
 
+--0000000000004c9fe40661876f67
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
+mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Tue, 1 Dec 2=
+026 at 01:04, Mohamed Mediouni &lt;<a href=3D"mailto:mohamed@unpredictable.=
+fr">mohamed@unpredictable.fr</a>&gt; wrote:<br></div><blockquote class=3D"g=
+mail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204=
+,204,204);padding-left:1ex">From: Mohamed Mediouni &lt;<a href=3D"mailto:mo=
+hamed.mediouni@linaro.org" target=3D"_blank">mohamed.mediouni@linaro.org</a=
+>&gt;<br>
+<br>
+ARMvFAT contains features that are documented in the XML of Exploration Too=
+ls,<br>
+but are not in the Arm ARM.<br>
+<br>
+Signed-off-by: Mohamed Mediouni &lt;<a href=3D"mailto:mohamed.mediouni@lina=
+ro.org" target=3D"_blank">mohamed.mediouni@linaro.org</a>&gt;<br>
+---<br>
+=C2=A0target/arm/internals.h |=C2=A0 1 +<br>
+=C2=A0target/arm/tcg/cpu64.c | 21 +++++++++++++++++++++<br>
+=C2=A02 files changed, 22 insertions(+)<br>
+<br>
+diff --git a/target/arm/internals.h b/target/arm/internals.h<br>
+index 033d6d66da..0c770f7ecb 100644<br>
+--- a/target/arm/internals.h<br>
++++ b/target/arm/internals.h<br>
+@@ -1817,6 +1817,7 @@ void aarch64_cpu_pauth_finalize(ARMCPU *cpu, Error **=
+errp);<br>
+=C2=A0void aarch64_cpu_lpa2_finalize(ARMCPU *cpu, Error **errp);<br>
+=C2=A0void aarch64_max_v8_tcg_initfn(Object *obj);<br>
+=C2=A0void aarch64_max_v9_tcg_initfn(Object *obj);<br>
++void aarch64_max_fat_tcg_initfn(Object *obj);<br>
+=C2=A0void aarch64_add_pauth_properties(Object *obj);<br>
+=C2=A0void aarch64_add_sve_properties(Object *obj);<br>
+=C2=A0void aarch64_add_sme_properties(Object *obj);<br>
+diff --git a/target/arm/tcg/cpu64.c b/target/arm/tcg/cpu64.c<br>
+index e46cdd3167..3c23e63ed9 100644<br>
+--- a/target/arm/tcg/cpu64.c<br>
++++ b/target/arm/tcg/cpu64.c<br>
+@@ -1536,6 +1536,26 @@ void aarch64_max_v9_tcg_initfn(Object *obj)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0cpu_max_set_l0gptsz, NULL, NULL);<br>
+=C2=A0}<br>
+<br>
++/*<br>
++ * -cpu x-max-fat: an ARMvFAT CPU with as many features enabled as<br>
++ * our emulation supports.<br>
++ *<br>
++ * The FAT version may be reused for other architectures. This is<br>
++ * not a stable target.<br>
++ */<br>
++void aarch64_max_fat_tcg_initfn(Object *obj)<br>
++{<br>
++=C2=A0 =C2=A0 ARMCPU *cpu =3D ARM_CPU(obj);<br>
++=C2=A0 =C2=A0 ARMISARegisters *isar =3D &amp;cpu-&gt;isar;<br>
++=C2=A0 =C2=A0 uint64_t t;<br>
++<br>
++=C2=A0 =C2=A0 aarch64_max_v9_tcg_initfn(obj);<br>
++<br>
++=C2=A0 =C2=A0 t =3D GET_IDREG(isar, ID_AA64PFR1);<br>
++=C2=A0 =C2=A0 t =3D FIELD_DP64(t, ID_AA64PFR1, BT, 2); /* FEAT_BTIE */<br>
++=C2=A0 =C2=A0 SET_IDREG(isar, ID_AA64PFR0, t);<br></blockquote><div><br></=
+div><div>Oops, =C2=A0to read ID_AA64PFR1 here.</div><div><br></div><blockqu=
+ote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px=
+ solid rgb(204,204,204);padding-left:1ex">
++}<br>
++<br>
+=C2=A0static const ARMCPUInfo aarch64_cpus[] =3D {<br>
+=C2=A0 =C2=A0 =C2=A0{ .name =3D &quot;cortex-a35&quot;,=C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0.initfn =3D aarch64_a35_initfn },<br>
+=C2=A0 =C2=A0 =C2=A0{ .name =3D &quot;cortex-a55&quot;,=C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0.initfn =3D aarch64_a55_initfn },<br>
+@@ -1552,6 +1572,7 @@ static const ARMCPUInfo aarch64_cpus[] =3D {<br>
+=C2=A0 =C2=A0 =C2=A0{ .name =3D &quot;neoverse-v1&quot;,=C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 .initfn =3D aarch64_neoverse_v1_initfn },<br>
+=C2=A0 =C2=A0 =C2=A0{ .name =3D &quot;neoverse-n2&quot;,=C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 .initfn =3D aarch64_neoverse_n2_initfn },<br>
+=C2=A0 =C2=A0 =C2=A0{ .name =3D &quot;max-v9&quot;,=C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0.initfn =3D aarch64_max_v9_tcg_initfn },<br>
++=C2=A0 =C2=A0 { .name =3D &quot;x-max-fat&quot;,=C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0.initfn =3D aarch64_max_fat_tcg_initfn },<br>
+=C2=A0};<br>
+<br>
+=C2=A0static void aarch64_cpu_register_types(void)<br>
+-- <br>
+2.54.0 (Apple Git-157)<br>
+<br>
+</blockquote></div></div>
+
+--0000000000004c9fe40661876f67--
 

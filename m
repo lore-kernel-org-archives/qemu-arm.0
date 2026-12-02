@@ -1,91 +1,92 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E9F1606A322
-	for <qemu-arm@archiver.kernel.org>; Wed,  2 Dec 2026 22:19:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1DAF606A322
+	for <qemu-arm@archiver.kernel.org>; Wed,  2 Dec 2026 22:21:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=f8twNxni
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mX96JWCc
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xYsey-00041n-76; Wed, 02 Dec 2026 17:18:44 -0500
+	id 1xYsgz-0004bd-1f; Wed, 02 Dec 2026 17:20:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xYsew-00040x-88
- for qemu-arm@nongnu.org; Wed, 02 Dec 2026 17:18:42 -0500
-Received: from mail-pf1-x42c.google.com ([2607:f8b0:4864:20::42c])
+ id 1xYsgw-0004ap-P3
+ for qemu-arm@nongnu.org; Wed, 02 Dec 2026 17:20:46 -0500
+Received: from mail-pg1-x530.google.com ([2607:f8b0:4864:20::530])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xYseu-0004Nb-3L
- for qemu-arm@nongnu.org; Wed, 02 Dec 2026 17:18:41 -0500
-Received: by mail-pf1-x42c.google.com with SMTP id
- d2e1a72fcca58-8c4cc85a315so8627694b3a.0
- for <qemu-arm@nongnu.org>; Wed, 02 Dec 2026 14:18:39 -0800 (PST)
+ id 1xYsgv-00024i-8a
+ for qemu-arm@nongnu.org; Wed, 02 Dec 2026 17:20:46 -0500
+Received: by mail-pg1-x530.google.com with SMTP id
+ 41be03b00d2f7-cddac941ed1so6146874a12.2
+ for <qemu-arm@nongnu.org>; Wed, 02 Dec 2026 14:20:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796249918; x=1796854718; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796250043; x=1796854843; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
+ :references:cc:to:from:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=GBh7RraHSb+VFcuL8oEpoW5wSl4q65mPCjZG1rmWwvg=;
- b=f8twNxnixtXrXuj5qOjnQEqzCYgG1/imohj6bylFcmsDBi2cny9eouIuaiYkGOSNV0
- HBcubeXly+6Wvvu8MI74UrQwVe03Xmof85H5D2XXEWaq1+nlxj95X02/0r78ryqw5iw5
- Xk57tW7U1/8J1/6tdyZa2ULz9SeAJPL92iacLKVz4S2IaoApwPUrwOt8Olh7iMB6d8G/
- rraWG9IEJ/5pSIKJUidot35IE0yqk9A9qO9guW/VSzoj2VNJ3TgtiiDZd8wy1koCAv68
- /XihXrPJx9tMuXa2e9Op2iyBGNHfHv8Gv6WgYiuKRrJC+3gw7SkoUUeVrraDL8E9tvjk
- LVoQ==
+ bh=Kj4aIDDVVDZ1tjy/g7/bLH7aS3i055/mzxN1kfb33zA=;
+ b=mX96JWCcWPQ+bBmcuxkLGy7YFOzlqZFCPyhpsXL/aOH2TUJBEB6nZ8Iv+Y4BVUGhEn
+ QdmWWAblEVGkU8P9/Gggd3rbLfBWeD1mdvKDkhz9Tm1r2zvOLKpFp4saRXxA3m1Zb8xg
+ 15X363Ey00HQdvLepAsnRQSQTbfhH1ibwZTo6fWtfHULLDm5ey0EqRr7dkJlhpPjk8c5
+ pRr2EYBiUFtZBLwi/XLt2XXdEynoYR17UIjlqCvsoCPLv32Uu+dB5l+6bilq3QDOyhsY
+ oZLrcywC+GkN2nXK9/6Yok+QfoGi+ObyQXpByajLHfPOObXB5d4QmHkCsabu976meHdg
+ fjYQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796249918; x=1796854718;
+ d=1e100.net; s=20260707; t=1796250043; x=1796854843;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
+ :references:cc:to:from:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=GBh7RraHSb+VFcuL8oEpoW5wSl4q65mPCjZG1rmWwvg=;
- b=139oN6rQWXFk58+1394SC2Uk2QM+6/oWDdF5MnT0Gz3xySS/6+HhqJroLkP/2+8+ej
- a7z4e2/HEaYEU4durhXQhUguKKPMplhXDlzr1pckOG5YvzI5gvXWslRVf1GXfOW0fGWD
- DgKYFPh4r+Uhy00o18okWYUeE3PYicVC/crFrbssIyUlngfpOfFtLDAnO/j7VtntnhdZ
- j2OT4yZnmKK68OdN1IxSPv0P247Yty1cvHFPrK1ZsYHsoKMuarm8cFQuVZ8O09PGqASi
- Gh1JjwDURQSDf3R+RVFLW4pBcRrNuyOzVC5nWQBObbtbFftnnKjgTXyJpHJ/F0TqJBnq
- +5nw==
-X-Gm-Message-State: APuU4Z+iUP1RPBhzol5n5LY7rv1KqK8S68ozyb/tfcNluPMCHPZQEe70
- jEXQBryUlfzhQhtuGRpwkas/x9yGDFXfBi5TiUXyEpAH1ovirCclF4FFa6CuMCIw65s=
-X-Gm-Gg: AZFdTZfWbkE7xJ+IsWuGvtzbrKuQ6LDgJNTuTUMFUyXlxtEJQ+/bsyFDoI2Bs/E4u5K
- wh7x6jRAkiXTwlVQ0IIgtrycEdbDrdrKpM7p16uyAV/fk+9uiYOSfhWRMnAO8Dx7LxdI9wVnZ2O
- /7eJoYn5DN+FUPQsHb/dIUnedMMKZmKrKuzmcgflQtI5Sz4dzcu7IxO71QeovoS+Y4bKChjebzV
- 1Dpm4RajEHvym9g7tgrkN50BFQR9GkaU84TzdbysIuMC5RZ2XW7rnXOg1aDZCjaQuHK/dIRH4Ca
- hmOT7oNZVT+1znGT6i8ynltBywgd2O0y5AZwF2hIBxaAebC1duJeKB+nFgiHicD5HwC86rbYnqJ
- pslyQM9b68etFIBNM/aL8We/mBzVbHuAN66zIdS2664pT6wfhmAIwLqx7ees2shy1OoAwzRtsWk
- MwIJFiW2bedRKNmY/anu7gH6d3HjDPto3+I1iep9sO8U7q1cXGopww4GGgM5fAvq6zb/IPHwiEg
- dPTtEHgW8FJEvC7mRzRxvy3qHdObRwtybha0hTkJe3w23yWuHMt/YXNAh/d5qQSHfIDbWfTmjmV
- XUbHgcvc12HbTo/wT0PwJicbBcp8Iz5eWOv+g0pQZDaerb8Y9Zk4Ti2iepi86dEMq4q0xg==
-X-Received: by 2002:a05:6a21:6e82:b0:3e2:1656:b7c9 with SMTP id
- adf61e73a8af0-4014e949c26mr43799879637.66.1796249917700; 
- Wed, 02 Dec 2026 14:18:37 -0800 (PST)
+ bh=Kj4aIDDVVDZ1tjy/g7/bLH7aS3i055/mzxN1kfb33zA=;
+ b=YBEmVnibxiGbVQwYYNs3x77ILV5bbApQxBHkVudg+W6HbNZJn0uRU5bw++rKg1woWk
+ GPSVBVtqBgKnGtRFhfmu3KzFUb3q0W6c+3ea577/HZYYyVgCMgxWgI+/hLzZpscSb77W
+ apRXzP9wz1OWEHedbicHTWQinIYhrfuKx4S5SRi1gnO9bOvb2cGEWJ9MohRsDPxMIKLC
+ aTYuJpTe5/oC4AQyGERZ0gVbinLynb3P6RvYCudj22WYd91DNyRtKBNATqFCwGttseTr
+ uJOGgahBiflmhEwo6TYwmapEBiosyuFbXnaB0okaDV1w5ifSfmXNNkkk57zJZzc20wTG
+ +Tpw==
+X-Gm-Message-State: APuU4Z+o+jbaSYbnF9S5LcwimrARhylW5GSq5mgf7GPb5Bely2nX5dVL
+ ED796JNyjVGvG5CVi5mrKzsIC0t77tm9OPAJjW34i5DItsS1zc+HTT4eO4w0J+/1ka0=
+X-Gm-Gg: AZFdTZe3a+6Sx45NgbsSjEXT0+MskNzUOuRXiLBRAXkeeMzBfEp3DBOIIFZYaREiXco
+ R6CU8qgNdCO1ULEAQJi7fUll9S7rXmDegtKLV7tPOE8hc8UDG/BCY0tBPC2zHvRapXRWicGw881
+ JDLb46ICnvu7exkhg5ibPDC1sPZKBb4XS8WBNzVVpsxh4VyUVA788muL1GYL1th5PL07nUOPcax
+ eAP35HH84uuCKVjx+WyD0N2LpUF67I6gN/FndUf6OfqDDDO+Gcd4fVmLUJZfOrdnpY85PEWMIME
+ TVLeCfUzwinEWffoEGQIQc3xIPXa0OHpHwHglNxYhrFN71mZWrm+jPzc3L+E7LnDjVDJOq7JMhL
+ OxNGEjE6X6U43/X9WdK3PXKcCBBBaAHTg90ihksLLxubLMh87CjLka4cg4HZzsC5syMGN+h8MGV
+ El5WZ9jqHW9ifrovFZDc580uwFt4DTMrfL4UorREIJqm9KKGpqed96R/4jHvZsWX/D1OsqO6etL
+ KNRH7bb0AnFh9WyU5BB2AP6hdKr3RDcinBNPjXVcxKxLawR8cTHeKgvGkVO41PDoVK8DPm63VDq
+ hf8cKVacTRBmhtqE+zMvROM5vEgHfBfGxCUgAENHKYN6d3hg4nyi1eyuHSrwAJAxYm6dwQ==
+X-Received: by 2002:a17:90b:2ecb:b0:3b0:accf:5c66 with SMTP id
+ 98e67ed59e1d1-3b41c989fecmr37817771a91.49.1796250043109; 
+ Wed, 02 Dec 2026 14:20:43 -0800 (PST)
 Received: from [192.168.0.4] (174-21-68-150.tukw.qwest.net. [174.21.68.150])
  by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-cde6cfc80d4sm23201617a12.6.2026.12.02.14.18.37
+ 98e67ed59e1d1-3b5c7878249sm1060107a91.11.2026.12.02.14.20.42
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 02 Dec 2026 14:18:37 -0800 (PST)
-Message-ID: <748789ed-bd3b-493c-bed0-fcc97c4e872c@linaro.org>
-Date: Wed, 2 Dec 2026 14:18:35 -0800
+ Wed, 02 Dec 2026 14:20:42 -0800 (PST)
+Message-ID: <470a8ac2-3b40-4d40-aa61-51734ba56b5a@linaro.org>
+Date: Wed, 2 Dec 2026 14:20:41 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v3] linux-user: retry ignored ELF load hints for PIE
  executables
+From: Richard Henderson <richard.henderson@linaro.org>
 To: Artemii Mashanov <ralerrdirsardx@gmail.com>, qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, laurent@vivier.eu, deller@gmx.de,
  pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
  alex.bennee@linaro.org
 References: <20261130225027.115785-1-ralerrdirsardx@gmail.com>
  <20261202135444.34994-1-ralerrdirsardx@gmail.com>
-From: Richard Henderson <richard.henderson@linaro.org>
+ <748789ed-bd3b-493c-bed0-fcc97c4e872c@linaro.org>
 Content-Language: en-US
-In-Reply-To: <20261202135444.34994-1-ralerrdirsardx@gmail.com>
+In-Reply-To: <748789ed-bd3b-493c-bed0-fcc97c4e872c@linaro.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42c;
- envelope-from=richard.henderson@linaro.org; helo=mail-pf1-x42c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::530;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pg1-x530.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -104,108 +105,19 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 05:54, Artemii Mashanov wrote:
-> On x86_64 hosts that cannot map the preferred AArch64 ET_DYN base,
-> mmap() may place the main image near QEMU's host mappings, causing
-> subsequent brk growth to fail.
-> 
-> Retry with lower page-aligned hints for main ET_DYN images without
-> reserved guest address space. Add an AArch64 static PIE regression
-> for heap growth, memory access and restoration of the original break.
-> Allow individual TCG tests to select static PIE linking.
-> 
-> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4645
-> Signed-off-by: Artemii Mashanov <ralerrdirsardx@gmail.com>
-> ---
->   linux-user/elfload.c          | 24 +++++++++++++++++-------
->   tests/tcg/aarch64/brk-pie.c   | 28 ++++++++++++++++++++++++++++
->   tests/tcg/aarch64/meson.build |  1 +
->   tests/tcg/meson.build         |  8 +++++---
->   4 files changed, 51 insertions(+), 10 deletions(-)
->   create mode 100644 tests/tcg/aarch64/brk-pie.c
-> 
-> diff --git a/linux-user/elfload.c b/linux-user/elfload.c
-> index c188fa0..f45326a 100644
-> --- a/linux-user/elfload.c
-> +++ b/linux-user/elfload.c
-> @@ -934,7 +934,7 @@ static void load_elf_image(const char *image_name, const ImageSource *src,
->   {
->       g_autofree struct elf_phdr *phdr = NULL;
->       PGBRange range = { -1, 0 };
-> -    abi_ulong load_addr, load_bias, error, align;
-> +    abi_ulong load_addr, load_bias, error, align, mmap_hint;
->       size_t reserve_size, align_size;
->       int i, prot_exec;
->       Error *err = NULL;
-> @@ -1073,12 +1073,22 @@ static void load_elf_image(const char *image_name, const ImageSource *src,
->           align_size += align - 1;
->       }
->   
-> -    load_addr = target_mmap(load_addr, align_size, PROT_NONE,
-> -                            MAP_PRIVATE | MAP_ANON | MAP_NORESERVE |
-> -                            (ehdr->e_type == ET_EXEC ? MAP_FIXED_NOREPLACE : 0),
-> -                            -1, 0);
-> -    if (load_addr == -1) {
-> -        goto exit_mmap;
-> +    mmap_hint = load_addr;
-> +    for (;;) {
-> +        load_addr = target_mmap(mmap_hint, align_size, PROT_NONE,
-> +                                MAP_PRIVATE | MAP_ANON | MAP_NORESERVE |
-> +                                (ehdr->e_type == ET_EXEC
-> +                                 ? MAP_FIXED_NOREPLACE : 0),
-> +                                -1, 0);
-> +        if (load_addr == -1) {
-> +            goto exit_mmap;
-> +        }
-> +        if (ehdr->e_type != ET_DYN || pinterp_name == NULL || reserved_va ||
-> +            load_addr == mmap_hint || mmap_hint == 0) {
-> +            break;
-> +        }
-> +        target_munmap(load_addr, align_size);
-> +        mmap_hint = (mmap_hint / 2) & TARGET_PAGE_MASK;
+On 12/2/26 14:18, Richard Henderson wrote:
+> On 12/2/26 05:54, Artemii Mashanov wrote:
+>> On x86_64 hosts that cannot map the preferred AArch64 ET_DYN base,
 
-This makes no sense.
-
-There's no need for a loop.  You can choose the "correct" value straight 
-away.
-
-(1) ET_EXEC of course requires exactly load_addr.
-
-(2) ET_DYN *could* be always 0, allowing the kernel to select the 
-address, but...
-
-(3) ET_DYN *should* be load_addr if we can allow that, to support 
-prelink.  We can do so when:
-
-(3a) reserved_va has already has split the address space
-(3b) load_addr isn't "near" brk.
-
-Therefore this becomes
-
-     mmap_hint = load_addr;
-     if (ehdr->e_type == ET_DYN
-         && !reserved_va
-         && !near_brk(load_addr) {
-         mmap_hint = 0;
-     }
-     load_addr = target_mmap(load_addr, align_size, PROT_NONE,
-                             MAP_PRIVATE | MAP_ANON | MAP_NORESERVE |
-                             (ehdr->e_type == ET_EXEC ?
-                              MAP_FIXED_NOREPLACE : 0),
-                             -1, 0);
-
-Writing the near_brk() predicate is an left as an exercise for the 
-reader.  Note that we already have tests vs brk in 
-common-user/probe-guest-base.c for very similar reasons, so there's room 
-to rearrange and share code.
+Finally, please quit sending new patches as replies to old patches.
+This breaks tooling that uses lore.kernel.org.
 
 
 r~

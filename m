@@ -1,114 +1,154 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B2AF606A33A
-	for <qemu-arm@archiver.kernel.org>; Wed,  2 Dec 2026 10:50:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C003606A69E
+	for <qemu-arm@archiver.kernel.org>; Wed,  2 Dec 2026 13:35:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=Gqj0dz1z
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i6iyTREd;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=L6on9SID
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xYhuH-0008IQ-PC; Wed, 02 Dec 2026 05:49:49 -0500
+	id 1xYkUM-0005pk-2w; Wed, 02 Dec 2026 08:35:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rdondi@axiado.com>)
- id 1xYhuH-0008Hw-0o; Wed, 02 Dec 2026 05:49:49 -0500
-Received: from mail-westus2azlp170100005.outbound.protection.outlook.com
- ([2a01:111:f403:c005::5] helo=CO1PR03CU002.outbound.protection.outlook.com)
+ (Exim 4.90_1) (envelope-from <bhaskar.valaboju@oss.qualcomm.com>)
+ id 1xYjgx-0000FU-J8
+ for qemu-arm@nongnu.org; Wed, 02 Dec 2026 07:44:11 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rdondi@axiado.com>)
- id 1xYhuF-0003dU-1Q; Wed, 02 Dec 2026 05:49:48 -0500
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=q3+SiLwwnOJ19+Lq7NYoEJQmYLp1LG/5sF4kHTACPW2cczF7l6A5ETxF9wT2akoZFZE24uxgw1rTt00Nx/ICMfhLKdsa9pIePPx2yU3MjfuiMqhxvKeimGjl4VRej+lnjPk7zERk7voRDAYev0RAuriDb2xKGRqUfrvFW0YBH2tG8CjEjSJFg+xEgs43oZSyg80fqi5VeQNEmqh0pk2ensK7HYRSGHXU2vfsAg/KbVMHYIJRQMMSkFqHT1RDv6idQHhXZ3QaZK71GQXJjMj0MScbyTl/1zqHadAfbGSzMASJxHCalwJI6wiVeMgz1tCoRs/N4w1IgDzOVNcUrGYy5Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Zznl6943uIra4DxRpO5WvkDMsyCZLL4/gpGFUMgXwNY=;
- b=oKtXlxiF9frhMqDxr5gmZF+KSCiGpT+k8xSMU/tCmq0ufqitPlYTNV8PFzOmZj6hkr7FrSTLL+eTjI4cFPf251rcg9le1EQloTHi3jPCr/AZd0IqimYkN23uRwiRqUTQrzDwtEWB9mXMhKzmNNWz2L7uQ1zilcsbNAvWiVunxUgmPns7L3n2SFK1EcTYrtZm7DkwWYbOg+UkPGXixZMSRvCctVRBskR2PTpOtRla4vb+XORRrHUP9bz0q+S/PSSeAazJpjqz78BTUjbfTTegH3GblATS+ky63G5kiYMDbbm1FuEYk17Jazj6tIYQbeoULdhFwlZLfzder2ymyWo3DA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 64.62.143.114) smtp.rcpttodomain=alistair23.me smtp.mailfrom=axiado.com;
- dmarc=none action=none header.from=axiado.com; dkim=none (message not
- signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axiado.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Zznl6943uIra4DxRpO5WvkDMsyCZLL4/gpGFUMgXwNY=;
- b=Gqj0dz1z/VhvQLKjdFp+Wyw3vpug7/Cy7eLsM9df40qttB/oEXw8Ma0IgxiUzL+/NqMTAgiw5OLvbSYsHLH3OlvFM8KmsgOamT/RVR3ORGpQjgOFeb2ldZxXRAcdVb/JBAy5dekHMm7T9iAyxYk61cQPdZbw70U+Klxxce+hWFguu9p9mIDTN6guG6tBMBKbtW39V4b8uXCZ8UaewTshyLAH8RsyciH+dMRG/qwXSjPQ+w2yexYn/pGCapCnabGCBtyqtroEE1VTxuJH94b8GHyCKMx4w9CTEj7sPSgZabQo2UWg/HBgxyDc0zRwKsrAw9JgiSFjLRxvArOZ2+6aEQ==
-Received: from CH0PR03CA0428.namprd03.prod.outlook.com (2603:10b6:610:10e::23)
- by PH0PR18MB4637.namprd18.prod.outlook.com (2603:10b6:510:c4::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 10:49:41 +0000
-Received: from CH7PEPF00000019.namprd21.prod.outlook.com
- (2603:10b6:610:10e:cafe::4d) by CH0PR03CA0428.outlook.office365.com
- (2603:10b6:610:10e::23) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Wed, 2
- Dec 2026 10:49:41 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 64.62.143.114)
- smtp.mailfrom=axiado.com; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=axiado.com;
-Received-SPF: Fail (protection.outlook.com: domain of axiado.com does not
- designate 64.62.143.114 as permitted sender) receiver=protection.outlook.com; 
- client-ip=64.62.143.114; helo=smtp.corp.axiado.com;
-Received: from smtp.corp.axiado.com (64.62.143.114) by
- CH7PEPF00000019.mail.protection.outlook.com (10.167.244.168) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.639.0
- via Frontend Transport; Wed, 2 Dec 2026 10:49:41 +0000
-Received: from axiado.com (unknown [10.4.1.32])
- by smtp.corp.axiado.com (Postfix) with ESMTP id 7A6924186B58;
- Wed,  2 Dec 2026 02:49:40 -0800 (PST)
-From: Ratan Lal Dondi <rdondi@axiado.com>
-To: qemu-devel@nongnu.org,
-	qemu-arm@nongnu.org
-Cc: pbonzini@redhat.com, peter.maydell@linaro.org, kchiu@axiado.com,
- pbolisetty@axiado.com, spothuganti@axiado.com, edgar.iglesias@gmail.com,
- alistair@alistair23.me, Ratan Lal Dondi <rdondi@axiado.com>
-Subject: [PATCH 2/2] hw/arm: Wire up the Cadence I2C controller in AX3005 SoCs
-Date: Wed,  2 Dec 2026 02:49:26 -0800
-Message-Id: <20261202104926.1076860-3-rdondi@axiado.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202104926.1076860-1-rdondi@axiado.com>
-References: <20261202104926.1076860-1-rdondi@axiado.com>
+ (Exim 4.90_1) (envelope-from <bhaskar.valaboju@oss.qualcomm.com>)
+ id 1xYjgu-0003JA-Sf
+ for qemu-arm@nongnu.org; Wed, 02 Dec 2026 07:44:11 -0500
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B2CAcwq361229
+ for <qemu-arm@nongnu.org>; Wed, 2 Dec 2026 12:44:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=qcppdkim1; bh=Ycpicf9kURmpYOE9h/Xi/+
+ NmwQ6BJ5qD4ad7+zAl7Aw=; b=i6iyTREd8JoMffHLg7BemqtzMRlKf0+DOqAcXT
+ xM0cn4IZ87MdhOaNClcBHZ0lBGM3V6fqT4R77SbZIQcqXSELkxHxTns/Vj3CzWbr
+ TdiKXgIKFmgiF17dYmQqmk6DLe0FHhgBdf3Y3PdUI7Xq4VJB+R0uitAAbZE9dQ/8
+ nUu0mwQHk2ES+PriV5uHg5Hg7alY0ppk1uzUJe/aXHtLcgMdb+/koHw84Rl3E+UZ
+ LESrTmatJi5e65Y+lkE0I728av0ilD3lI7M1ClPZp5to7Oev8b24T9SW1d0CHmSM
+ 4wV0uIIkRjBDe6CqraJy8vZv9D8n9tAmKKCNX/9BW5ZLPQGg==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
+ [74.125.82.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jak3y0445-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-arm@nongnu.org>; Wed, 02 Dec 2026 12:44:06 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id
+ 5a478bee46e88-3847a8f4e77so1774573eec.1
+ for <qemu-arm@nongnu.org>; Wed, 02 Dec 2026 04:44:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1796215445; x=1796820245; darn=nongnu.org;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=Ycpicf9kURmpYOE9h/Xi/+NmwQ6BJ5qD4ad7+zAl7Aw=;
+ b=L6on9SIDetcUi93pRQjr2G4od9m9/G48tAVE64r8lwa9tQqAXDlC7EMr6bvqnc7U11
+ VU6H+aGKcqs9S4G31ivZp3mTZWD4N7cWkCElweZH4aYvWH5qLZpmgnSFrRXW0r8/KJGh
+ RPGRfZI02fwIieNIBr7jAjn+KvJmVrhJ+AZhxEUR0uPehnAE3LrXhZWsFAYPBZoa4UUo
+ qBEqQpHPz1yJLPyY/taiioDS/7fNJLj9e6iQpmTlBfNnhgo2w+A7PnCHMfoZ/waI21l9
+ SC6S0o4ip8qFEPByl3wqeh2oWEeEv0E7bpzXGI09HkJ5pXDXyfj2kuXLCR+W5NkOJhf0
+ JbYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796215445; x=1796820245;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=Ycpicf9kURmpYOE9h/Xi/+NmwQ6BJ5qD4ad7+zAl7Aw=;
+ b=JypXQOEdDAOQ8sQGHtAePd2CxR4nXREqQxuJt6UMGXFr/a2tz8DpWp7vjScVyNr50L
+ PNSpky1+kmvKOJ8NNut8TP2PDQtELXAvZ1wnl5afINdRSldLo20oELqe+1yNaEqAQGDc
+ ZgiXZhf6JQfDe785ILfqerHXdfeazuDLWmoulGfQwcdGerhbL+P1v2uxBSGBkPmq9V6D
+ Nw+RpHEQ0763l87OoXqMI6MmlOHH3LewSDcoid+2OstiYsFpfiulCB7qO+NQvFifKZZG
+ rueUL5yuZp332aLHXTQAPPq3LidfvtKq4s+lPB5VmZfp04EG+q0EuliusHHuCieJbNDE
+ 0zYQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErF4Ywnt7c3eE8QwRn5epct0eOgY2CASNg8Q6j6qlDPq/CJta0I8JZggyPFB1T9mllV8kXwQN+AaEQ==@nongnu.org
+X-Gm-Message-State: APuU4Z9OsiafqT/p28pIyrrGt4b9zT01dbXHvQ4/YuaZxj11+j1OaLlv
+ kM7p5WDJBjfh+pBlPLYYiP/c3nl+xSSTJe5RHNqezz0rJlMlPGaakwPc0Mejq8r6QDeAc192f0U
+ 6Lv4c5bVjw5i1l7PdJsYu89TZOV1VbrsVFlOdk+Va6pCvx/TusV0D/88=
+X-Gm-Gg: AZFdTZcFzj3wK8qD0XgB0GAD0rKizjWra4t6zPTQFVKRsf/mxSaytZsKQTze0R1iZNT
+ Jig3t4mNUSkiDLs3pkfaYWRPxBw/3SZm1YLtdmsKVQKG+H80YzjWo3e4VMlEDs1f7WTj7uRlJNq
+ P8UxCHTyBSfOB0eBNo1a1rf5NeSyRGHdN+wSzt9q+PefiG+53SEiPlJucUvyOI9AxIkSZq9PkKI
+ Ia9yd5D4+1l02HRR32WodEN094CkT/gT6huSmUK3RyEh4vC9EL8Hf4WPqvniernayq9Dnh8bP3O
+ CO8X7tLgd/A6z9BPrgZCvD3Iug2FQjfOw/5uUFHxIf73LlJHaLzAoVrLF2CbIO+0Qx19ZnpNswD
+ sA9mxD64tXXwEFcGOeI0colwThysPyhxzasAFTiw39lwiJmuqwuwsde3YJI+eoKxkUF3ixC026K
+ oiLs+sGeb/Fxo=
+X-Received: by 2002:a05:701b:450e:20b0:1b5:b37f:4934 with SMTP id
+ a92af1059eb24-1b5b37f4b87mr13845442c88.0.1796215444730; 
+ Wed, 02 Dec 2026 04:44:04 -0800 (PST)
+X-Received: by 2002:a05:701b:450e:20b0:1b5:b37f:4934 with SMTP id
+ a92af1059eb24-1b5b37f4b87mr13845379c88.0.1796215443807; 
+ Wed, 02 Dec 2026 04:44:03 -0800 (PST)
+Received: from bhaskar-desktop.localdomain ([106.222.234.87])
+ by smtp.gmail.com with ESMTPSA id
+ a92af1059eb24-1b556847fdasm103635675c88.13.2026.12.02.04.44.00
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 02 Dec 2026 04:44:03 -0800 (PST)
+From: Bhaskar Valaboju <bhaskar.valaboju@oss.qualcomm.com>
+Date: Wed, 02 Dec 2026 12:43:56 +0000
+Subject: [PATCH] hw/arm/virt: Add optional secure PL022 SPI controller with
+ SPI NOR flash
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH7PEPF00000019:EE_|PH0PR18MB4637:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: 7de8f71a-ab7e-4c1b-e2cf-08df5061f810
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|376014|23010399003|30052699003|1800799024|82310400026|10067099003|56012099006|261022075727099003|261021121427099003|261021123027099003|261026121527099003|261102123227099003|261009223027099003|18002099003|22082099003|6133799003;
-X-Microsoft-Antispam-Message-Info: jFev69c2SejYwBOoQpMFS3Vc8Yzi9XHw+RqtnZyQ1PaVfZmY/MloovVLgXXQRLe3KJjcBUwQ9ycPp1OK10A4N5aa3ofYahPvpnOfVfmQv9mrc3Ak40MfL1JNV+WPwJb4ryz0InLmX0i0Jojrcbs3NQCuuCYkf+vUWznMsmM1kVAoTl9KuT4n6wLcL/JH6WqFq3c4EHVmayJRZ1YVdXVYjnjlwa8JKjSxJIhARNmuNFBy6wiJaZe4qSCotJnEvnZplhjXZw16PgDXAhnjERpwN/XDPjjf48IyhAmzV0RdbnVT3CCNQLVNAvF23PSXCPDgVFPZG2nYMwxWdvs9ZdtsMUNTILRhnfJXfhVl/2EypoivhZAx4qhXPZ+y1jzb2dX32lu9JUDlTHCgIDqHqOh6eKqL7qGa0E7kzFT0gXJC1dIQsP5ZnZAbeL31wh/NV/L/IX0OnWBAvMKOKwjEbqcMWOsXw2MIzCN+PaSENcbPVNwwU8xsloUsorvbq1jjzewnyZGlYVaBFxh+2bJqgVv183tV2M+qPPa+fZH5fOYKL5nhGsq7QZeVzNGI+m+NYCAdSq2YAXzaClvNSP53w239niqd2v0l2rcqsNudvytOpDKXRjEYd2h/Cvh1acZjEFl+NtXdEPZHazpnoqQTJdyRiddunDQRlOhQDBlAzJCkcNf/q6PdO/f3hliCcSxOgYM2Xr/ObflafTefKC4xE1xofQ==
-X-Forefront-Antispam-Report: CIP:64.62.143.114; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:smtp.corp.axiado.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(376014)(23010399003)(30052699003)(1800799024)(82310400026)(10067099003)(56012099006)(261022075727099003)(261021121427099003)(261021123027099003)(261026121527099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(6133799003);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 6GB9bUZ1KeC9PznOeuyuDejLMuMzWNObbLtPNgVUsXzlUB/Iz/kgzGN49DX1OLVlaqxLZ1lXs4xFMTcC+XcQqmYCu6V4xMJQf3tMV3M5O/2Z8UIb8cscYawQx4se9/drzPPgGVqB4I63wIsZr/hGx2dhrwc8F8WQFC0jaA0RCbgM1JPtvMJcrNL1Cg3b3h11PGqgWVKr9XtMhNkov5SuNqXew0rE9gydyXaLdc+xZx8OwI7meyrMqpcz0S8FRTzo7oTbp+sI3zkIHcMARVoEb7YVv9JEmvec0voiSSTTEUCoOOzIYR4gg2SOHeeV721xE143BX1u3YP85NU6EmYXfiaZNUadUZ4GSYzsJe+UbB3ecl6McSmq+O+f9ZgReyMUheD06zxvTVM2klXGJ1P44gjpJoUgzGx0S6LTKmL0oJaYsKerEynCxqrWaP7fanUe
-X-OriginatorOrg: axiado.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 10:49:41.1566 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7de8f71a-ab7e-4c1b-e2cf-08df5061f810
-X-MS-Exchange-CrossTenant-Id: ff2db17c-4338-408e-9036-2dee8e3e17d7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=ff2db17c-4338-408e-9036-2dee8e3e17d7; Ip=[64.62.143.114];
- Helo=[smtp.corp.axiado.com]
-X-MS-Exchange-CrossTenant-AuthSource: CH7PEPF00000019.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR18MB4637
-Received-SPF: pass client-ip=2a01:111:f403:c005::5;
- envelope-from=rdondi@axiado.com;
- helo=CO1PR03CU002.outbound.protection.outlook.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-virt-secure-spi-v1-1-7c714084359a@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQBBE0atIr22IBjTxKuJinCmTzkKlWwdBv
+ HtG3RS8Rf2dDCowarKdFFFMpjGhyDPyXzd+wBKSqXyUVZGGo+jCBr8q2GZhF15v/+zrMMBRes2
+ KQbar2Ha3be1/8MuZoeP4A/2BgMZzAAAA
+X-Change-ID: 20261202-virt-secure-spi-ad89c3b7dfea
+To: qemu-devel@nongnu.org
+Cc: Sumit Garg <sumit.garg@kernel.org>,
+ Jens Wiklander <jens.wiklander@linaro.org>,
+ Peter Maydell <peter.maydell@linaro.org>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, qemu-arm@nongnu.org,
+ Bhaskar Valaboju <bhaskar.valaboju@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Proofpoint-ORIG-GUID: sBlv9nqxa31FUtHz7-hAG4sKII7pBW-Y
+X-Authority-Analysis: v=2.4 cv=NPdAaE6g c=1 sm=1 tr=0 ts=6b101296 cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=rhAvW2LpFdk2y8TNhmGq6w==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=NEAV23lmAAAA:8 a=EUspDBNiAAAA:8 a=YM1gp4wz5HpfFbPPkT0A:9 a=QEXdDO2ut3YA:10
+ a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1MCBTYWx0ZWRfXy/G85VBHmzpP
+ ZGmaYr1iO/mWWnRhXFql/NrDPg79uFE2QP6tEcVBa8NfOUAqMn/RC+qCJbxQC+Po8KKBu+6DqwA
+ 3BnAXZ8Mn43YbEU/JRxmELa+Xq3anL9YJ7pLjvEh+byjXaAxL+GSt60JEX2e6r24rIluewJJ1fd
+ Vd8LlTJgjUV/Td/lnlqComTxced1vDaS6nHZwzAiZRU72ucxpyJs67U2hOF0llCYzAFXA5l9QMe
+ l+DabKN9e/GnUYYk/SD+6CUNgtNH+nSQQwGMyI2JlCNv8sdOktHqC8qiPqW7Uel3hSoS+xaa3Qm
+ YkwDk184MJJBmmfqgrLDWWBV9XF1ZnlA+dd24CpTUuJQIDnOhaMAGIZpOpkYzprSsNYDJe8FG5f
+ IX82H8NbQrDOwV8YdpyasxNyfYeoFekTGstI3T3E6lS5iYgXe9bcR14y0KemV9mtIfT4Z1I54rr
+ dJKIhtp6zSbz3vaLsBQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1MCBTYWx0ZWRfX6U1k8DOcqvlX
+ r4+U+Moun8CkYGAT8Mbvgcwgy+zKFL2jnmWyeyYesgk/X0o+HZleOH5LQ1ds2O7qRyZASNOCeMQ
+ qYYRbEgnbityD71ublMr/nU/yBLQyiA=
+X-Proofpoint-GUID: sBlv9nqxa31FUtHz7-hAG4sKII7pBW-Y
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 impostorscore=0 priorityscore=1501 adultscore=0
+ clxscore=1011 malwarescore=0 spamscore=0 bulkscore=0 phishscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612020050
+Received-SPF: pass client-ip=205.220.180.131;
+ envelope-from=bhaskar.valaboju@oss.qualcomm.com;
+ helo=mx0b-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Wed, 02 Dec 2026 08:35:12 -0500
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -119,236 +159,316 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Instantiate Candence I2C controller and map the MMIO regions
-at the addresses used by SoC.
+Secure-World firmware on virt has no flash it can own: the secure
+flash is a CFI pflash bank holding the boot firmware. Firmware such
+as OP-TEE that keeps its data in a SPI NOR flash cannot be tested on
+virt with a real SPI controller and flash model.
 
-The interrupt lines are connected to the GIC
-in the order to the guest expects.
+Add a "secure-spi" machine property (default off) that gives the
+Secure World a PL022 SPI controller with a 32MB Winbond W25Q256 SPI NOR
+flash on chip select 0. The PL022 has no chip select output, so the
+flash CS# is driven by line 0 of a dedicated PL061 GPIO controller.
+Like the secure UART and GPIO, both devices are mapped in the secure
+address space only, and their DT nodes are marked status = "disabled"
+and secure-status = "okay". The flash contents are backed by
+"-drive if=mtd,index=0".
 
-Tested with the Linux driver on the Axiado EVK: the
-controller probes and write/read round trips work.
+secure-spi=on requires secure=on. With the default of off, the machine
+is unchanged.
 
-Signed-off-by: Ratan Lal Dondi <rdondi@axiado.com>
+Signed-off-by: Bhaskar Valaboju <bhaskar.valaboju@oss.qualcomm.com>
 ---
- hw/arm/Kconfig              |  1 +
- hw/arm/ax3005-soc.c         | 62 +++++++++++++++++++++++++++++
- include/hw/arm/ax3005-soc.h | 77 ++++++++++++++++++++++++++++++++++++-
- 3 files changed, 139 insertions(+), 1 deletion(-)
+This adds a SPI controller with a SPI NOR flash to the virt machine,
+for Secure-World firmware, so SPI NOR flash drivers can be developed
+and tested against a real controller and flash model.
 
+Tested on qemu-system-arm with OP-TEE (vexpress-qemu_virt) and
+-machine virt,secure=on,secure-spi=on, using OP-TEE's existing PL022
+and PL061 drivers and its SPI NOR secure storage, under review at
+https://github.com/OP-TEE/optee_os/pull/8318: the flash is probed
+through the PL022 with the PL061 chip select (JEDEC ID ef 40 19,
+SFDP), OP-TEE secure storage on the flash passes xtest, and the
+contents persist across reboots with
+-drive if=mtd,index=0,format=raw,file=flash.img. secure-spi=on without
+secure=on is rejected.
+---
+ docs/system/arm/virt.rst |  11 ++++
+ hw/arm/Kconfig           |   2 +
+ hw/arm/virt.c            | 140 +++++++++++++++++++++++++++++++++++++++++++++++
+ include/hw/arm/virt.h    |   3 +
+ 4 files changed, 156 insertions(+)
+
+diff --git a/docs/system/arm/virt.rst b/docs/system/arm/virt.rst
+index 5f6dd17978..1f28b37496 100644
+--- a/docs/system/arm/virt.rst
++++ b/docs/system/arm/virt.rst
+@@ -56,6 +56,8 @@ The virt board supports:
+   - A second PL061 GPIO controller, with GPIO lines for triggering
+     a system reset or system poweroff
+   - A secure flash memory
++  - An optional PL022 SPI controller with a SPI NOR flash
++    (see ``secure-spi``)
+   - 16MB of secure RAM
+ 
+ The second NonSecure UART only exists if a backend is configured
+@@ -112,6 +114,15 @@ secure
+   Set ``on``/``off`` to enable/disable emulating a guest CPU which implements the
+   Arm Security Extensions (TrustZone). The default is ``off``.
+ 
++secure-spi
++  Set ``on``/``off`` to enable/disable a Secure-World-only PL022 SPI
++  controller with a 32MB Winbond W25Q256 SPI NOR flash. The PL022 has no
++  chip select output, so a dedicated Secure-World-only PL061 GPIO
++  controller drives the flash chip select on its line 0. The flash
++  contents are backed by ``-drive if=mtd,index=0``; without it the flash
++  starts erased and its contents are lost at exit. Requires ``secure=on``.
++  The default is ``off``.
++
+ virtualization
+   Set ``on``/``off`` to enable/disable emulating a guest CPU which implements the
+   Arm Virtualization Extensions. The default is ``off``.
 diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
-index e9f796f718..9ba5a15d71 100644
+index e9f796f718..4f4bfdaf42 100644
 --- a/hw/arm/Kconfig
 +++ b/hw/arm/Kconfig
-@@ -767,6 +767,7 @@ config AXIADO_SOC
-     select AXIADO_CLK
-     select CADENCE_GPIO
-     select AXIADO_SDHCI
-+    select CADENCE_I2C
-     select UNIMP
- 
- config AXIADO_EVK
-diff --git a/hw/arm/ax3005-soc.c b/hw/arm/ax3005-soc.c
-index e555b156f4..722ded0f7c 100644
---- a/hw/arm/ax3005-soc.c
-+++ b/hw/arm/ax3005-soc.c
-@@ -40,6 +40,11 @@ static void ax3005_init(Object *obj)
-         g_autofree char *name = g_strdup_printf("gpio%d", i);
-         object_initialize_child(obj, name, &s->gpio[i], TYPE_CADENCE_GPIO);
+@@ -21,6 +21,8 @@ config ARM_VIRT
+     select PL011 # UART
+     select PL031 # RTC
+     select PL061 # GPIO
++    select PL022 # SPI
++    select SSI_M25P80
+     select GPIO_PWR
+     select PLATFORM_BUS
+     select SMBIOS
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 0b11f7e328..204726c06a 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -62,6 +62,10 @@
+ #include "hw/core/sysbus-fdt.h"
+ #include "hw/core/platform-bus.h"
+ #include "hw/core/qdev-properties.h"
++#include "hw/core/qdev-properties-system.h"
++#include "hw/ssi/ssi.h"
++#include "system/blockdev.h"
++#include "system/block-backend.h"
+ #include "hw/arm/fdt.h"
+ #include "hw/intc/arm_gic.h"
+ #include "hw/intc/arm_gicv3_common.h"
+@@ -210,6 +214,8 @@ static const MemMapEntry base_memmap[] = {
+     [VIRT_PVTIME] =             { 0x090a0000, 0x00010000 },
+     [VIRT_SECURE_GPIO] =        { 0x090b0000, 0x00001000 },
+     [VIRT_ACPI_PCIHP] =         { 0x090c0000, ACPI_PCIHP_SIZE },
++    [VIRT_SECURE_SPI] =         { 0x090d0000, 0x00001000 },
++    [VIRT_SECURE_SPI_GPIO] =    { 0x090e0000, 0x00001000 },
+     [VIRT_MMIO] =               { 0x0a000000, 0x00000200 },
+     /* ...repeating for a total of NUM_VIRTIO_TRANSPORTS, each of that size */
+     [VIRT_PLATFORM_BUS] =       { 0x0c000000, 0x02000000 },
+@@ -267,6 +273,8 @@ static const int a15irqmap[] = {
+     [VIRT_UART1] = 8,
+     [VIRT_ACPI_GED] = 9,
+     [VIRT_GWDT_WS0] = 10,
++    [VIRT_SECURE_SPI] = 11,
++    [VIRT_SECURE_SPI_GPIO] = 12,
+     [VIRT_MMIO] = 16, /* ...to 16 + NUM_VIRTIO_TRANSPORTS - 1 */
+     [VIRT_GIC_V2M] = 48, /* ...to 48 + NUM_GICV2M_SPIS - 1 */
+     [VIRT_SMMU] = 74,    /* ...to 74 + NUM_SMMU_IRQS - 1 */
+@@ -1718,6 +1726,109 @@ static void create_gpio_devices(const VirtMachineState *vms, int gpio,
      }
-+
-+    for (int i = 0; i < AX3005_NUM_I2CS; i++) {
-+        g_autofree char *name = g_strdup_printf("i2c%d", i);
-+        object_initialize_child(obj, name, &s->i2c[i], TYPE_CADENCE_I2C);
-+    }
  }
  
- static void ax3005_realize(DeviceState *dev, Error **errp)
-@@ -200,6 +205,63 @@ static void ax3005_realize(DeviceState *dev, Error **errp)
-         sysbus_connect_irq(SYS_BUS_DEVICE(&s->gpio[i]), 0,
-                            qdev_get_gpio_in(gic_dev, gpio_table[i].irq));
++/* Line of the secure SPI PL061 that drives the flash CS# */
++#define SECURE_SPI_GPIO_CS 0
++
++/*
++ * Secure-World-only PL022 SPI controller with a SPI NOR flash, for
++ * firmware such as OP-TEE that keeps its data in flash. The PL022 has
++ * no chip select output, so the flash CS# is driven by a dedicated PL061
++ * GPIO controller. The flash contents come from "-drive if=mtd,index=0".
++ */
++static void create_secure_spi(const VirtMachineState *vms, MemoryRegion *mem)
++{
++    hwaddr base = vms->memmap[VIRT_SECURE_SPI].base;
++    hwaddr size = vms->memmap[VIRT_SECURE_SPI].size;
++    hwaddr gpio_base = vms->memmap[VIRT_SECURE_SPI_GPIO].base;
++    hwaddr gpio_size = vms->memmap[VIRT_SECURE_SPI_GPIO].size;
++    int irq = vms->irqmap[VIRT_SECURE_SPI];
++    int gpio_irq = vms->irqmap[VIRT_SECURE_SPI_GPIO];
++    const char gpio_compat[] = "arm,pl061\0arm,primecell";
++    const char spi_compat[] = "arm,pl022\0arm,primecell";
++    const char spi_clocknames[] = "sspclk\0apb_pclk";
++    MachineState *ms = MACHINE(vms);
++    DeviceState *pl022, *pl061, *flash;
++    DriveInfo *dinfo;
++    SysBusDevice *s;
++    SSIBus *bus;
++    uint32_t gpio_phandle;
++    char *gpio_node, *spi_node, *flash_node;
++
++    pl061 = qdev_new("pl061");
++    /* Keep CS# deasserted until the guest drives it */
++    qdev_prop_set_uint8(pl061, "pullups", BIT(SECURE_SPI_GPIO_CS));
++    qdev_prop_set_uint8(pl061, "pulldowns", 0xff & ~BIT(SECURE_SPI_GPIO_CS));
++    s = SYS_BUS_DEVICE(pl061);
++    sysbus_realize_and_unref(s, &error_fatal);
++    memory_region_add_subregion(mem, gpio_base, sysbus_mmio_get_region(s, 0));
++    sysbus_connect_irq(s, 0, qdev_get_gpio_in(vms->gic, gpio_irq));
++
++    pl022 = qdev_new("pl022");
++    s = SYS_BUS_DEVICE(pl022);
++    sysbus_realize_and_unref(s, &error_fatal);
++    memory_region_add_subregion(mem, base, sysbus_mmio_get_region(s, 0));
++    sysbus_connect_irq(s, 0, qdev_get_gpio_in(vms->gic, irq));
++    bus = (SSIBus *)qdev_get_child_bus(pl022, "ssi");
++
++    flash = qdev_new("w25q256");
++    dinfo = drive_get(IF_MTD, 0, 0);
++    if (dinfo) {
++        qdev_prop_set_drive_err(flash, "drive", blk_by_legacy_dinfo(dinfo),
++                                &error_fatal);
++    }
++    ssi_realize_and_unref(flash, bus, &error_fatal);
++    qdev_connect_gpio_out(pl061, SECURE_SPI_GPIO_CS,
++                          qdev_get_gpio_in_named(flash, SSI_GPIO_CS, 0));
++
++    gpio_phandle = qemu_fdt_alloc_phandle(ms->fdt);
++    gpio_node = g_strdup_printf("/pl061@%" PRIx64, gpio_base);
++    qemu_fdt_add_subnode(ms->fdt, gpio_node);
++    qemu_fdt_setprop_sized_cells(ms->fdt, gpio_node, "reg",
++                                 2, gpio_base, 2, gpio_size);
++    qemu_fdt_setprop(ms->fdt, gpio_node, "compatible",
++                     gpio_compat, sizeof(gpio_compat));
++    qemu_fdt_setprop_cell(ms->fdt, gpio_node, "#gpio-cells", 2);
++    qemu_fdt_setprop(ms->fdt, gpio_node, "gpio-controller", NULL, 0);
++    qemu_fdt_setprop_cells(ms->fdt, gpio_node, "interrupts",
++                           gic_fdt_irq_type_spi(vms), gpio_irq,
++                           GIC_FDT_IRQ_FLAGS_LEVEL_HI);
++    qemu_fdt_setprop_cell(ms->fdt, gpio_node, "clocks", vms->clock_phandle);
++    qemu_fdt_setprop_string(ms->fdt, gpio_node, "clock-names", "apb_pclk");
++    qemu_fdt_setprop_cell(ms->fdt, gpio_node, "phandle", gpio_phandle);
++    qemu_fdt_setprop_string(ms->fdt, gpio_node, "status", "disabled");
++    qemu_fdt_setprop_string(ms->fdt, gpio_node, "secure-status", "okay");
++
++    spi_node = g_strdup_printf("/spi@%" PRIx64, base);
++    qemu_fdt_add_subnode(ms->fdt, spi_node);
++    qemu_fdt_setprop_sized_cells(ms->fdt, spi_node, "reg", 2, base, 2, size);
++    qemu_fdt_setprop(ms->fdt, spi_node, "compatible",
++                     spi_compat, sizeof(spi_compat));
++    qemu_fdt_setprop_cells(ms->fdt, spi_node, "interrupts",
++                           gic_fdt_irq_type_spi(vms), irq,
++                           GIC_FDT_IRQ_FLAGS_LEVEL_HI);
++    qemu_fdt_setprop_cells(ms->fdt, spi_node, "clocks",
++                           vms->clock_phandle, vms->clock_phandle);
++    qemu_fdt_setprop(ms->fdt, spi_node, "clock-names",
++                     spi_clocknames, sizeof(spi_clocknames));
++    qemu_fdt_setprop_cell(ms->fdt, spi_node, "#address-cells", 1);
++    qemu_fdt_setprop_cell(ms->fdt, spi_node, "#size-cells", 0);
++    /* CS# is active low */
++    qemu_fdt_setprop_cells(ms->fdt, spi_node, "cs-gpios",
++                           gpio_phandle, SECURE_SPI_GPIO_CS, 1);
++    qemu_fdt_setprop_string(ms->fdt, spi_node, "status", "disabled");
++    qemu_fdt_setprop_string(ms->fdt, spi_node, "secure-status", "okay");
++
++    flash_node = g_strdup_printf("%s/flash@0", spi_node);
++    qemu_fdt_add_subnode(ms->fdt, flash_node);
++    qemu_fdt_setprop_string(ms->fdt, flash_node, "compatible", "jedec,spi-nor");
++    qemu_fdt_setprop_cell(ms->fdt, flash_node, "reg", 0);
++    qemu_fdt_setprop_cell(ms->fdt, flash_node, "spi-max-frequency", 12000000);
++
++    g_free(flash_node);
++    g_free(spi_node);
++    g_free(gpio_node);
++}
++
+ static void create_virtio_devices(const VirtMachineState *vms)
+ {
+     int i;
+@@ -3235,6 +3346,14 @@ static void machvirt_init(MachineState *machine)
+         create_gpio_devices(vms, VIRT_SECURE_GPIO, secure_sysmem);
      }
-+
-+       /* I2Cs */
-+    const struct {
-+        int id;
-+        hwaddr addr;
-+        unsigned int irq;
-+    } i2c_table[] = {
-+        { 0, AX3005_I2C0_BASE, AX3005_I2C0_IRQ },
-+        { 1, AX3005_I2C1_BASE, AX3005_I2C1_IRQ },
-+        { 2, AX3005_I2C2_BASE, AX3005_I2C2_IRQ },
-+        { 3, AX3005_I2C3_BASE, AX3005_I2C3_IRQ },
-+        { 4, AX3005_I2C4_BASE, AX3005_I2C4_IRQ },
-+        { 5, AX3005_I2C5_BASE, AX3005_I2C5_IRQ },
-+        { 6, AX3005_I2C6_BASE, AX3005_I2C6_IRQ },
-+        { 7, AX3005_I2C7_BASE, AX3005_I2C7_IRQ },
-+        { 8, AX3005_I2C8_BASE, AX3005_I2C8_IRQ },
-+        { 9, AX3005_I2C9_BASE, AX3005_I2C9_IRQ },
-+        { 10, AX3005_I2C10_BASE, AX3005_I2C10_IRQ },
-+        { 11, AX3005_I2C11_BASE, AX3005_I2C11_IRQ },
-+        { 14, AX3005_I2C14_BASE, AX3005_I2C14_IRQ },
-+        { 15, AX3005_I2C15_BASE, AX3005_I2C15_IRQ },
-+        { 16, AX3005_I2C16_BASE, AX3005_I2C16_IRQ },
-+        { 17, AX3005_I2C17_BASE, AX3005_I2C17_IRQ },
-+        { 18, AX3005_I2C18_BASE, AX3005_I2C18_IRQ },
-+        { 19, AX3005_I2C19_BASE, AX3005_I2C19_IRQ },
-+        { 20, AX3005_I2C20_BASE, AX3005_I2C20_IRQ },
-+        { 21, AX3005_I2C21_BASE, AX3005_I2C21_IRQ },
-+        { 22, AX3005_I2C22_BASE, AX3005_I2C22_IRQ },
-+        { 23, AX3005_I2C23_BASE, AX3005_I2C23_IRQ },
-+        { 24, AX3005_I2C24_BASE, AX3005_I2C24_IRQ },
-+        { 25, AX3005_I2C25_BASE, AX3005_I2C25_IRQ },
-+        { 26, AX3005_I2C26_BASE, AX3005_I2C26_IRQ },
-+        { 27, AX3005_I2C27_BASE, AX3005_I2C27_IRQ },
-+        { 28, AX3005_I2C28_BASE, AX3005_I2C28_IRQ },
-+        { 29, AX3005_I2C29_BASE, AX3005_I2C29_IRQ },
-+        { 30, AX3005_I2C30_BASE, AX3005_I2C30_IRQ },
-+        { 31, AX3005_I2C31_BASE, AX3005_I2C31_IRQ },
-+        { 32, AX3005_I2C32_BASE, AX3005_I2C32_IRQ },
-+        { 33, AX3005_I2C33_BASE, AX3005_I2C33_IRQ },
-+        { 34, AX3005_I2C34_BASE, AX3005_I2C34_IRQ },
-+        { 35, AX3005_I2C35_BASE, AX3005_I2C35_IRQ },
-+        { 36, AX3005_I2C36_BASE, AX3005_I2C36_IRQ },
-+
-+    };
-+
-+    for (int i = 0; i < AX3005_NUM_I2CS; i++) {
-+         qdev_prop_set_uint8(DEVICE(&s->i2c[i]),
-+                                "device-id", i2c_table[i].id);
-+        if (!sysbus_realize(SYS_BUS_DEVICE(&s->i2c[i]), errp)) {
-+            return;
+ 
++    if (vms->secure_spi) {
++        if (!vms->secure) {
++            error_report("mach-virt: secure-spi=on requires secure=on");
++            exit(1);
 +        }
-+
-+        sysbus_mmio_map(SYS_BUS_DEVICE(&s->i2c[i]), 0, i2c_table[i].addr);
-+        sysbus_connect_irq(SYS_BUS_DEVICE(&s->i2c[i]), 0,
-+                           qdev_get_gpio_in(gic_dev, i2c_table[i].irq));
++        create_secure_spi(vms, secure_sysmem);
 +    }
 +
+      /* connect powerdown request */
+      vms->powerdown_notifier.notify = virt_powerdown_req;
+      qemu_register_powerdown_notifier(&vms->powerdown_notifier);
+@@ -3289,6 +3408,20 @@ static void virt_set_secure(Object *obj, bool value, Error **errp)
+     vms->secure = value;
  }
  
- static void ax3005_class_init(ObjectClass *oc, const void *data)
-diff --git a/include/hw/arm/ax3005-soc.h b/include/hw/arm/ax3005-soc.h
-index e9faa80dbd..a798fbd425 100644
---- a/include/hw/arm/ax3005-soc.h
-+++ b/include/hw/arm/ax3005-soc.h
-@@ -14,6 +14,7 @@
- #include "hw/char/cadence_uart.h"
- #include "hw/gpio/cadence_gpio.h"
- #include "hw/sd/axiado_sdhci.h"
-+#include "hw/i2c/cadence_i2c.h"
- #include "hw/core/sysbus.h"
- #include "qemu/units.h"
- 
-@@ -52,11 +53,48 @@ OBJECT_DECLARE_TYPE(Ax3005SoCState, Ax3005SoCClass, AX3005_SOC)
- 
- #define AX3005_TIMER_CTRL       0x48016000
- 
-+#define AX3005_I2C0_BASE        0x33000400
-+#define AX3005_I2C1_BASE        0x33000800
-+#define AX3005_I2C2_BASE        0x33080400
-+#define AX3005_I2C3_BASE        0x33080800
-+#define AX3005_I2C4_BASE        0x33100400
-+#define AX3005_I2C5_BASE        0x33100800
-+#define AX3005_I2C6_BASE        0x33180400
-+#define AX3005_I2C7_BASE        0x33180800
-+#define AX3005_I2C8_BASE        0x33200400
-+#define AX3005_I2C9_BASE        0x33200800
-+#define AX3005_I2C10_BASE       0x33280400
-+#define AX3005_I2C11_BASE       0x33280800
-+#define AX3005_I2C14_BASE       0x33380400
-+#define AX3005_I2C15_BASE       0x33380800
-+#define AX3005_I2C16_BASE       0x33120400
-+#define AX3005_I2C17_BASE       0x33021400
-+#define AX3005_I2C18_BASE       0x33021800
-+#define AX3005_I2C19_BASE       0x330c0400
-+#define AX3005_I2C20_BASE       0x330c0800
-+#define AX3005_I2C21_BASE       0x330c0c00
-+#define AX3005_I2C22_BASE       0x331a0800
-+#define AX3005_I2C23_BASE       0x33302800
-+#define AX3005_I2C24_BASE       0x33302c00
-+#define AX3005_I2C25_BASE       0x33303000
-+#define AX3005_I2C26_BASE       0x33382000
-+#define AX3005_I2C27_BASE       0x33382400
-+#define AX3005_I2C28_BASE       0x33382800
-+#define AX3005_I2C29_BASE       0x33382c00
-+#define AX3005_I2C30_BASE       0x33383000
-+#define AX3005_I2C31_BASE       0x33383400
-+#define AX3005_I2C32_BASE       0x33383800
-+#define AX3005_I2C33_BASE       0x33282400
-+#define AX3005_I2C34_BASE       0x33282800
-+#define AX3005_I2C35_BASE       0x33282c00
-+#define AX3005_I2C36_BASE       0x33283000
++static bool virt_get_secure_spi(Object *obj, Error **errp)
++{
++    VirtMachineState *vms = VIRT_MACHINE(obj);
 +
- enum Ax3005Configuration {
-     AX3005_NUM_CPUS     = 4,
--    AX3005_NUM_IRQS     = 224,
-+    AX3005_NUM_IRQS     = 256,
-     AX3005_NUM_UARTS    = 9,
-     AX3005_NUM_GPIOS    = 8,
-+    AX3005_NUM_I2CS     = 35,
- };
- 
- struct Ax3005SoCState {
-@@ -68,6 +106,7 @@ struct Ax3005SoCState {
-     CadenceUARTState    uart[AX3005_NUM_UARTS];
-     CadenceGPIOState    gpio[AX3005_NUM_GPIOS];
-     AxiadoSDHCIState    sdhci0;
-+    CadenceI2CState     i2c[AX3005_NUM_I2CS];
- };
- 
- struct Ax3005SoCClass {
-@@ -97,6 +136,42 @@ enum Ax3005Irqs {
-     AX3005_GPIO5_IRQ    = 188,
-     AX3005_GPIO6_IRQ    = 189,
-     AX3005_GPIO7_IRQ    = 190,
++    return vms->secure_spi;
++}
 +
-+    AX3005_I2C0_IRQ     = 76,
-+    AX3005_I2C1_IRQ     = 77,
-+    AX3005_I2C2_IRQ     = 78,
-+    AX3005_I2C3_IRQ     = 79,
-+    AX3005_I2C4_IRQ     = 80,
-+    AX3005_I2C5_IRQ     = 81,
-+    AX3005_I2C6_IRQ     = 82,
-+    AX3005_I2C7_IRQ     = 83,
-+    AX3005_I2C8_IRQ     = 84,
-+    AX3005_I2C9_IRQ     = 85,
-+    AX3005_I2C10_IRQ    = 86,
-+    AX3005_I2C11_IRQ    = 87,
-+    AX3005_I2C14_IRQ    = 90,
-+    AX3005_I2C15_IRQ    = 91,
-+    AX3005_I2C16_IRQ    = 92,
-+    AX3005_I2C17_IRQ    = 213,
-+    AX3005_I2C18_IRQ    = 214,
-+    AX3005_I2C19_IRQ    = 215,
-+    AX3005_I2C20_IRQ    = 216,
-+    AX3005_I2C21_IRQ    = 217,
-+    AX3005_I2C22_IRQ    = 218,
-+    AX3005_I2C23_IRQ    = 219,
-+    AX3005_I2C24_IRQ    = 220,
-+    AX3005_I2C25_IRQ    = 221,
-+    AX3005_I2C26_IRQ    = 222,
-+    AX3005_I2C27_IRQ    = 223,
-+    AX3005_I2C28_IRQ    = 224,
-+    AX3005_I2C29_IRQ    = 225,
-+    AX3005_I2C30_IRQ    = 226,
-+    AX3005_I2C31_IRQ    = 227,
-+    AX3005_I2C32_IRQ    = 228,
-+    AX3005_I2C33_IRQ    = 238,
-+    AX3005_I2C34_IRQ    = 239,
-+    AX3005_I2C35_IRQ    = 240,
-+    AX3005_I2C36_IRQ    = 241,
++static void virt_set_secure_spi(Object *obj, bool value, Error **errp)
++{
++    VirtMachineState *vms = VIRT_MACHINE(obj);
++
++    vms->secure_spi = value;
++}
++
+ static bool virt_get_virt(Object *obj, Error **errp)
+ {
+     VirtMachineState *vms = VIRT_MACHINE(obj);
+@@ -4228,6 +4361,13 @@ static void virt_machine_class_init(ObjectClass *oc, const void *data)
+                                                 "Set on/off to enable/disable the ARM "
+                                                 "Security Extensions (TrustZone)");
+ 
++    object_class_property_add_bool(oc, "secure-spi", virt_get_secure_spi,
++                                   virt_set_secure_spi);
++    object_class_property_set_description(oc, "secure-spi",
++                                          "Set on/off to add a Secure-World-only "
++                                          "PL022 SPI controller with a SPI NOR "
++                                          "flash (requires secure=on)");
++
+     object_class_property_add_bool(oc, "virtualization", virt_get_virt,
+                                    virt_set_virt);
+     object_class_property_set_description(oc, "virtualization",
+diff --git a/include/hw/arm/virt.h b/include/hw/arm/virt.h
+index 22e66d1a11..94cf7c44c8 100644
+--- a/include/hw/arm/virt.h
++++ b/include/hw/arm/virt.h
+@@ -100,6 +100,8 @@ enum {
+     VIRT_GWDT_WS0,
+     VIRT_GWDT_REFRESH,
+     VIRT_GWDT_CONTROL,
++    VIRT_SECURE_SPI,
++    VIRT_SECURE_SPI_GPIO,
+     VIRT_LOWMEMMAP_LAST,
  };
  
- #endif /* AXIADO_AX3005_H */
--- 
-2.34.1
+@@ -166,6 +168,7 @@ struct VirtMachineState {
+     FWCfgState *fw_cfg;
+     PFlashCFI01 *flash[2];
+     bool secure;
++    bool secure_spi;
+     bool highmem;
+     bool highmem_compact;
+     bool highmem_cxl;
+
+---
+base-commit: 3c061218fcf37a98c944ecb88cff56f94f5c0a43
+change-id: 20261202-virt-secure-spi-ad89c3b7dfea
+
+Best regards,
+--  
+Bhaskar Valaboju <bhaskar.valaboju@oss.qualcomm.com>
 
 

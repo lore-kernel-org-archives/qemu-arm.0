@@ -1,109 +1,114 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FB1A606A31A
-	for <qemu-arm@archiver.kernel.org>; Wed,  2 Dec 2026 09:22:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B585C606A31A
+	for <qemu-arm@archiver.kernel.org>; Wed,  2 Dec 2026 09:24:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gSCHzWHN
+	dkim=pass (2048-bit key, unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=mETH7EnA
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xYgW3-0003Lh-C0; Wed, 02 Dec 2026 04:20:43 -0500
+	id 1xYgZW-0000dh-VN; Wed, 02 Dec 2026 04:24:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYgVi-0002Jb-Am
- for qemu-arm@nongnu.org; Wed, 02 Dec 2026 04:20:23 -0500
-Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYgVa-0007iN-H5
- for qemu-arm@nongnu.org; Wed, 02 Dec 2026 04:20:20 -0500
-Received: by mail-pj1-x1035.google.com with SMTP id
- 98e67ed59e1d1-3b51a9606e8so4310127a91.3
- for <qemu-arm@nongnu.org>; Wed, 02 Dec 2026 01:20:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796203200; x=1796808000; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=bWIb9XB2sEvtI94k+dteTsDcI1g93sOkYwh+W+MQvLI=;
- b=gSCHzWHNsSSNztU8XAfkrKwuvOJW5oB/f0JKbrtIOOcWZD5AWseQ5r/qA+r8p1j2FK
- GPmfEtMaN8JYJTWYmuh6P0BFKFYjr/0V42Ul1HRZ6XBn6p2E75coV5VWut+7EttK7sB5
- +NllX/wlspMd6yMHtLp2kwmW263ETQnuuIvAMdOYE3KKomY2bHdmgOVHnMNF8R7SAhU3
- E7Coruns5iWJQJ3W1SIl84h5hPU2BWqadr4Sgqab6v69WLQR9cPG5CpZTsbTefM4Jse1
- FyBxxqEAIlWKrIaUz4aq3VUmfWtDOp/0/yoB/bjwgnOdwyPVGedMB3upRpsaiWTqM5hp
- UAGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796203200; x=1796808000;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=bWIb9XB2sEvtI94k+dteTsDcI1g93sOkYwh+W+MQvLI=;
- b=fVAQZkmhGX85wDsQdTCc/SbVg2YFX1RNbmogGHB2wp9FRT8JFVmfp0DvhTMEZNxLzG
- ad1PE3ygRipEMmGc4hHyO2BulO5Jiu1laBkS69I2hMrh8vDffz/wMurVKEttecAkdi4B
- UzPrkfWiNLrMeKK0Grkg+SHNJ/C+32mUaRNA413sXlMP+kmwWuiYBsEBcc+IdeZmJqnE
- IeOoJ5kSYwZVBmwlVHzV6CfM0T5ppq+LuVf8+u3M85Aw90Jjq5WkCO88UDQIEhRirx3I
- pBthPBWeATua7iLvyB7xsqO/xU/wGPkg3pyUcx04BPs/YUfFjpCxwXJ/d8jJjfMd9oK1
- /QlQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErGUZTkGdwjZ6icDN5fkpQB7D1OEKSd9EB0WxxgL/XUhQe7/qAN5BkvZ292hq45JQm6Acpqal0Jc5A==@nongnu.org
-X-Gm-Message-State: APuU4Z+XDk6MtNESiyRDoyw9CnrxTSk7Z/j8w3qSd5ocpDrIt9Njomgs
- AAhvVA4BZ5aLvPI8PW9RuRipTbuol7BVvBbl+jkOWpnsNcf7sFMHUqsR
-X-Gm-Gg: AZFdTZfniwkXvq9OshnsrJI4KPFcTQPjUoqDREqM2PO+/go8vouZ2U2NMiPCZSN22Cl
- CJ7rDIGf+U9/B1kkrAk9ynsKLDkrPmGqMounzEshXncAYmSAac0L+yA/VYKcpNS9B4fw05cxFXo
- RFo6U32Li0CrSLqu6eLbUlwiOrT0D6YtwIidGVdZBYU+p28H97PMhk698Fi0DqCoLwDige4c8KU
- bgNdXE6xJkqZqM3mSBa4R3JaoiDvKhsow80C7GOwdvIpNvjiapDSWGodLclR850ifv2wAHenYOr
- iZw4SlYJEC3VDyvFemzobBSEDYH6VNWbn/KohkohFXsaaFPFmyhAAGM/DbGJ5n8J8a1Vt21OrJ3
- PJ0u4RMgz/o4n9U7Z30UvR8EKZxC17OgM4BqEYNyOgpUUuX5qQenjfpUFQw43dDihJaT2NPD72o
- tl/2PMZDutJ9XrDt27o9Mb6Y30PmccZ0HYiAeudC8DpKcEt9w0ILCktONz9g9pUiUfwTWSEAd8o
- geXKdeuOQ6+DUcxcrGwdvCZTsvNEr9iQmqfox4F5Kzol1M+Ac0itlHcO17calBR/Dzk/+3LkHc7
- PGSEW8eTri+ZyxTkw18ZGL3LabjDnuoVPI96A7b4qFdcpmqG8KDLO1AQu/hyLWSEquscFnXwMT6
- vziSmZ/Sb8U5XnxTJyoEKJloaZc7MYng=
-X-Received: by 2002:a17:90b:3d92:b0:3b3:fd13:6846 with SMTP id
- 98e67ed59e1d1-3b41c8d9bc3mr41283725a91.11.1796203199958; 
- Wed, 02 Dec 2026 01:19:59 -0800 (PST)
-Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
- [2605:bc80:3010:104:21e:67ff:fefd:7034])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b5b59f520bsm2560807a91.15.2026.12.02.01.19.58
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 01:19:59 -0800 (PST)
-From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Wed, 02 Dec 2026 09:19:55 +0000
-Subject: [PATCH 04/11] hw/ssi/mss-spi: Convert to Resettable interface
+ (Exim 4.90_1) (envelope-from <rdondi@axiado.com>)
+ id 1xYgZO-0000d2-US; Wed, 02 Dec 2026 04:24:11 -0500
+Received: from mail-northcentralusazlp170130007.outbound.protection.outlook.com
+ ([2a01:111:f403:c105::7] helo=CH4PR04CU002.outbound.protection.outlook.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <rdondi@axiado.com>)
+ id 1xYgZM-0002RB-5e; Wed, 02 Dec 2026 04:24:10 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=V7vhWC6hatKXF1kjgkL5A8IROHOmZcsNGYenj9Udyno8NMDwFKo/ZsLgbqH2x+w2k3iMGDW0gNQSHtPfoGHp77EyGSWG1/gDc7nCr8TWcdxRNAFbd238TB5ECqRKv2huKbxCTbFdJjpOKUcTuYRtK5aBEC2kcZq9SOpUpm+V2NxuTWjXxzRXtZmresr6C4KZTnEE09KWOiCB+81nKQw+VpskkJuuGKhL1QNC8XYTa2BmKL8DFMI3Ixd37X9Wj+ts/S5JTzHuJzRZx/L/v/RXMkqKnOgRYa4k88ZZvDucwUaWbL8MVUqhLZV448+Pdn0PViXH60WeOgDRAA5sxDU/4A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=eM2wcHT+yh9DRQk+qf9cSW8KisusFiBypMnz6Nrlr0U=;
+ b=AQKshAvPbGFZHDDdhuglw0Vtq0J8JIW6hx+x0IYuN1Uhww8GSdfoxFhlB7uYG/kYyt+rCQR1D82Rjyh68025WtjlH+vAKKgKGISBICLUs3uSpfkUTrF+m8jPmZGdPl661VWgbEhgWTwFvVnjsqnXvxsfKwb38aDnDBZjHyfCeVEyYF0WkFoiS+gPC0xTT6g6pVhHVAxtD35UTr6uAn9AJzv9RRC0lJ2X89sWFwxUc/yG4AfUI0Swe1nUCiHWzShByFVbcHvBlQ6w9Zox0NLB1eRa0kL5Thlb06U8xx8Feh2xQ0pA22bNj+zu2fTeYB/5WB64lG9BO4FbaLhiSkMz2g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 64.62.143.114) smtp.rcpttodomain=alistair23.me smtp.mailfrom=axiado.com;
+ dmarc=none action=none header.from=axiado.com; dkim=none (message not
+ signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axiado.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=eM2wcHT+yh9DRQk+qf9cSW8KisusFiBypMnz6Nrlr0U=;
+ b=mETH7EnA3ftBqpEMgCTicize7zFSTf2+x10mU718flzA1dbBNW3x1BNCOYduI7d7yZhY5CRCjZT6R1Q3BdIwsDttwlOvMCg8hoZNFyMMJT5lPNndrtkt/CHwQG+W1kI8FBe2KF+TVMIQ09qp5bxEBS3MgVcUxS9IR9QICEeJ9pj9Wmd0VjwztefUhdm9osY6wRPK32vDXAEglni+dVPxPer7wd7KEGYykGPQn+WgjF4BFXi/LEEqCziUPj7aGBGMpEeQ/IzC6wRwDceIxbGXokP0OisnJydgoSFI6QWUVQKO37vFy+v4DUH+iBjlWLJchau0vyIPCFjWSWcSJP347w==
+Received: from CH0PR03CA0280.namprd03.prod.outlook.com (2603:10b6:610:e6::15)
+ by SA5PR18MB927600.namprd18.prod.outlook.com (2603:10b6:806:474::5)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 09:24:00 +0000
+Received: from BN5PEPF00046987.namprd02.prod.outlook.com
+ (2603:10b6:610:e6:cafe::7e) by CH0PR03CA0280.outlook.office365.com
+ (2603:10b6:610:e6::15) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Wed, 2
+ Dec 2026 09:24:00 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 64.62.143.114)
+ smtp.mailfrom=axiado.com; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=axiado.com;
+Received-SPF: Fail (protection.outlook.com: domain of axiado.com does not
+ designate 64.62.143.114 as permitted sender) receiver=protection.outlook.com; 
+ client-ip=64.62.143.114; helo=smtp.corp.axiado.com;
+Received: from smtp.corp.axiado.com (64.62.143.114) by
+ BN5PEPF00046987.mail.protection.outlook.com (10.167.245.36) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.5
+ via Frontend Transport; Wed, 2 Dec 2026 09:23:59 +0000
+Received: from axiado.com (unknown [10.4.1.32])
+ by smtp.corp.axiado.com (Postfix) with ESMTP id E90844186B52;
+ Wed,  2 Dec 2026 01:23:58 -0800 (PST)
+From: Ratan Lal Dondi <rdondi@axiado.com>
+To: qemu-devel@nongnu.org,
+	qemu-arm@nongnu.org
+Cc: pbonzini@redhat.com, peter.maydell@linaro.org, pbolisetty@axiado.com,
+ kchiu@axiado.com, spothuganti@axiado.com, komlodi@google.com, clg@kaod.org,
+ jamin_lin@aspeedtech.com, nabihestefan@google.com,
+ edgar.iglesias@gmail.com, alistair@alistair23.me,
+ Ratan Lal Dondi <rdondi@axiado.com>
+Subject: [PATCH 0/2] hw/i3c: Add Cadence I3C controller model for
+Date: Wed,  2 Dec 2026 01:23:18 -0800
+Message-Id: <20261202092320.1026213-1-rdondi@axiado.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261202-ssi-resettable-v1-4-87fe635d023e@gmail.com>
-References: <20261202-ssi-resettable-v1-0-87fe635d023e@gmail.com>
-In-Reply-To: <20261202-ssi-resettable-v1-0-87fe635d023e@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: Peter Maydell <peter.maydell@linaro.org>, 
- =?utf-8?q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>, 
- Alistair Francis <alistair@alistair23.me>, qemu-arm@nongnu.org, 
- Alistair Francis <Alistair.Francis@wdc.com>, qemu-riscv@nongnu.org, 
- Jean-Christophe Dubois <jcd@tribudubois.net>, 
- Subbaraya Sundeep <sundeep.lkml@gmail.com>, 
- Nicholas Piggin <npiggin@gmail.com>, Aditya Gupta <adityag@linux.ibm.com>, 
- Glenn Miles <milesg@linux.ibm.com>, 
- Harsh Prateek Bora <harshpb@linux.ibm.com>, qemu-ppc@nongnu.org, 
- Palmer Dabbelt <palmer@dabbelt.com>, 
- "Edgar E. Iglesias" <edgar.iglesias@gmail.com>, 
- Francisco Iglesias <francisco.iglesias@amd.com>, 
- =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1035;
- envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x1035.google.com
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN5PEPF00046987:EE_|SA5PR18MB927600:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: 93395828-8705-4713-e42d-08df5055ff87
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|7416014|82310400026|36860700016|1800799024|23010399003|261009223027099003|18002099003|13003099007|10067099003|260925021311599003|260925022911599003|260925021911599003|56012099006|261022115727099003|261102123227099003|261026121527099003|261022075727099003|261021121427099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info: y01EkiHMOO7RttcjCLmI2Ll5kml3wMKZde0/U+fN39Nhtyfd2L20Lz6tWyKVRO+xzEYQBanAj9FIaxkMNmWfVCpllrOiicoYWSr0+cYPKBzWTP2BvKmoUjEPFcScT8vy+rTpnY278DSj4H7z8VloqVIy98YKbGSp2jsUc2yb9edTT7iNTlrCWLdbCl3nifZGn34za1CcIbQWmLZie6TfAXW9NcCQg639YzV7c206sI8XpJTxcQ53kvjqBKT2lpa+fQIMj6mRWIO9zpRU9QYeYbhVJZQw0OsauCn2t0S9eIDigZUwGnqbflWUeDNb6PweMvZ8ahx1wEDMjd3JA4WWI6EeqAhmQdDk1ruqnsWkmfDabnReANrprtQK+qliHItA3FC3IxDg4nBGtuZjKKe2jOpGZGMAYmiLsLUoBL8YttszQ4IMvCvBAx2X+wynrxHaIEXK6ZG7KbbENwTd3EyPRgu8fTj/dlFgfHnaIHGWxsqVlecISIpJTSEMBvqEdMLS/iMAe+QpvvMOiVuBukNZqS3ZXpWE8jKvF1tFqUP34th8I/qvu55HlZWRbnUkVqr7A/e2/opA8mXesSZh8y6pyxxLLf+eQ3SftxUyn+Kd12DlsMRlTqyI2iR2DWW0EqW5PSHMcjR9rifYgW4ukbr6jg==
+X-Forefront-Antispam-Report: CIP:64.62.143.114; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:smtp.corp.axiado.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(376014)(7416014)(82310400026)(36860700016)(1800799024)(23010399003)(261009223027099003)(18002099003)(13003099007)(10067099003)(260925021311599003)(260925022911599003)(260925021911599003)(56012099006)(261022115727099003)(261102123227099003)(261026121527099003)(261022075727099003)(261021121427099003)(261021123027099003);
+ DIR:OUT; SFP:1102; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: 8PP3ayVMzWJmIH73O7JDMFWLa9xuqiI9DNNpO++UGeTYLsAPfcIqPkIPHf41T/6yBxMYn4X/unwT/QsqhgdsPLvdAoi0jRF7zLZDS6pkXpHDDLLxhVHhIKufzpcq1zbt+fKMr1PfWUA8kf2OgGoLaYcFdRNgiza2rUP0JNwqDB3rWsw4ZZj3NwNZ3iOC2NggwiGLtVO/sRp7r3b2AwNvZ25XEQZSlhThk3n7gfZEHF65k2rvdR+TjPPe1SqwL1ImEShZ/IdJAkTWPIYe/XWVUPO8AukZyCmtsFkXMv47wFEdhDOIoevPPWwkR/ANrXLArpsaWJ9DEabdb5erNSSEitWuCw40VbH29nO/PQ0EBfgc+Ld0ZIyWCn0/wWufxFrV0vSPIJXtumXLE4HWryXZxtUMJZ6mdO4ox56n+JDkAhIsjEEUrZJ5Ky49haicGXzn
+X-OriginatorOrg: axiado.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 09:23:59.7760 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 93395828-8705-4713-e42d-08df5055ff87
+X-MS-Exchange-CrossTenant-Id: ff2db17c-4338-408e-9036-2dee8e3e17d7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=ff2db17c-4338-408e-9036-2dee8e3e17d7; Ip=[64.62.143.114];
+ Helo=[smtp.corp.axiado.com]
+X-MS-Exchange-CrossTenant-AuthSource: BN5PEPF00046987.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA5PR18MB927600
+Received-SPF: pass client-ip=2a01:111:f403:c105::7;
+ envelope-from=rdondi@axiado.com;
+ helo=CH4PR04CU002.outbound.protection.outlook.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -115,62 +120,89 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the deprecated device_class_set_legacy_reset() with the
-Resettable interface by implementing the hold phase in
-mss_spi_reset_hold().
+This patchset introduces a Cadence I3C controller model
+and connects it to the AX3000 and AX3005 SoC.
 
-Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
----
- hw/ssi/mss-spi.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+The model supports native I3C and legacy I2C transfers, CCC
+(direct and broadcast), ENTDAA dynamic address assignment,
+the command, response, TX and RX FIFOs, and the interrupt registers.
 
-diff --git a/hw/ssi/mss-spi.c b/hw/ssi/mss-spi.c
-index 3c118fc..625d0b7 100644
---- a/hw/ssi/mss-spi.c
-+++ b/hw/ssi/mss-spi.c
-@@ -137,9 +137,9 @@ static void spi_update_irq(MSSSpiState *s)
-     qemu_set_irq(s->irq, irq);
- }
- 
--static void mss_spi_reset(DeviceState *d)
-+static void mss_spi_reset_hold(Object *obj, ResetType type)
- {
--    MSSSpiState *s = MSS_SPI(d);
-+    MSSSpiState *s = MSS_SPI(obj);
- 
-     memset(s->regs, 0, sizeof s->regs);
-     s->regs[R_SPI_CONTROL] = 0x80000102;
-@@ -301,7 +301,7 @@ static void spi_write(void *opaque, hwaddr addr,
-         s->enabled = value & C_ENABLE;
-         s->frame_count = (value & FMCOUNT_MASK) >> FMCOUNT_SHIFT;
-         if (value & C_RESET) {
--            mss_spi_reset(DEVICE(s));
-+            device_cold_reset(DEVICE(s));
-         }
-         break;
- 
-@@ -401,9 +401,10 @@ static const VMStateDescription vmstate_mss_spi = {
- static void mss_spi_class_init(ObjectClass *klass, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(klass);
-+    ResettableClass *rc = RESETTABLE_CLASS(klass);
- 
-     dc->realize = mss_spi_realize;
--    device_class_set_legacy_reset(dc, mss_spi_reset);
-+    rc->phases.hold = mss_spi_reset_hold;
-     dc->vmsd = &vmstate_mss_spi;
- }
- 
+Not modelled: IBI, target mode, HDR
+
+Refer to the Axiado website for more product information
+https://axiado.com/products/
+
+Testing
+-------
+
+Linux probes native i3c and legacy i2c devices (tmp105, atc24c EEPROM)
+- The tmp105 read a temperature from hwmon.
+- at24c EEPROM read and write operation work
+- mock-i3c-target device read and write operation work.
+
+
+AX3000 (axiado-scm3003):
+
+qemu-system-aarch64 -M axiado-scm3003 -nographic \
+    -device loader,file=u-boot.bin,addr=0x3C000000,cpu-num=0 \
+    -serial null \
+    -serial null \
+    -serial null \
+    -serial mon:stdio \
+    -drive if=sd,file=obmc-phosphor-image-evk-axiado-qemu.wic.qcow2,format=qcow2 \
+    -device tmp105,id=tmp7,bus=cadence.i3c.7-legacy-i2c,address=0x48 \
+    -device at24c-eeprom,bus=cadence.i3c.7-legacy-i2c,address=0x50,rom-size=256 \
+    -device mock-i3c-target,bus=cadence.i3c.0,static-address=0x30,dcr=0x00,bcr=0x06,pid=0x0123456789ab    
+
+AX30005 (ax3005-evb):
+
+qemu-system-aarch64 -nographic \
+    -M ax3005-evb \
+    -device loader,file=bl31.bin,addr=0x88300000 \
+    -device loader,file=tee-raw.bin,addr=0x88400000 \
+    -device loader,file=u-boot.bin,addr=0x80000000 \
+    -device loader,file=fitImage,addr=0x80100000 \
+    -device loader,file=obmc-phosphor-image-evk-ax3005-qemu.squashfs-xz,addr=0x80B00000 \
+    -device loader,cpu-num=0,addr=0x88300000 \
+    -device loader,cpu-num=1,addr=0x88300000 \
+    -device loader,cpu-num=2,addr=0x88300000 \
+    -device loader,cpu-num=3,addr=0x88300000 \
+    -serial null \
+    -serial null \
+    -serial null \
+    -serial mon:stdio \
+    -drive if=sd,file=obmc-phosphor-image-evk-ax3005-qemu.wic.qcow2,format=qcow2 \
+    -device mock-i3c-target,bus=cadence.i3c.12,static-address=0x30,dcr=0x00,bcr=0x06,pid=0x0123456789ab 
+    -device mock-i3c-target,bus=cadence.i3c.13,static-address=0x30,dcr=0x00,bcr=0x06,pid=0x0123456789ac
+
+Based-on: <20261119071355.3520249-1-kchiu@axiado.com>
+
+Ratan Lal Dondi (2):
+  hw/i3c: Add Cadence I3C controller model
+  hw/arm: Wire up the Cadence I3C controller in AX3000 and AX3005 SoCs
+
+ hw/arm/Kconfig               |   1 +
+ hw/arm/ax3000-soc.c          |  42 ++
+ hw/arm/ax3005-soc.c          |  28 ++
+ hw/i3c/Kconfig               |   3 +
+ hw/i3c/cadence_i3c.c         | 769 +++++++++++++++++++++++++++++++++++
+ hw/i3c/meson.build           |   1 +
+ hw/i3c/trace-events          |   6 +
+ include/hw/arm/ax3000-soc.h  |  40 ++
+ include/hw/arm/ax3005-soc.h  |   9 +
+ include/hw/i3c/cadence_i3c.h |  57 +++
+ 10 files changed, 956 insertions(+)
+ create mode 100644 hw/i3c/cadence_i3c.c
+ create mode 100644 include/hw/i3c/cadence_i3c.h
 
 -- 
-2.53.0
+2.34.1
 
 

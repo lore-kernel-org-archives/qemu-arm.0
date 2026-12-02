@@ -1,118 +1,100 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52877606A339
-	for <qemu-arm@archiver.kernel.org>; Wed,  2 Dec 2026 08:38:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B7A6606A31A
+	for <qemu-arm@archiver.kernel.org>; Wed,  2 Dec 2026 08:43:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PUc9RGW2
+	dkim=pass (2048-bit key, unprotected) header.d=spacecubics-com.20260707.gappssmtp.com header.i=@spacecubics-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nvFwzhVx
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xYfqK-0000hy-FT; Wed, 02 Dec 2026 03:37:36 -0500
+	id 1xYfvb-0002Ue-4n; Wed, 02 Dec 2026 03:43:03 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <manos.pitsidianakis@linaro.org>)
- id 1xYfqJ-0000hY-5r
- for qemu-arm@nongnu.org; Wed, 02 Dec 2026 03:37:35 -0500
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
+ (Exim 4.90_1) (envelope-from <maxz@spacecubics.com>)
+ id 1xYfvX-0002UA-Nl
+ for qemu-arm@nongnu.org; Wed, 02 Dec 2026 03:43:00 -0500
+Received: from mail-dy1-x132b.google.com ([2607:f8b0:4864:20::132b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <manos.pitsidianakis@linaro.org>)
- id 1xYfqG-0004Pi-G3
- for qemu-arm@nongnu.org; Wed, 02 Dec 2026 03:37:34 -0500
-Received: by mail-wm1-x333.google.com with SMTP id
- 5b1f17b1804b1-4bb6adaf0f1so106774375e9.0
- for <qemu-arm@nongnu.org>; Wed, 02 Dec 2026 00:37:31 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <maxz@spacecubics.com>)
+ id 1xYfvV-00058W-OZ
+ for qemu-arm@nongnu.org; Wed, 02 Dec 2026 03:42:59 -0500
+Received: by mail-dy1-x132b.google.com with SMTP id
+ 5a478bee46e88-33bf40b0c8bso8412067eec.0
+ for <qemu-arm@nongnu.org>; Wed, 02 Dec 2026 00:42:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796200650; x=1796805450; darn=nongnu.org;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=23h9ynUb/e1zO6HosGEQjQQjdcdRKlWpTmBgkhg8KdM=;
- b=PUc9RGW2cfy6XgQnwQ3h4fSJ6vM3BY09VdBCUmNuIInpjwVK3ab7ig1AwStKPO37s5
- LbeqjEwqaCPBM5JrzQ1ydD5fSx/YhYy7UjcKJiGzGbGVcqL1QgcmUKoVHa/jJSus8zIc
- oXIqRdadzbl1JxiYuXlRKJQPPwpBESuiNTAUt8Eq+5SDL8VpSgc97WwkOS98bhJJFYMI
- ooM7ufDlzyVDBFB77y48wy2aVIW/nAIH7QFhm90d+Zbp7fLUdLLN/9azq2xWxd/g8fpm
- 05eQJXRMHWHKVvyoBd3LmtXo/eeREUMahBhV3nKqzuvuFoymsjnl3g9TOBBSYlSbR4aq
- DEpg==
+ d=spacecubics-com.20260707.gappssmtp.com; s=20260707; t=1796200976;
+ x=1796805776; darn=nongnu.org; 
+ h=in-reply-to:content-transfer-encoding:content-disposition
+ :content-type:mime-version:references:message-id:subject:cc:to:from
+ :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=3kv648EfUMXhCI/mn62Vh8h3NfRxaYiqJmdrP+zzjs0=;
+ b=nvFwzhVx3rBgZ1YdUai+5iWC+0mvgc6j2pyewJ29OkIoq+sfcnroK7iOLKAT8jKJcj
+ Da5Id5UNtusZgAYtNZti0CdKSPUx9Pn0ZNekKVlzY0SgG7WdPnOq3NGdCY9Rk9sPcb2/
+ Zs9q6fMMIAfrIYgI054XeBBIdonnSuD1OzKM0/ewYap8ZXnFoRTS9QXDzBmwKo/PkMKy
+ /UvB+q5dW0Y/Jk7sJAR46j5nc9sXsN5ZhBdhacPVD92qX/P1M+pUTQSBbVrIiJnRwoRC
+ wbO7lZnjSTpHBl7TPLgYuVbqhgpYBKGTzFlLrD7kRsbsFZoaH6kmOY9bh+mj7IC56a38
+ bJVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796200650; x=1796805450;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=23h9ynUb/e1zO6HosGEQjQQjdcdRKlWpTmBgkhg8KdM=;
- b=cO9fCKa+7mzz4UUTN0d6qPczm3sl/2Dzbmx3zn7iM0chIEaqzXCmqB+FLLF1fpafbV
- JtWbAMcl+0SEI9E+DRn2vjX7CQRejFxG/mEviLa5qoje/zuv4OZmL4vLooI+mgz0hTs4
- RAmxc1lAX6s64uQXvUCSVdeWJRWtbVjX5QvAPlnFp3xfGIdIIaDt/byyiB0MHabHC47K
- WJbMd0ziPa5NAomd9mUkuea0sKpSL9DT531t0vQBrsEXuRpkRDt0iTPIXm/h4UsPvR4c
- atJx3sniWyrLJFQWveEvCmPIAMTbL38CMo164KmxTgCG9g5fGCKd7VIMZaNQgQoMVGE5
- HqaA==
+ d=1e100.net; s=20260707; t=1796200976; x=1796805776;
+ h=in-reply-to:content-transfer-encoding:content-disposition
+ :content-type:mime-version:references:message-id:subject:cc:to:from
+ :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=3kv648EfUMXhCI/mn62Vh8h3NfRxaYiqJmdrP+zzjs0=;
+ b=e1W0beVXbgmCOto1YUgfVcu7M7vA504k6d9f2bSv8ek0Rs3eUZ0jhPOsotRfhGRLVy
+ WYtI3kcqNBBlB7c0G53o4Yu3dakR+x2NQoAD2w4Zivxp9s3SIDGLdSmWo0JfQOb+wBlS
+ g8CytNQziQlG80zPYrK38kpPypMeq2P1W1xI8DawD7tlR+/8NS+XhQN8whQ9CjDD3Mg+
+ Czv4GaPMSzSjt86+gIyQcmyAbkI5Ka3lajIdtXt3WCOTBe3OmG/jmo5lsV2wNyDqZMC2
+ 1ZSMlyso0CWIyfcCbtFbr8NiLLKVLBYqE+mahgEWs0unjkB8ONBIpDGwepzviyWFeIrT
+ heUQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGHX5YQSgLgNfQQx7BtO9akT1wvXmBIptGar3rnVus+m5bb3YJdTHg2T1na6nUqUz4je4a2f9G87g==@nongnu.org
-X-Gm-Message-State: APuU4Z+wQJxeBWCd5rBzPfQWGhRIkfBmKubYVfZwAqHnLHkyFzyiDmDI
- QHg9fiG0XUm++F8M75lRCGdHoH0HklxC2ab1kpPDyIrvHRi3rX+jZ+zUIcPJ+9vGaaE=
-X-Gm-Gg: AZFdTZc27A+pmLTK0A6EEh17Om14sMz+HpPBP/wDub345pjc5TOZ6yzGg44vh2S/fgz
- fqXm40ctmiSQTHL+S1VgIwi+F15ys862W4I4WUjSXSXc6a6ZD4KBtJeZkiFS45njPdahrV4S9Mz
- YP6wJ3NfqznvvdmoseoC5p89tdkhqilbWPjhUaP7XiKdEUu/bYhvc9NQRD1jVLnFOSV7GMC0NjJ
- Nc9SZkCspAuMJyvpQMqv7VtRP+KF+6gBeNPzxH5p5KWUxibhjPiOcQGnACNyqt9OyZZMYrgGXpj
- h7L8y/qa2g1CcECFsEaEcPZwVYycM+zF1OUsKbsNekO5YjjvzqAfm7juDS71idQaC6J5iquKmFq
- bUhU65ybkVDwUOt8n8U+ZZA3rtX3Hm0LocL8Ve1CVOjlLTlToADsg2cmZxS4hhtxzr8j2dp0/FM
- cA/BBTQaR5afu5/zh4tjjEV/nMANnKRyLsugnoD0Ha4azaf/McxZI0Q6CIY+YVi31tFn/fjDRJH
- yq2wEqZXZDXBqIhkVFtxeNm5khPsoLHljNXO3nHYTbNpLZUDMZvfddyPY4j0tcn5tF8tmoc4ruk
- xbKo3nw4lEyUIAsfknmYKgybcJtmJUkfWr0Qkah8TTQyuZas9ZSC3Z9umGA8FUPhq2lHPlxVuN2
- EyqOcFxiq1hHDUb73TA2aska9EvyU2noZ/Kwa2BrOL/TOeHKNPPELkcTVsSag1p1zeASO+fpjju
- jmthgmd4O2NUonIJwot31Op3wfFjkmfwd3gZqVMbIxOvaptj9YjNphZbxqVbXKzyJHyTaQZblLn
- An/v62OAm0=
-X-Received: by 2002:a05:600c:a11:b0:4bb:69f2:87f7 with SMTP id
- 5b1f17b1804b1-4bb88812c92mr817908615e9.18.1796200650070; 
- Wed, 02 Dec 2026 00:37:30 -0800 (PST)
-Received: from satan.lan (athedsl-4431069.home.otenet.gr. [79.129.140.205])
+ AL+hErE94OFUp9UWrXGkYjeOudBn0+1y+ruqWW6p4KbfSBO2abLCCXXZnZKZ4AeRLAQsXT5QnNQizfOtgQ==@nongnu.org
+X-Gm-Message-State: APuU4Z9SdiaTXBeHfkPeISoykBNaJF+JmwRHFxOd15Vr35oeJPxiB61b
+ fAML6Uo++9qMtpvpLFDAPC2LeqLaTOBd5QuKGtX1RoIP8+/gHCH8Elg994esStSAFKk=
+X-Gm-Gg: AZFdTZcjA9uSk2X9EV3/tJv7davbtZI/kkGC5qsRY8oRKscQXmHtnqWsF4iBQxrYJmo
+ DGlctCN7YuosLbNLtfro2KMDgKKylvN3prDy3e10ps7GPHpq/mCvJorLgyKzvmFvjlJhrgmgHMh
+ uFi7x1maM5oIyCJ+s9VtEKaB7kuBtvITOhVIrrMjN4GhMMjPb0+EU+IuK9t18lKiYgM5rLMSiaV
+ sS98jIVrGyy4d2MIoN2oWKt1nbiJhju2DodJU5l6mb2c52BsawgnApKaSlcst4dFPOPpuWClYaW
+ Eq00+IpLTj8Zm4Ww0f4jN3CzdRG88JwO2IO6kWtxX4JE1iY9hqG3tllCRGp6vykfss/UBMZSqwa
+ 5irsmCykTL3J9gEfgAycl9wyBvaOX/vrqnyZBP9UFsMhVXzzNfNOCLJawA5oKftGZ7nXrxpQiXT
+ R9ahjWJpPMQaSyRAH5XIHa/5Ko5b3zgyH0W0qZit4PsawJMQXS35pYZfWtGscS3YtNxHRlkzKps
+ i1RvMbgLtkfrkU/FpoHeDhwJX27Z738dSDGEjOlFu7r3QCnXlDhixpggDbtfKu/0FRHxKW/MohE
+ VsfkBoeyRH0hbPbttJSOj0uhnQtEeYB9Q9GyVYpCqGfT/KKt2wQizmbSJnUU3r1im4mUI1p4
+X-Received: by 2002:a05:7301:550e:b0:386:e952:3455 with SMTP id
+ 5a478bee46e88-386e952358cmr18078709eec.34.1796200975512; 
+ Wed, 02 Dec 2026 00:42:55 -0800 (PST)
+Received: from Toshiko (58-189-220-39f1.hyg1.eonet.ne.jp. [58.189.220.39])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb85399d52sm1007931165e9.6.2026.12.02.00.37.29
+ 5a478bee46e88-385646633d0sm199844930eec.3.2026.12.02.00.42.54
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 00:37:29 -0800 (PST)
-From: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Date: Wed, 02 Dec 2026 10:37:27 +0200
-Subject: [PATCH] target/arm: Implement FEAT_HAFT
+ Wed, 02 Dec 2026 00:42:55 -0800 (PST)
+Date: Wed, 2 Dec 2026 17:42:47 +0900
+From: Maximilian Zimmermann <maxz@spacecubics.com>
+To: Alex =?utf-8?Q?Benn=C3=A9e?= <alex.bennee@linaro.org>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org, 
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Peter Maydell <peter.maydell@linaro.org>, 
+ Paolo Bonzini <pbonzini@redhat.com>
+Subject: Re: [PATCH 1/3] hw/arm: Add Space Cubics SC-OBC Module A1 board
+Message-ID: <aw_TfUD0M8qbJOwo@Toshiko>
+References: <20261127-add-scobc-a1-board-v1-0-b572280dcde1@spacecubics.com>
+ <20261127-add-scobc-a1-board-v1-1-b572280dcde1@spacecubics.com>
+ <874id2tc9y.fsf@draig.linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-feat_haft-v1-1-eda8a1a90816@linaro.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXM0QpAMBSA4VfRubbapjCvIungjOMCbSMl7264/
- Orvv8CTY/JQJRc4OtjzukSoNIF+wmUkwUM0aKlzpaUSljC0E9ogSmkM6mwwmBcQ+82R5fN71c1
- vv3cz9eEdwH0/WhM4om0AAAA=
-X-Change-ID: 20261201-feat_haft-8099a23d9a67
-To: qemu-devel@nongnu.org
-Cc: Peter Maydell <peter.maydell@linaro.org>, richard.henderson@linaro.org, 
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, qemu-arm@nongnu.org, 
- Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6295;
- i=manos.pitsidianakis@linaro.org; h=from:subject:message-id;
- bh=Erc1OtMUTWkKl5JbBUqhTIWQbBCFF/miDsfdpWD2sLE=;
- b=owEBiQJ2/ZANAwAKAXcpx3B/fgnQAcsmYgBrD9jJCMr6Bq7EDwj90HEq5UGshWKndmUXYzF0f
- BBroVz8sbiJAk8EAAEKADkWIQTMXBtORKBW84dwHRB3Kcdwf34J0AUCaw/YyRsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwwLDMACgkQdynHcH9+CdByiBAAmNu9R7hYXpoWx151nyT3sk7hUfc5R1I
- s35SDuWaKmh4CKXs4281NxxxYLookdHnXn30cdvS/DVhmbYWxDb2gjXnzRlrPoYwQ1i82Y6uE5U
- lyOJMpzAYii+TFJsUo6cbv+MToQQ/k/1Hj2tb8Vmdq8SaZgVj0E8EpoCBhBr2zIC1XuKAfyLNR1
- k5CSENg+5Gq/8ijVRrSNNeaDoxASv7gaEHulP0d+bKDP8GfugdS9WJUan/ZJ5ZK06r1VQDerCOp
- mSNF7WIaEkv1JbyW8xGbWOP5t93QtsYpaqAwyyY1zQEJYgl0mdayirATHIGfoeHP/00VYcfRbb/
- Rh2b5/2CyqFjAl7wTomjr5Ub6+8mLLylFJCfMn9HRu87V+wuOl3FtwZOh8m2lhEXu2afrz/c76J
- jnilDfzVeLCLL2MaZBBbom4iFXHSuKAoJkXvW4nHvKNFLEV9Y7uWQ0yLzI/4Ni8l+eFD5oNt9rc
- cMqHZV/VER/3PWpumIDmlGVfx0OlosVynXAduL8STT5cCjV5RX2O1WgytFgzBUesOyvUI4/rhF0
- e+DslD5Ad0Kvq+gAJnzRrAl19mqifKVYzMgXN2PJTCQM8l2BVYUrVIESvxxQrgcbg+efb/Ugjsl
- +/VQAeicG96/kNsPcMPK5D49EgYg5Hs++XYrhVZADEI+34PuEs4c=
-X-Developer-Key: i=manos.pitsidianakis@linaro.org; a=openpgp;
- fpr=7C721DF9DB3CC7182311C0BF68BC211D47B421E1
-Received-SPF: pass client-ip=2a00:1450:4864:20::333;
- envelope-from=manos.pitsidianakis@linaro.org; helo=mail-wm1-x333.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <874id2tc9y.fsf@draig.linaro.org>
+Received-SPF: none client-ip=2607:f8b0:4864:20::132b;
+ envelope-from=maxz@spacecubics.com; helo=mail-dy1-x132b.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -124,161 +106,50 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-We already have hardware access flag management[0] so it's just a matter of
-get_phys_addr_lpae() setting the access flag bit in the table descriptor
-if necessary.
+(Re-adding qemu-devel to Cc)
 
-[0]: added with FEAT_HAFDBS support in
-  <20221024051851.3074715-1-richard.henderson@linaro.org>
+> This looks fine so:
+> 
+> Reviewed-by: Alex Bennée <alex.bennee@linaro.org>
+> 
+> What is the intention going forward, will the other parts of memory map
+> get implemented in the future? Is this model useful to anybody beyond
+> booting an Arm kernel and accessing the UART?
 
-Signed-off-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
----
- docs/system/arm/emulation.rst |  1 +
- target/arm/cpu-features.h     |  5 +++++
- target/arm/helper.c           | 10 +++++++++-
- target/arm/internals.h        |  2 ++
- target/arm/ptw.c              | 17 +++++++++++++++++
- target/arm/tcg/cpu64.c        |  2 +-
- 6 files changed, 35 insertions(+), 2 deletions(-)
+Thank you for the review!
 
-diff --git a/docs/system/arm/emulation.rst b/docs/system/arm/emulation.rst
-index d1467ef4bf..828fd08c0f 100644
---- a/docs/system/arm/emulation.rst
-+++ b/docs/system/arm/emulation.rst
-@@ -97,6 +97,7 @@ the following architecture extensions:
- - FEAT_GCS (Guarded Control Stack Extension)
- - FEAT_GTG (Guest translation granule size)
- - FEAT_HAF (Hardware management of the Access flag)
-+- FEAT_HAFT (Hardware managed Access Flag for Table descriptors)
- - FEAT_HAFDBS (Hardware management of the access flag and dirty bit state)
- - FEAT_HBC (Hinted conditional branches)
- - FEAT_HCX (Support for the HCRX_EL2 register)
-diff --git a/target/arm/cpu-features.h b/target/arm/cpu-features.h
-index b0edec2837..164cf1aa16 100644
---- a/target/arm/cpu-features.h
-+++ b/target/arm/cpu-features.h
-@@ -1386,6 +1386,11 @@ static inline bool isar_feature_aa64_hdbs(const ARMISARegisters *id)
-     return FIELD_EX64_IDREG(id, ID_AA64MMFR1, HAFDBS) >= 2;
- }
- 
-+static inline bool isar_feature_aa64_haft(const ARMISARegisters *id)
-+{
-+    return FIELD_EX64_IDREG(id, ID_AA64MMFR1, HAFDBS) >= 3;
-+}
-+
- static inline bool isar_feature_aa64_tts2uxn(const ARMISARegisters *id)
- {
-     return FIELD_EX64_IDREG(id, ID_AA64MMFR1, XNX) != 0;
-diff --git a/target/arm/helper.c b/target/arm/helper.c
-index f413b15eb7..37345c2943 100644
---- a/target/arm/helper.c
-+++ b/target/arm/helper.c
-@@ -10108,7 +10108,7 @@ ARMVAParameters aa64_va_parameters(CPUARMState *env, uint64_t va,
-                                    bool el1_is_aa32)
- {
-     uint64_t tcr = regime_tcr(env, mmu_idx);
--    bool epd, hpd, tsz_oob, ds, ha, hd, pie = false;
-+    bool epd, hpd, tsz_oob, ds, ha, hd, haft = false, pie = false;
-     bool mtx, aie = false;
-     int select, tsz, tbi, max_tsz, min_tsz, ps, sh;
-     ARMGranuleSize gran;
-@@ -10144,6 +10144,10 @@ ARMVAParameters aa64_va_parameters(CPUARMState *env, uint64_t va,
-         sh = extract32(tcr, 12, 2);
-         ps = extract32(tcr, 16, 3);
-         ha = extract32(tcr, 21, 1) && cpu_isar_feature(aa64_hafs, cpu);
-+
-+        /* TCR_EL3 or VTCR_EL2 */
-+        haft = extract64(tcr, r_el == 3 ? 42 : 44, 1)
-+               && cpu_isar_feature(aa64_haft, cpu) && ha;
-         hd = extract32(tcr, 22, 1) && cpu_isar_feature(aa64_hdbs, cpu);
-         ds = extract64(tcr, 32, 1);
-         mtx = extract64(tcr, 33, 1) && cpu_isar_feature(aa64_mte_mtx, cpu);
-@@ -10187,6 +10191,9 @@ ARMVAParameters aa64_va_parameters(CPUARMState *env, uint64_t va,
-             && (r_el == 2 || (arm_hcrx_el2_eff(env) & HCRX_TCR2EN))) {
-             pie = env->cp15.tcr2_el[r_el] & TCR2_PIE;
-             aie = env->cp15.tcr2_el[r_el] & TCR2_AIE;
-+            /* TCR2_EL1 / TCR2_EL2 */
-+            haft = (env->cp15.tcr2_el[r_el] & TCR2_HAFT)
-+                   && cpu_isar_feature(aa64_haft, cpu) && ha;
-         }
-     }
-     hpd |= pie;
-@@ -10266,6 +10273,7 @@ ARMVAParameters aa64_va_parameters(CPUARMState *env, uint64_t va,
-         .tsz_oob = tsz_oob,
-         .ds = ds,
-         .ha = ha,
-+        .haft = haft,
-         .hd = ha && hd,
-         .gran = gran,
-         .pie = pie,
-diff --git a/target/arm/internals.h b/target/arm/internals.h
-index 033d6d66da..0b7966737b 100644
---- a/target/arm/internals.h
-+++ b/target/arm/internals.h
-@@ -1447,6 +1447,8 @@ typedef struct ARMVAParameters {
-     bool ds         : 1;
-     bool ha         : 1;
-     bool hd         : 1;
-+    /* TCR{2}_ELx.HAFT or VTCR_EL2.HAFT */
-+    bool haft       : 1;
-     ARMGranuleSize gran : 2;
-     bool pie        : 1;
-     bool aie        : 1;
-diff --git a/target/arm/ptw.c b/target/arm/ptw.c
-index e36d2ff938..d6ccc86113 100644
---- a/target/arm/ptw.c
-+++ b/target/arm/ptw.c
-@@ -2215,6 +2215,23 @@ static bool get_phys_addr_lpae(CPUARMState *env, S1Translate *ptw,
-          * which are all arranged so that 0 means "no effect", so
-          * we can gather them up by ORing in the bits at each level).
-          */
-+        if (!((descriptor & (1 << 10)) > 0) && param.haft) {
-+            /*
-+             * FEAT_HAFT needs to update table descriptor in memory.
-+             *
-+             * We need to store the update before going to the next level.
-+             */
-+            new_descriptor |= 1 << 10;
-+            new_descriptor =
-+                arm_casq_ptw(env, descriptor, new_descriptor, ptw, fi);
-+            if (fi->type != ARMFault_None) {
-+                goto do_fault;
-+            }
-+            if (new_descriptor != descriptor) {
-+                descriptor = new_descriptor;
-+                goto restart_atomic_update;
-+            }
-+        }
-         tableattrs |= extract64(descriptor, 59, 5);
-         level++;
-         indexmask = indexmask_grainsize;
-diff --git a/target/arm/tcg/cpu64.c b/target/arm/tcg/cpu64.c
-index e46cdd3167..2d15e11a2f 100644
---- a/target/arm/tcg/cpu64.c
-+++ b/target/arm/tcg/cpu64.c
-@@ -1327,7 +1327,7 @@ void aarch64_max_v8_tcg_initfn(Object *obj)
-     SET_IDREG(isar, ID_AA64MMFR0, t);
- 
-     t = GET_IDREG(isar, ID_AA64MMFR1);
--    t = FIELD_DP64(t, ID_AA64MMFR1, HAFDBS, 2);   /* v8.0: FEAT_HAFDBS */
-+    t = FIELD_DP64(t, ID_AA64MMFR1, HAFDBS, 3);   /* v8.7: FEAT_HAFT */
-     t = FIELD_DP64(t, ID_AA64MMFR1, VMIDBITS, 2); /* v8.0: FEAT_VMID16 */
-     t = FIELD_DP64(t, ID_AA64MMFR1, VH, 1);       /* v8.0: FEAT_VHE */
-     t = FIELD_DP64(t, ID_AA64MMFR1, HPDS, 2);     /* v8.1: FEAT_HPDS2 */
+The intention is to implement all devices, with the most probable next
+devices being I2C, sysmon and sysreg. Generally for all devices the
+FPGA register map is available online.
 
----
-base-commit: fae886567b48c672977acde6b775dd7e2d2121c1
-change-id: 20261201-feat_haft-8099a23d9a67
+Currently I agree that the base board is not that useful in terms of
+modeled hardware, but instead of creating a large patch series as a
+first time contributor, I decided to start with a small subset, which
+allows basic usage in Zephyr. If you would prefer a larger series
+(with more devices already implemented) I can also follow that
+approach.
 
-Best regards,
---  
-Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
+Another point I would like to ask about is how to best handle device
+changes. For example the currently modeled board is Rev. 2. In the
+future some devices may change, so the currently used Xilinx UART will
+be replaced by our SC-UART. In that case, I would introduce a subclass
+for each revision and use a base class for shared hardware, similar to
+hw/arm/mps2.c. Is it better to introduce this structure already or
+wait until a revision change becomes necessary? Also would you prefer
+-M scobc-a1 pointing at the latest revision, while keeping the revision
+explicit with scobc-a1-rev2 or just the latter with no alias?
 
+> 
+> It might be worth adding a link to the Zephyr board docs:
+> 
+>   https://docs.zephyrproject.org/latest/boards/sc/scobc_a1/doc/index.html
+
+Will do!
 

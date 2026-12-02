@@ -1,66 +1,108 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3CB2606A31A
-	for <qemu-arm@archiver.kernel.org>; Wed,  2 Dec 2026 09:57:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B4A606A323
+	for <qemu-arm@archiver.kernel.org>; Wed,  2 Dec 2026 09:57:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=u6cefzNo
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OpDRa2kb
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xYh4D-0006KG-ID; Wed, 02 Dec 2026 04:56:06 -0500
+	id 1xYh3l-0005tl-7x; Wed, 02 Dec 2026 04:55:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xYh3o-0005xn-Gn; Wed, 02 Dec 2026 04:55:36 -0500
-Received: from canpmsgout05.his.huawei.com ([113.46.200.220])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xYh3l-0005eF-2Q; Wed, 02 Dec 2026 04:55:36 -0500
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
- c=relaxed/relaxed; q=dns/txt; h=From;
- bh=zFdF5Ua3K7oDZsYhhqXEuNTqxujdfn8kAa9lbO1WYf4=;
- b=u6cefzNoRvPahVPEJFJAiWs0PcIORXpTKbKRF7zZYEyLntMPlmZMwJaIqlTTJF3sBOnU3+e89
- TVLRryU9ukbh/UsABKWGR/YvYRdiV7jzWl061Nd9+i/UnjQvXRMf7940jn6KXr6ht2Pr4TVb/bq
- 2job730vr2CEnOUaR7/RKcY=
-Received: from mail.maildlp.com (unknown [172.19.163.0])
- by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jfY562HGXz12LKH;
- Wed,  2 Dec 2026 17:54:34 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 63F0440537;
- Wed,  2 Dec 2026 17:55:18 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
- 2026 17:55:17 +0800
-Message-ID: <dccc1ea4-54f6-4095-89a3-58439e96437f@huawei.com>
-Date: Wed, 2 Dec 2026 17:55:17 +0800
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xYh3f-0005iv-1H
+ for qemu-arm@nongnu.org; Wed, 02 Dec 2026 04:55:27 -0500
+Received: from mail-pf1-x42a.google.com ([2607:f8b0:4864:20::42a])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xYh3c-0005bW-Av
+ for qemu-arm@nongnu.org; Wed, 02 Dec 2026 04:55:26 -0500
+Received: by mail-pf1-x42a.google.com with SMTP id
+ d2e1a72fcca58-8b9c51097e2so5235836b3a.1
+ for <qemu-arm@nongnu.org>; Wed, 02 Dec 2026 01:55:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796205323; x=1796810123; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=5AIn7Z6QjQJ5G594YXzM0U9s+aR/7mG4Q4qCnpJOlhY=;
+ b=OpDRa2kbBbO0bXW1so06tPzN5ZsTkfcoZaFuvZlDx02olEHtXZ7lOUX0J7QRFgWLt+
+ 2ny2y64rA67OWWR7f1oN5RPA4/qd0W8LEzIGxOBLLLG1ZnCIaXzdc+aNJ/75j4+E3Q5c
+ i42kYWH0Uvn3x2v3rZlCqy4s+mz8FW6vQndjE7gDbzDaw9KaLqnHVBbgfHjdjC6TAFZW
+ s2XtwCMf6X1EbBU59vd18SZLqBvp/veCnYLevnQfU4c8qCOSbSxzP5w9jpT3xYFXhUCR
+ 4s22kCalMnz92qi3+griCRyRR/9kpiUCHPxameYBryN2OV8pykNRNFMfaDjW8TXZnkOH
+ c8Tw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796205323; x=1796810123;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=5AIn7Z6QjQJ5G594YXzM0U9s+aR/7mG4Q4qCnpJOlhY=;
+ b=fTNia6iaU106pVKJ3hPWQUmqDFx/5j4KTqMzGvDZMHZ6TQFBUfU8ZUrzKL4pf9KQSE
+ I3lTSAU8I0zefSIjfE+3LghDO9SZTHKCCBgasfGJY9PNbE2XPdEq03oKlp2C53B0omAA
+ EnhLtmLq58+hQO9mB5H69d49ZVepE3Y5fNNdxqgH+ujXk5giq8erKd1JfJaRMRhLNb6t
+ KFaEAnC6pTP5+kBXgaO4ftFj2j1XYzTBV3EfImHSPf80qnpLqEO3iZqm493ZiafGUwFL
+ mg+WcmrgV+XvFKzCxjjVp9e/1DV6WjzY2p0/rJ4CCR50UH+bYZdoCH9jJIfLXi88JLxf
+ OtTQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGXY5yiL7l19/wc8BVLVATbWUnqV1awC6Hv1Jip6RKThrUhDBsUnlplQXCrol2Nl2XDI1gJY5bKhg==@nongnu.org
+X-Gm-Message-State: APuU4Z9gw2j2PH8bNsLsNo1pz65QdkHSp2Rvc3pmcG2gjZzNbeuq9HB7
+ PAZUkTzcGyB0Il36UXx/ZlbOocMo0/8iGEJirAYYhs9xcsXqrLAfiYJo
+X-Gm-Gg: AZFdTZcRXXEBBl/COupU/WCS7mbMpQhInM/Lntg0XewIzJG/TqHW5sPrP9hOUy3FIsD
+ h3yuj+mGZJlCO2YK1re5IJc3YzGCIZvF3AirddHwRi/EYzM1ZLMem8f9wuoKgXQSzDxUgc2ETjB
+ hlAiXbBaZqJtmpu8A4F2x7PcENfgjTBwiHbY2XiMRkRFYgFmJxHcWrK0j5gLiYTBUKbFWnQcCFY
+ 9jWqSM/SgNJ9tVwWKOhmb0iv6bjrrKOQ9Tss9xARza5aw8N3vlZjXm1OzBusLn0h/b3OE7KV2S9
+ VXCqRxO/X+uW2EXbi8FoJbn4QCkUZsIDAZf5Np34aFeaPEvuLXneRORdGVcFxo25v9M5seBY00z
+ vr5XfQBVMk7ulocoM96f2P0FFhY3P6GmyAE8hvBUGEAFZ7qaKir/C4K2YNb0ehRn8MDeU8blgQR
+ teuYDnEX8M4dbBJc3NewkjD9hQQjvpHyDKBb6/mt5RTtLvRp4b6WJ99IrsE1Sj6RAEIaCj6XTPu
+ GDKkHLpu9LO7qL7NXQg7TaiEt5E4lDRIR8JR+CuMyLBodb/wwd2Lj9AT0ud31t+Y4cIGnVANuac
+ Tl8VwhbEp3OYdGa4KomnbHS55WqZPM7q5s0UgvgkR7u+RGGYNLMAOdYXeSz+dcYmFGCZJogISNr
+ WhwIO0YAQg+VplGSu84SyEi/zYdGHolo=
+X-Received: by 2002:a05:6a00:1808:b0:89c:1f2b:a73f with SMTP id
+ d2e1a72fcca58-8c87bcbced8mr38894596b3a.17.1796205322912; 
+ Wed, 02 Dec 2026 01:55:22 -0800 (PST)
+Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
+ [2605:bc80:3010:104:21e:67ff:fefd:7034])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8c86d821637sm21969079b3a.0.2026.12.02.01.55.21
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 02 Dec 2026 01:55:22 -0800 (PST)
+From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+Date: Wed, 02 Dec 2026 09:55:18 +0000
+Subject: [PATCH 06/10] hw/char/sclpconsole: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 19/37] hw/arm/mpam: Add node and interrupt GSIV properties
-To: Jonathan Cameron <jic23@kernel.org>, Jinjie Ruan <2118537295@qq.com>
-CC: <anisinha@redhat.com>, <armbru@redhat.com>, <eblake@redhat.com>,
- <imammedo@redhat.com>, <michael.roth@amd.com>, <mst@redhat.com>,
- <pbonzini@redhat.com>, <peter.maydell@linaro.org>, <qemu-devel@nongnu.org>,
- <qemu-arm@nongnu.org>
-References: <20261016101058.1900808-1-2118537295@qq.com>
- <tencent_F4EA7DE6EF9866E530AD70A209F1F7565805@qq.com>
- <20261103015527.0d153f1e@jic23-hlaptop>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <20261103015527.0d153f1e@jic23-hlaptop>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.220;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout05.his.huawei.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Message-Id: <20261202-char-resettable-2-v1-6-5e5744748015@gmail.com>
+References: <20261202-char-resettable-2-v1-0-5e5744748015@gmail.com>
+In-Reply-To: <20261202-char-resettable-2-v1-0-5e5744748015@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: Conor Dooley <conor@kernel.org>, 
+ Sebastian Huber <sebastian.huber@embedded-brains.de>, 
+ =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, qemu-riscv@nongnu.org, 
+ Joel Stanley <joel@jms.id.au>, Peter Maydell <peter.maydell@linaro.org>, 
+ qemu-arm@nongnu.org, Yoshinori Sato <yoshinori.sato@nifty.com>, 
+ Cornelia Huck <cohuck@redhat.com>, Eric Farman <farman@linux.ibm.com>, 
+ Matthew Rosato <mjrosato@linux.ibm.com>, Halil Pasic <pasic@linux.ibm.com>, 
+ Christian Borntraeger <borntraeger@linux.ibm.com>, 
+ Jason Herne <jjherne@linux.ibm.com>, qemu-s390x@nongnu.org, 
+ Alistair Francis <alistair@alistair23.me>, 
+ "Edgar E. Iglesias" <edgar.iglesias@gmail.com>, 
+ =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+X-Mailer: b4 0.16.0
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42a;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pf1-x42a.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -73,37 +115,53 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Replace the deprecated device_class_set_legacy_reset() with the
+Resettable interface by implementing the hold phase in
+console_reset_hold().
 
+Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+---
+ hw/char/sclpconsole.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-在 2026/11/3 9:55, Jonathan Cameron 写道:
-> On Fri, 16 Oct 2026 18:10:39 +0800
-> Jinjie Ruan <2118537295@qq.com> wrote:
-> 
->> From: Jinjie Ruan <ruanjinjie@huawei.com>
->>
->> Add the qdev properties the board and the ACPI table need: node
->> (the NUMA node a memory-side MSC serves, UINT16_MAX = unset) and
->> err-gsiv/oflow-gsiv (the wired interrupt GSIVs the board assigned;
->> zero means no wired interrupt and the ACPI MPAM table reports it
->> as not present).
->>
->> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-> 
-> Not sure I'd have had this as a stand alone patch, but not
-> really worth arguing about!
+diff --git a/hw/char/sclpconsole.c b/hw/char/sclpconsole.c
+index b938cc3..02cff8e 100644
+--- a/hw/char/sclpconsole.c
++++ b/hw/char/sclpconsole.c
+@@ -302,9 +302,9 @@ static int console_init(SCLPEvent *event)
+     return 0;
+ }
+ 
+-static void console_reset(DeviceState *dev)
++static void console_reset_hold(Object *obj, ResetType type)
+ {
+-    SCLPEvent *event = SCLP_EVENT(dev);
++    SCLPEvent *event = SCLP_EVENT(obj);
+     SCLPConsole *scon = SCLP_CONSOLE(event);
+ 
+     scon->iov_sclp = 0;
+@@ -327,9 +327,10 @@ static void console_class_init(ObjectClass *klass, const void *data)
+ {
+     DeviceClass *dc = DEVICE_CLASS(klass);
+     SCLPEventClass *ec = SCLP_EVENT_CLASS(klass);
++    ResettableClass *rc = RESETTABLE_CLASS(klass);
+ 
+     device_class_set_props(dc, console_properties);
+-    device_class_set_legacy_reset(dc, console_reset);
++    rc->phases.hold = console_reset_hold;
+     dc->vmsd = &vmstate_sclpconsole;
+     ec->init = console_init;
+     ec->get_send_mask = send_mask;
 
-The previous three patches, including this one, have been folded together.
-
-Thanks,
-Jinjie
-
+-- 
+2.53.0
 
 

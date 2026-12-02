@@ -1,100 +1,67 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B7A6606A31A
-	for <qemu-arm@archiver.kernel.org>; Wed,  2 Dec 2026 08:43:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC00A606A31A
+	for <qemu-arm@archiver.kernel.org>; Wed,  2 Dec 2026 08:54:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=spacecubics-com.20260707.gappssmtp.com header.i=@spacecubics-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nvFwzhVx
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=JSzxd2Hg
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xYfvb-0002Ue-4n; Wed, 02 Dec 2026 03:43:03 -0500
+	id 1xYg63-0005eL-JX; Wed, 02 Dec 2026 03:53:51 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <maxz@spacecubics.com>)
- id 1xYfvX-0002UA-Nl
- for qemu-arm@nongnu.org; Wed, 02 Dec 2026 03:43:00 -0500
-Received: from mail-dy1-x132b.google.com ([2607:f8b0:4864:20::132b])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <maxz@spacecubics.com>)
- id 1xYfvV-00058W-OZ
- for qemu-arm@nongnu.org; Wed, 02 Dec 2026 03:42:59 -0500
-Received: by mail-dy1-x132b.google.com with SMTP id
- 5a478bee46e88-33bf40b0c8bso8412067eec.0
- for <qemu-arm@nongnu.org>; Wed, 02 Dec 2026 00:42:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=spacecubics-com.20260707.gappssmtp.com; s=20260707; t=1796200976;
- x=1796805776; darn=nongnu.org; 
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=3kv648EfUMXhCI/mn62Vh8h3NfRxaYiqJmdrP+zzjs0=;
- b=nvFwzhVx3rBgZ1YdUai+5iWC+0mvgc6j2pyewJ29OkIoq+sfcnroK7iOLKAT8jKJcj
- Da5Id5UNtusZgAYtNZti0CdKSPUx9Pn0ZNekKVlzY0SgG7WdPnOq3NGdCY9Rk9sPcb2/
- Zs9q6fMMIAfrIYgI054XeBBIdonnSuD1OzKM0/ewYap8ZXnFoRTS9QXDzBmwKo/PkMKy
- /UvB+q5dW0Y/Jk7sJAR46j5nc9sXsN5ZhBdhacPVD92qX/P1M+pUTQSBbVrIiJnRwoRC
- wbO7lZnjSTpHBl7TPLgYuVbqhgpYBKGTzFlLrD7kRsbsFZoaH6kmOY9bh+mj7IC56a38
- bJVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796200976; x=1796805776;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=3kv648EfUMXhCI/mn62Vh8h3NfRxaYiqJmdrP+zzjs0=;
- b=e1W0beVXbgmCOto1YUgfVcu7M7vA504k6d9f2bSv8ek0Rs3eUZ0jhPOsotRfhGRLVy
- WYtI3kcqNBBlB7c0G53o4Yu3dakR+x2NQoAD2w4Zivxp9s3SIDGLdSmWo0JfQOb+wBlS
- g8CytNQziQlG80zPYrK38kpPypMeq2P1W1xI8DawD7tlR+/8NS+XhQN8whQ9CjDD3Mg+
- Czv4GaPMSzSjt86+gIyQcmyAbkI5Ka3lajIdtXt3WCOTBe3OmG/jmo5lsV2wNyDqZMC2
- 1ZSMlyso0CWIyfcCbtFbr8NiLLKVLBYqE+mahgEWs0unjkB8ONBIpDGwepzviyWFeIrT
- heUQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErE94OFUp9UWrXGkYjeOudBn0+1y+ruqWW6p4KbfSBO2abLCCXXZnZKZ4AeRLAQsXT5QnNQizfOtgQ==@nongnu.org
-X-Gm-Message-State: APuU4Z9SdiaTXBeHfkPeISoykBNaJF+JmwRHFxOd15Vr35oeJPxiB61b
- fAML6Uo++9qMtpvpLFDAPC2LeqLaTOBd5QuKGtX1RoIP8+/gHCH8Elg994esStSAFKk=
-X-Gm-Gg: AZFdTZcjA9uSk2X9EV3/tJv7davbtZI/kkGC5qsRY8oRKscQXmHtnqWsF4iBQxrYJmo
- DGlctCN7YuosLbNLtfro2KMDgKKylvN3prDy3e10ps7GPHpq/mCvJorLgyKzvmFvjlJhrgmgHMh
- uFi7x1maM5oIyCJ+s9VtEKaB7kuBtvITOhVIrrMjN4GhMMjPb0+EU+IuK9t18lKiYgM5rLMSiaV
- sS98jIVrGyy4d2MIoN2oWKt1nbiJhju2DodJU5l6mb2c52BsawgnApKaSlcst4dFPOPpuWClYaW
- Eq00+IpLTj8Zm4Ww0f4jN3CzdRG88JwO2IO6kWtxX4JE1iY9hqG3tllCRGp6vykfss/UBMZSqwa
- 5irsmCykTL3J9gEfgAycl9wyBvaOX/vrqnyZBP9UFsMhVXzzNfNOCLJawA5oKftGZ7nXrxpQiXT
- R9ahjWJpPMQaSyRAH5XIHa/5Ko5b3zgyH0W0qZit4PsawJMQXS35pYZfWtGscS3YtNxHRlkzKps
- i1RvMbgLtkfrkU/FpoHeDhwJX27Z738dSDGEjOlFu7r3QCnXlDhixpggDbtfKu/0FRHxKW/MohE
- VsfkBoeyRH0hbPbttJSOj0uhnQtEeYB9Q9GyVYpCqGfT/KKt2wQizmbSJnUU3r1im4mUI1p4
-X-Received: by 2002:a05:7301:550e:b0:386:e952:3455 with SMTP id
- 5a478bee46e88-386e952358cmr18078709eec.34.1796200975512; 
- Wed, 02 Dec 2026 00:42:55 -0800 (PST)
-Received: from Toshiko (58-189-220-39f1.hyg1.eonet.ne.jp. [58.189.220.39])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-385646633d0sm199844930eec.3.2026.12.02.00.42.54
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 00:42:55 -0800 (PST)
-Date: Wed, 2 Dec 2026 17:42:47 +0900
-From: Maximilian Zimmermann <maxz@spacecubics.com>
-To: Alex =?utf-8?Q?Benn=C3=A9e?= <alex.bennee@linaro.org>
-Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org, 
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Peter Maydell <peter.maydell@linaro.org>, 
- Paolo Bonzini <pbonzini@redhat.com>
-Subject: Re: [PATCH 1/3] hw/arm: Add Space Cubics SC-OBC Module A1 board
-Message-ID: <aw_TfUD0M8qbJOwo@Toshiko>
-References: <20261127-add-scobc-a1-board-v1-0-b572280dcde1@spacecubics.com>
- <20261127-add-scobc-a1-board-v1-1-b572280dcde1@spacecubics.com>
- <874id2tc9y.fsf@draig.linaro.org>
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xYg60-0005dX-Rs; Wed, 02 Dec 2026 03:53:49 -0500
+Received: from canpmsgout09.his.huawei.com ([113.46.200.224])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xYg5y-0004PR-4X; Wed, 02 Dec 2026 03:53:48 -0500
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+ c=relaxed/relaxed; q=dns/txt; h=From;
+ bh=tDQjyvVyYLpYPFOor8GulFPgTp4MRok+jKpYjt2JCt4=;
+ b=JSzxd2HgD3pQ1nDEYB2pQhbalTPIgi8vurDQVyRE5q5G21eaR9UO317k8Dz+2VwQnMNAXFeWy
+ twYE+Xj9TomfS1FkNVuR7W13GjuPzRBaELBuwdVvTDChNBZcEXx0Ru/5GEU6DEJRJbtKqxfJiju
+ f8p1ZBuflOY5j38ridVzlpI=
+Received: from mail.maildlp.com (unknown [172.19.163.15])
+ by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jfWkD5v8tz1cyPd;
+ Wed,  2 Dec 2026 16:53:08 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+ by mail.maildlp.com (Postfix) with ESMTPS id 542A440586;
+ Wed,  2 Dec 2026 16:53:37 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
+ 2026 16:53:36 +0800
+Message-ID: <dcd9b7da-2a7d-4acb-948e-e90b39c2fc25@huawei.com>
+Date: Wed, 2 Dec 2026 16:53:36 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 13/37] hw/arm/mpam: Implement PRI priority partitioning
+To: Jonathan Cameron <jic23@kernel.org>, Jinjie Ruan <2118537295@qq.com>
+CC: <anisinha@redhat.com>, <armbru@redhat.com>, <eblake@redhat.com>,
+ <imammedo@redhat.com>, <michael.roth@amd.com>, <mst@redhat.com>,
+ <pbonzini@redhat.com>, <peter.maydell@linaro.org>, <qemu-devel@nongnu.org>,
+ <qemu-arm@nongnu.org>
+References: <20261016094733.1898485-1-2118537295@qq.com>
+ <tencent_22716EE5A5A467448FFD5664D320278E1109@qq.com>
+ <20261103013739.47f3ef39@jic23-hlaptop>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <20261103013739.47f3ef39@jic23-hlaptop>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <874id2tc9y.fsf@draig.linaro.org>
-Received-SPF: none client-ip=2607:f8b0:4864:20::132b;
- envelope-from=maxz@spacecubics.com; helo=mail-dy1-x132b.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_NONE=0.001 autolearn=ham autolearn_force=no
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
+Received-SPF: pass client-ip=113.46.200.224;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout09.his.huawei.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -106,50 +73,138 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-(Re-adding qemu-devel to Cc)
 
-> This looks fine so:
+
+在 2026/11/3 9:37, Jonathan Cameron 写道:
+> On Fri, 16 Oct 2026 17:47:07 +0800
+> Jinjie Ruan <2118537295@qq.com> wrote:
 > 
-> Reviewed-by: Alex Benn�e <alex.bennee@linaro.org>
+>> From: Jinjie Ruan <ruanjinjie@huawei.com>
+>>
+>> Add the priority controls: MPAMF_PRI_IDR advertises a 2-bit
+>> INTPRI (0 = low) with no DSPRI, HAS_PRI_PART is set on the cache
+>> subtype, and MPAMCFG_PRI is readable and writable per selected
+>> internal PARTID, logging writes of DSPRI/INTPRI fields the IDR
+>> does not implement.
+>>
+>> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> I wonder if it is worth maintaining the flexibility of all the
+> rest of the code not assuming HAS_PRI when it is hard coded to 1?
 > 
-> What is the intention going forward, will the other parts of memory map
-> get implemented in the future? Is this model useful to anybody beyond
-> booting an Arm kernel and accessing the UART?
+> Maybe it is worth piping through the ability to turn each feature off?
+> Or simplifying the code by removing the checks.
 
-Thank you for the review!
 
-The intention is to implement all devices, with the most probable next
-devices being I2C, sysmon and sysreg. Generally for all devices the
-FPGA register map is available online.
-
-Currently I agree that the base board is not that useful in terms of
-modeled hardware, but instead of creating a large patch series as a
-first time contributor, I decided to start with a small subset, which
-allows basic usage in Zephyr. If you would prefer a larger series
-(with more devices already implemented) I can also follow that
-approach.
-
-Another point I would like to ask about is how to best handle device
-changes. For example the currently modeled board is Rev. 2. In the
-future some devices may change, so the currently used Xilinx UART will
-be replaced by our SC-UART. In that case, I would introduce a subclass
-for each revision and use a base class for shared hardware, similar to
-hw/arm/mps2.c. Is it better to introduce this structure already or
-wait until a revision change becomes necessary? Also would you prefer
--M scobc-a1 pointing at the latest revision, while keeping the revision
-explicit with scobc-a1-rev2 or just the latter with no alias?
+I think adding a switch is better; otherwise, the code won't be able to
+be expanded in the future.
 
 > 
-> It might be worth adding a link to the Zephyr board docs:
+> When I wrote that original I was mostly tweaking options and rebuilding
+> to see what bugs I could find in James' kernel code.  I think it
+> would be useful to keep the ability to do that, but I have no idea if
+> anyone wants the rich set of control parameters that needs. Maybe
+> x-has_no_pri or something like that to indicate debug only?
 > 
->   https://docs.zephyrproject.org/latest/boards/sc/scobc_a1/doc/index.html
+> BTW not sure how you decided which patches to keep my original SoB and
+> which not. I don't really care given this was ancient code I was
+> probably never getting back to, but maybe do another pass for what
+> was more or less straight out of the RFC vs needing a bigger rewrite.
 
-Will do!
+Will update the author!
+
+> 
+> Thanks,
+> 
+> Jonathan
+> 
+> 
+>> ---
+>>  hw/arm/mpam.c | 36 ++++++++++++++++++++++++++++++++++++
+>>  1 file changed, 36 insertions(+)
+>>
+>> diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
+>> index 7c33ec4..94e517b 100644
+>> --- a/hw/arm/mpam.c
+>> +++ b/hw/arm/mpam.c
+>> @@ -365,6 +365,13 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset,
+>>          return mpamf->cpor_idr;
+>>      case A_MPAMF_MBW_IDR:
+>>          return mpamf->mbw_idr;
+>> +    case A_MPAMF_PRI_IDR:
+>> +        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_PRI_PART)) {
+>> +            qemu_log_mask(LOG_UNIMP,
+>> +                "MPAM: Unexpected read of PRI_IDR with no PRI PART support\n");
+>> +            return 0;
+>> +        }
+>> +        return mpamf->pri_idr;
+>>      case A_MPAMF_PARTID_NRW_IDR: {
+>>          return mpamf->partid_nrw_idr;
+>>      }
+>> @@ -380,6 +387,8 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset,
+>>          return mpamf->per_nrw_id[nrw_part_sel].cfg_mbw_min;
+>>      case A_MPAMF_MPAMCFG_MBW_MAX:
+>>          return mpamf->per_nrw_id[nrw_part_sel].cfg_mbw_max;
+>> +    case A_MPAMF_MPAMCFG_PRI:
+>> +        return mpamf->per_nrw_id[nrw_part_sel].cfg_pri;
+>>      case A_MPAMF_MPAMCFG_MBW_PROP:
+>>          return mpamf->per_nrw_id[nrw_part_sel].cfg_mbw_prop;
+>>      case A_MPAMF_MPAMCFG_CPBM0...
+>> @@ -467,6 +476,24 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+>>          }
+>>          mpamf->per_nrw_id[nrw_part_sel].cfg_mbw_max = value;
+>>          return;
+>> +    case A_MPAMF_MPAMCFG_PRI:
+>> +        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_PRI_PART)) {
+>> +            qemu_log_mask(LOG_UNIMP,
+>> +                          "MPAM: Unexpected write to CFG_PRI when !HAS_PRI_PART\n");
+>> +        } else {
+>> +            if (!FIELD_EX32(mpamf->pri_idr, MPAMF_PRI_IDR, HAS_DSPRI) &&
+>> +                FIELD_EX32(value, MPAMF_MPAMCFG_PRI, DSPRI)) {
+>> +                qemu_log_mask(LOG_UNIMP,
+>> +                              "MPAM: Unexpected write to CFGP_PRI DSPRI when !HAS_DSPRI\n");
+>> +            }
+>> +            if (!FIELD_EX32(mpamf->pri_idr, MPAMF_PRI_IDR, HAS_INTPRI) &&
+>> +                FIELD_EX32(value, MPAMF_MPAMCFG_PRI, INTPRI)) {
+>> +                qemu_log_mask(LOG_UNIMP,
+>> +                              "MPAM: Unexpected write to CFGP_PRI INTPRI when !HAS_INTPRI\n");
+>> +            }
+>> +        }
+>> +        mpamf->per_nrw_id[nrw_part_sel].cfg_pri = value;
+>> +        return;
+>>      case A_MPAMF_MPAMCFG_MBW_PROP:
+>>          if (value & ~MPAMF_MPAMCFG_MBW_PROP_WRITE_MASK) {
+>>              qemu_log_mask(LOG_UNIMP,
+>> @@ -648,6 +675,7 @@ static void mpam_msc_cache_realize(DeviceState *dev, Error **errp)
+>>  
+>>          /* Cache specific bit */
+>>          mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_CPOR_PART, 1);
+>> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_PRI_PART, 1);
+>>          mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_PARTID_NRW,
+>>                                  s->num_int_partid < s->num_partid);
+>>  
+>> @@ -665,6 +693,14 @@ static void mpam_msc_cache_realize(DeviceState *dev, Error **errp)
+>>          mpamf->cpor_idr = FIELD_DP32(mpamf->cpor_idr, MPAMF_CPOR_IDR, CPBM_WD,
+>>                                       MPAM_CACHE_PART);
+>>  
+>> +        /* Priority */
+>> +        mpamf->pri_idr = FIELD_DP32(mpamf->pri_idr, MPAMF_PRI_IDR,
+>> +                                    HAS_INTPRI, 1);
+>> +        mpamf->pri_idr = FIELD_DP32(mpamf->pri_idr, MPAMF_PRI_IDR,
+>> +                                    INTPRI_0_IS_LOW, 1);
+>> +        mpamf->pri_idr = FIELD_DP32(mpamf->pri_idr, MPAMF_PRI_IDR,
+>> +                                    INTPRI_WD, 2);
+>> +
+>>          if (s->num_int_partid < s->num_partid) {
+>>              mpamf->partid_nrw_idr = FIELD_DP32(mpamf->partid_nrw_idr,
+>>                                                 MPAMF_PARTID_NRW_IDR,
+> 
+
 

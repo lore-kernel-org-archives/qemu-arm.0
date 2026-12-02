@@ -1,85 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4154A606A339
-	for <qemu-arm@archiver.kernel.org>; Wed,  2 Dec 2026 09:47:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4B5E606A32D
+	for <qemu-arm@archiver.kernel.org>; Wed,  2 Dec 2026 09:48:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NgF59VqU
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w9SuWzMk
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xYgux-0006fx-GM; Wed, 02 Dec 2026 04:46:28 -0500
+	id 1xYgud-0006au-Fw; Wed, 02 Dec 2026 04:46:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYguL-0006Tg-Th
- for qemu-arm@nongnu.org; Wed, 02 Dec 2026 04:45:50 -0500
-Received: from mail-pj1-x102b.google.com ([2607:f8b0:4864:20::102b])
+ id 1xYguH-0006TX-MG
+ for qemu-arm@nongnu.org; Wed, 02 Dec 2026 04:45:49 -0500
+Received: from mail-pj1-x1034.google.com ([2607:f8b0:4864:20::1034])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYguG-0004cM-Sa
- for qemu-arm@nongnu.org; Wed, 02 Dec 2026 04:45:47 -0500
-Received: by mail-pj1-x102b.google.com with SMTP id
- 98e67ed59e1d1-3b0ae87069dso5313107a91.2
- for <qemu-arm@nongnu.org>; Wed, 02 Dec 2026 01:45:41 -0800 (PST)
+ id 1xYguC-0004Ql-Li
+ for qemu-arm@nongnu.org; Wed, 02 Dec 2026 04:45:45 -0500
+Received: by mail-pj1-x1034.google.com with SMTP id
+ 98e67ed59e1d1-3b0ae87069dso5313068a91.2
+ for <qemu-arm@nongnu.org>; Wed, 02 Dec 2026 01:45:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796204740; x=1796809540; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=1VVHlPhB42pPBvt+N7hKZL5Ny6HerbSUfBKvzJv3P9Y=;
- b=NgF59VqU/HVMSUfdvaKnCcN7T/odC16+Wfwe5UqruAxF8wMDI3kc/fiwHTKKm1S32s
- ZqkQ1NpPblOZfqjD7hQiVk+cvaGd4EoeP3AsY8D+yd3Tn2IqinomI4hrBilzo2oPAvbw
- /zIQhqhAb5nAVAcorMnDgzv2mtyXiSff6dJZgrNFYEdGKMO2t5PZ61eZMlZFQpfd/Iaf
- 1hkIGOEq7jFUMxGqVoBl5S9ENWur4JT5Ut0HFUn/6PLSuZ0bm8x0GSQxVlarfaGwRtMy
- akRROvn35wVs5vzuUYGrQRf+yxovTBFUkjIl1Jsc9bVnf2qEz+OnIWIDw79FzYeaM/XS
- 8gJQ==
+ d=gmail.com; s=20260707; t=1796204738; x=1796809538; darn=nongnu.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=1d3pz0EARU+RvN7DInZrVKAKKVLYGWFocBFsYFkVMDo=;
+ b=w9SuWzMkUkDDOBbnICM0aYI1YTby0zUGh1oc2IN3GJoAsuh+/fQNGSnZOOLmpqaD6u
+ pLklfBGxYUseBQ/TYHhgnYuxpEw3lfJlF8eIb/BVVNyAxSSgxsUnHGXUBfLlEjtEmi9D
+ 6O/KbNUZ/lvvH6Kly6YaZD4iawGQz/8rcdk8bKBupQ7sh4lDTSbpwP2hAztIyt53OMDL
+ FjMbCeEA1IBxlzzlIB1jRiTcV+i+7d94AEX+FpluVtPWR4W9qLp7M5LRc13hw3yf9ij3
+ /exs0A1ali4CO/euw686aXdjxYkQrLsIlkW3JdhyDqsEnwuAVz3i3xVtJ2S3Yi2n7iai
+ Do3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796204740; x=1796809540;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=1VVHlPhB42pPBvt+N7hKZL5Ny6HerbSUfBKvzJv3P9Y=;
- b=sXNYHUu6VzqA4H9ADHGxzZVa/hdRji3QPCpYQMuwmGZD4B+202MQz/1vE34N2BryMN
- 2cJ8BDQ9Nfcd43tjCB7+cGnBFFp2132WH1mm/03ReEfxrQuNCcpD7C13PAoIxZVtFLVt
- N4Y8xAfJotwiieMVjhFY2bNs0TvjWvv6FdHghJbesap5fLNdmH1a+rU2fzx7yX3vNXM/
- 6ig+u2T/lzLcCmvXCGWltw24r4IuqVQ1Lp8h896R7ClS/Y1nput63CNb2SyPWpKRwmiN
- YU8E7kMPjmRpcgtAZ/q2h4M8nDoKL9pXWqF2NIK6Il4xtoJQCfqVIREYw7A5Qr/gTr48
- z9uw==
+ d=1e100.net; s=20260707; t=1796204738; x=1796809538;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=1d3pz0EARU+RvN7DInZrVKAKKVLYGWFocBFsYFkVMDo=;
+ b=bgohW0HSyVLeV4thRGOVadehBgUMfxa4VZGptoK9xSAmqbxUVP4Gs9sUrVn/I+w055
+ buP5qP5GELIPiKdjkoUzFvM8D3TaFwrng/18bIv+P0SNMDG3biViPALBiwOoOlrLkpzo
+ OiYVzuh/Zy8FlHRRZVDpuFrTVI9Tm4Sog5cvuuyAL8eB+PIOY6bb3NJ6mbyRqxG0oEER
+ 5s7WQxKRw4+8vDhzGzyzFqxU8nn9jcHRqRzEFkpER4C5rwYvVXYcBkhiJvRzb3pY1o48
+ Z+uaf7yVqmBm/yvuPuICdaLA6q/SXbtLhUIJEeVHSBoASZCWNcZcg1F0jYuNaIDxi6rj
+ nvUg==
 X-Forwarded-Encrypted: i=1;
- AL+hErHSF9eh7FOdlyZsYaM/iDBfg0gzQu1t+xfXQ+ecYY/WjTLR1buxGQ7ZHmPN+WvfFclZU9ZNhtp1QQ==@nongnu.org
-X-Gm-Message-State: APuU4Z8afrqXTIs3GsfJeJ/vy/u0LLR2KS0A4wgKSVFNvNTDQeo6dQDC
- TFSfMBQo2I914lZ+95It7q3pvthfCo/bb1NyeItqmJUGY1/Y2+7mbt7y
-X-Gm-Gg: AZFdTZd8qqqUn/V2amx5RShDtOxXJRwVyFwImcVCRlkksUn2IkF9FlkUVCw/nyDxzl8
- EKXc2tAZSQRnjbE2NM42HOwuDh3bfWgfX3VYrgyrZjAAg6mDQQLla0akhl1Ho2c839KzNaPb313
- lwba96aRRgwxli/B5XRgnRJtLZ5Jx1x8msC/pl8RxFhceEoJgd0BicCPzUOYmrLoaMUp7K4lWzX
- i4SQ4iXjZSVyQLglShx+SbBfVQrDznLaeFMwe/z8fB/utbOWdZqkZ1sDYfs7rRKYtEUiRKzC1G3
- yq6OsN3wU9sKFtQWJ3TQlNn9ioG954pdNfG0xFqhly0fX/EJQqFco2jxrQ2X1UYZ8+vukobVR8U
- wE/fLrbKmUvnfJe2cUvGDppQeGPpYwVT04yS6d9+eOJIDB2/hcXQ8W8u4jmK7A9XlsO1wqQDaae
- Pi3/L5eFXXmmMvA4QlHc2mRl1C40uIMV3j7BwKSb9aXDd/hRQJecVaHakj0SCbKfHuNO9g37Af0
- SeCQobG0CCEkYlcKW8LF65I2MoQmlTm0X+UwbkSRANk8WMbeM3e+2/Y6upyEAnmKmj7a7Ya1Prr
- Ynt72eqV9Ymvo4nu6AjA1i24kXDKi/Pl4OVF6rrm+O+BnFFc6pOIAmMkcQbMJtpiJCQorLYfeRZ
- QNJPRsabsz3ucFMvXv8Moy2oE4N+MfWo=
-X-Received: by 2002:a17:90b:134e:b0:3ac:9a5e:9ce7 with SMTP id
- 98e67ed59e1d1-3b41c96764dmr41701074a91.49.1796204740039; 
- Wed, 02 Dec 2026 01:45:40 -0800 (PST)
+ AL+hErHgc7skazORSEtIDCKBiuuk2NzjuAFmj4rHap2rusVLcO3ZGtCgoCq9Y1/e9LpUfjV9Pa3m4FT3yQ==@nongnu.org
+X-Gm-Message-State: APuU4Z91UdRSdFDbTdxE5CJoA/0M8AH6ucsvYVYfjWbF53wi9eHy4Z4k
+ Cgm+UF0vnEzpafhOzU3vC8O+YGXb0DKehXIhewoUvEA/qz4bVR00mqKg
+X-Gm-Gg: AZFdTZdu9HPCy+dGmvI4ZrCsqng5j9cAh4eVukSiiXreVNw7f5FzJ6sP9WoIZa8EAVk
+ MogITfTNFs/c1N7tPaRlhKdnj0RJOL1uBi4BG8yBVfS1PnGOtorS5pIuvxYU7NhFwcP7Yeuw4FS
+ RRTiQbaDUKpplhwKbyej2NwbIefJPv2UMsQZk2qW79Yikb6GU//yhsN59tQMEUr+JrWOC3tbrPj
+ iuV8XWBv7u7XetTDyouhY/JN5T8krFkz1bpE0g/f5qQynGBv0imRn0PL7blg8cqbWXxDP1R9kzg
+ TVKaOGaNabry+gIQwzkQV9zA6B4OpLYF/2dsrcNKD2PmzJQpliWaxfa4wxf1cZsGbNrHKBeZX8w
+ lkvAnmL8+qqKGl7JrUqJsEdh4R3rmlSnrlUytsnNGyXlrESePrFcGF/Pby+P3jfemL6PkYsIbbn
+ pA9yKi051G3/h846ZHmTdK29CPgm6WSgCQIUwcfNJpSdVqD5ZfHM0gapyDgSaLs19iPpbly6L6e
+ ATqX5SSmIyhDQfPqdFM18okcbXsc+Xlyh15kQNkLGREIoXtPXL33+OkifJoGhaA946VEd9wUX7A
+ jx3HkxLQSnLKgP7C1/CobIyX4NxrtPWSUt3ONUNV9PdOKi5+7n5i1shfG5tGuN5qq4qlhl5vbaE
+ RZRR6Qyl528jhRoEdrs21w+FZvLrmXSPu
+X-Received: by 2002:a17:90a:dfc6:b0:3b5:460d:eb80 with SMTP id
+ 98e67ed59e1d1-3b5460debc0mr15747258a91.5.1796204737828; 
+ Wed, 02 Dec 2026 01:45:37 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b44b21e19fsm24414884a91.0.2026.12.02.01.45.38
+ 98e67ed59e1d1-3b44b21e19fsm24414884a91.0.2026.12.02.01.45.36
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 01:45:39 -0800 (PST)
+ Wed, 02 Dec 2026 01:45:37 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Wed, 02 Dec 2026 09:45:20 +0000
-Subject: [PATCH 02/10] hw/char/cmsdk-apb-uart: Convert to Resettable interface
+Subject: [PATCH 00/10] hw/char: Convert UART and TTY devices to Resettable
+ interface (part 1)
+Date: Wed, 02 Dec 2026 09:45:18 +0000
+Message-Id: <20261202-char-resettable-1-v1-0-4c01e5a91154@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261202-char-resettable-1-v1-2-4c01e5a91154@gmail.com>
-References: <20261202-char-resettable-1-v1-0-4c01e5a91154@gmail.com>
-In-Reply-To: <20261202-char-resettable-1-v1-0-4c01e5a91154@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQqCUBBFf0Vm3YDzoJR+JVo87aYTYTHzFEH89
+ 6baXDgXztnIYQqnc7WRYVHX1xQgh4r6MU8DWG/BlOp0khiO19jgKCV3T7CwNHUDSW1O7ZHCexv
+ uuv6al+uffe4e6Ms3RPv+AR9NC4V1AAAA
+X-Change-ID: 20261202-char-resettable-1-1707e128a285
 To: qemu-devel@nongnu.org
 Cc: Michael Rolnik <mrolnik@gmail.com>, 
  =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>, 
@@ -92,8 +94,8 @@ Cc: Michael Rolnik <mrolnik@gmail.com>,
  Thomas Huth <th.huth+qemu@posteo.eu>, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102b;
- envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x102b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1034;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x1034.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -115,51 +117,48 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the deprecated device_class_set_legacy_reset() with the
-Resettable interface by implementing the hold phase in
-cmsdk_apb_uart_reset_hold().
+Convert the first batch of character device models in hw/char away from
+the deprecated device_class_set_legacy_reset() wrapper to the
+ResettableClass interface (hold phase), moving towards removing the
+legacy_reset callback from DeviceClass once all callers are migrated
+(as noted in include/hw/core/qdev.h).
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/char/cmsdk-apb-uart.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Oscar Alejandro Sánchez Lucero (10):
+      hw/char/avr_usart: Convert to Resettable interface
+      hw/char/cmsdk-apb-uart: Convert to Resettable interface
+      hw/char/digic-uart: Convert to Resettable interface
+      hw/char/escc: Convert to Resettable interface
+      hw/char/exynos4210_uart: Convert to Resettable interface
+      hw/char/goldfish_tty: Convert to Resettable interface
+      hw/char/grlib_apbuart: Convert to Resettable interface
+      hw/char/ibex_uart: Convert to Resettable interface
+      hw/char/imx_serial: Convert to Resettable interface
+      hw/char/mcf_uart: Convert to Resettable interface
 
-diff --git a/hw/char/cmsdk-apb-uart.c b/hw/char/cmsdk-apb-uart.c
-index 0631821..50cd472 100644
---- a/hw/char/cmsdk-apb-uart.c
-+++ b/hw/char/cmsdk-apb-uart.c
-@@ -309,9 +309,9 @@ static const MemoryRegionOps uart_ops = {
-     .endianness = DEVICE_LITTLE_ENDIAN,
- };
- 
--static void cmsdk_apb_uart_reset(DeviceState *dev)
-+static void cmsdk_apb_uart_reset_hold(Object *obj, ResetType type)
- {
--    CMSDKAPBUART *s = CMSDK_APB_UART(dev);
-+    CMSDKAPBUART *s = CMSDK_APB_UART(obj);
- 
-     trace_cmsdk_apb_uart_reset();
-     uart_cancel_transmit(s);
-@@ -390,10 +390,11 @@ static const Property cmsdk_apb_uart_properties[] = {
- static void cmsdk_apb_uart_class_init(ObjectClass *klass, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(klass);
-+    ResettableClass *rc = RESETTABLE_CLASS(klass);
- 
-     dc->realize = cmsdk_apb_uart_realize;
-     dc->vmsd = &cmsdk_apb_uart_vmstate;
--    device_class_set_legacy_reset(dc, cmsdk_apb_uart_reset);
-+    rc->phases.hold = cmsdk_apb_uart_reset_hold;
-     device_class_set_props(dc, cmsdk_apb_uart_properties);
- }
- 
+ hw/char/avr_usart.c       | 11 ++++++-----
+ hw/char/cmsdk-apb-uart.c  |  7 ++++---
+ hw/char/digic-uart.c      |  7 ++++---
+ hw/char/escc.c            |  7 ++++---
+ hw/char/exynos4210_uart.c |  7 ++++---
+ hw/char/goldfish_tty.c    |  7 ++++---
+ hw/char/grlib_apbuart.c   |  7 ++++---
+ hw/char/ibex_uart.c       |  7 ++++---
+ hw/char/imx_serial.c      |  7 ++++---
+ hw/char/mcf_uart.c        |  7 ++++---
+ 10 files changed, 42 insertions(+), 32 deletions(-)
+---
+base-commit: bbece0805c03c25f51a8cd89c39142f4f76a6567
+change-id: 20261202-char-resettable-1-1707e128a285
 
--- 
-2.53.0
+Best regards,
+--  
+Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 

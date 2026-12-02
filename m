@@ -1,119 +1,98 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73C5B606A322
-	for <qemu-arm@archiver.kernel.org>; Wed,  2 Dec 2026 21:44:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E9F1606A322
+	for <qemu-arm@archiver.kernel.org>; Wed,  2 Dec 2026 22:19:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dT4tnrro
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=f8twNxni
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xYs71-0001xJ-D0; Wed, 02 Dec 2026 16:43:39 -0500
+	id 1xYsey-00041n-76; Wed, 02 Dec 2026 17:18:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xYs6z-0001wJ-8h
- for qemu-arm@nongnu.org; Wed, 02 Dec 2026 16:43:37 -0500
-Received: from mail-pf1-x42f.google.com ([2607:f8b0:4864:20::42f])
+ id 1xYsew-00040x-88
+ for qemu-arm@nongnu.org; Wed, 02 Dec 2026 17:18:42 -0500
+Received: from mail-pf1-x42c.google.com ([2607:f8b0:4864:20::42c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xYs6w-000402-CO
- for qemu-arm@nongnu.org; Wed, 02 Dec 2026 16:43:36 -0500
-Received: by mail-pf1-x42f.google.com with SMTP id
- d2e1a72fcca58-8a06e79e152so6607210b3a.0
- for <qemu-arm@nongnu.org>; Wed, 02 Dec 2026 13:43:33 -0800 (PST)
+ id 1xYseu-0004Nb-3L
+ for qemu-arm@nongnu.org; Wed, 02 Dec 2026 17:18:41 -0500
+Received: by mail-pf1-x42c.google.com with SMTP id
+ d2e1a72fcca58-8c4cc85a315so8627694b3a.0
+ for <qemu-arm@nongnu.org>; Wed, 02 Dec 2026 14:18:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796247812; x=1796852612; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796249918; x=1796854718; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=ShcPgaD6nEyu3adKU+7AMZmSm2V59pqnCZtU2jv+LBw=;
- b=dT4tnrromM5Dz/JnGFjuN9GwdFkXHYj6gP26UoOd+DM+2ChUnojFHtCYQD8WkMDTqR
- IOanb+7ItSiq2g3DHYwGbjOqy+P/TlmlrQPHXO84gEiwTvCGerVUtunebXK7oEFUoCfI
- He7/Hkge4DhVSxQMzDqiYPqeQC4J8qSurHhOOeZKVUXQDUx1JTINkH36xj9/5s+rljxV
- NxOxy2QOEz4X1MDRRGmk09zUiGKddU8t7tooxNG0cOyJMhG/r/xv5BaS5WF6/nTzzydc
- zqi7WkkdI9t9WGVj0z4nrBEVJ6FsQOfRfQ/vIsDWAxTUo/ie9K9XYbQ7jgMNa4VDpIG9
- a0AQ==
+ bh=GBh7RraHSb+VFcuL8oEpoW5wSl4q65mPCjZG1rmWwvg=;
+ b=f8twNxnixtXrXuj5qOjnQEqzCYgG1/imohj6bylFcmsDBi2cny9eouIuaiYkGOSNV0
+ HBcubeXly+6Wvvu8MI74UrQwVe03Xmof85H5D2XXEWaq1+nlxj95X02/0r78ryqw5iw5
+ Xk57tW7U1/8J1/6tdyZa2ULz9SeAJPL92iacLKVz4S2IaoApwPUrwOt8Olh7iMB6d8G/
+ rraWG9IEJ/5pSIKJUidot35IE0yqk9A9qO9guW/VSzoj2VNJ3TgtiiDZd8wy1koCAv68
+ /XihXrPJx9tMuXa2e9Op2iyBGNHfHv8Gv6WgYiuKRrJC+3gw7SkoUUeVrraDL8E9tvjk
+ LVoQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796247812; x=1796852612;
+ d=1e100.net; s=20260707; t=1796249918; x=1796854718;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ShcPgaD6nEyu3adKU+7AMZmSm2V59pqnCZtU2jv+LBw=;
- b=fCw8dkLSrZ7Eg2AgW7b4qe6btwIMntYnt7ht77H2v+f0omyRzXlIXfrPNikgVMXNKi
- NuQFsTEqecUdL49fAJgMbspMjU2Da4kzKQApiQ8wUMjZfz4/e1moJ1io576YIycUTpdl
- 6gyWjTi1A7D/WVUOMbEliF7l8L8VQU36s2Sx607fo4tTHXT9Df71pc+qojKs1491jKyZ
- EZx68PXZhQXwbb2q4gjNYKbNGfOHu0uQJszTutqIznqbx34SLgrUqQJEg/sIzD/roftM
- BHRm0Eth0Gxjzq+Z7JmmyS5bbYpW4lmx5jmoKaeGqxY6wIlDWROqbycsAm+nvM/5CZRj
- 3x1A==
-X-Forwarded-Encrypted: i=1;
- AL+hErFWLHeXejrqdlMOKR9mKHY9OFS7R1kQiiGy0F8jr7zZhXDPV06nqm7djOLA26Ik0zDs260TvoTjzw==@nongnu.org
-X-Gm-Message-State: APuU4Z/a3cIuJahbk6ZUKq7HS3Y4T6+qQjCpqhPLjeD8WrVOzquhGLrD
- q9FBAslyJbVfOs7DthtpAQpnW8haxK+f/Sqk0btGxUUh/imqbvaY4c/LFH5uuBh44B4=
-X-Gm-Gg: AZFdTZfnhKrbqREjtIznXLq8VhbFUH7aWBmT3s5RvPsd+8MTYAHAiqCzCKtvQq+KyTu
- GchRxoW6D1RBplx1l6UdliPPWC3L7SzzlmBpteQesR3hsrkMzIaL5/kKXiMnUoTITk+bNyXaI6O
- lk2/l1Ya2fUds3CaT0JPFJCLGsih1vBCZd8gRETlWHk/DdscvuOrmgV2LVZLXUJEUPCRl3aMXOV
- sfSpWo1Wp3rpAKq2i82q5THRotOTt8xoHyF1MP4mQEmyXX8CDhASHIL9uzEJChUzRtPLIC+f0Wp
- TufkswH97jZF23YTb6+6eQScp3LedZ7Rs7ojzCJ41orpIjnSGtRpKchFHAFROVgA7VS04aRBwzi
- tly35syZ4L0GrzaS+9AU8/tnpOP2wC9BIlyhK8eFADCKqx1LumjrxBlCu6Y3JB28h/KqEv1zVXy
- bRoWwLMvElNyebPi5J8OJf6fD0tKHWDoHHptyBOxDX4UlMYZxgsJELSMwMd3Ao8MQ2aCYBJKRW9
- D9ybAZBGwsPoJSuG6UYgcji0PK9UFMVQq9KSXuY3hEQS/5t8p9LOxnHekj8InQFJdoIJVvaQ7mY
- UgG9oC+utnm83EsgXC/Wg5wgx4eApnbVGWLihqeAcZXAbNw6nT58oKBpV1m2jBXQfgt1I+g=
-X-Received: by 2002:a05:6a00:1707:b0:8a0:4807:456b with SMTP id
- d2e1a72fcca58-8c87ca52038mr36374209b3a.37.1796247812283; 
- Wed, 02 Dec 2026 13:43:32 -0800 (PST)
+ bh=GBh7RraHSb+VFcuL8oEpoW5wSl4q65mPCjZG1rmWwvg=;
+ b=139oN6rQWXFk58+1394SC2Uk2QM+6/oWDdF5MnT0Gz3xySS/6+HhqJroLkP/2+8+ej
+ a7z4e2/HEaYEU4durhXQhUguKKPMplhXDlzr1pckOG5YvzI5gvXWslRVf1GXfOW0fGWD
+ DgKYFPh4r+Uhy00o18okWYUeE3PYicVC/crFrbssIyUlngfpOfFtLDAnO/j7VtntnhdZ
+ j2OT4yZnmKK68OdN1IxSPv0P247Yty1cvHFPrK1ZsYHsoKMuarm8cFQuVZ8O09PGqASi
+ Gh1JjwDURQSDf3R+RVFLW4pBcRrNuyOzVC5nWQBObbtbFftnnKjgTXyJpHJ/F0TqJBnq
+ +5nw==
+X-Gm-Message-State: APuU4Z+iUP1RPBhzol5n5LY7rv1KqK8S68ozyb/tfcNluPMCHPZQEe70
+ jEXQBryUlfzhQhtuGRpwkas/x9yGDFXfBi5TiUXyEpAH1ovirCclF4FFa6CuMCIw65s=
+X-Gm-Gg: AZFdTZfWbkE7xJ+IsWuGvtzbrKuQ6LDgJNTuTUMFUyXlxtEJQ+/bsyFDoI2Bs/E4u5K
+ wh7x6jRAkiXTwlVQ0IIgtrycEdbDrdrKpM7p16uyAV/fk+9uiYOSfhWRMnAO8Dx7LxdI9wVnZ2O
+ /7eJoYn5DN+FUPQsHb/dIUnedMMKZmKrKuzmcgflQtI5Sz4dzcu7IxO71QeovoS+Y4bKChjebzV
+ 1Dpm4RajEHvym9g7tgrkN50BFQR9GkaU84TzdbysIuMC5RZ2XW7rnXOg1aDZCjaQuHK/dIRH4Ca
+ hmOT7oNZVT+1znGT6i8ynltBywgd2O0y5AZwF2hIBxaAebC1duJeKB+nFgiHicD5HwC86rbYnqJ
+ pslyQM9b68etFIBNM/aL8We/mBzVbHuAN66zIdS2664pT6wfhmAIwLqx7ees2shy1OoAwzRtsWk
+ MwIJFiW2bedRKNmY/anu7gH6d3HjDPto3+I1iep9sO8U7q1cXGopww4GGgM5fAvq6zb/IPHwiEg
+ dPTtEHgW8FJEvC7mRzRxvy3qHdObRwtybha0hTkJe3w23yWuHMt/YXNAh/d5qQSHfIDbWfTmjmV
+ XUbHgcvc12HbTo/wT0PwJicbBcp8Iz5eWOv+g0pQZDaerb8Y9Zk4Ti2iepi86dEMq4q0xg==
+X-Received: by 2002:a05:6a21:6e82:b0:3e2:1656:b7c9 with SMTP id
+ adf61e73a8af0-4014e949c26mr43799879637.66.1796249917700; 
+ Wed, 02 Dec 2026 14:18:37 -0800 (PST)
 Received: from [192.168.0.4] (174-21-68-150.tukw.qwest.net. [174.21.68.150])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8c87334890csm22704124b3a.33.2026.12.02.13.43.31
+ 41be03b00d2f7-cde6cfc80d4sm23201617a12.6.2026.12.02.14.18.37
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 02 Dec 2026 13:43:31 -0800 (PST)
-Message-ID: <17a5ac94-7311-4d11-95b9-524ebb34c0a4@linaro.org>
-Date: Wed, 2 Dec 2026 13:43:29 -0800
+ Wed, 02 Dec 2026 14:18:37 -0800 (PST)
+Message-ID: <748789ed-bd3b-493c-bed0-fcc97c4e872c@linaro.org>
+Date: Wed, 2 Dec 2026 14:18:35 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/6] fpu: promote force_soft_fma to force_soft_float
-To: =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>,
- qemu-devel@nongnu.org
-Cc: Aurelien Jarno <aurelien@aurel32.net>,
- =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>,
- Chinmay Rath <rathc@linux.ibm.com>, Helge Deller <deller@gmx.de>,
- Chao Liu <chao.liu@processmission.com>, Weiwei Li <liwei1518@gmail.com>,
- David Hildenbrand <david@kernel.org>,
- =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>,
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, qemu-riscv@nongnu.org,
- qemu-s390x@nongnu.org, Brian Cain <brian.cain@oss.qualcomm.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Ilya Leoshkevich <iii@linux.ibm.com>,
- =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Song Gao <17746591750@163.com>, Palmer Dabbelt <palmer@dabbelt.com>,
- qemu-arm@nongnu.org, Stafford Horne <shorne@gmail.com>,
- Peter Maydell <peter.maydell@linaro.org>,
- Yoshinori Sato <yoshinori.sato@nifty.com>, qemu-ppc@nongnu.org,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Bibo Mao <maobibo@loongson.cn>, Xianglai Li <lixianglai@loongson.cn>,
- Laurent Vivier <laurent@vivier.eu>, Jiaxun Yang <jiaxun.yang@flygoat.com>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>,
- Nicholas Piggin <npiggin@gmail.com>, Aleksandar Rikalo <arikalo@gmail.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Glenn Miles <milesg@linux.ibm.com>
-References: <20261201113005.394788-1-alex.bennee@linaro.org>
- <20261201113005.394788-6-alex.bennee@linaro.org>
+Subject: Re: [PATCH v3] linux-user: retry ignored ELF load hints for PIE
+ executables
+To: Artemii Mashanov <ralerrdirsardx@gmail.com>, qemu-devel@nongnu.org
+Cc: qemu-arm@nongnu.org, laurent@vivier.eu, deller@gmx.de,
+ pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
+ alex.bennee@linaro.org
+References: <20261130225027.115785-1-ralerrdirsardx@gmail.com>
+ <20261202135444.34994-1-ralerrdirsardx@gmail.com>
 From: Richard Henderson <richard.henderson@linaro.org>
 Content-Language: en-US
-In-Reply-To: <20261201113005.394788-6-alex.bennee@linaro.org>
+In-Reply-To: <20261202135444.34994-1-ralerrdirsardx@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42f;
- envelope-from=richard.henderson@linaro.org; helo=mail-pf1-x42f.google.com
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42c;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pf1-x42c.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -125,31 +104,108 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/1/26 03:30, Alex Bennée wrote:
-> Rather than only tweaking fma allow any hardfloat test failure in init
-> to force back the softfloat path. This is going to be used for
-> testing.
+On 12/2/26 05:54, Artemii Mashanov wrote:
+> On x86_64 hosts that cannot map the preferred AArch64 ET_DYN base,
+> mmap() may place the main image near QEMU's host mappings, causing
+> subsequent brk growth to fail.
 > 
-> Signed-off-by: Alex Bennée <alex.bennee@linaro.org>
+> Retry with lower page-aligned hints for main ET_DYN images without
+> reserved guest address space. Add an AArch64 static PIE regression
+> for heap growth, memory access and restoration of the original break.
+> Allow individual TCG tests to select static PIE linking.
+> 
+> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4645
+> Signed-off-by: Artemii Mashanov <ralerrdirsardx@gmail.com>
 > ---
->   include/fpu/softfloat.h |  6 ++++++
->   fpu/softfloat.c         | 18 +++++-------------
->   2 files changed, 11 insertions(+), 13 deletions(-)
+>   linux-user/elfload.c          | 24 +++++++++++++++++-------
+>   tests/tcg/aarch64/brk-pie.c   | 28 ++++++++++++++++++++++++++++
+>   tests/tcg/aarch64/meson.build |  1 +
+>   tests/tcg/meson.build         |  8 +++++---
+>   4 files changed, 51 insertions(+), 10 deletions(-)
+>   create mode 100644 tests/tcg/aarch64/brk-pie.c
+> 
+> diff --git a/linux-user/elfload.c b/linux-user/elfload.c
+> index c188fa0..f45326a 100644
+> --- a/linux-user/elfload.c
+> +++ b/linux-user/elfload.c
+> @@ -934,7 +934,7 @@ static void load_elf_image(const char *image_name, const ImageSource *src,
+>   {
+>       g_autofree struct elf_phdr *phdr = NULL;
+>       PGBRange range = { -1, 0 };
+> -    abi_ulong load_addr, load_bias, error, align;
+> +    abi_ulong load_addr, load_bias, error, align, mmap_hint;
+>       size_t reserve_size, align_size;
+>       int i, prot_exec;
+>       Error *err = NULL;
+> @@ -1073,12 +1073,22 @@ static void load_elf_image(const char *image_name, const ImageSource *src,
+>           align_size += align - 1;
+>       }
+>   
+> -    load_addr = target_mmap(load_addr, align_size, PROT_NONE,
+> -                            MAP_PRIVATE | MAP_ANON | MAP_NORESERVE |
+> -                            (ehdr->e_type == ET_EXEC ? MAP_FIXED_NOREPLACE : 0),
+> -                            -1, 0);
+> -    if (load_addr == -1) {
+> -        goto exit_mmap;
+> +    mmap_hint = load_addr;
+> +    for (;;) {
+> +        load_addr = target_mmap(mmap_hint, align_size, PROT_NONE,
+> +                                MAP_PRIVATE | MAP_ANON | MAP_NORESERVE |
+> +                                (ehdr->e_type == ET_EXEC
+> +                                 ? MAP_FIXED_NOREPLACE : 0),
+> +                                -1, 0);
+> +        if (load_addr == -1) {
+> +            goto exit_mmap;
+> +        }
+> +        if (ehdr->e_type != ET_DYN || pinterp_name == NULL || reserved_va ||
+> +            load_addr == mmap_hint || mmap_hint == 0) {
+> +            break;
+> +        }
+> +        target_munmap(load_addr, align_size);
+> +        mmap_hint = (mmap_hint / 2) & TARGET_PAGE_MASK;
 
-Why should a libc's broken fma disable the use of hardware addition?
+This makes no sense.
 
-Nack to that.
+There's no need for a loop.  You can choose the "correct" value straight 
+away.
 
-I'm open to a function, void force_soft_float_for_testing(void), which 
-sets both force_soft_fma and a new force_soft_float variable to true.
+(1) ET_EXEC of course requires exactly load_addr.
+
+(2) ET_DYN *could* be always 0, allowing the kernel to select the 
+address, but...
+
+(3) ET_DYN *should* be load_addr if we can allow that, to support 
+prelink.  We can do so when:
+
+(3a) reserved_va has already has split the address space
+(3b) load_addr isn't "near" brk.
+
+Therefore this becomes
+
+     mmap_hint = load_addr;
+     if (ehdr->e_type == ET_DYN
+         && !reserved_va
+         && !near_brk(load_addr) {
+         mmap_hint = 0;
+     }
+     load_addr = target_mmap(load_addr, align_size, PROT_NONE,
+                             MAP_PRIVATE | MAP_ANON | MAP_NORESERVE |
+                             (ehdr->e_type == ET_EXEC ?
+                              MAP_FIXED_NOREPLACE : 0),
+                             -1, 0);
+
+Writing the near_brk() predicate is an left as an exercise for the 
+reader.  Note that we already have tests vs brk in 
+common-user/probe-guest-base.c for very similar reasons, so there's room 
+to rearrange and share code.
 
 
 r~

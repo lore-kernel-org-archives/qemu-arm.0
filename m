@@ -1,141 +1,162 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD85F606A322
-	for <qemu-arm@archiver.kernel.org>; Wed,  2 Dec 2026 20:57:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1873606A68A
+	for <qemu-arm@archiver.kernel.org>; Wed,  2 Dec 2026 21:12:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HjrkU75Q;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KHlnqfEZ
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ezIMg9Fm;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cCVZVAaC
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xYrNr-0004vH-4Y; Wed, 02 Dec 2026 15:56:59 -0500
+	id 1xYrcp-0007n7-66; Wed, 02 Dec 2026 16:12:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xYrNo-0004um-31
- for qemu-arm@nongnu.org; Wed, 02 Dec 2026 15:56:56 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ id 1xYrci-0007lk-Dr
+ for qemu-arm@nongnu.org; Wed, 02 Dec 2026 16:12:24 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xYrNl-0006lW-NQ
- for qemu-arm@nongnu.org; Wed, 02 Dec 2026 15:56:55 -0500
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+ id 1xYrcd-0007lN-0V
+ for qemu-arm@nongnu.org; Wed, 02 Dec 2026 16:12:18 -0500
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B2Iu6JZ1910262
- for <qemu-arm@nongnu.org>; Wed, 2 Dec 2026 20:56:51 GMT
+ 6B2Iu3IC3206358
+ for <qemu-arm@nongnu.org>; Wed, 2 Dec 2026 21:12:13 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 4kLobuzdoNOeHMCbbYFSLYI3LotT9xPAUa63YZqK3ak=; b=HjrkU75QHWseV1Wk
- huwRcv1MszsDAsf/kvXKNIpjdQ8TG7FX1082rwwLECif8AsILeBgH3OrSrKrTGlW
- 6OfR+NZznMllhPPmUSoV1PLAV3HbcEl85OGEhzUgG9AFn3Y7FaDycSqcLA9hPZma
- lqWsCB1gMPkIDfMvUJKkJ/loLbyCC/Q96071ynkNsJckwlqVUiRp4VYcCVT/GhCk
- MgGNF3Ume9VCmUAqbjZk40P2fZi1iijMQs3k6kg/5FiehjWdGDh1U+7TLhI4Ogej
- W4cAkvHdq5yWgwr5Hq6eLwmyZCNsggNLpec1O5tzVEyA0j1ZYuJ0X98M+zu362Au
- JsvHdA==
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
- [74.125.82.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj432ap4-1
+ HSnyKKICQVhnLffUbYxGu/rnMbqMm9+yR+7x5EjLp9w=; b=ezIMg9FmeP+SNgHz
+ KmJaRo+E/4yoJcWqKmMpOy9Br/04QbDvQ3QxL1UpM3ToNL2hnuvQzjkfGS8ezrHL
+ Y1eUm4f+JRBDDpUjcZD+RsG6C1qoFAoLJU8oBj91mQO8vCgojLf3ilFZs8BlJr+o
+ rz3keRLBF84jx3fVxuUTc3u9nlhZ1EJ/ZYQKjWSrgl5iF7buE8hc9vaN1AUl0i9v
+ x9aRr46l3sy8PdRRtbH/m+NMbXgyp4gEHv4VYQSvE90+NKVo6I9qQXSxcfJvQVh8
+ gRxdi+idlrF/rJjeL4tvwhoQUb5Sl/q13X4tSAx65hh/cr2ME3DMlHM5Vaq807Fk
+ fde7/g==
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj56jb4c-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-arm@nongnu.org>; Wed, 02 Dec 2026 20:56:50 +0000 (GMT)
-Received: by mail-dy1-f198.google.com with SMTP id
- 5a478bee46e88-386a65fca25so13436275eec.0
- for <qemu-arm@nongnu.org>; Wed, 02 Dec 2026 12:56:50 -0800 (PST)
+ for <qemu-arm@nongnu.org>; Wed, 02 Dec 2026 21:12:13 +0000 (GMT)
+Received: by mail-dl1-f70.google.com with SMTP id
+ a92af1059eb24-1383723dfddso1807202c88.0
+ for <qemu-arm@nongnu.org>; Wed, 02 Dec 2026 13:12:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796245010; x=1796849810; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1796245932; x=1796850732; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=4kLobuzdoNOeHMCbbYFSLYI3LotT9xPAUa63YZqK3ak=;
- b=KHlnqfEZuj58kJRAurpzGy7ty944GGlSFHJAv55C57ueeupzogJAvXtbDeHDYKYUhP
- tWmemjM5WuOVVLJx9KMW91FJYSxVlQzuaMC6h4qIFgnEZsKQXkVmarhNsQ9nYNYNxbTp
- IbiMc9hNxv/wF1R5lsohvsF5c6pNtEf0vO10kJ3TNlPqGem2nWOH66mljpZTXMW7PlOi
- Qxl51kd3rlwVMC/it3jbE/Or0MqZgTOBiCpWOg4pRoKYON1mCHTVY6BTuXmjP5LNQJL/
- /wTKEIAqWaLPSVHkCcKMxRfqsxq68fxNr/fBlIYRr6WxAN9oGchcdpxcsyP0CINmNO3n
- k9MQ==
+ bh=HSnyKKICQVhnLffUbYxGu/rnMbqMm9+yR+7x5EjLp9w=;
+ b=cCVZVAaCpn1a2+Dp331ToAEr6EC5yuVkI1umNNA4ZZS63RCanBlU94P+jADUzAgo/f
+ PRqa2cm98mLZhSLOmHQEcDggP3snrcvXd/npbAKAc0BiW4gmPWTUJ5OZd656YvZTfp2c
+ D5pXxmAay7MhH40L8oygU/0aokbGHxaoAyLlFwB+hzq3i8BoT1pIozuv0Hlb6lU7h6VE
+ uzQcz/GHtQTrQjhIxATYZGRDOvj1Zcz7OC4v9Hmiwxlq46e0hskHbbSG1NUDx41PS2sO
+ E7rAGvM7VWz7ZOT0u8qUjlrifAIAZ2dXj0vBvcYH97a7jzYdYufARUbcZU8L4cQRwZuy
+ VYMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796245010; x=1796849810;
+ d=1e100.net; s=20260707; t=1796245932; x=1796850732;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=4kLobuzdoNOeHMCbbYFSLYI3LotT9xPAUa63YZqK3ak=;
- b=VfDmYQwZWGfWerpoOu5dq+pK14Fy40Vl++niKNGzofzRL/YuGBeu3/CRyBDrkcsfwy
- vvxvLx7VC0NEHBUqg8RlHkqThrBilmZhMshHjMpQF2//D6yUiex4kURWRDzqM2Oixi9O
- C8HFmMhZqWEw5Fbc+YuDIbzy3QzDqncM7t9v71p7EJpPR9mfcFbKRKfSwOI8/A9nG5wS
- 8TkYiDoN48q7x8dHkWkuuF9hPzuwXI6xi7Sn5oaXdr3nWUnLWZfi3rBWeuPk9Jf6nUwX
- PLaQTPNtlcae7mUpHQbuFJWj+TmHVAnSmBqznQ6Q/DC9oC8nCqcxXdUNRPtXijTSrV7p
- vqsA==
-X-Gm-Message-State: APuU4Z8g7i35KSdrwOwXB38M9IVtLIMJUCjPAE0CEg3MbpWN/qKb9Haw
- HDB2V5YxIMQp1XSlCuIWTkb9wtsxr6aXpJE9dSF4M85IKTIkexiIynX1ZkiGyvwtfjZ5ShToHiN
- W3InESBL6+nzMjNieatDMe+93xYuRTyze0n3yID+KUcSPuiG91+mDVbc=
-X-Gm-Gg: AZFdTZfSthl/6sshfewOh8/+NdAdSucXglSxbSofHTwHp21J5Nooij6EQdu06O5Vc8O
- I6+evIezurLQGiX9PpiXjSIqtxCePd9ilrVSlo58M2i/s4tS+5lUdlKKBE+SXVMJuukYsJv24xR
- wd9Yg0e3g5+kG8kz6HsL8IXfUlB3SCp1RG/BYzQyEt3WPzFPNpwixbAuXlrYIR3zuFEJzbDJM8/
- Jc7wnpzn+e9uLauIAeNzHeUtWHj8cat0Kz2olENREQPgJhjYr/etNqBs/6yONDibw1djGusf/r4
- Q37haec4w96KQq2lDmbkugUQwya2LRbDbVaoYZuzvAjzYYEoNHT3V2zERrC6ZsZYeuyDUayCQe5
- 67ibxzwQZeM8yezhtI+Reqq8EnrcqL86k7+e0sLj/9pLL/SQagX0l9zCXmxUyH4WK3fFgF0MlNx
- CEZD7xvLmRDDWi10gE6T0u2TbRXP1WRJfvsRdz8IvC0g==
-X-Received: by 2002:a05:7300:f403:b0:386:fbc1:95ca with SMTP id
- 5a478bee46e88-386fbc1a083mr14202801eec.33.1796245010210; 
- Wed, 02 Dec 2026 12:56:50 -0800 (PST)
-X-Received: by 2002:a05:7300:f403:b0:386:fbc1:95ca with SMTP id
- 5a478bee46e88-386fbc1a083mr14202770eec.33.1796245009469; 
- Wed, 02 Dec 2026 12:56:49 -0800 (PST)
+ bh=HSnyKKICQVhnLffUbYxGu/rnMbqMm9+yR+7x5EjLp9w=;
+ b=g7wNZw07q1k0wpH5Zu8VSMUsUSkHxTivv2EoFJFAnjDASUotyLpJ4fCHgx9R3gHqIe
+ PpB0NYCpWCfIDdOOlfBbRskwErLVNUHC8qArDusa94usJ8C4NcK6/v4EWbaTIKyxK7QD
+ o1qwJrezAh/CTGl4hCbIDFwio42gEH3ZCdAQj5AzVaoIKvA+mN2yOHa6+/3MNzfVOKOt
+ YlPhL6U5N9uEmNctYDdhhbPKX6QN1KYlIQIKPvAPwq7WWWQd943dH6GQdW+qrAnqgsU3
+ /coO9bp474Bp/aGM8nrBnIt00v837Qayo1uqb5qon+yJ29ZyqOI64XfLrtHa89NGadk+
+ pv7w==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEs3qhyG5BVie4mzqldE9BitwqtM+S65NdiPkOD8xn/jcQqjGQVBt2AqsP1bnt8CpUT9DsI3bCvAA==@nongnu.org
+X-Gm-Message-State: APuU4Z8MTCFQvRDBzv0DGFSILvoOk10ky+rhbGlQbvKeqB1cQBrhStpm
+ VjlGeDHENOUAAC0bFm9kmnrKdvaicb6f7lOe4c0PAxUeTMRFh+wUvvaMBNqTiwb/ua5PGwXel9F
+ /x3itcjr+3YH1e3d5mhfQTkgT7Bq5b1/NFuuXe4odKbIP+LDW6DfDFQ8=
+X-Gm-Gg: AZFdTZeFMoXPFZirSAbJipzGX0pt56MJexWJs2d/WWvBZkWAnwusKB2DxkygIHeZPDS
+ 4kauIaSrXu1VK/U0nfIXfYa6qWP4LlKV96a2rZuPbIPke4O9C7DFCHhIw3FdWGLLYjta1m4DNrz
+ YCdSPBmWqmRV1wWeFM+PHD+ZoZLWOqiRtJ01duDYdqzwwC7KzfIQ2fQY+q4Xr53PGealg7hnnlJ
+ 4LUvhnZ8kd+f0TWusSisw/eIKHhV1KigoTJcr21bPi7lnvNaEFC3QidHpB9pSAdWV3FR9Wgs7to
+ M9IlfasT1Y5JLIVYbTWslpy/vGGnR3WbyB5E3rC/PNo6gSg4tp12PfcNL3NNxV5JCVVLs9F5a1Y
+ 0r/2uouTqDYxx2iuz4lForLn6qtladqf1/B1STSMt7QquhiwXRBGf87e6c646zxFWKyeUWWAy4J
+ fgEgN8nIdsU98ailLMWwZ5Tl9/39cGm/uu8/o2ICs3Yg==
+X-Received: by 2002:a05:701b:2815:b0:1b5:22d1:1eb5 with SMTP id
+ a92af1059eb24-1b55693615emr41422636c88.37.1796245931753; 
+ Wed, 02 Dec 2026 13:12:11 -0800 (PST)
+X-Received: by 2002:a05:701b:2815:b0:1b5:22d1:1eb5 with SMTP id
+ a92af1059eb24-1b55693615emr41422560c88.37.1796245930875; 
+ Wed, 02 Dec 2026 13:12:10 -0800 (PST)
 Received: from [192.168.1.199] (192-80-163-190.dyn.novuscom.net.
  [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-386992b404bsm103761949eec.1.2026.12.02.12.56.48
+ a92af1059eb24-1b55681301asm95678076c88.8.2026.12.02.13.12.08
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 02 Dec 2026 12:56:48 -0800 (PST)
-Message-ID: <a32405f0-d878-42ac-b328-d70b0b1a69fa@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 12:56:47 -0800
+ Wed, 02 Dec 2026 13:12:10 -0800 (PST)
+Message-ID: <35f2b44e-e531-447c-a5ef-d6bff75a146f@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 13:12:07 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] linux-user: retry ignored ELF load hints for PIE
- executables
-To: Artemii Mashanov <ralerrdirsardx@gmail.com>, qemu-devel@nongnu.org
-Cc: qemu-arm@nongnu.org, laurent@vivier.eu, deller@gmx.de,
- peter.maydell@linaro.org, alex.bennee@linaro.org
-References: <20261130225027.115785-1-ralerrdirsardx@gmail.com>
- <20261202135444.34994-1-ralerrdirsardx@gmail.com>
+Subject: Re: [PATCH v2 2/6] scripts/tests: add regen-reference.sh
+To: =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>,
+ qemu-devel@nongnu.org
+Cc: Aurelien Jarno <aurelien@aurel32.net>,
+ =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>,
+ Chinmay Rath <rathc@linux.ibm.com>, Helge Deller <deller@gmx.de>,
+ Chao Liu <chao.liu@processmission.com>,
+ Weiwei Li <liwei1518@gmail.com>, David Hildenbrand <david@kernel.org>,
+ =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>,
+ LIU Zhiwei <zhiwei_liu@linux.alibaba.com>, qemu-riscv@nongnu.org,
+ qemu-s390x@nongnu.org, Brian Cain <brian.cain@oss.qualcomm.com>,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Ilya Leoshkevich <iii@linux.ibm.com>,
+ =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Song Gao <17746591750@163.com>, Palmer Dabbelt <palmer@dabbelt.com>,
+ qemu-arm@nongnu.org, Stafford Horne <shorne@gmail.com>,
+ Peter Maydell <peter.maydell@linaro.org>,
+ Yoshinori Sato <yoshinori.sato@nifty.com>, qemu-ppc@nongnu.org,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Bibo Mao <maobibo@loongson.cn>, Xianglai Li <lixianglai@loongson.cn>,
+ Laurent Vivier <laurent@vivier.eu>, Jiaxun Yang <jiaxun.yang@flygoat.com>,
+ Richard Henderson <richard.henderson@linaro.org>,
+ Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ Nicholas Piggin <npiggin@gmail.com>, Aleksandar Rikalo <arikalo@gmail.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Glenn Miles <milesg@linux.ibm.com>
+References: <20261201113005.394788-1-alex.bennee@linaro.org>
+ <20261201113005.394788-3-alex.bennee@linaro.org>
 From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 Content-Language: en-US
-In-Reply-To: <20261202135444.34994-1-ralerrdirsardx@gmail.com>
+In-Reply-To: <20261201113005.394788-3-alex.bennee@linaro.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA4MyBTYWx0ZWRfX647yY2J6DInV
- nawaZtsF5ZvQPsksJX99H4PJltSYt7LeFtz2PkbH8i3N3y5jWDprYVTMVVe99QskVNtUBHGsptY
- cH5c2IxcJJ2zPsnj3zp6kYV6tOxwQFkxpKFxMawNG2h91wvtrHzXYJZTc+HCRssjYumNb0g0B+W
- YLW2Zjc7MA5LyMDEqOxCj+eabpnALey8yku6O6WRsUT5JENgHrG7pcl1PdgDKyeXvs1td3kSZWb
- SrW7akHsUG8NpqklYwdzBvrmC5kHXqr4TRhIzg7tgOSX7vpc0O5D2TjUSh6SDElUjArymoSdPzI
- vwOgOdGfjs4zZg/Gum3CXzlLs7Dlxr6BOSXENwOgRLxv4Az0IsXOS9xHsdOJC5ReahMu7VEv2nK
- jdiPMDdrGpYBUb7GUer5tCmaWoCrR+gYU51IiXx5I722AOnXVrqeiCwdH9am88YX+Lw4R7jpJut
- sPFSGIbqd+uUiGuV4ug==
-X-Authority-Analysis: v=2.4 cv=X7nHu2Te c=1 sm=1 tr=0 ts=6b108612 cx=c_pps
- a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA4NCBTYWx0ZWRfXzVJEZcKuBkoG
+ rGqLCCJGFd94pKPIzwuBfp/ynEOHPcapi+6OK6jiKKaO1vvUEL/aLlZ1C3lR+0QTyDoYzcd9791
+ UKnHztvO4rKNaNZnsNWPiXmUp1r86p9MchtXC1UGakI2ydmKiWA4IkelESoN/W7eeeNGfTqfbHF
+ lc/B5Sdp4xvb6ZLaaGjImHNF32FYvmNNGa1bU0am7B0w/nrCNp52tocZYQyyX99wLhQXipW66zk
+ qZyVt0cDBUODL71r78s8dYN0shALNa1vVycH+iUzcZaaEKXYAQiqytAMJa5pMOwDcIsso1lSPJ0
+ 84h2PLTmvaWIDnr7JG8mTasjJs+0j7xgVQTZJTn/AXi8RjV2knn+aAhjbExrVTdTw9M3bV8h2B/
+ 7an33h3622Xx2n1jFXYyq4scb+hKEyvV6NWoZgd/hD6AyzKj0BewwPKb+aR4QRoh40GxhdSyLOo
+ Cemu/7hbufE4FIP3eug==
+X-Authority-Analysis: v=2.4 cv=OtXaWC/t c=1 sm=1 tr=0 ts=6b1089ad cx=c_pps
+ a=SvEPeNj+VMjHSW//kvnxuw==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=p0WdMEafAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=oKFzJACDaJ2mjCjG1_UA:9
- a=QEXdDO2ut3YA:10 a=bBxd6f-gb0O0v-kibOvt:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA4MyBTYWx0ZWRfXzgWH67VV7o8H
- 6W783EoGXJFlOlE1qZp9TPUS1gp/POVvAkbipPIqIMV+boO5n1dMbJRIGj7eAFlnjYqCYirQKUA
- 5A/4QmMJQvWcGNfx4I5mpUJzmxSQP0g=
-X-Proofpoint-GUID: SWUb91clzsmk04KAN47fwOFQfaUV5SCX
-X-Proofpoint-ORIG-GUID: SWUb91clzsmk04KAN47fwOFQfaUV5SCX
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=KKAkSRfTAAAA:8 a=ce4E9WndWQDvi_UFWYwA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=Kq8ClHjjuc5pcCNDwlU0:22
+ a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-GUID: 1yltE4KUMBY5Br5nNkuX1D3s1m9AgGUY
+X-Proofpoint-ORIG-GUID: 1yltE4KUMBY5Br5nNkuX1D3s1m9AgGUY
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA4NCBTYWx0ZWRfX/UycHV78kk9Z
+ C13cG+hs3vJJkBjSTphBnEyhM5hXki/ClFFW0P5Dkg6rZMdE4giH6IXpiaSBxkUMyOVjDQrkLF/
+ jR7/6ST+9rawjyPqPphrCyLcfHqCNZ8=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_05,2026-12-02_07,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 adultscore=0 bulkscore=0 clxscore=1015
- priorityscore=1501 spamscore=0 malwarescore=0 lowpriorityscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020083
-Received-SPF: pass client-ip=205.220.168.131;
+ clxscore=1015 malwarescore=0 adultscore=0 bulkscore=0 lowpriorityscore=0
+ priorityscore=1501 impostorscore=0 spamscore=0 suspectscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020084
+Received-SPF: pass client-ip=205.220.180.131;
  envelope-from=pierrick.bouvier@oss.qualcomm.com;
- helo=mx0a-0031df01.pphosted.com
+ helo=mx0b-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -154,170 +175,124 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/2026 5:54 AM, Artemii Mashanov wrote:
-> On x86_64 hosts that cannot map the preferred AArch64 ET_DYN base,
-> mmap() may place the main image near QEMU's host mappings, causing
-> subsequent brk growth to fail.
+On 12/1/2026 3:30 AM, Alex Bennée wrote:
+> While we should verify references with real hardware we don't have
+> hardware for all cases. Since the meson conversion we've made
+> reference files mandatory so lets include a helper script to make
+> things a bit easier to update.
 > 
-> Retry with lower page-aligned hints for main ET_DYN images without
-> reserved guest address space. Add an AArch64 static PIE regression
-> for heap growth, memory access and restoration of the original break.
-> Allow individual TCG tests to select static PIE linking.
+> Signed-off-by: Alex Bennée <alex.bennee@linaro.org>
 > 
-> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4645
-> Signed-off-by: Artemii Mashanov <ralerrdirsardx@gmail.com>
 > ---
->  linux-user/elfload.c          | 24 +++++++++++++++++-------
->  tests/tcg/aarch64/brk-pie.c   | 28 ++++++++++++++++++++++++++++
->  tests/tcg/aarch64/meson.build |  1 +
->  tests/tcg/meson.build         |  8 +++++---
->  4 files changed, 51 insertions(+), 10 deletions(-)
->  create mode 100644 tests/tcg/aarch64/brk-pie.c
+> v2
+>   - moved the refs to the next patch
+> ---
+>  scripts/tests/regen-reference.sh | 87 ++++++++++++++++++++++++++++++++
+>  1 file changed, 87 insertions(+)
+>  create mode 100755 scripts/tests/regen-reference.sh
 > 
-> diff --git a/linux-user/elfload.c b/linux-user/elfload.c
-> index c188fa0..f45326a 100644
-> --- a/linux-user/elfload.c
-> +++ b/linux-user/elfload.c
-> @@ -934,7 +934,7 @@ static void load_elf_image(const char *image_name, const ImageSource *src,
->  {
->      g_autofree struct elf_phdr *phdr = NULL;
->      PGBRange range = { -1, 0 };
-> -    abi_ulong load_addr, load_bias, error, align;
-> +    abi_ulong load_addr, load_bias, error, align, mmap_hint;
->      size_t reserve_size, align_size;
->      int i, prot_exec;
->      Error *err = NULL;
-> @@ -1073,12 +1073,22 @@ static void load_elf_image(const char *image_name, const ImageSource *src,
->          align_size += align - 1;
->      }
->  
-> -    load_addr = target_mmap(load_addr, align_size, PROT_NONE,
-> -                            MAP_PRIVATE | MAP_ANON | MAP_NORESERVE |
-> -                            (ehdr->e_type == ET_EXEC ? MAP_FIXED_NOREPLACE : 0),
-> -                            -1, 0);
-> -    if (load_addr == -1) {
-> -        goto exit_mmap;
-> +    mmap_hint = load_addr;
-> +    for (;;) {
-> +        load_addr = target_mmap(mmap_hint, align_size, PROT_NONE,
-> +                                MAP_PRIVATE | MAP_ANON | MAP_NORESERVE |
-> +                                (ehdr->e_type == ET_EXEC
-> +                                 ? MAP_FIXED_NOREPLACE : 0),
-> +                                -1, 0);
-> +        if (load_addr == -1) {
-> +            goto exit_mmap;
-> +        }
-> +        if (ehdr->e_type != ET_DYN || pinterp_name == NULL || reserved_va ||
-> +            load_addr == mmap_hint || mmap_hint == 0) {
-> +            break;
-> +        }
-> +        target_munmap(load_addr, align_size);
-> +        mmap_hint = (mmap_hint / 2) & TARGET_PAGE_MASK;
->      }
->  
->      if (align_size != reserve_size) {
-> diff --git a/tests/tcg/aarch64/brk-pie.c b/tests/tcg/aarch64/brk-pie.c
-> new file mode 100644
-> index 0000000..a3736ad
+> diff --git a/scripts/tests/regen-reference.sh b/scripts/tests/regen-reference.sh
+> new file mode 100755
+> index 00000000000..0600b56bef8
 > --- /dev/null
-> +++ b/tests/tcg/aarch64/brk-pie.c
-> @@ -0,0 +1,28 @@
-> +/* SPDX-License-Identifier: GPL-2.0-or-later */
+> +++ b/scripts/tests/regen-reference.sh
+> @@ -0,0 +1,87 @@
+> +#!/bin/sh
+> +#
+> +# Regenerate TCG test reference files.
+> +#
+> +# SPDX-License-Identifier: GPL-2.0-or-later
 > +
-> +#define _DEFAULT_SOURCE
-> +#include <assert.h>
-> +#include <unistd.h>
+> +set -eu
 > +
-> +int main(void)
-> +{
-> +    enum { SIZE = 64 * 1024 };
-> +    void *initial = sbrk(0);
-> +    /* Keep heap accesses observable to the compiler. */
-> +    volatile unsigned char *heap = initial;
+> +usage() {
+> +    cat <<EOF
+> +Usage: ./run $(basename "$0") [-n] <test-name-or-stub>
 > +
-> +    assert(initial != (void *)-1);
-> +    assert(sbrk(SIZE) == initial);
-> +    assert(sbrk(0) == (char *)initial + SIZE);
+> +Regenerate TCG reference (.ref) files for tests matching <test-name-or-stub>.
+> +This script must be executed from inside a QEMU build directory using the './run' wrapper.
 > +
-> +    for (unsigned int i = 0; i < SIZE; i++) {
-> +        heap[i] = i;
-> +    }
-> +    for (unsigned int i = 0; i < SIZE; i++) {
-> +        assert(heap[i] == (unsigned char)i);
-> +    }
-> +
-> +    assert(sbrk(-SIZE) == (char *)initial + SIZE);
-> +    assert(sbrk(0) == initial);
-> +    return 0;
+> +Options:
+> +  -n         Dry run (print commands without executing or overwriting files)
+> +  -h         Show this help message
+> +EOF
+> +    exit "${1:-1}"
 > +}
-> diff --git a/tests/tcg/aarch64/meson.build b/tests/tcg/aarch64/meson.build
-> index 2033356..a9a21c5 100644
-> --- a/tests/tcg/aarch64/meson.build
-> +++ b/tests/tcg/aarch64/meson.build
-> @@ -8,6 +8,7 @@ tests += tcg_tests['multiarch-linux-user']['tests']
->  # Base architecture tests
->  tests += {
->    '../arm/fcvt.c': {'cflags': '-lm', 'expected_output': 'fcvt.ref'},
-> +  'brk-pie.c': {'pie': true},
->    'pcalign-a64.c': {},
->    'lse2-fault.c': {},
->    'test-2248.c': {},
-> diff --git a/tests/tcg/meson.build b/tests/tcg/meson.build
-> index 01c0aaf..32e09a1 100644
-> --- a/tests/tcg/meson.build
-> +++ b/tests/tcg/meson.build
-> @@ -35,6 +35,7 @@ tcg_tests = {}
->  #           'exe_name': ['provide an alternative binary name'],
->  #           'test_name': ['provide an alternative test name'],
->  #           'cflags': ['additional cflags to compile test', ...],
-> +#           'pie': bool,  # compile executable as PIE, default to false
->  #           'depends': [meson_dependency, ...],
->  #           'cc_feat': 'feature name, must be present in cc_feat_cflags',
->  #           'qemu_args': ['qemu command line flags', ...],
-> @@ -324,8 +325,8 @@ foreach target, plan: tcg_tests
->        # return a clear error if user misspell a setup entry
->        foreach key, _ : setup
->          allowed = ['exe_name', 'env_var', 'expected_output', 'cc_feat', 'cflags',
-> -                   'depends', 'gdb_feat', 'gdb_test', 'plugin_test', 'protocol',
-> -                   'qemu_args', 'test_name', 'wrapper']
-> +                   'depends', 'gdb_feat', 'gdb_test', 'pie', 'plugin_test',
-> +                   'protocol', 'qemu_args', 'test_name', 'wrapper']
->          if key not in allowed
->            error('unknown tcg setup entry \'' + key + '\' for test ' + src +
->                  ' (possible: [' + ', '.join(allowed) + '])')
-> @@ -438,10 +439,11 @@ foreach target, plan: tcg_tests
->  
->        # build executable if needed
->        if exe_name not in built_tests
-> +        static_flag = setup.get('pie', false) ? '-static-pie' : '-static'
->          exe = custom_target(exe_name + '.test',
->                              input: file,
->                              command: [cc, '@INPUT@',
-> -                                      '-o', '@OUTPUT@', '-static',
-> +                                      '-o', '@OUTPUT@', static_flag,
->                                        '-MMD', '-MF', '@DEPFILE@',
->                                        '-Wall', '-Werror',
->                                        '-O0', '-g', '-fno-strict-aliasing',
->
+> +
+> +DRY_RUN=0
+> +
+> +while getopts "nh" opt; do
+> +    case "$opt" in
+> +        n) DRY_RUN=1 ;;
+> +        h) usage 0 ;;
+> +        *) usage 1 ;;
+> +    esac
+> +done
+> +shift $((OPTIND - 1))
+> +
+> +if [ $# -lt 1 ]; then
+> +    usage 1
+> +fi
+> +
+> +TEST_PATTERN="$1"
+> +
+> +# Must be run using the ./run wrapper which provides MESON_SOURCE_ROOT and MESON_BUILD_ROOT
+> +if [ -z "${MESON_SOURCE_ROOT:-}" ] || [ -z "${MESON_BUILD_ROOT:-}" ]; then
+> +    echo "Error: MESON_SOURCE_ROOT or MESON_BUILD_ROOT is not set." >&2
+> +    echo "This script must be executed from inside a build directory using the './run' wrapper, e.g.:" >&2
+> +    echo "  cd <build-dir> && ./run \$PWD/../scripts/tests/regen-reference.sh ${TEST_PATTERN}" >&2
+> +    exit 1
+> +fi
+> +
+> +SRC_ROOT="$MESON_SOURCE_ROOT"
+> +BUILD_DIR="$MESON_BUILD_ROOT"
+> +
+> +# Ensure we are inside the build directory
+> +if [ ! -f "build.ninja" ] || [ "$(pwd -P)" != "$(cd "$BUILD_DIR" && pwd -P)" ]; then
+> +    echo "Error: This script must be executed from inside the build directory." >&2
+> +    echo "Please cd into your build directory and run via './run'." >&2
+> +    exit 1
+> +fi
+> +
+> +echo "!!! Warning: about to regenerate with TCG !!!"
+> +echo "You should verify the real hardware generates the same reference files where you can"
+> +
+> +# Query meson test list
+> +TEST_LIST=$(meson test --suite tcg --list "*${TEST_PATTERN}*" | grep -v "plugin")
+> +
+> +while IFS= read -r line; do
+> +    case "$line" in
+> +        *" / "*)
+> +            test_name="${line##* / }"
+> +            case "$test_name" in
+> +                *-linux-user-*)
+> +                    arch="${test_name%%-linux-user-*}"
+> +                    test_base="${test_name#*-linux-user-}"
+> +
+> +                    qemu_bin="./qemu-${arch}"
+> +                    test_bin="tests/tcg/${test_name}.test"
+> +                    ref_file="${SRC_ROOT}/tests/tcg/${arch}/${test_base}.ref"
+> +
+> +                    echo "${qemu_bin} ${test_bin} > ${ref_file}"
+> +                    if [ "$DRY_RUN" -eq 0 ]; then
+> +                        "${qemu_bin}" "${test_bin}" > "${ref_file}"
+> +                    fi
+> +                    ;;
+> +            esac
+> +            ;;
+> +    esac
+> +done <<EOF
+> +$TEST_LIST
+> +EOF
 
-It looks good to me.
-
-Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Tested-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-
-Tested the added test (with/without the code change), and also all our
-CI is passing with it.
-
-@Helge: does it sound good to you?
-
-Regards,
-Pierrick
+See original review here:
+https://lore.kernel.org/qemu-devel/6dc1341f-5c1b-4e81-8ec4-a3c522f76980@oss.qualcomm.com/
 

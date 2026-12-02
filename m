@@ -1,84 +1,83 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE841606A334
-	for <qemu-arm@archiver.kernel.org>; Wed,  2 Dec 2026 08:34:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB32606A322
+	for <qemu-arm@archiver.kernel.org>; Wed,  2 Dec 2026 08:34:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YJdANU74
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gOYAhQiT
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xYfm0-0002q7-Tb; Wed, 02 Dec 2026 03:33:08 -0500
+	id 1xYflt-0002l0-80; Wed, 02 Dec 2026 03:33:01 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYflJ-0002Zf-T1
- for qemu-arm@nongnu.org; Wed, 02 Dec 2026 03:32:28 -0500
-Received: from mail-pj1-x1032.google.com ([2607:f8b0:4864:20::1032])
+ id 1xYflH-0002Z6-Em
+ for qemu-arm@nongnu.org; Wed, 02 Dec 2026 03:32:24 -0500
+Received: from mail-pg1-x52f.google.com ([2607:f8b0:4864:20::52f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYflE-0001XY-4l
- for qemu-arm@nongnu.org; Wed, 02 Dec 2026 03:32:23 -0500
-Received: by mail-pj1-x1032.google.com with SMTP id
- 98e67ed59e1d1-3b567ae3c66so1923810a91.0
- for <qemu-arm@nongnu.org>; Wed, 02 Dec 2026 00:32:19 -0800 (PST)
+ id 1xYflD-0001Hv-9y
+ for qemu-arm@nongnu.org; Wed, 02 Dec 2026 03:32:22 -0500
+Received: by mail-pg1-x52f.google.com with SMTP id
+ 41be03b00d2f7-cc758830601so9159485a12.2
+ for <qemu-arm@nongnu.org>; Wed, 02 Dec 2026 00:32:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796200338; x=1796805138; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796200335; x=1796805135; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=YEe7UvwcQEqeoxmUB/V5lZLBW+vwg92S5DLhmSfLDpo=;
- b=YJdANU74Csh0WseG0EDaaHX1zS0DEcCwEjia4FDQKUnS4wUMu9uv61h9XHqRtSseE6
- COKFlMPUYyW63rhNtGa0xkWuln6eHGjYV+h5SXEhT2oW9vXa/6ueUeocWSBoWaJ4kmpT
- XtlRVHhJcQews1bHc+6wi5iq1EvXIenpASwpowBonGX4KwnKbPp1Fi1RUNuRDXQZ3aAK
- sMeLyU8C7qR1Z8NUnmCueJ/AOGCWoHvEGx/KIah9w6ps56W9/D2TL7AjKNFVZyXRDulL
- 95HH2fjd8PEFi/jYFcZaIlGVKZ28MtOQs6ua//oIYfm9KcYXD5fM3hzJ7IUqYPfQSqcB
- 4i9Q==
+ bh=JaqN7ZIhCXdpqT723CN1hoAb6GBW1uaZhI1+E4l3QzM=;
+ b=gOYAhQiT0jpyUpnsRRn+xSEVWKY15MDFRGeX8n0ZR2j7IW5GHS9QkgbpF4Yp0/qIG8
+ v8jOibYB8GvEocXV+ZM5LldWStBdeGpJDmq1kKNE7OOCNVTJPZfnowO1yFqVHD2/DLZz
+ 2iPx+zDT/r6AyQOzCDxAPatGV8tT7X5eFfje8XJrruuAo8pgvBnmPRtkFXlxqi8qErQ+
+ rd5z4tJKzaAEWG84M2F3i+ByvOF7daxa4hTwWXFiaaWsjAcjoDS9YagwBbA2qjzqXp9d
+ 0xyaP3SqcvmqmcK4R8axAe3rIVtYrQqljp1lNVF8IL3pcrUwlvTVHn9bIzG6EsVa3HVZ
+ BPcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796200338; x=1796805138;
+ d=1e100.net; s=20260707; t=1796200335; x=1796805135;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=YEe7UvwcQEqeoxmUB/V5lZLBW+vwg92S5DLhmSfLDpo=;
- b=TV4xlg3k0fYKSDCoz1zNTEQQ2yRzgEkZLQI98IYF2b5r3VC/qaYxwmV98Btg1iaAzo
- SH5Um4qY6X1CdpgBdgUXoY+nFJkgssTYMLiy2APdJ9mLVCwIYGAEUuSXFNEuLaBms4HX
- 8G7OfYvHUbMi8OHUn/+YgAtMCOMi+V0RA8r81k53cAw7v5tKHYQzSAeNYC6nYjeqdTnX
- D4lAFke/nK93o6PhDRCphQV2ucppdmyG+aOsli8nUMqZQa78dwKWTN14HyITNiesKlrx
- m1fqsOxbpwg1TbJ6QqOaHgysVRZkvgcZ/hxN9fOEuWS+ZgQMbzN0zT7SnAUAn+tY3E+q
- ZBkg==
+ bh=JaqN7ZIhCXdpqT723CN1hoAb6GBW1uaZhI1+E4l3QzM=;
+ b=KFbc+iYMLV8GA2B3ohcCk9BKvg+DJ9ww4AeHaKhRby12b313jdMfZwT7qOZWCOexwB
+ b+s7zQKDFcFmLlgh0WpeY2DzYfsDJEgdRkAEW3jDpPLOnryrsTO8DMi/4c0u0RYLbwQ5
+ omvVqf1ILFH3WqwNBQiOU8yAQIIZyUP26JhL73yMM6MKtx6MBblBrcf9sDVlU/pghG7C
+ 4A+k3fsByPQGIGn68uVmLoBkIRVxxlmojplEAen4vn6wWtthyIMFK18mK9BQeGRroTBZ
+ PLidPjrJPcYy596Lg0bUs5SBRvHXHrKwW+GRr5Fx5SVS6iGePR9MVZGLqWAdGsOL0S30
+ ejVA==
 X-Forwarded-Encrypted: i=1;
- AL+hErFV6RLB/pFX0aO8ZBvgJ+YbOFKF1g18Nxjsq34MUivOmT009rpB7ngva/9qyhpz5yD+o1eD36K4Tg==@nongnu.org
-X-Gm-Message-State: APuU4Z+uTMLjrylghiyIN/Gx6I8cmBhRc8gbKVBsAntTTLN6WmnUZSNr
- RbPN6+y1boxyPEgqtsWG33FbhJlvQpZ1QeZYx5Ya3ACrg4ZyKk+1upfA
-X-Gm-Gg: AZFdTZcLtpoOa5tbnb/MSiMzCaer4krMSPCUnqL7gICC02Tax0Cl1gokYNlOj49vyi9
- 92zjU25G+K5X8krVfc7qVio1bGezFS/MQl4crBbvxMffMOBrGUPfOtYM5XvRvEH9QDckTSvMZW1
- PMUj/cGvzUFfjYtEb991Ikr0TZQVbea5D+7GOrMOZ/fKjSnsT/E56nkkvwjn4Z8XMSmUMJULWiN
- QOIUyEeY1/vGoJelcOtA+2pncKKf3qK/CNun872glWYxoeqdtN/WRg/9/RGWE5NpDtOsmS7JcfK
- dBe1Plr15xa2hfs6QA8IRExInJUGvsAeV1qKpRN6VV4VWzOw/XnlQt7B5Sxq7Xg9ZsKcFFLfu5k
- v5XQlPfDcjmhbt2uGGr6CmwKikv/VrA4kgtbDSDfIUl84SB9WL2soI608Pwkug8xq1iHnDkSUOn
- nL9WLOvcwoMPGBNaKjkTUH+cf//WJeXq8sri4GHDXCSL3NoCft0qdi85ROUIemstx6WwEzyIur4
- taKDxXPM1XTcivvDSDTjjONLMGasrpXyxeUhqFmd3wGvjfPLUgl9Rpuuq7bNa9kJ5vfKe2bbfSI
- fta4zAN8JVdHYwdA4R0C8pnzvbm+PhOnZXrnWAf94cKjL/aMQOH4Y5QJM0/GGWxtMWmte4u4vgO
- OCevQx9kOPjSC+rMkzLptmCNshGIZXV4=
-X-Received: by 2002:a17:90b:3b49:b0:3ac:b048:fa13 with SMTP id
- 98e67ed59e1d1-3b41c9beaefmr41600885a91.67.1796200338282; 
- Wed, 02 Dec 2026 00:32:18 -0800 (PST)
+ AL+hErGyf0CE5jsvWSAL9QfOHVGsQDuZmDobRprXlOJXXddIxbbcHgJYMY7Q0I84lGkq/hBZs755FG3y6g==@nongnu.org
+X-Gm-Message-State: APuU4Z8rTKY7ZFGJrXF5xns7En48WaZj88rbI/gZu8vlQghfP6yqt4dN
+ P1pWH2QC+w4moumRSSYoLlf5V4jyS3sA5I+MnNfjTTC6mQTwhA+vEqIM
+X-Gm-Gg: AZFdTZcfGyV38wPMyk035G2ouFyFQGj6iQGR4xUZt58wQFKUMBbdsKQMWqTXe03qdZb
+ GPJmUKprHaEc/lzR7jZth+A1whLb4YmPBG0htQC/ITAZvYCrK8n7ied+Uq+udQoU6LH8cUFUdPr
+ WdRAy+BMhM1Gg9m/paczaLQhlpe4GXauqqeBL0UmLvbk/ygNjUsb9DWr0hdErf7wVYdM8ikoq3C
+ nSuAqtCSZlBpw0x5OincuqTFmcBKW1KWS1pDRoKum0gECEKlVDFGhEcV2lNSq4mUdOGQDeOS8UY
+ H8JaJp6BySyM9SD400uzGtj7RJN4XTeiC0a2B30iAL+jJcqImjuRwd9BDaXfzKiQ+gyxz6Hf1b0
+ BSSU/F2kALyIh+ZAnODerlz8qNzGvqtW41ib4qlW8P/gONYheu5wV/kXUoFCaatCzLOAj9V+Ml3
+ PbatVzaiKdmJFVAE6EXaW74QJJb1VWhBlDfrWWLbUgCTf4ro8RkYHMYpmQECzn4D11XyQNYoeiZ
+ 5JuvASyOcKF5fwYPBV0YpobTEBB8negXeajSbleHql0SMcItVPigQra1QDmjrFOhaopfawJOz/j
+ rRA4WKkhxZv1odji0bM0xik6aL0QvSKg35K49EqaOOhfcJFaubKjOkZehC4eo19JmYdVDga7HYv
+ A8lvrw8tk3a+9hBqhXcgioPFkNPYmkJA=
+X-Received: by 2002:a17:90b:1d03:b0:3b1:96fe:f5d2 with SMTP id
+ 98e67ed59e1d1-3b41c9bacc7mr42256270a91.65.1796200335443; 
+ Wed, 02 Dec 2026 00:32:15 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b405d63728sm68560561a91.8.2026.12.02.00.32.17
+ 98e67ed59e1d1-3b405d63728sm68560561a91.8.2026.12.02.00.32.14
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 00:32:17 -0800 (PST)
+ Wed, 02 Dec 2026 00:32:14 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Wed, 02 Dec 2026 08:32:11 +0000
-Subject: [PATCH 03/12] hw/gpio/bcm2838_gpio: Convert to Resettable
- interface
+Date: Wed, 02 Dec 2026 08:32:09 +0000
+Subject: [PATCH 01/12] hw/gpio/allwinner-gpio: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261202-gpio-resettable-v1-3-9dfff1d55b1f@gmail.com>
+Message-Id: <20261202-gpio-resettable-v1-1-9dfff1d55b1f@gmail.com>
 References: <20261202-gpio-resettable-v1-0-9dfff1d55b1f@gmail.com>
 In-Reply-To: <20261202-gpio-resettable-v1-0-9dfff1d55b1f@gmail.com>
 To: qemu-devel@nongnu.org
@@ -93,8 +92,8 @@ Cc: Peter Maydell <peter.maydell@linaro.org>,
  Palmer Dabbelt <palmer@dabbelt.com>, qemu-riscv@nongnu.org, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1032;
- envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x1032.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::52f;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pg1-x52f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -123,42 +122,41 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Replace the deprecated device_class_set_legacy_reset() with the
 Resettable interface by implementing the hold phase in
-bcm2838_gpio_reset_hold().
+allwinner_gpio_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/gpio/bcm2838_gpio.c | 7 ++++---
+ hw/gpio/allwinner-gpio.c | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/gpio/bcm2838_gpio.c b/hw/gpio/bcm2838_gpio.c
-index 4ae7706..d02a3ca 100644
---- a/hw/gpio/bcm2838_gpio.c
-+++ b/hw/gpio/bcm2838_gpio.c
-@@ -295,9 +295,9 @@ static void bcm2838_gpio_write(void *opaque, hwaddr offset, uint64_t value,
+diff --git a/hw/gpio/allwinner-gpio.c b/hw/gpio/allwinner-gpio.c
+index 19176e7..e995c35 100644
+--- a/hw/gpio/allwinner-gpio.c
++++ b/hw/gpio/allwinner-gpio.c
+@@ -391,9 +391,9 @@ static const VMStateDescription vmstate_allwinner_gpio = {
      }
- }
+ };
  
--static void bcm2838_gpio_reset(DeviceState *dev)
-+static void bcm2838_gpio_reset_hold(Object *obj, ResetType type)
+-static void allwinner_gpio_reset(DeviceState *dev)
++static void allwinner_gpio_reset_hold(Object *obj, ResetType type)
  {
--    BCM2838GpioState *s = BCM2838_GPIO(dev);
-+    BCM2838GpioState *s = BCM2838_GPIO(obj);
+-    AWGPIOState *s = AW_GPIO(dev);
++    AWGPIOState *s = AW_GPIO(obj);
+     AWPortsOverlay *o = (AWPortsOverlay *)s->regs;
  
-     memset(s->fsel, 0, sizeof(s->fsel));
- 
-@@ -367,10 +367,11 @@ static void bcm2838_gpio_realize(DeviceState *dev, Error **errp)
- static void bcm2838_gpio_class_init(ObjectClass *klass, const void *data)
+     memset(s->regs, 0, AW_GPIO_IOSIZE);
+@@ -428,9 +428,10 @@ static void allwinner_gpio_realize(DeviceState *dev, Error **errp)
+ static void allwinner_gpio_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     dc->vmsd = &vmstate_bcm2838_gpio;
-     dc->realize = &bcm2838_gpio_realize;
--    device_class_set_legacy_reset(dc, bcm2838_gpio_reset);
-+    rc->phases.hold = bcm2838_gpio_reset_hold;
+     dc->realize = allwinner_gpio_realize;
+-    device_class_set_legacy_reset(dc, allwinner_gpio_reset);
++    rc->phases.hold = allwinner_gpio_reset_hold;
+     dc->vmsd = &vmstate_allwinner_gpio;
+     dc->desc = "Allwinner GPIO controller";
  }
- 
- static const TypeInfo bcm2838_gpio_info = {
 
 -- 
 2.53.0

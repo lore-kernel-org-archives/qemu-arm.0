@@ -1,74 +1,75 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D10EF606A322
-	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 15:56:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AAC1606A33B
+	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 15:57:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=beni/az5
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BN/7c9aI
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZ9Ah-0003Ln-FI; Thu, 03 Dec 2026 10:56:35 -0500
+	id 1xZ9BV-000485-R3; Thu, 03 Dec 2026 10:57:26 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <smostafa@google.com>)
- id 1xZ9Af-0003JC-Vy
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 10:56:34 -0500
-Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
+ id 1xZ9BR-00047F-Im
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 10:57:21 -0500
+Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <smostafa@google.com>)
- id 1xZ9Ae-0000bl-7M
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 10:56:33 -0500
-Received: by mail-wm1-x332.google.com with SMTP id
- 5b1f17b1804b1-4a018493d57so75955e9.0
- for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 07:56:31 -0800 (PST)
+ id 1xZ9BP-0002RJ-Jl
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 10:57:21 -0500
+Received: by mail-wm1-x333.google.com with SMTP id
+ 5b1f17b1804b1-4bb845433b8so58205e9.0
+ for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 07:57:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796313391; x=1796918191; darn=nongnu.org;
+ d=google.com; s=20260707; t=1796313438; x=1796918238; darn=nongnu.org;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=ao/g9pktilKlE2H/OASvq6QVuRhD/5fkfl+VFE2PvCg=;
- b=beni/az5aVd4+NLj1U8FlhrMLozH1vG9/wZs9PeXlQ2Tms8cWaeBOOdO2Y6iG4Vn33
- rJORv+Ckxn9YQpBDXrsskcPSeSh7qJJWClVfR8tGBh4eu6cz2SQj6CU/omvPUDEmJyCl
- GUfsFcobIfE8nPmnv7gBtVD829fZjn7Qr5HYeYjjt5Ip+7tUVG9N/ydsFMNB9WUzltft
- hETCYNdJ7IkIW58qo2pd+agUP3YhCOJWL0JnYB2ZLjkA9/eqnrLZzIkwwQ3EVy+aYocJ
- 1R93woo0ghffmqaAAWVkG+KKXXY+MTOYaus1gpFxgf5ZrxfP+cEBoXYOslAPc++Nv31F
- DDJw==
+ bh=42zpit4DbTDzfILUBNE+UdmAns0wnwuQhJVkCOnzwTY=;
+ b=BN/7c9aIrKzNBNeEGnt3Hf8sG68DV0O7wYw8PeBv3scu7tY3gzqFx9ELbl8DIZ0V/G
+ /zXsS9lNLAPtKeHNPNQMp0KYmdZ7XTSxJinmRNPGoXGxdIax5ypfkoKVopup0eMW1q4T
+ flLJDTfsoO2Oz9jpXV2OwQjgCM3TQdEXr1Baf6SoHaZDzL3eXPBZYeCgLxGpDo4xfFWp
+ di2gie5+HNpDn714P8+1EAZ6+ZtefXBqnkv2YdFSWsQv9AFKHKKsTjlg+Opjmq9TH7vT
+ FsWbH6owfrN5uChYtOskmONwaVy1h0jaQzr/760384/EmyfqCjFliv3Y5N7zZLjQ04sO
+ ZIYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796313391; x=1796918191;
+ d=1e100.net; s=20260707; t=1796313438; x=1796918238;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=ao/g9pktilKlE2H/OASvq6QVuRhD/5fkfl+VFE2PvCg=;
- b=2ysEjtCxg2qO64ITAbAhHK0hsWZ5eqyhs/xOX/nLW0xXbbg7TNAEAbI0u8/RLXG3rp
- m5fSkwVHpqZPn5HXpvKnPd6wSXRDHAQt00Cf27Mn/GOCLSsWzk1t+O/1TpfwUcvuOWkC
- fQmpVcRhHX2t2w+MfdTIc981Jg0IsoI9TlV1kg4QuZfCGO8J8szS7TRHHLum3KW37FAd
- Pi43nLsHeq1PNuz4rYg04Oiv1rR+C0jFE87hxE3iTEGie4WkL6FnpnELdVBXU1ToZBkr
- 91wEXTKPOENVR4D8eQDZ17cKFReZIv2u9SsvK6mnqiyZgPwI46IfA+vGtm3v3xZjsOMh
- k0VQ==
+ bh=42zpit4DbTDzfILUBNE+UdmAns0wnwuQhJVkCOnzwTY=;
+ b=Y/5uRZDm8Wllhs5axqfxZWPYXn12y0FlckgZvEciWbhE0ezcXZrIoCen5DJUpEWvt0
+ LmwABR16pO9V5iKq49SNYZKfAH3di6Pa5hHO9+6QvfgZnBDohdFiO+I4eDj+1GTabEuy
+ zCponybwD0Hh4SmjT9Hx1PVj74WoQLt/RsFTQv81At6ourMbeNwaywt7TqJjhyJomz0E
+ Q4/vEeDDJx4urXOdG6PQBCA6TBhwE5oFFK807W8V9LKerfVlnhkuLMZeu1qKFE96ARCn
+ X8gTOKfmEgy2+BPSZBKBZ/IfvwH7DI2AHApc5FzetjzaiZq/GtjivdTzCeWftHwaPNo0
+ rb0A==
 X-Forwarded-Encrypted: i=1;
- AL+hErFUBKKVN6TaDphmyeGVKMA9cAIpm8CDGrop4jMDCQ1o/rsVZATJF/6zrmB73ghMva38nikV8x7d3w==@nongnu.org
-X-Gm-Message-State: APuU4Z+TBlBD8XZVtsFBdU3dpmyuZWvKJYFWTonvnuFL1BQQB/WbhazI
- wBLEfVg/akqzieM8ekKkENKHDLBc1d1noA1QzUE5Met6HDdCvyHjm+eUCvZx2kUcvw==
-X-Gm-Gg: AZFdTZfi6A53jfdzhOPRg9kuewaloCgr5SBDl/CfAJPOkvdhxSiHgybRAkNe/5SzehA
- /2zM+9l23yHCu6nGYef7R7bYD+edjaDQR2g30qUEq9n9UTGX77ZsaO3t63u/W2Mfc0m6z2Qi+ra
- TaKI1knpIIaKcu4tliFncSi872S9SvRVL6oRckcjg0xJBux+CJ70FC7F359mA8WQDwuD7hgy7TU
- or4Z1/AEUdTJelxEbr2kKBL6y9Qa0+fwWfRsIJC1Xr4D1sE/OWJ11R/Ac4HTUY9pMIFrdFnsx9O
- 0GFBpaZw7z+eYuc/9GtrXV1cFRYNGwbWDthHrW6FqN+fH0GctbfL6AGosUPeAK9kaO1P1HP6V3P
- b1gP69xIqHI88yRUapnphDWqFBml5OKBV9f66hh4C+RsCGYI08QsnAqcTpGPEbCsXKbznVINjB+
- 2MF9ygDEEfn+g+GzbT94UsVOobAF3i8Ps6mf/oqNrnBfLWXylsaRdweC3CTPZV3xuhzrqtoBwtk
- XLIx5x0hMArz015x5Cp+l6xeUHhNfHg52yKJceZRlum4gqxSTkuP7HuOZdSKJ8XufvluEqMVHnf
- wPvGbnjsdhAB/tt9EaMALFvxfG1Ie0HMrY1cyPRaOdQj1Y9qzD/vXGjrUk8Cfosj1nz6OQ==
-X-Received: by 2002:a05:600c:4854:b0:4b5:bc5b:c5f0 with SMTP id
- 5b1f17b1804b1-4bbe254f39amr652465e9.9.1796313390281; 
- Thu, 03 Dec 2026 07:56:30 -0800 (PST)
+ AL+hErGnte6/X5Ly6WRqNk0GcOlhmAmlUHHDss+lsLtLDZX386qeMBCXUwN+j2Y5eC4OYcAoUztOZnnjKw==@nongnu.org
+X-Gm-Message-State: APuU4Z/pdzeAlF2Hal0iqbukZBlptmxTdTqZdeJ+S/s5gn/2na9raOvu
+ Vq72dH8r4UzIBBACGoGlqwRU9IigNyrzz2Z7CY6UfnAxOysb5EUok8AScgW8aGbUJRf8l5oMku7
+ IFVa3tQ==
+X-Gm-Gg: AZFdTZdpAW7ILlOMqsErOGJwzxTN0xZ3rJiKYmUUV5AGNkkKF64UUCP7GJ4r8XNedgG
+ bWWSQFaS/RIMYV6CDg5A5Yi8b72yXLqUIMtzyWUEkxS+p3bRuJjy0IBsvhA0ux1bjbUiZ/kYrQm
+ m5PLTJEy359qmKA/TFARU9qZsmxvpcZT1ujzxCYOnrXCXrJ2QRrGH0LKDbfB/6JJ9Nkr/KyUgJd
+ +1YF+1dM6unl0G7eNuLT0pi49Di4UCpPaa1sfL+OvP93hNr6cECi7T9WTxUc96f420ocs0nhlX6
+ /uTGtCMdXJzBtjDnHnjkVP67zjqvVcsCbDckiaS7hecmlgJWmZp2xueH0jUh2B52fpEBh18Jg4j
+ oUac7JE18J/4X2kyAgRrVyxHPN5lCwrWAWOo/Om9a8q0Ya9TPFzcVSSTCaewdykCArdBGw8q74N
+ ZK07nvbAGTtp5tNE87jUNWqkgymBRMXO/g9mxnxyoSNoWeKIIUv7Pr4+N/DRPDymAhHSDdRMIW8
+ /NUNkJS1m3t+207l/YFZW5AcuOTjmvVUcbgHd70xYOlZ+JYDmSGydW+1FsDLwiRr93IPcwu1mvn
+ rBFfBmB8qlsi8Wy+zFf6048LHuoKiEd1CH2ONuJSxy7hZse8z7+npWFBVH8cpn7DU4vrTA==
+X-Received: by 2002:a05:600c:a5a9:b0:49f:ddcf:45b7 with SMTP id
+ 5b1f17b1804b1-4bbe1eeb4e8mr557605e9.10.1796313437503; 
+ Thu, 03 Dec 2026 07:57:17 -0800 (PST)
 Received: from google.com (160.193.189.35.bc.googleusercontent.com.
  [35.189.193.160]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6bb989b3sm84606999f8f.51.2026.12.03.07.56.29
+ 5b1f17b1804b1-4bbe00792dasm86674015e9.5.2026.12.03.07.57.16
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 07:56:29 -0800 (PST)
-Date: Thu, 3 Dec 2026 15:56:26 +0000
+ Thu, 03 Dec 2026 07:57:16 -0800 (PST)
+Date: Thu, 3 Dec 2026 15:57:13 +0000
 From: Mostafa Saleh <smostafa@google.com>
 To: Tao Tang <tangtao1634@phytium.com.cn>
 Cc: Peter Maydell <peter.maydell@linaro.org>,
@@ -79,18 +80,18 @@ Cc: Peter Maydell <peter.maydell@linaro.org>,
  Chao Liu <chao.liu@processmission.com>,
  Chen Baozi <chenbaozi@phytium.com.cn>,
  Jim MacArthur <jim.macarthur@linaro.org>
-Subject: Re: [PATCH v6 18/35] hw/arm/smmuv3: Fix VMID tagging for Secure
- stage 1
-Message-ID: <axGRKk85_XPudBrt@google.com>
+Subject: Re: [PATCH v6 19/35] hw/arm/smmuv3: Keep accelerated invalidation
+ Non-secure-only
+Message-ID: <axGRWbjBIhjYm50k@google.com>
 References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
- <20261114161753.3645568-9-tangtao1634@phytium.com.cn>
+ <20261114161753.3645568-10-tangtao1634@phytium.com.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261114161753.3645568-9-tangtao1634@phytium.com.cn>
-Received-SPF: pass client-ip=2a00:1450:4864:20::332;
- envelope-from=smostafa@google.com; helo=mail-wm1-x332.google.com
+In-Reply-To: <20261114161753.3645568-10-tangtao1634@phytium.com.cn>
+Received-SPF: pass client-ip=2a00:1450:4864:20::333;
+ envelope-from=smostafa@google.com; helo=mail-wm1-x333.google.com
 X-Spam_score_int: -144
 X-Spam_score: -14.5
 X-Spam_bar: --------------
@@ -118,46 +119,103 @@ X-Spam-Status: No, score=-23.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Nov 15, 2026 at 12:17:52AM +0800, Tao Tang wrote:
-> With Non-secure S2P set and Secure SEL2 clear, decode_ste() tags Secure
-> stage-1 entries with STE.S2VMID, while CMD_TLBI_NH_ASID matches -1.
-> The mismatch can leave stale translations cached in the IOTLB.
+On Sun, Nov 15, 2026 at 12:17:53AM +0800, Tao Tang wrote:
+> The accelerated backend supports only the Non-secure programming
+> interface. Filter configuration and TLB invalidations by their target
+> SEC_SID in the command handlers before calling the backend. Keep the
+> backend APIs unchanged.
 > 
-> Use the internal no-VMID value -1 for Secure stage-1 entries, keeping
-> Non-secure VMID handling unchanged.
+> A legal ATC invalidation still targets Non-secure streams when issued
+> from a Secure command queue. Continue forwarding Non-secure stage-1
+> CMD_TLBI_NH_ALL to the host.
 > 
 > Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
+> ---
+>  hw/arm/smmuv3.c | 21 ++++++++++++++-------
+>  1 file changed, 14 insertions(+), 7 deletions(-)
+> 
+> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
+> index 93d5b900806..98e45e33082 100644
+> --- a/hw/arm/smmuv3.c
+> +++ b/hw/arm/smmuv3.c
+> @@ -1493,7 +1493,8 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+>              }
+>  
+>              trace_smmuv3_cmdq_cfgi_ste(sec_sid, ssec, sid);
+> -            if (!smmuv3_accel_install_ste(s, sdev, sid, errp)) {
+> +            if (ssec == SMMU_SEC_SID_NS &&
+> +                !smmuv3_accel_install_ste(s, sdev, sid, errp)) {
 
-
-It doesn't make sense to have fixes for code introduced in the same
-series, I believe this could be squashed with the previous patch.
+IIUC, the accel mode (smmuv3_accel_install_ste()) only runs with KVM
+and the secure stuff(SMMUv3, memory) would only be used with TCG so
+that condition should never happen and this patch can be dropped.
 
 Thanks,
 Mostafa
 
-> ---
->  hw/arm/smmuv3.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
-> 
-> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-> index fc5cd46d1a8..93d5b900806 100644
-> --- a/hw/arm/smmuv3.c
-> +++ b/hw/arm/smmuv3.c
-> @@ -643,11 +643,11 @@ static int decode_ste(SMMUv3State *s, SMMUTransCfg *cfg,
->          goto bad_ste;
->      }
+>                  cmd_error = SMMU_CERROR_ILL;
+>                  break;
+>              }
+> @@ -1513,7 +1514,8 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
 >  
-> -    if (STAGE2_SUPPORTED(s)) {
-> -        /* VMID is considered even if s2 is disabled. */
-> +    if (STAGE2_SUPPORTED(s) && !smmu_sec_sid_is_secure(sec_sid)) {
-> +        /* VMID is considered even if Non-secure stage 2 is disabled. */
->          cfg->s2cfg.vmid = STE_S2VMID(ste);
->      } else {
-> -        /* Default to -1 */
-> +        /* No VMID tagging without stage 2 in this Security state. */
->          cfg->s2cfg.vmid = -1;
->      }
+>              trace_smmuv3_cmdq_cfgi_ste_range(sec_sid, ssec,
+>                                               sid_range.start, sid_range.end);
+> -            if (!smmuv3_accel_install_ste_range(s, &sid_range, errp)) {
+> +            if (ssec == SMMU_SEC_SID_NS &&
+> +                !smmuv3_accel_install_ste_range(s, &sid_range, errp)) {
+>                  cmd_error = SMMU_CERROR_ILL;
+>                  break;
+>              }
+> @@ -1541,7 +1543,8 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
 >  
+>              trace_smmuv3_cmdq_cfgi_cd(sec_sid, ssec, sid);
+>              smmuv3_flush_config_by_sec_sid(sdev, ssec);
+> -            if (!smmuv3_accel_issue_inv_cmd(s, &cmd, sdev, errp)) {
+> +            if (ssec == SMMU_SEC_SID_NS &&
+> +                !smmuv3_accel_issue_inv_cmd(s, &cmd, sdev, errp)) {
+>                  cmd_error = SMMU_CERROR_ILL;
+>                  break;
+>              }
+> @@ -1568,7 +1571,8 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+>              trace_smmuv3_cmdq_tlbi_nh_asid(sec_sid, asid);
+>              smmuv3_inv_notifiers_all(bs, sec_sid);
+>              smmu_iotlb_inv_asid_vmid(bs, asid, vmid, sec_sid);
+> -            if (!smmuv3_accel_issue_inv_cmd(s, &cmd, NULL, errp)) {
+> +            if (sec_sid == SMMU_SEC_SID_NS &&
+> +                !smmuv3_accel_issue_inv_cmd(s, &cmd, NULL, errp)) {
+>                  cmd_error = SMMU_CERROR_ILL;
+>                  break;
+>              }
+> @@ -1596,7 +1600,8 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+>              trace_smmuv3_cmdq_tlbi_nh(sec_sid, vmid);
+>              smmuv3_inv_notifiers_all(bs, sec_sid);
+>              smmu_iotlb_inv_by_sec_sid(bs, sec_sid);
+> -            if (!smmuv3_accel_issue_inv_cmd(s, &cmd, NULL, errp)) {
+> +            if (sec_sid == SMMU_SEC_SID_NS &&
+> +                !smmuv3_accel_issue_inv_cmd(s, &cmd, NULL, errp)) {
+>                  cmd_error = SMMU_CERROR_ILL;
+>                  break;
+>              }
+> @@ -1616,7 +1621,8 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+>              trace_smmuv3_cmdq_tlbi_nsnh(sec_sid, target_sec_sid);
+>              smmuv3_inv_notifiers_all(bs, target_sec_sid);
+>              smmu_iotlb_inv_by_sec_sid(bs, target_sec_sid);
+> -            if (!smmuv3_accel_issue_inv_cmd(s, &cmd, NULL, errp)) {
+> +            if (target_sec_sid == SMMU_SEC_SID_NS &&
+> +                !smmuv3_accel_issue_inv_cmd(s, &cmd, NULL, errp)) {
+>                  cmd_error = SMMU_CERROR_ILL;
+>                  break;
+>              }
+> @@ -1630,7 +1636,8 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+>              }
+>              smmuv3_range_inval(bs, &cmd, SMMU_STAGE_1, sec_sid,
+>                                 queue_stage2_supported);
+> -            if (!smmuv3_accel_issue_inv_cmd(s, &cmd, NULL, errp)) {
+> +            if (sec_sid == SMMU_SEC_SID_NS &&
+> +                !smmuv3_accel_issue_inv_cmd(s, &cmd, NULL, errp)) {
+>                  cmd_error = SMMU_CERROR_ILL;
+>                  break;
+>              }
 > -- 
 > 2.34.1
 > 

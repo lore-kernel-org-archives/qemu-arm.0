@@ -1,89 +1,90 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A435606A32C
-	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 17:46:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DEB5606A322
+	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 17:46:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0X+mTY4T
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rp+FNgSu
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZAsZ-0005wC-2D; Thu, 03 Dec 2026 12:46:02 -0500
+	id 1xZAs4-0005m0-1t; Thu, 03 Dec 2026 12:45:28 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xZAsF-0005rn-0q
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 12:45:40 -0500
-Received: from mail-dy1-x1335.google.com ([2607:f8b0:4864:20::1335])
+ (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xZArz-0005jQ-UL
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 12:45:25 -0500
+Received: from mail-dy1-x132a.google.com ([2607:f8b0:4864:20::132a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xZAsD-0004pT-3l
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 12:45:38 -0500
-Received: by mail-dy1-x1335.google.com with SMTP id
- 5a478bee46e88-33fb4680717so3409535eec.1
- for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 09:45:36 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xZArw-0003jW-RB
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 12:45:23 -0500
+Received: by mail-dy1-x132a.google.com with SMTP id
+ 5a478bee46e88-387486ad5abso3733eec.0
+ for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 09:45:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796319935; x=1796924735; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=D2Qhvzm0XPtGRcPgqGUi6KyL3wCnK5BWedno/wQS4pM=;
- b=0X+mTY4TFxKivRrtsiGiE01cAxBygUJ7SB4wMmmd9aASKCHXF3SzGnNABZltKIp4UL
- ZEAaesl9wiCcH1glROGbcIKUQygzOsBD9jtzGSasufZ/D2+V2CfbL/7HCWBnpUPr1Xl7
- Y3mUQbsBqZDoDO80gGHnVeRSXj2zegc0PR29gm98Kz1cMH3RZgOb6RdhYl9flsyukxXN
- 6A+u43wV/WoMx73zghpQuhIY51ykiS3rf61FXOkcEszFx6eun0mwmuRsJO6ITc/bjQD1
- DvgAjloYwnFYkjJUJKcUROwHnEZoNr5Rahzj3qjc5exRUMaV2LMZhbtWiorpRqDxB6HH
- ZXbA==
+ d=gmail.com; s=20260707; t=1796319919; x=1796924719; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=Z3f416o8elP/fJ2vxfV5SKdZzCddOay5EmaHRTIO8N4=;
+ b=rp+FNgSu/WPYtuT+33MWjfb89CJzxLlPisHu7BCEUMmtaPbMlq6SrctMAXdA3M+aGs
+ 0IACaVsokTb9sCfaa51Sk1o6OF7qxmEMCS9yeSnfhSQ1CpYl6IJIra1MCYM8zT218iuy
+ 29/je8GVj0Brz5xOTsKo7x70f8JByKLme0ltNj6B/v5BNbl5RRGKg0WifGOinTMwz6Ws
+ /eDJrXI0hgXnuw3vNclHo/S8mOyL+JDOL8+vsxfcQGE5EL1xQsmH1Vex5ZcQQya01fXS
+ H6uiTgSqCezP01MoIDU4vKyJs+apD5OvEzXBblZb1grXYwdxEMvAXC8MJEwjNM5MYofp
+ Heag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796319935; x=1796924735;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=D2Qhvzm0XPtGRcPgqGUi6KyL3wCnK5BWedno/wQS4pM=;
- b=U1f6uPuQ7meL61h6kwfd+5MLTXzKla4iRGPwyeU52N1oz9QDVXFhjxo7Jz/OghsR6e
- A4Wapjm5OWf84n7x7fzgGf9sN0uEkqjRhpw+HYJw4+SEWQNM62Ahhc/XXcSHIX9TRd4U
- dexALSONa+Ja5f93P0D4pxvrjKbzpsyIadscM+jvShEdMYVbJKjN/C1+ZVIZYLRPQ76g
- cEMZKMJ2M3cj0byJ2Lynz6gXmpG7jVr7myFIggnJDAj+arECVWvlgfzyaUlO80ZHuhRm
- LfvnSrc0v9rKYMhnagGGi1Ju3FazcA8/J26ePl046eoIEhVrzUZzJv+9g4vx2E12YAPf
- zESQ==
-X-Gm-Message-State: APuU4Z9hJRb8vJIGFrgehUAqE1Ddx+mPOi72EiWQaCH1pTN08lrHXdCj
- q0YJo1eaqUMcgMsD3H9jl3JPnDvfbdQtIipoc495UfPkw+ivM/1zB1VuRfzRClX5Z9ULLH7f
-X-Gm-Gg: AZFdTZcW7E8ljUGEg43PFOjmgK9Yf0zoCefLtLrCcLVAP3GcqsSLSo2hp8VcEcS9uxO
- T47efXVGdafpLJLz85RvHV+r+PwIdoMZBQU1mnr5yrmss6wLh2UfTG87BwiR4KdY0ENarvXEHZv
- mccYbekMHzjb2wrH7zuW8gEQhcuj5VN5KGS+Fq0cPLMJMn+6R3FlUuYHCMvWu3rzXan5Hg8WjMF
- Kh4SWrS1byxGdaQVT4/gOqmtZeNqJcVIekGthlVC1tzYlYRjdeC1c45JTg6Gqo9o2sR6AkVCEVF
- wVFatHsZ4NbmI3yqmTE7ruifngvzf9mGHOp6XgVZMYAJor4s1f4x3b1s5hb2bp6Ei/T8u9p+EEa
- 0zx/p8aj/fp8X42gS88VBCjpeWKa3x379V4RwQC3lNk4clGa88kcTrVqfHloTrx4x2zIcjtHwAP
- 2XADlGHa98mg6kteuTDFDRM04Qsukg1hdTSeKKT1I6pDkVBmpjIdgVqrCUqdwirS3zBNC5UGv3F
- nmzKMFEIp7Vk0Ri0ZqOcE4JA4GRzjPdjLp6m+hSDs6BQRuDXUWQdtVG6bn9pK09iXxfnvZE6FL3
- Q8rR2A6RdsYEYtVxZVHGBeHwWkCXVv+vzRukf4dE00+D9o6eAuqJf8gcP3+83SLvEjvVVlBZ1tS
- 5DN4=
-X-Received: by 2002:a05:7300:b599:b0:387:4b50:f0e7 with SMTP id
- 5a478bee46e88-3874b50f74dmr1204242eec.32.1796319934856; 
- Thu, 03 Dec 2026 09:45:34 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796319919; x=1796924719;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=Z3f416o8elP/fJ2vxfV5SKdZzCddOay5EmaHRTIO8N4=;
+ b=AVm5t+SxXS+Aakcpy2Mupjgf6rKz56PkPjYEsruqhtsOPaoXambpFCzBLtVQMGpDSR
+ 7Uoc9G3HtK/nvAeWQZtPKjT5Iw72hG08+nfLyOQjup5w93Y2qBOHgxZDKo4djtCHdWg4
+ hrU+DewDo8jlRj8dI30+bVpSyhLAY97IaWxgdzB8yniPs/tnq2RSH6LVvcAS7G52h69m
+ Im7Px/SpM9Yne/O/po+WiP7PibQM4W2S7M+RW+7Qe41hBWS9XracPlQ70Q/Vhy7yiHBd
+ 5iee4CzRr2VZNM/Ay6YsU+y2yQkBZxxDtzKR641FbhryzYDMGBfbCio/xxwbsiLPCPcY
+ DwVQ==
+X-Gm-Message-State: APuU4Z9cfvPwDjMi25ivgJJRBo4WywGqjgxM5fovMkYPwquGH4dyBP0M
+ 1ZdKwpsTEMxrzTco9D6NDNpCAosrQ3+3GR/Jy64g17g4TaE4S+f/j8+D
+X-Gm-Gg: AZFdTZcK6CpxmT7gzegw3/V9cCr9vBFM/aj5X2uzYa5OjMa3n7UM0iqne5GUeypN6IS
+ 53n7BS3wWIrCypwOo7pIEzRNmEa1yWtDpd0M1donS8GXWMe/BDEWYqPvK6/GeGzV2B8uDnsBp/7
+ O7hBdL2R33l8d9mB+UicUxo/5nx8U0LILPniepFm01QPlYKe1urRpMZTYoD23nZ7dH3kBl9sUTE
+ 0dv+h4lHsgZfDBsFFGIWGnMP9RL6Nv+J121ZruarphPie4AK55f/rt8uGZYruzjMf6P1y3/1a0+
+ ZUmKB8sIwVSO1TdEd3RnkBGeYGLxqhx+XzfetF0b7iAZGB0nfRKpJ6Qk8S7mHmVH50mUMpPam48
+ U2UgdxfQyxKDt4RIg0+7l6Jq7BjG1hBusRRlnamSRV9p6h07ypqLb3mXXP9py9O2Mo3MDpYXCol
+ 2ZJOwkFVySRx1oDyXsRWTk4dErSUWOz3Rz/Jy31yCNRaSZtewu4jjhfd3m3jjQ4AjyUWHFSgccM
+ 0IWnw9s+P0XrJsv3wePqkgfbvGRBKIcnBiMDfqM7iH0eg7oD2l304ebUa7TGUEuzK0Z+UsMJrRt
+ FhJbpOxhfVV/rWYzxqnFMfvqN74yiRC4REauXvUTg8WWDa7B9MOHEa+J6Q==
+X-Received: by 2002:a05:7300:10e:b0:387:4409:ae3 with SMTP id
+ 5a478bee46e88-38744090e5emr2253892eec.39.1796319918863; 
+ Thu, 03 Dec 2026 09:45:18 -0800 (PST)
 Received: from canxin-Standard-PC-i440FX-PIIX-1996.lan ([45.59.186.47])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-3866f299d0bsm115963989eec.19.2026.12.03.09.45.33
+ 5a478bee46e88-385c6830815sm118514008eec.20.2026.12.03.09.45.16
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 09:45:34 -0800 (PST)
+ Thu, 03 Dec 2026 09:45:18 -0800 (PST)
 From: Xudong Zhang <boxzxd@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
+ Richard Henderson <richard.henderson@linaro.org>,
  Xudong Zhang <boxzxd@gmail.com>
-Subject: [PATCH] hw/intc/arm_gicv3: compare Non-Secure NMI against active
- Secure priorities when `DS=0`
-Date: Fri,  4 Dec 2026 01:45:30 +0800
-Message-ID: <20261203174530.185388-1-boxzxd@gmail.com>
+Subject: [PATCH] accel/tcg,
+ target/arm: Close softmmu MTTCG cross-PE CMODX stale-TB races
+Date: Fri,  4 Dec 2026 01:45:13 +0800
+Message-ID: <20261203174513.167750-1-boxzxd@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1335;
- envelope-from=boxzxd@gmail.com; helo=mail-dy1-x1335.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132a;
+ envelope-from=boxzxd@gmail.com; helo=mail-dy1-x132a.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -99,118 +100,563 @@ X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Fix priority inversion and incorrect EOI group selection in the GICv3 CPU
-interface when a Secure interrupt in `0x00..0x7F` preempts an active Non-Secure
-Group 1 NMI (`0x80`) under `GICD_CTLR.DS == 0`.
+Close the softmmu MTTCG cross-PE concurrent modification and execution of
+instructions (CMODX) races required by the Arm Architecture Reference Manual for
+A-profile architecture (Arm DDI 0487, §B2.2.5 "Concurrent modification and
+execution of instructions" and §B2.4.4 (Issue M.d §B2.7.4) "Synchronization and coherency issues
+between data and instruction accesses") across three coupled mechanisms without
+altering guest-visible `CTR_EL0.DIC` live-migration ABI or introducing global
+stop-the-world `tb_flush()` calls:
+1. Defer `TLB_NOTDIRTY` clearing and re-invalidate TBs after RAM stores commit
+   in `accel/tcg/cputlb.c` (normal `do_st_*` and atomic RMW helpers), while
+   synchronizing `physical_memory_is_clean()` checks under `tlb.c.lock` in
+   `tlb_set_page_full()` and `tlb_set_dirty()`.
+2. Protect newly translated code pages in `accel/tcg/tb-maint.c`
+   (`tb_lock_page0()` / `tb_lock_page1()`) **before** `setjmp_gen_code()`
+   reads guest instruction bytes, closing the fast-path-store vs. first-TB
+   translation race.
+3. Extend `ic_ivau_write()` in `target/arm/helper.c` to softmmu under MTTCG
+   for AArch64 `IC_IVAU` and AArch32 `ICIMVAU`, closing both pre-protect
+   in-flight fast-path stores and direct-RAM `probe_access*()` writes (such as
+   SVE `ST1W`, `DC ZVA`, and MOPS) when followed by architectural `IC IVAU` /
+   `ICIMVAU`.
 
-Reproducer: https://gist.github.com/canxin121/c1b8138346c9562c311912e85544bb34
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5102
+Reproducer: https://gist.github.com/canxin121/34f26564c3667e2b250becdd0b5a331f
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5099
 Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
 ---
- hw/intc/arm_gicv3_cpuif.c | 43 ++++++++++++++++++++++++++++-----------
- 1 file changed, 31 insertions(+), 12 deletions(-)
+ accel/tcg/cputlb.c   | 156 ++++++++++++++++++++++++++++++++++---------
+ accel/tcg/tb-maint.c |  31 +++++++--
+ target/arm/helper.c  |  68 ++++++++++++++-----
+ 3 files changed, 204 insertions(+), 51 deletions(-)
 
-diff --git a/hw/intc/arm_gicv3_cpuif.c b/hw/intc/arm_gicv3_cpuif.c
-index 02e1e7c254..a33eef4498 100644
---- a/hw/intc/arm_gicv3_cpuif.c
-+++ b/hw/intc/arm_gicv3_cpuif.c
-@@ -914,21 +914,26 @@ static int icc_highest_active_prio(GICv3CPUState *cs)
-      * in the Active Priority Registers.
+diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
+index d79eae58df..73f0d4fd9c 100644
+--- a/accel/tcg/cputlb.c
++++ b/accel/tcg/cputlb.c
+@@ -26,6 +26,7 @@
+ #include "accel/tcg/probe.h"
+ #include "exec/page-protection.h"
+ #include "system/memory.h"
++#include "system/tcg.h"
+ #include "system/physmem.h"
+ #include "accel/tcg/cpu-ldst-common.h"
+ #include "accel/tcg/cpu-mmu-index.h"
+@@ -916,22 +917,33 @@ static inline void tlb_set_dirty1_locked(CPUTLBEntry *tlb_entry,
+ 
+ /* update the TLB corresponding to virtual page vaddr
+    so that it is no longer dirty */
+-static void tlb_set_dirty(CPUState *cpu, vaddr addr)
++static void tlb_set_dirty(CPUState *cpu, vaddr addr, ram_addr_t ram_addr)
+ {
+     int mmu_idx;
++    vaddr page_addr = addr & TARGET_PAGE_MASK;
+ 
+     assert_cpu_is_self_or_stopped(cpu);
+ 
+-    addr &= TARGET_PAGE_MASK;
+     qemu_spin_lock(&cpu->neg.tlb.c.lock);
++    /*
++     * Re-check physical_memory_is_clean() under tlb.c.lock so a concurrent
++     * tlb_protect_code() -> tlb_reset_dirty() cannot race with clearing
++     * TLB_NOTDIRTY and leave a protected code page unprotected in this TLB.
++     */
++    if (physical_memory_is_clean(ram_addr)) {
++        qemu_spin_unlock(&cpu->neg.tlb.c.lock);
++        return;
++    }
++    trace_memory_notdirty_set_dirty(addr);
+     for (mmu_idx = 0; mmu_idx < NB_MMU_MODES; mmu_idx++) {
+-        tlb_set_dirty1_locked(tlb_entry(cpu, mmu_idx, addr), addr);
++        tlb_set_dirty1_locked(tlb_entry(cpu, mmu_idx, page_addr), page_addr);
+     }
+ 
+     for (mmu_idx = 0; mmu_idx < NB_MMU_MODES; mmu_idx++) {
+         int k;
+         for (k = 0; k < CPU_VTLB_SIZE; k++) {
+-            tlb_set_dirty1_locked(&cpu->neg.tlb.d[mmu_idx].vtable[k], addr);
++            tlb_set_dirty1_locked(&cpu->neg.tlb.d[mmu_idx].vtable[k],
++                                  page_addr);
+         }
+     }
+     qemu_spin_unlock(&cpu->neg.tlb.c.lock);
+@@ -1039,16 +1051,8 @@ void tlb_set_page_full(CPUState *cpu, int mmu_idx,
+     if (is_ram) {
+         iotlb = memory_region_get_ram_addr(section->mr) + xlat;
+         assert(!(iotlb & ~TARGET_PAGE_MASK));
+-        /*
+-         * Computing is_clean is expensive; avoid all that unless
+-         * the page is actually writable.
+-         */
+-        if (prot & PAGE_WRITE) {
+-            if (section->readonly) {
+-                write_flags |= TLB_DISCARD_WRITE;
+-            } else if (physical_memory_is_clean(iotlb)) {
+-                write_flags |= TLB_NOTDIRTY;
+-            }
++        if ((prot & PAGE_WRITE) && section->readonly) {
++            write_flags |= TLB_DISCARD_WRITE;
+         }
+     } else {
+         /* I/O or ROMD */
+@@ -1079,6 +1083,16 @@ void tlb_set_page_full(CPUState *cpu, int mmu_idx,
       */
-     int i;
-+    int prio = 0xff;
+     qemu_spin_lock(&tlb->c.lock);
  
-     if (cs->nmi_support) {
-         /*
--         * If an NMI is active this takes precedence over anything else
--         * for priority purposes; the NMI bit is only in the AP1R0 bit.
--         * We return here the effective priority of the NMI, which is
--         * either 0x0 or 0x80. Callers will need to check NMI again for
--         * purposes of either setting the RPR register bits or for
--         * prioritization of NMI vs non-NMI.
-+         * If a Secure Group 1 NMI (or Non-secure NMI with DS=1) is active, it
-+         * has priority 0x0 and takes precedence over anything else; the NMI
-+         * bit is only in AP1R0. With two security states (DS=0), a Non-secure
-+         * Group 1 NMI has effective priority 0x80, so an active Secure
-+         * interrupt at priority 0x00..0x7f still takes precedence over it.
-+         * Callers will need to check NMI again for purposes of either setting
-+         * the RPR register bits or for prioritization of NMI vs non-NMI.
-          */
-         if (cs->icc_apr[GICV3_G1][0] & ICC_AP1R_EL1_NMI) {
-             return 0;
-         }
-         if (cs->icc_apr[GICV3_G1NS][0] & ICC_AP1R_EL1_NMI) {
--            return (cs->gic->gicd_ctlr & GICD_CTLR_DS) ? 0 : 0x80;
-+            if (cs->gic->gicd_ctlr & GICD_CTLR_DS) {
-+                return 0;
-+            }
-+            prio = 0x80;
-         }
-     }
++    /*
++     * Check physical_memory_is_clean() under tlb->c.lock so a concurrent
++     * tlb_protect_code() -> tlb_reset_dirty() cannot clear DIRTY_MEMORY_CODE
++     * and scan this TLB before the new writable entry is installed.
++     */
++    if (is_ram && (prot & PAGE_WRITE) && !section->readonly &&
++        physical_memory_is_clean(iotlb)) {
++        write_flags |= TLB_NOTDIRTY;
++    }
++
+     /* Note that the tlb is no longer clean.  */
+     tlb->c.dirty |= 1 << mmu_idx;
  
-@@ -939,10 +944,10 @@ static int icc_highest_active_prio(GICv3CPUState *cs)
-         if (!apr) {
-             continue;
-         }
--        return (i * 32 + ctz32(apr)) << (icc_min_bpr(cs) + 1);
-+        return MIN(prio, (i * 32 + ctz32(apr)) << (icc_min_bpr(cs) + 1));
-     }
--    /* No current active interrupts: return idle priority */
--    return 0xff;
-+    /* No current active non-NMI interrupts: return NS NMI prio or idle */
-+    return prio;
+@@ -1295,8 +1309,9 @@ static bool victim_tlb_hit(CPUState *cpu, size_t mmu_idx, size_t index,
+     return false;
  }
  
- static uint32_t icc_gprio_mask(GICv3CPUState *cs, int group)
-@@ -1403,21 +1408,32 @@ static int icc_highest_active_group(GICv3CPUState *cs)
-      * we're in UNPREDICTABLE territory.)
-      */
-     int i;
-+    int ns_nmi_prio = 0xff;
+-static void notdirty_write(CPUState *cpu, vaddr mem_vaddr, unsigned size,
+-                           CPUTLBEntryFull *full, uintptr_t retaddr)
++static void notdirty_write_impl(CPUState *cpu, vaddr mem_vaddr, unsigned size,
++                                CPUTLBEntryFull *full, uintptr_t retaddr,
++                                bool defer_dirty)
+ {
+     ram_addr_t ram_addr = mem_vaddr + full->xlat_offset;
  
-     if (cs->nmi_support) {
-         if (cs->icc_apr[GICV3_G1][0] & ICC_AP1R_EL1_NMI) {
-             return GICV3_G1;
-         }
-         if (cs->icc_apr[GICV3_G1NS][0] & ICC_AP1R_EL1_NMI) {
--            return GICV3_G1NS;
-+            if (cs->gic->gicd_ctlr & GICD_CTLR_DS) {
-+                return GICV3_G1NS;
-+            }
-+            ns_nmi_prio = 0x80;
-         }
+@@ -1313,12 +1328,17 @@ static void notdirty_write(CPUState *cpu, vaddr mem_vaddr, unsigned size,
+     physical_memory_set_dirty_range(ram_addr, size, DIRTY_CLIENTS_NOCODE);
+ 
+     /* We remove the notdirty callback only if the code has been flushed. */
+-    if (!physical_memory_is_clean(ram_addr)) {
+-        trace_memory_notdirty_set_dirty(mem_vaddr);
+-        tlb_set_dirty(cpu, mem_vaddr);
++    if (!defer_dirty) {
++        tlb_set_dirty(cpu, mem_vaddr, ram_addr);
      }
+ }
  
--    for (i = 0; i < ARRAY_SIZE(cs->icc_apr[0]); i++) {
-+    for (i = 0; i < icc_num_aprs(cs); i++) {
-         int g0ctz = ctz32(cs->icc_apr[GICV3_G0][i]);
-         int g1ctz = ctz32(cs->icc_apr[GICV3_G1][i]);
-         int g1nsctz = ctz32(cs->icc_apr[GICV3_G1NS][i]);
-+        int minctz = MIN(g0ctz, MIN(g1ctz, g1nsctz));
++static void notdirty_write(CPUState *cpu, vaddr mem_vaddr, unsigned size,
++                           CPUTLBEntryFull *full, uintptr_t retaddr)
++{
++    notdirty_write_impl(cpu, mem_vaddr, size, full, retaddr, false);
++}
++
+ static int probe_access_internal(CPUState *cpu, vaddr addr,
+                                  int fault_size, MMUAccessType access_type,
+                                  int mmu_idx, bool nonfault,
+@@ -1666,12 +1686,48 @@ static void mmu_watch_or_dirty(CPUState *cpu, MMULookupPageData *data,
  
-+        if (minctz == 32) {
-+            continue;
+     /* Note that notdirty is only set for writes. */
+     if (flags & TLB_NOTDIRTY) {
+-        notdirty_write(cpu, addr, size, full, ra);
+-        flags &= ~TLB_NOTDIRTY;
++        bool defer = qemu_tcg_mttcg_enabled();
++        notdirty_write_impl(cpu, addr, size, full, ra, defer);
++        if (!defer) {
++            flags &= ~TLB_NOTDIRTY;
 +        }
-+        if (ns_nmi_prio <= ((i * 32 + minctz) << (icc_min_bpr(cs) + 1))) {
-+            return GICV3_G1NS;
-+        }
-         if (g1nsctz < g0ctz && g1nsctz < g1ctz) {
-             return GICV3_G1NS;
-         }
-@@ -1428,6 +1444,9 @@ static int icc_highest_active_group(GICv3CPUState *cs)
-             return GICV3_G0;
-         }
      }
-+    if (ns_nmi_prio != 0xff) {
-+        return GICV3_G1NS;
+     data->flags = flags;
+ }
+ 
++static void notdirty_write_post_range(CPUState *cpu, vaddr addr,
++                                      ram_addr_t ram_addr, unsigned size)
++{
++    tcg_debug_assert(size > 0 &&
++                     ((ram_addr ^ (ram_addr + size - 1)) &
++                      TARGET_PAGE_MASK) == 0);
++    /*
++     * Under MTTCG, another vCPU may have translated a TB from pre-store
++     * bytes between pre-store invalidation and the RAM store. Order the
++     * RAM store before the unlocked page_find() inside
++     * tb_invalidate_phys_range_fast(), then re-invalidate before
++     * clearing TLB_NOTDIRTY.
++     */
++    smp_mb();
++    tb_invalidate_phys_range_fast(cpu, ram_addr, size, 0);
++    tlb_set_dirty(cpu, addr, ram_addr);
++}
++
++static inline void notdirty_write_post(CPUState *cpu, MMULookupPageData *p)
++{
++    if (unlikely(p->flags & TLB_NOTDIRTY)) {
++        notdirty_write_post_range(cpu, p->addr,
++                                  p->addr + p->full->xlat_offset, p->size);
 +    }
-     /* No set active bits? UNPREDICTABLE; return -1 so the caller
-      * ignores the spurious EOI attempt.
++}
++
++static __thread struct {
++    ram_addr_t ram_addr;
++    vaddr addr;
++    unsigned size;
++    bool pending;
++} atomic_notdirty;
++
+ /**
+  * mmu_lookup: translate page(s)
+  * @cpu: generic cpu state
+@@ -1837,8 +1893,10 @@ static void *atomic_mmu_lookup(CPUState *cpu, vaddr addr, MemOpIdx oi,
+ 
+     hostaddr = (void *)((uintptr_t)addr + tlbe->addend);
+ 
++    bool defer_notdirty = false;
+     if (unlikely(tlb_addr & TLB_NOTDIRTY)) {
+-        notdirty_write(cpu, addr, size, full, retaddr);
++        defer_notdirty = qemu_tcg_mttcg_enabled();
++        notdirty_write_impl(cpu, addr, size, full, retaddr, defer_notdirty);
+     }
+ 
+     if (unlikely(tlb_addr & TLB_WATCHPOINT)) {
+@@ -1854,6 +1912,13 @@ static void *atomic_mmu_lookup(CPUState *cpu, vaddr addr, MemOpIdx oi,
+                              full->attrs, wp_flags, retaddr);
+     }
+ 
++    if (unlikely(defer_notdirty)) {
++        atomic_notdirty.pending = true;
++        atomic_notdirty.ram_addr = addr + full->xlat_offset;
++        atomic_notdirty.addr = addr;
++        atomic_notdirty.size = size;
++    }
++
+     return hostaddr;
+ 
+  stop_the_world:
+@@ -2498,10 +2563,14 @@ static uint64_t do_st_leN(CPUState *cpu, MMULookupPageData *p,
+      * It is a given that we cross a page and therefore there is no atomicity
+      * for the store as a whole, but subobjects may need attention.
       */
++    uint64_t ret;
++
+     atom = mop & MO_ATOM_MASK;
++
+     switch (atom) {
+     case MO_ATOM_SUBALIGN:
+-        return store_parts_leN(p->haddr, p->size, val_le);
++        ret = store_parts_leN(p->haddr, p->size, val_le);
++        break;
+ 
+     case MO_ATOM_IFALIGN_PAIR:
+     case MO_ATOM_WITHIN16_PAIR:
+@@ -2511,18 +2580,22 @@ static uint64_t do_st_leN(CPUState *cpu, MMULookupPageData *p,
+         if (atom == MO_ATOM_IFALIGN_PAIR
+             ? p->size == half_size
+             : p->size >= half_size) {
+-            return store_whole_le8(p->haddr, p->size, val_le);
++            ret = store_whole_le8(p->haddr, p->size, val_le);
++            break;
+         }
+         /* fall through */
+ 
+     case MO_ATOM_IFALIGN:
+     case MO_ATOM_WITHIN16:
+     case MO_ATOM_NONE:
+-        return store_bytes_leN(p->haddr, p->size, val_le);
++        ret = store_bytes_leN(p->haddr, p->size, val_le);
++        break;
+ 
+     default:
+         g_assert_not_reached();
+     }
++    notdirty_write_post(cpu, p);
++    return ret;
+ }
+ 
+ /*
+@@ -2546,19 +2619,23 @@ static uint64_t do_st16_leN(CPUState *cpu, MMULookupPageData *p,
+      * It is a given that we cross a page and therefore there is no atomicity
+      * for the store as a whole, but subobjects may need attention.
+      */
++    uint64_t ret;
++
+     atom = mop & MO_ATOM_MASK;
+     switch (atom) {
+     case MO_ATOM_SUBALIGN:
+         store_parts_leN(p->haddr, 8, int128_getlo(val_le));
+-        return store_parts_leN(p->haddr + 8, p->size - 8,
+-                               int128_gethi(val_le));
++        ret = store_parts_leN(p->haddr + 8, p->size - 8,
++                              int128_gethi(val_le));
++        break;
+ 
+     case MO_ATOM_WITHIN16_PAIR:
+         /* Since size > 8, this is the half that must be atomic. */
+         if (!HAVE_CMPXCHG128) {
+             cpu_loop_exit_atomic(cpu, ra);
+         }
+-        return store_whole_le16(p->haddr, p->size, val_le);
++        ret = store_whole_le16(p->haddr, p->size, val_le);
++        break;
+ 
+     case MO_ATOM_IFALIGN_PAIR:
+         /*
+@@ -2569,12 +2646,15 @@ static uint64_t do_st16_leN(CPUState *cpu, MMULookupPageData *p,
+     case MO_ATOM_WITHIN16:
+     case MO_ATOM_NONE:
+         stq_le_p(p->haddr, int128_getlo(val_le));
+-        return store_bytes_leN(p->haddr + 8, p->size - 8,
+-                               int128_gethi(val_le));
++        ret = store_bytes_leN(p->haddr + 8, p->size - 8,
++                              int128_gethi(val_le));
++        break;
+ 
+     default:
+         g_assert_not_reached();
+     }
++    notdirty_write_post(cpu, p);
++    return ret;
+ }
+ 
+ static void do_st_1(CPUState *cpu, MMULookupPageData *p, uint8_t val,
+@@ -2586,6 +2666,7 @@ static void do_st_1(CPUState *cpu, MMULookupPageData *p, uint8_t val,
+         /* nothing */
+     } else {
+         *(uint8_t *)p->haddr = val;
++        notdirty_write_post(cpu, p);
+     }
+ }
+ 
+@@ -2605,6 +2686,7 @@ static void do_st_2(CPUState *cpu, MMULookupPageData *p, uint16_t val,
+             val = bswap16(val);
+         }
+         store_atom_2(cpu, ra, p->haddr, memop, val);
++        notdirty_write_post(cpu, p);
+     }
+ }
+ 
+@@ -2624,6 +2706,7 @@ static void do_st_4(CPUState *cpu, MMULookupPageData *p, uint32_t val,
+             val = bswap32(val);
+         }
+         store_atom_4(cpu, ra, p->haddr, memop, val);
++        notdirty_write_post(cpu, p);
+     }
+ }
+ 
+@@ -2643,6 +2726,7 @@ static void do_st_8(CPUState *cpu, MMULookupPageData *p, uint64_t val,
+             val = bswap64(val);
+         }
+         store_atom_8(cpu, ra, p->haddr, memop, val);
++        notdirty_write_post(cpu, p);
+     }
+ }
+ 
+@@ -2748,6 +2832,7 @@ static void do_st16_mmu(CPUState *cpu, vaddr addr, Int128 val,
+                 val = bswap128(val);
+             }
+             store_atom_16(cpu, ra, l.page[0].haddr, l.memop, val);
++            notdirty_write_post(cpu, &l.page[0]);
+         }
+         return;
+     }
+@@ -2792,7 +2877,16 @@ static void do_st16_mmu(CPUState *cpu, vaddr addr, Int128 val,
+ #define ATOMIC_NAME(X) \
+     glue(glue(glue(cpu_atomic_ ## X, SUFFIX), END), _mmu)
+ 
+-#define ATOMIC_MMU_CLEANUP
++#define ATOMIC_MMU_CLEANUP                                           \
++    do {                                                             \
++        if (unlikely(atomic_notdirty.pending)) {                     \
++            atomic_notdirty.pending = false;                         \
++            notdirty_write_post_range(env_cpu(env),                  \
++                                      atomic_notdirty.addr,          \
++                                      atomic_notdirty.ram_addr,      \
++                                      atomic_notdirty.size);         \
++        }                                                            \
++    } while (0)
+ 
+ #include "atomic_common.c.inc"
+ 
+diff --git a/accel/tcg/tb-maint.c b/accel/tcg/tb-maint.c
+index 4313864d2c..6bf126e866 100644
+--- a/accel/tcg/tb-maint.c
++++ b/accel/tcg/tb-maint.c
+@@ -406,9 +406,28 @@ static void page_unlock(PageDesc *pd)
+     page_unlock__debug(pd);
+ }
+ 
++/*
++ * Protect the physical page before reading guest instructions into a TB so
++ * concurrent MTTCG stores on other vCPUs see TLB_NOTDIRTY and synchronize on
++ * pd->lock instead of taking the JIT fast path while setjmp_gen_code() reads
++ * stale bytes.
++ */
++static void tb_protect_page_locked(PageDesc *pd, tb_page_addr_t paddr)
++{
++    assert_page_locked(pd);
++    if (!pd->first_tb) {
++        tlb_protect_code(paddr & TARGET_PAGE_MASK);
++        /* Order code-page invalidation against concurrent store visibility */
++        smp_mb();
++    }
++}
++
+ void tb_lock_page0(tb_page_addr_t paddr)
+ {
+-    page_lock(page_find_alloc(paddr >> TARGET_PAGE_BITS, true));
++    PageDesc *pd = page_find_alloc(paddr >> TARGET_PAGE_BITS, true);
++
++    page_lock(pd);
++    tb_protect_page_locked(pd, paddr);
+ }
+ 
+ void tb_lock_page1(tb_page_addr_t paddr0, tb_page_addr_t paddr1)
+@@ -426,11 +445,13 @@ void tb_lock_page1(tb_page_addr_t paddr0, tb_page_addr_t paddr1)
+     if (pindex0 < pindex1) {
+         /* Correct locking order, we may block. */
+         page_lock(pd1);
++        tb_protect_page_locked(pd1, paddr1);
+         return;
+     }
+ 
+     /* Incorrect locking order, we cannot block lest we deadlock. */
+     if (!page_trylock(pd1)) {
++        tb_protect_page_locked(pd1, paddr1);
+         return;
+     }
+ 
+@@ -442,6 +463,8 @@ void tb_lock_page1(tb_page_addr_t paddr0, tb_page_addr_t paddr1)
+     page_unlock(pd0);
+     page_lock(pd1);
+     page_lock(pd0);
++    tb_protect_page_locked(pd1, paddr1);
++    tb_protect_page_locked(pd0, paddr0);
+     siglongjmp(tcg_ctx->jmp_trans, -3);
+ }
+ 
+@@ -1203,9 +1226,9 @@ void tb_invalidate_phys_range(CPUState *cpu, tb_page_addr_t start,
+ }
+ 
+ /*
+- * len must be <= 8 and start must be a multiple of len.
+- * Called via softmmu_template.h when code areas are written to with
+- * iothread mutex not held.
++ * Range [start, start + len - 1] must not cross a target page boundary.
++ * Called from cputlb.c when code areas are written to with
++ * BQL not held.
+  */
+ void tb_invalidate_phys_range_fast(CPUState *cpu, ram_addr_t start,
+                                    unsigned len, uintptr_t ra)
+diff --git a/target/arm/helper.c b/target/arm/helper.c
+index f413b15eb7..6c5efa1469 100644
+--- a/target/arm/helper.c
++++ b/target/arm/helper.c
+@@ -20,6 +20,7 @@
+ #include "qemu/bitops.h"
+ #include "qemu/qemu-print.h"
+ #include "exec/cputlb.h"
++#include "exec/target_page.h"
+ #include "exec/translation-block.h"
+ #include "hw/core/irq.h"
+ #include "system/cpu-timers.h"
+@@ -3615,33 +3616,61 @@ static CPAccessResult access_exlock_el3(CPUARMState *env,
+     return CP_ACCESS_OK;
+ }
+ 
+-#ifdef CONFIG_USER_ONLY
++#ifdef CONFIG_TCG
+ /*
+- * `IC IVAU` is handled to improve compatibility with JITs that dual-map their
+- * code to get around W^X restrictions, where one region is writable and the
+- * other is executable.
+- *
+- * Since the executable region is never written to we cannot detect code
+- * changes when running in user mode, and rely on the emulated JIT telling us
+- * that the code has changed by executing this instruction.
++ * `IC IVAU` (and AArch32 `ICIMVAU`) is handled:
++ * - in user mode, to improve compatibility with JITs that dual-map their
++ *   code to get around W^X restrictions, where one region is writable and the
++ *   other is executable;
++ * - in system mode under MTTCG, to order prior guest stores (including
++ *   fast-path and probe_access* writes) before invalidating any TB covering
++ *   the target I-cache line.
+  */
+ static void ic_ivau_write(CPUARMState *env, const ARMCPRegInfo *ri,
+                           uint64_t value)
+ {
+-    uint64_t icache_line_mask, start_address, end_address;
+-    const ARMCPU *cpu;
+-
+-    cpu = env_archcpu(env);
++    uint64_t icache_line_mask, start_address;
++    const ARMCPU *cpu = env_archcpu(env);
+ 
+     icache_line_mask = (4 << extract32(cpu->ctr, 0, 4)) - 1;
++#ifdef CONFIG_USER_ONLY
+     start_address = value & ~icache_line_mask;
+-    end_address = value | icache_line_mask;
+ 
+     mmap_lock();
+ 
+-    tb_invalidate_phys_range(env_cpu(env), start_address, end_address);
++    tb_invalidate_phys_range(env_cpu(env), start_address,
++                             value | icache_line_mask);
+ 
+     mmap_unlock();
++#else
++    if (qemu_tcg_mttcg_enabled()) {
++        CPUState *cs = env_cpu(env);
++        int mmu_idx = arm_env_mmu_index(env);
++        void *host = NULL;
++
++        icache_line_mask = MIN(icache_line_mask, qemu_target_page_size() - 1);
++        start_address = value & ~icache_line_mask;
++
++        /* Order store visibility before cross-PE TB invalidation */
++        smp_mb();
++        probe_access_full_mmu(env, start_address, 0, MMU_DATA_LOAD,
++                              mmu_idx, &host, NULL);
++        if (!host) {
++            probe_access_full_mmu(env, start_address, 0, MMU_INST_FETCH,
++                                  mmu_idx, &host, NULL);
++        }
++        if (host) {
++            ram_addr_t offset;
++            MemoryRegion *mr = memory_region_from_host(host, &offset);
++
++            if (mr && memory_region_is_ram(mr)) {
++                ram_addr_t ram_addr = memory_region_get_ram_addr(mr) + offset;
++                tb_invalidate_phys_range(cs, ram_addr,
++                                         ram_addr + icache_line_mask);
++            }
++        }
++    }
++#endif
+ }
+ #endif
+ 
+@@ -3703,7 +3732,7 @@ static const ARMCPRegInfo v8_cp_reginfo[] = {
+       .access = PL0_W,
+       .fgt = FGT_ICIVAU,
+       .accessfn = access_tocu,
+-#ifdef CONFIG_USER_ONLY
++#ifdef CONFIG_TCG
+       .type = ARM_CP_NO_RAW,
+       .writefn = ic_ivau_write
+ #else
+@@ -3758,7 +3787,14 @@ static const ARMCPRegInfo v8_cp_reginfo[] = {
+     { .name = "ICIALLU", .cp = 15, .opc1 = 0, .crn = 7, .crm = 5, .opc2 = 0,
+       .type = ARM_CP_NOP, .access = PL1_W, .accessfn = access_tocu },
+     { .name = "ICIMVAU", .cp = 15, .opc1 = 0, .crn = 7, .crm = 5, .opc2 = 1,
+-      .type = ARM_CP_NOP, .access = PL1_W, .accessfn = access_tocu },
++      .access = PL1_W, .accessfn = access_tocu,
++#ifdef CONFIG_TCG
++      .type = ARM_CP_NO_RAW,
++      .writefn = ic_ivau_write
++#else
++      .type = ARM_CP_NOP
++#endif
++    },
+     { .name = "BPIALL", .cp = 15, .opc1 = 0, .crn = 7, .crm = 5, .opc2 = 6,
+       .type = ARM_CP_NOP, .access = PL1_W },
+     { .name = "BPIMVA", .cp = 15, .opc1 = 0, .crn = 7, .crm = 5, .opc2 = 7,
 -- 
 2.43.0
 

@@ -1,75 +1,75 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8FE7606A32D
-	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 15:47:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D880F606A32D
+	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 15:48:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pU3ridhO
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dGoQSdnh
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZ91j-0003Qf-3u; Thu, 03 Dec 2026 10:47:19 -0500
+	id 1xZ92Z-0004Aw-AP; Thu, 03 Dec 2026 10:48:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <smostafa@google.com>)
- id 1xZ91f-0003OV-E0
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 10:47:15 -0500
-Received: from mail-wm1-x334.google.com ([2a00:1450:4864:20::334])
+ id 1xZ92S-00044b-Jq
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 10:48:05 -0500
+Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <smostafa@google.com>)
- id 1xZ91d-0001iJ-CU
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 10:47:15 -0500
-Received: by mail-wm1-x334.google.com with SMTP id
- 5b1f17b1804b1-4a018493d57so75025e9.0
- for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 07:47:11 -0800 (PST)
+ id 1xZ92Q-0003nw-7T
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 10:48:04 -0500
+Received: by mail-wm1-x331.google.com with SMTP id
+ 5b1f17b1804b1-4bb6860f867so63165e9.1
+ for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 07:48:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796312830; x=1796917630; darn=nongnu.org;
+ d=google.com; s=20260707; t=1796312880; x=1796917680; darn=nongnu.org;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=zOBAGSygbgqjBaMkpnYce6ojy/mfsafaipFMYKRnMHQ=;
- b=pU3ridhO09dPsY9VnSXv8AM4EI2dXYQSnH2b/hiW06AnlD0+oil8aial2uofKU3D+X
- PJD/3iHMUN/k+BNHzMbZsLkYQH3ETnbaKeo1EN5lmQlIKx/aUZ3F6lDnnQ6vN6uxnu3O
- OLiasbiwi9Iw5wQqwSPxKBvhy3ih0R6MB/ChL7ptdIz/VBZ1pQXgwfb9QzcxCl45sA1L
- w8DXEdAWKCpcY3pyeoLBJKm8bCmNM60HevgMEErm3/vfztzHyZEw/z4PUAP4V5C9uoFy
- SjgTT38xw3tVqRhjFP9V0ubwZmNJ+odDDoRVeRxmO9V2J+KNjXlFgPQKp+kyltTLIaFG
- vwlg==
+ bh=RipT0WgjTjOLDrabchMIEuTieJdCNl2B9PqZ3GQf1OE=;
+ b=dGoQSdnh+c6NPBG4YMeu+WSg50veVaV/cP8zXf7dZtHKN7Yqug6Ksw+4Mz/llssKLJ
+ 3mvS7PmGGXZu7zZzfEGzvtUDwMg/NkbHJVnBXyNQWlX2QT+G4Zn8oIPPkOBjuYTLxZiG
+ tlpK+ZCVISV8n58/FQINj+lmek2G/M0zeqP4kjtENI2TM/rea4BJkbOGEelTXCq5HljG
+ +kBCaIXm5nrAlZHwFSpuRrQZHxue1AkeHxDIc5M+KVwTz7yjWDcyv3xBhtoFz0+NmAoz
+ b2r2sJUPHGdlFSHw8lYvtZxzS/euwz9AAhkgjg1Xu4UTX4xwUkmff3zMNRocM7tIxUSs
+ wl+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796312830; x=1796917630;
+ d=1e100.net; s=20260707; t=1796312880; x=1796917680;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=zOBAGSygbgqjBaMkpnYce6ojy/mfsafaipFMYKRnMHQ=;
- b=zRVz/YcF0H2gQHIrv47iKoRynTCwNyQb9ZRic+rrbYYqXxI0Rdgdc+LkMnrnGuhOMt
- fMiFjMlPOtNuQojKqgyk3jkLxbPgqLf6SLm76xREHDkFvMvryUas7JYeDDc1tceF1q7k
- WEJBpaCeVcLhGSqLXyC+f7aTuxSvalvRI+eQvZdzJUOLCJTQiFYcOH9LFq2VbBA5NUJQ
- MZ94wLpBaYTcb/HnSY0XVyYPhhemQGS0P4ZglJXe5t8gwSBoMcJpiWQRfCrznjzbEOw2
- Rx1xLcHEhhLTRyZ6kIi9zkyvWyqK43YWQ/1chF4DxBC9u1jnzYFjafRwIYm+mV+1tNn9
- CsaA==
+ bh=RipT0WgjTjOLDrabchMIEuTieJdCNl2B9PqZ3GQf1OE=;
+ b=XA/QOqLhqjuipeOqVbhvH+JMHrStG4rG8I7li3MFiHVx1m37VmL1pw/Vp1esshXPJC
+ g6lCN/DwBhtkn7BNAb7Y6L1bPCF+DgRnzcaHkLtTBqyWmSIUZP/J56M6Reycncb1kjCJ
+ sYHk0PfQ6285tajzZWKEzHv5QKh62M9b1no+dvwOWvDaqhoOuMrJjdGB27/fLdpB363M
+ rkoOvTa8HDmJYg4Ujgam4CxLZrAKaN7k/euE6CxZiYmotYQjjrgNrUtVH9BQBl0+7KHh
+ r2UMAUequ22dIGxX5IRpMtUJ9TZYQx9yxyIcc5EfqDmLd9/GwDRw9Vm6RpIkrlUVieU7
+ c5EQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGxcimO772iFkDpvVF0OhSc3xSqDvSIRCOw+r7CO90Zwm4g7Ppy7L2eU2rH/KHmgynSZiIxJPbJ8g==@nongnu.org
-X-Gm-Message-State: APuU4Z/s25PKFkdu5006jLvglCLRpTR5CZolwsVUYsgk2zqxaqD4Jy5Q
- XE2b2iBnr1Qg3FRi6eCsQJGrCf42Vf8GDZWoFKzooMkiafsK6P70gnnoIxnOAn1JEg==
-X-Gm-Gg: AZFdTZczBoKx2YXeVWc5Qu3WC/+TTWxJ+D0896xIcKY7f/81V6oHlh+tMFTyLEXma+9
- Z63/ALawqx1jnZk+eh2Q5zzXXYFLmrghkHEl78RoGIe6FJDofbif2QSoBBVg8KONG4aKMgYTprX
- Q9EgeB2VjkOotiobmQsHKJXk3blC/8Z6o8XqqzNfDDUqEQP/SR+30y62nu99CQdBH3/5VVbhH5O
- 6rbda7EG4tXgrCCEGMqTjpDpUSLM/f+/6AFAabTdsCTD0UnUZfdHgjoWfHbLjM0IJe2HCycTn28
- XJ5oWM6gbJcUVIQH/M3aHb0pCF1sfmKkGbd2uS3DbQmJG4HWSmMHpAeRfzvO3W+c2XgFHD5yS9W
- uu53RLQeHBfOHLRGAkbqZ7p9LUmMzwh+28Jmti6neyuAGpPltl7JZ9BpPYgzUwxONlGVN9kLcpb
- iBDeZ8JBH/Bnl3vZa+geZKpLOherjYd3KVkhxvIlJ4ElTOtTCYqRcdLE2I2CFKm6HoBQJfyj3d2
- 8jNm8v517dxInoNYYsBi2XzErUImYs8ZvsWZ/c2uy3OKFwyl7HGmQRU12XiMqG8NuTWrnRUgoum
- rdpvGNCbimE/rI9vjFbYeqOFY6JR/bylVPjHtDI/SRXLxgaSZuGzlYl0tMrsgAiTGm96jBPu1Rg
- Kq95zhjPhqXCV09w=
-X-Received: by 2002:a05:600c:a00f:b0:4bb:bd37:251f with SMTP id
- 5b1f17b1804b1-4bbe25117bdmr783235e9.5.1796312829517; 
- Thu, 03 Dec 2026 07:47:09 -0800 (PST)
+ AL+hErHg2cdS2kxgVm1FZXFwlTbNRefi/HfiH0z6MGBqK1SJLk5WEhfOKserybYYO5olTH8yTCpz00TxRg==@nongnu.org
+X-Gm-Message-State: APuU4Z9u837rhxDavghOmjn9G4MqRZwp1nbqZJQ27k0GJdxGUrxU2Y8G
+ BuM1lruFOgUXbju2/zZUqmLZZyFUf1GcG4IA0sWMns3oDfXKuiTVLSPtfANaRGu4XA==
+X-Gm-Gg: AZFdTZeue8slgRmxsxm9x1r2yIX2jZvrGBmhJ/KAHj4gyRVFwR1Kx/3WtqmK379Jxvk
+ 8san/bxgDyoJhMFmKiCXOro7DTjXZmUQrV3QpAQZJK1uaYBNjvoWMiRDOOOIlUkrkHMhYEb7Zqc
+ 4omq9J0T6v9Suup5prE9B+ll1kISXJAPZqQ+bvJk2UQJsbmAdkXA5p+k+RDggSPqYTUrrvQ//Li
+ AHJ5esU03TRJ2U0nzBNA9zdfYDETwPohoItkM93DBg8JaZN58YAHcPNPIxQ0xMUmVFOTfgAlwxY
+ kYfEt6bnNROQMWqeTUZ1o9g55+vcAmrw0xlX9hkJf8CXCwb1NvBkt9rIIBoQp6nb/8lvSfyrLMN
+ qERwe5/Eh8VBeRVFD/GJAWa3x/k7Lks/7AVCjcEPfV6pJ/e61Uw19ncrzN2gTglX2P5snIONIDV
+ ug6MSn7A4k+aaJfdGC15vtWmrSLsN+gcbl71BIrVALMi4aYScYbSJwBLN6q3COyoaeBE83NtPTf
+ lt8UczUznMYOa9hi9zKgaZL51qynWg1suejvQu6lLeZJ6wwZq3q/72AlP2IS63QyoFspj+e+43P
+ cWv8MdHFgimc0QkLWtAb1k9J+qlCrgF992FR3L69zqmwST9E8Ea+Hiomqr5TPVv2pBsdpO6utjE
+ wrp3q9PJ26YhDrN0=
+X-Received: by 2002:a05:600d:8643:10b0:4b6:c939:3bfe with SMTP id
+ 5b1f17b1804b1-4bbe1ebcfdfmr603695e9.8.1796312879450; 
+ Thu, 03 Dec 2026 07:47:59 -0800 (PST)
 Received: from google.com (160.193.189.35.bc.googleusercontent.com.
  [35.189.193.160]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb906635c7sm828010955e9.2.2026.12.03.07.47.08
+ 5b1f17b1804b1-4bbe0070470sm87478225e9.14.2026.12.03.07.47.58
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 07:47:08 -0800 (PST)
-Date: Thu, 3 Dec 2026 15:47:04 +0000
+ Thu, 03 Dec 2026 07:47:58 -0800 (PST)
+Date: Thu, 3 Dec 2026 15:47:55 +0000
 From: Mostafa Saleh <smostafa@google.com>
 To: Tao Tang <tangtao1634@phytium.com.cn>
 Cc: Peter Maydell <peter.maydell@linaro.org>,
@@ -80,18 +80,18 @@ Cc: Peter Maydell <peter.maydell@linaro.org>,
  Chao Liu <chao.liu@processmission.com>,
  Chen Baozi <chenbaozi@phytium.com.cn>,
  Jim MacArthur <jim.macarthur@linaro.org>
-Subject: Re: [PATCH v6 06/35] hw/arm/smmuv3: Plumb transaction attributes
- into config helpers
-Message-ID: <axGO-KM3HkTsYh1_@google.com>
+Subject: Re: [PATCH v6 07/35] hw/arm/smmuv3: Reject Secure STEs with stage-2
+ enabled
+Message-ID: <axGPK7k0eDAIRkoz@google.com>
 References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
- <20261114161610.3642721-1-tangtao1634@phytium.com.cn>
+ <20261114161615.3642821-1-tangtao1634@phytium.com.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261114161610.3642721-1-tangtao1634@phytium.com.cn>
-Received-SPF: pass client-ip=2a00:1450:4864:20::334;
- envelope-from=smostafa@google.com; helo=mail-wm1-x334.google.com
+In-Reply-To: <20261114161615.3642821-1-tangtao1634@phytium.com.cn>
+Received-SPF: pass client-ip=2a00:1450:4864:20::331;
+ envelope-from=smostafa@google.com; helo=mail-wm1-x331.google.com
 X-Spam_score_int: -144
 X-Spam_score: -14.5
 X-Spam_bar: --------------
@@ -119,85 +119,49 @@ X-Spam-Status: No, score=-23.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Nov 15, 2026 at 12:16:10AM +0800, Tao Tang wrote:
-> Introduce helpers that derive MemTxAttrs and select an AddressSpace from
-> SEC_SID, then pass SEC_SID through the Stream Table and Context Descriptor
-> fetch paths. This makes reads of SMMU configuration structures use the
-> corresponding Non-secure or Secure memory context.
+On Sun, Nov 15, 2026 at 12:16:15AM +0800, Tao Tang wrote:
+> Pass sec_sid into decode_ste() and treat a Secure STE that enables stage-2
+> translation as an illegal STE.
 > 
-> To support these helpers, include hw/arm/arm-security.h from smmu-common.h,
-> making the Arm security-space definitions available to the common SMMU code.
-> 
-> The accelerated path remains Non-secure-only and therefore passes
-> SMMU_SEC_SID_NS explicitly.
-> 
-> For now, the configuration cache lookup key remains based solely on the
-> SMMUDevice pointer. It is extended with SEC_SID in a later commit. Other
-> SEC_SID-sensitive memory accesses that still use the Non-secure address
-> space are converted in follow-up commits.
+> The current model does not implement Secure stage-2 translation, so reject
+> Secure STE configurations that enable stage 2 and report BAD_STE. This
+> restriction can be relaxed when SEL2 and Secure stage-2 support are
+> implemented.
 > 
 > Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
 > Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 > ---
->  hw/arm/smmuv3-internal.h     |  3 ++-
->  include/hw/arm/smmu-common.h | 10 +++++++++
->  hw/arm/smmu-common.c         | 27 ++++++++++++++++++++++
->  hw/arm/smmuv3-accel.c        |  2 +-
->  hw/arm/smmuv3.c              | 43 ++++++++++++++++++++++--------------
->  5 files changed, 66 insertions(+), 19 deletions(-)
+>  hw/arm/smmuv3.c | 9 +++++++--
+>  1 file changed, 7 insertions(+), 2 deletions(-)
 > 
-> diff --git a/hw/arm/smmuv3-internal.h b/hw/arm/smmuv3-internal.h
-> index 202cd533636..1f2f426da01 100644
-> --- a/hw/arm/smmuv3-internal.h
-> +++ b/hw/arm/smmuv3-internal.h
-> @@ -367,7 +367,8 @@ typedef struct SMMUEventInfo {
+> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
+> index 06684f07242..a5210d845a3 100644
+> --- a/hw/arm/smmuv3.c
+> +++ b/hw/arm/smmuv3.c
+> @@ -596,7 +596,7 @@ static void decode_ste_config(SMMUTransCfg *cfg, uint32_t config)
 >  
->  void smmuv3_record_event(SMMUv3State *s, SMMUEventInfo *event);
->  void smmuv3_propagate_event(SMMUv3State *s, Evt *evt, SMMUSecSID sec_sid);
-> -int smmu_find_ste(SMMUv3State *s, uint32_t sid, STE *ste, SMMUEventInfo *event);
-> +int smmu_find_ste(SMMUv3State *s, uint32_t sid, STE *ste, SMMUEventInfo *event,
-> +                  SMMUSecSID sec_sid);
->  
->  #define STE_SIZE 6
->  #define L1STD_SIZE 3
-> diff --git a/include/hw/arm/smmu-common.h b/include/hw/arm/smmu-common.h
-> index 9d6e2d3038f..a31ffcf6e71 100644
-> --- a/include/hw/arm/smmu-common.h
-> +++ b/include/hw/arm/smmu-common.h
-> @@ -22,6 +22,7 @@
->  #include "hw/core/sysbus.h"
->  #include "hw/pci/pci.h"
->  #include "qom/object.h"
-> +#include "hw/arm/arm-security.h"
->  
->  #define SMMU_PCI_BUS_MAX                    256
->  #define SMMU_PCI_DEVFN_MAX                  256
-> @@ -47,6 +48,9 @@ typedef enum SMMUSecSID {
->      SMMU_SEC_SID_NUM,
->  } SMMUSecSID;
->  
-> +MemTxAttrs smmu_get_txattrs(SMMUSecSID sec_sid);
-> +ARMSecuritySpace smmu_get_security_space(SMMUSecSID sec_sid);
-
-This is only used by this file, it should be made static and the
-header declaration removed.
-
+>  /* Returns < 0 in case of invalid STE, 0 otherwise */
+>  static int decode_ste(SMMUv3State *s, SMMUTransCfg *cfg,
+> -                      STE *ste, SMMUEventInfo *event)
+> +                      STE *ste, SMMUEventInfo *event, SMMUSecSID sec_sid)
+>  {
+>      uint32_t config;
+>      /* OAS field only presents on NS-IDR5 so we use hardcoded SMMU_SEC_SID_NS */
+> @@ -650,6 +650,11 @@ static int decode_ste(SMMUv3State *s, SMMUTransCfg *cfg,
+>          if (ret) {
+>              goto bad_ste;
+>          }
 > +
->  /*
->   * Page table walk error types
->   */
-> @@ -200,6 +204,12 @@ SMMUPciBus *smmu_get_sbus(SMMUState *s, PCIBus *bus);
->  /* Initialize SMMUDevice handle associated to a SMMUPciBus */
->  void smmu_init_sdev(SMMUState *s, SMMUDevice *sdev, PCIBus *bus, int devfn);
->  
-> +
-
-No need for double blank line.
+> +        /* The model does not support Secure stage-2 translation. */
+> +        if (sec_sid == SMMU_SEC_SID_S) {
+Should that use the new function added in the last patch
+smmu_sec_sid_is_secure()?
+There are few of those and (sec_sid != SMMU_SEC_SID_NS) in the series
+so probably worth converting.
 
 Otherwise,
 Reviewed-by: Mostafa Saleh <smostafa@google.com>
 
 Thanks,
 Mostafa
-
 

@@ -1,89 +1,89 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F37D606A322
-	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 14:19:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5003D606A322
+	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 14:19:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zf02iqoF
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jl9xj0qF
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZ7dw-0002pD-Os; Thu, 03 Dec 2026 09:18:42 -0500
+	id 1xZ7dv-0002ns-Pm; Thu, 03 Dec 2026 09:18:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xZ4i9-0003Ns-7b
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:10:51 -0500
-Received: from mail-dl1-x1236.google.com ([2607:f8b0:4864:20::1236])
+ (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xZ4ho-0003K8-0c
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:10:29 -0500
+Received: from mail-dy1-x132c.google.com ([2607:f8b0:4864:20::132c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xZ4i5-00050j-V9
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:10:47 -0500
-Received: by mail-dl1-x1236.google.com with SMTP id
- a92af1059eb24-15ea896ddc8so22888786c88.0
- for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 03:10:43 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xZ4hm-0004zC-DP
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:10:27 -0500
+Received: by mail-dy1-x132c.google.com with SMTP id
+ 5a478bee46e88-386c71feeeaso12308863eec.0
+ for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 03:10:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796296242; x=1796901042; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796296224; x=1796901024; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:message-id:date
  :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=/oMLz26+O4qucBDI3IeRGqlxfH0AHB4bCM8n0Sx1y8s=;
- b=Zf02iqoF+sG0S0C0Zn/BPGWgV9oZbTQAxwN2GJMqVr+gvm/kqrkiFvYfiEW/wNh4JM
- Hoj1T/7B4pE/KQdFQoSy7P1Y6rltpbblrsZJ0RH7Z44HD2B4DsgFmUMN3qidgo21lLzo
- onEf42aYu32EhDxI27+YRPnWzywewAgqsoT+srBfFs3e8LjFPq8NFJ0WkrVMV5CH2HxB
- hxqDI413D3TakcnlEAZY4mk89z4gQ7A6CQ/2zqhuY1OS07pmux3XKeLHNyGTybeuBp3i
- bVN6f3mwVOh5PeMSrcAF3YrhOofKukQWYz3wYrW/4/3yJYygeJniOeuY0T3/zZdCYidp
- a6UA==
+ :content-type; bh=8YlRdpFXLyMgTjKINghD9v7WiHVLEWL7xC4CTBs6T6M=;
+ b=Jl9xj0qF2V9GwsBW42fPupierJfMTZ68YdMoTjFFwzgQvdizFVczoUwb6ijijRgEUb
+ tpwHkCr9fXzFz7cKeWg90GDuQPOq3+9fhgM866+E5Qu+NqyFP7Jk4tCSKE2sXk9+XP3T
+ AjO334cwFtW9Y6MXT2XiA+amlZgFMM8O9rsSsz1afnTtEoiNV10efrzg3GSdrKDHN02e
+ 1q3L8kcSAZqEPhdEvWgQiO0WonjM7ixENDu9hw0Pq6QNV0tS8coZlRYdHB1RgFUZ49x1
+ ir/1KrupgJR5dwmEBdrYI5GQkhB+FARSrxg1XmfSsYX7MDuqbSIXbLo0XmAyFquwxipY
+ k9Gg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796296242; x=1796901042;
+ d=1e100.net; s=20260707; t=1796296224; x=1796901024;
  h=content-transfer-encoding:content-type:mime-version:message-id:date
  :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=/oMLz26+O4qucBDI3IeRGqlxfH0AHB4bCM8n0Sx1y8s=;
- b=Odf7ydQIeVoI5FvJvWZophXTo6MMP5CdfA2Q6R0NBG06N4sXGnlpQaWkAeePkIbGfO
- R1ccZNSmbGp52DzolJlAiis/8Sdy4a06fTKiFxkJdAPQ9Io5PuMaaP1sWDsjNnk29Q7l
- VbKg2A2q9x8tzTKT1ZllOZLzGmDe48iev6KvZ00ENHr2MXEX+uAAmSWFY5YWewMlMFdz
- E8sebtGHj1g/rAWM+NUBKdWzw8Rv3qWteOaBZId9BhndGlcUlweE8VkbLRGH017dFR0t
- gCCnkMqn/QEtnZ96A+9j6d3jGs7FEIft4m4bDUeCWelGLKoV7cyY7uXYAvUOKdWB6mCM
- l4lQ==
-X-Gm-Message-State: APuU4Z8VOX0MSvVwmIRiB5ZyCDKpTFVx62yaJ1DNf/8B2DtNC5M3q+AM
- EbratCuoj7i7Berdd0m3ciJA88AYCdy+Kbwl7MI+ksnDSaffM+nvFIXd
-X-Gm-Gg: AZFdTZdCQ4RQzUtSPQ+hVT1NHkt8Rqcud6J985CWoCpC/qFG2hSNX2dbrxK/cN5miTb
- OcpceAAkhwwToQ551SPLziT1XPMlM4Q9hO2Bai8W1ZELne1wADLaLlPAO3xhrj2M//TEKVYfGZq
- iBD2xxj7Jw2S/KKQwCcaRIeRpjlJ5RGWgqiZ/9mrjXwINlgrNY4sUhNCU+HEghqLOXOh6XUWM/S
- hHXmvBq5J2hshN9I91KJJrAFiAlb7+xW/E+X+Ibi88kfcMhyFiIo3EjN7MhW3dNRBaSbCE/Jp8z
- UI/0Z+ar30ixXnW03qojpoRSzW5a1+PFqPa2GFN29erpPapPADuUsvAY1cgpjhF/98NRNOIGJPi
- kYzy2g5YVChY3RGDIEE9OSU+VECyNmoZGZkmQEi2VFsRs+Cu6jkM4+zHv4jpATgckwonTabFU55
- 8Wcn6qkOE5nh+XNW3tZk6uHIlfzgSL+TlbZXqVuRmbsobQ63Q00JA2aoDo2FnG9c4uL5gidqbWK
- FpOYobvvwgM+fthlTjyIT0pnCdnzJqbY0wqGPXPUTwUvk2qeUrEye4tlp9IoJh7R/XhMl4+vVkf
- O6VO4YEcSO1fj2EXiE2cGpTRk5XzDTYWKZG0XgyUbWzVYK8TllfmcKODl2s24mGaq33o+5BXOXW
- kGws=
-X-Received: by 2002:a05:7022:ea8a:b0:149:49c:233 with SMTP id
- a92af1059eb24-1b5568bd774mr35974972c88.27.1796296241594; 
- Thu, 03 Dec 2026 03:10:41 -0800 (PST)
+ bh=8YlRdpFXLyMgTjKINghD9v7WiHVLEWL7xC4CTBs6T6M=;
+ b=RdazuqApsv9Zb3gAp1pMNXbtz208hh2W77j359FZmJ9SLS24Ps/ODbt1PzQVo6BJvY
+ lbee0oF5Mz1Ehefhx8GUwgoJsHDfZvQW3P/27SrR+XDcIesfC01L1VAaWCK0ELXSTULt
+ DdaD0sJacFBIavNoFcuxufbPvDhDU5RDSSUxFP+PzqDp1eogbHTV7OBg29FzOLz6u9g1
+ akQOj5bQAiaaeKqOKblRAx8RruNXCv0rOZ1tYprr0xRGeKjqEr63FxfwF2nPX1TywWgO
+ Xy6bkjxQ+RZedz2HnpIrnm5NTgVdTdvOH/8wRZa6LCkXGx9DtxEqLkU22HZJMmK7ONvh
+ jCiw==
+X-Gm-Message-State: APuU4Z9xUHra5cAdbW58HmwC5QkSITxY8SKD2JO9mVLHCIdlzdzhoSxP
+ 8JrHEOY479yZAnkXi7DuyyyD57ZeUj24Yrqw6K4O86jI6a2tW+s8j8uT
+X-Gm-Gg: AZFdTZcoMv7p5Ef7sKFvPjTZC4SugaSOPUhk/hycGYtx/HradfHf0Y1EJxcIrKXqp6e
+ ZxnKi/+B1zi4ydxM4kKe4AMBvjV/4vO8jpiKl89oU/1UnjhArX+UVtEPA9nuRauodgg1kXSgqND
+ 9YL1EhJA7/NqtM4Iql2UCGblkxDz70TASFMdgvB0NN4X00ISng5Rx7Npd5WJafpoWfv1lwr7zTK
+ vHRVrtbZ/iTt0Yp0DucWyn/Tm2wPCtw5++v4HPCUe1GCPQ8NX8dCrdvqwzi/Oib5siZVhLXHuMi
+ VHxONGUr9yHsun6BEgegUnGRDJNdRG+PZellmYXx9lbKQF17h2W1eePCtrikHAfwU3LGzFZUBE6
+ d3Pap7ih63YjIlcVJXsPoknTPWxJap+E5fvqlD3DLk6RRNf2zfzT19PX1viSLBFPxSTAn8yD+c8
+ nBretjSo6YxoO5ILSORai7UpCPIBIfXjlaf5HmyspNMCCh+4/IcYBoQGN3JZKI4LZZHoNKYiL1r
+ LQqovGFg6FgPMBr7Vx8geT0zS+9my+YM6Mvm5E/w/3R7Bfu2bcI8PRLUsozCi/iHSQDL9e7DWDg
+ AxsMi6NPOeWz8ZQ3DsOEZDtmkwPY9B8yqdsuKaxpMI4Gtqy6LjxyckaLPg==
+X-Received: by 2002:a05:693c:87d8:b0:386:b896:319c with SMTP id
+ 5a478bee46e88-386b8963d3amr32171069eec.35.1796296224254; 
+ Thu, 03 Dec 2026 03:10:24 -0800 (PST)
 Received: from canxin-Standard-PC-i440FX-PIIX-1996.lan ([45.59.186.47])
  by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b55684c85fsm160071692c88.14.2026.12.03.03.10.40
+ 5a478bee46e88-385672ce402sm120816688eec.16.2026.12.03.03.10.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 03:10:41 -0800 (PST)
+ Thu, 03 Dec 2026 03:10:23 -0800 (PST)
 From: Xudong Zhang <boxzxd@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
  Xudong Zhang <boxzxd@gmail.com>
-Subject: [PATCH] target/arm: ignore issuer TBI on broadcast VA-based TLBI
-Date: Thu,  3 Dec 2026 19:10:37 +0800
-Message-ID: <20261203111037.3402046-1-boxzxd@gmail.com>
+Subject: [PATCH] hw/intc/arm_gic: scope GICD_ICPENDR0 PPI clearing to
+ accessing CPU
+Date: Thu,  3 Dec 2026 19:10:20 +0800
+Message-ID: <20261203111020.3402018-1-boxzxd@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1236;
- envelope-from=boxzxd@gmail.com; helo=mail-dl1-x1236.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132c;
+ envelope-from=boxzxd@gmail.com; helo=mail-dy1-x132c.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-Mailman-Approved-At: Thu, 03 Dec 2026 09:18:32 -0500
 X-BeenThere: qemu-arm@nongnu.org
@@ -104,91 +104,43 @@ X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-tlbi_aa64_va_is_write() masked the invalidation page address using the
-issuing PE's TCR_ELx.TBI settings, missing tagged TLB entries cached on
-remote PEs with TBI enabled. Pass synchronized address bits [55:12] without
-issuer TBI stripping per Arm DDI 0487 §C5.5.2 and §D8.17.
+gic_dist_writeb() cleared pending masks across all CPUs instead of only the
+accessing CPU when servicing GICD_ICPENDR0 writes for banked PPIs (INTIDs
+16..31). Restrict PPI clearing to GIC_DIST_TARGET(cpu) per Arm IHI 0048B.b
+§4.3.8.
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5091
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5089
 Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
 ---
- target/arm/tcg/tlb-insns.c | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+ hw/intc/arm_gic.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/target/arm/tcg/tlb-insns.c b/target/arm/tcg/tlb-insns.c
-index b24eb57..27ad3d2 100644
---- a/target/arm/tcg/tlb-insns.c
-+++ b/target/arm/tcg/tlb-insns.c
-@@ -437,9 +437,12 @@ static void tlbi_aa64_vae1is_write(CPUARMState *env, const ARMCPRegInfo *ri,
-     CPUState *cs = env_cpu(env);
-     int mask = vae1_tlbmask(env);
-     uint64_t pageaddr = sextract64(value << 12, 0, 56);
--    int bits = vae1_tlbbits(env, pageaddr);
+diff --git a/hw/intc/arm_gic.c b/hw/intc/arm_gic.c
+index 0236f45..7a651ba 100644
+--- a/hw/intc/arm_gic.c
++++ b/hw/intc/arm_gic.c
+@@ -1333,17 +1333,17 @@ static void gic_dist_writeb(void *opaque, hwaddr offset,
+             value = 0;
+         }
  
--    tlb_flush_page_bits_by_mmuidx_all_cpus_synced(cs, pageaddr, mask, bits);
-+    /*
-+     * Remote PEs in the shareability domain may have TBI enabled even when
-+     * the issuing PE does not, so match on the low 56 VA bits.
-+     */
-+    tlb_flush_page_bits_by_mmuidx_all_cpus_synced(cs, pageaddr, mask, 56);
- }
++        /* This register is banked per-cpu for PPIs */
++        int mask = irq < GIC_INTERNAL ? (1 << cpu) : ALL_CPU_MASK;
++
+         for (i = 0; i < 8; i++) {
+             if (s->security_extn && !attrs.secure &&
+                 !GIC_DIST_TEST_GROUP(irq + i, 1 << cpu)) {
+                 continue; /* Ignore Non-secure access of Group0 IRQ */
+             }
  
- static void tlbi_aa64_vae1_write(CPUARMState *env, const ARMCPRegInfo *ri,
-@@ -454,11 +457,11 @@ static void tlbi_aa64_vae1_write(CPUARMState *env, const ARMCPRegInfo *ri,
-     CPUState *cs = env_cpu(env);
-     int mask = vae1_tlbmask(env);
-     uint64_t pageaddr = sextract64(value << 12, 0, 56);
--    int bits = vae1_tlbbits(env, pageaddr);
- 
-     if (tlb_force_broadcast(env)) {
--        tlb_flush_page_bits_by_mmuidx_all_cpus_synced(cs, pageaddr, mask, bits);
-+        tlb_flush_page_bits_by_mmuidx_all_cpus_synced(cs, pageaddr, mask, 56);
-     } else {
-+        int bits = vae1_tlbbits(env, pageaddr);
-         tlb_flush_page_bits_by_mmuidx(cs, pageaddr, mask, bits);
-     }
- }
-@@ -469,9 +472,8 @@ static void tlbi_aa64_vae2is_write(CPUARMState *env, const ARMCPRegInfo *ri,
-     CPUState *cs = env_cpu(env);
-     int mask = vae2_tlbmask(env);
-     uint64_t pageaddr = sextract64(value << 12, 0, 56);
--    int bits = vae2_tlbbits(env, pageaddr);
- 
--    tlb_flush_page_bits_by_mmuidx_all_cpus_synced(cs, pageaddr, mask, bits);
-+    tlb_flush_page_bits_by_mmuidx_all_cpus_synced(cs, pageaddr, mask, 56);
- }
- 
- static void tlbi_aa64_vae3is_write(CPUARMState *env, const ARMCPRegInfo *ri,
-@@ -479,10 +481,9 @@ static void tlbi_aa64_vae3is_write(CPUARMState *env, const ARMCPRegInfo *ri,
- {
-     CPUState *cs = env_cpu(env);
-     uint64_t pageaddr = sextract64(value << 12, 0, 56);
--    int bits = tlbbits_for_regime(env, ARMMMUIdx_E3, pageaddr);
- 
-     tlb_flush_page_bits_by_mmuidx_all_cpus_synced(cs, pageaddr,
--                                                  vae3_tlbmask(), bits);
-+                                                  vae3_tlbmask(), 56);
- }
- 
- static int ipas2e1_tlbmask(CPUARMState *env, int64_t value)
-@@ -893,15 +894,15 @@ static void do_rvae_write(CPUARMState *env, uint64_t value,
-     int bits;
- 
-     range = tlbi_aa64_get_range(env, one_idx, value);
--    bits = tlbbits_for_regime(env, one_idx, range.base);
- 
-     if (synced) {
-         tlb_flush_range_by_mmuidx_all_cpus_synced(env_cpu(env),
-                                                   range.base,
-                                                   range.length,
-                                                   idxmap,
--                                                  bits);
-+                                                  56);
-     } else {
-+        bits = tlbbits_for_regime(env, one_idx, range.base);
-         tlb_flush_range_by_mmuidx(env_cpu(env), range.base,
-                                   range.length, idxmap, bits);
-     }
+-            /* ??? This currently clears the pending bit for all CPUs, even
+-               for per-CPU interrupts.  It's unclear whether this is the
+-               correct behavior.  */
+             if (value & (1 << i)) {
+-                GIC_DIST_CLEAR_PENDING(irq + i, ALL_CPU_MASK);
++                GIC_DIST_CLEAR_PENDING(irq + i, mask);
+             }
+         }
+     } else if (offset < 0x380) {
 -- 
 2.43.0
 

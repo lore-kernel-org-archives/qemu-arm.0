@@ -1,53 +1,53 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2A93606A32C
-	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 17:14:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0250606A322
+	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 17:14:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=W8mJQ41h
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AGJ5lCJj
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZAMZ-0002W2-RU; Thu, 03 Dec 2026 12:12:56 -0500
+	id 1xZAMf-0002t6-5O; Thu, 03 Dec 2026 12:13:01 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <eric.auger@redhat.com>)
- id 1xZALT-0008R7-Q3
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 12:11:48 -0500
+ id 1xZAMM-0001JB-G3
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 12:12:42 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <eric.auger@redhat.com>)
- id 1xZALR-0006mO-Un
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 12:11:47 -0500
+ id 1xZAMI-0006sw-Cl
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 12:12:42 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796317905;
+ s=mimecast20190719; t=1796317960;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=kxB6CADuMzdcQa2g2Nzun4csdC4IaHslNO0KXcs5ZCw=;
- b=W8mJQ41hm+tbnumm2DaHWaIBZ6qevR9UpN4pRdRj7dbZ28/4oJDBAygY/sGE4CL6c0hr6O
- Kvny03BkfpeQO3ebE04p4lizcRVQUKCgS12wl9yrfAf3AGhIut0zrvlcoe1ZZIBOot2euh
- RvoehR7tUH6AHCQu5NQNzaRevFLk7L0=
+ bh=EuJ2c/W2NNLtdbqRHoiSlhkpNRt9Kf5uiO8H//hTuRA=;
+ b=AGJ5lCJjnQzDqmg9eq6BZQgumewDq41UCYuc6A2hnC1okist3jrO9UwMlMx4rmabiu2V/3
+ zpFfP65UisYzX6KbpF7nBP7E04McPH/tEtALUoRn6zTTU+aoe3cGmkAJfAf46se8oEWJZ0
+ uzA4jDBELnJa0cKCMfdgMM5MQCHVIaI=
 X-MC-Rep: binary re single
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-175-Ye6vw1w6Ne6or69Mm-kizw-1; Thu,
- 3 Dec 2026 17:11:39 +0000
-X-MC-Unique: Ye6vw1w6Ne6or69Mm-kizw-1
-X-Mimecast-MFC-AGG-ID: Ye6vw1w6Ne6or69Mm-kizw_1796317897
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-441-6-BrLvtDOuWTzsqBygCuAw-1; Thu,
+ 3 Dec 2026 17:12:03 +0000
+X-MC-Unique: 6-BrLvtDOuWTzsqBygCuAw-1
+X-Mimecast-MFC-AGG-ID: 6-BrLvtDOuWTzsqBygCuAw_1796317901
 Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 77BDC18BFC72; Thu,  3 Dec 2026 17:11:37 +0000 (UTC)
+ by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 4F2BE19146D5; Thu,  3 Dec 2026 17:11:41 +0000 (UTC)
 Received: from eauger-thinkpadp1gen8.rmtfr.csb
  (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
  by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 3CBA4195605B; Thu,  3 Dec 2026 17:11:34 +0000 (UTC)
+ id D43C7195605B; Thu,  3 Dec 2026 17:11:37 +0000 (UTC)
 From: Eric Auger <eric.auger@redhat.com>
 To: eric.auger.pro@gmail.com, eric.auger@redhat.com, qemu-devel@nongnu.org,
  qemu-arm@nongnu.org, peter.maydell@linaro.org, shaju.abraham@nutanix.com,
@@ -56,15 +56,16 @@ To: eric.auger.pro@gmail.com, eric.auger@redhat.com, qemu-devel@nongnu.org,
 Cc: armbru@redhat.com,
 	mbawa@redhat.com,
 	cohuck@redhat.com
-Subject: [PATCH v11 16/20] target/arm/kvm: Implement SYSREG property setter
-Date: Thu,  3 Dec 2026 18:09:05 +0100
-Message-ID: <20261203171020.2594683-17-eric.auger@redhat.com>
+Subject: [PATCH v11 17/20] target/arm/cpu64: Add helper to test SYSREG props
+ against a scratch vcpu
+Date: Thu,  3 Dec 2026 18:09:06 +0100
+Message-ID: <20261203171020.2594683-18-eric.auger@redhat.com>
 In-Reply-To: <20261203171020.2594683-1-eric.auger@redhat.com>
 References: <20261203171020.2594683-1-eric.auger@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-X-Mimecast-MFC-PROC-ID: Y8B3B_JVs43_Vp4xc-7FoYLV3stZBq_27Ch-ScfKssY_1796317897
+X-Mimecast-MFC-PROC-ID: PoWI9J_nLgFebrlrgB2SlUUZo3HTcBGYIllfF70rrF8_1796317901
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 content-type: text/plain; charset="US-ASCII"; x-default=true
@@ -96,75 +97,107 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Now all the infrastructure is in place, implement the actual setter
-which populates the hash table.
+Add kvm_idreg_write_scratch_vcpu helper that will be used
+by qmp_query_cpu_model_expansion code to test SYSREG settings
+against a scratch vcpu.
 
-The setter is able to perform validation of the input value
-according to the field length and to arch enum value if any
+As the scratch vcpu does not follow the kvm_create_vcpu() path,
+the kvm_fd is set by the expansion code. In the helper we
+assert it was properly set by the caller.
 
 Signed-off-by: Eric Auger <eric.auger@redhat.com>
-Reviewed-by: Khushit Shah <khushit.shah@nutanix.com>
 
 ---
+
 v10 -> v11:
-- use extract64 in the getter
-
-v9 -> v10:
-- renamed MAKE_IDREG_KEY into IDREG_FIELD_KEY
-- rebase on new implementation in cpu64.c
+- change the proto to remove the fd. The precondition is the kvm_fd
+  has been set
 ---
- target/arm/cpu64.c | 38 +++++++++++++++++++++++++++++++++++++-
- 1 file changed, 37 insertions(+), 1 deletion(-)
+ target/arm/kvm_arm.h    |  3 +++
+ target/arm/kvm-stub.c   |  6 ++++++
+ target/arm/kvm.c        | 23 +++++++++++++++++++++++
+ target/arm/trace-events |  1 +
+ 4 files changed, 33 insertions(+)
 
-diff --git a/target/arm/cpu64.c b/target/arm/cpu64.c
-index 5f07af288f..d4f98d83e8 100644
---- a/target/arm/cpu64.c
-+++ b/target/arm/cpu64.c
-@@ -980,7 +980,43 @@ static void set_sysreg_prop(Object *obj, Visitor *v,
-                             const char *name, void *opaque,
-                             Error **errp)
+diff --git a/target/arm/kvm_arm.h b/target/arm/kvm_arm.h
+index 9c7e7f654a..8d8700e499 100644
+--- a/target/arm/kvm_arm.h
++++ b/target/arm/kvm_arm.h
+@@ -14,6 +14,7 @@
+ #include "qapi/qapi-types-misc-arm.h"
+ #include "system/kvm.h"
+ #include "target/arm/cpu-qom.h"
++#include "cpu-idregs.h"
+ 
+ #define KVM_ARM_VGIC_V2   (1 << 0)
+ #define KVM_ARM_VGIC_V3   (1 << 1)
+@@ -241,4 +242,6 @@ void arm_gic_cap_kvm_probe(GICCapability *v2, GICCapability *v3);
+  */
+ char *kvm_print_register_name(uint64_t regidx);
+ 
++bool kvm_idreg_write_scratch_vcpu(ARMCPU *cpu, ARM64SysRegField *field,
++                                  uint64_t newfv, Error **errp);
+ #endif
+diff --git a/target/arm/kvm-stub.c b/target/arm/kvm-stub.c
+index 88cbe8d85c..029514a53d 100644
+--- a/target/arm/kvm-stub.c
++++ b/target/arm/kvm-stub.c
+@@ -119,3 +119,9 @@ char *kvm_print_register_name(uint64_t regidx)
  {
--    error_setg(errp, "%s setter not yet implemented", name);
-+    ARM64SysRegField *field = (ARM64SysRegField *)opaque;
-+    ARMCPU *cpu = ARM_CPU(obj);
-+    int index = field->index;
-+    int lower = field->shift;
-+    int length = field->length;
-+    uint64_t key, value;
+     g_assert_not_reached();
+ }
 +
-+    if (!visit_type_uint64(v, name, &value, errp)) {
-+        return;
-+    }
-+
-+    if (length < 64 && value > ((1ULL << length) - 1)) {
-+        error_setg(errp,
-+                   "idreg %s set value (0x%" PRIx64 ") exceeds length of "
-+                   "field (%d)!", name, value, length);
-+        return;
-+    }
-+
-+    if (field->arch_value_ranges) {
-+        for (uint32_t i = 0; i < field->arch_value_ranges_count; i++) {
-+            const ARM64SysRegArchValueRange *r = &field->arch_value_ranges[i];
-+
-+            if (value >= r->lo && value <= r->hi) {
-+                goto valid;
-+            }
-+        }
-+        error_setg(errp,
-+                   "idreg %s set value (0x%" PRIx64 ") does not match any "
-+                   "arch valid enum value", name, value);
-+        return;
-+    }
-+
-+valid:
-+
-+    key = IDREG_FIELD_KEY(index, lower);
-+    g_hash_table_insert(cpu->sysreg_props, GUINT_TO_POINTER(key),
-+                       GUINT_TO_POINTER(value));
++bool kvm_idreg_write_scratch_vcpu(ARMCPU *cpu, ARM64SysRegField *field,
++                                  uint64_t newfv, Error **errp)
++{
++    g_assert_not_reached();
++}
+diff --git a/target/arm/kvm.c b/target/arm/kvm.c
+index a7f8f0c46b..4c3d69b7b2 100644
+--- a/target/arm/kvm.c
++++ b/target/arm/kvm.c
+@@ -1313,6 +1313,29 @@ kvm_arm_set_idreg_field(ARMCPU *cpu, ARM64SysRegField *field,
+     return 0;
  }
  
- static void get_sysreg_prop(Object *obj, Visitor *v,
++bool kvm_idreg_write_scratch_vcpu(ARMCPU *cpu, ARM64SysRegField *field,
++                                  uint64_t newfv, Error **errp)
++{
++    uint64_t appliedfv;
++    int ret;
++
++    assert(CPU(cpu)->kvm_fd);
++
++    if (!arm_cpu_validate_sysreg_prop(cpu, field, newfv, errp)) {
++        return false;
++    }
++
++    ret = kvm_arm_set_idreg_field(cpu, field, newfv, &appliedfv, errp);
++    if (ret) {
++        return false;
++    }
++
++    cpu->isar.idregs[field->index] =
++        deposit64(cpu->isar.idregs[field->index],
++                  field->shift, field->length, appliedfv);
++    return true;
++}
++
+ void kvm_arm_reset_vcpu(ARMCPU *cpu)
+ {
+     int ret;
+diff --git a/target/arm/trace-events b/target/arm/trace-events
+index fce80175e3..9179a90f6d 100644
+--- a/target/arm/trace-events
++++ b/target/arm/trace-events
+@@ -15,6 +15,7 @@ arm_gt_update_irq(int timer, int irqstate) "gt_update_irq: timer %d irqstate %d"
+ kvm_arm_fixup_msi_route(uint64_t iova, uint64_t gpa) "MSI iova = 0x%"PRIx64" is translated into 0x%"PRIx64
+ get_host_cpu_idregs(const char *name, uint64_t value) "scratch vcpu host value for %s is 0x%"PRIx64
+ kvm_arm_set_idreg_field(const char *reg_name, const char *field_name, uint64_t currentfv, uint64_t newfv, uint64_t appliedfv) "%s.%s current=0x%"PRIx64" new=0x%"PRIx64" applied=0x%"PRIx64
++kvm_arm_idreg_write_scratch_vcpu(const char *name, uint64_t oldfv, uint64_t newfv, uint64_t actualfv) "successful dry-run for %s old=0x%"PRIx64" new=0x%"PRIx64" actual=0x%"PRIx64
+ 
+ # cpu.c
+ arm_cpu_reset(uint64_t mp_aff) "cpu %" PRIu64
 -- 
 2.56.1
 

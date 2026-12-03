@@ -1,81 +1,81 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EDED606A322
-	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 14:18:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E220E606A322
+	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 14:18:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dgZgspRE
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QgHTRV92
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZ7dz-0002qp-Pd; Thu, 03 Dec 2026 09:18:43 -0500
+	id 1xZ7e4-0002yk-H4; Thu, 03 Dec 2026 09:18:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xZ4iE-0003Oo-Ki
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:10:57 -0500
-Received: from mail-dy1-x1330.google.com ([2607:f8b0:4864:20::1330])
+ (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xZ4hy-0003LQ-Sx
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:10:39 -0500
+Received: from mail-dy1-x132c.google.com ([2607:f8b0:4864:20::132c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xZ4iC-0005MK-Lv
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:10:54 -0500
-Received: by mail-dy1-x1330.google.com with SMTP id
- 5a478bee46e88-386b8f2f671so8781310eec.1
- for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 03:10:52 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xZ4hv-000509-NI
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:10:37 -0500
+Received: by mail-dy1-x132c.google.com with SMTP id
+ 5a478bee46e88-38699cf08dfso19765282eec.1
+ for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 03:10:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796296251; x=1796901051; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796296233; x=1796901033; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:message-id:date
  :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=tPaipIGCdi/QWrmnNqyfzDRgdrXosONIwjk+oPxk1qc=;
- b=dgZgspRErjF6ZnW1xf1BcyMZygXWFwwEadpMsimaTrrhI+MEJyukl5gpythkKsqw8r
- qABtSB71P4XFeJgB6GTjIQGIWb3SanzsVBREMYHQ5nVU6kSoE7jCUKsvhAEQ6cAmwi5U
- riQWb6kBrkeOFCyZ4sHf7k09/IVay1vf1a5gZgdpw6I1AJN1xMH8Y9FMrmrmCsXA/Egs
- SHdqade5zWDTJkOd/TIcznab/kY7ys5n6Bw3IZnslt+uYwoX85jLhiXdhe/Oz0ABFuew
- cSvd95gef/riEr/n8BRFh3PprW2WQLR3fOce+dP1D0fwOGN/YAv5PUsHZUfOw0QZT6jc
- 9J/w==
+ :content-type; bh=9tbqh8RSkxnGXp62MOzvsgqrAK+chff8VdRk3+KdX5U=;
+ b=QgHTRV92hz6Prxj3GktU+CVdmfkBBMwwjwkDJODdidgROM4Zs3vB/IbJSP+S4CXLdR
+ m6FoPhW15LrlPoosd2YLvWzg/kzCYSLCrf2zbOVbqEJqRow2G1PWKpeTkHg12KVH15pG
+ 92HDgExTwBJ94NF27bAGR9U0H192Dx2IZTTCH/0mfKfBb+2l8I8v7y4VN0H/X3sWsKRj
+ nvjkkqy/QkqD/4rN6icbuXYmhzsFiOVfu5X6LtrZBzB4MkFZ7ejKO7Q5wZvc4afYlq4R
+ uJgroaGYz7WvKHy0qmjOhbUlOOhl6lxfzdug3uIk903O0DOjqiCmqyDNf8rxTNNfln1o
+ pMtg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796296251; x=1796901051;
+ d=1e100.net; s=20260707; t=1796296233; x=1796901033;
  h=content-transfer-encoding:content-type:mime-version:message-id:date
  :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=tPaipIGCdi/QWrmnNqyfzDRgdrXosONIwjk+oPxk1qc=;
- b=pxngl2brKmVCH2f28MXJsDZOkoGnHh1Hz/S78J4Zvwj7yelSavMAS5JMLGLxFKt6pQ
- OVDs7NG+VpHoeWxmpdwx4GJR/+Dp9iiP2BCx8NQAMID6AePKmPPg8DuiFhG1daDt9OXR
- dovC1Q9/KW1ouGsnKPMMZWIuBj20nlqcFs5qe398yd5tG/plAldOAPolObn1WlxEWOf5
- lcnumKV/pEbV/7c6Sw0ZCclymIm1D+tj3IGiegc0maPOqUViLl5NE/T/ZhQiERM94H/P
- sbog7A+jzn+XA5lpO4ZCwdyuscTFBBp7FAah9IesJ49PhUposa1r+mm7emeJtsTOnUH5
- Jsbg==
-X-Gm-Message-State: APuU4Z8KIdDieCqYnk0j3m44XQ7M2COqAnufdjs7p/y+PcigfFO+cZ/D
- bq7zvduZNVkWTAVFc44TiaT8XPjhRkYGzSPOKoBvRC8xtSMC1yP11fe/
-X-Gm-Gg: AZFdTZeF1E0K14/T1VZTBg8RyR/Cx6TQupv0wQOmPCuecUNJvhft8k0THCymoshiEzW
- IoqYKHsOmWsW9fqvM1QX7FO2qIunRKpnnOARGj1+koNYuin2CGToYobV332syDid7UTHfLfZCfy
- DYdnTXdlbDDdiXTPyku+CsgEXtOx7el8aK5Me77LD31z/uS8+VWKPyUa9PQJYTlVjVESHGjdn/Y
- BG0FAhcZAir1kz5zHePz1j5kHEvOLcbLX9TlNj3w1IDrRDiz+o53dlmThs43Ied+S5Fy/HmB4S6
- wwnzEOiBNWZLmuHXrjncvYT2uii1zKeNsRyCkKmVNMlJNt35WTGzmjlcZk0tNCCgee77PCfwdJ7
- kTmDbbCpiGaFKAVNeXJyFr1zSCdLZ3tBT1r2XQS0ODgQxrRxS08WEX1IDa1ajrphkWmxmRxNq57
- EhY/E15BpCRW4dbBl8DrKBEz9mHz4PojY4RUJSQPq3CKvfVovQNRKDLW2CilNPV0fMovieHn4iq
- KTlHPqD/e4g1rOT2H98igK3q+42QLypVccq5+upCwKbVWIA1/UcRLEL2EIQDRebcKtYpcy/iOTi
- KFpUqO3eijxTDdzPvES/jKrxVvedszGEKegH9yN6W3XDGIQZQ5S7CWl2lq4=
-X-Received: by 2002:a05:693c:83cb:20b0:387:44b1:3b3b with SMTP id
- 5a478bee46e88-38744b13c86mr1336597eec.42.1796296250903; 
- Thu, 03 Dec 2026 03:10:50 -0800 (PST)
+ bh=9tbqh8RSkxnGXp62MOzvsgqrAK+chff8VdRk3+KdX5U=;
+ b=LuwN2mtDAlCKiUFzp9wp7VDZF9ZBKGSJqQb7CVZxB0Ixi2BD76Ym26huGmfooKTQ7O
+ R0EwWJm1xXQ3cnhPvR3UVwpIh/OKZmpzCtFvyA6haZFzd+xrhGYk/FrEtaXwSY6Il5Vm
+ IjwnCKfxuWFXDSGnm/OgSigs2BnsUbfcbkPZ3tr/diFbkPiH2qF5VGQ1JFEZB7WPsldE
+ xtAtKc/EAn/YSQsMMEGb4+wiplYKQKmmKf3ohQRP5zkPenBcyxd2W7SY1eGx/uB2fUeG
+ /a8iJiKgg7eoOGFxaqQdkAY7QZutVG3YraM+bTdpAYAds18EKIjj5C4kHVv/ezCIxwE9
+ p7AA==
+X-Gm-Message-State: APuU4Z9wtKl65uaYQUqwjHqGbMgC0o5+KfFuMU1t9w9EepovsSwIypKI
+ WAibY+SqSbtpppfMrbnK7DGt+ytai5qLjPSGjUDFxhn+Drk0r2I7Mbvi
+X-Gm-Gg: AZFdTZcPgodHpPRrWPknKF5cPnarQra0cDsaYp38+HSYueZbzSJHkj5ApRWvk3YLVrg
+ volj8sLVqUu7VXNYXgu1i0kF35Dz/UrKUOZgLWhF8npbOkPry9lOMkVMhuvTnCANw82/BUPopt6
+ 04Dkrgiju8QFOaNcEmavXrqREBaTpknrsYaBIX7vwBNbcvLp8x5kH6uwlFpX/0YKAfEm9P1ZZig
+ EJK9fnMDdUqhkt2kZOLz11Wbljgu8CvDlZgTDh3T5R6eRj4GFbVckL0Idnsws2odPb7Lgp0aOsg
+ WvOhjjkx04gfE8Wu68CmtMDa2Jk2PMiV476IGAhaUvzevJYxWix708fCT8xrwXeZAWwGNesRIyP
+ b1nlkFZKHF+NSEcvR3DVblmyTKOtfr57y1V8HncfrZqBquHkcarkaN1c3kjVuPwiGpFqYs3gEJs
+ q+qvqtyA6qvzwaVkDZAS8HRlww7IhFJvUXfbloHzJLVJCzxIQOy76yuPLuSlL7GCJZgHH+8G2im
+ AFRkzVQlXozoLhXsoKBWlo3wDHA3A3TKqf7cfkHNT2hBUTJLKaXUlTNJfv1gEaLVI1eCRj5G5Cz
+ whhX517LKo/nwuLvRZkKsbE0Usxf+5FMTxzLfKkvvxHXqT/BjVKjP4UV2g==
+X-Received: by 2002:a05:7301:fc04:b0:386:ea31:7123 with SMTP id
+ 5a478bee46e88-386ea318008mr21942787eec.25.1796296233054; 
+ Thu, 03 Dec 2026 03:10:33 -0800 (PST)
 Received: from canxin-Standard-PC-i440FX-PIIX-1996.lan ([45.59.186.47])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-385c6830815sm115975349eec.20.2026.12.03.03.10.49
+ 5a478bee46e88-38566cd40c5sm158542406eec.10.2026.12.03.03.10.31
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 03:10:50 -0800 (PST)
+ Thu, 03 Dec 2026 03:10:32 -0800 (PST)
 From: Xudong Zhang <boxzxd@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
  Xudong Zhang <boxzxd@gmail.com>
-Subject: [PATCH] target/arm: propagate caller endianness on PSCI CPU_ON
-Date: Thu,  3 Dec 2026 19:10:46 +0800
-Message-ID: <20261203111046.3402059-1-boxzxd@gmail.com>
+Subject: [PATCH] hw/arm/armv7m: register CPU reset handler in armv7m_realize
+Date: Thu,  3 Dec 2026 19:10:28 +0800
+Message-ID: <20261203111028.3402031-1-boxzxd@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1330;
- envelope-from=boxzxd@gmail.com; helo=mail-dy1-x1330.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132c;
+ envelope-from=boxzxd@gmail.com; helo=mail-dy1-x132c.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -103,139 +103,83 @@ X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Sample the calling PE's effective data endianness via
-arm_cpu_data_is_big_endian(env) in arm_handle_psci_call() and apply it to
-SCTLR_ELx.EE (AArch64) or CPSR.E (AArch32) on the target PE per Arm PSCI
-(DEN 0022D.b) §6.4.3.2.
+armv7m_reset() was only registered inside armv7m_load_kernel(), which dual-core
+SSE-200 / Musca boards invoke solely on CPU0. Register armv7m_reset() in
+armv7m_realize() so SWRESET.SWRESETREQ resets secondary M-profile CPUs per
+Arm CoreLink SSE-200 TRM (101104_0200) §2.3.3 and §3.6.4.
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5092
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5090
 Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
 ---
- target/arm/arm-powerctl.c | 39 +++++++++++++++++++++++++++++++++++++--
- target/arm/arm-powerctl.h | 10 ++++++++++
- target/arm/tcg/psci.c     |  6 ++++--
- 3 files changed, 51 insertions(+), 4 deletions(-)
+ hw/arm/armv7m.c | 34 +++++++++++++++++-----------------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/target/arm/arm-powerctl.c b/target/arm/arm-powerctl.c
-index ef14a1f..0357a90 100644
---- a/target/arm/arm-powerctl.c
-+++ b/target/arm/arm-powerctl.c
-@@ -43,6 +43,8 @@ struct CpuOnInfo {
-     uint64_t context_id;
-     uint32_t target_el;
-     bool target_aa64;
-+    bool override_endian;
-+    bool target_big_endian;
+diff --git a/hw/arm/armv7m.c b/hw/arm/armv7m.c
+index 68a1cbd..1287a7e 100644
+--- a/hw/arm/armv7m.c
++++ b/hw/arm/armv7m.c
+@@ -277,6 +277,13 @@ static void armv7m_instance_init(Object *obj)
+     s->cpuclk = qdev_init_clock_in(DEVICE(obj), "cpuclk", NULL, NULL, 0);
+ }
+ 
++static void armv7m_reset(void *opaque)
++{
++    ARMCPU *cpu = opaque;
++
++    cpu_reset(CPU(cpu));
++}
++
+ static void armv7m_realize(DeviceState *dev, Error **errp)
+ {
+     ARMv7MState *s = ARMV7M(dev);
+@@ -548,6 +555,16 @@ static void armv7m_realize(DeviceState *dev, Error **errp)
+             object_unparent(OBJECT(&s->bitband[i]));
+         }
+     }
++
++    /*
++     * CPU objects (unlike devices) are not automatically reset on system
++     * reset, so register a per-ARMv7MState reset handler for this CPU here.
++     * Doing this per ARMv7MState ensures secondary M-profile cores (e.g.
++     * SSE-200) and boards that instantiate TYPE_ARMV7M without calling
++     * armv7m_load_kernel() are all reset without touching unrelated CPUs
++     * on heterogeneous machines.
++     */
++    qemu_register_reset(armv7m_reset, s->cpu);
+ }
+ 
+ static const Property armv7m_properties[] = {
+@@ -594,13 +611,6 @@ static const TypeInfo armv7m_info = {
+     .class_init = armv7m_class_init,
  };
  
- void arm_set_cpu_power_state(ARMCPU *cpu, ARMPSCIState state)
-@@ -73,6 +75,20 @@ static void arm_set_cpu_on_async_work(CPUState *target_cpu_state,
-         target_cpu->env.regs[0] = info->context_id;
+-static void armv7m_reset(void *opaque)
+-{
+-    ARMCPU *cpu = opaque;
+-
+-    cpu_reset(CPU(cpu));
+-}
+-
+ void armv7m_load_kernel(ARMCPU *cpu, const char *kernel_filename,
+                         hwaddr mem_base, int mem_size)
+ {
+@@ -630,16 +640,6 @@ void armv7m_load_kernel(ARMCPU *cpu, const char *kernel_filename,
+             exit(1);
+         }
      }
- 
-+    if (info->override_endian) {
-+        if (info->target_aa64) {
-+            if (info->target_big_endian) {
-+                target_cpu->env.cp15.sctlr_el[info->target_el] |= SCTLR_EE;
-+            } else {
-+                target_cpu->env.cp15.sctlr_el[info->target_el] &= ~SCTLR_EE;
-+            }
-+        } else {
-+            cpsr_write(&target_cpu->env,
-+                       info->target_big_endian ? CPSR_E : 0,
-+                       CPSR_E, CPSRWriteRaw);
-+        }
-+    }
-+
-     if (tcg_enabled()) {
-         /* CP15 update requires rebuilding hflags */
-         arm_rebuild_hflags(&target_cpu->env);
-@@ -88,8 +104,10 @@ static void arm_set_cpu_on_async_work(CPUState *target_cpu_state,
-     arm_set_cpu_power_state(target_cpu, PSCI_ON);
+-
+-    /* CPU objects (unlike devices) are not automatically reset on system
+-     * reset, so we must always register a handler to do so. Unlike
+-     * A-profile CPUs, we don't need to do anything special in the
+-     * handler to arrange that it starts correctly.
+-     * This is arguably the wrong place to do this, but it matches the
+-     * way A-profile does it. Note that this means that every M profile
+-     * board must call this function!
+-     */
+-    qemu_register_reset(armv7m_reset, cpu);
  }
  
--int arm_set_cpu_on(uint64_t cpuid, uint64_t entry, uint64_t context_id,
--                   uint32_t target_el, bool target_aa64)
-+static int arm_set_cpu_on_common(uint64_t cpuid, uint64_t entry,
-+                                 uint64_t context_id, uint32_t target_el,
-+                                 bool target_aa64, bool override_endian,
-+                                 bool target_big_endian)
- {
-     CPUState *target_cpu_state;
-     ARMCPU *target_cpu;
-@@ -174,6 +192,8 @@ int arm_set_cpu_on(uint64_t cpuid, uint64_t entry, uint64_t context_id,
-     info->context_id = context_id;
-     info->target_el = target_el;
-     info->target_aa64 = target_aa64;
-+    info->override_endian = override_endian;
-+    info->target_big_endian = target_big_endian;
- 
-     async_run_on_cpu(target_cpu_state, arm_set_cpu_on_async_work,
-                      RUN_ON_CPU_HOST_PTR(info));
-@@ -182,6 +202,21 @@ int arm_set_cpu_on(uint64_t cpuid, uint64_t entry, uint64_t context_id,
-     return QEMU_ARM_POWERCTL_RET_SUCCESS;
- }
- 
-+int arm_set_cpu_on_with_endian(uint64_t cpuid, uint64_t entry,
-+                               uint64_t context_id, uint32_t target_el,
-+                               bool target_aa64, bool target_big_endian)
-+{
-+    return arm_set_cpu_on_common(cpuid, entry, context_id, target_el,
-+                                 target_aa64, true, target_big_endian);
-+}
-+
-+int arm_set_cpu_on(uint64_t cpuid, uint64_t entry, uint64_t context_id,
-+                   uint32_t target_el, bool target_aa64)
-+{
-+    return arm_set_cpu_on_common(cpuid, entry, context_id, target_el,
-+                                 target_aa64, false, false);
-+}
-+
- static void arm_set_cpu_on_and_reset_async_work(CPUState *target_cpu_state,
-                                                 run_on_cpu_data data)
- {
-diff --git a/target/arm/arm-powerctl.h b/target/arm/arm-powerctl.h
-index 37c8a04..983a85d 100644
---- a/target/arm/arm-powerctl.h
-+++ b/target/arm/arm-powerctl.h
-@@ -49,6 +49,16 @@ CPUState *arm_get_cpu_by_id(uint64_t cpuid);
- int arm_set_cpu_on(uint64_t cpuid, uint64_t entry, uint64_t context_id,
-                    uint32_t target_el, bool target_aa64);
- 
-+/*
-+ * arm_set_cpu_on_with_endian:
-+ * Same as arm_set_cpu_on(), but explicitly overrides the target EL's
-+ * data endianness (SCTLR_ELx.EE in AArch64, CPSR.E in AArch32) per PSCI
-+ * CPU_ON rules.
-+ */
-+int arm_set_cpu_on_with_endian(uint64_t cpuid, uint64_t entry,
-+                               uint64_t context_id, uint32_t target_el,
-+                               bool target_aa64, bool target_big_endian);
-+
- /*
-  * arm_set_cpu_off:
-  * @cpuid: the id of the CPU we want to stop/shut down.
-diff --git a/target/arm/tcg/psci.c b/target/arm/tcg/psci.c
-index d8e01df..57296ef 100644
---- a/target/arm/tcg/psci.c
-+++ b/target/arm/tcg/psci.c
-@@ -147,12 +147,14 @@ void arm_handle_psci_call(ARMCPU *cpu)
-          */
-         int target_el = arm_feature(env, ARM_FEATURE_EL2) ? 2 : 1;
-         bool target_aarch64 = arm_el_is_aa64(env, target_el);
-+        bool target_big_endian = arm_cpu_data_is_big_endian(env);
- 
-         mpidr = param[1];
-         entry = param[2];
-         context_id = param[3];
--        ret = arm_set_cpu_on(mpidr, entry, context_id,
--                             target_el, target_aarch64);
-+        ret = arm_set_cpu_on_with_endian(mpidr, entry, context_id,
-+                                         target_el, target_aarch64,
-+                                         target_big_endian);
-         break;
-     }
-     case QEMU_PSCI_0_1_FN_CPU_OFF:
+ static const Property bitband_properties[] = {
 -- 
 2.43.0
 

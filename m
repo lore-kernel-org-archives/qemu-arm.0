@@ -1,81 +1,82 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E220E606A322
-	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 14:18:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06E73606A322
+	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 14:19:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QgHTRV92
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XlGupweJ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZ7e4-0002yk-H4; Thu, 03 Dec 2026 09:18:48 -0500
+	id 1xZ7e4-0002yy-N3; Thu, 03 Dec 2026 09:18:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xZ4hy-0003LQ-Sx
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:10:39 -0500
-Received: from mail-dy1-x132c.google.com ([2607:f8b0:4864:20::132c])
+ (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xZ4iY-0003UG-21
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:11:18 -0500
+Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xZ4hv-000509-NI
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:10:37 -0500
-Received: by mail-dy1-x132c.google.com with SMTP id
- 5a478bee46e88-38699cf08dfso19765282eec.1
- for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 03:10:34 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xZ4iU-0006Pk-Ll
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:11:12 -0500
+Received: by mail-dy1-x132f.google.com with SMTP id
+ 5a478bee46e88-386d1859e1cso752313eec.0
+ for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 03:11:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796296233; x=1796901033; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796296269; x=1796901069; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:message-id:date
  :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=9tbqh8RSkxnGXp62MOzvsgqrAK+chff8VdRk3+KdX5U=;
- b=QgHTRV92hz6Prxj3GktU+CVdmfkBBMwwjwkDJODdidgROM4Zs3vB/IbJSP+S4CXLdR
- m6FoPhW15LrlPoosd2YLvWzg/kzCYSLCrf2zbOVbqEJqRow2G1PWKpeTkHg12KVH15pG
- 92HDgExTwBJ94NF27bAGR9U0H192Dx2IZTTCH/0mfKfBb+2l8I8v7y4VN0H/X3sWsKRj
- nvjkkqy/QkqD/4rN6icbuXYmhzsFiOVfu5X6LtrZBzB4MkFZ7ejKO7Q5wZvc4afYlq4R
- uJgroaGYz7WvKHy0qmjOhbUlOOhl6lxfzdug3uIk903O0DOjqiCmqyDNf8rxTNNfln1o
- pMtg==
+ :content-type; bh=XAN8yQbquiV8nTz/7VRXx1rplfMquE0sQq2NhV2OlQQ=;
+ b=XlGupweJcJTNG+gfGH9oBdchij9LdIbR3TlgxafYV3AARnGn0pEGC9ydBtOY8i8JOn
+ 0EFLwEsTQiiATxbDUGTYZHNvUZgr2dAY9FqhqMx/efjbEerIAMKjX9UwvwopLBgoHJKZ
+ /i4y3ipX0dIvoRCyM8/Ap5n1WdiskzUs6RuXrf+kB6lKWVtcuEcfI6TNz4BEQtOv5poB
+ 1T+xs2MxOsZUWRO0i3O3JoXch2I0nqetM1F9l5FGbOhrcBcil4cKAeQi2aqbJ1uwmMOu
+ +HCZFCYXicLQIa17mkNsp+/7DbrK2NyYATBOKD9SzvSpXUI+ekoUwDkAeugfOjB1pD7b
+ vlnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796296233; x=1796901033;
+ d=1e100.net; s=20260707; t=1796296269; x=1796901069;
  h=content-transfer-encoding:content-type:mime-version:message-id:date
  :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=9tbqh8RSkxnGXp62MOzvsgqrAK+chff8VdRk3+KdX5U=;
- b=LuwN2mtDAlCKiUFzp9wp7VDZF9ZBKGSJqQb7CVZxB0Ixi2BD76Ym26huGmfooKTQ7O
- R0EwWJm1xXQ3cnhPvR3UVwpIh/OKZmpzCtFvyA6haZFzd+xrhGYk/FrEtaXwSY6Il5Vm
- IjwnCKfxuWFXDSGnm/OgSigs2BnsUbfcbkPZ3tr/diFbkPiH2qF5VGQ1JFEZB7WPsldE
- xtAtKc/EAn/YSQsMMEGb4+wiplYKQKmmKf3ohQRP5zkPenBcyxd2W7SY1eGx/uB2fUeG
- /a8iJiKgg7eoOGFxaqQdkAY7QZutVG3YraM+bTdpAYAds18EKIjj5C4kHVv/ezCIxwE9
- p7AA==
-X-Gm-Message-State: APuU4Z9wtKl65uaYQUqwjHqGbMgC0o5+KfFuMU1t9w9EepovsSwIypKI
- WAibY+SqSbtpppfMrbnK7DGt+ytai5qLjPSGjUDFxhn+Drk0r2I7Mbvi
-X-Gm-Gg: AZFdTZcPgodHpPRrWPknKF5cPnarQra0cDsaYp38+HSYueZbzSJHkj5ApRWvk3YLVrg
- volj8sLVqUu7VXNYXgu1i0kF35Dz/UrKUOZgLWhF8npbOkPry9lOMkVMhuvTnCANw82/BUPopt6
- 04Dkrgiju8QFOaNcEmavXrqREBaTpknrsYaBIX7vwBNbcvLp8x5kH6uwlFpX/0YKAfEm9P1ZZig
- EJK9fnMDdUqhkt2kZOLz11Wbljgu8CvDlZgTDh3T5R6eRj4GFbVckL0Idnsws2odPb7Lgp0aOsg
- WvOhjjkx04gfE8Wu68CmtMDa2Jk2PMiV476IGAhaUvzevJYxWix708fCT8xrwXeZAWwGNesRIyP
- b1nlkFZKHF+NSEcvR3DVblmyTKOtfr57y1V8HncfrZqBquHkcarkaN1c3kjVuPwiGpFqYs3gEJs
- q+qvqtyA6qvzwaVkDZAS8HRlww7IhFJvUXfbloHzJLVJCzxIQOy76yuPLuSlL7GCJZgHH+8G2im
- AFRkzVQlXozoLhXsoKBWlo3wDHA3A3TKqf7cfkHNT2hBUTJLKaXUlTNJfv1gEaLVI1eCRj5G5Cz
- whhX517LKo/nwuLvRZkKsbE0Usxf+5FMTxzLfKkvvxHXqT/BjVKjP4UV2g==
-X-Received: by 2002:a05:7301:fc04:b0:386:ea31:7123 with SMTP id
- 5a478bee46e88-386ea318008mr21942787eec.25.1796296233054; 
- Thu, 03 Dec 2026 03:10:33 -0800 (PST)
+ bh=XAN8yQbquiV8nTz/7VRXx1rplfMquE0sQq2NhV2OlQQ=;
+ b=X4k1z3IZnz6MADggcoziw+8+WNl8TwXcBNC7Vlk9uLCaul/1vv1hy1mLGAWcp3X0IC
+ 8rWLr8rmIFjISx8Eckdj8I4A1dyDe7j0okG2y4KamA0bc1QKyU0DCgiLuiiG9D27KonS
+ vtNKezcKGYPJdrnhjD+CBsK2N6vNHtzL3E9yiShjp5NPSDGKRLeUmk8Bq79+Ouu9JR7n
+ QwPODl9KOg4CYsDPcIycg9WyfvEL6QTGS9b0aihWy9057zl7G3kfAHtdQllZqhUTYofa
+ QXYJ9DflND/lchDS2Lr9hI5IHLvQVqiFDTCSXgZAmsbsAPAS5HgfbkqziTNKeIvXqf1p
+ qFYQ==
+X-Gm-Message-State: APuU4Z86YRNvMO5WJbrGTBJDkC2Vam0SzzjQ8T5w6aANYlupC5At0zqR
+ Pqfosh5HPhr0YbBPOPM0DZAm9rsau0dods4IGvysL523fDPOPWu466x/
+X-Gm-Gg: AZFdTZdUQ8PLB4s+yyjWcy/0zvm2xz9rVR18eb6cmnBt47YUw7hVuFplCChkZRVenj8
+ PBzJqDSiMuKMllAnUzA9RB2uDvpCuPyASW8viH1uwXLIP1WgHIz2o9i+lxZYAy0gaFtTRFkymNm
+ bB4tq/4iq4CsvwnSUxL4t17fiq0xoha1wzYw389gLE7R4kTZIyBlpNhWWDUmzXZyaJNiz9/OYJQ
+ AZGyXaGXBaKA4z3sYIU0iKUEPqgSzHnQb4qtZV5RIETh0JVBYMi1Jr8UqYmMfZUS1cSppk1JTaW
+ hdC1OrDUOwYlZeU1vWYfEyqlcG5kJmhF7j/4eBKFdxB2ePYdqj1M/T9wpCpmkg6oxgFKRQPZjK/
+ C4cejaT7D1p+RgNGBMJxHOQF/KdKo1O0DRXO8cCBjV5b3SNXEshPlPoOmwBctg99QiPHE95CNag
+ HlAw03R7KWzcppXiXkNMjKHqzPUEbeCAzU9pRJWsBHc0xAb9pHob0UNDaVGlAkVJ2PPrW6Q1lgY
+ ZsaEMUMjcH4WQl3fb9uHgHTuL2EFwkBjqmE8RRlBRl1q6nw8cuikLVDuq8ZftqFc/5Rk8JKXnEs
+ hMWTcffDGZ6CcuVYTPg47PHpdF7VsvK21edGSfQg9dQ9ZEtUuHM7WbslMQ==
+X-Received: by 2002:a05:693c:62c4:b0:385:5ea7:73f with SMTP id
+ 5a478bee46e88-38742be1856mr1534678eec.7.1796296269004; 
+ Thu, 03 Dec 2026 03:11:09 -0800 (PST)
 Received: from canxin-Standard-PC-i440FX-PIIX-1996.lan ([45.59.186.47])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38566cd40c5sm158542406eec.10.2026.12.03.03.10.31
+ 5a478bee46e88-385646633d0sm219321424eec.3.2026.12.03.03.11.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 03:10:32 -0800 (PST)
+ Thu, 03 Dec 2026 03:11:08 -0800 (PST)
 From: Xudong Zhang <boxzxd@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
  Xudong Zhang <boxzxd@gmail.com>
-Subject: [PATCH] hw/arm/armv7m: register CPU reset handler in armv7m_realize
-Date: Thu,  3 Dec 2026 19:10:28 +0800
-Message-ID: <20261203111028.3402031-1-boxzxd@gmail.com>
+Subject: [PATCH] hw/intc/arm_gicv3: enforce Non-secure WI on GICD_INMIR and
+ GICR_INMIR0
+Date: Thu,  3 Dec 2026 19:11:04 +0800
+Message-ID: <20261203111104.3402089-1-boxzxd@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::132c;
- envelope-from=boxzxd@gmail.com; helo=mail-dy1-x132c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132f;
+ envelope-from=boxzxd@gmail.com; helo=mail-dy1-x132f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -84,7 +85,7 @@ X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Thu, 03 Dec 2026 09:18:32 -0500
+X-Mailman-Approved-At: Thu, 03 Dec 2026 09:18:33 -0500
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -103,83 +104,57 @@ X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-armv7m_reset() was only registered inside armv7m_load_kernel(), which dual-core
-SSE-200 / Musca boards invoke solely on CPU0. Register armv7m_reset() in
-armv7m_realize() so SWRESET.SWRESETREQ resets secondary M-profile CPUs per
-Arm CoreLink SSE-200 TRM (101104_0200) §2.3.3 and §3.6.4.
+When GICD_CTLR.DS == 0, Non-secure writes to GICD_INMIR<n> and GICR_INMIR0
+cleared Secure Group 0 / Secure Group 1 NMI bits instead of treating them as
+WI. Mask Non-secure writes by Group 1 Non-secure bits per Arm IHI 0069H.b
+§12.9.18 and §12.11.17.
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5090
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5094
 Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
 ---
- hw/arm/armv7m.c | 34 +++++++++++++++++-----------------
- 1 file changed, 17 insertions(+), 17 deletions(-)
+ hw/intc/arm_gicv3_dist.c   | 7 +++++--
+ hw/intc/arm_gicv3_redist.c | 6 +++---
+ 2 files changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/hw/arm/armv7m.c b/hw/arm/armv7m.c
-index 68a1cbd..1287a7e 100644
---- a/hw/arm/armv7m.c
-+++ b/hw/arm/armv7m.c
-@@ -277,6 +277,13 @@ static void armv7m_instance_init(Object *obj)
-     s->cpuclk = qdev_init_clock_in(DEVICE(obj), "cpuclk", NULL, NULL, 0);
- }
+diff --git a/hw/intc/arm_gicv3_dist.c b/hw/intc/arm_gicv3_dist.c
+index a7d10ed..daf3836 100644
+--- a/hw/intc/arm_gicv3_dist.c
++++ b/hw/intc/arm_gicv3_dist.c
+@@ -103,12 +103,15 @@ static void gicd_write_bitmap_reg(GICv3State *s, MemTxAttrs attrs,
+      * of its group.
+      */
+     int irq = offset * 8;
++    uint32_t mask;
++    uint32_t *ptr;
  
-+static void armv7m_reset(void *opaque)
-+{
-+    ARMCPU *cpu = opaque;
-+
-+    cpu_reset(CPU(cpu));
-+}
-+
- static void armv7m_realize(DeviceState *dev, Error **errp)
- {
-     ARMv7MState *s = ARMV7M(dev);
-@@ -548,6 +555,16 @@ static void armv7m_realize(DeviceState *dev, Error **errp)
-             object_unparent(OBJECT(&s->bitband[i]));
-         }
+     if (irq < GIC_INTERNAL || irq >= s->num_irq) {
+         return;
      }
-+
-+    /*
-+     * CPU objects (unlike devices) are not automatically reset on system
-+     * reset, so register a per-ARMv7MState reset handler for this CPU here.
-+     * Doing this per ARMv7MState ensures secondary M-profile cores (e.g.
-+     * SSE-200) and boards that instantiate TYPE_ARMV7M without calling
-+     * armv7m_load_kernel() are all reset without touching unrelated CPUs
-+     * on heterogeneous machines.
-+     */
-+    qemu_register_reset(armv7m_reset, s->cpu);
+-    val &= mask_group_and_nsacr(s, attrs, maskfn, irq);
+-    *gic_bmp_ptr32(bmp, irq) = val;
++    mask = mask_group_and_nsacr(s, attrs, maskfn, irq);
++    ptr = gic_bmp_ptr32(bmp, irq);
++    *ptr = (*ptr & ~mask) | (val & mask);
+     gicv3_update(s, irq, 32);
  }
  
- static const Property armv7m_properties[] = {
-@@ -594,13 +611,6 @@ static const TypeInfo armv7m_info = {
-     .class_init = armv7m_class_init,
- };
- 
--static void armv7m_reset(void *opaque)
--{
--    ARMCPU *cpu = opaque;
--
--    cpu_reset(CPU(cpu));
--}
--
- void armv7m_load_kernel(ARMCPU *cpu, const char *kernel_filename,
-                         hwaddr mem_base, int mem_size)
+diff --git a/hw/intc/arm_gicv3_redist.c b/hw/intc/arm_gicv3_redist.c
+index 90b238f..a35d436 100644
+--- a/hw/intc/arm_gicv3_redist.c
++++ b/hw/intc/arm_gicv3_redist.c
+@@ -38,9 +38,9 @@ static int gicr_ns_access(GICv3CPUState *cs, int irq)
+ static void gicr_write_bitmap_reg(GICv3CPUState *cs, MemTxAttrs attrs,
+                                   uint32_t *reg, uint32_t val)
  {
-@@ -630,16 +640,6 @@ void armv7m_load_kernel(ARMCPU *cpu, const char *kernel_filename,
-             exit(1);
-         }
-     }
--
--    /* CPU objects (unlike devices) are not automatically reset on system
--     * reset, so we must always register a handler to do so. Unlike
--     * A-profile CPUs, we don't need to do anything special in the
--     * handler to arrange that it starts correctly.
--     * This is arguably the wrong place to do this, but it matches the
--     * way A-profile does it. Note that this means that every M profile
--     * board must call this function!
--     */
--    qemu_register_reset(armv7m_reset, cpu);
+-    /* Helper routine to implement writing to a "set" register */
+-    val &= mask_group(cs, attrs);
+-    *reg = val;
++    /* Helper routine to implement writing to a read/write bitmap register */
++    uint32_t mask = mask_group(cs, attrs);
++    *reg = (*reg & ~mask) | (val & mask);
+     gicv3_redist_update(cs);
  }
  
- static const Property bitband_properties[] = {
 -- 
 2.43.0
 

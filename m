@@ -1,89 +1,88 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF0A9606A32C
-	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 11:47:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E274E606A322
+	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 11:48:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=OE0i/ebh
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=QI0Hm10T
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZ4lz-0002od-4W; Thu, 03 Dec 2026 06:14:47 -0500
+	id 1xZ4lz-0002sc-TT; Thu, 03 Dec 2026 06:14:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZ4jg-00049W-GW
+ id 1xZ4ji-00049x-Nj
  for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:12:30 -0500
-Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f])
+Received: from mail-wr1-x42e.google.com ([2a00:1450:4864:20::42e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZ4jW-000160-5N
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:12:23 -0500
-Received: by mail-wr1-x42f.google.com with SMTP id
- ffacd0b85a97d-4c3f0acc1easo568146f8f.0
- for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 03:12:12 -0800 (PST)
+ id 1xZ4jZ-0001NW-FK
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:12:26 -0500
+Received: by mail-wr1-x42e.google.com with SMTP id
+ ffacd0b85a97d-4c8fef0a906so2316785f8f.1
+ for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 03:12:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796296332; x=1796901132; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796296336; x=1796901136; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=VICiNhSUdnrpNdX/8pfuUVp41GeP4L7Pe+6rY814i8A=;
- b=OE0i/ebhCIVlvI8Yo2j5N0BNCMT1+LwsV4pIH5LjmAHY1YA9fjZhDHbt/j4lafdsDp
- nhs7WVQhwjHlRbQsh4Ak5+Gv0ua5GmBb6mFlnjcK6pETwJ9Vr5Qtzl6WS56xsHYHLGQX
- w3E18oZE9SeAhP/eV94nY82s5ZIWf0mWKxjld8a5jv9C8CqZNxDqzRzuCaTYzj4QjEOP
- Gl3yXnQAKaMk8iNxlPV7HW/W83nv+q4tIX9eLO/Lhu/NeqNE+G+TQd7KmO4dRZXY6wwo
- 2N8PaJqoGXD+Ng0UVTxldldxx/klGMTAGakJuj/6XAqQdwoJYvckminSzfbl1q1gWl9K
- 8kQA==
+ bh=zGmFbAk4oNFHZoIp3yeKvaIaASXkaJU3Hwut5tsvVbI=;
+ b=QI0Hm10T3sqdQZWnvC1tvfmibM0wH9B0mjC7kN6K/MvG4lLZZ48UeBbM3ooB3BgjYE
+ GK+0bACQ9E5JWzZUSEYLnBT2LYzFUyt0gFIzhSE2sfxe/lAEf2Hqzzuqv9ibAChA3PzZ
+ FCgYs9UyMt5EHVABX35N8QJG14XtiKSIEc/TOobqozMyAI7DlZRJh5MLtQEtd3BBk6E2
+ mDTyjdffrqbtsoCdDGBdcN5U+JJvRZIBciCm7w7tbv1VMJk0pE9vW8xDrSFVcv0tfftk
+ 4lwms8AHf+ZZVy2dNv1vMJSO7A8U6+isfoa8T2yKaC240GIWQkwWV9CK3FtYtR9C1YOl
+ N9nw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796296332; x=1796901132;
+ d=1e100.net; s=20260707; t=1796296336; x=1796901136;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=VICiNhSUdnrpNdX/8pfuUVp41GeP4L7Pe+6rY814i8A=;
- b=f/NvjB+oM2py2KoIbaAeS2H9dYnK6yXA7bmZGtO0RB0vwveTr05rYGv2y0IQa7k0WH
- 4AEaLTJvV74YNv6zbpG5XerCqpsA0UebUZWpu6wyH2FAwjhwWIlCBL4EhPSmodLLWXN2
- GvOYe3Cux3l/5XzN6V09dYCLbo80oqwWmLSO/WCVJVBRiG4NYXr+ovYGm/8xpoPTsxuM
- kaSq5UK8XINMKePCHhuktAZk3+jnnHPEsRPtA2wSiYrX84SN1JDlUItOMm7idaj3IVM1
- 5pR5KhHHUh1mieqtXQS+lQ+36RHmzYowXHJ6Nt1G3gBn7DqdEJo4JgGDDsipQ6C5xZac
- fGbg==
-X-Gm-Message-State: APuU4Z/iQBEkXpV0xlyGj9jsG71gE/fEG5krY7TOi1FBNtBptjzPrCju
- vntGDXII8Qa4E+IRou9C2aJytGc1k5NRHdEQqEcs8H0JHFuwhE8Akwnh1VZoGHl3MNhyI4GD9Ss
- QV+94
-X-Gm-Gg: AZFdTZe8Nu/yn0S5NITKNUL7R+tsvjcNfvS7QRB7VyFGMvHaGjkyVdhFRz1sPZ0Jkkm
- ZN9d6S+KkqrGtrZdaGBRatcYUKwVImzR4xtAo0c9ELw6TUOsxoAQIQ2ef4WPPqd5UgiMbv8187X
- /aUtM3elxLxUjA7XRneRzoltDQ2P9ze59l9v9DKwAynw6fM+jS1sbZeviCdOSanpnnYt5Z7eITW
- IaWBgChDm0lC7Xw1tNiJM5VGpiigCjb/jDNr8X1i0EJpty8TSLaB/S1mVu7ovId4emr9nfAnCof
- CtzBUYkx11pPeC1zH/IlfQJikEbXXsRc3J5NP+W99SqdV6wuitLJk/taTCImhnZEELiFNt4QwZw
- K9TM6V7EM7tnVZwVZ7jUjxYHTVVmZE9nmWUGr2Q0Y2SOXe581wLe2pcbeiqmuCbqoSp/xykls5k
- yT7jB8AKc5d0JzS24akEQ3Ss/qhk/WcgWf/J+W4Wb33Eks/IXNgSvWZKoa9gI+wzYmTtoavKsBn
- k7JqMDm1q5JTTG2jM4JlvJONWLhNPbVUdjJFsoqh5vPMiuqKEKia9sjgOFsad9iDiA0Q6x2VkGK
- nsdjJoXwLlcX+pOo5jRZqp3oOewWWV9XEDyIG7bQIQKeyxFI+lLavHTlZ6xUV7csBhYBHI1ALCG
- 6CMi/zgAomKqF6RBDjshtoM9t/WMlJtcR6A==
-X-Received: by 2002:a05:6000:4606:b0:4ce:4963:cbdd with SMTP id
- ffacd0b85a97d-4cf4413ff91mr3358874f8f.5.1796296331903; 
- Thu, 03 Dec 2026 03:12:11 -0800 (PST)
+ bh=zGmFbAk4oNFHZoIp3yeKvaIaASXkaJU3Hwut5tsvVbI=;
+ b=U1rQ7TOcx+GHq7S9t6EMf4XypQclU8caM+la3bitW+VTQn+M9OEweEU5aP9pel+d/9
+ FlWTpvcSmpED8bxiCKbvdN+ZQkfNEKwaRAKiFMWSy0VnL1FS0P3bhQAdJCQCO9qH+wFw
+ uRGvvYH+0bh8pPyrZ7ihzPPELqG+SsF7DaepAPoE7SzUnrC73HyAGCSFnBbhuGXvQUVP
+ 2e6BEG9AL+KVODYYQ3ujqar5FTTm1eSvtaHzSD9qF44jkG7MTx2rEscPaEly91KO4s4K
+ HwNV17mA1JM/Nv6Nnx5LXglTK4JShPG8MhoMugXzUGM1Tp/l/rVnN2aWQCmWujQNWwUW
+ LxEg==
+X-Gm-Message-State: APuU4Z9NKcEvLQi8fn9mAFh60kERIwz6JsZy6QIEGzO0WXPr+INuu/Y9
+ +MxeMU6qICkBaQxL4odLlOGTTzixqyfdgCrUXxX8OaWCKV5gNPwiqk9nKH6ZBj2RVTJtbHKsZi7
+ SvM+2
+X-Gm-Gg: AZFdTZddALP9AjfyNIg7CfEQL5IOhytLbGARECGW5jyGKuPD0FqlyfGdD6vixZzB4+J
+ jp2d1L3XgRpPD4Wd49oHIMrVrwJzC+ron37xFTMPLeizOsuywTGyRUyICprfOOexQyFlRBzPvsq
+ x11RyQ/wR0pysDaWry1mFmzFJSUr5qtm/uDwl+wphZl/zJ8KqqsHw9SHlhPFtzJT7QDN4ZWIY/G
+ S7SjX5Ncf3PywduQwES3V7lhSnL3zm+I5sGxrb7Jy0tl8ERRKy9BVhX80S3KH6JGdqqueBOsY+5
+ 3FpO4jFbKM1Ces3vfRpFOuAEKQGJI0osRuIfPMcVG/geo40VaWaxJpBnmwhgqNH12WZvvIKpBOI
+ glAW6NaQTb/IbL+cmMudcX02/pRc4QK0vTEMHTKVIPZEl49QM/RzPw1//xU53fMGIhblrCdRw5Q
+ dTXWkbCWgN0UA8EUG1VgIHWAusw4POoNmEqf48I+VaW/po9nwj1L9yN+KL20N0f9yEZStcJ8jan
+ re5Gb8FIHjGEysIE6Y9krCHOlVKxkBfHeFnzZnw5UXkYS4JVYYqwFl7/Wun8XlI46mkNxHO80Fx
+ 0Nv0Co90dRPjQdm/5bS+sYzYi/oKLOfGnpV4BIeQoIcKk0MdbDlWjZ7JV/9CTHWoTbA1OsBcWHy
+ tukA8bKfDsAh6W2TwOcnxRSPrEYBelPCG8Q==
+X-Received: by 2002:a05:6000:2401:b0:4b4:2ce4:6dc4 with SMTP id
+ ffacd0b85a97d-4b42ce46e8amr67289765f8f.48.1796296335857; 
+ Thu, 03 Dec 2026 03:12:15 -0800 (PST)
 Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab69bf630esm85714755f8f.16.2026.12.03.03.12.11
+ ffacd0b85a97d-4ab69bf630esm85714755f8f.16.2026.12.03.03.12.15
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 03:12:11 -0800 (PST)
+ Thu, 03 Dec 2026 03:12:15 -0800 (PST)
 From: Peter Maydell <peter.maydell@linaro.org>
 To: qemu-arm@nongnu.org,
 	qemu-devel@nongnu.org
 Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Subject: [PATCH v2 50/77] hw/intc/arm_gicv5: Populate VM cache when VM table
- becomes valid
-Date: Thu,  3 Dec 2026 11:10:51 +0000
-Message-ID: <20261203111118.1380524-51-peter.maydell@linaro.org>
+Subject: [PATCH v2 54/77] hw/intc/arm_gicv5: Cache VPE table information
+Date: Thu,  3 Dec 2026 11:10:55 +0000
+Message-ID: <20261203111118.1380524-55-peter.maydell@linaro.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203111118.1380524-1-peter.maydell@linaro.org>
 References: <20261203111118.1380524-1-peter.maydell@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::42f;
- envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x42f.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::42e;
+ envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x42e.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -109,151 +108,159 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Unlike the IST data structure, the VM table entries are allowed to be
-set up in guest memory with the VALID bit set, so that the VM becomes
-valid when whe VM table is made valid (e.g.  by setting up the L1 VM
-table in IRS_VMT_BASER, or by making an L2 VM table valid through
-IRS_VMAP_L2_VMTR).  So we need to scan through the VM table in memory
-to populate the hash table when these things happen.
+Each VM has a VPE table which is a single linear table with an entry
+for each possible vCPU in the VM.  Each VPE has a 'valid' bit and a
+pointer to a VPE descriptor which has IMPDEF contents.  When the VM
+is made valid, the table can contain a mix of already-valid and
+not-yet-valid VPEs.
+
+Cache this information.  Since the GICv5 architecture requires a
+simple linear table here, we can assume that the guest is unlikely to
+populate it sparsely, so we use a simple array rather than a
+hashtable.
+
+We will gradually expand the information we put into our VPE struct,
+but for now we just have a boolean tracking whether the VPE is valid
+or not, the guest address of the VPED, and a back-pointer to the
+VMTE.
 
 Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
 ---
  include/hw/intc/arm_gicv5_regs.h |  3 ++
- hw/intc/arm_gicv5.c              | 80 +++++++++++++++++++++++++++++++-
- 2 files changed, 82 insertions(+), 1 deletion(-)
+ hw/intc/arm_gicv5.c              | 62 ++++++++++++++++++++++++++++++--
+ hw/intc/trace-events             |  1 +
+ 3 files changed, 64 insertions(+), 2 deletions(-)
 
 diff --git a/include/hw/intc/arm_gicv5_regs.h b/include/hw/intc/arm_gicv5_regs.h
-index a2bd6e4fe17..a08aff61a20 100644
+index a08aff61a20..d67aef3c118 100644
 --- a/include/hw/intc/arm_gicv5_regs.h
 +++ b/include/hw/intc/arm_gicv5_regs.h
-@@ -296,12 +296,15 @@ FIELD(L2_VMTE_3, SPI_ID_BITS, 59, 5)
- 
- /* Size of L2 VMTE in 64-bit words */
- #define L2_VMTE_WORDS 4
-+/* ...and in bytes */
-+#define L2_VMTE_BYTES (L2_VMTE_WORDS * sizeof(uint64_t))
- 
- /*
-  * L2 VMTEs are always 32 bytes, and the L2 table is always 4KB,
-  * so the lower 7 bits in a VM ID index the L2 table.
-  */
+@@ -306,6 +306,9 @@ FIELD(L2_VMTE_3, SPI_ID_BITS, 59, 5)
  #define VMT_L2_IDX_BITS 7
-+#define VMT_L2_TABLE_SIZE 4096
+ #define VMT_L2_TABLE_SIZE 4096
  
++FIELD(VPETE, VALID, 0, 1)
++FIELD(VPETE, VPED_ADDR, 3, 53)
++
  /*
   * Format used for gicv5_request_config() return value, which matches
+  * the ICC_ICSR_EL1 bit layout.
 diff --git a/hw/intc/arm_gicv5.c b/hw/intc/arm_gicv5.c
-index 1120026851a..2eb85d0e504 100644
+index c25d4a8b542..b813c5cb71a 100644
 --- a/hw/intc/arm_gicv5.c
 +++ b/hw/intc/arm_gicv5.c
-@@ -1251,6 +1251,72 @@ static void cache_vmte(GICv5Common *cs, GICv5Domain domain,
-     trace_gicv5_cache_vmte(domain_name[domain], vmid);
+@@ -23,10 +23,20 @@
+ 
+ OBJECT_DEFINE_TYPE(GICv5, gicv5, ARM_GICV5, ARM_GICV5_COMMON)
+ 
++typedef struct VMTE VMTE;
++
++/* Cached per-VPE information, from VPE and VPE descriptor */
++typedef struct VPE {
++    VMTE *vmte;
++    hwaddr vped_addr;
++    bool valid;
++} VPE;
++
+ /* In the GICv5VMTConfig::vm_cache this is how we store VMTE info */
+-typedef struct VMTE {
++struct VMTE {
+     GICv5ISTConfig lpi_ist;
+     GICv5ISTConfig spi_ist;
++    VPE *vpet;
+     /* Address of the in-memory L2_VMTE for this VMTE */
+     hwaddr vmte_addr;
+     hwaddr vpet_addr;
+@@ -35,7 +45,7 @@ typedef struct VMTE {
+     GICv5Domain domain;
+     /* We don't cache the VMD_ADDR as we don't use VMDs */
+     /* We don't cache VALID: the existence of this struct implies VALID=1 */
+-} VMTE;
++};
+ 
+ static const char *domain_name[] = {
+     [GICV5_ID_S] = "Secure",
+@@ -102,6 +112,8 @@ static void VMTE_free(void *data)
+         g_hash_table_destroy(vmte->spi_ist.lpi_cache);
+     }
+ 
++    g_free(vmte->vpet);
++
+     g_free(vmte);
  }
  
-+static void fill_vmt_cache_from_l2_vmt(GICv5Common *cs, GICv5Domain domain,
-+                                       GICv5VMTConfig *cfg, hwaddr l2_addr,
-+                                       hwaddr l2_limit, uint32_t vmid)
+@@ -1213,6 +1225,51 @@ static void initialize_vspi_ist_config(GICv5Common *cs, GICv5Domain domain,
+                           id_bits, istsz, l2sz, structure);
+ }
+ 
++static void init_vpe_from_vpete(VPE *vpe, VMTE *vmte, uint64_t vpete)
 +{
-+    /*
-+     * Scan an L2 VM table in guest memory, and populate our VMT
-+     * cache for each entry that is marked as valid.
-+     */
-+    for (; l2_addr < l2_limit; l2_addr += 32, vmid += 1) {
-+        uint64_t l2_vmte[L2_VMTE_WORDS];
-+
-+        if (!read_first_vmte_word(cs, cfg, l2_addr, l2_vmte)) {
-+            goto txfail;
-+        }
-+        if (FIELD_EX64(l2_vmte[0], L2_VMTE_0, VALID) == 0) {
-+            continue;
-+        }
-+        if (!read_other_vmte_words(cs, cfg, l2_addr, l2_vmte)) {
-+            goto txfail;
-+        }
-+        cache_vmte(cs, domain, cfg, vmid, l2_vmte, l2_addr);
-+    }
-+
-+txfail:
-+    /* Reportable with EC=0x0 if sw error reporting implemented */
-+    qemu_log_mask(LOG_GUEST_ERROR, "L2 VMTE read failed for VMID 0x%x at "
-+                  "physical address 0x" HWADDR_FMT_plx "\n", vmid, l2_addr);
-+}
-+
-+static void fill_vmt_cache_from_l1_vmt(GICv5Common *cs, GICv5Domain domain,
-+                                       GICv5VMTConfig *cfg)
-+{
-+    /*
-+     * Scan the whole VM table in guest memory, and populate our VMT
-+     * cache for each entry that is marked as valid.
-+     */
-+    if (!cfg->structure) {
-+        hwaddr l2_limit = cfg->base + (1ULL << cfg->vm_id_bits) * L2_VMTE_BYTES;
-+
-+        fill_vmt_cache_from_l2_vmt(cs, domain, cfg, cfg->base, l2_limit, 0);
-+    } else {
-+        uint32_t vmid = 0;
-+        hwaddr l1_limit = l1_vmte_addr(cs, cfg, (1ULL << cfg->vm_id_bits));
-+
-+        for (hwaddr l1_addr = cfg->base;
-+             l1_addr < l1_limit;
-+             l1_addr += 8, vmid += VMT_L2_TABLE_SIZE / L2_VMTE_BYTES) {
-+            MemTxResult res;
-+            uint64_t l1_vmte;
-+            hwaddr l2_addr;
-+
-+            l1_vmte = address_space_ldq_le(&cs->dma_as, l1_addr,
-+                                           cfg->txattrs, &res);
-+            if (res != MEMTX_OK) {
-+                continue;
-+            }
-+            if (FIELD_EX64(l1_vmte, L1_VMTE, VALID) == 0) {
-+                continue;
-+            }
-+            l2_addr = l1_vmte & R_L1_VMTE_L2_ADDR_MASK;
-+            fill_vmt_cache_from_l2_vmt(cs, domain, cfg, l2_addr,
-+                                       l2_addr + VMT_L2_TABLE_SIZE, vmid);
-+        }
++    /* Given the value of the in-memory VPETE, set up one VPE struct */
++    vpe->vmte = vmte;
++    vpe->valid = FIELD_EX64(vpete, VPETE, VALID);
++    if (vpe->valid) {
++        vpe->vped_addr = vpete & R_VPETE_VPED_ADDR_MASK;
++        vpe->vped_addr &= ~MAKE_64BIT_MASK(0, QEMU_GICV5_VPED_SZ);
 +    }
 +}
 +
- /* Data we need to pass through to irs_clean_lpi_cache_entry() */
- typedef struct CleanLPICacheUserData {
-     GICv5Common *cs;
-@@ -1455,6 +1521,9 @@ static void irs_vmt_baser_write(GICv5 *s, GICv5Domain domain, uint64_t value)
- 
-         cfg->valid = true;
- 
-+        /* The VMT may already have some VMTEs with VALID=1 */
-+        fill_vmt_cache_from_l1_vmt(cs, domain, cfg);
-+
-         trace_gicv5_vmt_valid(domain_name[domain], cfg->base,
-                               cfg->vm_id_bits, cfg->structure);
-     }
-@@ -1466,7 +1535,7 @@ static void irs_vmap_l2_vmtr_write(GICv5 *s, GICv5Domain domain, uint64_t value)
-     GICv5VMTConfig *cfg = &s->vmt_config[domain];
-     uint32_t vmid = FIELD_EX64(value, IRS_VMAP_L2_VMTR, VM_ID);
-     bool m = FIELD_EX64(value, IRS_VMAP_L2_VMTR, M);
--    hwaddr l1_addr;
-+    hwaddr l1_addr, l2_addr;
-     uint64_t l1_vmte;
-     MemTxResult res;
- 
-@@ -1513,6 +1582,15 @@ static void irs_vmap_l2_vmtr_write(GICv5 *s, GICv5Domain domain, uint64_t value)
-         goto txfail;
-     }
- 
++static void initialize_vpet(GICv5Common *cs, GICv5Domain domain,
++                            GICv5VMTConfig *cfg, VMTE *vmte)
++{
 +    /*
-+     * The L2 VM table we just made valid can have VMTEs which
-+     * already have VALID=1 set: read them into the VM cache.
++     * Allocate our cached VPE table, and populate it from guest memory.
++     * Note that (per R_DLKTX) the VPE descriptor is supposed to be all
++     * zeroes at this point, and behaviour is UNPREDICTABLE if it is not,
++     * so we do not need to read the descriptor here. In any case QEMU
++     * doesn't use the VPE descriptors.
 +     */
-+    l2_addr = l1_vmte & R_L1_VMTE_L2_ADDR_MASK;
-+    fill_vmt_cache_from_l2_vmt(cs, domain, cfg, l2_addr,
-+                               l2_addr + VMT_L2_TABLE_SIZE,
-+                               vmid & ~MAKE_64BIT_MASK(0, VMT_L2_IDX_BITS));
++    int num_vpes = 1 << vmte->vpe_id_bits;
++    hwaddr vpete_addr = vmte->vpet_addr;
 +
-     trace_gicv5_vmap_l2_vmtr(domain_name[domain], vmid);
++    vmte->vpet = g_new0(VPE, num_vpes);
++
++    for (int i = 0; i < num_vpes; i++, vpete_addr += 8) {
++        MemTxResult res;
++        uint64_t vpete;
++
++        vpete = address_space_ldq_le(&cs->dma_as, vpete_addr,
++                                     cfg->txattrs, &res);
++        if (res != MEMTX_OK) {
++            qemu_log_mask(LOG_GUEST_ERROR, "VPET lookup failed for VPE 0x%x"
++                          " at physical address 0x" HWADDR_FMT_plx "\n",
++                          i, vpete_addr);
++            return;
++        }
++
++        init_vpe_from_vpete(&vmte->vpet[i], vmte, vpete);
++        trace_gicv5_initialize_vpet(domain_name[vmte->domain], vmte->vmid,
++                                    i, vmte->vpet[i].valid);
++    }
++}
++
+ static void cache_vmte(GICv5Common *cs, GICv5Domain domain,
+                        GICv5VMTConfig *cfg,
+                        uint32_t vmid, uint64_t *l2_vmte, hwaddr l2_addr)
+@@ -1237,6 +1294,7 @@ static void cache_vmte(GICv5Common *cs, GICv5Domain domain,
+      * it has 2^vpe_id_bits entries of 2^3 == 8 bytes each
+      */
+     vmte->vpet_addr &= ~MAKE_64BIT_MASK(0, vmte->vpe_id_bits + 3);
++    initialize_vpet(cs, domain, cfg, vmte);
  
-     return;
+     /*
+      * If the VALID bits are set for the LPI and SPI ISTs, we can read
+diff --git a/hw/intc/trace-events b/hw/intc/trace-events
+index e8b4a5108e5..b08e5614370 100644
+--- a/hw/intc/trace-events
++++ b/hw/intc/trace-events
+@@ -251,6 +251,7 @@ gicv5_vmt_invalid(const char *domain) "GICv5 IRS %s VM table no longer valid"
+ gicv5_vmap_l2_vmtr(const char *domain, uint32_t vmid) "GICv5 IRS %s VM ID %u now valid"
+ gicv5_cache_vmte(const char *domain, uint32_t vmid) "GICv5 IRS %s VM ID %u valid and cached"
+ gicv5_irs_vmap_vistr_write(const char *domain, uint32_t vmid, const char *type, const char *what) "GICv5 IRS %s VM ID %u %s IST now %s"
++gicv5_initialize_vpet(const char *domain, uint32_t vmid, uint32_t vpeid, bool valid) "GICv5 IRS %s VM ID %u VPE %u starts as valid %d"
+ 
+ # arm_gicv5_common.c
+ gicv5_common_realize(uint32_t irsid, uint32_t num_cpus, uint32_t spi_base, uint32_t spi_irs_range, uint32_t spi_range) "GICv5 IRS realized: IRS ID %u, %u CPUs, SPI base %u, SPI IRS range %u, SPI range %u"
 -- 
 2.43.0
 

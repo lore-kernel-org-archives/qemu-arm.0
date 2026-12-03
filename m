@@ -1,89 +1,60 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B8B2606A322
-	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 18:11:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Jem+FumK
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 253E0606A332
+	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 19:20:56 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZBGQ-0005cL-Tr; Thu, 03 Dec 2026 13:10:38 -0500
+	id 1xZCM4-0006Ps-E4; Thu, 03 Dec 2026 14:20:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xZBGN-0005bM-Pp
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 13:10:37 -0500
-Received: from mail-pg1-x52e.google.com ([2607:f8b0:4864:20::52e])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xZBGK-0003en-Tw
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 13:10:35 -0500
-Received: by mail-pg1-x52e.google.com with SMTP id
- 41be03b00d2f7-cd60c5da24cso125069a12.0
- for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 10:10:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796321431; x=1796926231; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=gvhNGFxO56Yxss+ih7TTeL0CzIEmM2F50kYBIJKmMUE=;
- b=Jem+FumK4c7DUP5/1WCAyBwJS5+wDLzZT9bw9bdgCsgmuurbfbkvq/97R59aaf9kUm
- rGWxVccZaF8ftZk2bk5LvDul/ZLus3LYIpch65ADwV5NeF/j+0fL3tIBvZwLwEPhnYYt
- t8YieeSNgMPodCTe5UmoO0dV1xH9NQhnymGgcJzF2P1kMAdmZVGjk26Wzzq1TIf0FkfH
- Sz+9WE7wMdTo22O0EtSoJkCTBAimOdzt/2doGVyGtlWo6HYXYpfLQLtf0AAvhY9oWMEK
- EX+EKAXUkIGrXO8jX9V7Wz4sX5dyqZu8Ginhs9Z6cN5zkHvwXa34vmSyF01d2tekBvmJ
- ch7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796321431; x=1796926231;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=gvhNGFxO56Yxss+ih7TTeL0CzIEmM2F50kYBIJKmMUE=;
- b=YdJ4r1MKaUexLIT8z820ynrneaitBMAF0cJpfp7/iG46ONNoJ1wMJa/YjEwbb+Jdr5
- E9+E+SJeMvD3MEbgA1vpXZmRe6BIrK0z5Kjmi9x0GRc2StUkoQVRotikPQ0L4eC0dnE2
- IMQCeC63bOaFI5zre6yCjirWbTsHHUjLy78Hc8hjm9QqHjnNAIFR49eRDdUyNV9SYv9s
- ZhNq3tutM0L55npuEUz/w6MeSenn8aN1pJnMCPAHiy2kpStL8G6MdciK4rYiaKw+4FAE
- 3M+srhk7ErQHkGAGY9dciG8E8NHZZDN6+WUeRCxnHfstMA9Ha4u/ZeCXTW4afE6ICWdG
- gIwQ==
-X-Gm-Message-State: APuU4Z+JpbHmKZ/qMLdvG1mqS5yceiiWr+ILvaeXd+iFd+Az8/KxDwOm
- lmhDIL6wpiGL5pZSUcfo8FH7K9R9Lu1pYddrA2QTn+9VnTYoymhjGOuhWnOmALuBPX8=
-X-Gm-Gg: AZFdTZcgeFtT3H5RMpBzUNT2XEmaXW2KO+ty6RNSzydeHMSbyC9SRe1dnX2wWixEO7n
- I7kgHSWi+yk91cuK2eZmB4inxWkEnHuaLlTnat/g6q2SktiQl1JwetDZ9W6+XKbl21jZsEs7vMZ
- 5C+N6+YqPe889AMLBpiZXHsjxX5pj7RcwRfP6FiygWWlHr2EmT4lnUsZFxmmw9yAxUbn10bsZoK
- iTlh+r5Xoy8qkv8e/o6zFrDphzvjS464eeMv4MCLzAJBBSKmU1vPe5LkgCuzcm/t7rwh7l9560Z
- N75XFOWtNgClNuTuTV+kpY/FCILmnXFOlqBuNsF1OOHpSH0ungkewnUriXkvzH/aQtssyWkHuUX
- Iah0SnqEIh+kpXzxxEENpDoEgQGKgoSICHSqCSM3s3VWyl250j48+3l/evye/cFrNYPEKDVAc6m
- HPQ5ON8ucCRSScnFQXTb13PgiHYDv//2eYgQxFrrNchWL+yi22Y/43VPw6CJyTjBJJT6RWOMT7S
- dew0kmjc/YQTYCinnVJ5za5fnv+JL0GGJ0yvi1CEGMnHcnZ9P0HUXLj0A48uaiUzEc0VDL6VV9R
- hu9LZqHrV3UZWfrh0s47EvLkwE0+WtV1U9btz952GrPNhYrc4715v8N2GItL
-X-Received: by 2002:a17:90a:d446:b0:3b5:cef6:12b5 with SMTP id
- 98e67ed59e1d1-3b5cef63313mr2504685a91.66.1796321430909; 
- Thu, 03 Dec 2026 10:10:30 -0800 (PST)
-Received: from stoup (174-21-68-150.tukw.qwest.net. [174.21.68.150])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b5c78641bdsm5516907a91.9.2026.12.03.10.10.30
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 10:10:30 -0800 (PST)
-From: Richard Henderson <richard.henderson@linaro.org>
-To: qemu-devel@nongnu.org
-Cc: qemu-arm@nongnu.org,
-	qemu-stable@nongnu.org
-Subject: [PATCH] target/arm: Clear elements of vertical element load first
-Date: Thu,  3 Dec 2026 10:10:29 -0800
-Message-ID: <20261203181029.239590-1-richard.henderson@linaro.org>
-X-Mailer: git-send-email 2.53.0
+ (Exim 4.90_1) (envelope-from <balaton@eik.bme.hu>)
+ id 1xZCM1-0006HJ-SG; Thu, 03 Dec 2026 14:20:30 -0500
+Received: from zero.eik.bme.hu ([2001:738:2001:2001::2001])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <balaton@eik.bme.hu>)
+ id 1xZCLz-0004Gg-Hc; Thu, 03 Dec 2026 14:20:29 -0500
+Received: from localhost (localhost [127.0.0.1])
+ by zero.eik.bme.hu (Postfix) with ESMTP id 5EF1660C167;
+ Thu, 03 Dec 2026 20:20:18 +0100 (CET)
+X-Virus-Scanned: amavis at eik.bme.hu
+Received: from zero.eik.bme.hu ([127.0.0.1])
+ by localhost (zero.eik.bme.hu [127.0.0.1]) (amavis, port 10028) with ESMTP
+ id qGMs2TPjcNtS; Thu,  3 Dec 2026 20:20:16 +0100 (CET)
+Received: by zero.eik.bme.hu (Postfix, from userid 432)
+ id 4615660C0C9; Thu, 03 Dec 2026 20:20:16 +0100 (CET)
+Received: from localhost (localhost [127.0.0.1])
+ by zero.eik.bme.hu (Postfix) with ESMTP id 4300E1398B0;
+ Thu, 03 Dec 2026 20:20:16 +0100 (CET)
+Date: Thu, 3 Dec 2026 20:20:16 +0100 (CET)
+From: BALATON Zoltan <balaton@eik.bme.hu>
+To: =?ISO-8859-15?Q?Oscar_Alejandro_S=E1nchez_Lucero?= <aleszlucero@gmail.com>
+cc: qemu-devel@nongnu.org, Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>, 
+ Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org, 
+ =?ISO-8859-15?Q?Herv=E9_Poussineau?= <hpoussin@reactos.org>, 
+ Aleksandar Rikalo <arikalo@gmail.com>, 
+ Jean-Christophe Dubois <jcd@tribudubois.net>, 
+ Gerd Hoffmann <kraxel@redhat.com>, 
+ Dmitry Fleytman <dmitry.fleytman@gmail.com>, 
+ Alistair Francis <alistair@alistair23.me>, 
+ "Edgar E . Iglesias" <edgar.iglesias@gmail.com>
+Subject: Re: [PATCH 00/15] hw/display: Convert display devices to Resettable
+ interface
+In-Reply-To: <20261203171446.2853781-1-aleszlucero@gmail.com>
+Message-ID: <3bbd869e-fd82-5b44-a210-0e58f23ed81e@eik.bme.hu>
+References: <20261203171446.2853781-1-aleszlucero@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52e;
- envelope-from=richard.henderson@linaro.org; helo=mail-pg1-x52e.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+Content-Type: multipart/mixed;
+ boundary="3866299591-396756605-1796325616=:91758"
+Received-SPF: pass client-ip=2001:738:2001:2001::2001;
+ envelope-from=balaton@eik.bme.hu; helo=zero.eik.bme.hu
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -95,60 +66,117 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Mirror what we do for horizontal loads and clear the lot first,
-filling the active elements afterward.  Fixes the clearing of
-the tail inactive elements.
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-Cc: qemu-stable@nongnu.org
-Fixes: 7390e0e9ab8 ("target/arm: Implement SME LD1, ST1")
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5053
-Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
----
- target/arm/tcg/sme_helper.c | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+--3866299591-396756605-1796325616=:91758
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8BIT
 
-diff --git a/target/arm/tcg/sme_helper.c b/target/arm/tcg/sme_helper.c
-index 5fb629362b..9bbd18fa1f 100644
---- a/target/arm/tcg/sme_helper.c
-+++ b/target/arm/tcg/sme_helper.c
-@@ -577,8 +577,8 @@ void sme_ld1(CPUARMState *env, void *za, uint64_t *vg,
- 
-     if (!vertical) {
-         memset(za, 0, reg_max);
--    } else if (reg_off) {
--        clr_fn(za, 0, reg_off);
-+    } else {
-+        clr_fn(za, 0, reg_max);
-     }
- 
-     set_helper_retaddr(ra);
-@@ -588,8 +588,6 @@ void sme_ld1(CPUARMState *env, void *za, uint64_t *vg,
-         do {
-             if ((pg >> (reg_off & 63)) & 1) {
-                 host_fn(za, reg_off, host + reg_off);
--            } else if (vertical) {
--                clr_fn(za, reg_off, esize);
-             }
-             reg_off += esize;
-         } while (reg_off <= reg_last && (reg_off & 63));
-@@ -618,8 +616,6 @@ void sme_ld1(CPUARMState *env, void *za, uint64_t *vg,
-             do {
-                 if ((pg >> (reg_off & 63)) & 1) {
-                     host_fn(za, reg_off, host + reg_off);
--                } else if (vertical) {
--                    clr_fn(za, reg_off, esize);
-                 }
-                 reg_off += esize;
-             } while (reg_off & 63);
--- 
-2.53.0
+On Thu, 3 Dec 2026, Oscar Alejandro Sánchez Lucero wrote:
+> Hi Zoltan,
+>
+> I don't keep a single monolithic branch—each subsystem is split into its own b4 series on top of master. Here is the diffstat per branch across the 59 Resettable series submitted so far:
+>
+>  b4/acpi-resettable                  | 2 files changed, 6 insertions(+), 6 deletions(-)
+>  b4/adc-resettable                   | 2 files changed, 8 insertions(+), 6 deletions(-)
+>  b4/arm-resettable                   | 2 files changed, 12 insertions(+), 9 deletions(-)
+>  b4/audio-resettable                 | 8 files changed, 42 insertions(+), 26 deletions(-)
+>  b4/block-resettable                 | 6 files changed, 30 insertions(+), 18 deletions(-)
+>  b4/can-resettable                   | 5 files changed, 20 insertions(+), 15 deletions(-)
+>  b4/char-resettable-1                | 10 files changed, 42 insertions(+), 32 deletions(-)
+>  b4/char-resettable-2                | 10 files changed, 41 insertions(+), 30 deletions(-)
+>  b4/cxl-resettable                   | 2 files changed, 17 insertions(+), 3 deletions(-)
+>  b4/display-resettable-1             | 15 files changed, 60 insertions(+), 45 deletions(-)
+>  b4/display-resettable-2             | 5 files changed, 25 insertions(+), 24 deletions(-)
+>  b4/dma-resettable                   | 10 files changed, 41 insertions(+), 31 deletions(-)
+>  b4/fsi-resettable                   | 3 files changed, 12 insertions(+), 9 deletions(-)
+>  b4/gpio-resettable                  | 12 files changed, 48 insertions(+), 36 deletions(-)
+>  b4/hyperv-resettable                | 2 files changed, 6 insertions(+), 6 deletions(-)
+>  b4/i2c-resettable                   | 7 files changed, 49 insertions(+), 31 deletions(-)
+>  b4/i2c-smbus-eeprom-resettable      | 1 file changed, 5 insertions(+), 4 deletions(-)
+>  b4/i386-kvm-resettable              | 4 files changed, 16 insertions(+), 12 deletions(-)
+>  b4/i386-resettable                  | 4 files changed, 16 insertions(+), 12 deletions(-)
+>  b4/ide-resettable                   | 9 files changed, 29 insertions(+), 29 deletions(-)
+>  b4/input-resettable                 | 3 files changed, 16 insertions(+), 14 deletions(-)
+>  b4/isa-resettable                   | 4 files changed, 32 insertions(+), 26 deletions(-)
+>  b4/m68k-resettable                  | 3 files changed, 12 insertions(+), 9 deletions(-)
+>  b4/macio-resettable                 | 4 files changed, 16 insertions(+), 12 deletions(-)
+>  b4/net-resettable-1                 | 17 files changed, 68 insertions(+), 51 deletions(-)
+>  b4/net-resettable-2                 | 8 files changed, 42 insertions(+), 35 deletions(-)
+>  b4/nvme-resettable                  | 1 file changed, 4 insertions(+), 4 deletions(-)
+>  b4/nvram-resettable                 | 4 files changed, 12 insertions(+), 14 deletions(-)
+>  b4/pci-bridge-resettable            | 4 files changed, 24 insertions(+), 16 deletions(-)
+>  b4/pci-host-resettable              | 8 files changed, 37 insertions(+), 28 deletions(-)
+>  b4/ppc-resettable                   | 7 files changed, 71 insertions(+), 41 deletions(-)
+>  b4/ppc-spapr-cpu-core-resettable    | 1 file changed, 6 insertions(+), 5 deletions(-)
+>  b4/remote-proxy-resettable          | 1 file changed, 5 insertions(+), 4 deletions(-)
+>  b4/reset-intc-arm-soc               | 7 files changed, 28 insertions(+), 21 deletions(-)
+>  b4/reset-intc-arm-xilinx            | 4 files changed, 16 insertions(+), 12 deletions(-)
+>  b4/reset-intc-misc-arch             | 7 files changed, 28 insertions(+), 21 deletions(-)
+>  b4/reset-intc-ppc                   | 4 files changed, 17 insertions(+), 14 deletions(-)
+>  b4/reset-intc-x86                   | 3 files changed, 15 insertions(+), 7 deletions(-)
+>  b4/reset-timer-arm                  | 13 files changed, 52 insertions(+), 39 deletions(-)
+>  b4/reset-timer-imx                  | 2 files changed, 8 insertions(+), 6 deletions(-)
+>  b4/reset-timer-nonarm               | 7 files changed, 29 insertions(+), 22 deletions(-)
+>  b4/reset-timer-special              | 3 files changed, 14 insertions(+), 11 deletions(-)
+>  b4/rtc-resettable                   | 7 files changed, 29 insertions(+), 22 deletions(-)
+>  b4/s390x-resettable                 | 4 files changed, 20 insertions(+), 12 deletions(-)
+>  b4/scsi-resettable                  | 9 files changed, 45 insertions(+), 28 deletions(-)
+>  b4/sd-resettable                    | 8 files changed, 42 insertions(+), 28 deletions(-)
+>  b4/sensor-resettable                | 3 files changed, 12 insertions(+), 10 deletions(-)
+>  b4/sparc-iommu-resettable           | 1 file changed, 4 insertions(+), 3 deletions(-)
+>  b4/sparc64-iommu-resettable         | 1 file changed, 4 insertions(+), 3 deletions(-)
+>  b4/ssi-resettable                   | 12 files changed, 59 insertions(+), 39 deletions(-)
+>  b4/tpm-resettable                   | 3 files changed, 15 insertions(+), 12 deletions(-)
+>  b4/uefi-vars-resettable             | 1 file changed, 4 insertions(+), 3 deletions(-)
+>  b4/usb-resettable                   | 11 files changed, 58 insertions(+), 39 deletions(-)
+>  b4/vfio-resettable                  | 3 files changed, 15 insertions(+), 9 deletions(-)
+>  b4/virtio-mmio-resettable           | 1 file changed, 4 insertions(+), 3 deletions(-)
+>  b4/watchdog-resettable              | 5 files changed, 25 insertions(+), 17 deletions(-)
+>  b4/watchdog-resettable-part2        | 2 files changed, 11 insertions(+), 9 deletions(-)
+>  b4/xen-platform-resettable          | 1 file changed, 4 insertions(+), 3 deletions(-)
+>  b4/xlnx-csu-dma-cleanups            | 1 file changed, 10 insertions(+), 9 deletions(-)
+>  Total across submitted series       | 307 files changed, 1438 insertions(+), 1045 deletions(-) (net +393 lines)
+>
+> Most standalone devices add 1 net line (declaring `ResettableClass *rc = RESETTABLE_CLASS(klass);`).
+>
+> On current master, 76 files under hw/ still call 
+> device_class_set_legacy_reset() (64 in hw/misc/ and 12 across hw/core/, 
+> hw/pci-bridge/, hw/pci-host/, hw/ppc/, and hw/vfio-user/ waiting on 
+> in-flight series). I am splitting the remaining hw/misc/ conversions 
+> into small per-architecture/maintainer batches, so let me know if you 
+> prefer a different grouping or pace.
 
+Thanks for collecting the diffstats. So adding about 400-450 lines to be 
+able to remove about 60. Not as bad as I thought but I still dislike that 
+it introduces RESETTABLE interface to simple devices that don't need to 
+know about it.
+
+How about keeping device_class_set_legacy_reset but changing it to take a 
+ResettableHoldPhase function instead of DeviceReset (or even change 
+DeviceReset type to take a ResetType parameter so it is the same as 
+Resettable*Phase functions and can be cast to ResettableHoldPhase or 
+whatever phase is appropriate in the future in 
+device_class_set_legacy_reset) and then the only change needed in devices 
+are two lines to add the unused parameter to reset functions and update 
+the cast on first parameter (or 3 lines if you also want to rename 
+device_class_set_legacy_reset to device_class_set_simple_reset or 
+device_class_set_reset_hold as well which I don't think is needed). This 
+would allow removing most of the lines and comments that this series aims 
+to get rid of without adding new lines and keeping out RESETTABLE 
+interface from simple devices.
+
+But before doing that or going on with the remaining dirs I think you 
+should wait a bit for others' opinions on this and follow the consensus.
+
+Regards,
+BALATON Zoltan
+--3866299591-396756605-1796325616=:91758--
 

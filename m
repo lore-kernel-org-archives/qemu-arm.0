@@ -1,75 +1,74 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4263606A32F
-	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 15:51:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 345AC606A32D
+	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 15:53:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ts+3umZj
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YuEXaSmm
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZ95y-0006MU-2p; Thu, 03 Dec 2026 10:51:42 -0500
+	id 1xZ97T-0007TM-1e; Thu, 03 Dec 2026 10:53:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <smostafa@google.com>)
- id 1xZ95u-0006Hk-Ir
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 10:51:38 -0500
-Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
+ id 1xZ97I-0007Fc-PK
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 10:53:08 -0500
+Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <smostafa@google.com>)
- id 1xZ95s-0006A0-8z
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 10:51:38 -0500
-Received: by mail-wm1-x32c.google.com with SMTP id
- 5b1f17b1804b1-4bb5b33e2ffso43285e9.1
- for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 07:51:35 -0800 (PST)
+ id 1xZ97H-0004kY-2z
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 10:53:04 -0500
+Received: by mail-wm1-x331.google.com with SMTP id
+ 5b1f17b1804b1-4bb5b33e2ffso43385e9.1
+ for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 07:53:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796313095; x=1796917895; darn=nongnu.org;
+ d=google.com; s=20260707; t=1796313180; x=1796917980; darn=nongnu.org;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=Stuza0SDIQ56gL97hxkydJZaUqqyEz35Hk0olo6Twzk=;
- b=Ts+3umZjFk6aJjz1pCnSMVWQ4o4Qr5i7/vyy2+QhVjodnpou8Odzqa6eOrcOfpbHcv
- 8TiXVDHAQyd6CCg+/orXhGYbNfNk9KeaOEEm7vPa/xAkSMpdbvVP0B3L7mwUwMtJzxnd
- jiGLFAyj5VjL2FKhqcyF+6Kfy/xX6T2qiuLMquRSXE3dDdIKMdg7klO+DapiRW8YUQyk
- 2AsJqBmakv7hPhL+7ZhtSHg3mzVgVI/EdvTOruDXvSmoIrOGXTwoDoDkAiZjJuBPUCK/
- XzZBnDoFUqj0gQsmD2C5Chsc0n4DkLAHH4f6rM80uNACBXTJQAu4WbTJwmzqAh6rJxkC
- 2usw==
+ bh=3NwSe/W0cDVQeK+7bEKYLbqIZIBiXwlvIHdtRIsH/cU=;
+ b=YuEXaSmm1te7tkZDQt28QgAS9Ao7bbTBy71bSgdigjYKsx7VA15Huj7gJ4lE0md/iC
+ ShviHLmJju2DQtf1L5dV/lRzYjlvG8/oIp92MvrgpzOMtOBya6moPwbZk3mRO0AIDGZY
+ i9pGeoE+4nlpH0ZM0auoG8XDx8CS/2o1dqhb+PSRrT1DGg7fc8UfPTfRsrMxxDXyG0W3
+ 1YcsDwBGBKDB6XrVwOvJMlRWOSv3R2g6nRtD/Csv2xQZM12Ed2XyX4SiE8TiWULbY8NY
+ RP12VurS9anP7yK0boWTqMwvdD38S6hI1Sa6g8Jpn/mMfyYslb3k1Bvcp/6Zvjf3rGH8
+ qT6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796313095; x=1796917895;
+ d=1e100.net; s=20260707; t=1796313180; x=1796917980;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=Stuza0SDIQ56gL97hxkydJZaUqqyEz35Hk0olo6Twzk=;
- b=E7yB+mv9n2w9ObOlHnANGzYtGGjfBqDm9CY+R1FKfVAXzfSDd8HNlJfEmM0m6EtnzZ
- U1L1um+AynHikVFxYsNSRxO6f6XbXsVDzEEhhr/+gMDLkN6mHFF9eagtNPQwRKUT1BxX
- AQHTKGQfhY9iY/N//NfBIaDA+XeS4RJ2Tg7gJqHgqV0GbQ+TQ187UCK0sZvAlh538avL
- QhUtv/bQLlbBm0i+ww25fFgwCEsmmx+kuSoTs0iGpyeSAojb9Y40Or4oKkWKDylCmNfz
- 7G2vQM23kqjBzHjfP5IqGeKLbFodv94NGVFELX4r1Uy1NwF6KQldKHG5ArRTKrtRiDD3
- X5CQ==
+ bh=3NwSe/W0cDVQeK+7bEKYLbqIZIBiXwlvIHdtRIsH/cU=;
+ b=yrQ776fFpR6p84mgK8AAoiP3Cu/+MR3brou5SpCZd2oz/H+4lue/cfCufbBkwXoBuc
+ XJN3Sqv7dpiloqjuzmVcMlb9N5lmq+6dimWkZMRAld5JcQb/oRTNmQQ3v/73FzHVa6p3
+ xt+LXJOc6VnDBJJn8sPb0+RphOa89DhqdLmQGwJOeYqS5NMoAiDOtpw8Z+Vx5bA4SghN
+ e8q2TjUEZXPJKRQCwc+mnkZh+7ps7XK9vKQJdMQhFz5mYHybyiD47FJ063vLf3YjpO1h
+ y9TFtp10tDGP8kkh3XigC8R8daP+BnSR0c3iPoQA8xAKjsoyurR526v+faez4HkQpqWh
+ 7wVw==
 X-Forwarded-Encrypted: i=1;
- AL+hErF0WaKTcf0XmrePkVKsjxpQiHBDl4pIfjF2cU7jE/3EZ7oNYyp19EtKw0nqitIAYqOmVe7qHB09tA==@nongnu.org
-X-Gm-Message-State: APuU4Z8ebpax+4nJnWDTEXtQBt+PhjRJPSnHkOAGHCdJoakLr26TXRHY
- 0WBKPk5RD3GjG0dLIHSoZuSvYJnrkDzO6oP8gwzwrnjxH5F6FJCP36QLnqpWdTfDoA==
-X-Gm-Gg: AZFdTZfoWvh7MexBMgeY3rEVt8XEHSbDx7BpEW/CJ5LVeU+8wuVNZsq0UrGISWRkEic
- 5LeqiHuExSBhgo54gw6I+ijXI5wx4lD8bK41i5D42IDAbQyZEMf86a1ovTwiYQA0QfJYvLMyqfc
- hJIgqfWcC/x3bk91RU0d9D35dYSkNcQ03lwrGEN5iS5R3LVK6g4LC7e8s4/jQl0mWzcU5QGj19L
- Ta2f0CBS7LSu/XV2eJ3yXgdXfHuGJNft53PZmuYDS/QjA9FerJA30d8hgyAYp06vi+GRXczqROy
- QsUtZiaDPNoHJUF0otCPG02bUWvqXawyRHCAdkhOi5Wfs07CUykiPeaPYcBdo0QBZaknVF4dp8D
- Y7ErcilOE6wXCzi7LHCwbMQqTqwOCmNeH27VxeiJLSQuyMATeG/eHmPLuxWqDfkbOnKr54Issnp
- HfSg4HeLsjOAGO9qcvQ7vqV8ISNxZ/EEu6PochyofJNOhkYRcSRiQisVpyN2owcIQbBz1+YDsCe
- NmHfZAYkySTAnlWHt/tTCOQca8I13/clgkY0fJJ/EzAcNpnDkFb+0ezM+nbmrOpecmu+7kYGaZL
- hqvtaZM0BFPJ10oxpCGjFgzANiexG18ypZnddxMt4d1N9TjPzO52R5vx84JLVlZOkBV7XGHs79a
- b4TTxBQ2Xfn7M1IM=
-X-Received: by 2002:a05:600c:19d4:b0:4a1:e7fc:fed3 with SMTP id
- 5b1f17b1804b1-4bbe2574e2fmr938925e9.13.1796313094257; 
- Thu, 03 Dec 2026 07:51:34 -0800 (PST)
+ AL+hErFomTeail6CVrnq6o8oXWZertrpJt4IHNY8Y5kKOPJnCxLgXtZDqyFnarwHuidkAmRw7YwVUVKjYQ==@nongnu.org
+X-Gm-Message-State: APuU4Z/IK2KNF1zuISdz37/zAw8/qiUmi1I9+Sa8HmaU4dKKVG8xKSYf
+ ivoffNwKCh4bfG78lAP9LovySV11jxwgDa/tFjuZOsa5nO70Q56hlq2sicRmXzj08w==
+X-Gm-Gg: AZFdTZcGxrCzNjUxATiUfiT0voGGzHVz2fIINrWEmZNy9Gwo9u7rcgA2eQT37ZJNE5w
+ BRq2Zo8poQjAJYfwEArM7eSFoEREi6y9tjfElTFJC2VUgH7+6wL7cIVM5RkgGO1/JmNuuJUhMWn
+ Rtvbcp5nMcpB/1DA2PLLMP9rE5b+LGsVVM8OhdAhDCJ6KrwjadC6Z010/cXEKDM6rrG4qSmf20W
+ GmA6SZwYQ36k039aY4eqfKu9aARpk6NpFZe3CE5bO883CJHdE6gHArKg7ODVox495Ck6aTLpMjz
+ vGV8Vhz9eouslhcN9hJsCgI/aYn5d8M2KICOR3AF8LFl/XcHk5mWOO+tWJIqs0S5IVA3/QdK84Z
+ Zj2bi3TWTj1BqiuF+6Jbu2237cUuH6jm0saf2uqLw0RCH5wI7i7EWjnvkFaHimhIgRHJr6j2SCp
+ y7yplM9PNunZeVvWHhFrPOPId4+jI6VnpvtrZNAPNr6xKTbMtLXvXUClguZgWfwsUrzY/Eoa89e
+ 3FTBHtSN4szQ1Rda7QJM4tVRMK94+kdbNYQYqz8WNB5KPVrTqWcEfpO7u9pLekzgDXqoSooILUs
+ UyR03w+OzrOYA96u4G87M0eK4XgjGsHIkZfGVxf/sKt4LWD2iR04Et1CwCn3iTPbrWYhQA==
+X-Received: by 2002:a05:600d:a:b0:4a1:d2f2:9fbd with SMTP id
+ 5b1f17b1804b1-4bbe21b7993mr961485e9.0.1796313179460; 
+ Thu, 03 Dec 2026 07:52:59 -0800 (PST)
 Received: from google.com (160.193.189.35.bc.googleusercontent.com.
  [35.189.193.160]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbe005f4bdsm78852355e9.9.2026.12.03.07.51.33
+ 5b1f17b1804b1-4bb906e4ce6sm790300935e9.4.2026.12.03.07.52.58
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 07:51:33 -0800 (PST)
-Date: Thu, 3 Dec 2026 15:51:30 +0000
+ Thu, 03 Dec 2026 07:52:58 -0800 (PST)
+Date: Thu, 3 Dec 2026 15:52:54 +0000
 From: Mostafa Saleh <smostafa@google.com>
 To: Tao Tang <tangtao1634@phytium.com.cn>
 Cc: Peter Maydell <peter.maydell@linaro.org>,
@@ -80,18 +79,18 @@ Cc: Peter Maydell <peter.maydell@linaro.org>,
  Chao Liu <chao.liu@processmission.com>,
  Chen Baozi <chenbaozi@phytium.com.cn>,
  Jim MacArthur <jim.macarthur@linaro.org>
-Subject: Re: [PATCH v6 13/35] hw/arm/smmuv3: Pass sec_sid into cmdq consume
- path
-Message-ID: <axGQAgs37K1ktzda@google.com>
+Subject: Re: [PATCH v6 15/35] hw/arm/smmuv3: Limit IOMMU notifications to
+ Non-secure targets
+Message-ID: <axGQVtSxeJhNB1Kh@google.com>
 References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
- <20261114161753.3645568-4-tangtao1634@phytium.com.cn>
+ <20261114161753.3645568-6-tangtao1634@phytium.com.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261114161753.3645568-4-tangtao1634@phytium.com.cn>
-Received-SPF: pass client-ip=2a00:1450:4864:20::32c;
- envelope-from=smostafa@google.com; helo=mail-wm1-x32c.google.com
+In-Reply-To: <20261114161753.3645568-6-tangtao1634@phytium.com.cn>
+Received-SPF: pass client-ip=2a00:1450:4864:20::331;
+ envelope-from=smostafa@google.com; helo=mail-wm1-x331.google.com
 X-Spam_score_int: -144
 X-Spam_score: -14.5
 X-Spam_bar: --------------
@@ -119,189 +118,108 @@ X-Spam-Status: No, score=-23.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Nov 15, 2026 at 12:17:47AM +0800, Tao Tang wrote:
-> Make smmuv3_cmdq_consume() security-state aware by passing sec_sid
-> from smmu_writel() call sites (CR0/GERRORN/CMDQ_PROD paths), instead
-> of hardcoding Non-secure state. The related AddressSpace and MemTxAttrs
-> are also obtained based on sec_sid.
+On Sun, Nov 15, 2026 at 12:17:49AM +0800, Tao Tang wrote:
+> IOMMU notifiers are supported only for Non-secure devices. Add a wrapper
+> for full invalidation notifications and filter range notifications by
+> the target SEC_SID before walking the registered notifier list.
 > 
-> Also move CMD_SSEC legality checking to a single early check before
-> command dispatch: Secure commands are rejected on Non-secure queues
-> (including future Realm queue) with CERROR_ILL. This removes duplicated
-> per-command checks in CFGI handlers.
-> 
-> Finally, extend cmdq trace output with sec_sid so command processing
-> can be correlated with the correct security bank.
+> Keep the underlying common notifier helpers unchanged. Command handlers
+> can then select whether to notify according to the invalidation target.
 > 
 > Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
-> Reviewed-by: Eric Auger <eric.auger@redhat.com>
-> Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
-> Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
-> Reviewed-by: Mostafa Saleh <smostafa@google.com>
-> ---
->  hw/arm/smmuv3.c     | 47 +++++++++++++++++++++------------------------
->  hw/arm/trace-events |  2 +-
->  2 files changed, 23 insertions(+), 26 deletions(-)
-> 
-> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-> index 63a77368035..55b3970bbf2 100644
-> --- a/hw/arm/smmuv3.c
-> +++ b/hw/arm/smmuv3.c
-> @@ -112,14 +112,14 @@ static void smmuv3_write_gerrorn(SMMUv3State *s, uint32_t new_gerrorn)
->      trace_smmuv3_write_gerrorn(toggled & pending, bank->gerrorn);
->  }
->  
-> -static inline MemTxResult queue_read(SMMUQueue *q, Cmd *cmd)
-> +static inline MemTxResult queue_read(SMMUQueue *q, Cmd *cmd,
-> +                                     AddressSpace *as, MemTxAttrs attrs)
->  {
->      dma_addr_t addr = Q_CONS_ENTRY(q);
->      MemTxResult ret;
->      int i;
->  
-> -    ret = dma_memory_read(&address_space_memory, addr, cmd, sizeof(Cmd),
-> -                          MEMTXATTRS_UNSPECIFIED);
-> +    ret = dma_memory_read(as, addr, cmd, sizeof(Cmd), attrs);
->      if (ret != MEMTX_OK) {
->          return ret;
->      }
-> @@ -1384,14 +1384,15 @@ static void smmuv3_range_inval(SMMUState *s, Cmd *cmd, SMMUStage stage,
->      }
->  }
->  
-> -static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp)
-> +static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->  {
->      SMMUState *bs = ARM_SMMU(s);
->      SMMUCmdError cmd_error = SMMU_CERROR_NONE;
-> -    SMMUSecSID sec_sid = SMMU_SEC_SID_NS;
->      SMMUv3RegBank *bank = smmuv3_bank(s, sec_sid);
->      SMMUQueue *q = &bank->cmdq;
->      SMMUCommandType type = 0;
-> +    MemTxAttrs attrs = smmu_get_txattrs(sec_sid);
-> +    AddressSpace *as = smmu_get_address_space(bs, sec_sid);
->  
->      if (!smmuv3_cmdq_enabled(s, sec_sid)) {
->          return 0;
-> @@ -1406,19 +1407,30 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp)
->      while (!smmuv3_q_empty(q)) {
->          uint32_t pending = bank->gerror ^ bank->gerrorn;
->          Cmd cmd;
-> +        SMMUSecSID ssec = SMMU_SEC_SID_NS;
 
-ssec is overridden below, so no need to init it here.
-
->  
-> -        trace_smmuv3_cmdq_consume(Q_PROD(q), Q_CONS(q),
-> +        trace_smmuv3_cmdq_consume(sec_sid, Q_PROD(q), Q_CONS(q),
->                                    Q_PROD_WRAP(q), Q_CONS_WRAP(q));
->  
->          if (FIELD_EX32(pending, GERROR, CMDQ_ERR)) {
->              break;
->          }
->  
-> -        if (queue_read(q, &cmd) != MEMTX_OK) {
-> +        if (queue_read(q, &cmd, as, attrs) != MEMTX_OK) {
->              cmd_error = SMMU_CERROR_ABT;
->              break;
->          }
->  
-> +        ssec = CMD_SSEC(&cmd) ? SMMU_SEC_SID_S : SMMU_SEC_SID_NS;
-> +        /*
-> +         * A command with SSec == 1 is illegal on Non-secure and Realm Command
-> +         * queues and raises CERROR_ILL, as specified by (IHI 0070G.b) 4.1.6.
-> +         */
-> +        if (ssec && sec_sid != SMMU_SEC_SID_S) {
-> +            cmd_error = SMMU_CERROR_ILL;
-> +            break;
-> +        }
-
-Not all commands have this bit, AFAICT, the other possible value is
-RES0, so that check won't hurt but it can be more consistent.
+Reviewed-by: Mostafa Saleh <smostafa@google.com>
 
 Thanks,
 Mostafa
 
+> ---
+>  hw/arm/smmuv3.c | 27 +++++++++++++++++++++------
+>  1 file changed, 21 insertions(+), 6 deletions(-)
+> 
+> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
+> index f7ca3859bc2..ce00461210b 100644
+> --- a/hw/arm/smmuv3.c
+> +++ b/hw/arm/smmuv3.c
+> @@ -1307,10 +1307,16 @@ static void smmuv3_notify_iova(IOMMUMemoryRegion *mr,
+>  /* invalidate an asid/vmid/iova range tuple in all mr's */
+>  static void smmuv3_inv_notifiers_iova(SMMUState *s, int asid, int vmid,
+>                                        dma_addr_t iova, uint8_t tg,
+> -                                      uint64_t num_pages, int stage)
+> +                                      uint64_t num_pages, int stage,
+> +                                      SMMUSecSID sec_sid)
+>  {
+>      SMMUDevice *sdev;
+>  
+> +    /* IOMMU notifiers are supported only for Non-secure devices. */
+> +    if (sec_sid != SMMU_SEC_SID_NS) {
+> +        return;
+> +    }
 > +
->          type = CMD_TYPE(&cmd);
+>      QLIST_FOREACH(sdev, &s->devices_with_notifiers, next) {
+>          IOMMUMemoryRegion *mr = &sdev->iommu;
+>          IOMMUNotifier *n;
+> @@ -1324,6 +1330,14 @@ static void smmuv3_inv_notifiers_iova(SMMUState *s, int asid, int vmid,
+>      }
+>  }
 >  
->          trace_smmuv3_cmdq_opcode(smmu_cmd_string(type));
-> @@ -1438,11 +1450,6 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp)
->              uint32_t sid = CMD_SID(&cmd);
->              SMMUDevice *sdev = smmu_find_sdev(bs, sid);
->  
-> -            if (CMD_SSEC(&cmd)) {
-> -                cmd_error = SMMU_CERROR_ILL;
-> -                break;
-> -            }
-> -
->              if (!sdev) {
->                  break;
+> +static void smmuv3_inv_notifiers_all(SMMUState *s, SMMUSecSID sec_sid)
+> +{
+> +    /* IOMMU notifiers are supported only for Non-secure devices. */
+> +    if (sec_sid == SMMU_SEC_SID_NS) {
+> +        smmu_inv_notifiers_all(s);
+> +    }
+> +}
+> +
+>  static void smmuv3_range_inval(SMMUState *s, Cmd *cmd, SMMUStage stage,
+>                                 SMMUSecSID sec_sid)
+>  {
+> @@ -1352,7 +1366,8 @@ static void smmuv3_range_inval(SMMUState *s, Cmd *cmd, SMMUStage stage,
+>      if (!tg) {
+>          trace_smmuv3_range_inval(sec_sid, vmid, asid, addr,
+>                                   tg, 1, ttl, leaf, stage);
+> -        smmuv3_inv_notifiers_iova(s, asid, vmid, addr, tg, 1, stage);
+> +        smmuv3_inv_notifiers_iova(s, asid, vmid, addr, tg, 1, stage,
+> +                                  sec_sid);
+>          if (stage == SMMU_STAGE_1) {
+>              smmu_iotlb_inv_iova(s, asid, vmid, addr, tg, 1, ttl, sec_sid);
+>          } else {
+> @@ -1376,7 +1391,7 @@ static void smmuv3_range_inval(SMMUState *s, Cmd *cmd, SMMUStage stage,
+>          trace_smmuv3_range_inval(sec_sid, vmid, asid, addr, tg,
+>                                   num_pages, ttl, leaf, stage);
+>          smmuv3_inv_notifiers_iova(s, asid, vmid, addr, tg,
+> -                                  num_pages, stage);
+> +                                  num_pages, stage, sec_sid);
+>          if (stage == SMMU_STAGE_1) {
+>              smmu_iotlb_inv_iova(s, asid, vmid, addr, tg,
+>                                  num_pages, ttl, sec_sid);
+> @@ -1530,7 +1545,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
 >              }
-> @@ -1462,11 +1469,6 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp)
->              uint8_t range = CMD_STE_RANGE(&cmd);
->              SMMUSIDRange sid_range;
 >  
-> -            if (CMD_SSEC(&cmd)) {
-> -                cmd_error = SMMU_CERROR_ILL;
-> -                break;
-> -            }
-> -
->              mask = (1ULL << (range + 1)) - 1;
->              sid_range.start = sid & ~mask;
->              sid_range.end = sid_range.start + mask;
-> @@ -1485,11 +1487,6 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp)
->              uint32_t sid = CMD_SID(&cmd);
->              SMMUDevice *sdev = smmu_find_sdev(bs, sid);
->  
-> -            if (CMD_SSEC(&cmd)) {
-> -                cmd_error = SMMU_CERROR_ILL;
-> -                break;
-> -            }
-> -
->              if (!sdev) {
->                  break;
+>              trace_smmuv3_cmdq_tlbi_nh_asid(sec_sid, asid);
+> -            smmu_inv_notifiers_all(&s->smmu_state);
+> +            smmuv3_inv_notifiers_all(bs, sec_sid);
+>              smmu_iotlb_inv_asid_vmid(bs, asid, vmid, sec_sid);
+>              if (!smmuv3_accel_issue_inv_cmd(s, &cmd, NULL, errp)) {
+>                  cmd_error = SMMU_CERROR_ILL;
+> @@ -1561,7 +1576,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+>          }
+>          case SMMU_CMD_TLBI_NSNH_ALL:
+>              trace_smmuv3_cmdq_tlbi_nsnh();
+> -            smmu_inv_notifiers_all(&s->smmu_state);
+> +            smmuv3_inv_notifiers_all(bs, SMMU_SEC_SID_NS);
+>              smmu_iotlb_inv_all(bs);
+>              if (!smmuv3_accel_issue_inv_cmd(s, &cmd, NULL, errp)) {
+>                  cmd_error = SMMU_CERROR_ILL;
+> @@ -1590,7 +1605,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
 >              }
-> @@ -1713,7 +1710,7 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
->          bank->cr[0] = data;
->          bank->cr0ack = data & ~SMMU_CR0_RESERVED;
->          /* in case the command queue has been enabled */
-> -        smmuv3_cmdq_consume(s, &local_err);
-> +        smmuv3_cmdq_consume(s, &local_err, reg_sec_sid);
->          if (local_err) {
->              error_report_err(local_err);
->              local_err = NULL;
-> @@ -1736,7 +1733,7 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
->           * By acknowledging the CMDQ_ERR, SW may notify cmds can
->           * be processed again
->           */
-> -        smmuv3_cmdq_consume(s, &local_err);
-> +        smmuv3_cmdq_consume(s, &local_err, reg_sec_sid);
->          break;
->      case A_GERROR_IRQ_CFG0: /* 64b */
->          bank->gerror_irq_cfg0 = deposit64(bank->gerror_irq_cfg0, 0, 32, data);
-> @@ -1794,7 +1791,7 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
->          break;
->      case A_CMDQ_PROD:
->          bank->cmdq.prod = data;
-> -        smmuv3_cmdq_consume(s, &local_err);
-> +        smmuv3_cmdq_consume(s, &local_err, reg_sec_sid);
->          break;
->      case A_CMDQ_CONS:
->          bank->cmdq.cons = data;
-> diff --git a/hw/arm/trace-events b/hw/arm/trace-events
-> index 3cbb32e917b..8a14daa9252 100644
-> --- a/hw/arm/trace-events
-> +++ b/hw/arm/trace-events
-> @@ -36,7 +36,7 @@ smmuv3_trigger_irq(int irq) "irq=%d"
->  smmuv3_write_gerror(uint32_t toggled, uint32_t gerror) "toggled=0x%x, new GERROR=0x%x"
->  smmuv3_write_gerrorn(uint32_t acked, uint32_t gerrorn) "acked=0x%x, new GERRORN=0x%x"
->  smmuv3_unhandled_cmd(uint32_t type) "Unhandled command type=%d"
-> -smmuv3_cmdq_consume(uint32_t prod, uint32_t cons, uint8_t prod_wrap, uint8_t cons_wrap) "prod=%d cons=%d prod.wrap=%d cons.wrap=%d"
-> +smmuv3_cmdq_consume(int sec_sid, uint32_t prod, uint32_t cons, uint8_t prod_wrap, uint8_t cons_wrap) "sec_sid=%d prod=%d cons=%d prod.wrap=%d cons.wrap=%d"
->  smmuv3_cmdq_opcode(const char *opcode) "<--- %s"
->  smmuv3_cmdq_consume_out(uint32_t prod, uint32_t cons, uint8_t prod_wrap, uint8_t cons_wrap) "prod:%d, cons:%d, prod_wrap:%d, cons_wrap:%d "
->  smmuv3_cmdq_consume_error(const char *cmd_name, uint8_t cmd_error) "Error on %s command execution: %d"
+>  
+>              trace_smmuv3_cmdq_tlbi_s12_vmid(vmid);
+> -            smmu_inv_notifiers_all(&s->smmu_state);
+> +            smmuv3_inv_notifiers_all(bs, SMMU_SEC_SID_NS);
+>              smmu_iotlb_inv_vmid(bs, vmid, SMMU_SEC_SID_NS);
+>              break;
+>          }
 > -- 
 > 2.34.1
 > 

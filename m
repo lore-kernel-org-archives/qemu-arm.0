@@ -1,95 +1,95 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1BF7606A322
-	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 11:43:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5095C606A337
+	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 11:43:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=M/xWfiCn
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=QH+thE9z
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZ4kT-0006bc-Vi; Thu, 03 Dec 2026 06:13:14 -0500
+	id 1xZ4jA-0003nA-MQ; Thu, 03 Dec 2026 06:11:53 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZ4jA-0003n1-A2
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:11:52 -0500
-Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
+ id 1xZ4iw-0003ch-Um
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:11:40 -0500
+Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZ4j7-0008Oj-HC
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:11:51 -0500
-Received: by mail-wr1-x42d.google.com with SMTP id
- ffacd0b85a97d-498f5fa5103so8525864f8f.2
- for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 03:11:49 -0800 (PST)
+ id 1xZ4iu-00084m-V8
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:11:38 -0500
+Received: by mail-wm1-x335.google.com with SMTP id
+ 5b1f17b1804b1-4bbcb9bccf6so6048925e9.1
+ for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 03:11:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796296308; x=1796901108; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796296294; x=1796901094; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ZhtyTj1qMVC1wnLyErisSZfiwOumVE287y+pSPOtb6c=;
- b=M/xWfiCnZEMe9G62do5/3P1EXMQhJOVFZgvqGar3yrNPKRY3IgnJx0b26o3joRh1DW
- BAwO/4LP0XB+RgThEBqmq1xGnVQIC/UGPngTbQIH7FEBLbZjw7jnwf5eGTCcFOH52jRG
- GnEECWi0LKUiscYyobtTL2Fb1hmeJp+PnbLQz7N0Hyc29talEqbIkCiQD0WTPa4UjNqV
- YyZwKIDNxCoc63QQmg6d6gCdqTAEoMhHKo1xzOP/0hKNB/jHrnSJF/pJCLD4oCbsiply
- y9/hlsOX+O9WtsQ59Ktmd1eleoPpAtvd8gJI5YPghoMZZUyB+PToRvBaxfAv2lL7K7ei
- tfgg==
+ bh=TUzQqDBz+8lpR2VqWQXsKGJws5vKxM2TzhSuWagI02o=;
+ b=QH+thE9zeKR0P4PZUx3pmNiMaNx3fd7fZPY2ITbxZ5g+wOw+Ngj7kj0DfTQFk2cduK
+ C0/idhmUPTeJ0+RGVVlFhUv2yucCe28ChMqZ6UPDB8L9VpBZJ7ydy9wUXntEI4OJfBZo
+ SeRPKNm9VwDugSuPNQJ1yvyvZnVL/lxWAUGvW8/202l/iXnL2GcfDpcHtnAFO/5qk4nA
+ m6dZ+bWIIdQQZUVrDWgK8QD2c4OHSoygnTVHMngUy2ATwCzDtRocc43o4mQBaWEZH7pg
+ l7qZF8wRLGXvYBwsufroyImYuM7ELOYYvz8EycSpGknNTk38sSYYF8eAj3YyB5IuH2Pv
+ Cohg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796296308; x=1796901108;
+ d=1e100.net; s=20260707; t=1796296294; x=1796901094;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ZhtyTj1qMVC1wnLyErisSZfiwOumVE287y+pSPOtb6c=;
- b=vizWSDWi5k8x7XQJCdVgA4oxNEvWNCcRiqHzqxG2UCKQrt0CuuVIioYkxInhpVsJAw
- qOApTNms4+fB5N7hMD2/f5Ik530YAQtYmeogNxlnEIJ5y/V6HunB0cnNGEew/d3uljkn
- s0eg+/uxi9GJRN5P/viIxewrhhcVgcX837GThoLlmgVjfBEvBUgrztgTcvQppUU1s0IM
- 1uaQghdVl+uGHMNDdZseoZAbBWzrYjfsooyu36MRTL07JLavQNwVn+M9RHfmNBfle3c3
- BIGbdAN9BwApzsz361AYqK961eKMgqKxkao4fyaT8+1oxlWMmgvj8DLeuYijDpREc7yX
- LfKA==
-X-Gm-Message-State: APuU4Z9X55Yb12KAg58ZWM5bBbBDIUwFKCCqNXCAEYG95N+WUaaqEL1O
- J8MrzrK/z3sE3gOyJHhMyHVMlHRW56CNvQFEpxZ+79DNMftJ6fLzYpNkXsk5UEuFDtAzltnpph2
- LOI/C
-X-Gm-Gg: AZFdTZeQqBsl8fJhKiVKmLSjhEtwevEOrww4XW4XU9+xvtpH7FPvwcPsAK5aHZtetBm
- eaiBqGQL/X9nlUmN8X3vfh8mZnhcVp9UgK++dAdn6MGr7fwqEYVfQuZlMHsvERrT1WS4Ias74z2
- noRldjfTTS1khUs/UHiVuszR+/2hRgsnH7yp8795dxRJK9m82ig8VAMiH2bLnxTVd4iBtWg0wBm
- JpMy5fXkpOib/6IP1JXIx/mt0z5QyJVsK0Tx7adqND+O3SUIHlGXC7VOJOBreQcrQol+5EU3pMi
- /stsfAtUCVfcqUa0CYc9NRKaEmu7pnSsmHh9WZJGgUgqcccAM+r+s34R22PPbi1xsY+U/cvWbvq
- OvcJ9LMbhJdTSJ68AUqMn3GS8Cj/SkmrKj6b/1U/IIYZocPVZz3ydvtc6ftvRX1Q1CGBISH9xdr
- YMaQYOVl06/749PkjCRGkJFo2o66UlWbAnJzrEOu/U/gvnpCD3uIk2zu3tflGbfu3xkXaDDv/d4
- bLaMbPGVViDvmbcN1e3F2His/3C0XhHJ76PbKcUwOYiE4DGFEGFs98PzISokVCKZqpYZk2km2fT
- X9/xhZIbfj2mcTb6drp5p5YJqZFu408MK9S672DQ9ESobvggrDrbgnEKwHSry9lzo8GWVsvC7wg
- t5E5p+v4IJP+3Uo83e+0U9ssqSRINODK6Rg==
-X-Received: by 2002:a05:600c:4e48:b0:4bb:c507:3d74 with SMTP id
- 5b1f17b1804b1-4bbc5073e19mr211185005e9.30.1796296307449; 
- Thu, 03 Dec 2026 03:11:47 -0800 (PST)
+ bh=TUzQqDBz+8lpR2VqWQXsKGJws5vKxM2TzhSuWagI02o=;
+ b=vtK0bbg1n24JxmGtzJn+psIeTWW4C67cakKE2sByiCy/OXLWoErYeB2TWqWPg4CODT
+ fWMPeNWHndGKojZLN9S+brTVuEX6YYuXFsFltfM29pKp2UCLL/mJcnmdxdXesguq8jvg
+ 5Y3k+UFrQqsL5IFtXVAm69LzHPU2V09sorQjAQSUJIz8DyVtHHR57oHF8NrY0KhA4ZgQ
+ JfVz8WymepaNByYDVTZ6iA0/SRIPukre89D5dKutc1PnN01DI781Xr1FcgUPS6hcEoFi
+ 0I33ZT+Z2/lvq1Gi6AePZSlLqL40ycdEX1UXYVixfcr8mEwvsUqdhpnKRmwzY3vSHpiS
+ 3+EQ==
+X-Gm-Message-State: APuU4Z+jP91t21znlHJRLsbKB5ooblpXLIZodkvu97TIsPRxMP/7EEkE
+ VaQbCv17Q7V/WDfxziU1p7ZfA5gXpQy5Znn1HZgQVV7dTCwdsE0bvJDWsSbd5lmTFT8WwsxjWsB
+ csiqy
+X-Gm-Gg: AZFdTZeuQNTTP2ikghnYWosuu/lgmlhGzM9Ey+4QGF9NhT5NwFceoGRr1aIoq61G1Uz
+ a/riM+Pt6CXVpPXfHcEmCy8o2LYNXyhJj+HMQZ8Mkg1OZS5PgWlCs1CLT0m6xorDGTU1Hsf8z6v
+ QrlSnSUSkT6u5igeLi5fTZYLTk2sWqojbmQNVEIwh3pRcn+J/12qRV+9EGP2w7LEdOAs/C9aKBA
+ +0koL0aEDzxK+94dMqz3YMEPQhwsmPuPj3pBYhBlilCnb/oGtk0Ja51WVAohc2W7V2EDALPMPl4
+ Qm1RaKGqbmYkvcsTp4VtnduBgJhDk6cPOC+IcXrPkRgCyM8MGy1kz9thqaUaYBEYGwdHl6aK1TV
+ z+d3ZYsBnI/fflLg/6qNgfKGrRWsdR5QybMUlfHAx1Q+TVkCVC6EsfwdlkR7BvRP3axFd2bpcT4
+ JP+ofG+8SZOLeHZrEAfm7MrKq5J88HvgdERsrXFJ0PQfqufbdt65OM5AfUHRHnmq8psIcscv38C
+ jnGtwrhAJzdHIM4YvNzrY306dDGVK41yoYOxCa51AY5bC4EGbtjIIrI641ge+X1bkcQUUrvlLL/
+ eCi88CbUXbS975Px/l/oi6ITP23X/IWCntVzXyFwrRYkMjOQ0A1Ze+UBaIHtlniCFeCml19IOj4
+ Ummwipbf1RKn2HCc303WqFDkP+/cnIRgDeA==
+X-Received: by 2002:a05:6000:41c8:b0:4d0:3569:698e with SMTP id
+ ffacd0b85a97d-4d035696adcmr1938933f8f.7.1796296293887; 
+ Thu, 03 Dec 2026 03:11:33 -0800 (PST)
 Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab69bf630esm85714755f8f.16.2026.12.03.03.11.46
+ ffacd0b85a97d-4ab69bf630esm85714755f8f.16.2026.12.03.03.11.33
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 03:11:46 -0800 (PST)
+ Thu, 03 Dec 2026 03:11:33 -0800 (PST)
 From: Peter Maydell <peter.maydell@linaro.org>
 To: qemu-arm@nongnu.org,
 	qemu-devel@nongnu.org
 Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Subject: [PATCH v2 26/77] target/arm: GICv5 cpuif: Implement ICH_CONTEXTR_EL2
-Date: Thu,  3 Dec 2026 11:10:27 +0000
-Message-ID: <20261203111118.1380524-27-peter.maydell@linaro.org>
+Subject: [PATCH v2 14/77] target/arm: GICv5 cpuif: Implement ICV_APR_EL1
+Date: Thu,  3 Dec 2026 11:10:15 +0000
+Message-ID: <20261203111118.1380524-15-peter.maydell@linaro.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203111118.1380524-1-peter.maydell@linaro.org>
 References: <20261203111118.1380524-1-peter.maydell@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::42d;
- envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x42d.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::335;
+ envelope-from=peter.maydell@linaro.org; helo=mail-wm1-x335.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -108,248 +108,68 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The ICH_CONTEXTR_EL2 register is how the hypervisor tells the GICv5
-to make a VCPU for a VM resident on a CPU, so that the IRS will
-forward virtual interrupts for that VCPU to this CPU. We implement
-this similarly to the GICv5 stream protocol, which uses a
-SetResident command to tell the IRS to make the VCPU resident.
-This will always fail until we have implemented the IRS's
-end of virtualization support.
+Implement the redirection of the ICC_APR_EL1 encoding to the
+hypervisor guest's view ICV_APR_EL1; the data for this is stored in
+the ICH_APR_EL2 register.
 
 Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
 ---
- include/hw/intc/arm_gicv5_stream.h |  30 +++++++
- target/arm/cpu.h                   |   1 +
- hw/intc/arm_gicv5.c                |   8 ++
- target/arm/tcg/gicv5-cpuif.c       | 121 +++++++++++++++++++++++++++++
- target/arm/tcg/trace-events        |   1 +
- 5 files changed, 161 insertions(+)
+ target/arm/tcg/gicv5-cpuif.c | 30 +++++++++++++++++++++++++-----
+ 1 file changed, 25 insertions(+), 5 deletions(-)
 
-diff --git a/include/hw/intc/arm_gicv5_stream.h b/include/hw/intc/arm_gicv5_stream.h
-index 21be859a233..162d55a8e6b 100644
---- a/include/hw/intc/arm_gicv5_stream.h
-+++ b/include/hw/intc/arm_gicv5_stream.h
-@@ -229,4 +229,34 @@ GICv5PendingIrq gicv5_get_hppi(GICv5Common *cs, GICv5Domain domain,
- void gicv5_deactivate(GICv5Common *cs, uint32_t id, GICv5Domain domain,
-                       GICv5IntType type, bool virtual);
- 
-+/**
-+ * gicv5_set_resident
-+ * @cs: GIC IRS to send command to
-+ * @domain: interrupt domain to act on
-+ * @valid: true if setting resident VPE, false to clear it
-+ * @vpeid: identifier of the VPE to make resident
-+ * @db: true to request a doorbell
-+ * @dbpm: doorbell priority mask
-+ * @vmid: Virtual Machine identifier
-+ * @cpuidx: IRS CPU index of this CPU interface
-+ *
-+ * Tell the IRS to make the specified VPE resident for this CPU. This
-+ * corresponds approximately to the stream protocol SetResident command.
-+ *
-+ * Returns the Fault state: false if the SetResident operation
-+ * succeeded, true if the VPE could not be made resident. Clearing the
-+ * VPE always succeeds and returns false.
-+ *
-+ * For QEMU this is a synchronous operation: the function does not return
-+ * until the IRS has either succeeded or failed in making the VPE resident
-+ * (including identifying whether there is a pending virtual interrupt for
-+ * the VPE and forwarding it by calling gicv5_forward_interrupt() if so).
-+ *
-+ * Unlike the stream protocol (where the IRS knows which CPU it is talking
-+ * to), we have to pass the cpuidx to tell the IRS which CPU we are.
-+ */
-+bool gicv5_set_resident(GICv5Common *cs, GICv5Domain domain, bool valid,
-+                        uint32_t vpeid, bool db, uint8_t dbpm, uint32_t vmid,
-+                        uint32_t cpuidx);
-+
- #endif
-diff --git a/target/arm/cpu.h b/target/arm/cpu.h
-index 5abfd2c95f7..21f9865dd8d 100644
---- a/target/arm/cpu.h
-+++ b/target/arm/cpu.h
-@@ -601,6 +601,7 @@ typedef struct CPUArchState {
-         /* And for the virtual interrupt domain */
-         GICv5PendingIrq virt_ppi_hppi;
- 
-+        uint64_t ich_contextr_el2;
-         uint64_t ich_apr_el2;
-         uint64_t ich_vctlr_el2;
-         uint64_t ich_vmcr_el2;
-diff --git a/hw/intc/arm_gicv5.c b/hw/intc/arm_gicv5.c
-index d853e4126ca..f25dbd7b426 100644
---- a/hw/intc/arm_gicv5.c
-+++ b/hw/intc/arm_gicv5.c
-@@ -1256,6 +1256,14 @@ txfail:
-                   "physical address 0x" HWADDR_FMT_plx "\n", intid, l1_addr);
- }
- 
-+bool gicv5_set_resident(GICv5Common *cs, GICv5Domain domain, bool valid,
-+                        uint32_t vpeid, bool db, uint8_t dbpm, uint32_t vmid,
-+                        uint32_t cpuidx)
-+{
-+    /* Until we implement virtualization, SetResident always fails */
-+    return true;
-+}
-+
- /* Data we need to pass through to irs_clean_lpi_cache_entry() */
- typedef struct CleanLPICacheUserData {
-     GICv5Common *cs;
 diff --git a/target/arm/tcg/gicv5-cpuif.c b/target/arm/tcg/gicv5-cpuif.c
-index 88844c332f8..e862afa966f 100644
+index e012bd76897..ef37e33fded 100644
 --- a/target/arm/tcg/gicv5-cpuif.c
 +++ b/target/arm/tcg/gicv5-cpuif.c
-@@ -73,6 +73,14 @@ FIELD(ICH_VMCR_EL2, VPMR, 27, 5)
- FIELD(ICH_VCTLR_EL2, EN, 0, 1)
- FIELD(ICH_VCTLR_EL2, V3, 1, 1)
- 
-+FIELD(ICH_CONTEXTR_EL2, VM, 0, 16)
-+FIELD(ICH_CONTEXTR_EL2, VPE, 32, 16)
-+FIELD(ICH_CONTEXTR_EL2, DBPM, 55, 5)
-+FIELD(ICH_CONTEXTR_EL2, DB, 60, 1)
-+FIELD(ICH_CONTEXTR_EL2, IRICHPPIDIS, 61, 1)
-+FIELD(ICH_CONTEXTR_EL2, F, 62, 1)
-+FIELD(ICH_CONTEXTR_EL2, V, 63, 1)
-+
- /*
-  * We implement 24 bits of interrupt ID, the mandated 5 bits of priority,
-  * and no legacy GICv3.3 vcpu interface (yet)
-@@ -821,6 +829,110 @@ static void gic_ich_vmcr_write(CPUARMState *env, const ARMCPRegInfo *ri,
-     gicv5_update_virq_vfiq(env);
+@@ -99,6 +99,17 @@ static bool gicv5_legacy_enabled(CPUARMState *env)
+     return false;
  }
  
-+static void gic_ich_contextr_write(CPUARMState *env, const ARMCPRegInfo *ri,
-+                                   uint64_t value)
++static bool gicv5_icv_access(CPUARMState *env)
 +{
-+    GICv5Common *gic = gicv5_get_gic(env);
-+    GICv5Domain domain = gicv5_logical_domain(env);
-+    bool valid = FIELD_EX64(value, ICH_CONTEXTR_EL2, V);
-+    uint32_t vpe = FIELD_EX64(value, ICH_CONTEXTR_EL2, VPE);
-+    bool db = FIELD_EX64(value, ICH_CONTEXTR_EL2, DB);
-+    uint8_t dbpm = FIELD_EX64(value, ICH_CONTEXTR_EL2, DBPM);
-+    uint32_t vm = FIELD_EX64(value, ICH_CONTEXTR_EL2, VM);
-+    uint32_t cpuidx = env->gicv5.cpuidx;
-+    bool fault;
-+    uint64_t oldval = env->gicv5_cpuif.ich_contextr_el2;
-+    bool vm_vpe_changed = (oldval ^ value) & (R_ICH_CONTEXTR_EL2_VM_MASK |
-+                                              R_ICH_CONTEXTR_EL2_VPE_MASK);
-+    bool valid_changed = (oldval ^ value) & R_ICH_CONTEXTR_EL2_V_MASK;
-+
 +    /*
-+     * DB and DBPM are RAZ: they are write-only fields that have
-+     * an effect when V is changed from 1 to 0.
++     * Return true if ICC_*_EL1 accesses should redirect to ICV_*_EL1
++     * (i.e. we are in a hypervisor guest). Note that unlike GICv3 we
++     * don't need to care about HCR_FMO. See I_XVDWC.
 +     */
-+    value &= ~(R_ICH_CONTEXTR_EL2_DB_MASK | R_ICH_CONTEXTR_EL2_DBPM_MASK);
++    return arm_current_el(env) == 1 && (arm_hcr_el2_eff(env) & HCR_IMO) &&
++            !gicv5_legacy_enabled(env);
++}
 +
-+    raw_write(env, ri, value);
+ static GICv5Domain gicv5_logical_domain(CPUARMState *env)
+ {
+     /*
+@@ -522,16 +533,25 @@ static void gic_icc_apr_el1_write(CPUARMState *env, const ARMCPRegInfo *ri,
+      * With an architectural 5 bits of priority, this register has 32
+      * non-RES0 bits
+      */
+-    GICv5Domain domain = gicv5_logical_domain(env);
+     value &= 0xffffffff;
+-    env->gicv5_cpuif.icc_apr[domain] = value;
+-    gicv5_update_irq_fiq(env);
 +
-+    trace_gicv5_ich_contextr_write(cpuidx, value);
-+
-+    /*
-+     * Changing V definitely causes us to make a new VPE resident, or
-+     * remove the old one.
-+     *
-+     * Changing VPE or VM while V=1 is CONSTRAINED UNPREDICTABLE
-+     * (R_VFKHN): we choose to make the new VPE resident so that we
-+     * can trust that the information we have in the register matches
-+     * what the IRS thinks the resident VPE is.
-+     *
-+     * For writes that don't trigger a change of resident VPE, we only
-+     * need to update our copy of the register, and recalculate
-+     * interrupts if IIRICHPPIDIS changed.
-+     *
-+     * If we do change the resident VPE, the interrupt recalculation
-+     * will happen when the IRS calls gicv5_forward_interrupt().
-+     */
-+    if (!(valid_changed || (valid && vm_vpe_changed))) {
-+        if ((oldval ^ value) & R_ICH_CONTEXTR_EL2_IRICHPPIDIS_MASK) {
-+            gicv5_update_virq_vfiq(env);
-+        }
-+        return;
-+    }
-+
-+    if (valid) {
-+        /* Doorbell info is only relevant when clearing the VPE */
-+        dbpm = 0;
-+        db = false;
++    if (gicv5_icv_access(env)) {
++        env->gicv5_cpuif.ich_apr_el2 = value;
 +    } else {
-+        /* The IRS knows what the VPE is so we don't need to tell it */
-+        vm = 0;
-+        vpe = 0;
++        GICv5Domain domain = gicv5_logical_domain(env);
++        env->gicv5_cpuif.icc_apr[domain] = value;
++        gicv5_update_irq_fiq(env);
 +    }
-+
-+    fault = gicv5_set_resident(gic, domain, valid, vpe, db, dbpm, vm, cpuidx);
-+
-+    if (valid) {
-+        /*
-+         * We only update F for a VPE set, not a clear.
-+         *
-+         * On a failure, it is CONSTRAINED UNPREDICTABLE whether V
-+         * reads as 0 or 1 (R_NHCGW); we choose to set it to 0 so we
-+         * can reliably use it to track whether a VPE is resident.  We
-+         * use this for instance in GIC VDPEND: we trust the V and VM
-+         * fields to be accurate.
-+         */
-+        value = env->gicv5_cpuif.ich_contextr_el2;
-+        value = FIELD_DP64(value, ICH_CONTEXTR_EL2, F, fault);
-+        if (fault) {
-+            value = FIELD_DP64(value, ICH_CONTEXTR_EL2, V, 0);
-+        }
-+        env->gicv5_cpuif.ich_contextr_el2 = value;
+ }
+ 
+ static uint64_t gic_icc_apr_el1_read(CPUARMState *env, const ARMCPRegInfo *ri)
+ {
+-    GICv5Domain domain = gicv5_logical_domain(env);
+-    return env->gicv5_cpuif.icc_apr[domain];
++    if (gicv5_icv_access(env)) {
++        return env->gicv5_cpuif.ich_apr_el2;
++    } else {
++        GICv5Domain domain = gicv5_logical_domain(env);
++        return env->gicv5_cpuif.icc_apr[domain];
 +    }
-+}
-+
-+static void gic_ich_contextr_reset(CPUARMState *env, const ARMCPRegInfo *ri)
-+{
-+    /*
-+     * This register resets to zero, which includes telling the IRS
-+     * that there is no longer a resident VPE for it.
-+     *
-+     * It doesn't matter if the domain we pass here doesn't match the
-+     * domain of the VM/VPE: as with the GIC stream interface (see
-+     * rule R_PYWKM) our IRS ignores the mismatch for a SetResident
-+     * request with valid = false.
-+     *
-+     * As this is a reset fn we may get here before the GIC pointer
-+     * has been set up yet, so unusually we need to check for NULL>
-+     */
-+    raw_write(env, ri, 0);
-+    GICv5Common *gic = gicv5_get_gic(env);
-+
-+    if (gic) {
-+        gicv5_set_resident(gic, gicv5_logical_domain(env),
-+                           false, 0, false, 0, 0, env->gicv5.cpuidx);
-+    }
-+}
-+
- /*
-  * ICC_APR_EL1 is banked and reads/writes as the version for the
-  * current logical interrupt domain.
-@@ -1500,6 +1612,15 @@ static const ARMCPRegInfo gicv5_cpuif_reginfo[] = {
-         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ich_vctlr_el2),
-         .writefn = gic_ich_vctlr_write,
-     },
-+    {   .name = "ICH_CONTEXTR_EL2", .state = ARM_CP_STATE_AA64,
-+        .opc0 = 3, .opc1 = 4, .crn = 12, .crm = 11, .opc2 = 6,
-+        .access = PL2_RW, .type = ARM_CP_IO | ARM_CP_NO_RAW,
-+        .nv2_redirect_offset = 0xb08,
-+        .accessfn = access_gicv5_ich_reg,
-+        .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ich_contextr_el2),
-+        .writefn = gic_ich_contextr_write,
-+        .resetfn = gic_ich_contextr_reset,
-+    },
-     {   .name = "ICH_VMCR_EL2", .state = ARM_CP_STATE_AA64,
-         .opc0 = 3, .opc1 = 4, .crn = 12, .crm = 11, .opc2 = 7,
-         .access = PL2_RW, .type = ARM_CP_IO | ARM_CP_NO_RAW,
-diff --git a/target/arm/tcg/trace-events b/target/arm/tcg/trace-events
-index 71f1369fcda..75f40c44f26 100644
---- a/target/arm/tcg/trace-events
-+++ b/target/arm/tcg/trace-events
-@@ -11,3 +11,4 @@ gicv5_cddi(int domain, uint32_t id) "domain %d CDDI deactivating interrupt ID 0x
- gicv5_update_irq_fiq(bool irq, bool fiq, bool nmi) "now IRQ %d FIQ %d NMI %d"
- gicv5_update_virq_vfiq(bool virq, bool vinmi) "now VIRQ %d VINMI %d"
- gicv5_update_ppi_state(int ppi, bool level) "PPI %d source level now %d"
-+gicv5_ich_contextr_write(uint32_t cpuidx, uint64_t value) "cpuidx %d ICH_CONTEXTR_WRITE 0x%" PRIx64
+ }
+ 
+ static void gic_icc_apr_el1_reset(CPUARMState *env, const ARMCPRegInfo *ri)
 -- 
 2.43.0
 

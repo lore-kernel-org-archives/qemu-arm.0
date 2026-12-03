@@ -1,89 +1,89 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D40C9606A33F
-	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 12:32:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DB18606A32F
+	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 12:36:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Uin7tNK3
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GR2U4vk6
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZ4jp-0004F6-UG; Thu, 03 Dec 2026 06:12:35 -0500
+	id 1xZ4lg-00019d-OJ; Thu, 03 Dec 2026 06:14:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZ4j3-0003iH-DH
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:11:45 -0500
-Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
+ id 1xZ4jB-0003oX-Uu
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:11:54 -0500
+Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZ4iz-00087b-K3
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:11:43 -0500
-Received: by mail-wr1-x435.google.com with SMTP id
- ffacd0b85a97d-4c84abcb549so3055592f8f.1
- for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 03:11:41 -0800 (PST)
+ id 1xZ4j8-0008TX-U6
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:11:53 -0500
+Received: by mail-wr1-x431.google.com with SMTP id
+ ffacd0b85a97d-48dee593f18so13518427f8f.3
+ for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 03:11:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796296300; x=1796901100; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796296309; x=1796901109; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=hu0cVsiRsNPHS1+G90Pfbmsqyku3yHR75baQAhYJPdY=;
- b=Uin7tNK3KxYAsHhNMRmxz/MYurppM7UnuwzO1ouI5bkttOQm191jWN/lyLcl0pFFct
- +KsMB7kyvPK1stnVnsksCvTXvjg5PzZi1Q3tklEsKKR3D1A9ilw9Yj36BoTMLk9rlsY+
- 52qtbjr3076J+Rk5aSvTpLppqFC2wXGevs6T4dXPrFcfAAWAYEwCCI/+2DZGaY5xZFsG
- 3c6qEe18HmwLKVYu7hhihnijx2K4WzC7G2PGdbGiQpSahj7pdGkrUIdjCBQLAccMSa3S
- w5a5ZxcxISuU4/HEsKa4faU3wwq9LAu6JxzzHrOYiCT431XxGuFdAT3Yge/46rHnLZZn
- dyLQ==
+ bh=9A5rYFx2VLlU3QDUpERIrtQm6suwZTaAoXd0ygZXQx0=;
+ b=GR2U4vk6tGxFk8yGeMYJpFa2uvqdhhbYElNp3wOPDqPkQ2KBPIyrK0BgTYbi7VFjO8
+ N9F+X8JLRPOqbjq4BgXlc35jK3POulOKiGAh7zs1rjx1nQ6Ft526QKftH1PfDu8HiLaq
+ OsvFobWYVw8iDaeusy2/cUQZkOpAKcah1FYQRt9L6LLhtvcad5oRAXRb1kTXCYZSoseD
+ MH03ZCYqjggTqWpTB1YJuxCAgY0H5xrQs+DfApt+TL2Mqgklxi8SSX1ma1jM4NNU4jn7
+ d8uCv3ho2uIV0bSW4XJhHY2SxusaJpWxdKIgnJMMJ+V4foqr9DrNILkss15X0dM9wQui
+ ltqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796296300; x=1796901100;
+ d=1e100.net; s=20260707; t=1796296309; x=1796901109;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=hu0cVsiRsNPHS1+G90Pfbmsqyku3yHR75baQAhYJPdY=;
- b=LNh9AWFLQI2rq6mMyYSD4coSZrZpY7W8iv5PtJWY3ujDeHZkBLebEOTUqBpN5QKBVn
- 0O23a8icQdiXdWc+IFynlDGc52nO3Iqam/GbxIeuNJA27Cv+O+KAKQ1Xge80gCgA7s7h
- 1uqqQqiMaFQ21Z1InR1y2Pewp/gnJ8H6qXK9Wu7h98DATxwKDND5mF7cX/8CF+kETHTd
- dyC6afX6u6qGJHZFULb81hyuaSwzCLiqwvuB06XVeNSjfHsm28Ko+Eld90KLeuuyZzqC
- d/9yOpI8eI/6J9l3paC2dcFPtHOz4okFBvb8anWZlDgr+DGuuOmHLgXHIeLMem7BH/9f
- qXZA==
-X-Gm-Message-State: APuU4Z/cFCz3kLmlRaMh36I/qPuAVvvcIBt6Vx3WpUiDXtE769tWT1kP
- DlaqnyUuYBdXoODmXqvHn1kzaODrEDUgXPB21yYjq9PCPSiV4ryOZ/JRpSx1Xu69pKQnQDjmyYV
- +bHKC
-X-Gm-Gg: AZFdTZdXVS19NwTyrQAfetyDIm2Rl+r5caAvqgrUoE0efLu0rKvSodaPffDxnP6YPrO
- 2btLS2BeTO8ZcdUCo3yHt/dDlMOXkGyrHYiKAJLX+5RtDAngBH3RsqxfCJA0cPFe8BTbiRzN/g9
- rqr/WyQv9ONwrABMEuPIJZqoHfuYi0AccaFocfYGF++aX7OGWbsa1EUlOuo9OsrDBV7rwci55PV
- ZsMKHc2hL5bdKQ1/zvVY/UJz7Czb29WAee5xlDK0PV3wNDnbPG8bJgki1JonwUmfpgSIxYBBrOQ
- Rqwq+EpwID2Q3KWQBMOf6vDVWjZoY6u8lKHuBafukC3u5u22GlPgK9a6mivn++XvE7oiBZcsA/G
- USB63WxHlX8eIG3n53Koe4mBQCbghNxoJT6PAjwLt03yxUYO/rDQzdJlSgYxob8ioarVO4+nTW2
- 4y+9zG/LINou+xq+hdmOMD9TCuLS//vmZSu8AOuPhaD8HwxUv81+iRhBPoXrhwl7VYs0De31UpL
- Z5nxcWLUJdPVnM76Tmi8+pgU/SRKElCdeabPWx/CRkFI7UtGq9CeKvuS99xzkkt9qZ5ixtV9yib
- 5+NSHTpRcnI9OUSVX9Gy7oJnMwXxQ5rj8lQoK5AZCmtGaed/uMeEHOFWWEtTOZHO5q6L5LaRthQ
- kyostz38kBzVHoepXAcy9ECr+JqlTUD6QlMlLjA0XPn5x0HzLDN/5mW4=
-X-Received: by 2002:a5d:584f:0:b0:4b9:8ac3:f5fa with SMTP id
- ffacd0b85a97d-4b98ac3f6d5mr52823710f8f.48.1796296300122; 
- Thu, 03 Dec 2026 03:11:40 -0800 (PST)
+ bh=9A5rYFx2VLlU3QDUpERIrtQm6suwZTaAoXd0ygZXQx0=;
+ b=1XAsuMkogtZH2FKRHy4hhwQCFQYocACLfF7p6jgCzGjC79Ae7yesOy1VwiW/t7dyoT
+ AuP9RhxN06JAgb32L3kH7UKFa8q93CSBpNC+UUCRRzoIY9b8JSTBjjJkZ/MQTvQ5csRn
+ tNJYdZ3OwAej8KVi48yPEsHp/acaCdafFcFz5h6SJCRFHYWK/FVBkqwnnTu1Kv5r1Kti
+ /4XYu5BSEeYc3smushmUOLI2KPPZyoK6SdR6MIzkL9ZVgFSfmZkLlrq+5hJGPI4X0/IM
+ yqys7Ncic0l4IjkEHpNFcGqwgbEMqE1vRUmtgMLTfubFmiBdJxF3VNPb+0rS03YEDjpu
+ vSBQ==
+X-Gm-Message-State: APuU4Z/L8EDRYk0EBYQyX6wHJQAi7QTqDM6CB1Zi0MK0cOldBRDmpR2Q
+ efVesV7f2u2T6iUXZGGiVPc2L8UO1+aIS2DcV2/P+B2Vnenjzwd/O1PKh4M5w99KBimIDLvHHDB
+ bu2H2
+X-Gm-Gg: AZFdTZdOwUPUKLWcpiwaviPaglgQ8vySMMvzAUmxNpTvEF8BpKcpX0oQw91yk25qWoE
+ 3MD0+V7kW1g3B3w+3beP7czXQLVk7cG3uI6btY38lzSvQZCw7qzek90zbziYqx+hO7q8MZcvv53
+ ZRnRaevmspKUZBfXBa+Bxa9mG3cAJlCeqy7bFsEx2FZXD+K2C09kGARrHZyck7m8ibPhx4AOEfE
+ VnYO6tIq7EehNOh5LUrcFljrO4/svfw2ABA27R088x2u0zMGPnlUzzuD+Xcx0D/C2eJOJISZBJg
+ lEQ+N3VI1qcoveiytGjSvPepaxkfj/i5KpF14rzOAP9tYjqyy+SeG0yJib+tqusEkptEu1xhiQv
+ fx0MFuFekKU4NhU5ucAfkKB1paCKvgbfQtoaGJPBXaZ46NYcDVcDHtF1A1Fk0Ksd49bBFkVIXHX
+ 0CA7ZMXvgNjvE56R1tGy1dLQFStVf5HJhHhnLLjTqm1p3LjJwLQVzMg1tLlPL1+cpVkj7I1x7rb
+ xzYjozyM8WbIU6iYxhs5oVv/xwRisU/ooG9QHNN+aaO0w7RHlGMelyX7zBmIQLvuiGisPCmOLx9
+ eJuIMXWrSKbYOEAVI9sZT+3tPGPDXP8yozgiqLqD7T4eFBut83icfOIBixihqNDA3bEREM9mvyv
+ F+7Ot8uYInZtmV6H4+hvzlLPOznbbgXn/RtJLQn6nP0MY+S17CyAJ4Cs=
+X-Received: by 2002:a05:6000:4607:b0:48e:69ff:ba36 with SMTP id
+ ffacd0b85a97d-4abb2fc3fcbmr78085148f8f.28.1796296309238; 
+ Thu, 03 Dec 2026 03:11:49 -0800 (PST)
 Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab69bf630esm85714755f8f.16.2026.12.03.03.11.39
+ ffacd0b85a97d-4ab69bf630esm85714755f8f.16.2026.12.03.03.11.48
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 03:11:39 -0800 (PST)
+ Thu, 03 Dec 2026 03:11:48 -0800 (PST)
 From: Peter Maydell <peter.maydell@linaro.org>
 To: qemu-arm@nongnu.org,
 	qemu-devel@nongnu.org
 Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Subject: [PATCH v2 20/77] target/arm: GICv5 cpuif: Implement
- ICV_PPI_CACTIVER<n>_EL1, ICV_PPI_SACTIVER<n>_EL1
-Date: Thu,  3 Dec 2026 11:10:21 +0000
-Message-ID: <20261203111118.1380524-21-peter.maydell@linaro.org>
+Subject: [PATCH v2 28/77] target/arm: GICv5 cpuif: Handle LD/VD insns when
+ setting domain/virtual args
+Date: Thu,  3 Dec 2026 11:10:29 +0000
+Message-ID: <20261203111118.1380524-29-peter.maydell@linaro.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203111118.1380524-1-peter.maydell@linaro.org>
 References: <20261203111118.1380524-1-peter.maydell@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::435;
- envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x435.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::431;
+ envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x431.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -110,102 +110,203 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Implement the redirection of ICC_PPI_CACTIVER<n>_EL1 and
-ICC_PPI_SACTIVER<n>_EL1 to the virtual ICV_ versions of these
-registers.  The underlying state here is held in
-ICH_PPI_ACTIVER<n>_EL2, but the inner-guest facing view has set/clear
-semantics.
+GIC system instructions come in several families where the prefix
+of the name indicates which interrupt domain they operate on:
+
+ - LD* commands (opc1 == 6) operate on the logical interrupt domain.
+ - VD* commands (opc1 == 4) operate on the virtual interrupt domain,
+   which is the domain of the current resident VM, which is the same
+   as the logical interrupt domain but with the virtual flag set.
+ - CD* commands (opc1 == 0) operate on the current domain, which is
+   the virtual one if ICC accesses redirect to ICV, and the current
+   physical interrupt domain otherwise.
+
+The actual operation of the command in each case is the same apart
+from the domain/virtual parameter selection.
+
+Currently we hardcode "virtual = false, domain = current physical
+interrupt domain" in our writefns for the system insns, which is
+only correct for the CD* commands when virtualization is not
+enabled.
+
+Generalize our code for implementing the various GIC system insns so
+they call a new function gicv5_domain_for_insn() which sets the
+domain and virtual parameters based on the insn family (which can be
+determined from the system insn's opc1 field) and whether the virtual
+CPU interface is enabled.  This will make the CD commands work
+correctly in the virtual CPU interface, and will let us use the same
+writefns for the LD and VD insns as we do for the CD insns.
+
+This change is all we need for the CD* commands to handle the virtual
+interrupt domain correctly in most cases; the commands which don't
+simply pass the argument through to the IRS (CDEOI, CDDI, CDIA,
+CDNMIA) need further changes which we will handle in the following
+commits.  VDPEND also needs adjustment as it has an extra argument
+from the guest to specify the VM (making it the only LD* or VD*
+command that has a different field layout from the CD* version).
+
+(The IRS will currently reject any commands with virtual=true;
+we add virtualization support to the IRS later in the series.)
 
 Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
 ---
- target/arm/tcg/gicv5-cpuif.c | 38 ++++++++++++++++++++++++++++++------
- 1 file changed, 32 insertions(+), 6 deletions(-)
+ target/arm/tcg/gicv5-cpuif.c | 71 +++++++++++++++++++++++++++---------
+ 1 file changed, 53 insertions(+), 18 deletions(-)
 
 diff --git a/target/arm/tcg/gicv5-cpuif.c b/target/arm/tcg/gicv5-cpuif.c
-index 075dd069553..fe77dd9f5cf 100644
+index 6d90f3133c9..9fc24c62789 100644
 --- a/target/arm/tcg/gicv5-cpuif.c
 +++ b/target/arm/tcg/gicv5-cpuif.c
-@@ -442,20 +442,42 @@ static uint64_t gic_ppi_hmr_read(CPUARMState *env, const ARMCPRegInfo *ri)
-     return value;
+@@ -154,6 +154,39 @@ static GICv5Domain gicv5_current_phys_domain(CPUARMState *env)
+     return gicv5_logical_domain(env);
  }
  
-+static uint64_t gic_ppi_active_read(CPUARMState *env, const ARMCPRegInfo *ri)
++static GICv5Domain gicv5_domain_for_insn(CPUARMState *env,
++                                         const ARMCPRegInfo *ri,
++                                         bool *virtual)
 +{
-+    if (gicv5_icv_access(env)) {
-+        uint64_t value = env->gicv5_cpuif.ich_ppi_active[ri->opc2 & 1];
++    /*
++     * Return the domain and virtual flag to use when GIC system insns
++     * result in commands to the IRS.
++     *
++     * GIC system insns come in several families where the prefix of
++     * the name indicates which interrupt domain they operate on:
++     *
++     * LD* commands (opc1 == 6) operate on the logical interrupt domain.
++     * VD* commands (opc1 == 4) operate on the virtual interrupt domain,
++     *   which is the domain of the current resident VM, which is the
++     *   the logical interrupt domain but with the virtual flag set.
++     * CD* commands (opc1 == 0) operate on the current domain, which is
++     *   the virtual one if ICC accesses redirect to ICV, and the
++     *   current physical interrupt domain otherwise.
++     *
++     * Returns the domain to use, and updates *virtual to return
++     * whether this is the virtual interrupt domain. The caller can
++     * then pass domain and virtual directly to the IRS functions.
++     */
++    bool logical = ri->opc1 == 6;
 +
-+        value &= ~env->gicv5_cpuif.ich_ppi_hvi[ri->opc2 & 1];
-+        return value;
-+    } else {
-+        return raw_read(env, ri);
++    *virtual = ri->opc1 == 4 || gicv5_icv_access(env);
++
++    if (logical || *virtual) {
++        return gicv5_logical_domain(env);
 +    }
++    return gicv5_current_phys_domain(env);
 +}
 +
- static void gic_ppi_cactive_write(CPUARMState *env, const ARMCPRegInfo *ri,
-                                   uint64_t value)
+ static uint64_t gic_running_prio(CPUARMState *env, GICv5Domain domain)
  {
--    uint64_t old = raw_read(env, ri);
--    raw_write(env, ri, old & ~value);
--    gic_recalc_ppi_hppi(env);
-+    if (gicv5_icv_access(env)) {
-+        value &= ~env->gicv5_cpuif.ich_ppi_hvi[ri->opc2 & 1];
-+        env->gicv5_cpuif.ich_ppi_active[ri->opc2 & 1] &= ~value;
-+    } else {
-+        uint64_t old = raw_read(env, ri);
-+        raw_write(env, ri, old & ~value);
-+        gic_recalc_ppi_hppi(env);
-+    }
- }
+     /*
+@@ -507,8 +540,8 @@ static void gic_cddis_write(CPUARMState *env, const ARMCPRegInfo *ri,
+     GICv5Common *gic = gicv5_get_gic(env);
+     GICv5IntType type = FIELD_EX64(value, GIC_CDDIS, TYPE);
+     uint32_t id = FIELD_EX64(value, GIC_CDDIS, ID);
+-    bool virtual = false;
+-    GICv5Domain domain = gicv5_current_phys_domain(env);
++    bool virtual;
++    GICv5Domain domain = gicv5_domain_for_insn(env, ri, &virtual);
  
- static void gic_ppi_sactive_write(CPUARMState *env, const ARMCPRegInfo *ri,
-                                   uint64_t value)
+     gicv5_set_enabled(gic, id, false, domain, type, virtual);
+ }
+@@ -519,8 +552,8 @@ static void gic_cden_write(CPUARMState *env, const ARMCPRegInfo *ri,
+     GICv5Common *gic = gicv5_get_gic(env);
+     GICv5IntType type = FIELD_EX64(value, GIC_CDEN, TYPE);
+     uint32_t id = FIELD_EX64(value, GIC_CDEN, ID);
+-    bool virtual = false;
+-    GICv5Domain domain = gicv5_current_phys_domain(env);
++    bool virtual;
++    GICv5Domain domain = gicv5_domain_for_insn(env, ri, &virtual);
+ 
+     gicv5_set_enabled(gic, id, true, domain, type, virtual);
+ }
+@@ -532,8 +565,8 @@ static void gic_cdpri_write(CPUARMState *env, const ARMCPRegInfo *ri,
+     uint8_t priority = FIELD_EX64(value, GIC_CDPRI, PRIORITY);
+     GICv5IntType type = FIELD_EX64(value, GIC_CDPRI, TYPE);
+     uint32_t id = FIELD_EX64(value, GIC_CDPRI, ID);
+-    bool virtual = false;
+-    GICv5Domain domain = gicv5_current_phys_domain(env);
++    bool virtual;
++    GICv5Domain domain = gicv5_domain_for_insn(env, ri, &virtual);
+ 
+     gicv5_set_priority(gic, id, priority, domain, type, virtual);
+ }
+@@ -546,8 +579,8 @@ static void gic_cdaff_write(CPUARMState *env, const ARMCPRegInfo *ri,
+     GICv5RoutingMode irm = FIELD_EX64(value, GIC_CDAFF, IRM);
+     GICv5IntType type = FIELD_EX64(value, GIC_CDAFF, TYPE);
+     uint32_t id = FIELD_EX64(value, GIC_CDAFF, ID);
+-    bool virtual = false;
+-    GICv5Domain domain = gicv5_current_phys_domain(env);
++    bool virtual;
++    GICv5Domain domain = gicv5_domain_for_insn(env, ri, &virtual);
+ 
+     gicv5_set_target(gic, id, iaffid, irm, domain, type, virtual);
+ }
+@@ -559,8 +592,8 @@ static void gic_cdpend_write(CPUARMState *env, const ARMCPRegInfo *ri,
+     bool pending = FIELD_EX64(value, GIC_CDPEND, PENDING);
+     GICv5IntType type = FIELD_EX64(value, GIC_CDPEND, TYPE);
+     uint32_t id = FIELD_EX64(value, GIC_CDPEND, ID);
+-    bool virtual = false;
+-    GICv5Domain domain = gicv5_current_phys_domain(env);
++    bool virtual;
++    GICv5Domain domain = gicv5_domain_for_insn(env, ri, &virtual);
+ 
+     gicv5_set_pending(gic, id, pending, domain, type, virtual);
+ }
+@@ -571,8 +604,8 @@ static void gic_cdrcfg_write(CPUARMState *env, const ARMCPRegInfo *ri,
+     GICv5Common *gic = gicv5_get_gic(env);
+     GICv5IntType type = FIELD_EX64(value, GIC_CDRCFG, TYPE);
+     uint32_t id = FIELD_EX64(value, GIC_CDRCFG, ID);
+-    bool virtual = false;
+-    GICv5Domain domain = gicv5_current_phys_domain(env);
++    bool virtual;
++    GICv5Domain domain = gicv5_domain_for_insn(env, ri, &virtual);
+ 
+     env->gicv5_cpuif.icc_icsr_el1 =
+         gicv5_request_config(gic, id, domain, type, virtual);
+@@ -585,8 +618,8 @@ static void gic_cdhm_write(CPUARMState *env, const ARMCPRegInfo *ri,
+     GICv5HandlingMode hm = FIELD_EX64(value, GIC_CDHM, HM);
+     GICv5IntType type = FIELD_EX64(value, GIC_CDAFF, TYPE);
+     uint32_t id = FIELD_EX64(value, GIC_CDAFF, ID);
+-    bool virtual = false;
+-    GICv5Domain domain = gicv5_current_phys_domain(env);
++    bool virtual;
++    GICv5Domain domain = gicv5_domain_for_insn(env, ri, &virtual);
+ 
+     gicv5_set_handling(gic, id, hm, domain, type, virtual);
+ }
+@@ -1108,7 +1141,8 @@ static uint64_t gicr_cdia_read(CPUARMState *env, const ARMCPRegInfo *ri)
  {
--    uint64_t old = raw_read(env, ri);
--    raw_write(env, ri, old | value);
--    gic_recalc_ppi_hppi(env);
-+    if (gicv5_icv_access(env)) {
-+        value &= ~env->gicv5_cpuif.ich_ppi_hvi[ri->opc2 & 1];
-+        env->gicv5_cpuif.ich_ppi_active[ri->opc2 & 1] |= value;
-+    } else {
-+        uint64_t old = raw_read(env, ri);
-+        raw_write(env, ri, old | value);
-+        gic_recalc_ppi_hppi(env);
-+    }
- }
+     /* Acknowledge HPPI in the current interrupt domain */
+     GICv5Common *gic = gicv5_get_gic(env);
+-    GICv5Domain domain = gicv5_current_phys_domain(env);
++    bool virtual;
++    GICv5Domain domain = gicv5_domain_for_insn(env, ri, &virtual);
+     GICv5PendingIrq hppi = gic_hppi(env, domain);
+     GICv5IntType type = FIELD_EX64(hppi.intid, INTID, TYPE);
+     uint32_t id = FIELD_EX64(hppi.intid, INTID, ID);
+@@ -1185,7 +1219,8 @@ static void gic_cdeoi_write(CPUARMState *env, const ARMCPRegInfo *ri,
+      * Perform Priority Drop in the current interrupt domain.
+      * This is just clearing the lowest set bit in the APR.
+      */
+-    GICv5Domain domain = gicv5_current_phys_domain(env);
++    bool virtual;
++    GICv5Domain domain = gicv5_domain_for_insn(env, ri, &virtual);
+     uint64_t *apr = &env->gicv5_cpuif.icc_apr[domain];
  
- static void gic_ppi_cpend_write(CPUARMState *env, const ARMCPRegInfo *ri,
-@@ -1043,6 +1065,7 @@ static const ARMCPRegInfo gicv5_cpuif_reginfo[] = {
-         .access = PL1_RW, .type = ARM_CP_ALIAS | ARM_CP_IO | ARM_CP_NO_RAW,
-         .fgt = FGT_ICC_PPI_ACTIVERN_EL1,
-         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_active[0]),
-+        .readfn = gic_ppi_active_read,
-         .writefn = gic_ppi_cactive_write,
-     },
-     {   .name = "ICC_PPI_CACTIVER1_EL1", .state = ARM_CP_STATE_AA64,
-@@ -1050,6 +1073,7 @@ static const ARMCPRegInfo gicv5_cpuif_reginfo[] = {
-         .access = PL1_RW, .type = ARM_CP_ALIAS | ARM_CP_IO | ARM_CP_NO_RAW,
-         .fgt = FGT_ICC_PPI_ACTIVERN_EL1,
-         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_active[1]),
-+        .readfn = gic_ppi_active_read,
-         .writefn = gic_ppi_cactive_write,
-     },
-     {   .name = "ICC_PPI_SACTIVER0_EL1", .state = ARM_CP_STATE_AA64,
-@@ -1057,6 +1081,7 @@ static const ARMCPRegInfo gicv5_cpuif_reginfo[] = {
-         .access = PL1_RW, .type = ARM_CP_IO | ARM_CP_NO_RAW,
-         .fgt = FGT_ICC_PPI_ACTIVERN_EL1,
-         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_active[0]),
-+        .readfn = gic_ppi_active_read,
-         .writefn = gic_ppi_sactive_write,
-     },
-     {   .name = "ICC_PPI_SACTIVER1_EL1", .state = ARM_CP_STATE_AA64,
-@@ -1064,6 +1089,7 @@ static const ARMCPRegInfo gicv5_cpuif_reginfo[] = {
-         .access = PL1_RW, .type = ARM_CP_IO | ARM_CP_NO_RAW,
-         .fgt = FGT_ICC_PPI_ACTIVERN_EL1,
-         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_active[1]),
-+        .readfn = gic_ppi_active_read,
-         .writefn = gic_ppi_sactive_write,
-     },
-     {   .name = "ICC_PPI_HMR0_EL1", .state = ARM_CP_STATE_AA64,
+     trace_gicv5_cdeoi(domain);
+@@ -1203,10 +1238,10 @@ static void gic_cddi_write(CPUARMState *env, const ARMCPRegInfo *ri,
+      * current interrupt domain.
+      */
+     GICv5Common *gic = gicv5_get_gic(env);
+-    GICv5Domain domain = gicv5_current_phys_domain(env);
++    bool virtual;
++    GICv5Domain domain = gicv5_domain_for_insn(env, ri, &virtual);
+     GICv5IntType type = FIELD_EX64(value, GIC_CDDI, TYPE);
+     uint32_t id = FIELD_EX64(value, GIC_CDDI, ID);
+-    bool virtual = false;
+ 
+     trace_gicv5_cddi(domain, value);
+ 
 -- 
 2.43.0
 

@@ -1,99 +1,104 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1DAF606A322
-	for <qemu-arm@archiver.kernel.org>; Wed,  2 Dec 2026 22:21:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F4AE606A322
+	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 00:28:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mX96JWCc
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=r0oowukm
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xYsgz-0004bd-1f; Wed, 02 Dec 2026 17:20:49 -0500
+	id 1xYuge-0000Lh-GM; Wed, 02 Dec 2026 19:28:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xYsgw-0004ap-P3
- for qemu-arm@nongnu.org; Wed, 02 Dec 2026 17:20:46 -0500
-Received: from mail-pg1-x530.google.com ([2607:f8b0:4864:20::530])
+ id 1xYugb-0000K4-9S
+ for qemu-arm@nongnu.org; Wed, 02 Dec 2026 19:28:33 -0500
+Received: from mail-pf1-x42f.google.com ([2607:f8b0:4864:20::42f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xYsgv-00024i-8a
- for qemu-arm@nongnu.org; Wed, 02 Dec 2026 17:20:46 -0500
-Received: by mail-pg1-x530.google.com with SMTP id
- 41be03b00d2f7-cddac941ed1so6146874a12.2
- for <qemu-arm@nongnu.org>; Wed, 02 Dec 2026 14:20:44 -0800 (PST)
+ id 1xYugY-00075I-KV
+ for qemu-arm@nongnu.org; Wed, 02 Dec 2026 19:28:33 -0500
+Received: by mail-pf1-x42f.google.com with SMTP id
+ d2e1a72fcca58-8a0880a46e7so252302b3a.1
+ for <qemu-arm@nongnu.org>; Wed, 02 Dec 2026 16:28:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796250043; x=1796854843; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796257709; x=1796862509; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
- :references:cc:to:from:subject:user-agent:mime-version:date
+ :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=Kj4aIDDVVDZ1tjy/g7/bLH7aS3i055/mzxN1kfb33zA=;
- b=mX96JWCcWPQ+bBmcuxkLGy7YFOzlqZFCPyhpsXL/aOH2TUJBEB6nZ8Iv+Y4BVUGhEn
- QdmWWAblEVGkU8P9/Gggd3rbLfBWeD1mdvKDkhz9Tm1r2zvOLKpFp4saRXxA3m1Zb8xg
- 15X363Ey00HQdvLepAsnRQSQTbfhH1ibwZTo6fWtfHULLDm5ey0EqRr7dkJlhpPjk8c5
- pRr2EYBiUFtZBLwi/XLt2XXdEynoYR17UIjlqCvsoCPLv32Uu+dB5l+6bilq3QDOyhsY
- oZLrcywC+GkN2nXK9/6Yok+QfoGi+ObyQXpByajLHfPOObXB5d4QmHkCsabu976meHdg
- fjYQ==
+ bh=fwqTsrwYuxSLoycE6W3m9RzN12xs8sOi1zKfzfqnYtc=;
+ b=r0oowukmZttODGZ+mJEUnpeqGxw13dVS/H+uE9C6rDlqhdHLSXq5v+ScvelZG3UpCj
+ msmd3/dGCPfmWfTWoqgRoFU4cYVaqyQBVRLRYSHM5mygOv7R8xzHTTDv+Azt0G6ROj/H
+ 8rEjNnzI33pIs3DLk0HQESQfEP/X+fR4ibMk69yBFe/qHSqo5Cg5LubfaQqc3cE3OjcY
+ R3NKX6mxEwXSYxXqoSM1SLDQhSQoh7m7ZlFhYNyOUGs52wvg37YYleAUsy0vPRWxoMzs
+ 7RfkF6DXJzETsqAbV0JbmnsZGTLubMvN42NhBbtSK5FW41m693aKEUa3VH6RXL56YFs7
+ iTeg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796250043; x=1796854843;
+ d=1e100.net; s=20260707; t=1796257709; x=1796862509;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
- :references:cc:to:from:subject:user-agent:mime-version:date
+ :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Kj4aIDDVVDZ1tjy/g7/bLH7aS3i055/mzxN1kfb33zA=;
- b=YBEmVnibxiGbVQwYYNs3x77ILV5bbApQxBHkVudg+W6HbNZJn0uRU5bw++rKg1woWk
- GPSVBVtqBgKnGtRFhfmu3KzFUb3q0W6c+3ea577/HZYYyVgCMgxWgI+/hLzZpscSb77W
- apRXzP9wz1OWEHedbicHTWQinIYhrfuKx4S5SRi1gnO9bOvb2cGEWJ9MohRsDPxMIKLC
- aTYuJpTe5/oC4AQyGERZ0gVbinLynb3P6RvYCudj22WYd91DNyRtKBNATqFCwGttseTr
- uJOGgahBiflmhEwo6TYwmapEBiosyuFbXnaB0okaDV1w5ifSfmXNNkkk57zJZzc20wTG
- +Tpw==
-X-Gm-Message-State: APuU4Z+o+jbaSYbnF9S5LcwimrARhylW5GSq5mgf7GPb5Bely2nX5dVL
- ED796JNyjVGvG5CVi5mrKzsIC0t77tm9OPAJjW34i5DItsS1zc+HTT4eO4w0J+/1ka0=
-X-Gm-Gg: AZFdTZe3a+6Sx45NgbsSjEXT0+MskNzUOuRXiLBRAXkeeMzBfEp3DBOIIFZYaREiXco
- R6CU8qgNdCO1ULEAQJi7fUll9S7rXmDegtKLV7tPOE8hc8UDG/BCY0tBPC2zHvRapXRWicGw881
- JDLb46ICnvu7exkhg5ibPDC1sPZKBb4XS8WBNzVVpsxh4VyUVA788muL1GYL1th5PL07nUOPcax
- eAP35HH84uuCKVjx+WyD0N2LpUF67I6gN/FndUf6OfqDDDO+Gcd4fVmLUJZfOrdnpY85PEWMIME
- TVLeCfUzwinEWffoEGQIQc3xIPXa0OHpHwHglNxYhrFN71mZWrm+jPzc3L+E7LnDjVDJOq7JMhL
- OxNGEjE6X6U43/X9WdK3PXKcCBBBaAHTg90ihksLLxubLMh87CjLka4cg4HZzsC5syMGN+h8MGV
- El5WZ9jqHW9ifrovFZDc580uwFt4DTMrfL4UorREIJqm9KKGpqed96R/4jHvZsWX/D1OsqO6etL
- KNRH7bb0AnFh9WyU5BB2AP6hdKr3RDcinBNPjXVcxKxLawR8cTHeKgvGkVO41PDoVK8DPm63VDq
- hf8cKVacTRBmhtqE+zMvROM5vEgHfBfGxCUgAENHKYN6d3hg4nyi1eyuHSrwAJAxYm6dwQ==
-X-Received: by 2002:a17:90b:2ecb:b0:3b0:accf:5c66 with SMTP id
- 98e67ed59e1d1-3b41c989fecmr37817771a91.49.1796250043109; 
- Wed, 02 Dec 2026 14:20:43 -0800 (PST)
+ bh=fwqTsrwYuxSLoycE6W3m9RzN12xs8sOi1zKfzfqnYtc=;
+ b=S7lYDN+uBLie+ABC0NzEMoAJDqZsQZ5WfKsoC6TczH1vu3V84FyBF/f/QRMgDfNRyH
+ aV5h/MgQU0ksE+wFeR6PRt99Uzgc6Vwx1N+g4Mbste+hRKj5xnmQnANNL6dzbgMW3YcB
+ GezkGFsTh3uHJQ/Wi2r1XRExG50RpghCoNxqpF3SO7WgVJuNm7FZqGj6SPqB4QHyYFWH
+ 8XBywNe1rncCOON2BEj8ytGoXpiei0RmE0hR3EA1L+IxxCw9NAifQ/6o1dylkFG0X+3N
+ 8CU+drslSpp4+sHx+b5L6bQF+25RX8Xfsnc9WPqwPeoIXm3uUkxW98/mVQ3OKjEkUFem
+ orhA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGccQb7fllAqA03lWqm0Hq/ncnnDKlhgVqbMS0Je7Y2nk4K44xYE7fvTEl6HJKI1XJlziZcKjSKCw==@nongnu.org
+X-Gm-Message-State: APuU4Z/Exr/j7JvHcf1Scp8HPUvFNSrU8aD6GKdDGHkkZsopeUMwSym6
+ 9ib4KgdP6GKhODJTXVhgk+sf1XSGXD3ARaeSvJiEpkIptH+bGnqDKIO6crXuG11vebs=
+X-Gm-Gg: AZFdTZcQ0dhxPqGo7tG3klcrQbX3g8p5ztu2y4wWRirr2TLYSYutQwCj9lNwkJhh5l2
+ cpuccm4g6cPh2c0JAU2xl2cF/5ynz86Hv1aLyaCp86kKy/fAWPcaDY/WCf/LCYTGHKDJhgkp8mn
+ pES1o7sfhjtAUiyVF4aGi/2ZZD+YyNWmZsBGFL2aLOvWHBQw5AONJdCZOa0Cfoj5aN0nfw+lKC3
+ wNFIX2aTJm7Tev3P6WhMqsHX7BPfLdZlQun41qFKdJqcx7rghhrFwLTbJnUq/1QcZ/kGmTg/ahw
+ KTdbWwTHPBIcNGcrICe0/uVwqxqCDBFKnLyn6IA61lBj/sO2NLx0Z2bSQfzFIQRuIjArhh8YiFm
+ AZtEZAibUGk4DUKxEEEterPdANVFqy7vjjjB4Lra/JaBJg+FOPXDcm1Fr5q2jgwKk3z+pDsHgdi
+ a2X63c0uz8Ap+ZSIjQW/sP+Iv30nrTXg35tEm08SupGjeeg2OBc4zNSUKaYJUAOPSyhtPj5sIyM
+ /OcmUpsXnn97MQoz2z94x+TQwun2mpiJj8oP7+P+93Y868Fr5X8ERfaVxOnsuNFAFDdDtjZ+frN
+ YzOA2B2KqtRQ8fKbbfibwgI2BBq7bNXCWQd5FWSFM3m3miVJoGY1hj/U6V9czIyRvVpsFJgVynE
+ 2lPHUxUdnpqKRoNc=
+X-Received: by 2002:aa7:88cb:0:b0:899:529e:dc9d with SMTP id
+ d2e1a72fcca58-8dcc9b7b553mr323101b3a.1.1796257708540; 
+ Wed, 02 Dec 2026 16:28:28 -0800 (PST)
 Received: from [192.168.0.4] (174-21-68-150.tukw.qwest.net. [174.21.68.150])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b5c7878249sm1060107a91.11.2026.12.02.14.20.42
+ d2e1a72fcca58-8c87285c14fsm22652966b3a.15.2026.12.02.16.28.27
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 02 Dec 2026 14:20:42 -0800 (PST)
-Message-ID: <470a8ac2-3b40-4d40-aa61-51734ba56b5a@linaro.org>
-Date: Wed, 2 Dec 2026 14:20:41 -0800
+ Wed, 02 Dec 2026 16:28:28 -0800 (PST)
+Message-ID: <80de6667-a072-4b98-9654-546c4d6b494f@linaro.org>
+Date: Wed, 2 Dec 2026 16:28:26 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] linux-user: retry ignored ELF load hints for PIE
- executables
+Subject: Re: [PATCH 03/24] accel/tcg: Widen TranslationBlock::flags to 64 bits
+To: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Anton Johansson <anjo@rev.ng>
+Cc: qemu-devel@nongnu.org, qemu-riscv@nongnu.org, qemu-s390x@nongnu.org,
+ qemu-arm@nongnu.org, qemu-ppc@nongnu.org,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Paolo Bonzini <pbonzini@redhat.com>
+References: <20261126233604.67722-1-philmd@oss.qualcomm.com>
+ <20261126233604.67722-4-philmd@oss.qualcomm.com>
+ <awlUl2by0PPZ2K7N@hive.localdomain>
+ <2f8ed23c-8994-4ce5-9bbb-4ffc333c98b5@oss.qualcomm.com>
 From: Richard Henderson <richard.henderson@linaro.org>
-To: Artemii Mashanov <ralerrdirsardx@gmail.com>, qemu-devel@nongnu.org
-Cc: qemu-arm@nongnu.org, laurent@vivier.eu, deller@gmx.de,
- pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
- alex.bennee@linaro.org
-References: <20261130225027.115785-1-ralerrdirsardx@gmail.com>
- <20261202135444.34994-1-ralerrdirsardx@gmail.com>
- <748789ed-bd3b-493c-bed0-fcc97c4e872c@linaro.org>
 Content-Language: en-US
-In-Reply-To: <748789ed-bd3b-493c-bed0-fcc97c4e872c@linaro.org>
+In-Reply-To: <2f8ed23c-8994-4ce5-9bbb-4ffc333c98b5@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::530;
- envelope-from=richard.henderson@linaro.org; helo=mail-pg1-x530.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42f;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pf1-x42f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -105,19 +110,80 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 14:18, Richard Henderson wrote:
-> On 12/2/26 05:54, Artemii Mashanov wrote:
->> On x86_64 hosts that cannot map the preferred AArch64 ET_DYN base,
+On 11/27/26 04:30, Philippe Mathieu-Daudé wrote:
+> On 27/11/26 12:03, Anton Johansson via qemu development wrote:
+>> On 27/11/26, Philippe Mathieu-Daudé wrote:
+>>> 32-bit host support was removed in v11.0.0 (with commit 372ec46b9f
+>>> "meson: Reject 32-bit hosts"), so there is no reason to keep the TB
+>>> flags 32-bit. The wider field fills the 4-byte hole between icount
+>>> and tc, leaving sizeof(TranslationBlock) unchanged. Widen
+>>> TCGTBCPUState::flags too.
+>>>
+>>> Feed the upper 32 bits into the TB hash, and adapt format string.
+>>>
+>>> Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+>>> ---
+>>>   accel/tcg/tb-hash.h              | 5 +++--
+>>>   include/accel/tcg/tb-cpu-state.h | 2 +-
+>>>   include/exec/translation-block.h | 2 +-
+>>>   accel/tcg/cpu-exec.c             | 2 +-
+>>>   4 files changed, 6 insertions(+), 5 deletions(-)
+>>>
+>>> diff --git a/accel/tcg/tb-hash.h b/accel/tcg/tb-hash.h
+>>> index f7b159f04cb6..819b594618aa 100644
+>>> --- a/accel/tcg/tb-hash.h
+>>> +++ b/accel/tcg/tb-hash.h
+>>> @@ -63,9 +63,10 @@ static inline unsigned int 
+>>> tb_jmp_cache_hash_func(vaddr pc)
+>>>   static inline
+>>>   uint32_t tb_hash_func(tb_page_addr_t phys_pc, vaddr pc,
+>>> -                      uint32_t flags, uint64_t flags2, uint32_t 
+>>> cf_mask)
+>>> +                      uint64_t flags, uint64_t flags2, uint32_t 
+>>> cf_mask)
+>>>   {
+>>> -    return qemu_xxhash8(phys_pc, pc, flags2, flags, cf_mask);
+>>> +    /* Fold the upper flag bits into the cf_mask slot. */
+>>> +    return qemu_xxhash8(phys_pc, pc, flags2, flags, cf_mask ^ (flags 
+>>> >> 32));
+>>>   }
+>>
+>>  From what I can tell, while cf_mask ^ (flags >> 32) does increase the
+>> probability for hash collisions it should still be extremely rare.
+>> Currently the only possibility for extra collision is with the riscv 
+>> ALTFMT,
+>> BIG_ENDIAN, SDEXT_STEP fields and CF_COUNT_MASK, from what I can tell.
+> 
+> Hmm qemu_xxhash8() takes 256 bits, but the lookup key needs 288.
+> 
+> IIUC your analysis, better to hash the upper 32-bit flags and xor them,
+> so they don't share slot with cflags, as:
+> 
+>     return qemu_xxhash8(phys_pc, pc, flags2, flags, cflags)
+>            ^ qemu_xxhash2(flags >> 32).
+> 
+> ?
+> 
+> Cost is of one extra xxhash32 on a tb_jmp_cache miss.
+> 
+> I'll rename the misleading 'cf_mask' argument upon respin, we pass
+> the full cflags since bf253ac606de ("accel/tcg: drop the use of
+> CF_HASH_MASK and rename params").
 
-Finally, please quit sending new patches as replies to old patches.
-This breaks tooling that uses lore.kernel.org.
+I think this is ok for now.
+
+We might want to examine other hashing methods for these 36 bytes.  E.g. 
+host aes acceleration insns, with or without a zero key.  C.f.
+
+https://github.com/golang/gofrontend/blob/master/libgo/runtime/aeshash.c
 
 
 r~

@@ -1,95 +1,89 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B71B606A32C
-	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 11:37:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5962606A33D
+	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 11:38:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Yr3sx4s4
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=a3tWhleJ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZ586-0003BA-BP; Thu, 03 Dec 2026 06:37:38 -0500
+	id 1xZ4kj-0007gX-8s; Thu, 03 Dec 2026 06:13:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <manos.pitsidianakis@linaro.org>)
- id 1xZ580-0003AX-WA
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:37:36 -0500
-Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xZ4jS-0003yJ-Hp
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:12:12 -0500
+Received: from mail-wm1-x32e.google.com ([2a00:1450:4864:20::32e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <manos.pitsidianakis@linaro.org>)
- id 1xZ57z-00067u-DT
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:37:32 -0500
-Received: by mail-wm1-x32c.google.com with SMTP id
- 5b1f17b1804b1-4b79502c27aso143960025e9.1
- for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 03:37:30 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xZ4jF-0000Qh-6X
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:12:07 -0500
+Received: by mail-wm1-x32e.google.com with SMTP id
+ 5b1f17b1804b1-4bba5e17728so74442445e9.2
+ for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 03:11:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796297849; x=1796902649; darn=nongnu.org;
- h=content-type:content-transfer-encoding:mime-version:message-id
- :in-reply-to:references:user-agent:subject:cc:to:from:date:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=rwE4G3G/9JXV8NZSyhn9B3Nos8aoN4GeLn7dH4w2GNE=;
- b=Yr3sx4s4nfpMdlCnFSKdm9azS3pTi6TlP02X8IsR0EYf+Eggz5HG1KeTeToe3cudVF
- Oqt4utdOHhs3fUfV0FweAPVjdaGTOiPY6iEtzX0cK8rRCQuFrgpqanV7qBkTUr30pMn7
- Yk0OgVy5mu5W9ORcF966RbFWxXExc33vSevCY/S/7ueyoXPnALUrtMx9Oua/lIUZqkoO
- X71+fkFZ0nFJMeWpCVp8A5Lb++lJEOPs7xG0bM/goYJzv2Ao4DxbtDRFfdcSnI1sQZtm
- Oo5KZujtupi/r5OMQiU5q08RkcIMTVChP3Vpe+XUUUDxJjimglYNzZ47sN8wevT7Kbmm
- 1KCg==
+ d=linaro.org; s=google; t=1796296315; x=1796901115; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=1O/pCGb2VXyt1fOOXu/lZBJYZTz6eFNLVOj0n8WBnUQ=;
+ b=a3tWhleJOVMEr71ggsr22TL7Wi+UrLuW7GnNWjY4DLokf68+DhB7OtTmi+nnpP+ryw
+ JrtWE45yZzIOdZeBhtlXYYEM3YwDCK9SoVgiu0DY5KgDlksIStQdU6mwusrqXVz5o9H6
+ rtVfqpOd9sHIVi8rR2jMlxFltt+V/tmyEcCysUTEIPaA9eKpAFTrcmU22L9xbW/WizqC
+ 8yvrKPtD22QGdz7qTyNNe44G+twnw/tkMBCnltlij+G1CvYteZYQ50w24CN8hEDiMglB
+ WU9C3IKVHpQxvad4oLC07PIbs9+mvCQ8MyXiT7SdkiMaQ55vFoVv6/0XnbuRDt+8nP7l
+ 6R4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796297849; x=1796902649;
- h=content-type:content-transfer-encoding:mime-version:message-id
- :in-reply-to:references:user-agent:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=rwE4G3G/9JXV8NZSyhn9B3Nos8aoN4GeLn7dH4w2GNE=;
- b=vGA7i6nBw6R1xTyr+p05GH0KYQBCpns8N6+Mhh+OzaplzzRpEY1rcjbe3uSQOdAiL+
- yXo0qCSN88q2T9RctUTnZuRUVV00EesjDMF6dWDQcSl7XA9aIXo3t3n0bULzMOSJV9ey
- zsPfW7TfJjCpiZ12Ry1JN23BtXh4j/jugCfn2hwFwQYWgtACayabKuZv+7n3hAGIsk9q
- AljliZeaYwsbENGQpcuqVCjv/x8xt2swQmRh6LJLdKEesFctrPgrLC9JTd/oUrgJi2+y
- 8hJahqGVEKC0gINZQlCuXg/qwhVam2o3Unl8kk3HvTE4h9LvvOpf0nhNAtVfPHcbcXdm
- IroA==
-X-Forwarded-Encrypted: i=1;
- AL+hErEGE7yr6s4V5x+w8m0TPzJYWac7zlL2jFN9TcLzcgimbS3g8ATsGmKgMCz5xQmXQZ9Eb8DHwjGeRw==@nongnu.org
-X-Gm-Message-State: APuU4Z8S05swirHs3Vcc6NVNVSSULxif9fM/3v+1OCxhhffXTYJi+aBk
- fiKLuM7IF05O9sVZnhbq6D6JAtUO7KP5m9E+E+R5bCwG8AbTTmBnH3duyxkz+hkzh1c=
-X-Gm-Gg: AZFdTZe5T/wSRdUruwn9QuvN3kJOPiLB18f5ZgnfUO0nnavsLZtpAvVfXMax/bQfrq4
- i21F82WVhbQytxOTIWwbxqQRxoB+hC6H5B3ov8k38JfZClw8uhD6w/u7kYHg3wRChaoyRZckGFR
- xJudq1zfgTroMpTe7/ID6qPsJqcd8iO+Yk7qA/Ob8WfYBc4xchBC2GRbuPDbQ/g7ZZ9D7LsNz8R
- eUusGU9YT+Ey0fhMrw9gGeN+l6lLhvTCWsLutpZ0Cm665rWis/mxf4IWHlyS8elVewhI1h6x5Pz
- HzSoVkGZGPzGL0eV+auJw3vxyd27XG6gyIfGaQsNWM8LTtC11RMFv/uiUZLV+23cQSoILr5h8hM
- KsRS7qPvgcKCUAj4QXiaWQTzvEPSTqZGQQBQoI7hoZjQx9R2Eowhsa0vbDg36nDZ/oSMdm6gdff
- iycHu01TLq0HoAMWvtqQWlzAYLMO5lKAZLZd7UAvVfitkJyq8fjdbrfVuzdsJlGvGdiphgyErBp
- hMBCj4ebM3ZxB+FlMG3ZFYVDtfMLBtZiiZkTJjinMgAiOXNmM6h5nvh7j+LLRosLDCSQlz95I+B
- 4MoT6qChYj8CwN/LH0YmDSd8H1EPBGR7hndmKlrbJqFMWG65Ark1FA4exNG+4UMUU4iQpcWQ7OG
- QycG9UKg21xrUyajirLzwgy9WCj+0na2QKjYRGrhE1xaZwrNBGt/fYe0/505g9NicxmVHaeF46d
- 8RuUZhGJIZgI3oxw7ygs/P39XQHxe8VXjwTc8TRxHxbN/nOoXRFAkwPMsXZeVKl72048ZgLStEc
- e7oTc7jOtFWiTC7Uw==
-X-Received: by 2002:a05:600c:3ba4:b0:4ba:493b:3401 with SMTP id
- 5b1f17b1804b1-4bb8880abafmr1024459815e9.9.1796297849344; 
- Thu, 03 Dec 2026 03:37:29 -0800 (PST)
-Received: from meli-email.org (athedsl-4431069.home.otenet.gr.
- [79.129.140.205]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbe0032c82sm74794265e9.1.2026.12.03.03.37.29
- (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Thu, 03 Dec 2026 03:37:29 -0800 (PST)
-Date: Thu, 03 Dec 2026 13:34:04 +0200
-From: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-To: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
- qemu-devel@nongnu.org
-Cc: Philippe Mathieu-Daud=?UTF-8?B?w6k=?= <philmd@oss.qualcomm.com>,
+ d=1e100.net; s=20260707; t=1796296315; x=1796901115;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=1O/pCGb2VXyt1fOOXu/lZBJYZTz6eFNLVOj0n8WBnUQ=;
+ b=upyfvtlHuKi3LOsbgyECth8vAW45bC2Po05N1/qBaUz+A4asj3ITJJHTJ7ygTwonfk
+ f36U3fWVewhg8bhwCkq/t8HjIvlaRAtzsaVmbaEu2PpVduen7DrWbmvigYBfLGwbp34j
+ 60DA+GzOxt849pMVs7Y6/QZrXdOIacd0ma0rwe4fg7Fd0jBM4qH24N4b4JuS5HDHMhV2
+ evzfBck65bY5rVGEv0lDV8cjNObQ8gwSmkQz/3I1He0JROv8t4ZAcAft/AAiaKGCN2pS
+ rQ0ZxQyo6MlEur8vJhZ0CgJlv5WEkn/OwdA4K/8EG/J1Tc2zHZ6yVWus3ZRBpLw7g/y5
+ /ZBQ==
+X-Gm-Message-State: APuU4Z85TeRLfM7nrVOEGkZJi1QUm8TbP0xqKAEtX/gOwLhjNv+bN5C6
+ G61tt4ff2PipCS+6M76TydcPyphJy1nafOSXf1kj7yePegAKdjoywIIk0raaYBvWSxrKjVu7i3g
+ Bdvrx
+X-Gm-Gg: AZFdTZfi806ZJJoC2LwkcNHfced7vE+HteIAwyQy5Oh7vUfi/zZc7cb4N5iZq1Ww2rT
+ 3lqryOLVWNccwFwW3L6PN3dA1qJ0+ly/cyqqhtW4s8CP0uAvS8X02ya9gi7h58oWDfaol7mrKmO
+ /aqlspvtSOYCBEHv//SaNLQO0JdjasQPtu8aLZQTWwKvazWjavrKYcdY6phWUDeODHDowdBKB2r
+ qNPDqktqZ67xTLBCumo8TqyuoL7kxgw+uaS8TANhl0eLP+JkL73BEODRqkopecy0kTDYRe5b4aK
+ xqLxccf9G+0+XvmJW8VKw+r7S0EU1iWc+Imk5EEGpqKN/DCqMThrRfO2BzgY7hLAP0bkdvLWs4x
+ RPJ0ys8fubm6Z7JtPQ+XiNoHTg7qmDjeEo75dih77HEL3GlTyUIo1UQPLwXEjYbrdZm+GGjaniU
+ aLimX7slHBPZAFnJTXLzqA0tc/v9w8WCJ8xlYU8tvjVEMCQ5YPAhNqqaW8iLDURHY+sDLaZenO1
+ 6ImbOj0g1jx2bMRUgKM5EtShryGp2YGtWu7ND/aHw4o5afppTwguepSdLteXdiPLqiwZMvGn2JK
+ cHgeVLUqRb1SPdGGmMlk2wz6AVZ5bkrL93UqqIkVnLdJMU2Tk4YlBKf9/6gVmfvqTTmD7yDhEbs
+ WTZzVzxpK7ch85IQy/ftzJJvO/LQ2RViG8v8=
+X-Received: by 2002:a05:600c:4e0d:b0:4ab:e27d:e241 with SMTP id
+ 5b1f17b1804b1-4bb88922c6amr780874575e9.15.1796296315524; 
+ Thu, 03 Dec 2026 03:11:55 -0800 (PST)
+Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ab69bf630esm85714755f8f.16.2026.12.03.03.11.54
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 03 Dec 2026 03:11:54 -0800 (PST)
+From: Peter Maydell <peter.maydell@linaro.org>
+To: qemu-arm@nongnu.org,
+	qemu-devel@nongnu.org
+Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Subject: Re: [PATCH v2 03/77] hw/intc/arm_gicv5: Fix various errors in
- register definitions
-User-Agent: meli/0.9.0
+Subject: [PATCH v2 35/77] target/arm: GICv5 cpuif: Handle PPI injection in
+ vPPI pending reads
+Date: Thu,  3 Dec 2026 11:10:36 +0000
+Message-ID: <20261203111118.1380524-36-peter.maydell@linaro.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261203111118.1380524-1-peter.maydell@linaro.org>
 References: <20261203111118.1380524-1-peter.maydell@linaro.org>
- <20261203111118.1380524-4-peter.maydell@linaro.org>
-In-Reply-To: <20261203111118.1380524-4-peter.maydell@linaro.org>
-Message-ID: <tpgwag.quwmu0caabac@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="utf-8"; format=flowed
-Received-SPF: pass client-ip=2a00:1450:4864:20::32c;
- envelope-from=manos.pitsidianakis@linaro.org; helo=mail-wm1-x32c.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::32e;
+ envelope-from=peter.maydell@linaro.org; helo=mail-wm1-x32e.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -108,74 +102,166 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 03 Dec 2026 13:10, Peter Maydell <peter.maydell@linaro.org> wrote:
->The register definitions for the GIC IRS have some mistakes.  Luckily
->these are all in definitions for registers we don't currently
->implement, so the errors are currently harmless.  Correct them now,
->before we try to make use of them.
+The GICv5 cpuif allows the hypervisor to configure PPIs to be
+directly injected into a VM.  Setting the appropriate bit in
+ICH_PPI_DVIR<n>_EL2 causes that physical PPI to appear as a virtual
+PPI in the virtual interrupt domain.
 
-Reviewed-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
+Directly injected PPIs mostly behave like true virtual PPIs; the
+exception is that their pending state tracks the pending state of the
+underlying physical PPI, and guest operations that read or update the
+pending state work on the physical PPI's pending state.  (Hypervisor
+operations via ICH_PPI_PENDR<n>_EL2 are not changed, and don't work
+with the physical PPI pending state.)
 
->
->Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
->---
-> hw/intc/arm_gicv5.c | 14 +++++++-------
-> 1 file changed, 7 insertions(+), 7 deletions(-)
->
->diff --git a/hw/intc/arm_gicv5.c b/hw/intc/arm_gicv5.c
->index 28ef3e71e3f..bbe141da1a3 100644
->--- a/hw/intc/arm_gicv5.c
->+++ b/hw/intc/arm_gicv5.c
->@@ -198,7 +198,7 @@ REG64(IRS_VPE_DBR, 0x248)
->     FIELD(IRS_VPE_DBR, REQ_DB, 62, 1)
->     FIELD(IRS_VPE_DBR, DBV, 63, 1)
-> 
->-REG32(IRS_VPE_HPPIR, 0x250)
->+REG64(IRS_VPE_HPPIR, 0x250)
->     FIELD(IRS_VPE_HPPIR, ID, 0, 24)
->     FIELD(IRS_VPE_HPPIR, TYPE, 29, 3)
->     FIELD(IRS_VPE_HPPIR, HPPIV, 32, 1)
->@@ -260,7 +260,7 @@ REG32(IRS_MEC_IDR, 0x340)
->     FIELD(IRS_MEC_IDR, MECIDSIZE, 0, 4)
-> 
-> REG32(IRS_MEC_MECID_R, 0x344)
->-    FIELD(IRS_MEC_MICID_R, MECID, 0, 16)
->+    FIELD(IRS_MEC_MECID_R, MECID, 0, 16)
-> 
-> REG32(IRS_MPAM_IDR, 0x380)
->     FIELD(IRS_MPAM_IDR, PARTID_MAX, 0, 16)
->@@ -268,10 +268,10 @@ REG32(IRS_MPAM_IDR, 0x380)
->     FIELD(IRS_MPAM_IDR, HAS_MPAM_SP, 24, 1)
-> 
-> REG32(IRS_MPAM_PARTID_R, 0x384)
->-    FIELD(IRS_MPAM_IDR, PARTID, 0, 16)
->-    FIELD(IRS_MPAM_IDR, PMG, 16, 8)
->-    FIELD(IRS_MPAM_IDR, MPAM_SP, 24, 2)
->-    FIELD(IRS_MPAM_IDR, IDLE, 31, 1)
->+    FIELD(IRS_MPAM_PARTID, PARTID, 0, 16)
->+    FIELD(IRS_MPAM_PARTID, PMG, 16, 8)
->+    FIELD(IRS_MPAM_PARTID, MPAM_SP, 24, 2)
->+    FIELD(IRS_MPAM_PARTID, IDLE, 31, 1)
-> 
-> REG64(IRS_SWERR_STATUSR, 0x3c0)
->     FIELD(IRS_SWERR_STATUSR, V, 0, 1)
->@@ -288,7 +288,7 @@ REG64(IRS_SWERR_SYNDROMER0, 0x3c8)
->     FIELD(IRS_SWERR_SYNDROMER0, VIRTUAL, 63, 1)
-> 
-> REG64(IRS_SWERR_SYNDROMER1, 0x3d0)
->-    FIELD(IRS_SWERR_SYNDROMER2, ADDR, 3, 53)
->+    FIELD(IRS_SWERR_SYNDROMER1, ADDR, 3, 53)
-> 
-> REG32(IRS_IDREGS, 0xffd0)
-> REG32(IRS_DEVARCH, 0xffbc)
->-- 
->2.43.0
->
+The complication here is that when nested virtualization is active
+the EL1 timer PPIs must be redirected so that they appear with
+different virtual PPI IDs from their physical PPI IDs.  All other
+injection is a simple 1:1 mapping with a physical PPI always
+injecting to the virtual PPI with the same ID.
+
+In this commit we update the places which read the pending state
+of virtual PPIs to honour the DVI bits and report the pending
+state of the underlying direct-injected PPI.
+
+Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+---
+ target/arm/tcg/gicv5-cpuif.c | 99 +++++++++++++++++++++++++++++++++++-
+ 1 file changed, 97 insertions(+), 2 deletions(-)
+
+diff --git a/target/arm/tcg/gicv5-cpuif.c b/target/arm/tcg/gicv5-cpuif.c
+index 6fd3efc2880..73476dc40bf 100644
+--- a/target/arm/tcg/gicv5-cpuif.c
++++ b/target/arm/tcg/gicv5-cpuif.c
+@@ -192,6 +192,101 @@ static GICv5Domain gicv5_domain_for_insn(CPUARMState *env,
+     return gicv5_current_phys_domain(env);
+ }
+ 
++static uint64_t gic_virt_dvi_mask(CPUARMState *env, int reg)
++{
++    /*
++     * Return the mask of bits of virtual PPIs which are being direct
++     * injected. 'reg' is which of the two ICH_PPI_DVIR<n>_EL2 regs we
++     * are dealing with.
++     *
++     * The complexity here comes from the requirement when doing
++     * nested virtualization to redirect injected EL1 timer PPIs so
++     * that they appear with the PPI numbers that the inner hypervisor
++     * expects (see R_GYGNW).
++     *
++     * Note that the ICH_PPI_DVIRn bits correspond to physical PPIs;
++     * the ICH_PPI_HVIRn bits correspond to virtual PPIs.
++     */
++    uint64_t dvi_mask = env->gicv5_cpuif.ich_ppi_dvi[reg];
++
++    if (reg == 0 &&
++        (arm_hcr_el2_eff(env) & (HCR_NV | HCR_NV1)) == HCR_NV) {
++        if (arm_is_secure_below_el3(env)) {
++            /*
++             * If we are injecting phys PPI 30, it appears as virtual
++             * PPI 20; phys PPI 27 appears as virtual PPI 19.  Note
++             * that if we are not injecting the phys PPI 30/27 then
++             * the guest is allowed to configure phys PPI 20 to
++             * direct-inject to virt PPI 20 if it likes.
++             */
++            if (extract64(dvi_mask, 30, 1)) {
++                dvi_mask |= 1 << 20;
++            }
++            if (extract64(dvi_mask, 27, 1)) {
++                dvi_mask |= 1 << 19;
++            }
++        } else {
++            /* phys PPI 30 -> vPPI 26; phys PPI 27 -> vPPI 28 */
++            if (extract64(dvi_mask, 30, 1)) {
++                dvi_mask |= 1 << 26;
++            }
++            if (extract64(dvi_mask, 27, 1)) {
++                dvi_mask |= 1 << 28;
++            }
++        }
++        /* We aren't direct injecting to virtual PPIs 30 or 27 */
++        dvi_mask &= ~((1 << 30) | (1 << 27));
++    }
++
++    /*
++     * Now we've converted dvi_mask to virtual PPIs, fold in
++     * ICH_PPI_HVIR<n>_EL2: if the vPPI is hidden it can't be
++     * direct-injected to.
++     */
++    dvi_mask &= ~env->gicv5_cpuif.ich_ppi_hvi[reg];
++    return dvi_mask;
++}
++
++static uint64_t gic_virt_ppi_pending(CPUARMState *env, int reg)
++{
++    /*
++     * Return the pending state of the virtual PPIs; this is the
++     * combination of the ICH_PPI_PENDR<n>_EL2 state and the pending
++     * state of the physical PPIs which are being direct-injected.
++     */
++    uint64_t dvi_pend = env->gicv5_cpuif.ppi_pend[reg];
++    uint64_t ppi_dvi = env->gicv5_cpuif.ich_ppi_dvi[reg];
++    uint64_t dvi_mask = gic_virt_dvi_mask(env, reg);
++
++    if (reg == 0 &&
++        (arm_hcr_el2_eff(env) & (HCR_NV | HCR_NV1)) == HCR_NV) {
++        if (arm_is_secure_below_el3(env)) {
++            /* 30 -> 20 and 27 -> 19 */
++            if (extract64(ppi_dvi, 30, 1)) {
++                dvi_pend = deposit64(dvi_pend, 20, 1,
++                                     extract64(dvi_pend, 30, 1));
++            }
++            if (extract64(ppi_dvi, 27, 1)) {
++                dvi_pend = deposit64(dvi_pend, 19, 1,
++                                     extract64(dvi_pend, 27, 1));
++            }
++        } else {
++            /* 30 -> 26 and 27 -> 28 */
++            if (extract64(ppi_dvi, 30, 1)) {
++                dvi_pend = deposit64(dvi_pend, 26, 1,
++                                     extract64(dvi_pend, 30, 1));
++            }
++            if (extract64(ppi_dvi, 27, 1)) {
++                dvi_pend = deposit64(dvi_pend, 28, 1,
++                                     extract64(dvi_pend, 27, 1));
++            }
++        }
++        dvi_pend &= ~((1 << 30) | (1 << 27));
++    }
++    dvi_pend &= dvi_mask;
++    return (env->gicv5_cpuif.ich_ppi_pend[reg] & ~dvi_mask) | dvi_pend;
++}
++
+ static uint64_t gic_running_prio(CPUARMState *env, GICv5Domain domain)
+ {
+     /*
+@@ -461,7 +556,7 @@ static void gic_recalc_virt_ppi_hppi(CPUARMState *env)
+ 
+     for (int i = 0; i < ARRAY_SIZE(env->gicv5_cpuif.ich_ppi_active); i++) {
+         uint64_t en_pend_nact = env->gicv5_cpuif.ich_ppi_enable[i] &
+-            env->gicv5_cpuif.ich_ppi_pend[i] &
++            gic_virt_ppi_pending(env, i) &
+             ~env->gicv5_cpuif.ich_ppi_active[i];
+ 
+         while (en_pend_nact) {
+@@ -716,7 +811,7 @@ static void gic_ppi_sactive_write(CPUARMState *env, const ARMCPRegInfo *ri,
+ static uint64_t gic_ppi_pend_read(CPUARMState *env, const ARMCPRegInfo *ri)
+ {
+     if (gicv5_icv_access(env)) {
+-        uint64_t value = env->gicv5_cpuif.ich_ppi_pend[ri->opc2 & 1];
++        uint64_t value = gic_virt_ppi_pending(env, ri->opc2 & 1);
+ 
+         value &= ~env->gicv5_cpuif.ich_ppi_hvi[ri->opc2 & 1];
+         return value;
+-- 
+2.43.0
+
 

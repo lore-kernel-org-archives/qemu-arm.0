@@ -1,82 +1,92 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06E73606A322
-	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 14:19:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F26606A322
+	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 14:19:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XlGupweJ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JE9j7f+K
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZ7e4-0002yy-N3; Thu, 03 Dec 2026 09:18:48 -0500
+	id 1xZ7e7-00031u-DZ; Thu, 03 Dec 2026 09:18:52 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xZ4iY-0003UG-21
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:11:18 -0500
-Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
+ (Exim 4.90_1) (envelope-from <dherechaitanya@gmail.com>)
+ id 1xYyFD-0003Oy-Oh
+ for qemu-arm@nongnu.org; Wed, 02 Dec 2026 23:16:33 -0500
+Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xZ4iU-0006Pk-Ll
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:11:12 -0500
-Received: by mail-dy1-x132f.google.com with SMTP id
- 5a478bee46e88-386d1859e1cso752313eec.0
- for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 03:11:10 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <dherechaitanya@gmail.com>)
+ id 1xYyFB-0003Af-SP
+ for qemu-arm@nongnu.org; Wed, 02 Dec 2026 23:16:31 -0500
+Received: by mail-pl1-x629.google.com with SMTP id
+ d9443c01a7336-2f04fab527eso104339045ad.0
+ for <qemu-arm@nongnu.org>; Wed, 02 Dec 2026 20:16:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796296269; x=1796901069; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=XAN8yQbquiV8nTz/7VRXx1rplfMquE0sQq2NhV2OlQQ=;
- b=XlGupweJcJTNG+gfGH9oBdchij9LdIbR3TlgxafYV3AARnGn0pEGC9ydBtOY8i8JOn
- 0EFLwEsTQiiATxbDUGTYZHNvUZgr2dAY9FqhqMx/efjbEerIAMKjX9UwvwopLBgoHJKZ
- /i4y3ipX0dIvoRCyM8/Ap5n1WdiskzUs6RuXrf+kB6lKWVtcuEcfI6TNz4BEQtOv5poB
- 1T+xs2MxOsZUWRO0i3O3JoXch2I0nqetM1F9l5FGbOhrcBcil4cKAeQi2aqbJ1uwmMOu
- +HCZFCYXicLQIa17mkNsp+/7DbrK2NyYATBOKD9SzvSpXUI+ekoUwDkAeugfOjB1pD7b
- vlnw==
+ d=gmail.com; s=20260707; t=1796271388; x=1796876188; darn=nongnu.org;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=yKZj0mt95IVUKrRGG27l0B0jIL2i9WBOgEKuDjSkGGQ=;
+ b=JE9j7f+Kpt+5/rqY4PWZxiZdnsQpIG/GOLJVWqXqxXS6cH6PQvbbTxAX3AdMQZv1D4
+ 5/4nDYxn/Oie5RAch1FzlPX1VQHxhZvxXELr/JbojHvQPNE50hHaBbenMOl10WZLxRAT
+ v/apdakut0WxCn2s8kCU655Fwzt53tWQ/ToqKZlBkMk6P2rFkljjUZiuNkeOAWK5mH6N
+ JkqGi29yRORUDCi2bdoKgYGpnfpsjiNSFx6XOBWFT7GRctFD8wZwP171DArJ0uLi5sKd
+ U6ypL93tQF9jTsuZdw8moQePWuce91/NSZpsKXngq37o6pER0In5f3mT2H4eYnGxJmOT
+ RXvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796296269; x=1796901069;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=XAN8yQbquiV8nTz/7VRXx1rplfMquE0sQq2NhV2OlQQ=;
- b=X4k1z3IZnz6MADggcoziw+8+WNl8TwXcBNC7Vlk9uLCaul/1vv1hy1mLGAWcp3X0IC
- 8rWLr8rmIFjISx8Eckdj8I4A1dyDe7j0okG2y4KamA0bc1QKyU0DCgiLuiiG9D27KonS
- vtNKezcKGYPJdrnhjD+CBsK2N6vNHtzL3E9yiShjp5NPSDGKRLeUmk8Bq79+Ouu9JR7n
- QwPODl9KOg4CYsDPcIycg9WyfvEL6QTGS9b0aihWy9057zl7G3kfAHtdQllZqhUTYofa
- QXYJ9DflND/lchDS2Lr9hI5IHLvQVqiFDTCSXgZAmsbsAPAS5HgfbkqziTNKeIvXqf1p
- qFYQ==
-X-Gm-Message-State: APuU4Z86YRNvMO5WJbrGTBJDkC2Vam0SzzjQ8T5w6aANYlupC5At0zqR
- Pqfosh5HPhr0YbBPOPM0DZAm9rsau0dods4IGvysL523fDPOPWu466x/
-X-Gm-Gg: AZFdTZdUQ8PLB4s+yyjWcy/0zvm2xz9rVR18eb6cmnBt47YUw7hVuFplCChkZRVenj8
- PBzJqDSiMuKMllAnUzA9RB2uDvpCuPyASW8viH1uwXLIP1WgHIz2o9i+lxZYAy0gaFtTRFkymNm
- bB4tq/4iq4CsvwnSUxL4t17fiq0xoha1wzYw389gLE7R4kTZIyBlpNhWWDUmzXZyaJNiz9/OYJQ
- AZGyXaGXBaKA4z3sYIU0iKUEPqgSzHnQb4qtZV5RIETh0JVBYMi1Jr8UqYmMfZUS1cSppk1JTaW
- hdC1OrDUOwYlZeU1vWYfEyqlcG5kJmhF7j/4eBKFdxB2ePYdqj1M/T9wpCpmkg6oxgFKRQPZjK/
- C4cejaT7D1p+RgNGBMJxHOQF/KdKo1O0DRXO8cCBjV5b3SNXEshPlPoOmwBctg99QiPHE95CNag
- HlAw03R7KWzcppXiXkNMjKHqzPUEbeCAzU9pRJWsBHc0xAb9pHob0UNDaVGlAkVJ2PPrW6Q1lgY
- ZsaEMUMjcH4WQl3fb9uHgHTuL2EFwkBjqmE8RRlBRl1q6nw8cuikLVDuq8ZftqFc/5Rk8JKXnEs
- hMWTcffDGZ6CcuVYTPg47PHpdF7VsvK21edGSfQg9dQ9ZEtUuHM7WbslMQ==
-X-Received: by 2002:a05:693c:62c4:b0:385:5ea7:73f with SMTP id
- 5a478bee46e88-38742be1856mr1534678eec.7.1796296269004; 
- Thu, 03 Dec 2026 03:11:09 -0800 (PST)
-Received: from canxin-Standard-PC-i440FX-PIIX-1996.lan ([45.59.186.47])
+ d=1e100.net; s=20260707; t=1796271388; x=1796876188;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=yKZj0mt95IVUKrRGG27l0B0jIL2i9WBOgEKuDjSkGGQ=;
+ b=OsV7knTaCTfYR13I3N5XXUqBNqrV7ypN4vH71KK062AFqXrHZ/H3HQ4JusLqe1E1hk
+ B9LzOBkbo6TRx3Ruq7AXnHYhG+v7aVAicDG8WRReF0+FSadxbia3sYf5bmItQskAJ7EX
+ gRsiRbpZKBmgJ1KP8S96e5bzD0tmoK3tXnWacAc6yYR2pwz5EUj8Z8x3Kub9cxagiO1E
+ xcLzh6yB8TvowzgKxvX11jxmecahWQUauNIz3E7q67G1bAB9RYb3hIfG6Cz3kTpE4j+0
+ K1X0v9Oo+aRN0z9Ac6XDbKLFxn70Wzkwj/5BClmpN0ZCeZ2kCAJblBFgRTeQ4TZ5RpOI
+ Cnww==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEtGlAjEVr+uO6vd9v//1Olbm2fEOp6AqyEFgm269qFeCkZy826vcxKXsbDU1AiS/19b6T3zpWRFw==@nongnu.org
+X-Gm-Message-State: APuU4Z8580cmjG9QF5NfinYJEZgJvLLnjuqqZgRP76Cc1gdiX7MJR32o
+ 6xIw2aifKiPgiehYHaX2cesL3quytt7eoR1+hyoQtrsZHyllFtAdFRyz
+X-Gm-Gg: AZFdTZee0Ydgsq3upWyBks0C2YSd+0e8UiJbvbCz6AspBYVKxnK/fS82llxcHCJuGAH
+ 0Qye8uSvD5XNB5aj9hIaGHK7c2Lpmlz4yviPkA464wZIrGHXwJSPmIXyx3icQxjiRcJc1Q9hMsF
+ T1UGWnf/Qxo5VAj2Oeo/r5nGMjhnFQWv8hKUGWoweJD22UkHz+6U8UtCS4uxsw41/BEC0cuJBJ4
+ qF2Hkv5GV+fZkzQy2x4UflH6vXZiLi/zUo0a6G7CtQJ2q34uXZ7TIuY/gfeQKuOeaEFycY/hW4L
+ 7vYUmzZAOddmlAaz0ePlRfbbwRPN1Bmw3X2olwqAQ8oitnJTurQuShbJxFaIOljOp6RoYaGBsV1
+ hJcm2SpVs8IV1CBqI7OIJM3izfMTvYeLKvl5xgniQ11ow6sibsLXT5kEHrtcnSzTIghpd47vaEq
+ KKm/xdCs7EGXtFGZ2/L4+ammSTTKoKFZE5xotfc/6/IHx4NWk0r0TfatO2jp2pvOMvkseRE11ul
+ DVg9bVLIhfnKgIrVzDvil4W1YtHrnHGbZSSuRqoJ0bKU7Oj6WHOz0oLXP3edLMPPd0CsyOhs+lI
+ cdlAfMEnhzL2SXXrBgOLn1GWysQMQ2WDBnuLUyDrAwGMEQJaO/KnJ6WuOkR3ZPHkyhMp
+X-Received: by 2002:a17:902:e788:b0:2f0:6a92:721d with SMTP id
+ d9443c01a7336-2f06a9273d7mr396474585ad.36.1796271388337; 
+ Wed, 02 Dec 2026 20:16:28 -0800 (PST)
+Received: from [127.0.1.1] ([2402:e280:3e29:628:70c7:ab63:5fe6:92a3])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-385646633d0sm219321424eec.3.2026.12.03.03.11.07
+ d9443c01a7336-2f0bc695f31sm155102095ad.49.2026.12.02.20.16.25
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 03:11:08 -0800 (PST)
-From: Xudong Zhang <boxzxd@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: qemu-arm@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
- Xudong Zhang <boxzxd@gmail.com>
-Subject: [PATCH] hw/intc/arm_gicv3: enforce Non-secure WI on GICD_INMIR and
- GICR_INMIR0
-Date: Thu,  3 Dec 2026 19:11:04 +0800
-Message-ID: <20261203111104.3402089-1-boxzxd@gmail.com>
-X-Mailer: git-send-email 2.43.0
+ Wed, 02 Dec 2026 20:16:27 -0800 (PST)
+From: Chaitanya Dhere <dherechaitanya@gmail.com>
+Date: Thu, 03 Dec 2026 09:46:23 +0530
+Subject: [PATCH] hw/misc/i2c-echo: Fix quick smbus transfer
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::132f;
- envelope-from=boxzxd@gmail.com; helo=mail-dy1-x132f.google.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-fix-i2c-echo-bug-v1-1-32dde8137769@gmail.com>
+X-B4-Tracking: v=1; b=H4sIABbtEGsC/yWMzQpAUBBGX0WzNsXN/6vIwh2DsUD3IiXvbrD56
+ tR3zgWenbCHKrjA8SFellkhDgOgsZ0HRumUwUQmi3WwlxPFEDKNC9p9wKTMbZS2hbHEoNrqWD9
+ fsm5+9rudmLa3A/f9AKd46fd0AAAA
+X-Change-ID: 20261202-fix-i2c-echo-bug-497b05a82bce
+To: qemu-devel@nongnu.org
+Cc: =?utf-8?q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>, 
+ Peter Maydell <peter.maydell@linaro.org>, 
+ Jamin Lin <jamin_lin@aspeedtech.com>, Kane Chen <kane_chen@aspeedtech.com>, 
+ qemu-arm@nongnu.org, Chaitanya Dhere <dherechaitanya@gmail.com>
+X-Mailer: b4 0.15.2
+Received-SPF: pass client-ip=2607:f8b0:4864:20::629;
+ envelope-from=dherechaitanya@gmail.com; helo=mail-pl1-x629.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -104,58 +114,68 @@ X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When GICD_CTLR.DS == 0, Non-secure writes to GICD_INMIR<n> and GICR_INMIR0
-cleared Secure Group 0 / Secure Group 1 NMI bits instead of treating them as
-WI. Mask Non-secure writes by Group 1 Non-secure bits per Arm IHI 0069H.b
-§12.9.18 and §12.11.17.
+Avoid initiating a echo transfer when I2C_FINISH
+is received with zero payload bytes. This is
+observed during an quick transfer leading to a
+interrupt mismatch.
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5094
-Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
+Fix the i2c-echo code to handle both the cases
+when payload is zero and otherwise. Add a check
+in functional test to validate the change.
+
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4457
+
+Signed-off-by: Chaitanya Dhere <dherechaitanya@gmail.com>
 ---
- hw/intc/arm_gicv3_dist.c   | 7 +++++--
- hw/intc/arm_gicv3_redist.c | 6 +++---
- 2 files changed, 8 insertions(+), 5 deletions(-)
+ hw/misc/i2c-echo.c                                    | 10 +++++++---
+ tests/functional/arm/test_aspeed_ast2600_buildroot.py |  6 ++++++
+ 2 files changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/hw/intc/arm_gicv3_dist.c b/hw/intc/arm_gicv3_dist.c
-index a7d10ed..daf3836 100644
---- a/hw/intc/arm_gicv3_dist.c
-+++ b/hw/intc/arm_gicv3_dist.c
-@@ -103,12 +103,15 @@ static void gicd_write_bitmap_reg(GICv3State *s, MemTxAttrs attrs,
-      * of its group.
-      */
-     int irq = offset * 8;
-+    uint32_t mask;
-+    uint32_t *ptr;
+diff --git a/hw/misc/i2c-echo.c b/hw/misc/i2c-echo.c
+index 54d07db6fa..936a4cc05b 100644
+--- a/hw/misc/i2c-echo.c
++++ b/hw/misc/i2c-echo.c
+@@ -90,9 +90,13 @@ static int i2c_echo_event(I2CSlave *s, enum i2c_event event)
+         break;
  
-     if (irq < GIC_INTERNAL || irq >= s->num_irq) {
-         return;
-     }
--    val &= mask_group_and_nsacr(s, attrs, maskfn, irq);
--    *gic_bmp_ptr32(bmp, irq) = val;
-+    mask = mask_group_and_nsacr(s, attrs, maskfn, irq);
-+    ptr = gic_bmp_ptr32(bmp, irq);
-+    *ptr = (*ptr & ~mask) | (val & mask);
-     gicv3_update(s, irq, 32);
- }
+     case I2C_FINISH:
+-        state->pos = 0;
+-        state->state = I2C_ECHO_STATE_START_SEND;
+-        i2c_bus_master(state->bus, state->bh);
++        if (state->pos == 0) {
++            state->state = I2C_ECHO_STATE_IDLE;
++        } else {
++            state->pos = 0;
++            state->state = I2C_ECHO_STATE_START_SEND;
++            i2c_bus_master(state->bus, state->bh);
++        }
  
-diff --git a/hw/intc/arm_gicv3_redist.c b/hw/intc/arm_gicv3_redist.c
-index 90b238f..a35d436 100644
---- a/hw/intc/arm_gicv3_redist.c
-+++ b/hw/intc/arm_gicv3_redist.c
-@@ -38,9 +38,9 @@ static int gicr_ns_access(GICv3CPUState *cs, int irq)
- static void gicr_write_bitmap_reg(GICv3CPUState *cs, MemTxAttrs attrs,
-                                   uint32_t *reg, uint32_t val)
- {
--    /* Helper routine to implement writing to a "set" register */
--    val &= mask_group(cs, attrs);
--    *reg = val;
-+    /* Helper routine to implement writing to a read/write bitmap register */
-+    uint32_t mask = mask_group(cs, attrs);
-+    *reg = (*reg & ~mask) | (val & mask);
-     gicv3_redist_update(cs);
- }
+         trace_i2c_echo_event(DEVICE(s)->canonical_path, "I2C_FINISH");
+         break;
+diff --git a/tests/functional/arm/test_aspeed_ast2600_buildroot.py b/tests/functional/arm/test_aspeed_ast2600_buildroot.py
+index cc5ab9796a..5d7ff56738 100755
+--- a/tests/functional/arm/test_aspeed_ast2600_buildroot.py
++++ b/tests/functional/arm/test_aspeed_ast2600_buildroot.py
+@@ -51,6 +51,12 @@ def test_arm_ast2600_evb_buildroot(self):
+         year = time.strftime("%Y")
+         exec_command_and_wait_for_pattern(self, 'hwclock -f /dev/rtc1', year)
  
--- 
-2.43.0
++        exec_command_and_wait_for_pattern(self,
++            "i2cdetect -y 3 0x42 0x42 | grep -q '42' && "
++            "printf 'I2C_ECHO_QUICK_%s\\n' OK",
++            "I2C_ECHO_QUICK_OK",
++            "irq handled != irq")
++
+         exec_command_and_wait_for_pattern(self,
+              'echo slave-24c02 0x1064 > /sys/bus/i2c/devices/i2c-3/new_device',
+              'i2c i2c-3: new_device: Instantiated device slave-24c02 at 0x64')
+
+---
+base-commit: 3c061218fcf37a98c944ecb88cff56f94f5c0a43
+change-id: 20261202-fix-i2c-echo-bug-497b05a82bce
+
+Best regards,
+--  
+Chaitanya Dhere <dherechaitanya@gmail.com>
 
 

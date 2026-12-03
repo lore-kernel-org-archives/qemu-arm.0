@@ -1,51 +1,51 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A993606A32C
-	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 14:08:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22F45606A32C
+	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 14:09:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=FqILWwxl
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Xg4NuUa4
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZ7Qn-00082R-Oa; Thu, 03 Dec 2026 09:05:06 -0500
+	id 1xZ7RN-0001I8-Oh; Thu, 03 Dec 2026 09:05:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xZ7Pg-0007H8-BB; Thu, 03 Dec 2026 09:03:58 -0500
+ id 1xZ7Ps-0007J3-AY; Thu, 03 Dec 2026 09:04:11 -0500
 Received: from smtp47.tsinghua.edu.cn ([101.6.4.71] helo=tsinghua.edu.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xZ7Pd-0000rj-CN; Thu, 03 Dec 2026 09:03:55 -0500
+ id 1xZ7Pp-0000ue-Pn; Thu, 03 Dec 2026 09:04:08 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
  Date:Message-ID:In-Reply-To:References:MIME-Version:
- Content-Transfer-Encoding; bh=zDNwvy+65DkZUg+C2Nlg4f/J+u99wWjook
- FRirWVl30=; b=FqILWwxlLguYwGXp6VJ8yin6/LqynztPYSS4Zf6u0mlIzo9Tf8
- A3TTIKz0F2rO8ET+FJkJ9Q0xIn1qUJsbrFQHtFDrfGjxxrt2DmeDXH8PatJu2DB2
- z7hmF9TJjXvPH0uMSA10ybwQcMuzmnmkOai5htrsNJicStb68YnjFX234=
+ Content-Transfer-Encoding; bh=BJoCU/hKyohzNA0HW6TGfSDIaR68i6wqCV
+ 9qOCaxUF0=; b=Xg4NuUa4DleQAaqOZjWWCdhmOK+fLFOiBaWeSITH10tMN2Ai9d
+ Q6UyPCn3Lc2IVQPgS8RYFid/goNn6FifxXOCntelpPeHu14xvaykqWK1V57Gq8YC
+ PViVDJFOoBHoAtGQAROmo2D6YQAHcCSj/xjuDLhbmyK0L5AkP+hQ6IXk0=
 Received: from ubuntu (unknown [101.5.155.157])
- by web3 (Coremail) with SMTP id ygQGZQA3242SdhFrYrvpAA--.57140S18;
- Thu, 03 Dec 2026 22:03:45 +0800 (CST)
+ by web3 (Coremail) with SMTP id ygQGZQA3242SdhFrYrvpAA--.57140S24;
+ Thu, 03 Dec 2026 22:03:59 +0800 (CST)
 From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 To: qemu-devel@nongnu.org
 Cc: bin.meng@processmission.com, tangtao1634@phytium.com.cn,
  Chao Liu <chao.liu@processmission.com>,
- Paolo Bonzini <pbonzini@redhat.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org
-Subject: [PATCH v3 16/22] hw/arm: add Radxa ROCK 5B board
-Date: Thu,  3 Dec 2026 22:02:50 +0800
-Message-ID: <423c00577ce5942be681c084d00a7a90440dd584.1796304943.git.w-yf22@mails.tsinghua.edu.cn>
+Subject: [PATCH v3 22/22] docs/system/arm: document the Radxa ROCK 5B machine
+Date: Thu,  3 Dec 2026 22:02:56 +0800
+Message-ID: <b77c83a03130fc81c29959d7be328ed26be395eb.1796304943.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796304943.git.w-yf22@mails.tsinghua.edu.cn>
 References: <cover.1796304943.git.w-yf22@mails.tsinghua.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: ygQGZQA3242SdhFrYrvpAA--.57140S18
-X-Coremail-Antispam: 1UD129KBjvJXoW3Xw1ktrWUXFWDGr15ur47twb_yoW3ZFy8pF
- 15C3s7WrZ7WF4a9w4fXFyj9a15Xw4v9a4jqr1fu3sYyF9rtr1j9r48t3yFka9rWr4qya15
- CrZ3Xr1Sq3W5XaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID: ygQGZQA3242SdhFrYrvpAA--.57140S24
+X-Coremail-Antispam: 1UD129KBjvJXoWxAFWDur48WrWUGryxKFyfWFg_yoWrur1kp3
+ ZIk34SkrZ7GFWfWrs3GF4xXr43J3Wvv3yUAr1xJ3s5ZFsxAry8tw1DKF1Fka47WFWSkF4Y
+ vryIqFyUuan5Ww7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
  9KBjDU0xBIdaVrnRJUUUmGb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
  0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
  8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
@@ -56,8 +56,8 @@ X-Coremail-Antispam: 1UD129KBjvJXoW3Xw1ktrWUXFWDGr15ur47twb_yoW3ZFy8pF
  6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7
  CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6ry5MxAIw28IcxkI7VAKI48JMxC20s026xCa
  FVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_Jr
- Wlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r4j
- 6ryUMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8Jr0_Cr1UMIIF0xvE42xK8VAvwI8IcIk0rV
+ Wlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26ryj
+ 6F1UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8Jr0_Cr1UMIIF0xvE42xK8VAvwI8IcIk0rV
  WUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWx
  JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8cVy7UUUUU==
 X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
@@ -90,266 +90,138 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chao Liu <chao.liu@processmission.com>
 
-Add initial support for the Radxa ROCK 5B board, which uses the RK3588
-SoC and 128 MiB to 16 GiB of DRAM. Support direct Linux booting.
-
-The first -serial option drives UART2, the debug console on the ROCK 5B
-header. Further -serial options connect to UART1 and UART3 through UART9
-in that order.
+Document the currently implemented RK3588 SoC and ROCK 5B board,
+covering the modeled hardware and the boot commands.
 
 Signed-off-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 ---
- MAINTAINERS        |   1 +
- hw/arm/Kconfig     |   6 ++
- hw/arm/meson.build |   1 +
- hw/arm/rock-5b.c   | 200 +++++++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 208 insertions(+)
- create mode 100644 hw/arm/rock-5b.c
+ MAINTAINERS                 |  1 +
+ docs/system/arm/rock-5b.rst | 90 +++++++++++++++++++++++++++++++++++++
+ docs/system/target-arm.rst  |  1 +
+ 3 files changed, 92 insertions(+)
+ create mode 100644 docs/system/arm/rock-5b.rst
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 442d88eaac..3cb4487775 100644
+index e6f6b488b0..4d2ab06635 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -1063,6 +1063,7 @@ M: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
- L: qemu-arm@nongnu.org
- S: Maintained
- F: hw/arm/rk3588.c
-+F: hw/arm/rock-5b.c
- F: hw/misc/rockchip_cru.c
- F: hw/misc/rockchip_otp.c
- F: hw/misc/rk3588-scmci.c
-diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
-index eaa55eae29..40f7de823c 100644
---- a/hw/arm/Kconfig
-+++ b/hw/arm/Kconfig
-@@ -783,3 +783,9 @@ config RK3588
-     select REGISTER
-     select ROCKCHIP_SFC
-     select UNIMP
-+
-+config ROCK5B
-+    bool
-+    default y
-+    depends on TCG && AARCH64
-+    select RK3588
-diff --git a/hw/arm/meson.build b/hw/arm/meson.build
-index 70c835814f..9af1e01037 100644
---- a/hw/arm/meson.build
-+++ b/hw/arm/meson.build
-@@ -121,5 +121,6 @@ arm_common_ss.add(when: ['CONFIG_AXIADO_EVK', 'TARGET_AARCH64'], if_true: files(
- arm_common_ss.add(files('boot.c'))
+@@ -1076,6 +1076,7 @@ F: include/hw/misc/rk3588-grf.h
+ F: include/hw/misc/rk3588-pmu.h
+ F: include/hw/misc/rk3588-scmci.h
+ F: include/hw/timer/rockchip-hptimer.h
++F: docs/system/arm/rock-5b.rst
+ F: tests/functional/aarch64/test_rock_5b.py
  
- arm_common_ss.add(when: 'CONFIG_RK3588', if_true: files('rk3588.c'))
-+arm_common_ss.add(when: 'CONFIG_ROCK5B', if_true: files('rock-5b.c'))
- 
- hw_common_arch += {'arm': arm_common_ss}
-diff --git a/hw/arm/rock-5b.c b/hw/arm/rock-5b.c
+ SABRELITE / i.MX6
+diff --git a/docs/system/arm/rock-5b.rst b/docs/system/arm/rock-5b.rst
 new file mode 100644
-index 0000000000..7906d53175
+index 0000000000..6e05cef029
 --- /dev/null
-+++ b/hw/arm/rock-5b.c
-@@ -0,0 +1,200 @@
-+/*
-+ * Radxa ROCK 5B Board emulation
-+ *
-+ * Copyright (C) 2026 Process Mission
-+ *
-+ * Authors:
-+ *    Chao Liu <chao.liu@processmission.com>
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
++++ b/docs/system/arm/rock-5b.rst
+@@ -0,0 +1,90 @@
++.. SPDX-License-Identifier: GPL-2.0-or-later
 +
-+#include "qemu/osdep.h"
-+#include "qemu/error-report.h"
-+#include "qemu/module.h"
-+#include "qemu/units.h"
-+#include "qapi/error.h"
-+#include "hw/arm/boot.h"
-+#include "hw/arm/rk3588.h"
-+#include "hw/core/boards.h"
-+#include "hw/core/qdev-properties-system.h"
-+#include "system/address-spaces.h"
-+#include "system/device_tree.h"
-+#include "system/kvm.h"
-+#include "system/qtest.h"
-+#include "system/system.h"
++Radxa ROCK 5B (``rock-5b``)
++===========================
 +
-+#define TYPE_ROCK5B_MACHINE MACHINE_TYPE_NAME("rock-5b")
-+OBJECT_DECLARE_SIMPLE_TYPE(Rock5BMachineState, ROCK5B_MACHINE)
++The ``rock-5b`` machine models the Radxa ROCK 5B single-board computer,
++which is built around the Rockchip RK3588 SoC.
 +
-+enum {
-+    ROCK5B_LOW_RAM,
-+    ROCK5B_HIGH_RAM,
-+};
++Supported devices
++-----------------
 +
-+static const MemMapEntry rock5b_memmap[] = {
-+    [ROCK5B_LOW_RAM]  = { 0x000000000, 0x0f0000000 },
-+    [ROCK5B_HIGH_RAM] = { 0x100000000, 0x310000000 },
-+};
++The ``rock-5b`` machine supports the following devices:
 +
-+/* Match the low-memory reservation made by Rockchip U-Boot for BL31. */
-+#define ROCK5B_FIRMWARE_RESERVED_SIZE (2 * MiB)
-+/* UART2 drives the board's debug header. */
-+#define ROCK5B_CONSOLE_UART 2
++* 4 Cortex-A55 and 4 Cortex-A76 CPUs
++* GICv3 and the architectural timers
++* System and PMU SRAM
++* CPU power control and PMU SRAM boot remapping
++* HPTIMER boot control register (enable bit)
++* UART1 through UART9
++* Rockchip SFC with a 16 MiB SPI NOR flash
++* Clock and reset unit (CRU) registers
++* PMU0_GRF, PMU1_GRF and SYS_GRF registers
++* SCMI Base and Clock protocols over SMC (CPU and DSU clocks)
++* OTP controller
 +
-+struct Rock5BMachineState {
-+    MachineState parent_obj;
++The machine always uses all eight CPUs and supports 128 MiB to 16 GiB
++of RAM, with 2 GiB as the default.
 +
-+    RK3588SoCState soc;
-+    MemoryRegion low_ram;
-+    MemoryRegion high_ram;
-+    uint64_t low_ram_size;
-+    uint64_t high_ram_size;
-+    struct arm_boot_info binfo;
-+};
++Boot options
++------------
 +
-+/*
-+ * The first -serial option drives the debug console; further options
-+ * connect to the remaining UARTs in index order.
-+ */
-+static void rock5b_connect_serial(Rock5BMachineState *s)
-+{
-+    unsigned int hd = 1;
++The ``rock-5b`` machine boots U-Boot SPL when ``-bios`` is given and
++Linux directly when ``-kernel`` is given. Exactly one of these options
++must be supplied.
 +
-+    /* UART0 in the PMU power domain is not modeled. */
-+    for (unsigned int i = 1; i < RK3588_NUM_UARTS; i++) {
-+        g_autofree char *prop = g_strdup_printf("uart%u-chardev", i);
++U-Boot SPL is supplied as a raw binary with ``-bios``. QEMU loads it
++at ``0x00000000`` and starts it at EL3. The SPI NOR firmware FIT must
++boot U-Boot through TF-A BL31. U-Boot supplies the device tree from the
++Linux FIT image; ``-dtb`` cannot be used with this method.
 +
-+        qdev_prop_set_chr(DEVICE(&s->soc), prop,
-+                          serial_hd(i == ROCK5B_CONSOLE_UART ? 0 : hd++));
-+    }
-+}
++Direct Linux boot supplies an AArch64 Linux ``Image`` with ``-kernel``
++and a device tree with ``-dtb``; ``-initrd`` and ``-append`` are optional.
++Linux starts at Non-secure EL2, with QEMU providing PSCI and SCMI services.
++QEMU does not generate a device tree.
 +
-+/*
-+ * arm_load_dtb() replaces the memory nodes with a single node for low RAM;
-+ * add the RAM above the peripheral hole.
-+ */
-+static void rock5b_modify_dtb(const struct arm_boot_info *binfo, void *fdt)
-+{
-+    const Rock5BMachineState *s = container_of(binfo, Rock5BMachineState,
-+                                               binfo);
-+    hwaddr base = rock5b_memmap[ROCK5B_HIGH_RAM].base;
-+    g_autofree char *node = NULL;
-+    uint32_t acells, scells;
++Running
++-------
 +
-+    if (!s->high_ram_size) {
-+        return;
-+    }
++The first ``-serial`` option connects to UART2, the debug console on
++the board's header; further ``-serial`` options connect to UART1 and
++UART3 through UART9 in that order.
 +
-+    acells = qemu_fdt_getprop_cell(fdt, "/", "#address-cells", NULL,
-+                                   &error_fatal);
-+    scells = qemu_fdt_getprop_cell(fdt, "/", "#size-cells", NULL,
-+                                   &error_fatal);
-+    node = g_strdup_printf("/memory@%" HWADDR_PRIx, base);
-+    qemu_fdt_add_subnode(fdt, node);
-+    qemu_fdt_setprop_string(fdt, node, "device_type", "memory");
-+    if (qemu_fdt_setprop_sized_cells(fdt, node, "reg", acells, base,
-+                                     scells, s->high_ram_size) < 0) {
-+        error_report("rock-5b: device tree cells cannot describe RAM "
-+                     "above 4 GiB");
-+        exit(EXIT_FAILURE);
-+    }
-+}
++U-Boot SPL boot
++~~~~~~~~~~~~~~~
 +
-+/*
-+ * arm_load_kernel() enters Linux at EL2, keeps the SMC PSCI conduit and
-+ * registers the CPU reset handlers.
-+ */
-+static void rock5b_direct_boot(Rock5BMachineState *s)
-+{
-+    s->binfo.ram_size = s->low_ram_size - ROCK5B_FIRMWARE_RESERVED_SIZE;
-+    s->binfo.loader_start = ROCK5B_FIRMWARE_RESERVED_SIZE;
-+    s->binfo.board_id = -1;
-+    s->binfo.psci_conduit = QEMU_PSCI_CONDUIT_SMC;
-+    s->binfo.modify_dtb = rock5b_modify_dtb;
-+    arm_load_kernel(&s->soc.cpu[0], MACHINE(s), &s->binfo);
-+}
++With ``u-boot-spl.bin`` and ``spi-nor.img``:
 +
-+static void rock5b_init(MachineState *ms)
-+{
-+    Rock5BMachineState *s = ROCK5B_MACHINE(ms);
++.. code-block:: bash
 +
-+    if (ms->ram_size < 128 * MiB || ms->ram_size > 16 * GiB) {
-+        error_report("rock-5b: memory size must be between "
-+                     "128 MiB and 16 GiB");
-+        exit(EXIT_FAILURE);
-+    }
++   $ qemu-system-aarch64 \
++       -machine rock-5b -m 2G -smp 8 \
++       -display none -monitor none -serial stdio \
++       -bios u-boot-spl.bin \
++       -drive if=mtd,index=0,file=spi-nor.img,format=raw
 +
-+    if (kvm_enabled()) {
-+        error_report("rock-5b: KVM is not supported");
-+        exit(EXIT_FAILURE);
-+    }
++The SPI NOR image must be exactly 16 MiB. Add ``snapshot=on`` to the
++drive option to discard guest writes.
 +
-+    if (ms->firmware) {
-+        error_report("rock-5b: -bios is not supported");
-+        exit(EXIT_FAILURE);
-+    }
-+    if (ms->kernel_filename) {
-+        if (!ms->dtb) {
-+            error_report("rock-5b: direct Linux boot requires -dtb");
-+            exit(EXIT_FAILURE);
-+        }
-+    } else if (!qtest_enabled()) {
-+        error_report("rock-5b: supply a Linux kernel with -kernel");
-+        exit(EXIT_FAILURE);
-+    }
++Direct Linux boot
++~~~~~~~~~~~~~~~~~
 +
-+    /* Initialize the SoC object. */
-+    object_initialize_child(OBJECT(s), "soc", &s->soc, TYPE_RK3588_SOC);
-+    object_property_set_link(OBJECT(&s->soc), "memory",
-+                             OBJECT(get_system_memory()), &error_abort);
-+    rock5b_connect_serial(s);
-+    qdev_realize(DEVICE(&s->soc), NULL, &error_fatal);
++With ``Image``, ``rootfs.cpio.gz`` and ``rk3588-rock-5b.dtb``:
 +
-+    s->low_ram_size = MIN(ms->ram_size,
-+                          rock5b_memmap[ROCK5B_LOW_RAM].size);
-+    s->high_ram_size = ms->ram_size - s->low_ram_size;
-+    memory_region_init_alias(&s->low_ram, OBJECT(s), "rock-5b.low-ram",
-+                             ms->ram, 0, s->low_ram_size);
-+    memory_region_add_subregion(get_system_memory(),
-+                                rock5b_memmap[ROCK5B_LOW_RAM].base,
-+                                &s->low_ram);
-+    if (s->high_ram_size) {
-+        memory_region_init_alias(&s->high_ram, OBJECT(s),
-+                                 "rock-5b.high-ram", ms->ram,
-+                                 s->low_ram_size, s->high_ram_size);
-+        memory_region_add_subregion(get_system_memory(),
-+                                    rock5b_memmap[ROCK5B_HIGH_RAM].base,
-+                                    &s->high_ram);
-+    }
++.. code-block:: bash
 +
-+    rock5b_direct_boot(s);
-+}
++   $ qemu-system-aarch64 \
++       -machine rock-5b -m 2G -smp 8 \
++       -display none -monitor none -serial stdio \
++       -kernel Image -initrd rootfs.cpio.gz -dtb rk3588-rock-5b.dtb \
++       -append "console=ttyS2,1500000n8 rdinit=/init"
 +
-+static void rock5b_class_init(ObjectClass *oc, const void *data)
-+{
-+    MachineClass *mc = MACHINE_CLASS(oc);
++Limitations
++-----------
 +
-+    mc->desc = "Radxa ROCK 5B";
-+    mc->init = rock5b_init;
-+    mc->default_ram_size = 2 * GiB;
-+    mc->default_ram_id = "rock-5b.ram";
-+    mc->min_cpus = RK3588_NUM_CPUS;
-+    mc->default_cpus = RK3588_NUM_CPUS;
-+    mc->max_cpus = RK3588_NUM_CPUS;
-+    mc->default_cpu_type = ARM_CPU_TYPE_NAME("cortex-a55");
-+}
-+
-+static const TypeInfo rock5b_typeinfo = {
-+    .name = TYPE_ROCK5B_MACHINE,
-+    .parent = TYPE_MACHINE,
-+    .instance_size = sizeof(Rock5BMachineState),
-+    .class_init = rock5b_class_init,
-+};
-+
-+static void rock5b_register_types(void)
-+{
-+    type_register_static(&rock5b_typeinfo);
-+}
-+
-+type_init(rock5b_register_types)
++The machine is TCG-only; KVM is not supported. Only the devices listed
++above are modeled, and the remaining RK3588 peripherals are unimplemented.
++DRAM is assumed to be initialized; BootROM and DDR training are not
++emulated. Migration, VM snapshots and system suspend are unsupported.
++Power-off through BL31 does not terminate QEMU because the PMIC is not
++modeled.
+diff --git a/docs/system/target-arm.rst b/docs/system/target-arm.rst
+index 260cd7e4d6..f195f74ce2 100644
+--- a/docs/system/target-arm.rst
++++ b/docs/system/target-arm.rst
+@@ -95,6 +95,7 @@ Board-specific documentation
+    arm/mcimx7d-sabre
+    arm/imx8m
+    arm/orangepi
++   arm/rock-5b
+    arm/raspi
+    arm/collie
+    arm/sx1
 -- 
 2.53.0
 

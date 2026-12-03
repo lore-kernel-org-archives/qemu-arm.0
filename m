@@ -1,101 +1,95 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F09F607CF17
-	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 12:05:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B438606AA42
+	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 12:07:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HsHhvzOV
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=M7p6UvlA
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZ5Z5-0004s9-QA; Thu, 03 Dec 2026 07:05:31 -0500
+	id 1xZ4mk-0006US-2Q; Thu, 03 Dec 2026 06:15:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <manos.pitsidianakis@linaro.org>)
- id 1xZ5Z2-0004rS-My
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 07:05:29 -0500
-Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xZ4jx-0004bt-MR
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:12:41 -0500
+Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <manos.pitsidianakis@linaro.org>)
- id 1xZ5Z1-0001xi-0V
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 07:05:28 -0500
-Received: by mail-wr1-x42a.google.com with SMTP id
- ffacd0b85a97d-48e47347279so8791994f8f.1
- for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 04:05:26 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xZ4jr-0002A5-4i
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:12:41 -0500
+Received: by mail-wr1-x429.google.com with SMTP id
+ ffacd0b85a97d-4c84abcb549so3056467f8f.1
+ for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 03:12:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796299525; x=1796904325; darn=nongnu.org;
- h=content-type:content-transfer-encoding:mime-version:message-id
- :in-reply-to:references:user-agent:subject:cc:to:from:date:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=/yHeBK7hoNd40SncSU8d0FtdqsAlCEjX14jWxCRaVnw=;
- b=HsHhvzOVn2vZvT2NpOS9SydYmVQSdD8785Xm5doSh9IbcpI8NR67kyMdQKj2pmGjSn
- 29llRodhhlgQLIBpy4DpeG5Wi7lzroPwYV8+iRavPH0rZz7eVNkziuMWBqaW5NaZOIk0
- pKYHU9uKhhitcu3qq+VHZkispwO4b0X7KQ5nHuzZdr3xKbU7H2BR6FasF2kdD70MImjX
- 3tjJ23UB+Laa+zQuf8JC5ol6mwgyQWrnH22jqd9vUZpDMvORJplw2lLYoBP+6xLpxDqZ
- WuFMIWaWIq8jhP+HT2CHil2Q8rDzNhLhnpQ5CtpITIawqnEQIrAKDQqvy2yn6u2oFQ1w
- /RAA==
+ d=linaro.org; s=google; t=1796296354; x=1796901154; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=+n8W5ibaaafneHpm6RuUjh6ezRs29QRIFTzrJdk1lyM=;
+ b=M7p6UvlAXhGypPX8XT/Jc4QAlTUmSEP/C3kgF0DyTh91qnxlfzAILuYXs9fGCmPd10
+ Aa+/g3UHi3qncBhZDj/96shbicTUXLFGbmmT0BRVyThHCQPzIksQ+MlDUp7FffkKr2ZJ
+ eBkLy7mCmFJLdeMCKZqx6fUI+H2nm2R3H+fE349yQTi0vq1fOWW+b49fg/gluzF+u00w
+ ylnFvbFKlI7uCOM3imbUtAqsP5AdL9D9j1aYQmBa2961FErsnp1MAtWtER6IWezlM1pU
+ 9hJnW1/rqteS5c7X60LtToOvAwM0Mm/cJFyrj423P/gQ4w+lMGuNNokB3DsJnFzuAmk1
+ MiFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796299525; x=1796904325;
- h=content-type:content-transfer-encoding:mime-version:message-id
- :in-reply-to:references:user-agent:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=/yHeBK7hoNd40SncSU8d0FtdqsAlCEjX14jWxCRaVnw=;
- b=z9y3DPOHZ2JvPbTWlSG62covsaGPDPyXczlEciKk8qYbbzhO0upAFzyY+F7y1Czu3n
- grB3DDMfV5+t3fVW/utciycslhf3uGmqKgGHE/W6QLEnsi9jXCWFB+/t/c7rLCQnw1d+
- m6astaoPfVko7+TrG2JOG83a3IYKM7BUY4vIn0c+N+xBHodJODzisDfYhK6Ke1SFBHy1
- wgUSyXwfUrXLnXy+kXNQQ/6LGUftvrteBd9+RzuFUS1fw55jZ1TdDcvDfTvueioWCIMu
- 09cwWbMqVGdAfhBKMnk35lZ2cZZsbp8oJX858xvsp8Du2Etjcmjdic8DpbJunQ2cy82X
- aaEA==
-X-Forwarded-Encrypted: i=1;
- AL+hErFAGRrm4nGhut73w2y8vIJFOaH8GlXBdr9sEyZy0XEzmdqXYJ977MXHQtWOHwRc8WZ6YmcsA29Czw==@nongnu.org
-X-Gm-Message-State: APuU4Z+NZFDwIfBkiYGAmZ398TsRqu1v6XO6PnyUdcdnuYhopmY3UANs
- 4y+hNzfLKME6lbYoia1NjqLVVco7R5+jbIyLk2tfLsvyx3LCB+Uxb/Ojb69PQzUz4z4=
-X-Gm-Gg: AZFdTZddJ8C6lpamGULbSccMdy8O6O4huP7itLcegXG1QkeawNCjOTT6gWMuDks5T+P
- lFXaMaeuUP6Xk7mLk5Fp9WnbshDXMruqCbOeLIluQTn1XquuyZf2vK1xaarKAAytmWnGCNW/vNd
- pfwNQy/ukUJk89LPsRiOYQdCdtGG0+K/NwM8Vx7hXjBzMYsNHeMPcK6eXa0VUwhjX1tznpi+UD0
- oNX4Qe5i9KFBIKPiF6cLfyrk0aSYGnmKTnEFGxFD057d0PI+LmB6zSMo1+QOXHw2BmeaN0sjXhH
- YS5xewJWiiirdbaiHsr6gHjCCxQjZdopqMbz1nmm8T4qhyjkA+ErZvl1eOMZvuULP3RTPCgWwOk
- mL4opEofujp+nRhOmG8Ka3aRsBAtIBICFoIAmF9mY48zGUilJxrdKdyl66U9g4ev3acNMtJmdSy
- 8JrlAfkHa5tO9i6zyKShuBNyglXgxrV8yOBDB4Iy2FqQ8mIiDyofWaPTxrXcEWXitg6NWAe0kXx
- YD3z4QvF7i5y4PEwa9+5JD8ilF850616/PJiLm8wJDM0rkV+hjNwIg+etI93E2cmqgkyEn6HS5A
- 9suHG5cXtxwDOKJNxj/BmnmG7VjH9KTxZ4Pb/sH6tylQIJceiUr16k50DZFsI/Btx62rMOdGsXY
- vLfJPApHRbxVrElZKlhKxnuqF36gsYl5W937ipau3D12OyrMOor3lWPrPXpWoAEeLX+Kc4GvQwg
- gB64026+i7DtfKU9WuYGL4ZVL9NlmlU0Z6c/CdDPZyYpRVvMCX8hzZ39EUBze+vWuRV+Ru
-X-Received: by 2002:a05:600c:4f48:b0:4a6:44b:2593 with SMTP id
- 5b1f17b1804b1-4bb8893ab9cmr921012595e9.29.1796299525247; 
- Thu, 03 Dec 2026 04:05:25 -0800 (PST)
-Received: from meli-email.org (athedsl-4431069.home.otenet.gr.
- [79.129.140.205]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bba6a0d65fsm697884375e9.3.2026.12.03.04.05.24
- (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Thu, 03 Dec 2026 04:05:25 -0800 (PST)
-Date: Thu, 03 Dec 2026 14:02:49 +0200
-From: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-To: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
- qemu-devel@nongnu.org
-Cc: Philippe Mathieu-Daud=?UTF-8?B?w6k=?= <philmd@oss.qualcomm.com>,
+ d=1e100.net; s=20260707; t=1796296354; x=1796901154;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=+n8W5ibaaafneHpm6RuUjh6ezRs29QRIFTzrJdk1lyM=;
+ b=qed6N0Baq//wM6y4CzwBELh4QCDzcEfdRq3kHS7wWWhyZWiSe1KuGVyyCO27NDe1cm
+ WHoGjqG+r95IguS7XsD6ZtjnVDbfbUKUuQNOpr94k4mf//KbFtlLz98I5oTK2M+uNwRD
+ Em+Dpi9mGt0Xe9v6//HtghXF4WeUXjbvlZJ/Kbnn+KItiRjKyMVPRXWhwe1++Bpl0tdu
+ gl8T+g6TOg44yNVyi3BmBeE9qyOr4CVJlBd/CuNJMpS1FH2XrAfhOto/riM5tWhEjkRp
+ i9bkpFxds2C9MmkZuBdK0Ts+E36zhUf4HPW5kLFKfgbt5bUKYUOy6+4H0J3WUIKssFlH
+ sj0w==
+X-Gm-Message-State: APuU4Z8Vdt3bDKVZY7mcLrBrD9UovwxsCG5bN/SZQ6Npa+wG78IXunCv
+ C2l0oC5qIG4EQMgxKNLOnUIhY/fO0ESUm53GHfc+zU2/nBuHaOeFkcgr/6tRAEArwDer3P5q5VN
+ RY7Ft
+X-Gm-Gg: AZFdTZcKzcIhiXDKlWz0NB5BIkgKrJl+cDkC94PyHxfO3eQi+HpW8d5bKsxcS6act3L
+ OYzokdP3kX90FUaPgFuGSPVh3C+EB1HZOszzpjiikDwvjypk4rmjEmfmFl0IbvOGIGcilmMaPu3
+ IL2Bb1edHEigu1hmdAHndmOWGVrh6vZGGxOZfYoP6LY+qiP5unT6l8Ie0QRKfDtG5guAgscRfN+
+ Z2BAxF+x/9B1zX+sBuFQiUuxVvsIHUUOwgqS1kLC1hG9nSCz+hL7eNLZKiWuV+JCAOeovK1ySZ6
+ Owph1uuOkhopaVpIzlz30Y1dTrKOgtzcg3SbDXyuB/Mp2vi4lWn4j+6+6qjfhl7ctb5K0dZ54WS
+ a9NSdJc/Q4ueRilgmnTPyUfVG3fxUgvCoehDimstMxcQN2Vxi1kgcFNHPmqf3LS40eZt56j66it
+ xpgyEFFMO4jA2SixRfalCU6Og0pvFlKtMB+V+08PCWxbZeyZYCib798C2ALaRwXDblKW5HmkigT
+ qhSQyXPAQOjqwQe7Nzw/ObJAqbwOgvC6ZSuz/AOKDHCcoCv4PlTVq/qdyJleJ1Rr9fHPr1/QNoT
+ S0L3IJbdiGv8Ofg6u5QouKh9gGfnWnONde/dAeJ2WCG5LSNmUXMVo4DB+Cf/cDYVhdudhSftiDC
+ uW7UkZHH6/qabbp0W7YCgWr7RRK+6v/Ti6g==
+X-Received: by 2002:a5d:584f:0:b0:4b9:8ac3:f5fa with SMTP id
+ ffacd0b85a97d-4b98ac3f6d5mr52829020f8f.48.1796296353463; 
+ Thu, 03 Dec 2026 03:12:33 -0800 (PST)
+Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ab69bf630esm85714755f8f.16.2026.12.03.03.12.32
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 03 Dec 2026 03:12:32 -0800 (PST)
+From: Peter Maydell <peter.maydell@linaro.org>
+To: qemu-arm@nongnu.org,
+	qemu-devel@nongnu.org
+Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Subject: Re: [PATCH v2 08/77] target/arm: GICv5 cpuif: Implement ICH_VCTLR_EL2
- and ICH_VCMR_EL2
-User-Agent: meli/0.9.0
+Subject: [PATCH v2 71/77] hw/intc/arm_gicv5: Implement IRS_VPE_HPPIR
+Date: Thu,  3 Dec 2026 11:11:12 +0000
+Message-ID: <20261203111118.1380524-72-peter.maydell@linaro.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261203111118.1380524-1-peter.maydell@linaro.org>
 References: <20261203111118.1380524-1-peter.maydell@linaro.org>
- <20261203111118.1380524-9-peter.maydell@linaro.org>
-In-Reply-To: <20261203111118.1380524-9-peter.maydell@linaro.org>
-Message-ID: <tpgxl0.1hkzl5w8ah44f@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="utf-8"; format=flowed
-Received-SPF: pass client-ip=2a00:1450:4864:20::42a;
- envelope-from=manos.pitsidianakis@linaro.org; helo=mail-wr1-x42a.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::429;
+ envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x429.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -107,96 +101,93 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 03 Dec 2026 13:10, Peter Maydell <peter.maydell@linaro.org> wrote:
->Implement the ICH_VCTLR_EL2 and ICH_VMCR_EL2 registers, which hold
->hypervisor state for controlling its guest's GICv5 virtual cpu
->interface.
->
->We give these write functions and mark them as ARM_CP_IO even though
->they currently don't do anything special on write, because later on
->we will need changes to fields in these registers to trigger a
->recalculation of whether the VIRQ and VFIQ interrupts are signalled.
+Now we are calculating and storing the vHPPI for each VPE, we can
+implement IRS_VPE_HPPIR, which allows the guest to read the current
+vHPPI for the VPE it has selected using IRS_VPE_SELR.
 
-+ And also toggle legacy operation for FEAT_GCIE_LEGACY in 
-ICH_VCTLR_EL2.
+The specification allows the IRS to return the current vHPPI on
+reads, rather than having to sample and hold the vHPPI at the point
+when a VPE is selected by writing to IRS_VPE_SELR.  We choose to do
+this.
 
->
->Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
->---
+Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+---
+ hw/intc/arm_gicv5.c | 39 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
 
-Reviewed-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
+diff --git a/hw/intc/arm_gicv5.c b/hw/intc/arm_gicv5.c
+index af00c099be5..078c90c765a 100644
+--- a/hw/intc/arm_gicv5.c
++++ b/hw/intc/arm_gicv5.c
+@@ -2319,6 +2319,21 @@ static void irs_vpe_selr_write(GICv5 *s, GICv5Domain domain, uint64_t value)
+     cs->irs_vpe_statusr[domain] = status;
+ }
+ 
++static uint64_t irs_vpe_hppir_read(GICv5 *s, GICv5Domain domain)
++{
++    /*
++     * The spec allows the IRS to update IRS_VPE_HPPIR as the VPE's
++     * vHPPI changes, rather than sampling it when IRS_VPE_SELR
++     * is written like e.g. IRS_VPE_DBR. That's what we choose to do.
++     */
++    VPE *vpe = vpe_from_selr(s, domain);
++
++    if (vpe && vpe->vhppi.prio != PRIO_IDLE) {
++        return vpe->vhppi.intid | R_IRS_VPE_HPPIR_HPPIV_MASK;
++    }
++    return 0;
++}
++
+ static void irs_vpe_dbr_write(GICv5 *s, GICv5Domain domain, uint64_t value)
+ {
+     GICv5Common *cs = ARM_GICV5_COMMON(s);
+@@ -2617,6 +2632,22 @@ static bool config_readl(GICv5 *s, GICv5Domain domain, hwaddr offset,
+             *data = 0;
+         }
+         return true;
++    case A_IRS_VPE_HPPIR:
++        if (gicv5_domain_has_virt(cs, domain)) {
++            *data = extract64(irs_vpe_hppir_read(s, domain), 0, 32);
++        } else {
++            /* RAZ if no virt */
++            *data = 0;
++        }
++        return true;
++    case A_IRS_VPE_HPPIR + 4:
++        if (gicv5_domain_has_virt(cs, domain)) {
++            *data = extract64(irs_vpe_hppir_read(s, domain), 32, 32);
++        } else {
++            /* RAZ if no virt */
++            *data = 0;
++        }
++        return true;
+     case A_IRS_VPE_CR0:
+         /* RES0 when VIRT_ONE_N is not implemented */
+         *data = 0;
+@@ -2963,6 +2994,14 @@ static bool config_readll(GICv5 *s, GICv5Domain domain, hwaddr offset,
+             *data = 0;
+         }
+         return true;
++    case A_IRS_VPE_HPPIR:
++        if (gicv5_domain_has_virt(cs, domain)) {
++            *data = irs_vpe_hppir_read(s, domain);
++        } else {
++            /* RAZ if no virt */
++            *data = 0;
++        }
++        return true;
+     }
+ 
+     return false;
+-- 
+2.43.0
 
-> target/arm/cpu.h             |  2 ++
-> target/arm/tcg/gicv5-cpuif.c | 28 ++++++++++++++++++++++++++++
-> 2 files changed, 30 insertions(+)
->
->diff --git a/target/arm/cpu.h b/target/arm/cpu.h
->index 384c15586eb..5e52d552a8a 100644
->--- a/target/arm/cpu.h
->+++ b/target/arm/cpu.h
->@@ -598,6 +598,8 @@ typedef struct CPUArchState {
->         GICv5PendingIrq ppi_hppi[NUM_GICV5_DOMAINS];
-> 
->         uint64_t ich_apr_el2;
->+        uint64_t ich_vctlr_el2;
->+        uint64_t ich_vmcr_el2;
->         uint64_t ich_ppi_active[GICV5_NUM_PPIS / 64];
->         uint64_t ich_ppi_pend[GICV5_NUM_PPIS / 64];
->         uint64_t ich_ppi_enable[GICV5_NUM_PPIS / 64];
->diff --git a/target/arm/tcg/gicv5-cpuif.c b/target/arm/tcg/gicv5-cpuif.c
->index 233adc42440..1a89f56b94c 100644
->--- a/target/arm/tcg/gicv5-cpuif.c
->+++ b/target/arm/tcg/gicv5-cpuif.c
->@@ -493,6 +493,18 @@ static void gic_ich_ppi_dvi_write(CPUARMState *env, const ARMCPRegInfo *ri,
->     raw_write(env, ri, value);
-> }
-> 
->+static void gic_ich_vctlr_write(CPUARMState *env, const ARMCPRegInfo *ri,
->+                                uint64_t value)
->+{
->+    raw_write(env, ri, value);
->+}
->+
->+static void gic_ich_vmcr_write(CPUARMState *env, const ARMCPRegInfo *ri,
->+                               uint64_t value)
->+{
->+    raw_write(env, ri, value);
->+}
->+
-> /*
->  * ICC_APR_EL1 is banked and reads/writes as the version for the
->  * current logical interrupt domain.
->@@ -1034,6 +1046,22 @@ static const ARMCPRegInfo gicv5_cpuif_reginfo[] = {
->         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ich_ppi_active[1]),
->         .writefn = gic_ich_ppi_active_write,
->     },
->+    {   .name = "ICH_VCTLR_EL2", .state = ARM_CP_STATE_AA64,
->+        .opc0 = 3, .opc1 = 4, .crn = 12, .crm = 11, .opc2 = 4,
->+        .access = PL2_RW, .type = ARM_CP_IO | ARM_CP_NO_RAW,
->+        .nv2_redirect_offset = 0xb28,
->+        .accessfn = access_gicv5_ich_reg,
->+        .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ich_vctlr_el2),
->+        .writefn = gic_ich_vctlr_write,
->+    },
->+    {   .name = "ICH_VMCR_EL2", .state = ARM_CP_STATE_AA64,
->+        .opc0 = 3, .opc1 = 4, .crn = 12, .crm = 11, .opc2 = 7,
->+        .access = PL2_RW, .type = ARM_CP_IO | ARM_CP_NO_RAW,
->+        .nv2_redirect_offset = 0x4c8,
->+        .accessfn = access_gicv5_ich_reg,
->+        .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ich_vmcr_el2),
->+        .writefn = gic_ich_vmcr_write,
->+    },
-> };
-> 
-> void define_gicv5_cpuif_regs(ARMCPU *cpu)
->-- 
->2.43.0
->
 

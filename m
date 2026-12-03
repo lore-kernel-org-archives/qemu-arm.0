@@ -1,75 +1,78 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 765D8606A322
-	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 14:08:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D0A8606A33F
+	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 14:08:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LhN6Qq0q
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=EE9L2ioN
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZ7R2-0000Jf-9g; Thu, 03 Dec 2026 09:05:20 -0500
+	id 1xZ7Qs-0008I1-Rt; Thu, 03 Dec 2026 09:05:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xZ7PO-0007ES-SP; Thu, 03 Dec 2026 09:03:44 -0500
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
+ id 1xZ7PD-0007DQ-Bi; Thu, 03 Dec 2026 09:03:30 -0500
+Received: from zg8tmja2lje4os43os4xodqa.icoremail.net ([206.189.79.184])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xZ7PM-0000oU-Ny; Thu, 03 Dec 2026 09:03:38 -0500
+ id 1xZ7P8-0000kr-K2; Thu, 03 Dec 2026 09:03:26 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
- Date:Message-ID:In-Reply-To:References:MIME-Version:
- Content-Transfer-Encoding; bh=WK5vWR9M/DL8AN0c7CHFLJPHnEHwD0zM15
- JKmbUn0kI=; b=LhN6Qq0qJ9b7inUXzWfYqHXl5dd07fU4/FUOD8U9Vt9fIxjLkE
- RZs26vth85n22u6/fFKIDsGtm1JuLB2s9xRUo89XY3EssM9p5NSq7GAMeyZ4GL3h
- TwDM7fd7jMIw5TZQ5w1rgHl/vRpEkJbjOBCZN3VxSWsyROeqi90VE2M+g=
+ Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=YsUa4
+ xdVSbJWLrFo+7kpl0ruUvblwyguu9NTrHwcteQ=; b=EE9L2ioNjxJyH3EFgOwlz
+ FwKFb8KYoWTF7pFKjQeiDCBfBnPsrUMUCfSmjft1d9WwmdlXyO+Qk50/+KJegZiT
+ cqI/+lK27u8mwBtayuGXkXUNK6/zJkdjLajeRQvVXL7xM5rJsKOd3Pz0oaMvZOJu
+ UcrZY5pEowZADagMQqug4I=
 Received: from ubuntu (unknown [101.5.155.157])
- by web3 (Coremail) with SMTP id ygQGZQA3242SdhFrYrvpAA--.57140S10;
- Thu, 03 Dec 2026 22:03:25 +0800 (CST)
+ by web3 (Coremail) with SMTP id ygQGZQA3242SdhFrYrvpAA--.57140S2;
+ Thu, 03 Dec 2026 22:03:00 +0800 (CST)
 From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 To: qemu-devel@nongnu.org
 Cc: bin.meng@processmission.com, tangtao1634@phytium.com.cn,
- Chao Liu <chao.liu@processmission.com>,
+ qemu-arm@nongnu.org, qemu-block@nongnu.org, kvm@vger.kernel.org,
+ Peter Maydell <peter.maydell@linaro.org>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  Paolo Bonzini <pbonzini@redhat.com>,
- Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org
-Subject: [PATCH v3 08/22] hw/arm/rk3588: add the unimplemented device map
-Date: Thu,  3 Dec 2026 22:02:42 +0800
-Message-ID: <62460a2fd9f2eda97252a00625c8795d167c01eb.1796304943.git.w-yf22@mails.tsinghua.edu.cn>
+ Alistair Francis <alistair@alistair23.me>, Kevin Wolf <kwolf@redhat.com>,
+ Hanna Reitz <hreitz@redhat.com>, Kuan-Wei Chiu <visitorckw@gmail.com>,
+ =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
+ Chao Liu <chao.liu@processmission.com>,
+ "Michael S. Tsirkin" <mst@redhat.com>
+Subject: [PATCH v3 00/22] hw/arm: Add initial RK3588 and ROCK 5B support
+Date: Thu,  3 Dec 2026 22:02:34 +0800
+Message-ID: <cover.1796304943.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1796304943.git.w-yf22@mails.tsinghua.edu.cn>
-References: <cover.1796304943.git.w-yf22@mails.tsinghua.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: ygQGZQA3242SdhFrYrvpAA--.57140S10
-X-Coremail-Antispam: 1UD129KBjvJXoWxuw15urWrKw48uryrCFWruFg_yoW7Wr48pw
- 1DG398JrZ5JanrCrWfAr17Ww45Aa1Iq34jgr1IkFyDXayYvr93Zr47Cr4vva4xWFZ2yr15
- Z392gws8GFs7GaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUmmb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
- 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
- 8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
- jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI
- 8IcVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E
- 87Iv6xkF7I0E14v26rxl6s0DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20x
- vEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj
- 6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7
- CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6ry5MxAIw28IcxkI7VAKI48JMxC20s026xCa
- FVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_Jr
- Wlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1I
- 6r4UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r
- 1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1U
- YxBIdaVFxhVjvjDU0xZFpf9x07j8vtAUUUUU=
+X-CM-TRANSID: ygQGZQA3242SdhFrYrvpAA--.57140S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxXr4kCr4UXF4xurWUAF17trb_yoW7JrWfpa
+ n8Arn8Grs7Gay3XrWSvF17JF4fX3WkWrW5Cw1xXrW8ArW3KF40kr1DKa1Yga4fXFy3XF15
+ AFn2qryrGw47ZFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnRJUUUBGb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+ 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+ A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
+ jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
+ C2z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
+ 82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXw
+ Av7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
+ M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxkIecxEwVAFwVW5Xw
+ CF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j
+ 6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_WrylIxkGc2Ij64
+ vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_
+ Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0x
+ vEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jUEfOUUUUU=
 X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
-Received-SPF: pass client-ip=162.243.164.118;
+Received-SPF: pass client-ip=206.189.79.184;
  envelope-from=w-yf22@mails.tsinghua.edu.cn;
- helo=zg8tmtyylji0my4xnjqumte4.icoremail.net
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+ helo=zg8tmja2lje4os43os4xodqa.icoremail.net
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, RCVD_IN_MSPIKE_H5=0.001,
+ RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -82,128 +85,137 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chao Liu <chao.liu@processmission.com>
+Hi,
 
-Add placeholder regions for the RK3588 peripheral windows that are not
-modeled yet, so that guest accesses do not report errors while the
-devices are being brought up.
+This series adds initial support for the Rockchip RK3588 SoC and the
+Radxa ROCK 5B board. It supports booting Linux through U-Boot SPL,
+TF-A BL31 and U-Boot from SPI NOR flash, as well as direct kernel boot.
 
-Signed-off-by: Chao Liu <chao.liu@processmission.com>
-Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
----
- hw/arm/Kconfig  |  1 +
- hw/arm/rk3588.c | 68 +++++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 69 insertions(+)
+The implementation includes the eight Cortex-A55/A76 CPUs, GICv3,
+architectural timers, SRAM, UARTs, and the Rockchip SPI flash controller.
+It also models the CRU, GRF, OTP, HPTIMER and CPU power control needed
+by the boot software.
 
-diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
-index 79b66de041..55fdc78364 100644
---- a/hw/arm/Kconfig
-+++ b/hw/arm/Kconfig
-@@ -778,3 +778,4 @@ config AXIADO_EVK
- config RK3588
-     bool
-     select CPU_CLUSTER
-+    select UNIMP
-diff --git a/hw/arm/rk3588.c b/hw/arm/rk3588.c
-index 8255aee7fc..ecaaa09721 100644
---- a/hw/arm/rk3588.c
-+++ b/hw/arm/rk3588.c
-@@ -18,6 +18,7 @@
- #include "hw/core/qdev-properties.h"
- #include "hw/core/sysbus.h"
- #include "hw/cpu/cluster.h"
-+#include "hw/misc/unimp.h"
- #include "hw/timer/rockchip-hptimer.h"
- #include "migration/vmstate.h"
- 
-@@ -26,6 +27,71 @@
- 
- #define RK3588_CNTFRQ                24000000
- 
-+#define RK3588_UNIMPLEMENTED(name, base, size) \
-+    { "unimpl-" name, "rk3588." name, base, size, -1000 }
-+
-+/* Peripheral windows from RK3588 TRM v1.0, Table 1-1. */
-+static const UnimplementedDeviceConfig rk3588_unimpl_devices[] = {
-+    RK3588_UNIMPLEMENTED("firewall-ddr", 0xfe030000, 32 * KiB),
-+    RK3588_UNIMPLEMENTED("firewall-sysmem", 0xfe038000, 32 * KiB),
-+    RK3588_UNIMPLEMENTED("usb3-2", 0xfcd00000, 4 * MiB),
-+    RK3588_UNIMPLEMENTED("pmu0-grf", 0xfd588000, 8 * KiB),
-+    RK3588_UNIMPLEMENTED("pmu1-grf", 0xfd58a000, 8 * KiB),
-+    RK3588_UNIMPLEMENTED("sys-grf", 0xfd58c000, 16 * KiB),
-+    RK3588_UNIMPLEMENTED("usb2phy1-grf", 0xfd5d4000, 16 * KiB),
-+    RK3588_UNIMPLEMENTED("usb2phy2-grf", 0xfd5d8000, 16 * KiB),
-+    RK3588_UNIMPLEMENTED("usb2phy3-grf", 0xfd5dc000, 16 * KiB),
-+    RK3588_UNIMPLEMENTED("pmu1-ioc", 0xfd5f0000, 16 * KiB),
-+    RK3588_UNIMPLEMENTED("pmu2-ioc", 0xfd5f4000, 16 * KiB),
-+    RK3588_UNIMPLEMENTED("bus-ioc", 0xfd5f8000, 4 * KiB),
-+    RK3588_UNIMPLEMENTED("vccio1-4-ioc", 0xfd5f9000, 4 * KiB),
-+    RK3588_UNIMPLEMENTED("vccio3-5-ioc", 0xfd5fa000, 4 * KiB),
-+    RK3588_UNIMPLEMENTED("vccio2-ioc", 0xfd5fb000, 4 * KiB),
-+    RK3588_UNIMPLEMENTED("vccio6-ioc", 0xfd5fc000, 4 * KiB),
-+    RK3588_UNIMPLEMENTED("emmc-ioc", 0xfd5fd000, 4 * KiB),
-+    RK3588_UNIMPLEMENTED("cru-ns", 0xfd7c0000, 32 * KiB),
-+    RK3588_UNIMPLEMENTED("php-ppll-cru", 0xfd7c8000, 32 * KiB),
-+    RK3588_UNIMPLEMENTED("pmu1-cru", 0xfd7f0000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("bigcore0-cru", 0xfd810000, 8 * KiB),
-+    RK3588_UNIMPLEMENTED("bigcore1-cru", 0xfd812000, 8 * KiB),
-+    RK3588_UNIMPLEMENTED("dsu-cru", 0xfd818000, 16 * KiB),
-+    RK3588_UNIMPLEMENTED("i2c0", 0xfd880000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("gpio0", 0xfd8a0000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("pwm0", 0xfd8b0000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("fspi", 0xfe2b0000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("sdmmc", 0xfe2c0000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("sdio", 0xfe2d0000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("emmc", 0xfe2e0000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("trng-ns", 0xfe378000, 32 * KiB),
-+    RK3588_UNIMPLEMENTED("gic600", 0xfe600000, 4 * MiB),
-+    RK3588_UNIMPLEMENTED("dmac0", 0xfea10000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("dmac1", 0xfea30000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("i2c4", 0xfeac0000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("timer-ns0", 0xfeae0000, 32 * KiB),
-+    RK3588_UNIMPLEMENTED("wdt-ns", 0xfeaf0000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("spi2", 0xfeb20000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("uart1", 0xfeb40000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("uart2", 0xfeb50000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("uart3", 0xfeb60000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("uart4", 0xfeb70000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("uart5", 0xfeb80000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("uart6", 0xfeb90000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("uart7", 0xfeba0000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("uart8", 0xfebb0000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("uart9", 0xfebc0000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("gpio1", 0xfec20000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("gpio2", 0xfec30000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("gpio3", 0xfec40000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("gpio4", 0xfec50000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("i2c6", 0xfec80000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("i2c7", 0xfec90000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("otp-ns", 0xfecc0000, 64 * KiB),
-+    RK3588_UNIMPLEMENTED("dmac2", 0xfed10000, 64 * KiB),
-+    { }
-+};
-+
-+#undef RK3588_UNIMPLEMENTED
-+
- /* The RK3588 CPU map has one A55 quad cluster and two A76 dual clusters. */
- static const struct {
-     unsigned int num_cpus;
-@@ -101,6 +167,8 @@ static void rk3588_soc_realize(DeviceState *dev, Error **errp)
-         return;
-     }
- 
-+    create_unimplemented_devices(OBJECT(s), s->memory, rk3588_unimpl_devices);
-+
-     if (!memory_region_init_ram(&s->sram, OBJECT(s), "rk3588.sram",
-                                 MiB, errp)) {
-         return;
+Patches 1-5 extend DW8250 and ARM SMC support and add the XTX XT25F128
+flash device. Patches 6-17 add the RK3588 SoC, its devices and the ROCK
+5B board. Patches 18-20 add GRF, CPU power control and firmware boot
+support. Patches 21-22 add functional tests and documentation.
+
+Both boot paths have been tested with Linux 6.12.4, with U-Boot 2025.01
+and TF-A v2.12.0 used for the firmware boot path. The included functional
+tests cover booting to a Buildroot shell and reboot on both paths, and
+poweroff with direct kernel boot.
+
+Comments and suggestions are welcome.
+
+Thanks,
+Yifan
+
+Changes in v3:
+- Address UART feedback and correct the "Non-secure" spelling.
+- Add BL31 boot support with PMU CPU power control and CRU reset support.
+- Add GRF support and initialize firmware RAM information from -m to fix
+  U-Boot always reporting 512 MiB.
+- Rebase onto upstream master at fbb87b0d358a.
+
+Changes in v2:
+- Reuse the common UART LSR/FCR definitions in patch 1, as suggested
+  by Kuan-Wei Chiu.
+- Rebase onto upstream master at 9751c6235807.
+
+v2:
+https://lore.kernel.org/qemu-devel/cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn/
+v1:
+https://www.mail-archive.com/qemu-devel@nongnu.org/msg1243890.html
+
+Chao Liu (20):
+  hw/char/dw8250: implement the UART status register
+  hw/char/dw8250: expose the baudbase property
+  target/arm: report SMCCC v1.1 support
+  target/arm: allow machines to handle SMC calls
+  hw/block/m25p80: add the XTX XT25F128 SPI NOR flash
+  hw/arm: add the Rockchip RK3588 SoC
+  hw/timer: add Rockchip HPTIMER boot control
+  hw/arm/rk3588: add the unimplemented device map
+  hw/arm/rk3588: add the GICv3 interrupt controller
+  hw/arm/rk3588: add the UARTs
+  hw/misc: add the RK3588 clock and reset unit
+  hw/misc: add the RK3588 OTP controller
+  hw/ssi: add the Rockchip SPI flash controller
+  hw/misc: add RK3588 SCMI server
+  hw/arm/rk3588: wire up the SCMI server
+  hw/arm: add Radxa ROCK 5B board
+  hw/arm/rock-5b: connect the XTX XT25F128 SPI NOR flash
+  hw/arm/rock-5b: add firmware booting
+  tests/functional: add ROCK 5B boot tests
+  docs/system/arm: document the Radxa ROCK 5B machine
+
+Yifan Wang (2):
+  hw/misc: add RK3588 general register files
+  hw/misc: add RK3588 CPU power control
+
+ MAINTAINERS                              |  23 +
+ docs/system/arm/rock-5b.rst              |  90 ++++
+ docs/system/target-arm.rst               |   1 +
+ hw/arm/Kconfig                           |  16 +
+ hw/arm/meson.build                       |   3 +
+ hw/arm/rk3588.c                          | 500 +++++++++++++++++++
+ hw/arm/rock-5b.c                         | 439 +++++++++++++++++
+ hw/block/m25p80.c                        |  20 +
+ hw/char/dw8250.c                         |  37 ++
+ hw/char/serial.c                         |  21 -
+ hw/misc/meson.build                      |   7 +
+ hw/misc/rk3588-grf.c                     | 282 +++++++++++
+ hw/misc/rk3588-pmu.c                     | 394 +++++++++++++++
+ hw/misc/rk3588-scmci.c                   | 589 +++++++++++++++++++++++
+ hw/misc/rockchip_cru.c                   | 250 ++++++++++
+ hw/misc/rockchip_otp.c                   | 146 ++++++
+ hw/ssi/Kconfig                           |   5 +
+ hw/ssi/meson.build                       |   1 +
+ hw/ssi/rockchip_sfc.c                    | 439 +++++++++++++++++
+ hw/timer/meson.build                     |   1 +
+ hw/timer/rockchip-hptimer.c              | 115 +++++
+ include/hw/arm/arm-smc.h                 |  31 ++
+ include/hw/arm/rk3588.h                  |  65 +++
+ include/hw/char/serial.h                 |  25 +
+ include/hw/misc/rk3588-grf.h             |  22 +
+ include/hw/misc/rk3588-pmu.h             |  18 +
+ include/hw/misc/rk3588-scmci.h           |  25 +
+ include/hw/timer/rockchip-hptimer.h      |  20 +
+ target/arm/helper.c                      |  80 +++
+ target/arm/internals.h                   |   3 +
+ target/arm/kvm-consts.h                  |   5 +
+ target/arm/tcg/psci.c                    |  15 +
+ tests/functional/aarch64/meson.build     |   2 +
+ tests/functional/aarch64/test_rock_5b.py | 123 +++++
+ 34 files changed, 3792 insertions(+), 21 deletions(-)
+ create mode 100644 docs/system/arm/rock-5b.rst
+ create mode 100644 hw/arm/rk3588.c
+ create mode 100644 hw/arm/rock-5b.c
+ create mode 100644 hw/misc/rk3588-grf.c
+ create mode 100644 hw/misc/rk3588-pmu.c
+ create mode 100644 hw/misc/rk3588-scmci.c
+ create mode 100644 hw/misc/rockchip_cru.c
+ create mode 100644 hw/misc/rockchip_otp.c
+ create mode 100644 hw/ssi/rockchip_sfc.c
+ create mode 100644 hw/timer/rockchip-hptimer.c
+ create mode 100644 include/hw/arm/arm-smc.h
+ create mode 100644 include/hw/arm/rk3588.h
+ create mode 100644 include/hw/misc/rk3588-grf.h
+ create mode 100644 include/hw/misc/rk3588-pmu.h
+ create mode 100644 include/hw/misc/rk3588-scmci.h
+ create mode 100644 include/hw/timer/rockchip-hptimer.h
+ create mode 100755 tests/functional/aarch64/test_rock_5b.py
+
+
+base-commit: fbb87b0d358a3e8ab11d59bcdf80ac34c97f6e3e
 -- 
 2.53.0
 

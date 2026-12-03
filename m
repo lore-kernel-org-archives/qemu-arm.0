@@ -1,96 +1,98 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39818606A322
-	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 21:05:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E75B2606A32C
+	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 21:06:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=S+YM2d1b
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d0LbLEdh
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZDzV-0007Ms-Et; Thu, 03 Dec 2026 16:05:21 -0500
+	id 1xZE0j-00083p-JO; Thu, 03 Dec 2026 16:06:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <smostafa@google.com>)
- id 1xZDzO-0007KG-8A
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 16:05:15 -0500
-Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
+ id 1xZE0f-00082Y-Pi
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 16:06:33 -0500
+Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <smostafa@google.com>)
- id 1xZDzK-0005qD-H7
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 16:05:12 -0500
-Received: by mail-wm1-x32c.google.com with SMTP id
- 5b1f17b1804b1-4a018493d57so21105e9.0
- for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 13:05:09 -0800 (PST)
+ id 1xZE0d-0003PG-42
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 16:06:33 -0500
+Received: by mail-wm1-x32d.google.com with SMTP id
+ 5b1f17b1804b1-4bb6860f867so2745e9.1
+ for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 13:06:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796331908; x=1796936708; darn=nongnu.org;
+ d=google.com; s=20260707; t=1796331989; x=1796936789; darn=nongnu.org;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=HJ2yko7y3s93sxKRIfZW3lHry9VbuokLHr7cDAdU24A=;
- b=S+YM2d1b+MD/VokyM7zITXV5ijBWFsHpsJxe61YZn61fWQdMbmBMuX481T84DK78o1
- 29qYXaFV+Qri7vwo5pdNFEx90dRY8gc5Jp9mP7+8iiUXcE/cWq+aka+hEJZRHxLFE6zQ
- rxLVU9GKIIaMZRpVCtP8ahmn6fQNna5Sf+LbmkmGq2Ompb/mMupUzTTrvLCW+LzApPO0
- phQnozhL4/MMnbbz9v/Dtdie6lvXanGkxYfTu6Y8/ZDvPPoJBbieFY1K1RXlDOqnamz8
- nCOwpv1M6Ls+xr7A/nA4Rh/naZ/PFWJiWCcsmp7iKP7T3I6+mpMjKzChaKOvEw0IEpNb
- 5umw==
+ bh=EMYpk9DTYsIz6Ry+HjYPqQ9Ih9g9v3sDW/uCnMMpIHo=;
+ b=d0LbLEdhQfk0aUddipd36ocZUSNkCDUoZJOnU+CjvbvFyabtmg6t+8P85tZL5DNBxM
+ J+DtbzwJndODQ/gbnmfm+58xH04qUVTKCozI6pILKrwnIvXONpHKK8sC2cDWW3teDtEp
+ v1ieww1X5fO1eGKx3D1lgL/s5c3lOQafqamOz0UhL5sl4qVLigLhrc1SlZf19IpEpwhG
+ SXq0sqL+gG6SNCXr2KI/2LDz8fshFollWTlbcBsjKXSJYLotwzWNhaFUsWxvledlRuVR
+ x7HJVwjo/nLdhnCnLX9nXLdR2BQIcjvXzEA3tSRtA8xp/4o8R83ivOqtL+898A6TC9vj
+ xgEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796331908; x=1796936708;
+ d=1e100.net; s=20260707; t=1796331989; x=1796936789;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=HJ2yko7y3s93sxKRIfZW3lHry9VbuokLHr7cDAdU24A=;
- b=tkGEvnBs7VhUy/LHu9W22dACBDVIyVrZ2Q8n04j+A/SVi/KurlfGKkP7ISBgXc+k7y
- TJDwxDpdx2KmO5idrbCRpd+3rPxNjgHFa8sAuUOcsw3ZpcnxFbkMY7K7B6GsuR0h16Ak
- xIf/N+M8WLy6GDa2mNH3A8sL0iKxrXmPYcXakgWzJ2H8qAACZz1Icpk7PmLCyPB38dFQ
- fz3hR5MhsjeHZADxx46TxLRbSwtg0A5hyW2yixbStgcUS9YUzqY4SfGpBFIQTn9fMHi2
- Rb3gO/qmCC4gOFjGsKv4Z/msSbk40I7QJVdtJXOghB84C7WchtR8MPuvYx74UNE8q/u3
- JD+A==
+ bh=EMYpk9DTYsIz6Ry+HjYPqQ9Ih9g9v3sDW/uCnMMpIHo=;
+ b=vrwP4Ji+7Q3OdWkXRuxvu2QOZ8blU7GzIHjAMLxljyzwV0zSw9sQfHm5Y4HJtgInzr
+ qvzqL/jkUYzSBIgUwugfhceZD6rAzI9K93lwTMVtzFjhkJW6rQMMz2h/0yHYxijqNcZN
+ IXA0nJZOAa4crUN1bloVvmIi+SJS8yybmeCAR0JeKgRc7EvISmX/NdZa10trm9UxB7DN
+ U+vv6XoukoN89zCbcJPpayoKOxYEFc72K7eN0RDTClk6vHxWjuMB8BJNpEpmnFgu8ptI
+ YAI9VjB+nIKWEfhNpV2IisqIecsKqeMzadq7kANe/VypuBtRYXpmIhrgBvmRKLy4ilas
+ pa/A==
 X-Forwarded-Encrypted: i=1;
- AL+hErF1/NGI8bPuWyElg+9mi5veNS31OZyb0QWjaWFjdg7wvvsClafESPYMCVA/IP4VZAM7sCLQkSVODw==@nongnu.org
-X-Gm-Message-State: APuU4Z9aeJViN0grejmm8pOuvlfZeJVll5tTSOsYqugZohHK1mO5An82
- AR9DJceq44ydf+8iFEwca3THATdrM2c76VjmzkgY17+SCkS3b5/4fZixbia8MbTHww==
-X-Gm-Gg: AZFdTZe39yGncV3ltrtoSNEW39xhcfnmto1rUg1XeG1QvWmNpoUv5vxvT8DAI+hr5bw
- yn1GZKzSr3SEFy3AH+hBxV88p+xg/upK9DloHBSzsBnqvcGk08B1LU1Di9LabJyiwdziDILlG8n
- 3BLiW++7XqJj3+lcHuW+YgWhIe8vwGuJPayQz+1LBGRZy5y8PQdS6SMxkQEgT+eKneBh0mCHiLR
- C/aox0eysAPJcHtwn6S6LazwfoqLcHFAkxJ9BYtsHDgcIJp22RjA3pYoWJM6PgmJ0gsGSVp8Itf
- hHbrhLpWHzXS7lzF/FgeP/iuHfM+O81dwPZv2fmxM/fauS+sFqyd3zPHiEonKJ1y11bci+spjLY
- XC3/HH1M+oahxG1bT/WvWZlX0P8STQG8/+35vhyZ5p/Q8XlG5r87QM/IZfep5UY+Hd6jB1AxRNg
- oD9KO2z6N2yDdx/3dAcSzlvWzTlVJ1wwu3pl/5+EsfY+Q1FwHpIoKhDunyw0jxRYgZ4UEHFzXQ+
- hU5mu8D31QwnkHlETPcbuCm2SSE74DzuUAaMQCc8KW5etrVoQkrJh2H5zzwStVl6p4ORzMXf16s
- RxMIHKRbEAY6ktlLgcyGshxh1IQOpmrVw1j01wScrOF0BrfCFhaJFfewhRokU/YK7CSc2A==
-X-Received: by 2002:a05:600c:8b34:b0:4bb:a5e1:74a1 with SMTP id
- 5b1f17b1804b1-4bbead25fb6mr64355e9.1.1796331907934; 
- Thu, 03 Dec 2026 13:05:07 -0800 (PST)
+ AL+hErGBl3Vj3nE8l/R4v68RB5/y4cNd8oQwa8ZYpwOmb4OyuAD2RZD2+AHrm+lDZan/wgAhHWAQSjyObQ==@nongnu.org
+X-Gm-Message-State: APuU4Z9ag0qRnSupydjYeRs88vHPERxTiPswwZj34IoxFPH4OSMyd4jd
+ IcyprSWLz3srg7mhvP+p/BEog08/6KMJwsbuOj6XJNZDXFNOrOgpv2Tj0rArlbM7/Q==
+X-Gm-Gg: AZFdTZd9Ftah73ZO66+T0TVFn9IOVVgeVnE2qVlYWDHmgUH91vVDEpjjr0SjlXgRG0r
+ cKUEjAp0Fd9bXIJDTv97ckqFll2GQpwLQsRAb/MrSX1miH0GfqH3OuUk5bbLqOL7cgYXTU63NsV
+ cAzcoEtuRIjCZ8vFiNvYJRg+JJRljjcg9Pi8QBudS3LVFSMaSS5CiwVsFiq59bPiEwS7SnctM2s
+ f1eSNIlq69F89WOKbmOfz3SdIMAxR1sw5Wq/vEpf6pJJAYSRuDzpp85U2awRJJlxmXNnX0A3ELY
+ fCmYl2FCUntnxq8/czUsxxItUf9PjDy1gPpgQFolMo1WIgJmUsaFvSiT+CJ+J+8J0gHKRCrvLQN
+ 9ulDBdQQFMF0PAThxAgcWnfEDgwhIQ+RRJOKG4UuoyHbzixX7Pxy5ro/hXaN3Zjl76nvT8Gvyes
+ E6jjhoHdcgadAko91wOLXpLMRWbfUj6nfVbDi0P6AqPiPDf0l0ZJ6lBmHVXNNChBNYU5z/1JIAs
+ rAAfJ98QSwg+++8u8CT/hWAVR7lbFXiftxo5amkvVyqdDP3qSgqB6uAssAtho/e5KlrbAGeWWBy
+ EpUSvNvh2C1wzID2e7BRMY1M60lNTa/L6JkkQzjwMnqTC/ypd6Tt+jKkN7XrjYLfdchcNA==
+X-Received: by 2002:a05:600d:6011:b0:4bb:eaf0:6e19 with SMTP id
+ 5b1f17b1804b1-4bbeaf072c4mr4275e9.27.1796331989072; 
+ Thu, 03 Dec 2026 13:06:29 -0800 (PST)
 Received: from google.com (160.193.189.35.bc.googleusercontent.com.
  [35.189.193.160]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d1738cfb63sm1392007f8f.37.2026.12.03.13.05.06
+ ffacd0b85a97d-4d17426825csm1332894f8f.46.2026.12.03.13.06.27
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 13:05:06 -0800 (PST)
-Date: Thu, 3 Dec 2026 21:05:02 +0000
+ Thu, 03 Dec 2026 13:06:27 -0800 (PST)
+Date: Thu, 3 Dec 2026 21:06:24 +0000
 From: Mostafa Saleh <smostafa@google.com>
 To: Tao Tang <tangtao1634@phytium.com.cn>
 Cc: Peter Maydell <peter.maydell@linaro.org>,
- Eric Auger <eric.auger@redhat.com>,
+ Leif Lindholm <leif.lindholm@oss.qualcomm.com>,
+ Eric Auger <eric.auger@redhat.com>, "Michael S . Tsirkin" <mst@redhat.com>,
+ Igor Mammedov <imammedo@redhat.com>, Ani Sinha <anisinha@redhat.com>,
  Philippe =?iso-8859-1?Q?Mathieu-Daud=E9?= <philmd@oss.qualcomm.com>,
  qemu-devel@nongnu.org, qemu-arm@nongnu.org,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  Chao Liu <chao.liu@processmission.com>,
  Chen Baozi <chenbaozi@phytium.com.cn>,
  Jim MacArthur <jim.macarthur@linaro.org>
-Subject: Re: [PATCH v6 26/35] hw/arm/smmuv3: Determine register bank from
- MMIO offset
-Message-ID: <axHZfiLD29if3cLe@google.com>
+Subject: Re: [PATCH v6 27/35] hw/arm/smmuv3: Route IRQ and GERROR handling by
+ SEC_SID
+Message-ID: <axHZ0BBNJIKhBSdB@google.com>
 References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
- <20261114161940.3648277-1-tangtao1634@phytium.com.cn>
+ <20261114160501.3626474-1-tangtao1634@phytium.com.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261114161940.3648277-1-tangtao1634@phytium.com.cn>
-Received-SPF: pass client-ip=2a00:1450:4864:20::32c;
- envelope-from=smostafa@google.com; helo=mail-wm1-x32c.google.com
+In-Reply-To: <20261114160501.3626474-1-tangtao1634@phytium.com.cn>
+Received-SPF: pass client-ip=2a00:1450:4864:20::32d;
+ envelope-from=smostafa@google.com; helo=mail-wm1-x32d.google.com
 X-Spam_score_int: -144
 X-Spam_score: -14.5
 X-Spam_bar: --------------
@@ -113,216 +115,316 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-23.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Nov 15, 2026 at 12:19:40AM +0800, Tao Tang wrote:
-> Modify the main MMIO handlers to select the target register bank from the
-> memory-mapped offset.
+On Sun, Nov 15, 2026 at 12:05:01AM +0800, Tao Tang wrote:
+> Interrupt and global error handling currently always selects the
+> Non-secure register bank, even when the event or command originates
+> from the Secure programming interface. This splits CMDQ_CONS.ERR from
+> GERROR.CMDQ_ERR and prevents Secure software from acknowledging the
+> error through S_GERRORN.
 > 
-> Offsets in the Secure register window select SMMU_SEC_SID_S and are
-> normalized by subtracting SMMU_SECURE_REG_START. Other offsets select the
-> Non-secure bank. Pass the selected SEC_SID to the register access helpers,
-> where the normalized bank-local offset identifies the register.
+> Pass SEC_SID through the IRQ and GERROR helpers and all queue call
+> sites so interrupt enable checks, global error reporting, and
+> acknowledgement use the originating programming-interface bank.
 > 
-> Keep bank-specific differences explicit, such as S_IDR5 being unimplemented.
-> This patch implements Non-secure and Secure bank dispatch and prepares for
-> later access checks; Realm and Root programming interfaces are not modeled.
+> Add separate wired interrupt outputs for Secure EventQ, CMD_SYNC
+> and GERROR. Select the output by SEC_SID, register the new outputs
+> and wire them to the GIC on virt and sbsa-ref. Adjust the CMDQV ACPI
+> interrupt index to account for the additional SMMU outputs.
 > 
 > Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
-> Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
-> Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
+> Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 > Reviewed-by: Eric Auger <eric.auger@redhat.com>
 > ---
->  hw/arm/smmuv3.c | 84 ++++++++++++++++++++++++++++++++++++++++---------
->  1 file changed, 70 insertions(+), 14 deletions(-)
+>  include/hw/arm/smmuv3.h  | 11 ++++++++++-
+>  include/hw/arm/virt.h    |  1 +
+>  hw/arm/sbsa-ref.c        |  8 ++++++++
+>  hw/arm/smmuv3.c          | 41 ++++++++++++++++++++++++++++------------
+>  hw/arm/virt-acpi-build.c |  3 ++-
+>  hw/arm/virt.c            |  7 +++++++
+>  6 files changed, 57 insertions(+), 14 deletions(-)
 > 
-> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-> index 138ca178a1a..54647964c21 100644
-> --- a/hw/arm/smmuv3.c
-> +++ b/hw/arm/smmuv3.c
-> @@ -1742,10 +1742,25 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->      return 0;
->  }
+> diff --git a/include/hw/arm/smmuv3.h b/include/hw/arm/smmuv3.h
+> index 8cd2edc3412..cb05cb19e32 100644
+> --- a/include/hw/arm/smmuv3.h
+> +++ b/include/hw/arm/smmuv3.h
+> @@ -57,6 +57,14 @@ typedef struct SMMUv3RegBank {
+>      SMMUQueue eventq, cmdq;
+>  } SMMUv3RegBank;
 >  
-> +static bool smmuv3_reg_is_raz_wi(hwaddr offset, SMMUSecSID reg_sec_sid)
-> +{
-> +    switch (offset) {
-> +    case A_IDR5:
-> +    case A_IIDR:
-> +    case A_STATUSR:
-> +    case A_IDREGS ... A_IDREGS + 0x2f:
-> +        return reg_sec_sid != SMMU_SEC_SID_NS;
+> +enum {
+> +    SMMU_IRQ_NUM_NS = 4,
+> +    SMMU_IRQ_S_EVTQ = SMMU_IRQ_NUM_NS,
+> +    SMMU_IRQ_S_CMD_SYNC,
+> +    SMMU_IRQ_S_GERROR,
+> +    SMMU_IRQ_NUM,
+> +};
 
-This check and the next one (reg_sec_sid == SMMU_SEC_SID_S) are the
-same and can be replaced with the helper smmu_sec_sid_is_secure()
-
-> +    case A_AIDR:
-> +        return reg_sec_sid == SMMU_SEC_SID_S;
-> +    default:
-> +        return false;
-> +    }
-> +}
-> +
->  static MemTxResult smmu_writell(SMMUv3State *s, hwaddr offset,
-> -                               uint64_t data, MemTxAttrs attrs)
-> +                                uint64_t data, MemTxAttrs attrs,
-> +                                SMMUSecSID reg_sec_sid)
->  {
-> -    SMMUSecSID reg_sec_sid = SMMU_SEC_SID_NS;
->      SMMUv3RegBank *bank = smmuv3_bank(s, reg_sec_sid);
->  
->      switch (offset) {
-> @@ -1798,16 +1813,20 @@ static MemTxResult smmu_writell(SMMUv3State *s, hwaddr offset,
->  }
->  
->  static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
-> -                               uint64_t data, MemTxAttrs attrs)
-> +                               uint64_t data, MemTxAttrs attrs,
-> +                               SMMUSecSID reg_sec_sid)
->  {
->      Error *local_err = NULL;
-> -    SMMUSecSID reg_sec_sid = SMMU_SEC_SID_NS;
->      SMMUv3RegBank *bank = smmuv3_bank(s, reg_sec_sid);
->  
->      switch (offset) {
->      case A_CR0:
-> +        if (reg_sec_sid == SMMU_SEC_SID_S) {
-> +            data &= ~SMMU_S_CR0_RESERVED;
-> +        }
->          bank->cr[0] = data;
-> -        bank->cr0ack = data & ~SMMU_CR0_RESERVED;
-> +        bank->cr0ack = data & ~(reg_sec_sid == SMMU_SEC_SID_S ?
-> +                               SMMU_S_CR0_RESERVED : SMMU_CR0_RESERVED);
->          /* in case the command queue has been enabled */
->          smmuv3_cmdq_consume(s, &local_err, reg_sec_sid);
->          if (local_err) {
-> @@ -1850,7 +1869,9 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
->          if (data & R_GBPA_UPDATE_MASK) {
->              /* Ignore update bit as write is synchronous. */
->              bank->gbpa = data & ~R_GBPA_UPDATE_MASK;
-> -            smmuv3_accel_attach_gbpa_hwpt(s, &local_err);
-> +            if (reg_sec_sid == SMMU_SEC_SID_NS) {
-> +                smmuv3_accel_attach_gbpa_hwpt(s, &local_err);
-> +            }
->          }
->          break;
->      case A_STRTAB_BASE: /* 64b */
-> @@ -1991,16 +2012,35 @@ static MemTxResult smmu_write_mmio(void *opaque, hwaddr offset, uint64_t data,
->      SMMUState *sys = opaque;
->      SMMUv3State *s = ARM_SMMUV3(sys);
->      MemTxResult r;
-> +    SMMUSecSID reg_sec_sid = SMMU_SEC_SID_NS;
->  
->      /* CONSTRAINED UNPREDICTABLE choice to have page0/1 be exact aliases */
->      offset &= ~0x10000;
->  
-> +    /*
-> +     * Dispatch the Non-secure window directly. After access validation,
-> +     * translate the Secure window to its bank-local register offsets.
-> +     */
-> +    if (offset >= SMMU_SECURE_REG_START) {
-> +        reg_sec_sid = SMMU_SEC_SID_S;
-> +        offset -= SMMU_SECURE_REG_START;
-> +    }
-> +
-> +    if (smmuv3_reg_is_raz_wi(offset, reg_sec_sid)) {
-> +        qemu_log_mask(LOG_GUEST_ERROR,
-> +                      "%s: write to undefined register: bank=%d "
-> +                      "offset=0x%" PRIx64 " (WI)\n",
-> +                      __func__, reg_sec_sid, offset);
-> +        trace_smmuv3_write_mmio(offset, data, size, MEMTX_OK);
-> +        return MEMTX_OK;
-> +    }
-> +
->      switch (size) {
->      case 8:
-> -        r = smmu_writell(s, offset, data, attrs);
-> +        r = smmu_writell(s, offset, data, attrs, reg_sec_sid);
->          break;
->      case 4:
-> -        r = smmu_writel(s, offset, data, attrs);
-> +        r = smmu_writel(s, offset, data, attrs, reg_sec_sid);
->          break;
->      default:
->          r = MEMTX_ERROR;
-> @@ -2012,9 +2052,9 @@ static MemTxResult smmu_write_mmio(void *opaque, hwaddr offset, uint64_t data,
->  }
->  
->  static MemTxResult smmu_readll(SMMUv3State *s, hwaddr offset,
-> -                               uint64_t *data, MemTxAttrs attrs)
-> +                               uint64_t *data, MemTxAttrs attrs,
-> +                               SMMUSecSID reg_sec_sid)
->  {
-> -    SMMUSecSID reg_sec_sid = SMMU_SEC_SID_NS;
->      SMMUv3RegBank *bank = smmuv3_bank(s, reg_sec_sid);
->  
->      switch (offset) {
-> @@ -2043,9 +2083,9 @@ static MemTxResult smmu_readll(SMMUv3State *s, hwaddr offset,
->  }
->  
->  static MemTxResult smmu_readl(SMMUv3State *s, hwaddr offset,
-> -                              uint64_t *data, MemTxAttrs attrs)
-> +                              uint64_t *data, MemTxAttrs attrs,
-> +                              SMMUSecSID reg_sec_sid)
->  {
-> -    SMMUSecSID reg_sec_sid = SMMU_SEC_SID_NS;
->      SMMUv3RegBank *bank = smmuv3_bank(s, reg_sec_sid);
->  
->      switch (offset) {
-> @@ -2135,6 +2175,7 @@ static MemTxResult smmu_readl(SMMUv3State *s, hwaddr offset,
->          *data = 0;
->          return MEMTX_OK;
->      default:
-> +    unhandled:
-
-This label is unused.
-
-Otherwise,
-Reviewed-by: Mostafa Saleh <smostafa@google.com>
+Why not extend enum SMMUIrq instead of adding a new one?
 
 Thanks,
 Mostafa
 
->          *data = 0;
->          qemu_log_mask(LOG_UNIMP,
->                        "%s unhandled 32-bit access at 0x%"PRIx64" (RAZ)\n",
-> @@ -2149,16 +2190,31 @@ static MemTxResult smmu_read_mmio(void *opaque, hwaddr offset, uint64_t *data,
->      SMMUState *sys = opaque;
->      SMMUv3State *s = ARM_SMMUV3(sys);
->      MemTxResult r;
-> +    SMMUSecSID reg_sec_sid = SMMU_SEC_SID_NS;
->  
->      /* CONSTRAINED UNPREDICTABLE choice to have page0/1 be exact aliases */
->      offset &= ~0x10000;
-> +    if (offset >= SMMU_SECURE_REG_START) {
-> +        reg_sec_sid = SMMU_SEC_SID_S;
-> +        offset -= SMMU_SECURE_REG_START;
-> +    }
 > +
-> +    if (smmuv3_reg_is_raz_wi(offset, reg_sec_sid)) {
-> +        *data = 0;
-> +        qemu_log_mask(LOG_GUEST_ERROR,
-> +                      "%s: read from undefined register: bank=%d "
-> +                      "offset=0x%" PRIx64 " (RAZ)\n",
-> +                      __func__, reg_sec_sid, offset);
-> +        trace_smmuv3_read_mmio(offset, *data, size, MEMTX_OK);
-> +        return MEMTX_OK;
-> +    }
+>  struct SMMUv3State {
+>      SMMUState     smmu_state;
 >  
->      switch (size) {
->      case 8:
-> -        r = smmu_readll(s, offset, data, attrs);
-> +        r = smmu_readll(s, offset, data, attrs, reg_sec_sid);
+> @@ -67,7 +75,7 @@ struct SMMUv3State {
+>  
+>      SMMUv3RegBank bank[SMMU_SEC_SID_NUM];
+>  
+> -    qemu_irq     irq[4];
+> +    qemu_irq     irq[SMMU_IRQ_NUM];
+>      QemuMutex mutex;
+>      char *stage;
+>      uint8_t identifier;
+> @@ -104,6 +112,7 @@ struct SMMUv3Class {
+>  };
+>  
+>  bool smmuv3_ats_enabled(struct SMMUv3State *s);
+> +int smmuv3_get_num_irqs(struct SMMUv3State *s);
+>  
+>  #define TYPE_ARM_SMMUV3   "arm-smmuv3"
+>  OBJECT_DECLARE_TYPE(SMMUv3State, SMMUv3Class, ARM_SMMUV3)
+> diff --git a/include/hw/arm/virt.h b/include/hw/arm/virt.h
+> index 22e66d1a113..e1ec8fe53d4 100644
+> --- a/include/hw/arm/virt.h
+> +++ b/include/hw/arm/virt.h
+> @@ -79,6 +79,7 @@ enum {
+>      VIRT_GICV5_ITS_TR_EL3,
+>      VIRT_GICV5_ITS_TR_REALM,
+>      VIRT_SMMU,
+> +    VIRT_SMMU_SECURE,
+>      VIRT_UART0,
+>      VIRT_MMIO,
+>      VIRT_RTC,
+> diff --git a/hw/arm/sbsa-ref.c b/hw/arm/sbsa-ref.c
+> index 158b461eb48..ad6d0171723 100644
+> --- a/hw/arm/sbsa-ref.c
+> +++ b/hw/arm/sbsa-ref.c
+> @@ -82,6 +82,7 @@ enum {
+>      SBSA_GWDT_REFRESH,
+>      SBSA_GWDT_CONTROL,
+>      SBSA_SMMU,
+> +    SBSA_SMMU_SECURE,
+>      SBSA_UART,
+>      SBSA_RTC,
+>      SBSA_PCIE,
+> @@ -155,6 +156,7 @@ static const int sbsa_ref_irqmap[] = {
+>      [SBSA_XHCI] = 11,
+>      [SBSA_SMMU] = 12, /* ... to 15 */
+>      [SBSA_GWDT_WS0] = 16,
+> +    [SBSA_SMMU_SECURE] = 17,
+>  };
+>  
+>  static uint64_t sbsa_ref_cpu_mp_affinity(SBSAMachineState *sms, int idx)
+> @@ -618,6 +620,7 @@ static void create_smmu(const SBSAMachineState *sms, PCIBus *bus,
+>  {
+>      hwaddr base = sbsa_ref_memmap[SBSA_SMMU].base;
+>      int irq =  sbsa_ref_irqmap[SBSA_SMMU];
+> +    int secure_irq = sbsa_ref_irqmap[SBSA_SMMU_SECURE];
+>      DeviceState *dev;
+>      int i;
+>  
+> @@ -636,6 +639,11 @@ static void create_smmu(const SBSAMachineState *sms, PCIBus *bus,
+>          sysbus_connect_irq(SYS_BUS_DEVICE(dev), i,
+>                             qdev_get_gpio_in(sms->gic, irq + i));
+>      }
+> +    for (i = SMMU_IRQ_NUM_NS; i < smmuv3_get_num_irqs(ARM_SMMUV3(dev)); i++) {
+> +        sysbus_connect_irq(SYS_BUS_DEVICE(dev), i,
+> +                           qdev_get_gpio_in(sms->gic,
+> +                                            secure_irq + i - SMMU_IRQ_NUM_NS));
+> +    }
+>  }
+>  
+>  static void create_pcie(SBSAMachineState *sms,
+> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
+> index 54647964c21..97a8663349e 100644
+> --- a/hw/arm/smmuv3.c
+> +++ b/hw/arm/smmuv3.c
+> @@ -49,23 +49,30 @@
+>   *
+>   * @irq: irq type
+>   * @gerror_mask: mask of gerrors to toggle (relevant if @irq is GERROR)
+> + * @sec_sid: security state of the programming interface
+>   */
+>  static void smmuv3_trigger_irq(SMMUv3State *s, SMMUIrq irq,
+> -                               uint32_t gerror_mask)
+> +                               uint32_t gerror_mask, SMMUSecSID sec_sid)
+>  {
+> -    SMMUSecSID sec_sid = SMMU_SEC_SID_NS;
+>      SMMUv3RegBank *bank = smmuv3_bank(s, sec_sid);
+> +    int irq_index = irq;
+>  
+>      bool pulse = false;
+>  
+>      switch (irq) {
+>      case SMMU_IRQ_EVTQ:
+> +        if (sec_sid == SMMU_SEC_SID_S) {
+> +            irq_index = SMMU_IRQ_S_EVTQ;
+> +        }
+
+
+Instead of these repeated checks, I wonder if we can do better, as
+having one bit in index for the secure interrupt that can be or-ed
+with the NS one or add an S_IRQ offset.
+
+>          pulse = smmuv3_eventq_irq_enabled(s, sec_sid);
 >          break;
->      case 4:
-> -        r = smmu_readl(s, offset, data, attrs);
-> +        r = smmu_readl(s, offset, data, attrs, reg_sec_sid);
+>      case SMMU_IRQ_PRIQ:
+>          qemu_log_mask(LOG_UNIMP, "PRI not yet supported\n");
 >          break;
->      default:
->          r = MEMTX_ERROR;
+>      case SMMU_IRQ_CMD_SYNC:
+> +        if (sec_sid == SMMU_SEC_SID_S) {
+> +            irq_index = SMMU_IRQ_S_CMD_SYNC;
+> +        }
+>          pulse = true;
+>          break;
+>      case SMMU_IRQ_GERROR:
+> @@ -73,6 +80,9 @@ static void smmuv3_trigger_irq(SMMUv3State *s, SMMUIrq irq,
+>          uint32_t pending = bank->gerror ^ bank->gerrorn;
+>          uint32_t new_gerrors = ~pending & gerror_mask;
+>  
+> +        if (sec_sid == SMMU_SEC_SID_S) {
+> +            irq_index = SMMU_IRQ_S_GERROR;
+> +        }
+>          if (!new_gerrors) {
+>              /* only toggle non pending errors */
+>              return;
+> @@ -85,14 +95,14 @@ static void smmuv3_trigger_irq(SMMUv3State *s, SMMUIrq irq,
+>      }
+>      }
+>      if (pulse) {
+> -            trace_smmuv3_trigger_irq(irq);
+> -            qemu_irq_pulse(s->irq[irq]);
+> +            trace_smmuv3_trigger_irq(irq_index);
+> +            qemu_irq_pulse(s->irq[irq_index]);
+>      }
+>  }
+>  
+> -static void smmuv3_write_gerrorn(SMMUv3State *s, uint32_t new_gerrorn)
+> +static void smmuv3_write_gerrorn(SMMUv3State *s, uint32_t new_gerrorn,
+> +                                 SMMUSecSID sec_sid)
+>  {
+> -    SMMUSecSID sec_sid = SMMU_SEC_SID_NS;
+>      SMMUv3RegBank *bank = smmuv3_bank(s, sec_sid);
+>      uint32_t pending = bank->gerror ^ bank->gerrorn;
+>      uint32_t toggled = bank->gerrorn ^ new_gerrorn;
+> @@ -173,7 +183,7 @@ static MemTxResult smmuv3_write_eventq(SMMUv3State *s, SMMUSecSID sec_sid,
+>      }
+>  
+>      if (!smmuv3_q_empty(q)) {
+> -        smmuv3_trigger_irq(s, SMMU_IRQ_EVTQ, 0);
+> +        smmuv3_trigger_irq(s, SMMU_IRQ_EVTQ, 0, sec_sid);
+>      }
+>      return MEMTX_OK;
+>  }
+> @@ -187,7 +197,8 @@ void smmuv3_propagate_event(SMMUv3State *s, Evt *evt, SMMUSecSID sec_sid)
+>      QEMU_LOCK_GUARD(&s->mutex);
+>      r = smmuv3_write_eventq(s, sec_sid, evt);
+>      if (r != MEMTX_OK) {
+> -        smmuv3_trigger_irq(s, SMMU_IRQ_GERROR, R_GERROR_EVENTQ_ABT_ERR_MASK);
+> +        smmuv3_trigger_irq(s, SMMU_IRQ_GERROR,
+> +                           R_GERROR_EVENTQ_ABT_ERR_MASK, sec_sid);
+>      }
+>  }
+>  
+> @@ -1483,7 +1494,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+>          switch (type) {
+>          case SMMU_CMD_SYNC:
+>              if (CMD_SYNC_CS(&cmd) & CMD_SYNC_SIG_IRQ) {
+> -                smmuv3_trigger_irq(s, SMMU_IRQ_CMD_SYNC, 0);
+> +                smmuv3_trigger_irq(s, SMMU_IRQ_CMD_SYNC, 0, sec_sid);
+>              }
+>              break;
+>          case SMMU_CMD_PREFETCH_CONFIG:
+> @@ -1733,7 +1744,8 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+>      if (cmd_error) {
+>          trace_smmuv3_cmdq_consume_error(smmu_cmd_string(type), cmd_error);
+>          smmu_write_cmdq_err(s, cmd_error, sec_sid);
+> -        smmuv3_trigger_irq(s, SMMU_IRQ_GERROR, R_GERROR_CMDQ_ERR_MASK);
+> +        smmuv3_trigger_irq(s, SMMU_IRQ_GERROR,
+> +                           R_GERROR_CMDQ_ERR_MASK, sec_sid);
+>      }
+>  
+>      trace_smmuv3_cmdq_consume_out(Q_PROD(q), Q_CONS(q),
+> @@ -1849,7 +1861,7 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
+>          bank->irq_ctrl = data;
+>          break;
+>      case A_GERRORN:
+> -        smmuv3_write_gerrorn(s, data);
+> +        smmuv3_write_gerrorn(s, data, reg_sec_sid);
+>          /*
+>           * By acknowledging the CMDQ_ERR, SW may notify cmds can
+>           * be processed again
+> @@ -2239,11 +2251,16 @@ static const MemoryRegionOps smmu_mem_ops = {
+>      },
+>  };
+>  
+> +int smmuv3_get_num_irqs(SMMUv3State *s)
+> +{
+> +    return SMMU_IRQ_NUM;
+> +}
+> +
+>  static void smmu_init_irq(SMMUv3State *s, SysBusDevice *dev)
+>  {
+>      int i;
+>  
+> -    for (i = 0; i < ARRAY_SIZE(s->irq); i++) {
+> +    for (i = 0; i < smmuv3_get_num_irqs(s); i++) {
+>          sysbus_init_irq(dev, &s->irq[i]);
+>      }
+>  }
+> diff --git a/hw/arm/virt-acpi-build.c b/hw/arm/virt-acpi-build.c
+> index d368913e766..43529b73e4a 100644
+> --- a/hw/arm/virt-acpi-build.c
+> +++ b/hw/arm/virt-acpi-build.c
+> @@ -1169,7 +1169,8 @@ static void acpi_dsdt_add_tegra241_cmdqv(Aml *scope, VirtMachineState *vms)
+>          sbdev = SYS_BUS_DEVICE(obj);
+>          base = platform_bus_get_mmio_addr(pbus, sbdev, 1);
+>          base += vms->memmap[VIRT_PLATFORM_BUS].base;
+> -        irq = platform_bus_get_irqn(pbus, sbdev, NUM_SMMU_IRQS);
+> +        irq = platform_bus_get_irqn(pbus, sbdev,
+> +                                    smmuv3_get_num_irqs(ARM_SMMUV3(obj)));
+>          irq += vms->irqmap[VIRT_PLATFORM_BUS];
+>          irq += ARM_SPI_BASE;
+>  
+> diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+> index 0b11f7e328c..d1e12ae1b54 100644
+> --- a/hw/arm/virt.c
+> +++ b/hw/arm/virt.c
+> @@ -267,6 +267,7 @@ static const int a15irqmap[] = {
+>      [VIRT_UART1] = 8,
+>      [VIRT_ACPI_GED] = 9,
+>      [VIRT_GWDT_WS0] = 10,
+> +    [VIRT_SMMU_SECURE] = 11,
+>      [VIRT_MMIO] = 16, /* ...to 16 + NUM_VIRTIO_TRANSPORTS - 1 */
+>      [VIRT_GIC_V2M] = 48, /* ...to 48 + NUM_GICV2M_SPIS - 1 */
+>      [VIRT_SMMU] = 74,    /* ...to 74 + NUM_SMMU_IRQS - 1 */
+> @@ -2069,6 +2070,7 @@ static void create_smmu(const VirtMachineState *vms, PCIBus *bus)
+>  {
+>      VirtMachineClass *vmc = VIRT_MACHINE_GET_CLASS(vms);
+>      int irq =  vms->irqmap[VIRT_SMMU];
+> +    int secure_irq = vms->irqmap[VIRT_SMMU_SECURE];
+>      int i;
+>      hwaddr base = vms->memmap[VIRT_SMMU].base;
+>      hwaddr size = vms->memmap[VIRT_SMMU].size;
+> @@ -2095,6 +2097,11 @@ static void create_smmu(const VirtMachineState *vms, PCIBus *bus)
+>          sysbus_connect_irq(SYS_BUS_DEVICE(dev), i,
+>                             qdev_get_gpio_in(vms->gic, irq + i));
+>      }
+> +    for (i = SMMU_IRQ_NUM_NS; i < smmuv3_get_num_irqs(ARM_SMMUV3(dev)); i++) {
+> +        sysbus_connect_irq(SYS_BUS_DEVICE(dev), i,
+> +                           qdev_get_gpio_in(vms->gic,
+> +                                            secure_irq + i - SMMU_IRQ_NUM_NS));
+> +    }
+>      create_smmuv3_dt_bindings(vms, base, size, irq);
+>  }
+>  
 > -- 
 > 2.34.1
 > 

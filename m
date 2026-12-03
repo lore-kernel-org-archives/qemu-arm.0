@@ -1,89 +1,89 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B39D2606A322
-	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 11:51:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 412B2606A33B
+	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 11:52:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Cx69tCMz
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Uj1Ybz3p
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZ4kS-0006Oq-29; Thu, 03 Dec 2026 06:13:12 -0500
+	id 1xZ4jM-0003xY-KI; Thu, 03 Dec 2026 06:12:05 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZ4j9-0003me-Sn
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:11:51 -0500
-Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
+ id 1xZ4it-0003bH-10
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:11:38 -0500
+Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZ4j7-0008PO-So
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:11:51 -0500
-Received: by mail-wr1-x429.google.com with SMTP id
- ffacd0b85a97d-49412eb1474so9529259f8f.3
- for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 03:11:49 -0800 (PST)
+ id 1xZ4io-0007xx-K7
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:11:34 -0500
+Received: by mail-wr1-x42c.google.com with SMTP id
+ ffacd0b85a97d-4c4b8e58cfeso3444371f8f.3
+ for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 03:11:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796296308; x=1796901108; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796296289; x=1796901089; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=KlsnyIi/NN2RHhWEu25EI7h2kKJnrQ2fWA5+tmewhyk=;
- b=Cx69tCMz6gz61dPqJe3xBCIAe9Qx0gd6+HY2d0Zi35iBE96ELG2g9kCjZbUdH0NSok
- tIshduuE7ddwRLm+Z7pfK0uDMtqIDQQK4tmJTizoL6G7YuFXgIXz5ZFNfJOw0cPCByWJ
- s9PSMfJR2H08LZQha2RXgp5RCO8Aa7Fv40/y74X6JEiba3YKYBAwIIprBYdcv/AL6PsE
- xKw15CBxe7HzLHyvGYjhVloeQyzwuGB0VfPusis4zvOdqIVGce39iNFSSyuDpx2Fbk99
- GOf/hBtjRDSwl0RqhtYH4XsDeeLTPXm7WMlwUkVSZLFOAWwMjggdtR2n0kVNc8ntviEr
- uYww==
+ bh=bXdBxKjMKZxmHyclnGNhoWJfHDQtXQtwqaX7EyqmEFU=;
+ b=Uj1Ybz3pe/oFA5IXR+FvJQHW8h0O5dX2ag8ozyhp9XLLWHy+Kkmh4qkP7ROnkpE6Bb
+ T0uuHlsO/d86St5XtkRWGPli+bGRg3VKKjcnvJGcBTHCtgrNzXDP68ox63WFEOSi10Vw
+ I/WONJdaobJ5Re5WcqKj3MylPYMreiIWuG2sCAv/3yq76ziBSNPfW6RwftGrjb29WsoV
+ uZX0nKtP+uA+DKMI5LOgShT+ctDeviO8fmm+DEDWody4VrrL+1TuAGyEK/vI5i1zdIk5
+ bPcgRT7nLp7MsDiR6dqfT4MLprEVfE4xXeY2zxHZnsPZopR9MVS36aKot/dici5VCB++
+ ktUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796296308; x=1796901108;
+ d=1e100.net; s=20260707; t=1796296289; x=1796901089;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=KlsnyIi/NN2RHhWEu25EI7h2kKJnrQ2fWA5+tmewhyk=;
- b=08wG4ilPRVSiaYBQGkqvGEeFf7ps+1aStyyNutZx2hdlZJtnaMaUTQVdATHEuG2o8n
- ooyh/BngOt5mKaP2eHUfVDhCbusLQRa6hjzerbTBnTF66wNKChUg621N+NLqntyNPlGm
- pyk7L6wWjC8hseNoAMHjgKsMtdjx1gYiP/QTa58CRkTt2bCHXCyHyA3G/CClAHFSX9L8
- u/awrrpxd+nHtIMPu5HuLYSIKDyYA1g5GZucQJ6sOKCjD2zFbDit1047ZLorvyDNU0wZ
- OWRc/oM2S44Avbg/4lRU3RYgq8xr90+c698bOyfB5c7+u+5IrUoVlrOoLQ20sYPW56v9
- 1Glw==
-X-Gm-Message-State: APuU4Z+AXnbBpU9fvuwSgiipQ37hqj9zS4tGko7CWD6Q/GbbU/7r6IEN
- C+ELRAFGEvjnBf3Sv6XOrt8Isqc/jKAz1VADYXKXT2/vxKJX3nZfohtxt1cxK5+Nlvh7NFzh2K3
- 2mFNt
-X-Gm-Gg: AZFdTZeo1RL6mct56qrRHbqFZFW4GdWzxkfbuTQR+sx+K/QdV0r44tR3HKVlwpUIK8V
- mgLIvCWNtD/afZ84zjy5mCSJRbguZNp2wCT6AblPFuam+KfyqM7/gve0fu/L+XQw1mR69EY+UfM
- pdwYBvC0CC3KmCVqUTICH9Qos1xlnlzPHl76ns52s7Z8JY4q13wl+8SLHqOets5qwSfUKiU1V4B
- jx0NCt295wb0hD+EVD8wWCfpWij3Lu4X4Drz2qewb2MwUhpg99vQbuQRmBxQ0p9rTaj6LOEbRKF
- aihCjidWtOUT3bGnOkd1zM+QOr6v6UDJDU21HB39XATPDGj6l4OJ/V5CWictLZf/bjCCn0RGh6b
- 4KP3R7cR+L6VVYKKiEhtHUwO53/JAAFfWMQo0eG77I6XaduvWhwic379fyvFPvXAVQA8XYomJV4
- KsXPuN9hVMwAOUTbUnqNare7KvWR2jFPO1TpUlVeuUPFTLs1LZZSoJkiOGq2Jj3b/EfVDUMgkhu
- 6V32ntDVJrpqDBW3mLnT84btMJXDJ9uyyVCUrxONjVX5fStfnDqG41HAFbdWyJQnRc5KyBde69t
- /Z6nQdM13xdysUpkYoTvx/ctEIx5d36Wu35traANyQEITTZ45XSNMkbSZU+LMqvQbKM+SfWPYr1
- 3iGXw/KCFtTljT2xuOMpd+wcGnWaOqPp3ZQ==
-X-Received: by 2002:a05:6000:184a:b0:48d:fd4d:7fbe with SMTP id
- ffacd0b85a97d-4abad6a42f2mr94229381f8f.2.1796296308388; 
- Thu, 03 Dec 2026 03:11:48 -0800 (PST)
+ bh=bXdBxKjMKZxmHyclnGNhoWJfHDQtXQtwqaX7EyqmEFU=;
+ b=CqKZC/SKwMaH3u4XIgNVTUPEgKOOWZcm2lrrpM7N2Ywm8u5RfbqQhzr5pBp6+7kwxS
+ gv/9m2CYgRS5/DGxsl2sedzU1jlm/nnZmzUR3MKlL4amcfaAwXEMSsQm5JpwRlOPJszT
+ VxWpjZr/YC096D0qxSwscUFVrho0NFQY/t3mGqYYfU+Gi09COAxyr9WzPe0douhC79gl
+ ECc040IzXZ8TEDOUEDxh7AOP82N4sQZQjWF9j9jnVyWe1K/+aAY3qamQh+Yzr/zq03Ys
+ ttMXwq7XESRJDCZj/F5NtPmbvxTzPsSgMW6zdW9O9Oeq60TI1YNfXLE4oA2/yaNfQI1k
+ fd2g==
+X-Gm-Message-State: APuU4Z9pbHrdwW70RJmxIvzkaMmv5WnB9kPYMCyTSQyw4tBJGL2rtsjz
+ URluCR6QTAkKvrIF4sXB2i71uCHE4epD+bxNvdenNvldwf8enYNYmrz5XwyegziNTpned/G14lY
+ CSPCE
+X-Gm-Gg: AZFdTZcsjRHGVWYRBP+A82tyva3g6PKH+7qApi77YkyeXxMUUl+y+lvWWfoKt41IiU9
+ 4x5iHG7Aq0gBtumpxTtI7EIIrTN/XShDZO4p6o5VhMp7JEma6EJaD7DVXudHzQ9Eo8m0jF/eog3
+ O7G9+EGLsa9EzpQiesE/AaiilmkqVIo6/tGwArfUIuyOlH18CRbLNwnuJxpp8Na2Ct97EDWPon/
+ J1HYfRu9r4O5VVAt1MoxEXlVbIE4KXx/mtl6uCshWnZFjrZRVFBfXW5RLLoyLZCv5ndj2yAv9Yb
+ axj8kAumji14ykNsXNyGeQsx3qQvEqfkBkar64yfZsN0W+1yZo5z8HAx2klFTFbPF/EcPUnqIoO
+ RfDQCh8n8KzZUP9Wl+jJICngYVC2dW2H2y8fXJ8hDr2aqEaCIysSpVRXDPxpIzcirxsmpW5/feX
+ Pbq6I1D5h0e1lzPBKgJZM/gJFUW+gFgZi8RmWQWOHJoZX4WC25Z6w0Fer1u6ADS5DOBF7YFPRnz
+ WDjYs6tNqUj3+oPLmPOe3Cr3fSJDV1qz2OAwVGzyZSDN9vqeFIehfB3SGKBK98huhsd8oZ//7D4
+ l4Zlk30L2jfMYEwonGCRh2he9faOc0VgmaihOM8oAozCy8Htieq4Vs0GfCSwSDuad4/2zv11Q/m
+ CetqMH5BxomV1TI8OCPwoPD336zyZHrZKxg==
+X-Received: by 2002:a05:6000:22c5:b0:4a6:5a2a:f4c4 with SMTP id
+ ffacd0b85a97d-4b9aa3c6189mr59300332f8f.37.1796296289167; 
+ Thu, 03 Dec 2026 03:11:29 -0800 (PST)
 Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab69bf630esm85714755f8f.16.2026.12.03.03.11.47
+ ffacd0b85a97d-4ab69bf630esm85714755f8f.16.2026.12.03.03.11.28
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 03:11:47 -0800 (PST)
+ Thu, 03 Dec 2026 03:11:28 -0800 (PST)
 From: Peter Maydell <peter.maydell@linaro.org>
 To: qemu-arm@nongnu.org,
 	qemu-devel@nongnu.org
 Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Subject: [PATCH v2 27/77] target/arm: GICv5 cpuif: ask the GIC for the virtual
- HPPI
-Date: Thu,  3 Dec 2026 11:10:28 +0000
-Message-ID: <20261203111118.1380524-28-peter.maydell@linaro.org>
+Subject: [PATCH v2 09/77] target/arm: GICv5 cpuif: Implement GIC fine-grained
+ trap registers
+Date: Thu,  3 Dec 2026 11:10:10 +0000
+Message-ID: <20261203111118.1380524-10-peter.maydell@linaro.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203111118.1380524-1-peter.maydell@linaro.org>
 References: <20261203111118.1380524-1-peter.maydell@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::429;
- envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x429.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::42c;
+ envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x42c.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -105,66 +105,210 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Now that we have an implementation of ICH_CONTEXTR_EL2 and the API to
-the IRS provides a way to query the virtual HPPI candidate, we can
-fix the TODO remark in gic_virt_hppi() by making the cpuif ask the
-IRS for its virtual HPPI candidate.
+The GICv5 cpu interface includes a set of fine-grained trap registers
+which allow a hypervisor to trap guest accesses to the various GIC
+cpu interface registers and instructions.  We implement this using
+the existing fine-grained-trap mechanism.
+
+This commit provides the definitions of the FGT register bits and the
+registers themselves; we will mark up the cpreg definitions with the
+fgt trap information in the following commit.
+
+Note that because FGWTE3 has only write-traps and the indexes into
+fgt_read[] and fgt_write[] have to line up, we leave a gap in the
+fgt_read[] array for the unused slot.  We could have moved FGTWE3 to
+the end of the array, since the array location isn't encoded in the
+migration stream, but that only saves us 8 bytes in the CPU struct
+size and leaves the possibility that we forget about the need to
+align the read/write indexes next time we add an FGT feature.
 
 Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
 ---
- target/arm/tcg/gicv5-cpuif.c | 27 +++++++++++++++++++++------
- 1 file changed, 21 insertions(+), 6 deletions(-)
+ target/arm/cpregs.h          | 85 +++++++++++++++++++++++++++++++++++-
+ target/arm/cpu.h             | 10 +++--
+ target/arm/tcg/gicv5-cpuif.c | 22 ++++++++++
+ 3 files changed, 111 insertions(+), 6 deletions(-)
 
+diff --git a/target/arm/cpregs.h b/target/arm/cpregs.h
+index ce651a4faa6..e46c8c979e1 100644
+--- a/target/arm/cpregs.h
++++ b/target/arm/cpregs.h
+@@ -389,12 +389,16 @@ typedef enum CPAccessResult {
+ /* Indexes into fgt_read[] */
+ #define FGTREG_HFGRTR 0
+ #define FGTREG_HDFGRTR 1
+-/* Indexes into fgt_write[] */
++/* 2 unused: FGWTE3 doesn't have read-traps */
++#define FGTREG_ICH_HFGRTR 3 /* GICv5 */
++/* Indexes into fgt_write[]; these must align with the fgt_read[] ones */
+ #define FGTREG_HFGWTR 0
+ #define FGTREG_HDFGWTR 1
+ #define FGTREG_FGWTE3 2
+-/* Indexes into fgt_exec[] */
++#define FGTREG_ICH_HFGWTR 3 /* GICv5 */
++/* Indexes into fgt_exec[] (these don't have to line up with read/write) */
+ #define FGTREG_HFGITR 0
++#define FGTREG_ICH_HFGITR 1 /* GICv5 */
+ 
+ FIELD(HFGRTR_EL2, AFSR0_EL1, 0, 1)
+ FIELD(HFGRTR_EL2, AFSR1_EL1, 1, 1)
+@@ -720,6 +724,45 @@ FIELD(FGWTE3_EL3, TTBR0_EL3, 20, 1)
+ FIELD(FGWTE3_EL3, VBAR_EL3, 21, 1)
+ FIELD(FGWTE3_EL3, GPCBW_EL3, 22, 1)
+ 
++/* These are the GICv5 fine-grained trap registers */
++FIELD(ICH_HFGRTR_EL2, ICC_APR_EL1, 0, 1)
++FIELD(ICH_HFGRTR_EL2, ICC_IDRN_EL1, 1, 1)
++FIELD(ICH_HFGRTR_EL2, ICC_CR0_EL1, 2, 1)
++/* Bit 3 is RES1 */
++FIELD(ICH_HFGRTR_EL2, ICC_HPPIR_EL1, 4, 1)
++FIELD(ICH_HFGRTR_EL2, ICC_PCR_EL1, 5, 1)
++FIELD(ICH_HFGRTR_EL2, ICC_ICSR_EL1, 6, 1)
++FIELD(ICH_HFGRTR_EL2, ICC_IAFFIDR_EL1, 7, 1)
++FIELD(ICH_HFGRTR_EL2, ICC_PPI_HMRN_EL1, 16, 1)
++FIELD(ICH_HFGRTR_EL2, ICC_PPI_ENABLERN_EL1, 17, 1)
++FIELD(ICH_HFGRTR_EL2, ICC_PPI_PENDRN_EL1, 18, 1)
++FIELD(ICH_HFGRTR_EL2, ICC_PPI_PRIORITYRN_EL1, 19, 1)
++FIELD(ICH_HFGRTR_EL2, ICC_PPI_ACTIVERN_EL1, 20, 1)
++/* All RES1 bits in this register */
++#define ICH_HFGRTR_EL2_RES1_MASK (1 << 3)
++
++/* Matches ICH_HFGRTR_EL2, but bits for RO regs are RES0 */
++FIELD(ICH_HFGWTR_EL2, ICC_APR_EL1, 0, 1)
++FIELD(ICH_HFGWTR_EL2, ICC_CR0_EL1, 2, 1)
++FIELD(ICH_HFGWTR_EL2, ICC_PCR_EL1, 5, 1)
++FIELD(ICH_HFGWTR_EL2, ICC_ICSR_EL1, 6, 1)
++FIELD(ICH_HFGWTR_EL2, ICC_PPI_ENABLERN_EL1, 17, 1)
++FIELD(ICH_HFGWTR_EL2, ICC_PPI_PENDRN_EL1, 18, 1)
++FIELD(ICH_HFGWTR_EL2, ICC_PPI_PRIORITYRN_EL1, 19, 1)
++FIELD(ICH_HFGWTR_EL2, ICC_PPI_ACTIVERN_EL1, 20, 1)
++
++FIELD(ICH_HFGITR_EL2, GICCDEN, 0, 1);
++FIELD(ICH_HFGITR_EL2, GICCDDIS, 1, 1);
++FIELD(ICH_HFGITR_EL2, GICCDPRI, 2, 1);
++FIELD(ICH_HFGITR_EL2, GICCDAFF, 3, 1);
++FIELD(ICH_HFGITR_EL2, GICCDPEND, 4, 1);
++FIELD(ICH_HFGITR_EL2, GICCDRCFG, 5, 1);
++FIELD(ICH_HFGITR_EL2, GICCDHM, 6, 1);
++FIELD(ICH_HFGITR_EL2, GICCDEOI, 7, 1);
++FIELD(ICH_HFGITR_EL2, GICCDDI, 8, 1);
++FIELD(ICH_HFGITR_EL2, GICRCDIA, 9, 1);
++FIELD(ICH_HFGITR_EL2, GICRCDNMIA, 10, 1);
++
+ FIELD(FGT, NXS, 13, 1) /* Honour HCR_EL2.FGTnXS to suppress FGT */
+ /* Which fine-grained trap bit register to check, if any */
+ FIELD(FGT, TYPE, 10, 3)
+@@ -798,6 +841,9 @@ typedef enum FGTBit {
+     FGT_HDFGWTR = FGT_W | (FGTREG_HDFGWTR << R_FGT_IDX_SHIFT),
+     FGT_HFGITR = FGT_EXEC | (FGTREG_HFGITR << R_FGT_IDX_SHIFT),
+     FGT_FGWTE3 = FGT_W | (FGTREG_FGWTE3 << R_FGT_IDX_SHIFT),
++    FGT_ICH_HFGRTR = FGT_RW | (FGTREG_ICH_HFGRTR << R_FGT_IDX_SHIFT),
++    FGT_ICH_HFGWTR = FGT_W | (FGTREG_ICH_HFGWTR << R_FGT_IDX_SHIFT),
++    FGT_ICH_HFGITR = FGT_EXEC | (FGTREG_ICH_HFGITR << R_FGT_IDX_SHIFT),
+ 
+     /* Trap bits in HFGRTR_EL2 / HFGWTR_EL2, starting from bit 0. */
+     DO_BIT(HFGRTR, AFSR0_EL1),
+@@ -955,6 +1001,41 @@ typedef enum FGTBit {
+     DO_EL3_BIT(FGWTE3, TTBR0_EL3),
+     DO_EL3_BIT(FGWTE3, VBAR_EL3),
+     DO_EL3_BIT(FGWTE3, GPCBW_EL3),
++
++    /*
++     * Trap bits in ICH_HFGRTR_EL2 / ICH_HFGWTR_EL2, starting from bit 0.
++     * These are all "trap on 0, don't trap on 1" and don't follow the
++     * "name starts with 'n' if sense is reversed" convention of the
++     * main FEAT_FGT registers.
++     */
++    DO_REV_BIT(ICH_HFGRTR, ICC_APR_EL1),
++    DO_REV_BIT(ICH_HFGRTR, ICC_IDRN_EL1),
++    DO_REV_BIT(ICH_HFGRTR, ICC_CR0_EL1),
++    DO_REV_BIT(ICH_HFGRTR, ICC_HPPIR_EL1),
++    DO_REV_BIT(ICH_HFGRTR, ICC_PCR_EL1),
++    DO_REV_BIT(ICH_HFGRTR, ICC_ICSR_EL1),
++    DO_REV_BIT(ICH_HFGRTR, ICC_IAFFIDR_EL1),
++    DO_REV_BIT(ICH_HFGRTR, ICC_PPI_HMRN_EL1),
++    DO_REV_BIT(ICH_HFGRTR, ICC_PPI_ENABLERN_EL1),
++    DO_REV_BIT(ICH_HFGRTR, ICC_PPI_PENDRN_EL1),
++    DO_REV_BIT(ICH_HFGRTR, ICC_PPI_PRIORITYRN_EL1),
++    DO_REV_BIT(ICH_HFGRTR, ICC_PPI_ACTIVERN_EL1),
++
++    /*
++     * Trap bits in ICH_HFGITR_EL2, starting from bit 0.  These also
++     * are all "trap on 0".
++     */
++    DO_REV_BIT(ICH_HFGITR, GICCDEN),
++    DO_REV_BIT(ICH_HFGITR, GICCDDIS),
++    DO_REV_BIT(ICH_HFGITR, GICCDPRI),
++    DO_REV_BIT(ICH_HFGITR, GICCDAFF),
++    DO_REV_BIT(ICH_HFGITR, GICCDPEND),
++    DO_REV_BIT(ICH_HFGITR, GICCDRCFG),
++    DO_REV_BIT(ICH_HFGITR, GICCDHM),
++    DO_REV_BIT(ICH_HFGITR, GICCDEOI),
++    DO_REV_BIT(ICH_HFGITR, GICCDDI),
++    DO_REV_BIT(ICH_HFGITR, GICRCDIA),
++    DO_REV_BIT(ICH_HFGITR, GICRCDNMIA),
+ } FGTBit;
+ 
+ #undef DO_BIT
+diff --git a/target/arm/cpu.h b/target/arm/cpu.h
+index 5e52d552a8a..6db66c67362 100644
+--- a/target/arm/cpu.h
++++ b/target/arm/cpu.h
+@@ -552,11 +552,13 @@ typedef struct CPUArchState {
+          * Fine-Grained Trap registers. We store these as arrays so the
+          * access checking code doesn't have to manually select
+          * HFGRTR_EL2 vs HFDFGRTR_EL2 etc when looking up the bit to test.
+-         * FEAT_FGT2 will add more elements to these arrays.
++         * These include the trap registers for all features which have
++         * FGT-style trapping: FEAT_FGT, FEAT_FGWTE3. GICv5, and (when we
++         * implement it) FEAT_FGT2.
+          */
+-        uint64_t fgt_read[2]; /* HFGRTR, HDFGRTR */
+-        uint64_t fgt_write[3]; /* HFGWTR, HDFGWTR, FGWTE3 */
+-        uint64_t fgt_exec[1]; /* HFGITR */
++        uint64_t fgt_read[4]; /* HFGRTR, HDFGRTR, unused, ICH_HFGRTR */
++        uint64_t fgt_write[4]; /* HFGWTR, HDFGWTR, FGWTE3, ICH_HFGWTR */
++        uint64_t fgt_exec[2]; /* HFGITR, ICH_HFGITR */
+ 
+         /* RME registers */
+         uint64_t gpccr_el3;
 diff --git a/target/arm/tcg/gicv5-cpuif.c b/target/arm/tcg/gicv5-cpuif.c
-index e862afa966f..6d90f3133c9 100644
+index 1a89f56b94c..7ce3a2cc49a 100644
 --- a/target/arm/tcg/gicv5-cpuif.c
 +++ b/target/arm/tcg/gicv5-cpuif.c
-@@ -214,6 +214,19 @@ static GICv5PendingIrq gic_hppi(CPUARMState *env, GICv5Domain domain)
-     return best;
- }
- 
-+static bool gic_get_irs_virt_hppi(CPUARMState *env)
-+{
-+    /*
-+     * Return true if we should ask the IRS for its candidate virtual
-+     * HPPI. We do this only if we have a resident VPE and are not
-+     * ignoring IRS candidate HPPIs because of IRICHPPIDIS.
-+     */
-+    uint64_t ich_contextr_el2 = env->gicv5_cpuif.ich_contextr_el2;
-+
-+    return (ich_contextr_el2 & R_ICH_CONTEXTR_EL2_V_MASK) &&
-+        !(ich_contextr_el2 & R_ICH_CONTEXTR_EL2_IRICHPPIDIS_MASK);
-+}
-+
- static GICv5PendingIrq gic_virt_hppi(CPUARMState *env)
- {
+@@ -979,6 +979,28 @@ static const ARMCPRegInfo gicv5_cpuif_reginfo[] = {
+         .accessfn = access_gicv5_ich_reg,
+         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ich_apr_el2),
+     },
++    {   .name = "ICH_HFGRTR_EL2", .state = ARM_CP_STATE_AA64,
++        .opc0 = 3, .opc1 = 4, .crn = 12, .crm = 9, .opc2 = 4,
++        .access = PL2_RW, .type = ARM_CP_NO_RAW,
++        .nv2_redirect_offset = 0xb10,
++        .accessfn = access_gicv5_ich_reg,
++        .fieldoffset = offsetof(CPUARMState, cp15.fgt_read[FGTREG_ICH_HFGRTR]),
++        .resetvalue = ICH_HFGRTR_EL2_RES1_MASK,
++    },
++    {   .name = "ICH_HFGWTR_EL2", .state = ARM_CP_STATE_AA64,
++        .opc0 = 3, .opc1 = 4, .crn = 12, .crm = 9, .opc2 = 6,
++        .access = PL2_RW, .type = ARM_CP_NO_RAW,
++        .nv2_redirect_offset = 0xb10,
++        .accessfn = access_gicv5_ich_reg,
++        .fieldoffset = offsetof(CPUARMState, cp15.fgt_write[FGTREG_ICH_HFGWTR]),
++    },
++    {   .name = "ICH_HFGITR_EL2", .state = ARM_CP_STATE_AA64,
++        .opc0 = 3, .opc1 = 4, .crn = 12, .crm = 9, .opc2 = 7,
++        .access = PL2_RW, .type = ARM_CP_NO_RAW,
++        .nv2_redirect_offset = 0xb10,
++        .accessfn = access_gicv5_ich_reg,
++        .fieldoffset = offsetof(CPUARMState, cp15.fgt_exec[FGTREG_ICH_HFGITR]),
++    },
      /*
-@@ -236,12 +249,14 @@ static GICv5PendingIrq gic_virt_hppi(CPUARMState *env)
-         return GICV5_PENDING_IRQ_NONE;
-     }
- 
--    /*
--     * TODO: When we implement ICH_CONTEXTR_EL2, we need to check
--     * IRICHPPIDS and if it is 0 get the IRS candidate HPPI.  For now,
--     * set irs_hppi to "no candidate".
--     */
--    irs_hppi = GICV5_PENDING_IRQ_NONE;
-+    if (gic_get_irs_virt_hppi(env)) {
-+        GICv5Common *gic = gicv5_get_gic(env);
-+        GICv5Domain domain = gicv5_logical_domain(env);
-+
-+        irs_hppi = gicv5_get_hppi(gic, domain, true, env->gicv5.cpuidx);
-+    } else {
-+        irs_hppi = GICV5_PENDING_IRQ_NONE;
-+    }
- 
-     /*
-      * If the best PPI and the best interrupt from the IRS have the
+      * Note that DVIR bits RAZ/WI when the PPI isn't assigned to the
+      * current domain, so we will need to mask them when we implement
 -- 
 2.43.0
 

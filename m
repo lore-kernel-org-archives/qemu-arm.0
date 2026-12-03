@@ -1,95 +1,96 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC23E606A334
-	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 12:29:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51B88606A330
+	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 12:29:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dMyn1OVE
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rnONCLUO
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZ4m9-0003Y6-LY; Thu, 03 Dec 2026 06:14:57 -0500
+	id 1xZ4k4-0004wx-PD; Thu, 03 Dec 2026 06:12:50 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZ4jq-0004HF-Gq
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:12:37 -0500
-Received: from mail-wr1-x42b.google.com ([2a00:1450:4864:20::42b])
+ id 1xZ4j5-0003k6-5F
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:11:47 -0500
+Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZ4je-0001aF-5S
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:12:32 -0500
-Received: by mail-wr1-x42b.google.com with SMTP id
- ffacd0b85a97d-4c84abcb549so3056281f8f.1
- for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 03:12:21 -0800 (PST)
+ id 1xZ4j2-00088J-Ai
+ for qemu-arm@nongnu.org; Thu, 03 Dec 2026 06:11:46 -0500
+Received: by mail-wr1-x429.google.com with SMTP id
+ ffacd0b85a97d-490d59c3f0aso6607975f8f.1
+ for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 03:11:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796296341; x=1796901141; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796296301; x=1796901101; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=xcC14HSW3qg3d5lKcuXEsbMF/TtZOmX/CPDbGX0LfvE=;
- b=dMyn1OVEkNw7P/F3S6f3eBbx4PXFcZkKIO9SXyR1sHVh4KYuIp9stmgXX1JeCLf5G8
- QReqE5Y9sB/GHl5WX/Naco9g5GdLqy/bYUg1rvftv1BrIX2a0tPkwAnAYnJsESAD8j4X
- 3EwI4lAq8U+XENaC1DS7JneE5JddTHJ4aVw0RHruzxQY/ITlVVxyrnETSsAmHy4fon+t
- vJgCHcBCnYtx1h0sanpzn4geoBEi30NpVJIA+AMWlrcFumbSLtVN26J0Qr1vybAXnxzy
- 8w8qqHMHsK0lYQEeidBrlCryfBJDLj+GNmjxn1ruZNQ0YgOI+hLP9BPmiroHmfzku6im
- VgaA==
+ bh=QRD9pN/dM97Gwz4ymnclQa2NQFTIEC9aT6VIT9OPusg=;
+ b=rnONCLUOjxTmu7BQdn7dpOC8e08/qe5Tek2i490PmOC1Vm8L9CWckEXaVEBI1x4mJy
+ oEoWMQJotit75XgzckhO13zynhhA6V2BramLvXQZ4PejM8SqssOgm9anCLQbAgeTScql
+ zkRFrD3v/uFgun5dbgAmSG984IemAvhyXc9yLX1J6J2qAeRkYTlWV8ILhPA4eojtmOns
+ I3avOWG1W8Hwqu+OaoBu4U5AfRGtwOwJ6U8r08OPQErDgECBCveNGhF/bzIGflTY3rr5
+ hJSpEIh85NzLgbyVzrCUng//zlk1qF/+goxYrHSxdB57MLX4//8fGRFH9gDPK9dCqQkn
+ ybJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796296341; x=1796901141;
+ d=1e100.net; s=20260707; t=1796296301; x=1796901101;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=xcC14HSW3qg3d5lKcuXEsbMF/TtZOmX/CPDbGX0LfvE=;
- b=XmdviERim49M2VtX4GkZfbRQ7y+esgKjoD4vOBu0MdRi/sQCu3AleVi3wVOBcsfnbx
- gT2KBnoxyt8DT/30THTBaYPuh+S1vp2dSMOX5ISXAcqYLLU7DDNpH5llEZg1+X/CQtWH
- QFboPclHLWfayCmdjf/awYdpoiTVMPNP+N9dU+kRZ08fd9y1/JNWnoPTKJKgoD+RJtq8
- hpi9SU9DTcdcZMe+fZY7uJh55yKgNYoHnCYJ2ezoiR4KibGHq0s2VMBd4zmv8STzFd8Y
- iEDx6t8T72/tBhh7O6PLMJQz5IGYB4kLNcgv3Emp8WtiwBqpTAaBpkXDng3B8VW+rn8g
- CqOQ==
-X-Gm-Message-State: APuU4Z/0brJuT0iyoralpEnWImVocqegJQNKAntF1o+FQpVF3v4oQMtN
- phC1XfqRy5oL9LebTdwPCVHwktnCei14QAPqzE9ZW/PXDBOOQkPziv43VeQTG70Em28Vh+NHgC9
- HCErT
-X-Gm-Gg: AZFdTZcEkz7t54spzkEkrLqaB6qP8BbN0CczRIYoUWJuYmWO4iYCB3Hkxg47pQk3/vG
- veDaObcdCkgih8b5fexFCIHl5LXzkry80/TPjrjkFLcUrCHFikKLJ7l43Ha9Es992XA+cYP6Wwt
- duMJS6a8BroCTjgOJ6iVPjANFuZtRk8r62Z3uFY10on9HJ+jKszNF7S1gwsvx6nMIXnYKJuwkzQ
- E8+WZ3diNr8vpdqvONxHkH2Ao2wz59BHT4HvQ4g0n5Np/w22WLhJQwqZyBOv7dKggr35jij3KBw
- 2id6Bst1x0CXLv0HDQF60T/7v+TiF2zvYeprm7szRUaXJ+fzzb1Y9w88Yos48znj3IhF0jgCd/6
- tAUvdDobePoeh95dGmfCcC2agShQzme5g/sSMv9ghM7TNribzdRyARW4X/X3pg4hwrX6yTbxzhO
- IKghHtu6yOX0fLyDo3lD6NImRTm8sKL0MPY5c+3WE75QP35b/P16shrn06p8glI/B3eG/MbzLpn
- PNMggt4pZYXcYwwoSA5wHUHaEBsEWqGeyHcO6OCE85ptKWG5L5jaqL8DNZKRvGVsdQgEilCPqUL
- KNxaJYUaLf4DawaYRjvBUvRlWeivF5WV9m4XcsdiJ2TpZxh8Qp3dbhYCCyozy5WVOv8GRxUky56
- 00olqchQkJ7tJVe5p/hUwXpCC9EdQiNTCdQ==
-X-Received: by 2002:a05:6000:29d6:b0:493:28c4:331e with SMTP id
- ffacd0b85a97d-4abb31ae161mr54157159f8f.28.1796296340667; 
- Thu, 03 Dec 2026 03:12:20 -0800 (PST)
+ bh=QRD9pN/dM97Gwz4ymnclQa2NQFTIEC9aT6VIT9OPusg=;
+ b=K1PW1iJRtbIQvdKucIONw5x+6pK/voF7hi0jLQVBIfuvsHnLZobz5XhliYh/OAcqkr
+ 43QKpAtq8UXsItmPrG4nC8VrfrZP4FDHk9dgz5gN0UHwyG+O0M7VlC6wH09eTd9XmNQw
+ BkNOFFZMlhtcoPuKteKiHf9wqmL8xqVEHpRT166OjFUXkdJhGsgUMDtAHCqmq399RzHN
+ 72kMfCGbMIuIKIF2JtgRHtOsPAKx1dhbC0/Ag2FaMw8X99sgan2gheaSpBUgMP0vHxP7
+ OIDVzOO37uRAkySokTOfsvPXBdWgYNL99CgXUCQ99oPjWg6mfzRndiRtTa2ZVpLHWEcn
+ 45EQ==
+X-Gm-Message-State: APuU4Z+5a6oRPLp7lW/vtlkSi7puOtbiP1jHzU9q6v4b4Uacm4tZsB2P
+ +6V5ftaJ283AibcinSm6pd+nE/j2InnbvZbZ+zQlqZHzJ6wON7mtugczEk0NVEeBOt5dn2RVYuZ
+ ROQU0
+X-Gm-Gg: AZFdTZe2PgdZWzNXVv7B3dmQBQ9GeU4jzUSTQdLrUNoh9BtdV7UqqiEXv0X7D5DbzKa
+ 9hM0Rsk7JnPMyY15A5TLBWQ+fchSl5KW+u9mm1jDkITXuPgrGafIW21PaKT+jU5iojRG227a4so
+ AOwaid+Xq6lVRGryT8qvIQAh5reZj83Wwm3WP6TRqxIobffkUfM+OWdo5eO8uPjb1q2+DtI6QsN
+ HHwmBzYBmHHtG7ZGpBb6Wm1Kpp1to9BYSWfO2oMRyoIIAOG4sVnCCuLT3hZaFvgpn+y2UM/nc2I
+ rX4tm2LqHSZJQ7ajtWMRoK2YvtX/Wvvllp2cMy+Uc6v1pb22CfANstzUBSTpH+x2Y1QNr/LJMgV
+ 9bV3O/a4sQadwfauvT28QvHYiFAPOZyaPcwhFpJxG55OHLYJZNUTmsbybKpfBj8LhgI5GG9Roef
+ hm61tC1LP8o7wxoSaKmEddzdtVnYCb0y9eYk7NTPGR0L4GDlhKydV7v5vJnkUWpNmUolEjYr+DI
+ 9ZeDbAZbhR3KmQBuyWqTpqOxP8h0YYO7Sx1KMFyveylM+MRuWHkHNiUXlrNu62IelREMVoZGWhn
+ cJ/B/CRXfexy5I/DBz0B49aNIjQItTioYU7ROxWwKFcdkWVga5s6Kuit3SvO/de9Fx/ckkvYTYO
+ 3GRkvAigNhtS+AV/T+ECf3eotlixEeLus0g==
+X-Received: by 2002:a05:6000:4211:b0:4c3:c220:c1a0 with SMTP id
+ ffacd0b85a97d-4c3c220c207mr28384868f8f.56.1796296301213; 
+ Thu, 03 Dec 2026 03:11:41 -0800 (PST)
 Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab69bf630esm85714755f8f.16.2026.12.03.03.12.19
+ ffacd0b85a97d-4ab69bf630esm85714755f8f.16.2026.12.03.03.11.40
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 03:12:20 -0800 (PST)
+ Thu, 03 Dec 2026 03:11:40 -0800 (PST)
 From: Peter Maydell <peter.maydell@linaro.org>
 To: qemu-arm@nongnu.org,
 	qemu-devel@nongnu.org
 Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Subject: [PATCH v2 59/77] hw/intc/arm_gicv5: Implement gicv5_set_resident()
-Date: Thu,  3 Dec 2026 11:11:00 +0000
-Message-ID: <20261203111118.1380524-60-peter.maydell@linaro.org>
+Subject: [PATCH v2 21/77] target/arm: GICv5 cpuif: Implement
+ ICV_PPI_CPENDR<n>_EL1, ICV_PPI_SPENDR<n>_EL1
+Date: Thu,  3 Dec 2026 11:10:22 +0000
+Message-ID: <20261203111118.1380524-22-peter.maydell@linaro.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203111118.1380524-1-peter.maydell@linaro.org>
 References: <20261203111118.1380524-1-peter.maydell@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::42b;
- envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x42b.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::429;
+ envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x429.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -109,249 +110,110 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the GICv5 CPU interface wants to make a VPE resident, it calls
-gicv5_set_resident(). Currently that is a do-nothing placeholder;
-implement the required behaviour of tracking on the IRS side that
-the VPE is resident on this CPU, and remembering the information
-about the doorbell interrupt.
-
-For each CPU, we keep a note of the current VPE that is resident (if
-any), so we have an easy way to get to that information given the CPU
-index in functions like gicv5_set_priority().  Since the only way to
-make a VPE invalid is to make the entire VM invalid, we only need to
-set this info in gicv5_set_resident() and then clear it when a VM
-becomes invalid or the whole VM table is made invalid.
+Implement the redirection of ICC_PPI_CPENDR<n>_EL1 and
+ICC_PPI_SPENDoR<n>_EL1 to the virtual ICV_ versions of these
+registers.  The underlying state here is held in
+ICH_PPI_PENDR<n>_EL2, but the inner-guest facing view has set/clear
+semantics.
 
 Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
 ---
- include/hw/intc/arm_gicv5.h |   5 ++
- hw/intc/arm_gicv5.c         | 115 +++++++++++++++++++++++++++++++++++-
- hw/intc/trace-events        |   2 +
- 3 files changed, 120 insertions(+), 2 deletions(-)
+ target/arm/tcg/gicv5-cpuif.c | 40 ++++++++++++++++++++++++++++++------
+ 1 file changed, 34 insertions(+), 6 deletions(-)
 
-diff --git a/include/hw/intc/arm_gicv5.h b/include/hw/intc/arm_gicv5.h
-index 28417317376..ac85cad3eb5 100644
---- a/include/hw/intc/arm_gicv5.h
-+++ b/include/hw/intc/arm_gicv5.h
-@@ -40,6 +40,8 @@ typedef struct GICv5VMTConfig {
-     GHashTable *vm_cache;
- } GICv5VMTConfig;
- 
-+typedef struct VPE VPE;
-+
- /*
-  * This class is for TCG-specific state for the GICv5.
-  */
-@@ -53,6 +55,9 @@ struct GICv5 {
- 
-     /* We cache the HPPI for each CPU for each domain here */
-     GICv5PendingIrq *hppi[NUM_GICV5_DOMAINS];
-+
-+    /* Array: for each CPU, either NULL or ptr to the resident VPE */
-+    VPE **res_vpe;
- };
- 
- struct GICv5Class {
-diff --git a/hw/intc/arm_gicv5.c b/hw/intc/arm_gicv5.c
-index dcada1b68f5..b1ce04fe414 100644
---- a/hw/intc/arm_gicv5.c
-+++ b/hw/intc/arm_gicv5.c
-@@ -29,11 +29,13 @@ typedef struct VMTE VMTE;
- typedef struct VPE {
-     VMTE *vmte;
-     hwaddr vped_addr;
-+    uint32_t cpuidx; /* CPU we're currently resident on */
-     uint32_t db_intid; /* doorbell interrupt ID */
-     uint8_t dbpm; /* doorbell priority mask */
-     bool valid; /* is the VPE valid? */
-     bool db_valid; /* are doorbell settings valid? */
-     bool db_req; /* is a doorbell requested? */
-+    bool resident; /* is VPE resident on some CPU? */
- } VPE;
- 
- /* In the GICv5VMTConfig::vm_cache this is how we store VMTE info */
-@@ -1176,8 +1178,89 @@ bool gicv5_set_resident(GICv5Common *cs, GICv5Domain domain, bool valid,
-                         uint32_t vpeid, bool db, uint8_t dbpm, uint32_t vmid,
-                         uint32_t cpuidx)
- {
--    /* Until we implement virtualization, SetResident always fails */
--    return true;
-+    VMTE *vmte;
-+    VPE *vpe;
-+    GICv5 *s = ARM_GICV5(cs);
-+    GICv5VMTConfig *cfg = &s->vmt_config[domain];
-+
-+    assert(cpuidx < cs->num_cpus);
-+
-+    if (!gicv5_domain_has_virt(cs, domain) || !cfg->valid) {
-+        return true;
-+    }
-+
-+    /*
-+     * R_PYWKM: if resident VPE is for wrong domain, then ignore
-+     * attempts to set a resident VPE. Allow an attempt to clear the
-+     * resident VPE, but treat DB as zero.
-+     */
-+    if (s->res_vpe[cpuidx] &&
-+        s->res_vpe[cpuidx]->vmte->domain != domain) {
-+        if (valid) {
-+            return true;
-+        }
-+        db = 0;
-+    }
-+
-+    if (valid) {
-+        /* Trying to make a VPE resident */
-+
-+        vmte = g_hash_table_lookup(cfg->vm_cache, GINT_TO_POINTER(vmid));
-+        vpe = vpe_for_vpeid(vmte, vpeid);
-+        if (!vpe) {
-+            return true;
-+        }
-+
-+        if (vpe->resident) {
-+            /*
-+             * Trying to make a VPE resident when it's already
-+             * resident somewhere else is CONSTRAINED UNPREDICTABLE
-+             * per R_JJKJV. We choose to fail the request.
-+             */
-+            return true;
-+        }
-+
-+        vpe->resident = true;
-+        vpe->cpuidx = cpuidx;
-+
-+        s->res_vpe[cpuidx] = vpe;
-+        trace_gicv5_set_resident(domain_name[domain], vmid, vpeid, cpuidx);
-+    } else {
-+        vpe = s->res_vpe[cpuidx];
-+        if (!vpe) {
-+            /* Making non-resident when already no VPE resident */
-+            return true;
-+        }
-+
-+        vmte = vpe->vmte;
-+
-+        vpe->resident = false;
-+        vpe->cpuidx = UINT32_MAX;
-+        vpe->db_req = db;
-+        if (db) {
-+            vpe->dbpm = dbpm;
-+        }
-+        s->res_vpe[cpuidx] = NULL;
-+
-+        trace_gicv5_set_non_resident(domain_name[domain], cpuidx, db, dbpm);
-+
-+        /*
-+         * TODO: when we implement VPE doorbells, we should check whether
-+         * we should immediately generate a doorbell for a VPE that has
-+         * just been made non-resident.
-+         */
-+    }
-+
-+    /*
-+     * Tell the cpuif that the vHPPI for its resident VPE has changed;
-+     * it will then call gicv5_get_hppi() which will return either
-+     * IRQ_NONE if this is make-non-resident or the vHPPI for the
-+     * now-resident VPE if this is make-resident.
-+     */
-+    gicv5_forward_interrupt(cs->cpus[cpuidx], vmte->domain, true);
-+
-+    /* SetResident succeeded */
-+    return false;
+diff --git a/target/arm/tcg/gicv5-cpuif.c b/target/arm/tcg/gicv5-cpuif.c
+index fe77dd9f5cf..63364d9189f 100644
+--- a/target/arm/tcg/gicv5-cpuif.c
++++ b/target/arm/tcg/gicv5-cpuif.c
+@@ -480,26 +480,50 @@ static void gic_ppi_sactive_write(CPUARMState *env, const ARMCPRegInfo *ri,
+     }
  }
  
- static bool read_first_vmte_word(GICv5Common *cs, GICv5VMTConfig *cfg,
-@@ -1560,6 +1643,8 @@ static void irs_vmt_baser_write(GICv5 *s, GICv5Domain domain, uint64_t value)
-             return;
-         }
-         irs_clean_vm_cache(cs, &s->vmt_config[domain]);
-+        /* No VPE is now resident on any CPU */
-+        memset(s->res_vpe, 0, sizeof(*s->res_vpe) * cs->num_cpus);
-         cs->irs_vmt_baser[domain] = FIELD_DP64(cs->irs_vmt_baser[domain],
-                                                IRS_VMT_BASER, VALID, valid);
-         s->vmt_config[domain].valid = false;
-@@ -1712,6 +1797,20 @@ txfail:
-                   "physical address 0x" HWADDR_FMT_plx "\n", vmid, l1_addr);
- }
- 
-+static void remove_res_vpe_by_vmid(GICv5 *s, uint32_t vmid)
++static uint64_t gic_ppi_pend_read(CPUARMState *env, const ARMCPRegInfo *ri)
 +{
-+    /* Remove all res_vpe cached information for VPEs for this VMID */
-+    GICv5Common *cs = ARM_GICV5_COMMON(s);
++    if (gicv5_icv_access(env)) {
++        uint64_t value = env->gicv5_cpuif.ich_ppi_pend[ri->opc2 & 1];
 +
-+    for (int i = 0; i < cs->num_cpus; i++) {
-+        VPE *vpe = s->res_vpe[i];
-+
-+        if (vpe && vpe->vmte->vmid == vmid) {
-+            s->res_vpe[i] = NULL;
-+        }
++        value &= ~env->gicv5_cpuif.ich_ppi_hvi[ri->opc2 & 1];
++        return value;
++    } else {
++        return raw_read(env, ri);
 +    }
 +}
 +
- static void irs_vmap_vmr_write(GICv5 *s, GICv5Domain domain, uint64_t value)
+ static void gic_ppi_cpend_write(CPUARMState *env, const ARMCPRegInfo *ri,
+                                 uint64_t value)
  {
-     GICv5Common *cs = ARM_GICV5_COMMON(s);
-@@ -1761,6 +1860,7 @@ static void irs_vmap_vmr_write(GICv5 *s, GICv5Domain domain, uint64_t value)
-     }
- 
-     if (u) {
-+        remove_res_vpe_by_vmid(s, vmid);
-         g_hash_table_remove(cfg->vm_cache, GINT_TO_POINTER(vmid));
-     } else {
-         if (!read_other_vmte_words(cs, cfg, l2_addr, l2_vmte)) {
-@@ -2858,6 +2958,7 @@ static void gicv5_set_spi(void *opaque, int irq, int level)
- static void gicv5_reset_hold(Object *obj, ResetType type)
- {
-     GICv5 *s = ARM_GICV5(obj);
-+    GICv5Common *cs = ARM_GICV5_COMMON(obj);
-     GICv5Class *c = ARM_GICV5_GET_CLASS(s);
- 
-     if (c->parent_phases.hold) {
-@@ -2884,6 +2985,11 @@ static void gicv5_reset_hold(Object *obj, ResetType type)
-             g_hash_table_remove_all(s->vmt_config[i].vm_cache);
-         }
-     }
+-    uint64_t old = raw_read(env, ri);
+     /* If ICC_PPI_HMR_EL1[n].HM is 1, PEND bits are RO */
+     uint64_t hm = env->gicv5_cpuif.ppi_hm[ri->opc2 & 1];
+     value &= ~hm;
+-    raw_write(env, ri, old & ~value);
+-    gic_recalc_ppi_hppi(env);
 +
-+    if (s->res_vpe) {
-+        /* No VPE is now resident on any CPU */
-+        memset(s->res_vpe, 0, sizeof(*s->res_vpe) * cs->num_cpus);
++    if (gicv5_icv_access(env)) {
++        value &= ~env->gicv5_cpuif.ich_ppi_hvi[ri->opc2 & 1];
++        env->gicv5_cpuif.ich_ppi_pend[ri->opc2 & 1] &= ~value;
++    } else {
++        uint64_t old = raw_read(env, ri);
++        raw_write(env, ri, old & ~value);
++        gic_recalc_ppi_hppi(env);
 +    }
  }
  
- static void gicv5_set_idregs(GICv5Common *cs)
-@@ -2988,6 +3094,10 @@ static void gicv5_realize(DeviceState *dev, Error **errp)
-             s->hppi[i] = g_new0(GICv5PendingIrq, cs->num_cpus);
-         }
-     }
+ static void gic_ppi_spend_write(CPUARMState *env, const ARMCPRegInfo *ri,
+                                 uint64_t value)
+ {
+-    uint64_t old = raw_read(env, ri);
+     /* If ICC_PPI_HMR_EL1[n].HM is 1, PEND bits are RO */
+     uint64_t hm = env->gicv5_cpuif.ppi_hm[ri->opc2 & 1];
+     value &= ~hm;
+-    raw_write(env, ri, old | value);
+-    gic_recalc_ppi_hppi(env);
 +
-+    if (cs->has_virt) {
-+        s->res_vpe = g_new0(VPE *, cs->num_cpus);
++    if (gicv5_icv_access(env)) {
++        value &= ~env->gicv5_cpuif.ich_ppi_hvi[ri->opc2 & 1];
++        env->gicv5_cpuif.ich_ppi_pend[ri->opc2 & 1] |= value;
++    } else {
++        uint64_t old = raw_read(env, ri);
++        raw_write(env, ri, old | value);
++        gic_recalc_ppi_hppi(env);
 +    }
  }
  
- static void gicv5_init(Object *obj)
-@@ -3012,6 +3122,7 @@ static void gicv5_finalize(Object *obj)
- 
-         g_free(s->hppi[i]);
-     }
-+    g_free(s->res_vpe);
- }
- 
- static void gicv5_class_init(ObjectClass *oc, const void *data)
-diff --git a/hw/intc/trace-events b/hw/intc/trace-events
-index 97a141c9d0d..b7435a47b94 100644
---- a/hw/intc/trace-events
-+++ b/hw/intc/trace-events
-@@ -256,6 +256,8 @@ gicv5_irs_vmap_vper_write(const char *domain, uint32_t vmid, uint32_t vpeid) "GI
- gicv5_irs_vpe_selr_write(const char *domain, uint64_t selr, uint32_t status) "GICv5 IRS %s IRS_VPE_SELR written 0x%" PRIx64 " IRS_VPE_STATUSR now 0x%x"
- gicv5_irs_vpe_dbr_write(const char *domain, uint32_t vmid, uint32_t vpeid, uint8_t dbpm, uint32_t db_intid, bool db_req) "GICv5 IRS %s VM ID %u VPE %u IRS_VPE_DBR doorbell now valid: prio mask %u intid %u requested %d"
- gicv5_irs_vpe_dbr_write_nv(const char *domain, uint32_t vmid, uint32_t vpeid) "GICv5 IRS %s VM ID %u VPE %u IRS_VPE_DBR doorbell info no longer valid"
-+gicv5_set_resident(const char *domain, uint32_t vmid, uint32_t vpeid, uint32_t cpuidx) "GICv5 IRS %s VM ID %u VPE %u set_resident phys CPU idx %u: now resident"
-+gicv5_set_non_resident(const char *domain, uint32_t cpuidx, bool db, uint8_t dbpm) "GICv5 IRS %s set_resident phys CPU idx %u: now no resident VPE; db_req %d dbpm %u"
- 
- # arm_gicv5_common.c
- gicv5_common_realize(uint32_t irsid, uint32_t num_cpus, uint32_t spi_base, uint32_t spi_irs_range, uint32_t spi_range) "GICv5 IRS realized: IRS ID %u, %u CPUs, SPI base %u, SPI IRS range %u, SPI range %u"
+ static uint64_t gic_ppi_enable_read(CPUARMState *env, const ARMCPRegInfo *ri)
+@@ -1134,6 +1158,7 @@ static const ARMCPRegInfo gicv5_cpuif_reginfo[] = {
+         .access = PL1_RW, .type = ARM_CP_ALIAS | ARM_CP_IO | ARM_CP_NO_RAW,
+         .fgt = FGT_ICC_PPI_PENDRN_EL1,
+         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_pend[0]),
++        .readfn = gic_ppi_pend_read,
+         .writefn = gic_ppi_cpend_write,
+     },
+     {   .name = "ICC_PPI_CPENDR1_EL1", .state = ARM_CP_STATE_AA64,
+@@ -1141,6 +1166,7 @@ static const ARMCPRegInfo gicv5_cpuif_reginfo[] = {
+         .access = PL1_RW, .type = ARM_CP_ALIAS | ARM_CP_IO | ARM_CP_NO_RAW,
+         .fgt = FGT_ICC_PPI_PENDRN_EL1,
+         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_pend[1]),
++        .readfn = gic_ppi_pend_read,
+         .writefn = gic_ppi_cpend_write,
+     },
+     {   .name = "ICC_PPI_SPENDR0_EL1", .state = ARM_CP_STATE_AA64,
+@@ -1148,6 +1174,7 @@ static const ARMCPRegInfo gicv5_cpuif_reginfo[] = {
+         .access = PL1_RW, .type = ARM_CP_IO | ARM_CP_NO_RAW,
+         .fgt = FGT_ICC_PPI_PENDRN_EL1,
+         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_pend[0]),
++        .readfn = gic_ppi_pend_read,
+         .writefn = gic_ppi_spend_write,
+     },
+     {   .name = "ICC_PPI_SPENDR1_EL1", .state = ARM_CP_STATE_AA64,
+@@ -1155,6 +1182,7 @@ static const ARMCPRegInfo gicv5_cpuif_reginfo[] = {
+         .access = PL1_RW, .type = ARM_CP_IO | ARM_CP_NO_RAW,
+         .fgt = FGT_ICC_PPI_PENDRN_EL1,
+         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_pend[1]),
++        .readfn = gic_ppi_pend_read,
+         .writefn = gic_ppi_spend_write,
+     },
+     {   .name = "ICC_APR_EL1", .state = ARM_CP_STATE_AA64,
 -- 
 2.43.0
 

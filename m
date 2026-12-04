@@ -1,100 +1,101 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82E4B606A322
-	for <qemu-arm@archiver.kernel.org>; Fri,  4 Dec 2026 05:21:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77C9E606A322
+	for <qemu-arm@archiver.kernel.org>; Fri,  4 Dec 2026 05:24:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DUsw7JSy
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F7QloeHG
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZLiD-0006so-MJ; Fri, 04 Dec 2026 00:20:01 -0500
+	id 1xZLmU-0002Ew-1w; Fri, 04 Dec 2026 00:24:26 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xZLiB-0006q1-Tg
- for qemu-arm@nongnu.org; Fri, 04 Dec 2026 00:19:59 -0500
-Received: from mail-pl1-x636.google.com ([2607:f8b0:4864:20::636])
+ id 1xZLmR-0002E6-GM
+ for qemu-arm@nongnu.org; Fri, 04 Dec 2026 00:24:23 -0500
+Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xZLi8-0006rI-Ez
- for qemu-arm@nongnu.org; Fri, 04 Dec 2026 00:19:59 -0500
-Received: by mail-pl1-x636.google.com with SMTP id
- d9443c01a7336-2e9ae391a05so4177935ad.1
- for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 21:19:45 -0800 (PST)
+ id 1xZLmP-0004Ne-LP
+ for qemu-arm@nongnu.org; Fri, 04 Dec 2026 00:24:23 -0500
+Received: by mail-pl1-x62d.google.com with SMTP id
+ d9443c01a7336-2f0464dd6b6so4334245ad.1
+ for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 21:24:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796361584; x=1796966384; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=CsfwT5qWQcvkUey4lQiUu0vqn+sp2qpzcn6FQ5BOg9c=;
- b=DUsw7JSydEgI3SULYBJ/z7v7mTfm4HI4U4cBxii/XMqDr+5x+gK+0yOgfCw5iiOPo9
- y/AOfrIlJQjI84wB8VageeTxXK9lWR90jiaflRpZZtClV9Aqo/4wp/BnmPzykawqQP9O
- qS3JSSAgEMvACGrQZtZjlMeoJwH+zsrEO8qfFOz9O+NrYkFUjOdvh/ehscPipUUuW06M
- PVNv5mwvN6Qlca7wjjq5e9wv0t3hDzv4uzgHZ/PaQ+GfN9vR0SKwCOudBL8VyN7ueVXD
- IlaT/qdRvZVUU+7TTl4HSxVmyPFO61ASgFTs2qBJ8Lv8OUK+AUdHQfbKXht3m/0SXwXg
- XZmQ==
+ d=gmail.com; s=20260707; t=1796361860; x=1796966660; darn=nongnu.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=XiNGyvbcMF4doBzf0SW29mZMA0GBvQlDn5yodB/jsgI=;
+ b=F7QloeHGxhYu+kCyPiiaz8D3QHXQ6HLjAQjy3lzJNmC2gBQ0i/RxeLhrlgNA8aG30b
+ 4yYjQlTbgU8dTQiZ4EHYY9eloJKPC4tPvTDZjMW/4yocCG2jffMtD3GJ6+P4QRmSDv5Z
+ gqRyFDjYXRDGoIyGqdp/uSwvRm/V4CYV4MXGm+BzYRECVsKlS+WDhFwHQUa0BJ5d6xGn
+ JU6WuFEO2TVg6FHSFQS368IVXDz4758V8GzeilUCP4TzjTmFAG2tSZvr9BjcpqB4etv8
+ W5Xt0V+GXKZBitdnjvt3J3G+TGo4EJoQrPmpOTqFeh/rXSzOq/J+P3KKk/JX13Mouhhv
+ 4aVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796361584; x=1796966384;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=CsfwT5qWQcvkUey4lQiUu0vqn+sp2qpzcn6FQ5BOg9c=;
- b=xc0t1OEdJu8eIfWq4Eze39L7/S2uvNu6ijSKljm4iT3zzLyqoZm1l+972vYuzRenwo
- LrKVbX+B81vB3yCXoIfJJgotYRk5R+fw2PZKpRIA52U6XaYPaSWJBDTmWmjs5UrhGdYU
- 0QbktNLG38rK6BWiX5BgDCvWYUNP31Qp2nrVMjB4cUb7J2McZr1hYDgvUbgcA2ZSLblH
- WfskoXojZuTAa31bTyBgIcBuIVErWvKlWbKy8NMBsBJE6+eGKHM8nf/RkiIYOuwXkR+4
- r82EluIH+1+a1tRoQthAMUNI6W354t+p1of04Lz8YvoF4Gsd1ZxNGtANRMtics3Xn9ww
- liBw==
+ d=1e100.net; s=20260707; t=1796361860; x=1796966660;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=XiNGyvbcMF4doBzf0SW29mZMA0GBvQlDn5yodB/jsgI=;
+ b=wHbvIZKMmvQq3oFxF87E5pIxNTneMJm/o38qBfwdXLRHEUhMZLStXnPEHIX+IsXodl
+ KhOGoKpom554SZZ3xptYrB5h/mvCZ/mxCITSmP1ER1zT+55Vg5DkSDAr9G4GYp5rzpVD
+ ZNc33Bd4FJNV8PKTT0ZspGw6jAD0OIRvmNPI0MDC+12VQx08zopoGRJtYS3ViMc6TBmT
+ aobt0S+3QxiQGR0+YHa247x4cQjBEOlmJ/je3wfTEy8DlvD0vlRuHHGZouLS0PGhE74S
+ 8BYLu//DFNzvw0e5O7HY6IHP2v7qCDrsO8NYFAdrvk4Gn6lnkiPh4GYOcj6gW0OhuuMh
+ sKWw==
 X-Forwarded-Encrypted: i=1;
- AL+hErHogXrULsbKL929/EOhaJK9lVngRngW9VbjIVcwuUDz9L1X43MXbF/wxf4Qr8NDPmKcBu0cMb4ihQ==@nongnu.org
-X-Gm-Message-State: APuU4Z85LmruMu0sWM5PDOt+DVNhbEAfCP8rmGhF0Pc8vapkuw8DNsZy
- 043hUqtHQLPS+xuLQwdaQ0hlg91mzwTBlwQ+8VTr7/EulKMIoOhQdzGQz6MU7upKknA=
-X-Gm-Gg: AZFdTZdiHDtN70mUHrCJd73Xz9qN+bNavjBdEGqxGg8kuLza6SzMzwl6aLkHyCR+50+
- FsRLLN1ArB0rNnhoTe6RnXOEdY4HnoIlh+TXmEn6FSMklwx0/z0yVKcrxpe7qLk7aOLZD0eIziv
- KIWVy2D97SGBSZw+Lq00EMfp6diMY3UEl2VInkgYDK7QP89vqt6Bo78iIxscHrpyFhYbEJsbw/r
- fLTogkbuQqCsHrvXppfImcUMnRo36NElg+oJv6ApI+yo7eO/daXy8xQUyD6SvU0HdQtG93SHaZ0
- iaI9OUKpzILitupdxoBJ2zI8tHgxR3uTC57hkpHEhZ7dD9TlT6DOlGqel2oq1ToxECGtrA6OGn9
- OTzHW3xNkcXPxF55ZVzh5HUpQxqLKi80BdpvTUokWyeYSdBXxCBeEJX13V6ZkqmvWjxS7AmicVm
- WQQZo2UT/mja558snBXoxyfubGokI3zgqkTxoPzDujDLc6oS9Cuok7CF3ZWtBr5NFdMDTSkBvzz
- p+1f54vfUsLjoR1MeC5F+ZJ+PxMZCuIzxoRoVWPOAaPYrPoDNukdkPlYUxEvMFgIDTBIwm+n83x
- BzZaEgTHdRX4toJCKIl6qdXJbgRiBKqx241Fklkb+E+XheOBq7MCEt1OpGTYVj/pcuOEhZecKvl
- mCwoTztMGmTCS4wJZIigngPtMLAozzUA=
-X-Received: by 2002:a17:903:17c7:b0:2f0:3dc0:9bbb with SMTP id
- d9443c01a7336-2f1ba2fac9amr5315215ad.34.1796361584025; 
- Thu, 03 Dec 2026 21:19:44 -0800 (PST)
+ AL+hErFlT9w2xQIQiK69/oUBy+teWptfjbVaE8n/+9nFvintx3757BicBPBVHjzbK6mwTLSNOmABpYWN5A==@nongnu.org
+X-Gm-Message-State: APuU4Z/M6NQoWPhaxQpeCKI9H7wixU1f4QxOyuEc7jkL8UzNArNlq+pw
+ NflH5iSgYTYB7xzxACoUblPiB8K3VtuzcjdydTFScRe/rl7xHxTTP1XVy1q6F1zXSWY=
+X-Gm-Gg: AZFdTZdmjRkuRIxOnv9nmxXp+1Rtixho9nc2O2TdaSbLH2tTuhgLhC1Oq3HNI5GxvrX
+ 4v240vZ7Nr38zlbr8eCdoYIYpzgyeYHqTIWAbnyh/7mwXx3AfNCImU8IbS9XTMnG046qJ8WRhpF
+ x5TOSLsd3fgBp/XzP1f/alz0BItJwrdf+XA8Isrbu+TODlt5ZiDAm/esEx265csWxu0ViB4twzX
+ 7BQPjavE9b2ED/hf11l4411bv/Xryh63a01QwM1leB9z0Rtw5nXxM0Pukd66vS7lI5atnoP8xU9
+ uY6dOlxLqRl/FxdixAXL9CcPhVpM26fl/Bb7SNQsbKphA8RiIv39KFh9T7hgsPeK06laZvoR4Me
+ gj0szvUW8LXZZYUycKo7eK99BSnZ1PxlOldQBJtx+4UmhtyY0OxD1a5gUeBNNvv7Tv1JsXSF3K3
+ 2Ps0Y5tM51HV9WS0VaZSUNkpzhF2/Ep2O9jOtVDif75uS4oA5mu5Y2Vd7VZqxrJZrl+nvdUOfdP
+ s5M21PCrGzLDY/rq2rzcrVWeFnHJBOZJg8yVm09hhDaqo9G5+/lgXXo8ZYZpNrh6KnpxvFe9ZHY
+ 79B22t9R/nH1OioF9dDx5yyYKtyND4tmcgD+L4Zj5rF6ideUWdXK+QrQVMbPSRR078Il7R/r69C
+ cX5TGXpgq6U1funwCE+h6usd2RY9tQL101DAVWWF9OnsgfsuJWzii
+X-Received: by 2002:a17:903:11c3:b0:2ed:697:884b with SMTP id
+ d9443c01a7336-2f1ba12d025mr8364395ad.12.1796361860312; 
+ Thu, 03 Dec 2026 21:24:20 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f1b784e04esm4816015ad.9.2026.12.03.21.19.43
+ d9443c01a7336-2f1b78f9e7dsm4817805ad.26.2026.12.03.21.24.19
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 21:19:43 -0800 (PST)
+ Thu, 03 Dec 2026 21:24:19 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Fri, 04 Dec 2026 05:19:41 +0000
-Subject: [PATCH 8/8] hw/misc/allwinner-sramc: Convert to Resettable interface
+Subject: [PATCH 0/6] hw/misc: Convert BCM2835 devices to Resettable interface
+Date: Fri, 04 Dec 2026 05:24:11 +0000
+Message-Id: <20261204-misc-resettable-bcm2835-v1-0-daa700c7ce0e@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261204-misc-resettable-allwinner-v1-8-1810f5380311@gmail.com>
-References: <20261204-misc-resettable-allwinner-v1-0-1810f5380311@gmail.com>
-In-Reply-To: <20261204-misc-resettable-allwinner-v1-0-1810f5380311@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSw7CMAxF0a1UHmOpMR9RtoIYNM4rGNGC4oCQq
+ u6dAMMzuHcmRzY4HZqZMl7mdp8qwqohvfTTGWypmqSVXZB2w6O5coajlD7ewFFH2a+3jE4TuiF
+ JUKVaPzIGe//Ox9Pf/oxXaPnuaFk+FFFnAXsAAAA=
+X-Change-ID: 20261204-misc-resettable-bcm2835-e9cde9fd21cc
 To: qemu-devel@nongnu.org
 Cc: Peter Maydell <peter.maydell@linaro.org>, 
- Strahinja Jankovic <strahinja.p.jankovic@gmail.com>, qemu-arm@nongnu.org, 
- Niek Linnenbank <nieklinnenbank@gmail.com>, 
+ =?utf-8?q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>, 
+ qemu-arm@nongnu.org, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::636;
- envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x636.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62d;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x62d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -114,44 +115,33 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Convert hw/misc/allwinner-sramc.c from the deprecated
-device_class_set_legacy_reset() interface to the three-phase Resettable
-interface, implementing the hold phase.
+Convert Broadcom BCM2835 peripheral devices in hw/misc/ from the
+deprecated device_class_set_legacy_reset() API to the three-phase
+Resettable interface by implementing the hold phase.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/misc/allwinner-sramc.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Oscar Alejandro Sánchez Lucero (6):
+      hw/misc/bcm2835_cprman: Convert to Resettable interface
+      hw/misc/bcm2835_mbox: Convert to Resettable interface
+      hw/misc/bcm2835_mphi: Convert to Resettable interface
+      hw/misc/bcm2835_powermgt: Convert to Resettable interface
+      hw/misc/bcm2835_rng: Convert to Resettable interface
+      hw/misc/bcm2835_thermal: Convert to Resettable interface
 
-diff --git a/hw/misc/allwinner-sramc.c b/hw/misc/allwinner-sramc.c
-index 1d30f8cf32..4b0d069b1d 100644
---- a/hw/misc/allwinner-sramc.c
-+++ b/hw/misc/allwinner-sramc.c
-@@ -123,9 +123,9 @@ static const VMStateDescription allwinner_sramc_vmstate = {
-     }
- };
- 
--static void allwinner_sramc_reset(DeviceState *dev)
-+static void allwinner_sramc_hold_reset(Object *obj, ResetType type)
- {
--    AwSRAMCState *s = AW_SRAMC(dev);
-+    AwSRAMCState *s = AW_SRAMC(obj);
-     AwSRAMCClass *sc = AW_SRAMC_GET_CLASS(s);
- 
-     switch (sc->sram_version_code) {
-@@ -138,8 +138,9 @@ static void allwinner_sramc_reset(DeviceState *dev)
- static void allwinner_sramc_class_init(ObjectClass *klass, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(klass);
-+    ResettableClass *rc = RESETTABLE_CLASS(klass);
- 
--    device_class_set_legacy_reset(dc, allwinner_sramc_reset);
-+    rc->phases.hold = allwinner_sramc_hold_reset;
-     dc->vmsd = &allwinner_sramc_vmstate;
- }
- 
+ hw/misc/bcm2835_cprman.c   | 28 ++++++++++++++++------------
+ hw/misc/bcm2835_mbox.c     |  9 +++++----
+ hw/misc/bcm2835_mphi.c     |  7 ++++---
+ hw/misc/bcm2835_powermgt.c |  7 ++++---
+ hw/misc/bcm2835_rng.c      |  7 ++++---
+ hw/misc/bcm2835_thermal.c  |  7 ++++---
+ 6 files changed, 37 insertions(+), 28 deletions(-)
+---
+base-commit: f210851c088e477e9b79fa906b60c4f15a8bb011
+change-id: 20261204-misc-resettable-bcm2835-e9cde9fd21cc
 
--- 
-2.53.0
+Best regards,
+--  
+Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 

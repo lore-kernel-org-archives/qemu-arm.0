@@ -1,56 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F432606A335
-	for <qemu-arm@archiver.kernel.org>; Fri,  4 Dec 2026 09:43:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5414606A682
+	for <qemu-arm@archiver.kernel.org>; Fri,  4 Dec 2026 10:09:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=eS3XxLhP
+	dkim=pass (2048-bit key, unprotected) header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=kkcDdyNz
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZPoj-0007wu-Gl; Fri, 04 Dec 2026 04:43:01 -0500
+	id 1xZQEJ-00064l-2i; Fri, 04 Dec 2026 05:09:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xZPoh-0007vS-9K
- for qemu-arm@nongnu.org; Fri, 04 Dec 2026 04:42:59 -0500
-Received: from smtpout7.mo536.mail-out.ovh.net ([51.210.91.16])
+ (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xZQEH-00064U-Ry
+ for qemu-arm@nongnu.org; Fri, 04 Dec 2026 05:09:26 -0500
+Received: from smtpout1.mo536.mail-out.ovh.net ([51.210.91.10])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xZPoe-00058W-1G
- for qemu-arm@nongnu.org; Fri, 04 Dec 2026 04:42:59 -0500
-Received: from director6.derp.mail-out.ovh.net
- (director6.derp.mail-out.ovh.net [79.137.60.226])
- by mo536.mail-out.ovh.net (Postfix) with ESMTPS id 4jgmkg6517z88Kn;
- Fri,  4 Dec 2026 09:42:51 +0000 (UTC)
-Received: from director6.derp.mail-out.ovh.net
- (director6.derp.mail-out.ovh.net. [127.0.0.1])
- by director6.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
- for <jamin_lin@aspeedtech.com>; Fri,  4 Dec 2026 09:42:51 +0000 (UTC)
-Received: from mta6.priv.ovhmail-u2.ea.mail.ovh.net (unknown [10.110.113.125])
- by director6.derp.mail-out.ovh.net (Postfix) with ESMTPS id
- 4jgmkg5KbBz45wj; Fri,  4 Dec 2026 09:42:51 +0000 (UTC)
-Received: from kaod.org (unknown [10.1.6.2])
+ (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xZQEF-00006y-4W
+ for qemu-arm@nongnu.org; Fri, 04 Dec 2026 05:09:25 -0500
+Received: from director4.derp.mail-out.ovh.net
+ (director4.derp.mail-out.ovh.net [79.137.60.37])
+ by mo536.mail-out.ovh.net (Postfix) with ESMTPS id 4jgnKC4FXDz88nL;
+ Fri,  4 Dec 2026 10:09:19 +0000 (UTC)
+Received: from director4.derp.mail-out.ovh.net
+ (director4.derp.mail-out.ovh.net. [127.0.0.1])
+ by director4.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+ for <jamin_lin@aspeedtech.com>; Fri,  4 Dec 2026 10:09:19 +0000 (UTC)
+Received: from mta11.priv.ovhmail-u2.ea.mail.ovh.net (unknown [10.110.43.95])
+ by director4.derp.mail-out.ovh.net (Postfix) with ESMTPS id
+ 4jgnKC3MMTz1xvQ; Fri,  4 Dec 2026 10:09:19 +0000 (UTC)
+Received: from kaod.org (unknown [10.1.6.7])
  (Authenticated sender: clg@kaod.org)
- by mta6.priv.ovhmail-u2.ea.mail.ovh.net (Postfix) with ESMTPSA id 3C35B1B42BC3;
- Fri,  4 Dec 2026 09:42:51 +0000 (UTC)
+ by mta11.priv.ovhmail-u2.ea.mail.ovh.net (Postfix) with ESMTPSA id
+ 795742403E23; Fri,  4 Dec 2026 10:09:10 +0000 (UTC)
 Authentication-Results: garm.ovh; auth=pass
- (GARM-113S0074669362c-ed14-4875-a529-10d8481d2947,
+ (GARM-104R00567f80a8f-933a-4013-af2c-3dcadbbcf4f6,
  B28C945B33D13C9AABB67E0E1C477D3EE4429F37) smtp.auth=clg@kaod.org
 X-OVh-ClientIp: 82.64.250.170
-Message-ID: <1d44c4d6-aa96-40b1-bb17-0fd66123e43d@kaod.org>
-Date: Fri, 4 Dec 2026 10:42:50 +0100
+Message-ID: <b2edf2dd-18a7-46d7-8e1e-a73f8a9f7e0e@kaod.org>
+Date: Fri, 4 Dec 2026 11:09:09 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 3/3] hw/usb/hcd-ehci-pci-aspeed: Add the AST2700 PCIe
- EHCI
-To: Jamin Lin <jamin_lin@aspeedtech.com>,
- Peter Maydell <peter.maydell@linaro.org>,
- Kane Chen <kane_chen@aspeedtech.com>,
- "open list:ASPEED BMCs" <qemu-arm@nongnu.org>,
- "open list:All patches CC here" <qemu-devel@nongnu.org>
-Cc: Troy Lee <troy_lee@aspeedtech.com>
-References: <20261125031225.3810653-1-jamin_lin@aspeedtech.com>
- <20261125031225.3810653-4-jamin_lin@aspeedtech.com>
+Subject: Re: [PATCH] hw/misc/i2c-echo: Fix quick smbus transfer
+To: Chaitanya Dhere <dherechaitanya@gmail.com>, qemu-devel@nongnu.org
+Cc: Peter Maydell <peter.maydell@linaro.org>,
+ Jamin Lin <jamin_lin@aspeedtech.com>, Kane Chen <kane_chen@aspeedtech.com>,
+ qemu-arm@nongnu.org
+References: <20261203-fix-i2c-echo-bug-v1-1-32dde8137769@gmail.com>
 From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>
 Content-Language: en-US, fr
 Autocrypt: addr=clg@kaod.org; keydata=
@@ -95,30 +91,30 @@ Autocrypt: addr=clg@kaod.org; keydata=
  3GlqivBNkmYsHYSlFsbxc37E1HpTEaSWsGfAHQoPn9qrDJgsgcbBVc1gkUT6hnxShKPp4Pls
  ZVMNjvPAnr5TEBgHkk54HQRhhwcYv1T2QumQizDiU6iOrUzBThaMhZO3i927SG2DwWDVzZlt
  KrCMD1aMPvb3NU8FOYRhNmIFR3fcalYr+9gDuVKe8BVz4atMOoktmt0GWTOC8P4=
-In-Reply-To: <20261125031225.3810653-4-jamin_lin@aspeedtech.com>
+In-Reply-To: <20261203-fix-i2c-echo-bug-v1-1-32dde8137769@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-x-ovh-tracer-id: 10023605399669615627
+Content-Transfer-Encoding: 8bit
+x-ovh-tracer-id: 10470587660809317387
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTFXXEqnr5VRShwKJJSgkc4MxIF8fOD4q6RT+49i6B3QiHg4V3dyMfCryW4ArqyQVu8g+bRK3+LjGV2Fo19e/YSCFGOZR+nsfcumTrJNgLoMMt053Hwm9EhsFmdC9yipgVwng5o7QAcW2Wy7sy4C2Z+C5uEIqEgk4AF/WTPdEnst8/5lvF1+3KIRDIKn4KErH+zE2omtrdOTqAF0bBnZ7ebksGy4ksQyJL2a085LGecqdSZtpBGMte+jryXsptRil/6rVfngarTRhawVMgzzxsu+l643HKN9pq0coj5ShnjuqlTCicyswjnD9roF958zPDrLZLDgOuVz58I3kmfVaQn4Y8U3itEux0Z/LlYbW0V0fvUiE7v+ZyLAEM1Bap9K6o8NlhCWiKeNYyv68qg2F2CxDPBzTc/lDnnAaiVi4Frdk2t71B0BropKyzsZinpXyZFM7h7CYg7j2saA6wjha5C5nchs2tC/HBXPz8L/PSblbMJQ1hDn/y6tb59P1dP7LdoRDpt7PB4N/wRkl6quHvVq1a6VJNhCJ9wMy6VtX0oYk1wAS5WBVaBkVKeCVxBr3jP8wBRhbpi6eGlPHhslLzzzFpUSDd6lAcMsOZ2QcgohFNNeBGnSPVzV7VvidahaOeHgAYi3Fe7/OmyeGtHf/z38bMw8knK6ZgYUNudo4Y22QA
-DKIM-Signature: a=rsa-sha256; bh=kBD9WAERWo8zx8Qgcw4mhF/LQ6xsKjSXqm/PMlA4zU0=; 
+X-VR-SPAMCAUSE: dmFkZTFtuAm9EYf2SQpGUWWdWyzS9eXjdEdsEqoxdRfwTOZD+/yNhjUXN2Vfl3bI/w7kyw3PUkHGNA7EWV2o5VVJiSOBJvsmoHPcB/HZRjN5Dv9foLpV7bl+1sW9oV5f/KCNbqrxbYtiOl7YkHpcpDCdcOtxh6mTwKFWTRWPPcwcUjDLnYkMcdTKFH0x+lBXH3Aj8Bwev6gamQy6Qd8SVi+znZueYTOuyI1IxRklRKoZ9xSMxMR7ANfdrnVJCcvPY7jkJSLXGrVkhpq6t/xNTApncyrO+TDJ1DTFkK9QVVgxRKA/4kVCvvH8qF8tDTcdSgeKEqI2c2xjASKU3PFWB4qLgJxkdDoYlosT3taTM4NYv3xIk8hIJR+2N6CaizPTJyuqqJ0+iVCFFaD1nthv7alAXSHyX16Mt0nM5Mf9GXeXMZbvwWuYwdEt/5wMNEL5ZJvH9Lx9VW2KYkthUbIeRMOXNIV3bP558KRNSOSGw/UH/+DqA9UHDbOUC2SK/ORzG3zFYtpYMx1SAup/P/nF5F9hwfPWd5tfZdyNQFr3BoaUCuOpyTqQ+yEKAHAnFxkAGaBBEuBIjflyK9mB2MdPH3vV2Adp4F3ytcVYBWu7OBAFrTPiSu+gT/wYQUGo7xpOVn7jzLwJHXxCMuOUnm7ehNFifDWYfVJkkKBXbzegOyqaVU5KjA
+DKIM-Signature: a=rsa-sha256; bh=9YNroLDetRpc5YSCGgCju6CW+ovxX/yyEvi59rlt7Is=; 
  c=relaxed/relaxed; d=kaod.org; h=From; s=ovhmo393970-selector1;
- t=1796377372; v=1;
- b=eS3XxLhP6unHPOkovK5dQiJbt7WamVDWLVghFS26vQOYTUP3man6w6fuYo8g7xY3JaqSJeWt
- BY2YSBEalD+fwhm1RMdsXzxwGSBkfl/D3g6MNbVbyGO+ifctAzJQ0lQgSQIpGi1cVfLm3ypEYX2
- 1kMWeqKGTOjZHQTEaZaOWEqYIoxLmq4HiOlNIIIEk7Q/lIpTcCh0uHhmHWwUhRx4BSGoPjMx5DA
- 6MI0sTClEC4IE1bQZ9BvLJtxJL2+mXLhOpaOCvu2oUOcLTpEx6INqtOgovk0btgu5GvNYFc5uS1
- ao8ZngqnLWyiSZPub0atcypctioJ5vZsf/93Hqj4SjRkw==
-Received-SPF: pass client-ip=51.210.91.16; envelope-from=clg@kaod.org;
- helo=smtpout7.mo536.mail-out.ovh.net
+ t=1796378959; v=1;
+ b=kkcDdyNzO65RdawJHEGBVvU8I3+QtPH9K65njxxnahHV0b4d1r5BkZcoUCvphltxhOkqgHXw
+ ifAgXmRoLBisdfTUyBygbA6PA5SmC9grSNmfYf1vu0Pz2R609TVa9O6pUyRdJa/gkaIDdyJWeLP
+ 2GDOEPh9XSYMi+BTlnLu2BXCaYmIOBSGE2RHE419XpgsCRPN0B5p6niXeDF6vnNS6YWuHaDkzBa
+ Jt5SFvYVfxqeCHz+dQ8XqJIfiNKDddQycWquo7H0SP0BUmyE4aOQ17mpQSbry/zWs6W3DpM/+OJ
+ IjhskDLJB1ZqzEJWm4l+8uh4JLDTugUVuycWobrJjkvZg==
+Received-SPF: pass client-ip=51.210.91.10; envelope-from=clg@kaod.org;
+ helo=smtpout1.mo536.mail-out.ovh.net
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -130,186 +126,77 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/25/26 04:12, Jamin Lin wrote:
-> The AST2700 PCIe EHCI (1a03:2603, rev 0x72, subsystem 1a03:2603) has
-> an MSI capability at 0x50 and uses INTA. It supports 64-bit
-> addressing.
+On 12/3/26 05:16, Chaitanya Dhere wrote:
+> Avoid initiating a echo transfer when I2C_FINISH
+> is received with zero payload bytes. This is
+> observed during an quick transfer leading to a
+> interrupt mismatch.
 > 
-> Add it as a new type, "aspeed-usb-ehci", based on the EHCI PCI device.
-> The new type sets the IDs and the interrupt pin, adds the MSI
-> capability, and turns on caps-64bit-addr by default.
+> Fix the i2c-echo code to handle both the cases
+> when payload is zero and otherwise. Add a check
+> in functional test to validate the change.
 > 
-> The guest decides whether to use MSI. If MSI is on, the device sends
-> an MSI each time the EHCI raises an interrupt. If MSI is off, the
-> device uses INTA. If the board has no MSI support, the device uses
-> INTA only.
+> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4457
 > 
-> Signed-off-by: Jamin Lin <jamin_lin@aspeedtech.com>
+> Signed-off-by: Chaitanya Dhere <dherechaitanya@gmail.com>
 > ---
->   hw/usb/hcd-ehci-pci-aspeed.c | 118 +++++++++++++++++++++++++++++++++++
->   hw/usb/meson.build           |   3 +-
->   2 files changed, 120 insertions(+), 1 deletion(-)
->   create mode 100644 hw/usb/hcd-ehci-pci-aspeed.c
+>   hw/misc/i2c-echo.c                                    | 10 +++++++---
+>   tests/functional/arm/test_aspeed_ast2600_buildroot.py |  6 ++++++
+>   2 files changed, 13 insertions(+), 3 deletions(-)
 > 
-> diff --git a/hw/usb/hcd-ehci-pci-aspeed.c b/hw/usb/hcd-ehci-pci-aspeed.c
-> new file mode 100644
-> index 0000000000..e18fc047b5
-> --- /dev/null
-> +++ b/hw/usb/hcd-ehci-pci-aspeed.c
-> @@ -0,0 +1,118 @@
-> +/*
-> + * ASPEED PCIe EHCI
-> + *
-> + * Copyright (c) 2026 ASPEED Technology Inc.
-> + *
-> + * SPDX-License-Identifier: GPL-2.0-or-later
-> + */
-> +
-> +#include "qemu/osdep.h"
-> +#include "qapi/error.h"
-> +#include "hw/core/irq.h"
-> +#include "hw/core/qdev-properties.h"
-> +#include "hw/pci/msi.h"
-> +#include "hw/usb/hcd-ehci.h"
-> +
-> +#define TYPE_ASPEED_EHCI_PCI "aspeed-usb-ehci"
-> +OBJECT_DECLARE_TYPE(AspeedEHCIPCIState, AspeedEHCIPCIClass, ASPEED_EHCI_PCI)
-> +
-> +struct AspeedEHCIPCIState {
-> +    EHCIPCIState parent_obj;
-> +};
-> +
-> +struct AspeedEHCIPCIClass {
-> +    PCIDeviceClass parent_class;
-> +
-> +    void (*parent_realize)(PCIDevice *dev, Error **errp);
-> +    PCIUnregisterFunc *parent_exit;
-> +};
-> +
-> +#define ASPEED_EHCI_PCI_MSI_CAP 0x50
-> +
-> +/* The EHCI core calls this function when its interrupt changes. */
-> +static void aspeed_ehci_pci_set_irq(void *opaque, int n, int level)
-> +{
-> +    PCIDevice *dev = opaque;
-> +
-> +    /* MSI */
-> +    if (msi_enabled(dev)) {
-> +        if (level) {
-> +            msi_notify(dev, 0);
+> diff --git a/hw/misc/i2c-echo.c b/hw/misc/i2c-echo.c
+> index 54d07db6fa..936a4cc05b 100644
+> --- a/hw/misc/i2c-echo.c
+> +++ b/hw/misc/i2c-echo.c
+> @@ -90,9 +90,13 @@ static int i2c_echo_event(I2CSlave *s, enum i2c_event event)
+>           break;
+>   
+>       case I2C_FINISH:
+> -        state->pos = 0;
+> -        state->state = I2C_ECHO_STATE_START_SEND;
+> -        i2c_bus_master(state->bus, state->bh);
+> +        if (state->pos == 0) {
+> +            state->state = I2C_ECHO_STATE_IDLE;
+> +        } else {
+> +            state->pos = 0;
+> +            state->state = I2C_ECHO_STATE_START_SEND;
+> +            i2c_bus_master(state->bus, state->bh);
 > +        }
-> +        return;
-> +    }
+>   
+>           trace_i2c_echo_event(DEVICE(s)->canonical_path, "I2C_FINISH");
+>           break;
+> diff --git a/tests/functional/arm/test_aspeed_ast2600_buildroot.py b/tests/functional/arm/test_aspeed_ast2600_buildroot.py
+> index cc5ab9796a..5d7ff56738 100755
+> --- a/tests/functional/arm/test_aspeed_ast2600_buildroot.py
+> +++ b/tests/functional/arm/test_aspeed_ast2600_buildroot.py
+> @@ -51,6 +51,12 @@ def test_arm_ast2600_evb_buildroot(self):
+>           year = time.strftime("%Y")
+>           exec_command_and_wait_for_pattern(self, 'hwclock -f /dev/rtc1', year)
+>   
+> +        exec_command_and_wait_for_pattern(self,
+> +            "i2cdetect -y 3 0x42 0x42 | grep -q '42' && "
+> +            "printf 'I2C_ECHO_QUICK_%s\\n' OK",
+> +            "I2C_ECHO_QUICK_OK",
+> +            "irq handled != irq")
 > +
-> +    /* INTx */
-> +    pci_set_irq(dev, level);
-> +}
-> +
-> +static void aspeed_ehci_pci_init(Object *obj)
-> +{
-> +    qdev_prop_set_bit(DEVICE(obj), "caps-64bit-addr", true);
-> +}
-> +
-> +static void aspeed_ehci_pci_realize(PCIDevice *dev, Error **errp)
-> +{
-> +    AspeedEHCIPCIClass *ac = ASPEED_EHCI_PCI_GET_CLASS(dev);
-> +    AspeedEHCIPCIState *s = ASPEED_EHCI_PCI(dev);
-> +    EHCIState *ehci = &s->parent_obj.ehci;
-> +    Error *err = NULL;
-> +    int ret;
-> +
-> +    ac->parent_realize(dev, &err);
-> +    if (err) {
-> +        error_propagate(errp, err);
-> +        return;
-> +    }
-> +
-> +    /*
-> +     * INTx uses INTA. Send the EHCI interrupt to
-> +     * aspeed_ehci_pci_set_irq(), which picks MSI or INTx.
-> +     */
-> +    pci_set_byte(&dev->config[PCI_INTERRUPT_PIN], 1);
-> +    qemu_free_irq(ehci->irq);
-> +    ehci->irq = qemu_allocate_irq(aspeed_ehci_pci_set_irq, dev, 0);
-> +
-> +    /* If the board has no MSI, use INTx only. */
-> +    ret = msi_init(dev, ASPEED_EHCI_PCI_MSI_CAP, 1, true, false, NULL);
-> +    assert(!ret || ret == -ENOTSUP);
+>           exec_command_and_wait_for_pattern(self,
+>                'echo slave-24c02 0x1064 > /sys/bus/i2c/devices/i2c-3/new_device',
+>                'i2c i2c-3: new_device: Instantiated device slave-24c02 at 0x64')
+> 
+> ---
 
-OK. This looks like the current idiom.
-
-> +}
-> +
-> +static void aspeed_ehci_pci_exit(PCIDevice *dev)
-> +{
-> +    AspeedEHCIPCIClass *ac = ASPEED_EHCI_PCI_GET_CLASS(dev);
-> +
-> +    msi_uninit(dev);
-> +    ac->parent_exit(dev);
-> +}
-> +
-> +static void aspeed_ehci_pci_class_init(ObjectClass *klass, const void *data)
-> +{
-> +    AspeedEHCIPCIClass *ac = ASPEED_EHCI_PCI_CLASS(klass);
-> +    PCIDeviceClass *k = PCI_DEVICE_CLASS(klass);
-> +    DeviceClass *dc = DEVICE_CLASS(klass);
-> +
-> +    ac->parent_realize = k->realize;
-> +    ac->parent_exit = k->exit;
-> +    k->realize = aspeed_ehci_pci_realize;
-> +    k->exit = aspeed_ehci_pci_exit;
-> +    k->vendor_id = PCI_VENDOR_ID_ASPEED;
-> +    k->device_id = 0x2603;
-> +    k->revision = 0x72;
-> +    k->subsystem_vendor_id = PCI_VENDOR_ID_ASPEED;
-> +    k->subsystem_id = 0x2603;
-> +    set_bit(DEVICE_CATEGORY_USB, dc->categories);
-> +}
-> +
-> +static const TypeInfo aspeed_ehci_pci_types[] = {
-> +    {
-> +        .name          = TYPE_ASPEED_EHCI_PCI,
-> +        .parent        = TYPE_PCI_EHCI,
-> +        .instance_size = sizeof(AspeedEHCIPCIState),
-> +        .instance_init = aspeed_ehci_pci_init,
-> +        .class_size    = sizeof(AspeedEHCIPCIClass),
-> +        .class_init    = aspeed_ehci_pci_class_init,
-> +    },
-> +};
-> +
-> +DEFINE_TYPES(aspeed_ehci_pci_types)
-> diff --git a/hw/usb/meson.build b/hw/usb/meson.build
-> index 240c5344b7..9e09310d1a 100644
-> --- a/hw/usb/meson.build
-> +++ b/hw/usb/meson.build
-> @@ -18,7 +18,8 @@ system_ss.add(when: 'CONFIG_USB_OHCI', if_true: files('hcd-ohci.c'))
->   system_ss.add(when: 'CONFIG_USB_OHCI_PCI', if_true: files('hcd-ohci-pci.c'))
->   system_ss.add(when: 'CONFIG_USB_OHCI_SYSBUS', if_true: files('hcd-ohci-sysbus.c'))
->   system_ss.add(when: 'CONFIG_USB_EHCI', if_true: files('hcd-ehci.c'))
-> -system_ss.add(when: 'CONFIG_USB_EHCI_PCI', if_true: files('hcd-ehci-pci.c'))
-> +system_ss.add(when: 'CONFIG_USB_EHCI_PCI', if_true: files('hcd-ehci-pci.c',
-> +                                                          'hcd-ehci-pci-aspeed.c'))
-
-
-I think instead we should introduce a new USB_EHCI_PCI_ASPEED config
-selected by ASPEED_SOC.
+Reviewed-by: Cédric Le Goater <clg@kaod.org>
 
 Thanks,
 
 C.
-
-
-
->   system_ss.add(when: 'CONFIG_USB_EHCI_SYSBUS', if_true: files('hcd-ehci-sysbus.c'))
->   system_ss.add(when: 'CONFIG_USB_XHCI', if_true: files('hcd-xhci.c'))
->   system_ss.add(when: 'CONFIG_USB_XHCI_PCI', if_true: files('hcd-xhci-pci.c'))
 
 

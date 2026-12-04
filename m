@@ -1,101 +1,114 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FA93606A322
-	for <qemu-arm@archiver.kernel.org>; Fri,  4 Dec 2026 08:01:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C865606A322
+	for <qemu-arm@archiver.kernel.org>; Fri,  4 Dec 2026 08:20:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=O8IlrTXW
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iGInydja
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZODl-0003Ca-5y; Fri, 04 Dec 2026 03:00:45 -0500
+	id 1xZOX1-000883-1o; Fri, 04 Dec 2026 03:20:39 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <manos.pitsidianakis@linaro.org>)
- id 1xZODY-00037e-Nn
- for qemu-arm@nongnu.org; Fri, 04 Dec 2026 03:00:33 -0500
-Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <manos.pitsidianakis@linaro.org>)
- id 1xZODU-0004hS-3S
- for qemu-arm@nongnu.org; Fri, 04 Dec 2026 03:00:32 -0500
-Received: by mail-wr1-x42a.google.com with SMTP id
- ffacd0b85a97d-4a358881793so230811f8f.0
- for <qemu-arm@nongnu.org>; Fri, 04 Dec 2026 00:00:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796371226; x=1796976026; darn=nongnu.org;
- h=content-type:content-transfer-encoding:mime-version:message-id
- :in-reply-to:references:user-agent:subject:cc:to:from:date:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=Tj0QKNCdDqe5hIN0CDVXDWEDl6pgxwnA6mj44J0i2FI=;
- b=O8IlrTXWHjzOZAHx07uc2+pCNmIk+9VyMRcrjfBs1M5IduCgYjbyrzuZIrkQoNPz9J
- ca46AMfwfZhKvUwKxTwf17On50mQmy5lRLNzC6QQL465z5okWgH1lGJsmHxnfohEXT3V
- jYh3ySyutHJ/XqMgWO9q3zKGupWhqHKlzZso9A0YtMXYdNupzgPWjUwWjwdZlGnycFJ9
- sS+5gXZI50XFD+V5DJCgJR84Z5MVmYmL2d7fMu8XZEf9Yurq+K4TWbkCgn3AhzzZa9tN
- ow2tkMCRIgiLmKtSfEG2DQ9GeJsGiIKCL7SZZw3EzsFUZMTbQgosRvE7MeCtV0sgWJR0
- +TCA==
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xZOWz-00086S-7Z
+ for qemu-arm@nongnu.org; Fri, 04 Dec 2026 03:20:37 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xZOWx-0002T0-3k
+ for qemu-arm@nongnu.org; Fri, 04 Dec 2026 03:20:36 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796372433;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=/yxQry6T9TolfPOoqWKTeHglbnEg8MsPZN479rIoE4Q=;
+ b=iGInydjaMYP0E31sFP0IBMIGUmcVEBineIleANv124EFgljd33BWmvKgT7TUG11SHnMuxF
+ H7wZ/1WmuyrCEy5Opvw08q8Y6VwmnIHxEJgFa67Vl7kuGIL5jFgdgsk+NbauhKz85XvWqL
+ CgGVjLf+SGsiLEK1OyvPixALbwCPwKY=
+X-MC-Rep: binary re single
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-62-9c-_5TzDNk6krUbAeDPUvg-1; Fri, 4 Dec 2026 08:20:31 +0000
+X-MC-Unique: 9c-_5TzDNk6krUbAeDPUvg-1
+X-Mimecast-MFC-AGG-ID: 9c-_5TzDNk6krUbAeDPUvg_1796372430
+Received: by mail-wr1-f71.google.com with SMTP id
+ ffacd0b85a97d-4d0ef152962so500616f8f.2
+ for <qemu-arm@nongnu.org>; Fri, 04 Dec 2026 00:20:31 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796371226; x=1796976026;
- h=content-type:content-transfer-encoding:mime-version:message-id
- :in-reply-to:references:user-agent:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=Tj0QKNCdDqe5hIN0CDVXDWEDl6pgxwnA6mj44J0i2FI=;
- b=Y3yb3XNSQ+vfCge/oWH7m4G3tTSfk1ivxG1/s3wn+9hLpmLv4xhIFX1YZFYOfhRKX1
- oT2K3bhhsz1+9dg6puj3xhyYj09HdQmrzIEjxHbe9/m3/STnRBk9BgLNAYjEjk55kwTy
- 48SfVMaxzPZuYjCtwwPQjYpRFa51tB0DweJUaSNt0dc+R/EotF9UsLG53rPM6wwZzNZe
- q4ITSipwdswI7AlSoZzvo/8RAmk88sJn/4OSiDQ/JDyeGk0wLDAgt45OPP5vpYuZnv05
- pS6Jj4NrrIqvgd9BcYcuDdPctLXHF/svfL6ADRyVoaFb5IIaxpXPbhGwEjug5clopjrH
- Iv1Q==
+ d=1e100.net; s=20260707; t=1796372430; x=1796977230;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=/yxQry6T9TolfPOoqWKTeHglbnEg8MsPZN479rIoE4Q=;
+ b=Dv9tmwVsujmUX+2ZRIvGFiXHr2LFYgwPSAPSej4lZBOLo7zfAAI4ngDvKMuc6rzioB
+ vhXEZ/ZXuDg9AxTPlj5s6q/q7z3vcxFMbsIy4PqPG+DQw860F5cYLu7Wd75hOub0D2Vx
+ SlfOPDirAG2vrRZniFQKhZA/Rr+Kgbskt3+jA2omRY616aIcZnaVngzcb9rMClY0L27z
+ OJMmsDzGYwFoJuvwQ2GRDShhuW//iHesfBpFMe9zWB9lsj03G5GqwYFqXZsS8RmZgHFv
+ fxOmwB7F5ocD+BapkqoAk78uRzIqv/OuCdrWN6NxKDdRn62GUb1X3Qnw4pLpblkDAGBs
+ 6NIw==
 X-Forwarded-Encrypted: i=1;
- AL+hErEhHJmwRH9yo8Sa59u8WkeWFVRJ1No4IlAD5Y30WacniWNgMi602cpwKlNdxXTtnxQuORLYhOBDmA==@nongnu.org
-X-Gm-Message-State: APuU4Z+QGQf/g9WAJRw412W1wmL/OsAhLNOrEiwEcAbvujlMiZTfWgWL
- TBmLWAeHl5BzldJYhhslpc9kJZPAvv0xqWI1qHLeYw9tin7+JpNV0I2guz2naWyR6g0=
-X-Gm-Gg: AZFdTZdZIsTdU0kdaEM7+VhMT18lzO3i0nuo7441H0w4v+LbooqoldP3AyeeCD7BLcJ
- yOKTdYbuqyRm05zWbFHmrLfFceYOs03YtCeI1Tszr1WZEo2jiTeFKGJzsmirPGI6GDoJj/PElo0
- dHg29b9tnUSBQKcELxhdr+/zcDcXOsTFDqe/3qVOFkTRKhV92bdt2x1mNiXNHQ2SoKrmdlPrOfI
- BaQjMtXZAwVNHhvrv6FmzASYMv9WuczuhBUKu15XDgJc/HLl8uXwWMrbq2k9/peviEh0yRgpVSY
- TJm5M5MBpWQWfv/v4c0w6b8QpsR147ifkV2HwHfVR0avBfKTcpafWPwjLWYeZLiEKXOdQVRB1ef
- R8wZx/zghuKX5CS6wFBTDrfymolriGkvmOYJQNItUrY0I/QyTAHkQlksmTiiywYMO7mumPulYlB
- yBBZJll0CIR4TFunta2X31iVtColRnlzVAfp87mmIl0AqNTiNErBA9yLXfqQvRltAHYEcrnEK6w
- w22x/VYOykp1wZHVKVrZxUAzA+cx0uGKV3V2brqQFiBD9dZJwW+Qt2s63Jn4ApIUtIim6ahzYEP
- iyYMIT48C0gbv2BzrJXjqksVPYPShVxOdGnUh0KqevxnKbwudGbotEmPdVrnYcgSJHQc0rK+AWX
- DnkmIidkZS0lfVgoWz7axtB1oqSziBVEdrUg2zcf3j/vkF1d0Hddut7vgrjdoBOC2iHM4O/BZo4
- zFhwzoUTSeFmwrdClQCo/og3/+gmL6YbBV920DY4rOsxW2KoZDkffFg6cbz3TJ9iPwa7i2
-X-Received: by 2002:a05:6000:184d:b0:48e:bf0:352 with SMTP id
- ffacd0b85a97d-4d1e291e269mr2457573f8f.5.1796371226089; 
- Fri, 04 Dec 2026 00:00:26 -0800 (PST)
-Received: from meli-email.org (athedsl-4431069.home.otenet.gr.
- [79.129.140.205]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d1723b8b54sm3393777f8f.17.2026.12.04.00.00.24
- (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Fri, 04 Dec 2026 00:00:25 -0800 (PST)
-Date: Fri, 04 Dec 2026 09:56:36 +0200
-From: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-To: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
- qemu-devel@nongnu.org
-Cc: Philippe Mathieu-Daud=?UTF-8?B?w6k=?= <philmd@oss.qualcomm.com>,
- Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Subject: Re: [PATCH v2 42/77] hw/intc/arm_gicv5: Ask CPUs whether IRS needs
- virtualization support
-User-Agent: meli/0.9.0
-References: <20261203111118.1380524-1-peter.maydell@linaro.org>
- <20261203111118.1380524-43-peter.maydell@linaro.org>
-In-Reply-To: <20261203111118.1380524-43-peter.maydell@linaro.org>
-Message-ID: <tpigwn.3o0u95fkwzzfj@linaro.org>
+ AL+hErHboJTd7f+Z3PzSEkDWEFaDpsD7bRI4xTJTVCkGvjR2Vwd6ndmEbZSyC+AdLzIgj9n76VjuxpwzcA==@nongnu.org
+X-Gm-Message-State: APuU4Z8Z9Sh7ePfbDd4EhP993IvYEzM4PxXpa+81t5EY++pu/9lgc2XM
+ 7EcR7LqtXPI++JkOeSfamjFYJGFnEgeIlhsrJ6FI9DUHNHTwfPPCq8I50UDgZVmmG8yUmSAMDaE
+ GBUiVtYeWH1amoMAIB1oRxFrE/cAUlu6ya92GQMUeD0KPmYVuJ6YH+g==
+X-Gm-Gg: AZFdTZc4lEanGfZbJTaYr61ro4dc7pRLSpOtN2tKwpLwvnGQAU4b9qwP3Z1OO/5vSO8
+ UYrQ0MjZgRIJRbLonVjXghH4QR609+YhPYNrrQwQNWlNdonMGQO4TC1Hhw6qtOppjmb1HAvTogh
+ eggDt5wOtPPmnS3j5jbEX2Z9bavF8HryNtU4qGmDq/yvq+/p6XlfKYQeXCgOrCKENnbyEqIvWWd
+ +vmoCnuNG46yhzaq5b6jFdSzBWqSjYESMG09TTe8YKl2dsVD5PwAzGIFG0RghTqm8G+16UPOYvc
+ loKvVptEI3AD7JOBtirKwPHLwDqaiBjRSzghtfyjtPB1KAgyshVpFs+ADAgwvUMmrAqpYYatuvI
+ I43b1IKP1QuwNexYA/8I2gsX9arddjxBw8e5dIgawl0EIfyoXjuR1jkhHDMXDy0pdC4Yt6hXF1t
+ a4JZLHsJdAqbH0a78=
+X-Received: by 2002:a05:6000:490b:b0:48c:7143:610c with SMTP id
+ ffacd0b85a97d-4d1ea1d6087mr2372179f8f.36.1796372430312; 
+ Fri, 04 Dec 2026 00:20:30 -0800 (PST)
+X-Received: by 2002:a05:6000:490b:b0:48c:7143:610c with SMTP id
+ ffacd0b85a97d-4d1ea1d6087mr2372142f8f.36.1796372429930; 
+ Fri, 04 Dec 2026 00:20:29 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
+ ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4d17302b0f6sm3067768f8f.31.2026.12.04.00.20.28
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 04 Dec 2026 00:20:29 -0800 (PST)
+Message-ID: <8c3904df-de35-4208-8711-92e01e67b8ca@redhat.com>
+Date: Fri, 4 Dec 2026 09:20:27 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="utf-8"; format=flowed
-Received-SPF: pass client-ip=2a00:1450:4864:20::42a;
- envelope-from=manos.pitsidianakis@linaro.org; helo=mail-wr1-x42a.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 06/35] hw/arm/smmuv3: Plumb transaction attributes into
+ config helpers
+To: Mostafa Saleh <smostafa@google.com>, Tao Tang <tangtao1634@phytium.com.cn>
+Cc: Peter Maydell <peter.maydell@linaro.org>,
+ Eric Auger <eric.auger@redhat.com>,
+ =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ qemu-devel@nongnu.org, qemu-arm@nongnu.org,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Chao Liu <chao.liu@processmission.com>, Chen Baozi
+ <chenbaozi@phytium.com.cn>, Jim MacArthur <jim.macarthur@linaro.org>
+References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
+ <20261114161610.3642721-1-tangtao1634@phytium.com.cn>
+ <axGO-KM3HkTsYh1_@google.com>
+From: Eric Auger <eauger@redhat.com>
+In-Reply-To: <axGO-KM3HkTsYh1_@google.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 3VRdFCK_zfhuVYwpVGlU_Y0_J9tgSZgLjU_-yyG_Uug_1796372430
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=eauger@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -29
+X-Spam_score: -3.0
+X-Spam_bar: ---
+X-Spam_report: (-3.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.24,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -107,162 +120,98 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 03 Dec 2026 13:10, Peter Maydell <peter.maydell@linaro.org> wrote:
->The GICv5 IRS must support virtualization if any CPU in the system
->has EL2 (by spec rule R_KDSPG).  Add a has_virt field to the
->GICv5Common struct to track this, and automatically set it if any
->connected CPU has EL2.
->
->We get the CPU to tell us whether it needs virtualization in the
->return value of gicv5_set_gicv5state(); this allows us to maintain
->the arm's-length relationship between the IRS and the CPU (and in
->particular we don't need to include cpu.h in arm_gicv5_common.c, as
->we would if we directly called arm_feature() there).
->
->We could alternatively have provided a has-virtualization QOM
->property, but then the board code would need to take care to
->explicitly configure the IRS to match the CPUs.
+Hi Tao,
 
-Yes, the approach in this patch sounds better than the QOM prop 
-alternative.
+On 12/3/26 4:47 PM, Mostafa Saleh wrote:
+> On Sun, Nov 15, 2026 at 12:16:10AM +0800, Tao Tang wrote:
+>> Introduce helpers that derive MemTxAttrs and select an AddressSpace from
+>> SEC_SID, then pass SEC_SID through the Stream Table and Context Descriptor
+>> fetch paths. This makes reads of SMMU configuration structures use the
+>> corresponding Non-secure or Secure memory context.
+>>
+>> To support these helpers, include hw/arm/arm-security.h from smmu-common.h,
+>> making the Arm security-space definitions available to the common SMMU code.
+>>
+>> The accelerated path remains Non-secure-only and therefore passes
+>> SMMU_SEC_SID_NS explicitly.
+>>
+>> For now, the configuration cache lookup key remains based solely on the
+>> SMMUDevice pointer. It is extended with SEC_SID in a later commit. Other
+>> SEC_SID-sensitive memory accesses that still use the Non-secure address
+>> space are converted in follow-up commits.
+>>
+>> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
+>> Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+>> ---
+>>  hw/arm/smmuv3-internal.h     |  3 ++-
+>>  include/hw/arm/smmu-common.h | 10 +++++++++
+>>  hw/arm/smmu-common.c         | 27 ++++++++++++++++++++++
+>>  hw/arm/smmuv3-accel.c        |  2 +-
+>>  hw/arm/smmuv3.c              | 43 ++++++++++++++++++++++--------------
+>>  5 files changed, 66 insertions(+), 19 deletions(-)
+>>
+>> diff --git a/hw/arm/smmuv3-internal.h b/hw/arm/smmuv3-internal.h
+>> index 202cd533636..1f2f426da01 100644
+>> --- a/hw/arm/smmuv3-internal.h
+>> +++ b/hw/arm/smmuv3-internal.h
+>> @@ -367,7 +367,8 @@ typedef struct SMMUEventInfo {
+>>  
+>>  void smmuv3_record_event(SMMUv3State *s, SMMUEventInfo *event);
+>>  void smmuv3_propagate_event(SMMUv3State *s, Evt *evt, SMMUSecSID sec_sid);
+>> -int smmu_find_ste(SMMUv3State *s, uint32_t sid, STE *ste, SMMUEventInfo *event);
+>> +int smmu_find_ste(SMMUv3State *s, uint32_t sid, STE *ste, SMMUEventInfo *event,
+>> +                  SMMUSecSID sec_sid);
+>>  
+>>  #define STE_SIZE 6
+>>  #define L1STD_SIZE 3
+>> diff --git a/include/hw/arm/smmu-common.h b/include/hw/arm/smmu-common.h
+>> index 9d6e2d3038f..a31ffcf6e71 100644
+>> --- a/include/hw/arm/smmu-common.h
+>> +++ b/include/hw/arm/smmu-common.h
+>> @@ -22,6 +22,7 @@
+>>  #include "hw/core/sysbus.h"
+>>  #include "hw/pci/pci.h"
+>>  #include "qom/object.h"
+>> +#include "hw/arm/arm-security.h"
+>>  
+>>  #define SMMU_PCI_BUS_MAX                    256
+>>  #define SMMU_PCI_DEVFN_MAX                  256
+>> @@ -47,6 +48,9 @@ typedef enum SMMUSecSID {
+>>      SMMU_SEC_SID_NUM,
+>>  } SMMUSecSID;
+>>  
+>> +MemTxAttrs smmu_get_txattrs(SMMUSecSID sec_sid);
+>> +ARMSecuritySpace smmu_get_security_space(SMMUSecSID sec_sid);
+> 
+> This is only used by this file, it should be made static and the
+> header declaration removed.
+With this comment addressed,
+Reviewed-by: Eric Auger <eric.auger@redhat.com>
+Eric> 
+>> +
+>>  /*
+>>   * Page table walk error types
+>>   */
+>> @@ -200,6 +204,12 @@ SMMUPciBus *smmu_get_sbus(SMMUState *s, PCIBus *bus);
+>>  /* Initialize SMMUDevice handle associated to a SMMUPciBus */
+>>  void smmu_init_sdev(SMMUState *s, SMMUDevice *sdev, PCIBus *bus, int devfn);
+>>  
+>> +
+> 
+> No need for double blank line.
+> 
+> Otherwise,
+> Reviewed-by: Mostafa Saleh <smostafa@google.com>
+> 
+> Thanks,
+> Mostafa
 
-Reviewed-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-
->
->(The GICv3 doesn't have an equivalent to this, because in the GICv3
->design virtualization is handled entirely by the CPU interface and
->software; in GICv5 the IRS has hardware support, to reduce the work
->software needs to do.)
->
->None of the code we are about to add in future commits that tests the
->has_virt flag will be accessible until we remove the check in virt.c
->that prevents creation of a machine with the GICv5 and an EL2 CPU, so
->no behaviour will change until we have completed the entire
->virtualization support feature and allow the user to select it.
->
->Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
->---
-> include/hw/intc/arm_gicv5_common.h |  2 ++
-> include/hw/intc/arm_gicv5_stream.h | 15 +++++++++++----
-> hw/intc/arm_gicv5_common.c         |  9 ++++++++-
-> target/arm/cpu.c                   | 17 +++++++++++------
-> 4 files changed, 32 insertions(+), 11 deletions(-)
->
->diff --git a/include/hw/intc/arm_gicv5_common.h b/include/hw/intc/arm_gicv5_common.h
->index a47f639e84c..d8f6f5d5db9 100644
->--- a/include/hw/intc/arm_gicv5_common.h
->+++ b/include/hw/intc/arm_gicv5_common.h
->@@ -127,6 +127,8 @@ struct GICv5Common {
->     uint32_t spi_base;
->     uint32_t spi_irs_range;
->     uint32_t spi_range;
->+
->+    bool has_virt;
-> };
-> 
-> struct GICv5CommonClass {
->diff --git a/include/hw/intc/arm_gicv5_stream.h b/include/hw/intc/arm_gicv5_stream.h
->index f6d32c6beca..ea27d6aec0f 100644
->--- a/include/hw/intc/arm_gicv5_stream.h
->+++ b/include/hw/intc/arm_gicv5_stream.h
->@@ -16,6 +16,12 @@
-> 
-> typedef struct GICv5Common GICv5Common;
-> 
->+typedef enum GICv5CPUIFStatus {
->+    GICV5_CPUIF_MISSING, /* CPU does not have GICv5 cpuif support */
->+    GICV5_CPUIF_PRESENT, /* CPU has GICv5 cpuif */
->+    GICV5_CPUIF_NEEDS_VIRT, /* CPU has GICv5, and needs virt support in IRS */
->+} GICv5CPUIFStatus;
->+
-> /**
->  * gicv5_set_gicv5state
->  * @cpu: CPU object to tell about its IRS
->@@ -27,11 +33,12 @@ typedef struct GICv5Common GICv5Common;
->  * IRS must call this when it is realized, for each CPU it is
->  * connected to.
->  *
->- * Returns true on success, false if the CPU doesn't implement the
->- * GICv5 CPU interface.
->+ * The return value indicates whether the CPU has a GICv5 CPU
->+ * interface, and if it does whether it needs virtualization support
->+ * from the IRS.
->  */
->-bool gicv5_set_gicv5state(ARMCPU *cpu, GICv5Common *cs, uint32_t iaffid,
->-                          uint32_t cpuidx);
->+GICv5CPUIFStatus gicv5_set_gicv5state(ARMCPU *cpu, GICv5Common *cs,
->+                                      uint32_t iaffid, uint32_t cpuidx);
-> 
-> /*
->  * The architected Stream Protocol is asynchronous; commands can be
->diff --git a/hw/intc/arm_gicv5_common.c b/hw/intc/arm_gicv5_common.c
->index cfadfee4f05..17fd67b5ccd 100644
->--- a/hw/intc/arm_gicv5_common.c
->+++ b/hw/intc/arm_gicv5_common.c
->@@ -176,11 +176,18 @@ static void gicv5_common_realize(DeviceState *dev, Error **errp)
->     }
-> 
->     for (int i = 0; i < cs->num_cpus; i++) {
->-        if (!gicv5_set_gicv5state(cs->cpus[i], cs, cs->cpu_iaffids[i], i)) {
->+        switch (gicv5_set_gicv5state(cs->cpus[i], cs, cs->cpu_iaffids[i], i)) {
->+        case GICV5_CPUIF_MISSING:
->             error_setg(errp,
->                        "CPU %d (IAFFID 0x%x) does not implement GICv5 CPU interface",
->                        i, cs->cpu_iaffids[i]);
->             return;
->+        case GICV5_CPUIF_PRESENT:
->+            break;
->+        case GICV5_CPUIF_NEEDS_VIRT:
->+            /* R_KDSPG: IRS must implement virtualization if any CPU has EL2 */
->+            cs->has_virt = true;
->+            break;
->         }
->     }
-> 
->diff --git a/target/arm/cpu.c b/target/arm/cpu.c
->index dde03ffdd6f..aba81bfcdb0 100644
->--- a/target/arm/cpu.c
->+++ b/target/arm/cpu.c
->@@ -1215,20 +1215,25 @@ static void arm_cpu_dump_state(CPUState *cs, FILE *f, int flags)
-> }
-> 
-> #ifndef CONFIG_USER_ONLY
->-bool gicv5_set_gicv5state(ARMCPU *cpu, GICv5Common *cs, uint32_t iaffid,
->-                          uint32_t cpuidx)
->+GICv5CPUIFStatus gicv5_set_gicv5state(ARMCPU *cpu, GICv5Common *cs,
->+                                      uint32_t iaffid, uint32_t cpuidx)
-> {
->     /*
->-     * Set this CPU's gicv5state pointer to point to the GIC that we are
->-     * connected to, and record our IAFFID and CPU index.
->+     * Set this CPU's gicv5state pointer to point to the GIC that we
->+     * are connected to, record our IAFFID and cpuidx, and let the IRS
->+     * know if it needs to implement virtualization support.
->      */
->     if (!cpu_isar_feature(aa64_gcie, cpu)) {
->-        return false;
->+        return GICV5_CPUIF_MISSING;
->     }
->     cpu->env.gicv5.gicv5state = cs;
->     cpu->env.gicv5.iaffid = iaffid;
->     cpu->env.gicv5.cpuidx = cpuidx;
->-    return true;
->+    if (arm_feature(&cpu->env, ARM_FEATURE_EL2)) {
->+        return GICV5_CPUIF_NEEDS_VIRT;
->+    } else {
->+        return GICV5_CPUIF_PRESENT;
->+    }
-> }
-> #endif
-> 
->-- 
->2.43.0
->
 

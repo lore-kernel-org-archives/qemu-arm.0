@@ -1,100 +1,97 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9258606A322
-	for <qemu-arm@archiver.kernel.org>; Thu,  3 Dec 2026 22:03:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90167606A322
+	for <qemu-arm@archiver.kernel.org>; Fri,  4 Dec 2026 05:08:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=SZQgUTIf
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zxW39UJB
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZEsR-0005Ht-RC; Thu, 03 Dec 2026 17:02:08 -0500
+	id 1xZLWK-0004de-NC; Fri, 04 Dec 2026 00:07:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xZEsF-0005D4-VM
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 17:02:02 -0500
-Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xZLWF-0004cv-8X
+ for qemu-arm@nongnu.org; Fri, 04 Dec 2026 00:07:39 -0500
+Received: from mail-pf1-x42c.google.com ([2607:f8b0:4864:20::42c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xZEsB-0007Ng-Tp
- for qemu-arm@nongnu.org; Thu, 03 Dec 2026 17:01:53 -0500
-Received: by mail-wm1-x335.google.com with SMTP id
- 5b1f17b1804b1-4a9a8d6cea8so2839195e9.1
- for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 14:01:49 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xZLWA-0002Dj-Va
+ for qemu-arm@nongnu.org; Fri, 04 Dec 2026 00:07:37 -0500
+Received: by mail-pf1-x42c.google.com with SMTP id
+ d2e1a72fcca58-8a9f9473029so195543b3a.2
+ for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 21:07:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796335309; x=1796940109; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=F8O168sjBJO0APYUDfPHlCWp6cMcRj/fg0RsLkAMTw4=;
- b=SZQgUTIfhTz2ypZVYAy4+Cb/EvK4v4D+B/rQKknc8Y41IfD8lJknTXF8XOoyGXXvsg
- E8AcUHQFZ897/+4DRQ/jcgWjUkg2F9tCOWAHrcJJhx0ALodbL4i4uU4Lk7zRCRhyPTX+
- P9FmtgC1tF4RbuZDODFzgUa+beYINx1AZgLxNlPWFno9t8hgOc4tLtX/t4dSfMFxm2cJ
- +BJzajGnhv0rpgoFwkLnS7J9IpfrnLDRhIjxjClaQfcShzspW3CCl9TgS0P5iAWzpsn9
- oYyIhGbDhWjczLtLQo4uNYD7kXsd+gD0SeW7amnoxJOGTDE03YyrG0Lz5e4TCo09XkWZ
- j72g==
+ d=gmail.com; s=20260707; t=1796360853; x=1796965653; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=qDvC2O2KskD1O+CbRN0TGRflS6UuYWeRE0P47TY07Lg=;
+ b=zxW39UJBdl9umhhn0cz7v/gC4kUkTvbtzW/5H+yOQStpVkRtj/qIjpS36cfwwkvsf0
+ bsNpl7mVCz1xtOZqxDxQHLqMEjEdih+dfW0/rg0dDXrJqrQ2VLl0krQ2L6exuz38HI+a
+ 4whfm/GBAW/61hTv1JrsyyDGrG9enbFLpFZ4c9/UU9eP6h0UXIrX/hpgnnHkYBUyyIh9
+ +6LS325RIAFbzM8KJpMyzpgF9QSw3otAOc5tnMNGC+jtmJutOX9G3vzH9cE29pH3hp0Z
+ o+s/xwuQZUoStcc/2PfXu95vVpmH244fyWO9wbrqhqitbH3T7umurBlWl/zqRf9nCqhq
+ B96A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796335309; x=1796940109;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
+ d=1e100.net; s=20260707; t=1796360853; x=1796965653;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=F8O168sjBJO0APYUDfPHlCWp6cMcRj/fg0RsLkAMTw4=;
- b=ALOHm2p2AoAypy3cG1+z5zEER1lhsKqQ+XN42+cjW6cZK/mnrilJlqMAGwgvcSYvON
- SVgrYJgTlFlvXqnbH8zKfBh6fpaTMb07zhXG3aDCINkN9AEXlAiJ4EHB1uyBi0a2329C
- 8/1+2NzLb4Mpjacgc2qOKTOZOGYaOtG6lYy8Tp7ipQfiGcL2rU11n14GV89Lzv3BvgEh
- w+kNGogJr9vXNn6mkNCft9O4DOQ+W8yNLrKK39b1hn4Rwnq6GW7sSYmRlr8cFO7Y2BuJ
- nAEs8cDNjNxWI1LQADnD8Tz3fh3f6DwV+PmSmxjMA8ffG7y1kqMqVrJYmVpOPobZgaDo
- 9I3w==
+ bh=qDvC2O2KskD1O+CbRN0TGRflS6UuYWeRE0P47TY07Lg=;
+ b=u5K/m3rtKt5qkBf0g/rnJFmNY1njon83YmuN09UHQCM87z7Zi9c2zpdU6EG+x6APsd
+ GiAax4vp+vsqPaNC+9/wU2Y1NdymT3iIG6PUNjPplJIgG0lsasLBiR00oLIJFJWlS908
+ wSubNnea3H2hVFSIkR2pClgeh9SEHFS6nHdnxfYWeaL0jn9ZxNAWz6Kl1o0XFE/mTkTS
+ /DVcKJoPQGPqT/5uFifZLPbJUc97McwIHeqV1ulbod0ZPOJ3x9nUtFisWjHXIKP3D1ii
+ RLho8V32oHWim9HXFXSxLsJEjMHres91xZizREih3FsXdxeCeM5UJSO+gwPE/UpeXYkw
+ 2sCw==
 X-Forwarded-Encrypted: i=1;
- AL+hErHKZARxfuNWfQwdLUwqVpSE6uvNaD10/DsbJnwUbdvbHQtfTla6GGkERE+EKMsawqmjT5AIl0ouqw==@nongnu.org
-X-Gm-Message-State: APuU4Z/qyKe0q4fuuF9l5z92sSazqNssAaa42Ru2A4kDXxxrccISqd6T
- nC8QV7zaU5NSKPGFXkzR3uMCbTqt273EJ7Rjl8elyKWqU1GO9or20VXek/i+RHYkV1g=
-X-Gm-Gg: AZFdTZfYvWpS0SsGVQD5n3qy07APRjMTxsqJlnIkzCgSbZvYXdYukNftO3oLORB++EG
- VGznk9GjSuOwBWpQY4WlKUEtAKpQ4Vl07VoQFZHhWOB1LdaH8XRcfhd0K64HEX2CA+fZhEpcz0Y
- Bxw8mfn5YtOaj8xastCd0O+zD8z2dh0vl1BuCzYCib0MTqIGrviHiJE9rwYKh7xNz57rLiF3ZX9
- 6XfsG27nSKQSUb9RFMP7CTC8hfB6TLPjqpTSrK4V9A0VCMb8GoLLmb3BBDiEGR0fPXxEwyjBWH2
- q1Oku8vcw877KHo3Wnrb+zak1Q6u4fBBI2h+FnZPAfGILvUISeAPMjHWaWBJHEFvSb7fJVUheSf
- GzBN3efKRkmq80sA1rhXYHmyK1Lj43P1/rnte7Ba7kZmo7zhVm/lr9ISLZ5hIe6YWGlvb4fKuvR
- +1LsYDqW7ShrhLNFIUKEqJYmDDpUTz0MLHHk5iFhH9Ke7CNnnA/mJijknwRLQAX27zRhEQEcS4z
- iszCl081cYHvXIA1QC8hynaWMS0XvMW8haVS2mAnKXe4yQOultFZtDCW8lGxnwhRbHsaS5qXDHo
- tHlUPviYh1JrntGsKzJ+E0+imAVR
-X-Received: by 2002:a05:600c:45c3:b0:49e:65f2:db64 with SMTP id
- 5b1f17b1804b1-4bbeb851340mr226825e9.5.1796335308102; 
- Thu, 03 Dec 2026 14:01:48 -0800 (PST)
-Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbe00890bcsm102627205e9.7.2026.12.03.14.01.47
+ AL+hErE9tfREL3mkowwYuo65rX10E1guLGFi532Ef+7QSapq9qufRFmUqFWwRxvtrrBwRlMsDoRD8HsDsQ==@nongnu.org
+X-Gm-Message-State: APuU4Z/xObr8oD1otZ2r9WAzQvUReIYxAkqWHg/u7Rms0K3nvOWOfYmI
+ vKVj8J4c0DBvaOdogXCcqcNEz1elEVDgUjb2TG1Ve1Du0pa6xHESQ6Xd
+X-Gm-Gg: AZFdTZcto69zhEOx3uKMf0a/kP1J7nIMUrGWwltihCzGqasPzSBo7Y/HRw4VGX67Gd7
+ jK/GpOQ7FauO4iwhoCO0Kf+IMESZ/vxCTo4bHJe4th7ZpbiR+n7Qt79XQkDpiWOcR1OAWJRZmmI
+ yp3RyX4w0vEj54HWtfoIfvtepLMWXnAoPRxYb4Fj0YPT3OTqbuI1PgCPMJM+G7G0ISGk3qKdvO/
+ A3BIGucaNvf/b3Q0AtBl04n7nA1m+tJUKaD4nGzcr6D+4/+IoyKQT9Lo2ufqyJOfMoycH+tOylM
+ Qt/yH0+MxJJa13MT21E3oooNIN7Z20xjhkPqw7gIgi7BgNzfz3cAAi9jYJ1PVme3jCW4LTfaw14
+ Yjzfz93oNOYBgxzx/NQApbXRsfZFlVe9KZsTQySm1vYvM6YSai46wJr5dUfEAYSsbARx6QVvx4a
+ 39BuJrckIZqj8Er68HOZIzh6Lar+jPMhycTlNX68oZYIzapeNLwt8WgRTerhzaBnxmlwonZpSZ9
+ QNScJebQvcZXu/HBnNK8GmB5/JDDGyezZHXYjyDMgqdTRuq3xe5RITqaezkkYctBVIkAYXxPeV5
+ eXX65p0eKUwGDDMEshL6q+u29tLiBMmA7rW9ojU94/czLJikRNoClzljoJvPxEg8qSBsetsBEBD
+ Pt+YzpaNZhtjuJ5E0lMofxnwgLChvoQY=
+X-Received: by 2002:a17:90b:2d8e:b0:3ae:533e:7e40 with SMTP id
+ 98e67ed59e1d1-3b5e0649eaamr753550a91.23.1796360852711; 
+ Thu, 03 Dec 2026 21:07:32 -0800 (PST)
+Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
+ [2605:bc80:3010:104:21e:67ff:fefd:7034])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b5dfe8b44asm618263a91.2.2026.12.03.21.07.32
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 14:01:47 -0800 (PST)
-Received: from draig (localhost [IPv6:::1])
- by draig.lan (Postfix) with ESMTP id 1069C5F8DE;
- Thu, 03 Dec 2026 22:01:46 +0000 (GMT)
-From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
-To: Maximilian Zimmermann <maxz@spacecubics.com>
-Cc: qemu-devel@nongnu.org,  qemu-arm@nongnu.org,  Pierrick Bouvier
- <pierrick.bouvier@oss.qualcomm.com>,  Peter Maydell
- <peter.maydell@linaro.org>,  Paolo Bonzini <pbonzini@redhat.com>
-Subject: Re: [PATCH 1/3] hw/arm: Add Space Cubics SC-OBC Module A1 board
-In-Reply-To: <aw_TfUD0M8qbJOwo@Toshiko> (Maximilian Zimmermann's message of
- "Wed, 2 Dec 2026 17:42:47 +0900")
-References: <20261127-add-scobc-a1-board-v1-0-b572280dcde1@spacecubics.com>
- <20261127-add-scobc-a1-board-v1-1-b572280dcde1@spacecubics.com>
- <874id2tc9y.fsf@draig.linaro.org> <aw_TfUD0M8qbJOwo@Toshiko>
-User-Agent: mu4e 1.14.5-pre2; emacs 30.1
-Date: Thu, 03 Dec 2026 22:01:46 +0000
-Message-ID: <87h5guyqet.fsf@draig.linaro.org>
+ Thu, 03 Dec 2026 21:07:32 -0800 (PST)
+From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+Date: Fri, 04 Dec 2026 05:07:27 +0000
+Subject: [PATCH 02/13] hw/misc/arm_l2x0: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::335;
- envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x335.google.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261204-misc-resettable-arm-v1-2-7ceccd0579bc@gmail.com>
+References: <20261204-misc-resettable-arm-v1-0-7ceccd0579bc@gmail.com>
+In-Reply-To: <20261204-misc-resettable-arm-v1-0-7ceccd0579bc@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org, 
+ Joel Stanley <joel@jms.id.au>, 
+ =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+X-Mailer: b4 0.16.0
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42c;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pf1-x42c.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
@@ -108,71 +105,54 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Maximilian Zimmermann <maxz@spacecubics.com> writes:
+Convert hw/misc/arm_l2x0.c from the deprecated
+device_class_set_legacy_reset() interface to the three-phase Resettable
+interface, implementing the hold phase.
 
-> (Re-adding qemu-devel to Cc)
->
->> This looks fine so:
->>=20
->> Reviewed-by: Alex Benn=C3=A9e <alex.bennee@linaro.org>
->>=20
->> What is the intention going forward, will the other parts of memory map
->> get implemented in the future? Is this model useful to anybody beyond
->> booting an Arm kernel and accessing the UART?
->
-> Thank you for the review!
->
-> The intention is to implement all devices, with the most probable next
-> devices being I2C, sysmon and sysreg. Generally for all devices the
-> FPGA register map is available online.
->
-> Currently I agree that the base board is not that useful in terms of
-> modeled hardware, but instead of creating a large patch series as a
-> first time contributor, I decided to start with a small subset, which
-> allows basic usage in Zephyr. If you would prefer a larger series
-> (with more devices already implemented) I can also follow that
-> approach.
+Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+---
+ hw/misc/arm_l2x0.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-No I think it's fine to add it in stages as long as that is the
-direction its going. The raspi model has been growing in bits and pieces
-for years.
+diff --git a/hw/misc/arm_l2x0.c b/hw/misc/arm_l2x0.c
+index 039f1b0f2c..ea20a0ffc6 100644
+--- a/hw/misc/arm_l2x0.c
++++ b/hw/misc/arm_l2x0.c
+@@ -145,9 +145,9 @@ static void l2x0_priv_write(void *opaque, hwaddr offset,
+     }
+ }
+ 
+-static void l2x0_priv_reset(DeviceState *dev)
++static void l2x0_priv_hold_reset(Object *obj, ResetType type)
+ {
+-    L2x0State *s = ARM_L2X0(dev);
++    L2x0State *s = ARM_L2X0(obj);
+ 
+     s->ctrl = 0;
+     s->aux_ctrl = 0x02020000;
+@@ -180,10 +180,11 @@ static const Property l2x0_properties[] = {
+ static void l2x0_class_init(ObjectClass *klass, const void *data)
+ {
+     DeviceClass *dc = DEVICE_CLASS(klass);
++    ResettableClass *rc = RESETTABLE_CLASS(klass);
+ 
+     dc->vmsd = &vmstate_l2x0;
+     device_class_set_props(dc, l2x0_properties);
+-    device_class_set_legacy_reset(dc, l2x0_priv_reset);
++    rc->phases.hold = l2x0_priv_hold_reset;
+ }
+ 
+ static const TypeInfo l2x0_info = {
 
->
-> Another point I would like to ask about is how to best handle device
-> changes. For example the currently modeled board is Rev. 2. In the
-> future some devices may change, so the currently used Xilinx UART will
-> be replaced by our SC-UART. In that case, I would introduce a subclass
-> for each revision and use a base class for shared hardware, similar to
-> hw/arm/mps2.c. Is it better to introduce this structure already or
-> wait until a revision change becomes necessary?
+-- 
+2.53.0
 
-I'd wait - don't over complicate code in anticipation of the future that
-may or may not come.
-
-> Also would you prefer
-> -M scobc-a1 pointing at the latest revision, while keeping the revision
-> explicit with scobc-a1-rev2 or just the latter with no alias?
-
-Versioned machines are generally for the virtualisation use can and
-handling migration across versions. For embedded stuff we tend to just
-have additional machine types. They can still share code.=20
-
->
->>=20
->> It might be worth adding a link to the Zephyr board docs:
->>=20
->>   https://docs.zephyrproject.org/latest/boards/sc/scobc_a1/doc/index.html
->
-> Will do!
-
---=20
-Alex Benn=C3=A9e
-Virtualisation Tech Lead @ Linaro
 

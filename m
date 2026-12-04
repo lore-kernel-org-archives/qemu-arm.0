@@ -1,93 +1,94 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0312606A32C
-	for <qemu-arm@archiver.kernel.org>; Fri,  4 Dec 2026 07:40:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 188A6606A32C
+	for <qemu-arm@archiver.kernel.org>; Fri,  4 Dec 2026 07:50:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bwWd4WsM
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cJA3khg5
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZNtq-0005mn-SK; Fri, 04 Dec 2026 02:40:10 -0500
+	id 1xZO3P-00070K-5B; Fri, 04 Dec 2026 02:50:04 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <manos.pitsidianakis@linaro.org>)
- id 1xZNto-0005lJ-S5
- for qemu-arm@nongnu.org; Fri, 04 Dec 2026 02:40:09 -0500
-Received: from mail-wr1-x430.google.com ([2a00:1450:4864:20::430])
+ id 1xZO3K-0006zs-VQ
+ for qemu-arm@nongnu.org; Fri, 04 Dec 2026 02:50:00 -0500
+Received: from mail-wr1-x42e.google.com ([2a00:1450:4864:20::42e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <manos.pitsidianakis@linaro.org>)
- id 1xZNtm-0000Mq-QF
- for qemu-arm@nongnu.org; Fri, 04 Dec 2026 02:40:08 -0500
-Received: by mail-wr1-x430.google.com with SMTP id
- ffacd0b85a97d-491846221ffso510296f8f.3
- for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 23:40:05 -0800 (PST)
+ id 1xZO3I-0006Vt-HJ
+ for qemu-arm@nongnu.org; Fri, 04 Dec 2026 02:49:58 -0500
+Received: by mail-wr1-x42e.google.com with SMTP id
+ ffacd0b85a97d-4a34ffd3e39so362557f8f.0
+ for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 23:49:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796370004; x=1796974804; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796370595; x=1796975395; darn=nongnu.org;
  h=content-type:content-transfer-encoding:mime-version:message-id
  :in-reply-to:references:user-agent:subject:cc:to:from:date:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=eTW4dkQDeH7jFgcW53t1yudLMGt9HLIX5gxUbIMY4hA=;
- b=bwWd4WsMz7uNLtFAcig52vbqrFepCA1kvAzmB0XvA63XWtAemgeZW+MnjnU/fbJcsY
- 3mdsnKnrMPrhEWQt2eWEe+a+wPGGuAO689rW7mlRagycZF6m6bhVxD2LQnN8XK6kvgyq
- RFGudDFG75KLCktEgSW6G2IoY7xi6XF6/1/vWIlSAP2XJAuHtC+U7SML8iHyVtDdvc9a
- 4FljZCZi6/GYqWZ0r+1jvsYL6qrW/4xR0W0VGlK+XciHrA0/NW449SzpZA3i7G07EdxH
- pg7p9PfMk5RjZIrh1KvBfX3Zk9jWz7eETmsof5qlp1VSLVYgZuhA37NJUsdPNfZ1WdBx
- 9ZyA==
+ bh=/e8fUHa3nb1LEPGphpz39ID8BKkE5JQDYoTJDDJ3sMk=;
+ b=cJA3khg5banwMsojuq5sPftSmPuTDKX6Htyw8A+TCcagwxCF0u/+/MWo0XKQHFEkV1
+ kHmeAaQLM1ctasQk6n6TaqiYiWzduiJZmindkb6v851yUF8tFYzs323TPl4ozd7YSXYd
+ jz6xcND6qBslbokbjvf2XYhcwkFLk/K3hFJIcvTrTg6/2MLbdgHxy0TYGfkj/OHYkihc
+ dOeOhzx4y1vLavjrEL69puSQ3rT1157T00nq4mp5EHx343l59QEjptw0Sw2+MwM1Lkzu
+ zi/sVRL2u/XO9MER8OOdwrK3M9AzRqMkFD0o4468dCVCzLEC/KZopeWtRnxDzEgTq/cN
+ XTQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796370004; x=1796974804;
+ d=1e100.net; s=20260707; t=1796370595; x=1796975395;
  h=content-type:content-transfer-encoding:mime-version:message-id
  :in-reply-to:references:user-agent:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=eTW4dkQDeH7jFgcW53t1yudLMGt9HLIX5gxUbIMY4hA=;
- b=XKhdqpckawHqFpJXDZW6iN6mNSidDwUCuOs+s9DzLeVsNDmKTAA17Kd5E35dGMMNul
- Ge4HVu1vhQl3rYL0oA8bghmHWUA544PmJ2Dgn93DBmx8dCRbSsgyQPSUelZrOffB0NvR
- SiAHvwxtPPjUb/2g0rCVbQrPDAA1sAtVDmbph7pXS1+MFXGQbnRKMs0hUO1x32n9Jbvt
- yDfqlCCNhBthGTT1n2UlGdwKXRZRnrMbP3RnWYskKu1mfH76tOWOcoVPO6yN6KMa4nnz
- /lSsFVfxQhd6PcdkEjE6Tqlq5D0sCtIqQTWbhiN+wKeUNiDxa51Xt0bEgPm4SAbNtD6j
- dinQ==
+ bh=/e8fUHa3nb1LEPGphpz39ID8BKkE5JQDYoTJDDJ3sMk=;
+ b=raJH23c0egbntDwcqVYZs9WJv/5T36ReYE9S153lIa8EaRVnCj3xeBMreHqzPrs7uV
+ HEa0QPwS6az+xI1b83VzT0H6dUrQr1UN1dGE4ZG5XY6E83VK/oOR1R8Ih6CqFCPeIc6s
+ 8hy66WZKwS6bPr19abSQAZyOUONaPYiXURX8vVG4beb4i68eCbdKS7nQHpxuu4HpEW2J
+ QRnjhaqc9DNnqYRFqXPtvfwW7nDf3zNKh77fpBmoG6AIyoB7dcpyvQgaXCSPrngZkQcm
+ 3GvYMUYdMbQIxvnjZy/xW+qJAsXfEvU2ik5D8sDmnCothlCT7ebA8Mg28h7SatLb6T2+
+ J/ig==
 X-Forwarded-Encrypted: i=1;
- AL+hErHBwWan8jcel2za8UezpcXYL+X6AKo7goyn7iQCSHBEwz00q1pAmIRIAOKD1AuYoAdUF6ynuwvJqA==@nongnu.org
-X-Gm-Message-State: APuU4Z9f0PKe/4qg9g6i6yufoH1Yhy/6jNS+9/3RGSf2v/acgcC67mNp
- q6VwDmnPXNy70n3wIIHDdfOxnGRdK3NQOiEe4q9jxbbEuKyJWhjNj59JiXyQPrAKJjc=
-X-Gm-Gg: AZFdTZcW1UndTunJycUAmKD5A6sz3P8+f33amDfB8viJleBwnr2fBril3SDaTDzKH23
- qYre2o+Bvl3z59VMGGZYUlZ+s9SIIT7fcP5lPJ57VK3FVJwlsraZnjNUBXOGQgN3wg2NFPjXlsa
- RKIfRbGn4PlSxASstTPoq7k76lPdmE60VSv4zDdk4appBoyahVZzGRQga6G99V0W92wjmPCHG9R
- inBzeJ29tledm9mqqSJWHvE1V1LPgdD+sVsETQomJcxV+RTDTzeoCJMKyaJ0Ebhc3/L5YMoWESy
- kRZgDcbHuiAYeypbX43P+Q3ce2eAz+CUIWRKt3Jzoh7+m6briJOg5dlu2saIcFWSPKsGlfi3xTj
- 0uHfUUIfZZ891LVv/R1n25RSRaTj2H7g09N+ZNerhd7w9HQVLQz+QBAOt0Vdg8i+AKdKMoimogo
- VvZ7Vs2OyE2icyLxGFHhYgjLz5dlclJ7HJttyvIPU7uHKOS40ijb9cyHk20kKantUClntb4RqAX
- jqcszi64kgcgyfzyf//gbbDwsL38XRJo/qSBSKW2ki2A4OXaaMTIznv8ahP2AIBBvv1LGA0+iDk
- zzeML1+Ks3Wzk0ePtWMj8VgbwduZAHtfZaZQbD+LompWxUTqxBybaYUaGh90AwgQ+wabL+MUY5r
- PeM7U8b7oZhf3gN0a8m1zQpjUH4QL7jG3QAMYxdJDxqP+LUiNYQrMEMsD9o1eNOTjpkVxpkWo1A
- LSAllVLe5b1wNmmc4Q91GVAYqEyfym/yvhApPwWz0fuFZfgfPOKp5K6ZWdCbzO1g8tlDwf
-X-Received: by 2002:a05:6000:3c5:b0:491:6a7:b4ac with SMTP id
- ffacd0b85a97d-4d1ec7292dcmr1921817f8f.56.1796370004314; 
- Thu, 03 Dec 2026 23:40:04 -0800 (PST)
+ AL+hErEzuwvHQxbS9ztEb2mSikDy1Ry1KHkYnN7zXg6fZpmcvn8x4RjU4jweVluvYLAa0cVB3miqTNwiHw==@nongnu.org
+X-Gm-Message-State: APuU4Z/M+xqxZBkyeKZqkhiNMr/uFdPTGcvGDQwDsNq2E57uCGAzp9Iq
+ lMvF2ZL69xbC4RES/Cqex9QTt4WqmesdXeZYMND4xqLHr23FZcQbmVxaEuB4Sz4G+t4=
+X-Gm-Gg: AZFdTZd3hIDaKWlrprGRp87qYk/wtnlezmKnil/jccyY3Dg0xl7wsx6VxL2hFR5TKBw
+ aAVeC51PVpEai78KaAusN7vimBs/PLj4OS2JjSP9fycuGL3W4MZuj0sf/XEzATzhGkVlapdnsXN
+ pNdz298pJG3Tuuth7opYIhLN0gqzw/Qsz2HmWqCiH6HC37LjHIVStt+SFsz/o3VYnhaC6spFsfA
+ SEOt0rImHrltG3uMpDfkPgMZGp6aSJecLUwvyR1McRGycxTcfWCAVLLAA5rjx6ldohU9oqwHb3W
+ sydM1KNDZknRMH+OtvXsXNw4/Be4S0SYXHy3WBZsJ+TtPLkVmQPPK6hcgDjtOFT/A5yG5NGSVX+
+ ITEoufCo4IyMnHosRx+Gp7nel/tDvlHKm4NyuBYvOO4qJu99A/9W3dTsiyDQ/H6Vf0L5zB8YIZX
+ K654g+d58ErBz/2F6Hdsz84BlreaTOXdKEoejEFZ6kBGqada5NcRBBFCCdLPsgYFGaoZGBITLn6
+ J8Ad8bTiHi6oEIKeE/s6tQ7OpcqRWI0SwLMdb/htJEtAt4cO/xKB5kc4iySVPmjq4eypjK2QC8M
+ szcnZq0kBQ0ySuAzbsRnHj528xf5HVKnKuGQXYYqxu5SfNN/DOJSF5FIXyyxs/NqKDUoh+mUq8B
+ KIznAZh4v5HjqZ/6jXptPCptH+XzCGmEzxNzZVvLLAaIcfMdQtB/mad9lMwfinS5aOthTgMzKge
+ YaT6wAuRAJLkGCIPa7STgtEn2SWAMjVZCHeQ3rqyzqa5xamCr254DOWCP7Kc9AzJ5mI+a6
+X-Received: by 2002:a05:600c:4514:b0:4bb:60b1:4409 with SMTP id
+ 5b1f17b1804b1-4bbeb8d1ff0mr19590025e9.19.1796370594764; 
+ Thu, 03 Dec 2026 23:49:54 -0800 (PST)
 Received: from meli-email.org (athedsl-4431069.home.otenet.gr.
  [79.129.140.205]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d2f5494205sm395795f8f.6.2026.12.03.23.40.03
+ ffacd0b85a97d-4d174d08a6fsm3837313f8f.56.2026.12.03.23.49.54
  (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Thu, 03 Dec 2026 23:40:04 -0800 (PST)
-Date: Fri, 04 Dec 2026 09:32:29 +0200
+ Thu, 03 Dec 2026 23:49:54 -0800 (PST)
+Date: Fri, 04 Dec 2026 09:47:56 +0200
 From: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
 To: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
  qemu-devel@nongnu.org
 Cc: Philippe Mathieu-Daud=?UTF-8?B?w6k=?= <philmd@oss.qualcomm.com>,
  Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Subject: Re: [PATCH v2 15/77] target/arm: GICv5 cpuif: Implement ICV_CR0_EL1
+Subject: Re: [PATCH v2 22/77] target/arm: GICv5 cpuif: Calculate current
+ virtual PPI HPPI
 User-Agent: meli/0.9.0
 References: <20261203111118.1380524-1-peter.maydell@linaro.org>
- <20261203111118.1380524-16-peter.maydell@linaro.org>
-In-Reply-To: <20261203111118.1380524-16-peter.maydell@linaro.org>
-Message-ID: <tpifyr.hqpbezwvo5tf@linaro.org>
+ <20261203111118.1380524-23-peter.maydell@linaro.org>
+In-Reply-To: <20261203111118.1380524-23-peter.maydell@linaro.org>
+Message-ID: <tpigf5.irp9osac9jjh@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="utf-8"; format=flowed
-Received-SPF: pass client-ip=2a00:1450:4864:20::430;
- envelope-from=manos.pitsidianakis@linaro.org; helo=mail-wr1-x430.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::42e;
+ envelope-from=manos.pitsidianakis@linaro.org; helo=mail-wr1-x42e.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -114,89 +115,188 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Thu, 03 Dec 2026 13:10, Peter Maydell <peter.maydell@linaro.org> wrote:
->Implement the redirection of the ICC_CR0_EL1 encoding to the
->hypervisor guest's view ICV_CR0_EL1.  This has only one bit in it,
->the enable (EN) bit, which is stored in ICH_VMCR_EL2.EN at the
->same bit location (0).
+>Implement gic_recalc_virt_ppi_hppi(), which calculates the current
+>HPPI PPI for the virtual interrupt domain, using similar logic to
+>gic_recalc_ppi_hppi().  We call this from everywhere where we update
+>the state of the virtual PPIs.
 >
 >Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
 >---
-
-Reviewed-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-
-> target/arm/tcg/gicv5-cpuif.c | 41 +++++++++++++++++++++++++-----------
-> 1 file changed, 29 insertions(+), 12 deletions(-)
+> target/arm/cpu.h             |  2 ++
+> target/arm/tcg/gicv5-cpuif.c | 51 ++++++++++++++++++++++++++++++++++++
+> target/arm/tcg/trace-events  |  1 +
+> 3 files changed, 54 insertions(+)
 >
+>diff --git a/target/arm/cpu.h b/target/arm/cpu.h
+>index 90768300d55..5abfd2c95f7 100644
+>--- a/target/arm/cpu.h
+>+++ b/target/arm/cpu.h
+>@@ -598,6 +598,8 @@ typedef struct CPUArchState {
+> 
+>         /* Cached highest-priority pending PPI for each domain */
+>         GICv5PendingIrq ppi_hppi[NUM_GICV5_DOMAINS];
+>+        /* And for the virtual interrupt domain */
+>+        GICv5PendingIrq virt_ppi_hppi;
+> 
+>         uint64_t ich_apr_el2;
+>         uint64_t ich_vctlr_el2;
 >diff --git a/target/arm/tcg/gicv5-cpuif.c b/target/arm/tcg/gicv5-cpuif.c
->index ef37e33fded..67ffd259595 100644
+>index 63364d9189f..910d72ff65e 100644
 >--- a/target/arm/tcg/gicv5-cpuif.c
 >+++ b/target/arm/tcg/gicv5-cpuif.c
->@@ -67,6 +67,9 @@ FIELD(ICC_HPPIR_EL1, ID, 0, 24)
-> FIELD(ICC_HPPIR_EL1, TYPE, 29, 3)
-> FIELD(ICC_HPPIR_EL1, HPPIV, 32, 1)
-> 
->+FIELD(ICH_VMCR_EL2, EN, 0, 1)
->+FIELD(ICH_VMCR_EL2, VPMR, 27, 5)
->+
-> /*
->  * We implement 24 bits of interrupt ID, the mandated 5 bits of priority,
->  * and no legacy GICv3.3 vcpu interface (yet)
->@@ -564,24 +567,38 @@ static void gic_icc_apr_el1_reset(CPUARMState *env, const ARMCPRegInfo *ri)
-> /* ICC_CR0_EL1 is also banked */
-> static uint64_t gic_icc_cr0_el1_read(CPUARMState *env, const ARMCPRegInfo *ri)
-> {
->-    GICv5Domain domain = gicv5_logical_domain(env);
->-    return env->gicv5_cpuif.icc_cr0[domain];
->+    if (gicv5_icv_access(env)) {
->+        /* ICV_CR0_EL1 has only an EN bit, stored in ICH_VMCR_EL2.EN */
->+        return FIELD_EX64(env->gicv5_cpuif.ich_vmcr_el2, ICH_VMCR_EL2, EN);
->+    } else {
->+        GICv5Domain domain = gicv5_logical_domain(env);
->+        return env->gicv5_cpuif.icc_cr0[domain];
->+    }
+>@@ -298,6 +298,45 @@ static void gic_recalc_ppi_hppi(CPUARMState *env)
+>     gicv5_update_irq_fiq(env);
 > }
 > 
-> static void gic_icc_cr0_el1_write(CPUARMState *env, const ARMCPRegInfo *ri,
+>+static void gic_recalc_virt_ppi_hppi(CPUARMState *env)
+>+{
+>+    /*
+>+     * Recalculate the HPPI PPI for the virtual interrupt domain: this is
+>+     * the best PPI which is enabled, pending and not active.
+>+     */
+>+    env->gicv5_cpuif.virt_ppi_hppi = GICV5_PENDING_IRQ_NONE;
+>+
+>+    for (int i = 0; i < ARRAY_SIZE(env->gicv5_cpuif.ich_ppi_active); i++) {
+>+        uint64_t en_pend_nact = env->gicv5_cpuif.ich_ppi_enable[i] &
+>+            env->gicv5_cpuif.ich_ppi_pend[i] &
+>+            ~env->gicv5_cpuif.ich_ppi_active[i];
+>+
+>+        while (en_pend_nact) {
+>+            uint8_t prio;
+>+            int ppi;
+>+            int bit = ctz64(en_pend_nact);
+>+
+>+            en_pend_nact &= ~(1ULL << bit);
+>+
+>+            ppi = i * 64 + bit;
+>+            prio = extract64(env->gicv5_cpuif.ich_ppi_priority[ppi / 8],
+>+                             (ppi & 7) * 8, 5);
+>+
+>+            if (prio < env->gicv5_cpuif.virt_ppi_hppi.prio) {
+>+                uint32_t intid = 0;
+>+
+>+                intid = FIELD_DP32(intid, INTID, ID, ppi);
+>+                intid = FIELD_DP32(intid, INTID, TYPE, GICV5_PPI);
+>+                env->gicv5_cpuif.virt_ppi_hppi.intid = intid;
+>+                env->gicv5_cpuif.virt_ppi_hppi.prio = prio;
+>+            }
+>+        }
+>+    }
+>+
+>+    trace_gicv5_recalc_virt_ppi_hppi(env->gicv5_cpuif.virt_ppi_hppi.intid,
+>+                                     env->gicv5_cpuif.virt_ppi_hppi.prio);
+>+}
+
+Question: Is this the process described in I_VDZVT or am I looking at 
+the wrong thing?
+
+>+
+> void gicv5_forward_interrupt(ARMCPU *cpu, GICv5Domain domain)
+> {
+>     /*
+>@@ -460,6 +499,7 @@ static void gic_ppi_cactive_write(CPUARMState *env, const ARMCPRegInfo *ri,
+>     if (gicv5_icv_access(env)) {
+>         value &= ~env->gicv5_cpuif.ich_ppi_hvi[ri->opc2 & 1];
+>         env->gicv5_cpuif.ich_ppi_active[ri->opc2 & 1] &= ~value;
+>+        gic_recalc_virt_ppi_hppi(env);
+>     } else {
+>         uint64_t old = raw_read(env, ri);
+>         raw_write(env, ri, old & ~value);
+>@@ -473,6 +513,7 @@ static void gic_ppi_sactive_write(CPUARMState *env, const ARMCPRegInfo *ri,
+>     if (gicv5_icv_access(env)) {
+>         value &= ~env->gicv5_cpuif.ich_ppi_hvi[ri->opc2 & 1];
+>         env->gicv5_cpuif.ich_ppi_active[ri->opc2 & 1] |= value;
+>+        gic_recalc_virt_ppi_hppi(env);
+>     } else {
+>         uint64_t old = raw_read(env, ri);
+>         raw_write(env, ri, old | value);
+>@@ -502,6 +543,7 @@ static void gic_ppi_cpend_write(CPUARMState *env, const ARMCPRegInfo *ri,
+>     if (gicv5_icv_access(env)) {
+>         value &= ~env->gicv5_cpuif.ich_ppi_hvi[ri->opc2 & 1];
+>         env->gicv5_cpuif.ich_ppi_pend[ri->opc2 & 1] &= ~value;
+>+        gic_recalc_virt_ppi_hppi(env);
+>     } else {
+>         uint64_t old = raw_read(env, ri);
+>         raw_write(env, ri, old & ~value);
+>@@ -519,6 +561,7 @@ static void gic_ppi_spend_write(CPUARMState *env, const ARMCPRegInfo *ri,
+>     if (gicv5_icv_access(env)) {
+>         value &= ~env->gicv5_cpuif.ich_ppi_hvi[ri->opc2 & 1];
+>         env->gicv5_cpuif.ich_ppi_pend[ri->opc2 & 1] |= value;
+>+        gic_recalc_virt_ppi_hppi(env);
+>     } else {
+>         uint64_t old = raw_read(env, ri);
+>         raw_write(env, ri, old | value);
+>@@ -544,6 +587,7 @@ static void gic_ppi_enable_write(CPUARMState *env, const ARMCPRegInfo *ri,
+>     if (gicv5_icv_access(env)) {
+>         value &= ~env->gicv5_cpuif.ich_ppi_hvi[ri->opc2 & 1];
+>         env->gicv5_cpuif.ich_ppi_enable[ri->opc2 & 1] = value;
+>+        gic_recalc_virt_ppi_hppi(env);
+>     } else {
+>         raw_write(env, ri, value);
+>         gic_recalc_ppi_hppi(env);
+>@@ -610,6 +654,7 @@ static void gic_ppi_priority_write(CPUARMState *env, const ARMCPRegInfo *ri,
+>         uint64_t hvi_mask = gic_ppi_prio_hvi_mask(env, idx);
+> 
+>         env->gicv5_cpuif.ich_ppi_priority[idx] = value & ~hvi_mask;
+>+        gic_recalc_virt_ppi_hppi(env);
+>     } else {
+>         raw_write(env, ri, value);
+>         gic_recalc_ppi_hppi(env);
+>@@ -620,36 +665,42 @@ static void gic_ich_ppi_enable_write(CPUARMState *env, const ARMCPRegInfo *ri,
+>                                      uint64_t value)
+> {
+>     raw_write(env, ri, value);
+>+    gic_recalc_virt_ppi_hppi(env);
+> }
+> 
+> static void gic_ich_ppi_pend_write(CPUARMState *env, const ARMCPRegInfo *ri,
+>                                    uint64_t value)
+> {
+>     raw_write(env, ri, value);
+>+    gic_recalc_virt_ppi_hppi(env);
+> }
+> 
+> static void gic_ich_ppi_active_write(CPUARMState *env, const ARMCPRegInfo *ri,
+>                                      uint64_t value)
+> {
+>     raw_write(env, ri, value);
+>+    gic_recalc_virt_ppi_hppi(env);
+> }
+> 
+> static void gic_ich_ppi_priority_write(CPUARMState *env, const ARMCPRegInfo *ri,
+>                                        uint64_t value)
+> {
+>     raw_write(env, ri, value);
+>+    gic_recalc_virt_ppi_hppi(env);
+> }
+> 
+> static void gic_ich_ppi_dvi_write(CPUARMState *env, const ARMCPRegInfo *ri,
 >                                   uint64_t value)
 > {
->-    /*
->-     * For our implementation the link to the IRI is always connected,
->-     * so LINK and LINK_IDLE are always 1. Without EL3, PID and IPPT
->-     * are RAZ/WI, so the only writeable bit is the main enable bit EN.
->-     */
->-    GICv5Domain domain = gicv5_logical_domain(env);
->-    value &= R_ICC_CR0_EN_MASK;
->-    value |= R_ICC_CR0_LINK_MASK | R_ICC_CR0_LINK_IDLE_MASK;
->+    if (gicv5_icv_access(env)) {
->+        /* Only the EN bit is writeable, and it lives in ICH_VMCR_EL2 */
->+        uint64_t vmcr = env->gicv5_cpuif.ich_vmcr_el2;
-> 
->-    env->gicv5_cpuif.icc_cr0[domain] = value;
->-    gicv5_update_irq_fiq(env);
->+        vmcr = FIELD_DP64(vmcr, ICH_VMCR_EL2, EN,
->+                          FIELD_EX64(value, ICC_CR0, EN));
->+        env->gicv5_cpuif.ich_vmcr_el2 = vmcr;
-
-nb It was kind of confusing for review that we add the 
-gicv5_update_virq_vfiq() call in a later patch instead of from the 
-beginning.
-
->+    } else {
->+        /*
->+         * For our implementation the link to the IRI is always connected,
->+         * so LINK and LINK_IDLE are always 1. Without EL3, PID and IPPT
->+         * are RAZ/WI, so the only writeable bit is the main enable bit EN.
->+         */
->+        GICv5Domain domain = gicv5_logical_domain(env);
->+        value &= R_ICC_CR0_EN_MASK;
->+        value |= R_ICC_CR0_LINK_MASK | R_ICC_CR0_LINK_IDLE_MASK;
->+
->+        env->gicv5_cpuif.icc_cr0[domain] = value;
->+        gicv5_update_irq_fiq(env);
->+    }
+>     raw_write(env, ri, value);
+>+    gic_recalc_virt_ppi_hppi(env);
 > }
 > 
-> static void gic_icc_cr0_el1_reset(CPUARMState *env, const ARMCPRegInfo *ri)
+> static void gic_ich_ppi_hvi_write(CPUARMState *env, const ARMCPRegInfo *ri,
+>                                   uint64_t value)
+> {
+>     raw_write(env, ri, value);
+>+    gic_recalc_virt_ppi_hppi(env);
+> }
+> 
+> static void gic_ich_vctlr_write(CPUARMState *env, const ARMCPRegInfo *ri,
+>diff --git a/target/arm/tcg/trace-events b/target/arm/tcg/trace-events
+>index bf1803c8722..da25ec994cc 100644
+>--- a/target/arm/tcg/trace-events
+>+++ b/target/arm/tcg/trace-events
+>@@ -3,6 +3,7 @@
+> 
+> # gicv5-cpuif.c
+> gicv5_recalc_ppi_hppi(int domain, uint32_t id, uint8_t prio) "domain %d new PPI HPPI id 0x%x prio %u"
+>+gicv5_recalc_virt_ppi_hppi(uint32_t id, uint8_t prio) "virtual domain new PPI HPPI id 0x%x prio %u"
+> gicv5_gicr_cdia_fail(int domain, const char *reason) "domain %d CDIA attempt failed: %s"
+> gicv5_gicr_cdia(int domain, uint32_t id) "domain %d CDIA acknowledge of interrupt 0x%x"
+> gicv5_cdeoi(int domain) "domain %d CDEOI performing priority drop"
 >-- 
 >2.43.0
 >

@@ -1,101 +1,101 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F197606A32C
-	for <qemu-arm@archiver.kernel.org>; Fri,  4 Dec 2026 14:44:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96A2D606A322
+	for <qemu-arm@archiver.kernel.org>; Fri,  4 Dec 2026 15:03:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=B9IIRyYk
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FKPMdIxD
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZUW4-0005wb-GU; Fri, 04 Dec 2026 09:44:04 -0500
+	id 1xZUoW-0002kg-Mh; Fri, 04 Dec 2026 10:03:08 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xZUVz-0005w2-31
- for qemu-arm@nongnu.org; Fri, 04 Dec 2026 09:44:01 -0500
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xZUoP-0002jM-Db
+ for qemu-arm@nongnu.org; Fri, 04 Dec 2026 10:03:04 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xZUVw-0000ch-To
- for qemu-arm@nongnu.org; Fri, 04 Dec 2026 09:43:58 -0500
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xZUoN-0000nT-3l
+ for qemu-arm@nongnu.org; Fri, 04 Dec 2026 10:03:01 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796395435;
+ s=mimecast20190719; t=1796396577;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=qXhDE9X1d2OPZQuPaAHhg2VNRqjZvNS3LfRSLoSNSNA=;
- b=B9IIRyYkkLmAjo6jdcD6P8tBWRgrkV1eLg4fn85t6sAfwXUqihTZi/BWaUehDkh1ZSTy4s
- iSo5vquJ0Gai7KhopZ74vRRuBsXdWxPNv10Zf+OaHAEZGAJdbEQm4oEL/NIGrhBFfJ8gSk
- y8iDsusVA+HpdWp559Gd9/uiJnDrW8Y=
+ bh=I2SEEveRWzBTa6m7zAC48p0riytEn9qQjrU5JzouuDQ=;
+ b=FKPMdIxD7KpSPAf1GQyECbtMvZg7dZHX/J/joUwJERMsflRizvAKUZ/EtxFY/z/pS32Zs9
+ 47tYEqydmQjZm/jE8HqeZxHYo4mXtEfp1TiTU4UFU8fEt9UA1kyqvIndOON18wIqMP6xWi
+ coswM7h36zszI1ekGrOQkDN3daGFugY=
 X-MC-Rep: binary re single
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-653-pMDon5FJMoG9HQ98z_wO8Q-1; Fri, 4 Dec 2026 14:43:54 +0000
-X-MC-Unique: pMDon5FJMoG9HQ98z_wO8Q-1
-X-Mimecast-MFC-AGG-ID: pMDon5FJMoG9HQ98z_wO8Q_1796395433
-Received: by mail-wm1-f70.google.com with SMTP id
- 5b1f17b1804b1-4bb8da397aaso8359825e9.0
- for <qemu-arm@nongnu.org>; Fri, 04 Dec 2026 06:43:54 -0800 (PST)
+ us-mta-475-SgmXdnseMACDfSET1GGwOg-1; Fri, 4 Dec 2026 15:02:54 +0000
+X-MC-Unique: SgmXdnseMACDfSET1GGwOg-1
+X-Mimecast-MFC-AGG-ID: SgmXdnseMACDfSET1GGwOg_1796396573
+Received: by mail-wr1-f72.google.com with SMTP id
+ ffacd0b85a97d-48e00f3929bso1372553f8f.0
+ for <qemu-arm@nongnu.org>; Fri, 04 Dec 2026 07:02:53 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796395433; x=1797000233;
+ d=1e100.net; s=20260707; t=1796396573; x=1797001373;
  h=content-transfer-encoding:content-type:in-reply-to:from
  :content-language:references:cc:to:subject:user-agent:mime-version
  :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=qXhDE9X1d2OPZQuPaAHhg2VNRqjZvNS3LfRSLoSNSNA=;
- b=Wft3/eEiSpXsYeBER4LZebYBejtHVosu7WavL8II1YH86wd1ARr2LA0SSvEsF4IYJ7
- A0TX8t4SjY33tCV948iswzS1enanen7m1DssONVRTcawRZhuJuPCc+Wta3/li92OeP7g
- ZiPUIQZWu7seDCNID+Y5+oXjMBUSVXe9dUhDhivmU+7MTtT71Kj0+4hS5NhO+L2gCgga
- U9ekALOOgveH0yCdDicWLl7bNPR3s32KViOrLmKG6hHFg/ipiZs2hsXRVdauUKTflZEV
- c2pPbE/H95D8y4Z2LSdTHow4DJx588igQk0lN+hHtPcpuKHWca/UuTOvuode6JlNdrbd
- WUSA==
+ bh=I2SEEveRWzBTa6m7zAC48p0riytEn9qQjrU5JzouuDQ=;
+ b=1wB0fXSMvzIDXEZ6DA6tZta/FzNrlbpL9sE5+ZrnsQ4gkL5Q4X+bsBDxKNbRj961HE
+ dPq7INJ7OEIwBhizseajiah+5RjjJzrxeYYUJ/PYrB2X3hcgv+O8H+P9lP9vL58T8CmO
+ AONsHAzc6alAu+RiH447nTPuum0LzGW00zJx5bhL/Jlcz5qFb/kEbXqDD/rWa7unhIoK
+ S10We5WdmbgWoSlR393O3JKr8NPcqYXjcxCj7fPaVNu+JzMnhx1Hkk10DOMMCJtQXxdh
+ t/HIrWiX68uXHynBXmHfq4LD+vLuMu8qjI7Th8mWkKhkw4zY8Y5LfeQJqQ/6LdIou5Lt
+ eq/g==
 X-Forwarded-Encrypted: i=1;
- AL+hErFbkbdMIu0yoFrYCEJtr1roR5zPKrPnfc/+GtoplejYl/XgQ+U2E+R+/yE4VPivbxr2WlgyH3NhJQ==@nongnu.org
-X-Gm-Message-State: APuU4Z+8XVp8p+W2tpIQDLoZbLIJHljUk3b0rXmuVLhnlqlzXY5DIyt5
- E47eKkrsJHIjSIgopr0Vw9MzXoLntXx0ZVJeb5u4n+n1NfDszEWbNeEi52EVnSq1Jofr+of6j+X
- hX36p21Zi4hYjocGHPWvX+ZoSjynZb578aH8Kmg98PHkuayXyXCaRMg==
-X-Gm-Gg: AZFdTZf02dPDk2UxBI4iqXWbf0p7ZO5fc/dp79Ol5FIpdU7vIqZUIr6dzcDityYUHF1
- 6j8gg+RX4vgJ87L4r4X7sqnDo3kqs3vl8A4LS/scgxUM0mo/+A3pO/xfzzPCuXXPzhMou5S6sSv
- nEPfUXb4cu98ry6cn7Ulx6fLHKGf3s0IrpYzZN1yAijL6qIwpk6pHf3fKBogA3dPj4yBSSSbMpw
- iELcyOd8X9H27/dBqwUiEShL2tJGkXQ06BIHHW8QllRA75vGAszdZI6E68dK7DtdQPYv6SBzAKD
- 5TXg2CAam+XrYrH1H5rjDQgV/RWLXpvpALja2Y+SDCYFPTffpygMhHvHGTNDcXbNwqr3hzcljW7
- tp+lNCflYe8IJPMnDlSUOPF4F7KrIwx5A3vctgHqHZDt+rgvnUpozYZcI15OM+vMMlCB8Sz3Tkq
- H0gT1xIDrgz1LtUFY=
-X-Received: by 2002:a05:600c:3ac4:b0:4bb:e68d:786a with SMTP id
- 5b1f17b1804b1-4bbeb8bb2ebmr46703785e9.14.1796395433050; 
- Fri, 04 Dec 2026 06:43:53 -0800 (PST)
-X-Received: by 2002:a05:600c:3ac4:b0:4bb:e68d:786a with SMTP id
- 5b1f17b1804b1-4bbeb8bb2ebmr46703575e9.14.1796395432689; 
- Fri, 04 Dec 2026 06:43:52 -0800 (PST)
+ AL+hErGXHKA6twJzaccCokOyii4l1pol7lTxLCahhfkn4n1exyq+7nMFFd5u/iKy4feUgjNERWNhGGJYow==@nongnu.org
+X-Gm-Message-State: AB4q+uHaWSq1ywv7r7fSUTZBfXZnbzdAK4eNMPY+6OisxshjajKdniq7
+ 4rQYbXG5hTmeFMSoppjWyAQAAdq3jS7LnqXUhKKUmaYXMeFtBlRBA3DF/j3S7WvhsI0ToBHV4Ix
+ /9PiDpuzMQT+gmsGhCX5lsxVonSEEYJIL6nM6cPR0f4JatjUAQZVZqA==
+X-Gm-Gg: AZFdTZf5xcThGSNRSO0i9i4o9oia2g7ppMXJqREVWxV15+qiUT+A6RqlP+0YyTKvwlS
+ ypIehFWqvFxclqBBOGgQYStWdkuC6Vu+vHK7LbEFiTAxmHzlOVraRx8DKYWEVREJ5zEvBdUFLq5
+ NSGsxqzfii7lI2yZNuE1jrSeqP9qid7fpA54LnFd61LZzG+FeKMnyikSG4NOXPPzWwXu1Hwn7Yp
+ CHwvYpttHL/bvrnvxXIcNGnCjNXkz5l+nInkUTIc9IEstpWyZIbYZoP2kginGVGv/TKcfzxOy2q
+ k5zFl3M6XwVqNi1ule4Q+50PQLZE6ebD391qlOkNcHXX9SlXxo7QCKrxIPUNd3k3WM5b0W2VwuT
+ DDc4p3CH5FYoqUZJ2/vdUKjZw+vNkEPeBeGNfP7HUMi2Pr09utVUP6zenh4A5TaLJRu1VQo1KFz
+ 6JjZLVIXqbZD7OiiI=
+X-Received: by 2002:a05:6000:27c9:10b0:491:cd7:e96b with SMTP id
+ ffacd0b85a97d-4cf498bbb1dmr8826743f8f.15.1796396572656; 
+ Fri, 04 Dec 2026 07:02:52 -0800 (PST)
+X-Received: by 2002:a05:6000:27c9:10b0:491:cd7:e96b with SMTP id
+ ffacd0b85a97d-4cf498bbb1dmr8826696f8f.15.1796396572124; 
+ Fri, 04 Dec 2026 07:02:52 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
  ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbea25cd84sm57333125e9.3.2026.12.04.06.43.51
+ ffacd0b85a97d-4d173ab8e0bsm6208597f8f.38.2026.12.04.07.02.50
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 04 Dec 2026 06:43:52 -0800 (PST)
-Message-ID: <41d5a1ed-ffc1-4d6b-a6da-42c3d515179b@redhat.com>
-Date: Fri, 4 Dec 2026 15:43:50 +0100
+ Fri, 04 Dec 2026 07:02:51 -0800 (PST)
+Message-ID: <4314a040-1f85-425b-9e16-fb6f0e439d30@redhat.com>
+Date: Fri, 4 Dec 2026 16:02:49 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 15/35] hw/arm/smmuv3: Limit IOMMU notifications to
- Non-secure targets
-To: Tao Tang <tangtao1634@phytium.com.cn>,
- Peter Maydell <peter.maydell@linaro.org>, Eric Auger
- <eric.auger@redhat.com>, =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?=
- <philmd@oss.qualcomm.com>
-Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
+Subject: Re: [PATCH v6 16/35] hw/arm/smmuv3: Scope configuration invalidation
+ by SEC_SID
+To: Mostafa Saleh <smostafa@google.com>, Tao Tang <tangtao1634@phytium.com.cn>
+Cc: Peter Maydell <peter.maydell@linaro.org>,
+ Eric Auger <eric.auger@redhat.com>,
+ =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ qemu-devel@nongnu.org, qemu-arm@nongnu.org,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Mostafa Saleh <smostafa@google.com>, Chao Liu <chao.liu@processmission.com>,
- Chen Baozi <chenbaozi@phytium.com.cn>,
- Jim MacArthur <jim.macarthur@linaro.org>
+ Chao Liu <chao.liu@processmission.com>, Chen Baozi
+ <chenbaozi@phytium.com.cn>, Jim MacArthur <jim.macarthur@linaro.org>
 References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
- <20261114161753.3645568-6-tangtao1634@phytium.com.cn>
+ <20261114161753.3645568-7-tangtao1634@phytium.com.cn>
+ <axGQivyVIj4YxvX2@google.com>
 From: Eric Auger <eauger@redhat.com>
-In-Reply-To: <20261114161753.3645568-6-tangtao1634@phytium.com.cn>
+In-Reply-To: <axGQivyVIj4YxvX2@google.com>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: rkOhbOoMgrn8mgtwWnnV5q7Mo_ms_7MJzAo731N4liY_1796395433
+X-Mimecast-MFC-PROC-ID: 95k32rgJe_iYKYxWB0sgro0GA9KrxmPEKN8omPjA3ho_1796396573
 X-Mimecast-Originator: redhat.com
 Content-Language: en-US
 Content-Type: text/plain; charset=UTF-8
@@ -123,111 +123,274 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
-On 11/14/26 5:17 PM, Tao Tang wrote:
-> IOMMU notifiers are supported only for Non-secure devices. Add a wrapper
-> for full invalidation notifications and filter range notifications by
-> the target SEC_SID before walking the registered notifier list.
+On 12/3/26 4:53 PM, Mostafa Saleh wrote:
+> On Sun, Nov 15, 2026 at 12:17:50AM +0800, Tao Tang wrote:
+>> Configuration cache entries are keyed by device and SEC_SID, but command
+>> invalidation must also select the matching security state.
+>>
+>> Add SEC_SID-aware configuration cache invalidation helpers and use the
+>> command queue state and command SSec field when processing CFGI commands.
+>> Keep full-cache invalidation available for operations that require it.
+>> Include the issuing and target SEC_SID values in the affected traces.
+>>
+>> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
+>> ---
+>>  include/hw/arm/smmu-common.h |  5 +++
+>>  hw/arm/smmu-common.c         | 82 +++++++++++++++++++++++++++++++++++-
+>>  hw/arm/smmuv3.c              | 18 ++++----
+>>  hw/arm/trace-events          |  9 ++--
+>>  4 files changed, 100 insertions(+), 14 deletions(-)
+>>
+>> diff --git a/include/hw/arm/smmu-common.h b/include/hw/arm/smmu-common.h
+>> index 8e971c28093..49b86cede47 100644
+>> --- a/include/hw/arm/smmu-common.h
+>> +++ b/include/hw/arm/smmu-common.h
+>> @@ -280,7 +280,12 @@ void smmu_iotlb_inv_ipa(SMMUState *s, int vmid, dma_addr_t ipa, uint8_t tg,
+>>                          uint64_t num_pages, uint8_t ttl,
+>>                          SMMUSecSID sec_sid);
+>>  void smmu_configs_inv_sid_range(SMMUState *s, SMMUSIDRange sid_range);
+>> +void smmu_configs_inv_sid_range_by_sec_sid(SMMUState *s,
+>> +                                           SMMUSIDRange sid_range,
+>> +                                           SMMUSecSID sec_sid);
+>>  void smmu_configs_inv_sdev(SMMUState *s, SMMUDevice *sdev);
+>> +void smmu_configs_inv_sdev_by_sec_sid(SMMUState *s, SMMUDevice *sdev,
+>> +                                      SMMUSecSID sec_sid);
 > 
-> Keep the underlying common notifier helpers unchanged. Command handlers
-> can then select whether to notify according to the invalidation target.
+> Now smmu_configs_inv_sdev() and smmu_configs_inv_sid_range() are
+> dead code.
 > 
-> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
-Reviewed-by: Eric Auger <eric.auger@redhat.com>
+> Would it make sense to keep those and pass sec_id as an argument
+> instead of adding new functions? (also keeping trace points as is)
++1
 
 Eric
-> ---
->  hw/arm/smmuv3.c | 27 +++++++++++++++++++++------
->  1 file changed, 21 insertions(+), 6 deletions(-)
 > 
-> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-> index f7ca3859bc2..ce00461210b 100644
-> --- a/hw/arm/smmuv3.c
-> +++ b/hw/arm/smmuv3.c
-> @@ -1307,10 +1307,16 @@ static void smmuv3_notify_iova(IOMMUMemoryRegion *mr,
->  /* invalidate an asid/vmid/iova range tuple in all mr's */
->  static void smmuv3_inv_notifiers_iova(SMMUState *s, int asid, int vmid,
->                                        dma_addr_t iova, uint8_t tg,
-> -                                      uint64_t num_pages, int stage)
-> +                                      uint64_t num_pages, int stage,
-> +                                      SMMUSecSID sec_sid)
->  {
->      SMMUDevice *sdev;
->  
-> +    /* IOMMU notifiers are supported only for Non-secure devices. */
-> +    if (sec_sid != SMMU_SEC_SID_NS) {
-> +        return;
-> +    }
-> +
->      QLIST_FOREACH(sdev, &s->devices_with_notifiers, next) {
->          IOMMUMemoryRegion *mr = &sdev->iommu;
->          IOMMUNotifier *n;
-> @@ -1324,6 +1330,14 @@ static void smmuv3_inv_notifiers_iova(SMMUState *s, int asid, int vmid,
->      }
->  }
->  
-> +static void smmuv3_inv_notifiers_all(SMMUState *s, SMMUSecSID sec_sid)
-> +{
-> +    /* IOMMU notifiers are supported only for Non-secure devices. */
-> +    if (sec_sid == SMMU_SEC_SID_NS) {
-> +        smmu_inv_notifiers_all(s);
-> +    }
-> +}
-> +
->  static void smmuv3_range_inval(SMMUState *s, Cmd *cmd, SMMUStage stage,
->                                 SMMUSecSID sec_sid)
->  {
-> @@ -1352,7 +1366,8 @@ static void smmuv3_range_inval(SMMUState *s, Cmd *cmd, SMMUStage stage,
->      if (!tg) {
->          trace_smmuv3_range_inval(sec_sid, vmid, asid, addr,
->                                   tg, 1, ttl, leaf, stage);
-> -        smmuv3_inv_notifiers_iova(s, asid, vmid, addr, tg, 1, stage);
-> +        smmuv3_inv_notifiers_iova(s, asid, vmid, addr, tg, 1, stage,
-> +                                  sec_sid);
->          if (stage == SMMU_STAGE_1) {
->              smmu_iotlb_inv_iova(s, asid, vmid, addr, tg, 1, ttl, sec_sid);
->          } else {
-> @@ -1376,7 +1391,7 @@ static void smmuv3_range_inval(SMMUState *s, Cmd *cmd, SMMUStage stage,
->          trace_smmuv3_range_inval(sec_sid, vmid, asid, addr, tg,
->                                   num_pages, ttl, leaf, stage);
->          smmuv3_inv_notifiers_iova(s, asid, vmid, addr, tg,
-> -                                  num_pages, stage);
-> +                                  num_pages, stage, sec_sid);
->          if (stage == SMMU_STAGE_1) {
->              smmu_iotlb_inv_iova(s, asid, vmid, addr, tg,
->                                  num_pages, ttl, sec_sid);
-> @@ -1530,7 +1545,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->              }
->  
->              trace_smmuv3_cmdq_tlbi_nh_asid(sec_sid, asid);
-> -            smmu_inv_notifiers_all(&s->smmu_state);
-> +            smmuv3_inv_notifiers_all(bs, sec_sid);
->              smmu_iotlb_inv_asid_vmid(bs, asid, vmid, sec_sid);
->              if (!smmuv3_accel_issue_inv_cmd(s, &cmd, NULL, errp)) {
->                  cmd_error = SMMU_CERROR_ILL;
-> @@ -1561,7 +1576,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->          }
->          case SMMU_CMD_TLBI_NSNH_ALL:
->              trace_smmuv3_cmdq_tlbi_nsnh();
-> -            smmu_inv_notifiers_all(&s->smmu_state);
-> +            smmuv3_inv_notifiers_all(bs, SMMU_SEC_SID_NS);
->              smmu_iotlb_inv_all(bs);
->              if (!smmuv3_accel_issue_inv_cmd(s, &cmd, NULL, errp)) {
->                  cmd_error = SMMU_CERROR_ILL;
-> @@ -1590,7 +1605,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->              }
->  
->              trace_smmuv3_cmdq_tlbi_s12_vmid(vmid);
-> -            smmu_inv_notifiers_all(&s->smmu_state);
-> +            smmuv3_inv_notifiers_all(bs, SMMU_SEC_SID_NS);
->              smmu_iotlb_inv_vmid(bs, vmid, SMMU_SEC_SID_NS);
->              break;
->          }
+> Thanks,
+> Mostafa
+> 
+>>  /* Unmap the range of all the notifiers registered to any IOMMU mr */
+>>  void smmu_inv_notifiers_all(SMMUState *s);
+>>  
+>> diff --git a/hw/arm/smmu-common.c b/hw/arm/smmu-common.c
+>> index 9c172fbb765..f6ad89208ac 100644
+>> --- a/hw/arm/smmu-common.c
+>> +++ b/hw/arm/smmu-common.c
+>> @@ -303,6 +303,16 @@ static gboolean smmu_hash_remove_by_vmid_ipa(gpointer key, gpointer value,
+>>             ((entry->iova & ~info->mask) == info->iova);
+>>  }
+>>  
+>> +typedef struct SMMUConfigInvRangeInfo {
+>> +    SMMUSIDRange sid_range;
+>> +    SMMUSecSID sec_sid;
+>> +} SMMUConfigInvRangeInfo;
+>> +
+>> +typedef struct SMMUConfigInvSdevInfo {
+>> +    SMMUDevice *sdev;
+>> +    SMMUSecSID sec_sid;
+>> +} SMMUConfigInvSdevInfo;
+>> +
+>>  static gboolean
+>>  smmu_hash_remove_by_sid_range(gpointer key, gpointer value, gpointer user_data)
+>>  {
+>> @@ -314,7 +324,26 @@ smmu_hash_remove_by_sid_range(gpointer key, gpointer value, gpointer user_data)
+>>      if (sid < sid_range->start || sid > sid_range->end) {
+>>          return false;
+>>      }
+>> -    trace_smmu_config_cache_inv(sid);
+>> +    trace_smmu_config_cache_inv(config_key->sec_sid, sid);
+>> +    return true;
+>> +}
+>> +
+>> +static gboolean
+>> +smmu_hash_remove_by_sid_range_sec(gpointer key, gpointer value,
+>> +                                  gpointer user_data)
+>> +{
+>> +    SMMUConfigKey *config_key = (SMMUConfigKey *)key;
+>> +    SMMUConfigInvRangeInfo *info = (SMMUConfigInvRangeInfo *)user_data;
+>> +    SMMUDevice *sdev = config_key->sdev;
+>> +    uint32_t sid = smmu_get_sid(sdev);
+>> +
+>> +    if (config_key->sec_sid != info->sec_sid) {
+>> +        return false;
+>> +    }
+>> +    if (sid < info->sid_range.start || sid > info->sid_range.end) {
+>> +        return false;
+>> +    }
+>> +    trace_smmu_config_cache_inv(config_key->sec_sid, sid);
+>>      return true;
+>>  }
+>>  
+>> @@ -325,6 +354,23 @@ void smmu_configs_inv_sid_range(SMMUState *s, SMMUSIDRange sid_range)
+>>                                  &sid_range);
+>>  }
+>>  
+>> +void smmu_configs_inv_sid_range_by_sec_sid(SMMUState *s,
+>> +                                           SMMUSIDRange sid_range,
+>> +                                           SMMUSecSID sec_sid)
+>> +{
+>> +    SMMUConfigInvRangeInfo info = {
+>> +        .sid_range = sid_range,
+>> +        .sec_sid = sec_sid,
+>> +    };
+>> +
+>> +    g_assert(sec_sid < SMMU_SEC_SID_NUM);
+>> +
+>> +    trace_smmu_configs_inv_sid_range_by_sec_sid(sec_sid, sid_range.start,
+>> +                                                sid_range.end);
+>> +    g_hash_table_foreach_remove(s->configs, smmu_hash_remove_by_sid_range_sec,
+>> +                                &info);
+>> +}
+>> +
+>>  static gboolean smmu_hash_remove_by_sdev(gpointer key, gpointer value,
+>>                                           gpointer user_data)
+>>  {
+>> @@ -334,7 +380,25 @@ static gboolean smmu_hash_remove_by_sdev(gpointer key, gpointer value,
+>>      if (config_key->sdev != target) {
+>>          return false;
+>>      }
+>> -    trace_smmu_config_cache_inv(smmu_get_sid(target));
+>> +    trace_smmu_config_cache_inv(config_key->sec_sid,
+>> +                                smmu_get_sid(target));
+>> +    return true;
+>> +}
+>> +
+>> +static gboolean smmu_hash_remove_by_sdev_sec(gpointer key, gpointer value,
+>> +                                             gpointer user_data)
+>> +{
+>> +    SMMUConfigKey *config_key = (SMMUConfigKey *)key;
+>> +    SMMUConfigInvSdevInfo *info = (SMMUConfigInvSdevInfo *)user_data;
+>> +
+>> +    if (config_key->sdev != info->sdev) {
+>> +        return false;
+>> +    }
+>> +    if (config_key->sec_sid != info->sec_sid) {
+>> +        return false;
+>> +    }
+>> +    trace_smmu_config_cache_inv(config_key->sec_sid,
+>> +                                smmu_get_sid(info->sdev));
+>>      return true;
+>>  }
+>>  
+>> @@ -343,6 +407,20 @@ void smmu_configs_inv_sdev(SMMUState *s, SMMUDevice *sdev)
+>>      g_hash_table_foreach_remove(s->configs, smmu_hash_remove_by_sdev, sdev);
+>>  }
+>>  
+>> +void smmu_configs_inv_sdev_by_sec_sid(SMMUState *s, SMMUDevice *sdev,
+>> +                                      SMMUSecSID sec_sid)
+>> +{
+>> +    SMMUConfigInvSdevInfo info = {
+>> +        .sdev = sdev,
+>> +        .sec_sid = sec_sid,
+>> +    };
+>> +
+>> +    g_assert(sec_sid < SMMU_SEC_SID_NUM);
+>> +
+>> +    g_hash_table_foreach_remove(s->configs, smmu_hash_remove_by_sdev_sec,
+>> +                                &info);
+>> +}
+>> +
+>>  void smmu_iotlb_inv_iova(SMMUState *s, int asid, int vmid, dma_addr_t iova,
+>>                           uint8_t tg, uint64_t num_pages, uint8_t ttl,
+>>                           SMMUSecSID sec_sid)
+>> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
+>> index ce00461210b..41fa7271d8d 100644
+>> --- a/hw/arm/smmuv3.c
+>> +++ b/hw/arm/smmuv3.c
+>> @@ -998,12 +998,13 @@ static SMMUTransCfg *smmuv3_get_config(SMMUDevice *sdev, SMMUEventInfo *event,
+>>      return cfg;
+>>  }
+>>  
+>> -static void smmuv3_flush_config(SMMUDevice *sdev)
+>> +static void smmuv3_flush_config_by_sec_sid(SMMUDevice *sdev,
+>> +                                           SMMUSecSID sec_sid)
+>>  {
+>>      SMMUv3State *s = sdev->smmu;
+>>      SMMUState *bc = &s->smmu_state;
+>>  
+>> -    smmu_configs_inv_sdev(bc, sdev);
+>> +    smmu_configs_inv_sdev_by_sec_sid(bc, sdev, sec_sid);
+>>  }
+>>  
+>>  /* Do translation with TLB lookup. */
+>> @@ -1472,12 +1473,12 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+>>                  break;
+>>              }
+>>  
+>> -            trace_smmuv3_cmdq_cfgi_ste(sid);
+>> +            trace_smmuv3_cmdq_cfgi_ste(sec_sid, ssec, sid);
+>>              if (!smmuv3_accel_install_ste(s, sdev, sid, errp)) {
+>>                  cmd_error = SMMU_CERROR_ILL;
+>>                  break;
+>>              }
+>> -            smmuv3_flush_config(sdev);
+>> +            smmuv3_flush_config_by_sec_sid(sdev, ssec);
+>>  
+>>              break;
+>>          }
+>> @@ -1491,12 +1492,13 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+>>              sid_range.start = sid & ~mask;
+>>              sid_range.end = sid_range.start + mask;
+>>  
+>> -            trace_smmuv3_cmdq_cfgi_ste_range(sid_range.start, sid_range.end);
+>> +            trace_smmuv3_cmdq_cfgi_ste_range(sec_sid, ssec,
+>> +                                             sid_range.start, sid_range.end);
+>>              if (!smmuv3_accel_install_ste_range(s, &sid_range, errp)) {
+>>                  cmd_error = SMMU_CERROR_ILL;
+>>                  break;
+>>              }
+>> -            smmu_configs_inv_sid_range(bs, sid_range);
+>> +            smmu_configs_inv_sid_range_by_sec_sid(bs, sid_range, ssec);
+>>              break;
+>>          }
+>>          case SMMU_CMD_CFGI_CD:
+>> @@ -1518,8 +1520,8 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+>>                  break;
+>>              }
+>>  
+>> -            trace_smmuv3_cmdq_cfgi_cd(sid);
+>> -            smmuv3_flush_config(sdev);
+>> +            trace_smmuv3_cmdq_cfgi_cd(sec_sid, ssec, sid);
+>> +            smmuv3_flush_config_by_sec_sid(sdev, ssec);
+>>              if (!smmuv3_accel_issue_inv_cmd(s, &cmd, sdev, errp)) {
+>>                  cmd_error = SMMU_CERROR_ILL;
+>>                  break;
+>> diff --git a/hw/arm/trace-events b/hw/arm/trace-events
+>> index 8a14daa9252..ea525a81b3f 100644
+>> --- a/hw/arm/trace-events
+>> +++ b/hw/arm/trace-events
+>> @@ -24,7 +24,8 @@ smmu_iotlb_inv_vmid(int sec_sid, int vmid) "IOTLB invalidate sec_sid=%d vmid=%d"
+>>  smmu_iotlb_inv_vmid_s1(int sec_sid, int vmid) "IOTLB invalidate S1 sec_sid=%d vmid=%d"
+>>  smmu_iotlb_inv_iova(int sec_sid, int asid, uint64_t addr) "IOTLB invalidate sec_sid=%d asid=%d addr=0x%"PRIx64
+>>  smmu_configs_inv_sid_range(uint32_t start, uint32_t end) "Config cache INV SID range from 0x%x to 0x%x"
+>> -smmu_config_cache_inv(uint32_t sid) "Config cache INV for sid=0x%x"
+>> +smmu_configs_inv_sid_range_by_sec_sid(int sec_sid, uint32_t start, uint32_t end) "Config cache INV sec_sid=%d SID range from 0x%x to 0x%x"
+>> +smmu_config_cache_inv(int sec_sid, uint32_t sid) "Config cache INV sec_sid=%d sid=0x%x"
+>>  smmu_inv_notifiers_mr(const char *name) "iommu mr=%s"
+>>  smmu_iotlb_lookup_hit(int sec_sid, int asid, int vmid, uint64_t addr, uint32_t hit, uint32_t miss, uint32_t p) "IOTLB cache HIT sec_sid=%d asid=%d vmid=%d addr=0x%"PRIx64" hit=%d miss=%d hit rate=%d"
+>>  smmu_iotlb_lookup_miss(int sec_sid, int asid, int vmid, uint64_t addr, uint32_t hit, uint32_t miss, uint32_t p) "IOTLB cache MISS sec_sid=%d asid=%d vmid=%d addr=0x%"PRIx64" hit=%d miss=%d hit rate=%d"
+>> @@ -52,9 +53,9 @@ smmuv3_translate_success(const char *n, uint16_t sid, uint64_t iova, uint64_t tr
+>>  smmuv3_get_cd(uint64_t addr) "CD addr: 0x%"PRIx64
+>>  smmuv3_decode_cd(uint32_t oas) "oas=%d"
+>>  smmuv3_decode_cd_tt(int i, uint32_t tsz, uint64_t ttb, uint32_t granule_sz, bool had) "TT[%d]:tsz:%d ttb:0x%"PRIx64" granule_sz:%d had:%d"
+>> -smmuv3_cmdq_cfgi_ste(int streamid) "streamid= 0x%x"
+>> -smmuv3_cmdq_cfgi_ste_range(int start, int end) "start=0x%x - end=0x%x"
+>> -smmuv3_cmdq_cfgi_cd(uint32_t sid) "sid=0x%x"
+>> +smmuv3_cmdq_cfgi_ste(int sec_sid, int ssec, int streamid) "cmdq_sec_sid=%d ssec=%d streamid=0x%x"
+>> +smmuv3_cmdq_cfgi_ste_range(int sec_sid, int ssec, int start, int end) "cmdq_sec_sid=%d ssec=%d start=0x%x - end=0x%x"
+>> +smmuv3_cmdq_cfgi_cd(int sec_sid, int ssec, uint32_t sid) "cmdq_sec_sid=%d ssec=%d sid=0x%x"
+>>  smmuv3_config_cache_hit(uint32_t sid, uint32_t hits, uint32_t misses, uint32_t perc) "Config cache HIT for sid=0x%x (hits=%d, misses=%d, hit rate=%d)"
+>>  smmuv3_config_cache_miss(uint32_t sid, uint32_t hits, uint32_t misses, uint32_t perc) "Config cache MISS for sid=0x%x (hits=%d, misses=%d, hit rate=%d)"
+>>  smmuv3_range_inval(int sec_sid, int vmid, int asid, uint64_t addr, uint8_t tg, uint64_t num_pages, uint8_t ttl, bool leaf, int stage) "sec_sid=%d vmid=%d asid=%d addr=0x%"PRIx64" tg=%d num_pages=0x%"PRIx64" ttl=%d leaf=%d stage=%d"
+>> -- 
+>> 2.34.1
+>>
+> 
 
 

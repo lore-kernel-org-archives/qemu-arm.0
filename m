@@ -1,104 +1,118 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1113606A32F
-	for <qemu-arm@archiver.kernel.org>; Fri,  4 Dec 2026 13:03:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7507606A32C
+	for <qemu-arm@archiver.kernel.org>; Fri,  4 Dec 2026 13:04:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ak/Eu+5g
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MZV662Ef
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZSwX-0002O6-EW; Fri, 04 Dec 2026 08:03:17 -0500
+	id 1xZSx7-0002ZG-Pj; Fri, 04 Dec 2026 08:03:53 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mani@kernel.org>)
- id 1xZSw3-0002I9-CY; Fri, 04 Dec 2026 08:03:00 -0500
-Received: from sea.source.kernel.org ([172.234.252.31])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mani@kernel.org>)
- id 1xZSvy-0000iX-Oa; Fri, 04 Dec 2026 08:02:45 -0500
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 16DC7414F2;
- Fri,  4 Dec 2026 13:02:39 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1796389358;
- b=ea5hOBkZ4t0vdGKUWW2oXudYVCh+1z6QtCQ0h7bEZ8kX0e8prZ4YTrvghYVlvT/Bq/SO
- WgLRIxZGGYqFKCuMirDMqTIR7fTbZ6K14P0bcsvSNOL4InxgPEBiftUCL2/FqqJzuisbj
- U4nuGd/NLeqT5KQgjQIvPJ7Y2p+I1/Ouwv8ERxq6z1i1rI1v1INEqa86p/aa+AIQ3KFk/
- 3QguvYJo2QpUZaTWZ+o34KappeufhEliniFL84CH3CA5n0xzLn5zLx4Hs+hiq5qvd6jc6
- 9Iy9sVhOsWOMo3QYQ8WYVSnwU7jlfZusYZ2xEJpbDxdpt7+O9iR6vqOHzjRTuVT69KQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1796389358;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
- X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
- bh=ukhH9kOFdX7Vdg2ZnUpH0MjyqQqXbXpj5FMNFVJjcik=;
- b=O4dxJjPRPY+Qj4TZw4gfwrL56/RRKa8i8F4eiVAGaiR17OceXxRF8MefNYnp98my8/+1
- JQlXwQahBe9JTiBRajOySLRPTqxkfHBcBt7phj4gXdj6Xb0adG2Tgxy+0Rca3GinTGzLA
- CjvqtZyXp89+13/rPCWjvwMp4nltAIVc5QprWLr1KCBqUoNSJcU9j+9kQdhIsHfkjZyY2
- K+hp8TIQniCVxGxH1Hs7xrcxKQQMRItUheYrbEaVir2O5sYhr14kI4nnxOiev7Ac53q5l
- I13zjJLuvbl6hbEPEzhhhTA1/yU9wuLDHCxblx9451siHgJPy63lpEiBwNn8DfwZZgw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id D7D3A1F000CE;
- Fri,  4 Dec 2026 13:02:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796389358;
- bh=ukhH9kOFdX7Vdg2ZnUpH0MjyqQqXbXpj5FMNFVJjcik=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=Ak/Eu+5gd1hX3aZTveUk4HaLwlGdkRQGQop6fLCKxyQZBgsjInJPimF6oVhB4wpjW
- +8cnOiTDKCo3jqbxPCl/exv/Twch7aZnV7trrGhXFI7ZDCgECfs3vTYFllwoA4uIP1
- H4Zfv+11Md0z1AAoaaf9Uq3itKtqeP0+GD2KD1K4TeRKfZKZrWY79NRv6njRBJ/rwE
- cOl7yxxxQ4MJC8D5ST7cIpzYXYDYylsFk3S5G9H/3eX9gvVB8etAx51DgCxxlC5ct4
- e96A28d7znIZ+HkMnpOZitmCr/W2Qdpqke1tJUAT3yN6LV2tPk7nkQfqgR52IPD3D9
- x0WR1ushJUHyw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 620FD4DAEB;
- Fri,  4 Dec 2026 13:02:28 +0000 (UTC)
-From: Manivannan Sadhasivam <mani@kernel.org>
-Date: Fri, 04 Dec 2026 18:32:16 +0530
-Subject: [PATCH v2 1/5] docs/system/devices: Add PCIe Endpoint emulation
- documentation
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xZSwV-0002O0-T1
+ for qemu-arm@nongnu.org; Fri, 04 Dec 2026 08:03:17 -0500
+Received: from mail-ej1-x633.google.com ([2a00:1450:4864:20::633])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xZSwT-0005x5-Fm
+ for qemu-arm@nongnu.org; Fri, 04 Dec 2026 08:03:15 -0500
+Received: by mail-ej1-x633.google.com with SMTP id
+ a640c23a62f3a-c516a574bffso158323366b.3
+ for <qemu-arm@nongnu.org>; Fri, 04 Dec 2026 05:03:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796389391; cv=none;
+ d=google.com; s=arc-20260327;
+ b=XG0iCAm2wuRxXI9WupCZCRhWwuA58j4K7g5k99GSryhqlaCm8MrD5YfDVP7y7oTjV+
+ mGQHekBexF76s+KwXi81+BA5Q5lJwuDACrplYBKoBJqUqTPOB7lgkGK+YZjz0C4UpHkT
+ t1MVD/H9aXJ4hMpUja93nDYmAuDn9DEnHrn//eeL+FWAOWGwlfpWPn/S09IdiuvjLqfQ
+ gLgz8UAsm4GFfq0ECoJ1EUro1IsKDLaRo4nDsg8q9ezpZSV37ZWc7pixfxOIfJuu0N6x
+ L17SDRNTFTpxbQWLk1xqfI1kq4ys7YLulARGlykSE2YuSI+MYXi9KIlk9V2qVdPg8EtW
+ MyHQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=ShhSuCLOAXlpnugqPr8hnNxOw7DgDZV6c3LUePVVW0o=;
+ fh=3EAv/EV5IFS3ToChFWbJmxrESKCxPRl4mFPexMCVYCE=;
+ b=DVCuQBf5sIQOESX3aTDpv57AG+xeAb3wguXH6ai7snz3o9THLQX/4WPbYIGh1fss6y
+ wd1abo51PlSRk5EcX2VNTkzLInuWa6xuyOlL/Qd8r/hq7vLlTnP9nB8PnsZX/2hqpouR
+ ISZ6c9cmaMs4QtVqqnf+yLxgHWOzxCLihJfMARgFu0SHYIcO9lR2Cg2YRDnQySTIzBLS
+ dIHbqs+m1ZphFc4u+CrJdz+e/dLz38Sbqqd86wLb8e6GLA5d9scq5T7S+dOCrHdGwrig
+ oT9X1SuzeCVfAFYRsbEKf0S1ICyZvfmdVE1PbUyMN8TsFx8K+UyHD6A8tBZZ5ig+r2WD
+ /bgg==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796389391; x=1796994191; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=ShhSuCLOAXlpnugqPr8hnNxOw7DgDZV6c3LUePVVW0o=;
+ b=MZV662EfK5JgXgXBGvw9J5LV2KSnhCBobTaQXSOcV5qBT7T/qM9aFZ9hEp5po1cfO5
+ 6N8UCm/zQHK7ZxvQVE8o03Aj6fDn11TFpuVwsGWQkCr/j3LrQDMU2hN0Y1rgoDv0Yn+L
+ f/55pHIC13tQO8qjIT27ZTJNtcRFRt58GxnKoCDshe3ng5r3hP2I8fbN3brV0HmnEd2h
+ bdnYLd9TOYAIi92mBla+QxnqOri61nOVGblZ7LPtlx9uxcKORYH1E1AIR4MC7QPAzmiT
+ 8nHRZneOEbjCA+Ymd0ZGtDiw3Fm+Q9iynkvdAyxOUyrZVHz20U7Tz+wp/IH61ToiEGdR
+ 0qEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796389391; x=1796994191;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=ShhSuCLOAXlpnugqPr8hnNxOw7DgDZV6c3LUePVVW0o=;
+ b=CFtu6GNtUkcO6mRwA5hxOpeqlYF4CFJYHx7IxYxvHP+jVJvBVtHsGuNGJ5Bf22BJF5
+ kArSKy09Dft4kkFr43r0cgB3Lfpr9r2yZMBbK04+FsU1bXwqC0QX4qrt0uJicNvaj0dD
+ shLbNV7Snsb9hvvtVkVyVlM3ZnObNICm1xzodNKuXr+EHckn4mHPD3u2d9rDUjjCYJSh
+ 55Zn9PNqSTEwXqrJwxlVTbuBwjEAaa5oZuneHEvOpXNOLz+3kszHuyjJeXbo34oXGUxs
+ 6GxRFsX51N9/5NI2STkwJy3/3CRGvhpPqCsxd1ygXVuwhBLv8o3dq5F9DB/t11lxlbva
+ 8ggA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEG1Xs3nOTdGhA6BaWZgBxHpEUYS3DwPTQ6RYLOJBeJGdYAoxr583jnIklTQwb3kIzzhEJucJ7srA==@nongnu.org
+X-Gm-Message-State: APuU4Z/VdJI+uMOMMm2zPjY6YYbOetPJGteYiPk1ACO4ycDz1Xd57J2b
+ EsDdNJ3RcrOKFoc6Tt66Fo/zijFObCPUqzLfIfJYHbVLQ3ykQVYMv41HIqdbPkH0tu51tpPAxMh
+ c/rkzrxAZUMF6tt89gSCTBNAPYSuk1BE=
+X-Gm-Gg: AZFdTZfAzr8DvUyZdnjuuybagQ+xyysjBk44+3H0mIFAUzUExx54LQw93Xs35lL9ddV
+ b6a6Md3XdoNQguZd4Ft3jqafp7N4wpDrJllfgcsrUlVDky4T13vID/fEGlc7cD9B1Or67Q+wyit
+ c1MIjgpmKaxCUMZBASmCRYBBN9bTtb92jhZbNRx6IkMkuWwILQKerwa4Agkv5tnCmh61RoVOgdo
+ QsU4QjjaVOaecpyKUh9VYHz5qd5W7imgIFyMDVYYljSljTDrqwZJbVim89zhOSddve0G6y0BHk3
+ CYPNrRbULLPgHaDjfKmOKEgUNIV9YOcJiI0MrvG+ijcFNi/ZTEdj6tIZxdype10kJ+fXE8dBdo2
+ LKWEavwKQc071VKJ8o2Yh5VrviPsWskHEO8MEwv4jurZ4TaILY6WLh869lQf4go1+r+5bpH3dL/
+ dFNB0BncNJIA==
+X-Received: by 2002:a17:907:2d8e:b0:c2e:350b:7220 with SMTP id
+ a640c23a62f3a-c52621cab0bmr135200066b.9.1796389390777; Fri, 04 Dec 2026
+ 05:03:10 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-pcie-ep-emulation-v2-1-ce3b3a393e7f@kernel.org>
-References: <20261204-pcie-ep-emulation-v2-0-ce3b3a393e7f@kernel.org>
-In-Reply-To: <20261204-pcie-ep-emulation-v2-0-ce3b3a393e7f@kernel.org>
-To: qemu-devel@nongnu.org
-Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Paolo Bonzini <pbonzini@redhat.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
+References: <20261204-misc-resettable-xilinx-pci-v1-0-570848db8663@gmail.com>
+ <axKllCZsUBNNq7Sm@redhat.com>
+ <CAHDi9tosT_r8LT9zk6YLtn50-HJ4R_Ji42aQtnyFxkdYccfEGA@mail.gmail.com>
+ <f14814c6-aa9e-46eb-b2a8-4028fa87f16b@oss.qualcomm.com>
+In-Reply-To: <f14814c6-aa9e-46eb-b2a8-4028fa87f16b@oss.qualcomm.com>
+From: Alejandro Lucero <aleszlucero@gmail.com>
+Date: Fri, 4 Dec 2026 07:02:57 -0600
+X-Gm-Features: Aa3M54riQdraKYAaexa0Jyn-h-bQadLzcOOZYsVAWzUxaM9uTEiNHzPK7_6CdCk
+Message-ID: <CAHDi9trAik=FKTchB+-27GoUGdV2AqKoeLPa8NJ2A8+6eo477A@mail.gmail.com>
+Subject: Re: [PATCH 0/6] hw/misc: Convert Xilinx and PCI/generic devices to
+ Resettable interface
+To: =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>
+Cc: =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>, 
+ qemu-devel@nongnu.org, Francisco Iglesias <francisco.iglesias@amd.com>, 
+ Alistair Francis <alistair@alistair23.me>,
+ "Edgar E. Iglesias" <edgar.iglesias@gmail.com>, 
  Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8590; i=mani@kernel.org;
- h=from:subject:message-id;
- bh=hjaAPDdJMm5kJ2tCzOiBb6vbtCNYZimI8LzQr2R2tPw=;
- b=kA0DAAoBVZ8R5v6RzvUByyZiAGsSud+gNH41aR6CxIsq2/EBXYFRzk3WDNzNvDnHPdZJDHfEU
- IkBMwQAAQoAHRYhBGelQyqBSMvYpFgnl1WfEeb+kc71BQJrErnfAAoJEFWfEeb+kc71cfAH/3Te
- A2+eeK6sQDPrvSGMeMlvdnIOnEmIsuyAxphMVJiuOulUelkS26fzdgwjaBw0dmsJmLJxvbQLkAj
- 26mMfNxklUzncPiXIh1Dz/6IP6Etnwf1s/U+gL/wLYWPtWyWOzQQj9l7ZYPdX3i7CYFvFyXdx01
- KGxqY4IvmjxFqfs+hQp5jJMisuF6rhD31FswxZj1wzm1YVRPvn3/+b9dz7rZNWn6W01GrwNSRZC
- XKYeuo4eCg3hnql3hI9nU/xnhHcMNa0U069IwWDGOY+3Op7iyNUFcGVy8fZ1ydRQfZePthTSmQW
- kf/fPqhNye3DRChlJHubyP65OCmR+GJ75MbKLGo=
-X-Developer-Key: i=mani@kernel.org; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
-X-Endpoint-Received: by B4 Relay for mani@kernel.org/default with auth_id=787
-Received-SPF: pass client-ip=172.234.252.31; envelope-from=mani@kernel.org;
- helo=sea.source.kernel.org
-X-Spam_score_int: -28
-X-Spam_score: -2.9
+ Tao Tang <tangtao1634@phytium.com.cn>, "Michael S. Tsirkin" <mst@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::633;
+ envelope-from=aleszlucero@gmail.com; helo=mail-ej1-x633.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.142,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -111,210 +125,139 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Hi Daniel,
 
-Document the PCIe Endpoint Controller (pcie-ep-ctrl) and the Endpoint
-Function (pcie-ep-generic), including how they share a single guest
-address space.
+Sorry for the slight delay (I just set up a GitLab account for this!).
+I have consolidated all the series already posted to the list onto a
+single clean branch (`resettable-all`) on top of master:
 
-The documentation walks through the QEMU invocation and the configfs
-bring-up of an Endpoint Function. It also covers the kernel
-configuration needed for a single guest to act as both the Endpoint
-Controller and the PCI host that enumerates the Function. The current
-limitations are listed at the end.
+  https://gitlab.com/AleSZLucero/qemu/-/tree/resettable-all
 
-Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
----
- MAINTAINERS                      |   5 ++
- docs/system/device-emulation.rst |   1 +
- docs/system/devices/pcie-ep.rst  | 141 +++++++++++++++++++++++++++++++++++++++
- 3 files changed, 147 insertions(+)
+Please let me know if you prefer to keep this branch strictly to the
+patches already sent on list, or if you would also like me to append the
+remaining 14 dependent patches at the end of the same branch.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ad9dfc4389..87921e7dba 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -2315,6 +2315,11 @@ F: docs/pci*
- F: docs/specs/*pci*
- F: docs/system/sriov.rst
- 
-+PCIe Endpoint Emulation
-+M: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-+S: Maintained
-+F: docs/system/devices/pcie-ep.rst
-+
- ARM PCI Hotplug
- M: Gustavo Romero <gromero@redhat.com>
- L: qemu-arm@nongnu.org
-diff --git a/docs/system/device-emulation.rst b/docs/system/device-emulation.rst
-index a7d247a270..08053bd2cf 100644
---- a/docs/system/device-emulation.rst
-+++ b/docs/system/device-emulation.rst
-@@ -95,6 +95,7 @@ Emulated Devices
-    devices/keyboard.rst
-    devices/net.rst
-    devices/nvme.rst
-+   devices/pcie-ep.rst
-    devices/scsi/index.rst
-    devices/ufs.rst
-    devices/usb-u2f.rst
-diff --git a/docs/system/devices/pcie-ep.rst b/docs/system/devices/pcie-ep.rst
-new file mode 100644
-index 0000000000..1f1c87e47b
---- /dev/null
-+++ b/docs/system/devices/pcie-ep.rst
-@@ -0,0 +1,141 @@
-+.. SPDX-License-Identifier: GPL-2.0-or-later
-+
-+PCIe Endpoint Emulation
-+-----------------------
-+
-+QEMU can emulate a PCIe Endpoint Controller (EPC) that works with the
-+Linux PCI Endpoint framework (``drivers/pci/endpoint/``). This allows
-+running a Linux Endpoint Function driver, such as ``pci-epf-test``, and
-+exercising it against the matching host-side PCI driver.
-+
-+Everything runs inside a single QEMU instance. One guest kernel acts as
-+both sides. It drives the Endpoint Controller through the
-+``pci-ep-generic`` platform driver and, when the Link comes up, it
-+enumerates the resulting Function as a PCI host. Because there is only
-+one guest, both sides share a single physical address space, so the
-+Endpoint BARs and the outbound DMA window are plain aliases of guest RAM
-+with no copying and no inter-process communication.
-+
-+Two devices cooperate:
-+
-+``pcie-ep-ctrl``
-+   A SysBus device on the ``virt`` machine's platform bus that exposes an
-+   MMIO based Endpoint Controller (EPC) controlled by the ``pci-ep-generic``
-+   Linux EPC driver. The guest configures Endpoint Functions via configfs
-+   and triggers operations (set_bar, raise_irq, map_addr, and so on)
-+   through register writes. When the Link is brought up, the controller
-+   creates a ``pcie-ep-generic`` Function and hotplugs it onto a Root Port.
-+
-+``pcie-ep-generic``
-+   The PCI Endpoint Function. It is created programmatically by
-+   ``pcie-ep-ctrl`` and cannot be instantiated with ``-device``. Its PCI
-+   identity, BAR layout and interrupt capabilities come from the register
-+   file the EPC driver programmed. Each BAR aliases guest RAM at the
-+   address the controller was told to use, so the host and the Function
-+   share the same memory.
-+
-+Architecture
-+^^^^^^^^^^^^
-+
-+::
-+
-+   +------------------------- one QEMU / one kernel -------------------------+
-+   |                                                                         |
-+   |   EPF driver (pci-epf-test)              Host driver (pci-endpoint-test)|
-+   |          |                                        ^                     |
-+   |          | configfs                               | /dev/              |
-+   |          v                                        |                     |
-+   |   EPC driver (pci-ep-generic)              PCIe subsystem (pciehp)      |
-+   |          |                                        ^                     |
-+   |          | MMIO                                   | enumerate/hotplug   |
-+   |          v                                        |                     |
-+   |   +----------------+   create + hotplug   +---------------------+       |
-+   |   |  pcie-ep-ctrl  |--------------------->|   pcie-ep-generic   |       |
-+   |   +----------------+                      |   (on Root Port)    |       |
-+   |          |                                +---------------------+       |
-+   |          | alias                                   | alias              |
-+   |          v                                         v                    |
-+   |   +-------------------------------------------------------------+       |
-+   |   |               guest RAM (single address space)              |       |
-+   |   |   outbound DMA window aliases  +  Endpoint BAR backing       |      |
-+   |   +-------------------------------------------------------------+       |
-+   +-------------------------------------------------------------------------+
-+
-+Outbound maps add an alias of the target RAM into the controller's
-+outbound window at the offset the driver chose, and unmaps remove it.
-+Endpoint BAR accesses reach the same RAM the Function was given for its
-+BAR backing buffers. No data is copied and no synchronization points are
-+needed, because both sides address the same memory.
-+
-+Usage
-+^^^^^
-+
-+A single invocation instantiates a Root Port and the Endpoint
-+Controller, pointing the controller at the Root Port with ``target-bus``:
-+
-+.. parsed-literal::
-+
-+   |qemu_system_aarch64| -machine virt -cpu cortex-a57 -m 1G \\
-+       -kernel Image -initrd rootfs.cpio.gz \\
-+       -device pcie-root-port,id=rp0,bus=pcie.0,chassis=1,slot=1,hotplug=on \\
-+       -device pcie-ep-ctrl,target-bus=rp0 \\
-+       -append "console=ttyAMA0"
-+
-+pcie-ep-ctrl properties
-+^^^^^^^^^^^^^^^^^^^^^^^^
-+
-+``target-bus=ID``
-+   Device ID of the PCIe Root Port the Endpoint Function is hotplugged
-+   onto when the Link comes up. Required.
-+
-+``outbound-size=SIZE``
-+   Size of the outbound DMA window (default 16 MiB).
-+
-+Guest configuration
-+^^^^^^^^^^^^^^^^^^^^
-+
-+Configure the Endpoint Function via configfs (using ``pci-epf-test`` as an
-+example):
-+
-+.. code-block:: sh
-+
-+   mount -t configfs configfs /sys/kernel/config
-+   # The controller directory is named after the address the platform bus
-+   # assigned to the device; discover it rather than hardcoding:
-+   ctrl=$(ls /sys/kernel/config/pci_ep/controllers/ | head -n 1)
-+   mkdir /sys/kernel/config/pci_ep/functions/pci_epf_test/func0
-+   echo 0x104c > /sys/kernel/config/pci_ep/functions/pci_epf_test/func0/vendorid
-+   echo 0xb00d > /sys/kernel/config/pci_ep/functions/pci_epf_test/func0/deviceid
-+   echo 1 > /sys/kernel/config/pci_ep/functions/pci_epf_test/func0/msi_interrupts
-+   ln -s /sys/kernel/config/pci_ep/functions/pci_epf_test/func0 \
-+       /sys/kernel/config/pci_ep/controllers/$ctrl/
-+   echo 1 > /sys/kernel/config/pci_ep/controllers/$ctrl/start
-+
-+The ``start`` write brings the Link up and triggers the hotplug. The same
-+kernel then enumerates the Endpoint on the Root Port as a standard PCI
-+device, which the host driver binds to.
-+
-+Kernel requirements
-+^^^^^^^^^^^^^^^^^^^^
-+
-+The single guest kernel needs both the Endpoint and the host support:
-+
-+- ``CONFIG_PCI_ENDPOINT=y``
-+- ``CONFIG_PCI_EP_GENERIC=y`` (the ``pci-ep-generic`` platform driver)
-+- EPF driver for your use case (e.g. ``CONFIG_PCI_EPF_TEST=y``)
-+- Host driver matching the EPF's vendor/device ID (e.g.
-+  ``CONFIG_PCI_ENDPOINT_TEST=y`` for ``pci-epf-test``)
-+- PCIe hotplug (``pciehp``) so the enumerated Endpoint appears at runtime
-+
-+Limitations
-+^^^^^^^^^^^
-+
-+- No DMA engine emulation. Transfers use the CPU, so the Endpoint
-+  framework's DMA-backed tests do not complete.
-+- Legacy INTx delivery is not routed on ARM ``virt``. Use MSI.
-+- MSI-X is not implemented, so the controller does not advertise it and
-+  the Endpoint framework will not offer it to a Function.
-+- The doorbell path is not implemented.
-+- Migration is not supported, as the controller mirrors Endpoint state
-+  built at runtime.
-+- Currently wired only for the ARM ``virt`` machine.
+Best regards,
+Alejandro
 
--- 
-2.53.0
-
-
+El vie, 4 dic 2026 a la(s) 6:08=E2=80=AFa.m., Philippe Mathieu-Daud=C3=A9
+(philmd@oss.qualcomm.com) escribi=C3=B3:
+>
+> Hi Alejandro,
+>
+> On 4/12/26 12:59, Alejandro Lucero wrote:
+> > Hi Daniel,
+> >
+> > Thank you for the review and feedback.
+> >
+> > I apologize for sending such a large volume of patches in a short windo=
+w
+> > without coordinating on the list before. I will hold off on sending the
+> > remaining tail of dependent patches until the current patches are
+> > processed. I understand if maintainers need time or prefer to leave
+> > these for later. Whenever reviews come in, I will be around and happy t=
+o
+> > follow up, address feedback, or resend as needed.
+> >
+> > About how the patches were created: I did not use an unsupervised LLM
+> > agent to generate or push commits. I used Python scripts and LLM
+> > assistance to help analyze the tree and draft the boilerplate changes,
+> > while inspecting each file individually to verify its QOM hierarchy,
+> > parent reset behavior, internal reset call sites, and the phase
+> > semantics (such as IOMMU exit phases, parent phase chaining, and soft
+> > reset paths). Every patch was also built locally and verified with
+> > scripts/checkpatch.pl before sending.
+>
+> Can you share the work on a single git branch? That would be simpler
+> for maintainers than applying all the distinct (well separated) series.
+>
+> >
+> > Thank you again for your time. Going forward, I will pace submissions
+> > more slowly and discuss any cleanups on the list first.
+> >
+> > Best regards,
+> > Alejandro
+> >
+> > El vie, 4 dic 2026 a la(s) 5:35=E2=80=AFa.m., Daniel P. Berrang=C3=A9
+> > (berrange@redhat.com) escribi=C3=B3:
+> >>
+> >> I now count on the order of 460 patches sent in the space of a week,
+> >> which of course matches the number of deviecs not using Resettable
+> >> yet. None the less this is a huge volume to drop on the QEMU in such
+> >> a timeframe.
+> >>
+> >> Please be aware that the most limited resource we have in the QEMU
+> >> project is maintainer review time, and this cleanup is going to
+> >> have a notable impact on that.
+> >>
+> >> If you're going to do such *giant* cleanups in a project, please
+> >> communicate the intent before sending patches, to understand if
+> >> the benefits of a cleanup are going to outweigh the review costs
+> >> from the POV of maintainers.
+> >>
+> >> Finally, can you confirm *how* you have created these patches ?
+> >>
+> >> Did you do the conversions manually yourself, or use an automated
+> >> tool like coccocinelle to do an automated deterministic conversion,
+> >> or use an LLM agent to do a automated non-deterministic conversion ?
+> >> Knowing the approach taken influences the level of attention that
+> >> reviewers will need to put into the patches.
+> >>
+> >> On Fri, Dec 04, 2026 at 05:43:23AM +0000, Oscar Alejandro S=C3=A1nchez=
+ Lucero wrote:
+> >>> Convert Xilinx Versal/Zynq, PCI test/shared-memory, and LED devices i=
+n
+> >>> hw/misc/ from the deprecated device_class_set_legacy_reset() API to t=
+he
+> >>> three-phase Resettable interface by implementing the hold phase.
+> >>>
+> >>> Signed-off-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail=
+.com>
+> >>> ---
+> >>> Oscar Alejandro S=C3=A1nchez Lucero (6):
+> >>>        hw/misc/xlnx-versal-cfu: Convert to Resettable interface
+> >>>        hw/misc/xlnx-zynq-ddrc: Convert to Resettable interface
+> >>>        hw/misc/iommu-testdev: Convert to Resettable interface
+> >>>        hw/misc/ivshmem-pci: Convert to Resettable interface
+> >>>        hw/misc/led: Convert to Resettable interface
+> >>>        hw/misc/pci-testdev: Convert to Resettable interface
+> >>>
+> >>>   hw/misc/iommu-testdev.c   | 7 ++++---
+> >>>   hw/misc/ivshmem-pci.c     | 7 ++++---
+> >>>   hw/misc/led.c             | 7 ++++---
+> >>>   hw/misc/pci-testdev.c     | 7 ++++---
+> >>>   hw/misc/xlnx-versal-cfu.c | 7 ++++---
+> >>>   hw/misc/xlnx-zynq-ddrc.c  | 7 ++++---
+> >>>   6 files changed, 24 insertions(+), 18 deletions(-)
+> >>> ---
+> >>> base-commit: f210851c088e477e9b79fa906b60c4f15a8bb011
+> >>> change-id: 20261204-misc-resettable-xilinx-pci-8544f5b18208
+> >>>
+> >>> Best regards,
+> >>> --
+> >>> Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com>
+> >>>
+> >>>
+> >>>
+> >>
+> >> With regards,
+> >> Daniel
+> >> --
+> >> |: https://berrange.com       ~~        https://hachyderm.io/@berrange=
+ :|
+> >> |: https://libvirt.org          ~~          https://entangle-photo.org=
+ :|
+> >> |: https://pixelfed.art/berrange   ~~    https://fstop138.berrange.com=
+ :|
+> >>
+> >
+>
 

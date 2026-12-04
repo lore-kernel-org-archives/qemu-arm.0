@@ -1,101 +1,88 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58A87606A33F
-	for <qemu-arm@archiver.kernel.org>; Fri,  4 Dec 2026 10:33:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A13F1606A32C
+	for <qemu-arm@archiver.kernel.org>; Fri,  4 Dec 2026 11:36:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=spacecubics-com.20260707.gappssmtp.com header.i=@spacecubics-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kpfhTA13
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=a2hz+dwe
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZQaq-00039z-Ne; Fri, 04 Dec 2026 05:32:44 -0500
+	id 1xZRaF-0000Er-0C; Fri, 04 Dec 2026 06:36:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <maxz@spacecubics.com>)
- id 1xZQan-00038P-92
- for qemu-arm@nongnu.org; Fri, 04 Dec 2026 05:32:41 -0500
-Received: from mail-dl1-x1230.google.com ([2607:f8b0:4864:20::1230])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <maxz@spacecubics.com>)
- id 1xZQai-0008UB-UL
- for qemu-arm@nongnu.org; Fri, 04 Dec 2026 05:32:40 -0500
-Received: by mail-dl1-x1230.google.com with SMTP id
- a92af1059eb24-1b5d5f9938cso907429c88.1
- for <qemu-arm@nongnu.org>; Fri, 04 Dec 2026 02:32:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=spacecubics-com.20260707.gappssmtp.com; s=20260707; t=1796380355;
- x=1796985155; darn=nongnu.org; 
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=O8XDhtLlbTf8nfiwaIYQMqIQ8Pqx7CAxJn1XdOcPDrQ=;
- b=kpfhTA13q0cfciHmpnS7kZQaOFBmz+UzITjmkFu+HB0ATG3hBH8L81h87biF/v3pKi
- RlrMqZHXv+dDitipYSjcTBlXtnoTGR+YxXOswgthOobeTs7inidjwFyA2BSjdbMAzg0F
- 0qEOvpc2lXCA3zyBqhOrHCIfvrudKArsQXzYSB0O3iCjwb1f2mB5WinE/eoaczk2Iff+
- IV8OKYzlhIuVOctZlZz++UBibf4mRPtc/U4teMrK2mp6xniOIkwbdxEAv1zut84h3GDr
- TfcuDpxojfrlKBnBewF17UEgNRksYN3cipn00h70nImIvTLaQ/t4VAABV7ZqsbRHBD2v
- +7pA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796380355; x=1796985155;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=O8XDhtLlbTf8nfiwaIYQMqIQ8Pqx7CAxJn1XdOcPDrQ=;
- b=eFwjJiFvtOy5tNmwWmfBpUpTctb8Ntb3qwLjuplH5mDl2Q7/iYYhy+lv2D9jm8vlo3
- AI/glXNga1ksx9UrjngieQY5OPyHcpe2nl83RCS/xA98KGDBobMDEIFhDos9sF2l+xVj
- Hr2JIRVRUNjizm+BbddB7ELQccZWT/FMxArHX+IkdbSMIlDSPVhPBSri+CYlHJ6pYa7w
- AtfWAek3eepItY9M2vydBm3oSOPdXQIRcKoklQX7d0ZDPrMLPt3cS3bCmSfuNbaqI5/Q
- b6iHgp8Pg0JQi/XJ0pOlf+BrzxbcQaishWxL0vIDa29MyRoxmW3+0yftPGNxG10hjGwk
- 1LGQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErEEeLN24ce/hSx82e15fRoc31+yv28o4AQAYtrLVzegRY1JyCbOY1TIGQDg+why5ElmduP08l1oGg==@nongnu.org
-X-Gm-Message-State: APuU4Z8LCOwBN/c2/pYf2kL42fiYoEJgRZoaPxTvEgJ6aGk9QVCNcQ+N
- a6+QAk0b3ZxWULV8Sf274YVvEHUQ5VN4JOFsguzn3BDnYZA5/j2iLjekoiWt/nEErOEhsHPoJ3u
- 65Lwc
-X-Gm-Gg: AZFdTZfk4Thw6X6engdCZXJVxm72r8a+nc1Xn91QhPLtpeD0+seQjLTW6C7ISOc+0pw
- 9vqBKSeze2rNCjtzpKFsMaTwqcVQTNM4aXnDcr7OS6Jk/zWDCkvYwPU11x1+Xcbo4qO72Urisb3
- PvCJSZMfzlnzFxtowh5YfPpife+amn9pqo10bbsx4s6DLduNiRHh8ppGhfa4XOlrPYtYANHiy6W
- 5yN+5ZojFZ/rjD8UcBiboPY1pAWDXojCYygdQRUfCDAC4vaNPbk9iQHbQkIAoqMdjTES5lvk3T7
- zRoEdnVhg2nP0wZZFKPgE1ZvkLLLjPnHmOxQ+KAW/qRfcC+oXsmCfiHYdCbNpSLUHYGvKFznysp
- orzTruXfoDxDo1+kBDkheS31I9QOSL35ReJvJk/NYTXcFtm1+/BdiMZQcLjMytw4NHXXEyQSCFk
- RcWcFpFWmHT9ZT2Gcc4nxdHemDRMWORXxTTHYbOsb1jRHdAhLbJoxCyVJ4Lek/Wtb0f49elB3e9
- Mxmu9R1xOzNjBdYw/ArEuehPACZKaM5vSZgVXBHUs+538CSScEpu4zUKHZR2yJvNYGR19m+yfdW
- p0V/SCYx8TrTMafBjwsP4AIC5r+omoGwM/22XN1Wm5EWfaZQfznunzf/4hCWzJtzCw7M7NcG/z3
- n0lJnh7SX5BZfZzpefk/W
-X-Received: by 2002:a05:701a:8452:10b0:1b5:c7ab:b57 with SMTP id
- a92af1059eb24-1b5d7114942mr1579883c88.17.1796380355007; 
- Fri, 04 Dec 2026 02:32:35 -0800 (PST)
-Received: from 184.0.42.10.in-addr.arpa (58-189-220-39f1.hyg1.eonet.ne.jp.
- [58.189.220.39]) by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b5d644171bsm6195699c88.7.2026.12.04.02.32.33
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 02:32:34 -0800 (PST)
-From: Maximilian Zimmermann <maxz@spacecubics.com>
-Date: Fri, 04 Dec 2026 19:30:36 +0900
-Subject: [PATCH v2 1/3] hw/arm: Add Space Cubics SC-OBC Module A1 board
+ (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
+ id 1xZRa7-0000DZ-KK
+ for qemu-arm@nongnu.org; Fri, 04 Dec 2026 06:36:04 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
+ id 1xZRa5-0002Ss-KF
+ for qemu-arm@nongnu.org; Fri, 04 Dec 2026 06:36:03 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796384161;
+ h=from:from:reply-to:reply-to:subject:subject:date:date:
+ message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+ content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=gBWLgyplx+4TjmmKq97ZWpgjFMORbkEchE3WOVpSV1Q=;
+ b=a2hz+dwehyqlhBfDcI4iT0Wf9SzbiYN4pu9eZKgPCs8I5ekJOLBElfASb04CCN7oI3q1SX
+ WlCJ1Ntln6yXYPu/vBDtAtRvbgyMD2pIYFfPEQfBnmwcWKTB/XSLi94OH7XHM5cGoujCAf
+ WLMF5YIz7ET51WxnQt2dgihnR8p+pz0=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-183-vh43LFfoPsiZVqsIWc9EMg-1; Fri,
+ 4 Dec 2026 11:35:56 +0000
+X-MC-Unique: vh43LFfoPsiZVqsIWc9EMg-1
+X-Mimecast-MFC-AGG-ID: vh43LFfoPsiZVqsIWc9EMg_1796384155
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 3F96B18D9025; Fri,  4 Dec 2026 11:35:54 +0000 (UTC)
+Received: from redhat.com (headnet04.pony-001.prod.iad2.dc.redhat.com
+ [10.2.32.116])
+ by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 3DF093003E94; Fri,  4 Dec 2026 11:35:51 +0000 (UTC)
+Date: Fri, 4 Dec 2026 11:35:48 +0000
+From: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
+To: Oscar Alejandro =?utf-8?Q?S=C3=A1nchez?= Lucero <aleszlucero@gmail.com>
+Cc: qemu-devel@nongnu.org, Francisco Iglesias <francisco.iglesias@amd.com>,
+ Alistair Francis <alistair@alistair23.me>,
+ "Edgar E. Iglesias" <edgar.iglesias@gmail.com>,
+ Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
+ Tao Tang <tangtao1634@phytium.com.cn>,
+ Philippe =?utf-8?Q?Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ "Michael S. Tsirkin" <mst@redhat.com>
+Subject: Re: [PATCH 0/6] hw/misc: Convert Xilinx and PCI/generic devices to
+ Resettable interface
+Message-ID: <axKllCZsUBNNq7Sm@redhat.com>
+References: <20261204-misc-resettable-xilinx-pci-v1-0-570848db8663@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+In-Reply-To: <20261204-misc-resettable-xilinx-pci-v1-0-570848db8663@gmail.com>
+User-Agent: Mutt/2.4.3 (2026-10-09)
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+X-Mimecast-MFC-PROC-ID: NqtIHQ-lx7ejO37AGiH9LPTSP9ZjC_ewnRRrkbYMvQw_1796384155
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261204-add-scobc-a1-board-v2-1-99f33808e2cb@spacecubics.com>
-References: <20261204-add-scobc-a1-board-v2-0-99f33808e2cb@spacecubics.com>
-In-Reply-To: <20261204-add-scobc-a1-board-v2-0-99f33808e2cb@spacecubics.com>
-To: qemu-devel@nongnu.org
-Cc: Maximilian Zimmermann <maxz@spacecubics.com>, 
- =?utf-8?q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>, 
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
- Peter Maydell <peter.maydell@linaro.org>, 
- Paolo Bonzini <pbonzini@redhat.com>, qemu-arm@nongnu.org
-X-Mailer: b4 0.15.2
-Received-SPF: none client-ip=2607:f8b0:4864:20::1230;
- envelope-from=maxz@spacecubics.com; helo=mail-dl1-x1230.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_NONE=0.001, WEIRD_QUOTING=0.001 autolearn=unavailable autolearn_force=no
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=berrange@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: 3
+X-Spam_score: 0.3
+X-Spam_bar: /
+X-Spam_report: (0.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.24,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -106,302 +93,76 @@ List-Post: <mailto:qemu-arm@nongnu.org>
 List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
+Reply-To: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT,WEIRD_QUOTING autolearn=unavailable autolearn_force=no
+X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The SC-OBC Module A1 is an on-board computer module for CubeSats. Its
-processing system is implemented in an Artix-7 FPGA, which hosts a
-Cortex-M3 with 4 MiB of main memory (HRMEM) and a set of peripherals.
-Modelling it allows firmware for the module to be developed and tested
-without hardware.
+I now count on the order of 460 patches sent in the space of a week,
+which of course matches the number of deviecs not using Resettable
+yet. None the less this is a huge volume to drop on the QEMU in such
+a timeframe.
 
-Add the module as the scobc-a1 machine. It models the default FPGA image
-provided by Space Cubics, which defines the system peripherals as well
-as the user customizable mission bus between 0x5000_0000 and
-0x6000_0000. The HRMEM is mirrored at 0x6000_0000. Apart from the
-console UART, all devices are currently left unimplemented.
+Please be aware that the most limited resource we have in the QEMU
+project is maintainer review time, and this cleanup is going to
+have a notable impact on that.
 
-Reviewed-by: Alex Bennée <alex.bennee@linaro.org>
-Signed-off-by: Maximilian Zimmermann <maxz@spacecubics.com>
----
- MAINTAINERS                  |   7 +++
- docs/system/arm/scobc-a1.rst |  52 ++++++++++++++++
- docs/system/target-arm.rst   |   1 +
- hw/arm/Kconfig               |   8 +++
- hw/arm/meson.build           |   1 +
- hw/arm/scobc_a1.c            | 137 +++++++++++++++++++++++++++++++++++++++++++
- 6 files changed, 206 insertions(+)
+If you're going to do such *giant* cleanups in a project, please
+communicate the intent before sending patches, to understand if
+the benefits of a cleanup are going to outweigh the review costs
+from the POV of maintainers.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 40bf63651c..bc02f6e1be 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -1098,6 +1098,13 @@ F: hw/gpio/zaurus.c
- F: docs/system/arm/collie.rst
- F: tests/functional/arm/test_collie.py
- 
-+Space Cubics SC-OBC Module A1
-+M: Maximilian Zimmermann <maxz@spacecubics.com>
-+L: qemu-arm@nongnu.org
-+S: Maintained
-+F: hw/arm/scobc_a1.c
-+F: docs/system/arm/scobc-a1.rst
-+
- Stellaris
- M: Peter Maydell <peter.maydell@linaro.org>
- L: qemu-arm@nongnu.org
-diff --git a/docs/system/arm/scobc-a1.rst b/docs/system/arm/scobc-a1.rst
-new file mode 100644
-index 0000000000..36413b2be9
---- /dev/null
-+++ b/docs/system/arm/scobc-a1.rst
-@@ -0,0 +1,52 @@
-+.. SPDX-License-Identifier: GPL-2.0-or-later
-+
-+Space Cubics SC-OBC Module A1 (``scobc-a1``)
-+============================================
-+
-+The Space Cubics OBC Module A1 (SC-OBC Module A1) is an on-board computer
-+module for spacecraft, particularly 3U CubeSats. It is based on a Xilinx
-+Artix-7 FPGA, which implements an Arm Cortex-M3 as the main CPU.
-+
-+The module must be mounted on a base I/O board. The ``scobc-a1`` machine
-+models only Rev. 2 of the module running the default FPGA image provided by
-+Space Cubics. The base board and its devices are not modelled.
-+
-+The peripherals between ``0x5000_0000`` and ``0x6000_0000`` form the mission
-+bus, which users can customize by building their own FPGA image.
-+
-+Zephyr board documentation is available at
-+https://docs.zephyrproject.org/latest/boards/sc/scobc_a1/doc/index.html.
-+
-+Supported devices
-+"""""""""""""""""
-+
-+- Cortex-M3 CPU core
-+- 4 MiB HRMEM main memory
-+- HRMEM mirror (``0x6000_0000``)
-+- Xilinx UART Lite console UART (``0x4f01_0000``)
-+
-+Missing devices
-+"""""""""""""""
-+
-+The following devices are present in the memory map but not implemented:
-+
-+- QSPI controllers for configuration flash, data flash and FRAM
-+- CAN controller
-+- HRMEM ECC and scrubbing registers
-+- System registers
-+- I2C controllers
-+- System monitor (FPGA watchdog, SEM controller, XADC and board health
-+  monitor)
-+- General purpose timer
-+- Mission bus UARTs, I2C, SPI and GPIO controllers
-+
-+Boot options
-+""""""""""""
-+
-+The machine only supports direct boot into HRMEM. A firmware image
-+can be loaded with the ``-kernel`` option, for example a Zephyr application
-+built for the ``scobc_a1`` board:
-+
-+.. code-block:: bash
-+
-+  $ qemu-system-arm -M scobc-a1 -nographic -kernel zephyr.elf
-diff --git a/docs/system/target-arm.rst b/docs/system/target-arm.rst
-index 260cd7e4d6..71f9e1a3cb 100644
---- a/docs/system/target-arm.rst
-+++ b/docs/system/target-arm.rst
-@@ -98,6 +98,7 @@ Board-specific documentation
-    arm/raspi
-    arm/collie
-    arm/sx1
-+   arm/scobc-a1
-    arm/stellaris
-    arm/stm32
-    arm/virt
-diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
-index e9f796f718..0bef724a47 100644
---- a/hw/arm/Kconfig
-+++ b/hw/arm/Kconfig
-@@ -183,6 +183,14 @@ config SABRELITE
-     select FSL_IMX6
-     select SSI_M25P80
- 
-+config SCOBC_A1
-+    bool
-+    default y
-+    depends on TCG && ARM
-+    select ARM_V7M
-+    select UNIMP
-+    select XILINX # UART Lite
-+
- config STELLARIS
-     bool
-     default y
-diff --git a/hw/arm/meson.build b/hw/arm/meson.build
-index f3c1b0e00f..2401c7811d 100644
---- a/hw/arm/meson.build
-+++ b/hw/arm/meson.build
-@@ -16,6 +16,7 @@ arm_common_ss.add(when: 'CONFIG_STELLARIS', if_true: files('stellaris.c'))
- arm_common_ss.add(when: 'CONFIG_STM32VLDISCOVERY', if_true: files('stm32vldiscovery.c'))
- arm_common_ss.add(when: 'CONFIG_ZYNQ', if_true: files('xilinx_zynq.c'))
- arm_common_ss.add(when: 'CONFIG_SABRELITE', if_true: files('sabrelite.c'))
-+arm_common_ss.add(when: 'CONFIG_SCOBC_A1', if_true: files('scobc_a1.c'))
- 
- arm_common_ss.add(when: 'CONFIG_ARM_V7M', if_true: files('armv7m.c'))
- arm_common_ss.add(when: 'CONFIG_EXYNOS4', if_true: files('exynos4210.c'))
-diff --git a/hw/arm/scobc_a1.c b/hw/arm/scobc_a1.c
-new file mode 100644
-index 0000000000..877bc2e41f
---- /dev/null
-+++ b/hw/arm/scobc_a1.c
-@@ -0,0 +1,137 @@
-+/*
-+ * Space Cubics SC-OBC Module A1 board
-+ *
-+ * Copyright (c) 2026 Space Cubics Inc.
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+#include "qemu/osdep.h"
-+#include "qapi/error.h"
-+#include "qemu/cutils.h"
-+#include "qemu/units.h"
-+#include "qemu/error-report.h"
-+#include "system/address-spaces.h"
-+#include "system/system.h"
-+#include "hw/core/boards.h"
-+#include "hw/core/qdev-clock.h"
-+#include "hw/core/qdev-properties.h"
-+#include "hw/core/sysbus.h"
-+#include "hw/arm/armv7m.h"
-+#include "hw/arm/boot.h"
-+#include "hw/char/xilinx_uartlite.h"
-+#include "hw/misc/unimp.h"
-+
-+struct SCOBCA1MachineState {
-+    MachineState parent_obj;
-+
-+    ARMv7MState armv7m;
-+    Clock *cpuclk;
-+    MemoryRegion hrmem_mirror;
-+};
-+
-+#define TYPE_SCOBC_A1_MACHINE MACHINE_TYPE_NAME("scobc-a1")
-+OBJECT_DECLARE_SIMPLE_TYPE(SCOBCA1MachineState, SCOBC_A1_MACHINE)
-+
-+/* CPU clock frequency in Hz */
-+#define CPUCLK_FRQ 48000000
-+
-+#define SCOBC_A1_NUM_IRQ 32
-+
-+#define SCOBC_A1_HRMEM_BASE   0x00000000
-+#define SCOBC_A1_HRMEM_MIRROR 0x60000000
-+#define SCOBC_A1_UART_BASE    0x4f010000
-+#define SCOBC_A1_UART_IRQ     0
-+
-+static void scobc_a1_init(MachineState *machine)
-+{
-+    MachineClass *mc = MACHINE_GET_CLASS(machine);
-+    SCOBCA1MachineState *s = SCOBC_A1_MACHINE(machine);
-+    DeviceState *uart;
-+
-+    /* Check the amount of memory is compatible with the board */
-+    if (machine->ram_size != mc->default_ram_size) {
-+        g_autofree char *sz = size_to_str(mc->default_ram_size);
-+        error_report("Invalid RAM size, should be %s", sz);
-+        exit(EXIT_FAILURE);
-+    }
-+
-+    /* Only direct boot into HRMEM is currently supported */
-+    memory_region_add_subregion(get_system_memory(), SCOBC_A1_HRMEM_BASE,
-+                                machine->ram);
-+
-+    /* HRMEM is mirrored at 0x6000_0000 */
-+    memory_region_init_alias(&s->hrmem_mirror, OBJECT(s),
-+                             "scobc-a1.hrmem-mirror", machine->ram,
-+                             0, mc->default_ram_size);
-+    memory_region_add_subregion(get_system_memory(), SCOBC_A1_HRMEM_MIRROR,
-+                                &s->hrmem_mirror);
-+
-+    s->cpuclk = clock_new(OBJECT(machine), "cpuclk");
-+    clock_set_hz(s->cpuclk, CPUCLK_FRQ);
-+
-+    object_initialize_child(OBJECT(s), "armv7m", &s->armv7m, TYPE_ARMV7M);
-+    qdev_prop_set_string(DEVICE(&s->armv7m), "cpu-type", machine->cpu_type);
-+    qdev_prop_set_uint32(DEVICE(&s->armv7m), "num-irq", SCOBC_A1_NUM_IRQ);
-+    qdev_prop_set_uint8(DEVICE(&s->armv7m), "num-prio-bits", 3);
-+    qdev_connect_clock_in(DEVICE(&s->armv7m), "cpuclk", s->cpuclk);
-+    object_property_set_link(OBJECT(&s->armv7m), "memory",
-+                             OBJECT(get_system_memory()), &error_abort);
-+    sysbus_realize(SYS_BUS_DEVICE(&s->armv7m), &error_fatal);
-+
-+    uart = qdev_new(TYPE_XILINX_UARTLITE);
-+    qdev_prop_set_enum(uart, "endianness", ENDIAN_MODE_LITTLE);
-+    qdev_prop_set_chr(uart, "chardev", serial_hd(0));
-+    sysbus_realize_and_unref(SYS_BUS_DEVICE(uart), &error_fatal);
-+    sysbus_mmio_map(SYS_BUS_DEVICE(uart), 0, SCOBC_A1_UART_BASE);
-+    sysbus_connect_irq(SYS_BUS_DEVICE(uart), 0,
-+                       qdev_get_gpio_in(DEVICE(&s->armv7m), SCOBC_A1_UART_IRQ));
-+
-+    /* System peripherals */
-+    create_unimplemented_device("scobc-a1.qspi-config", 0x40000000, 0x10000);
-+    create_unimplemented_device("scobc-a1.qspi-data", 0x40100000, 0x10000);
-+    create_unimplemented_device("scobc-a1.qspi-fram", 0x40200000, 0x10000);
-+    create_unimplemented_device("scobc-a1.can", 0x40400000, 0x10000);
-+    create_unimplemented_device("scobc-a1.hrmem-regs", 0x40500000, 0x10000);
-+    create_unimplemented_device("scobc-a1.sysreg", 0x4f000000, 0x10000);
-+    create_unimplemented_device("scobc-a1.i2c0", 0x4f030000, 0x10000);
-+    create_unimplemented_device("scobc-a1.sysmon", 0x4f040000, 0x10000);
-+    create_unimplemented_device("scobc-a1.timer", 0x4f050000, 0x10000);
-+
-+    /* Mission AXI bus peripherals (as defined in standard FPGA image) */
-+    create_unimplemented_device("scobc-a1.uartlite1", 0x50000000, 0x10000);
-+    create_unimplemented_device("scobc-a1.uartlite2", 0x50010000, 0x10000);
-+    create_unimplemented_device("scobc-a1.uartlite3", 0x50020000, 0x10000);
-+    create_unimplemented_device("scobc-a1.uartlite4", 0x50030000, 0x10000);
-+    create_unimplemented_device("scobc-a1.uartlite5", 0x50040000, 0x10000);
-+    create_unimplemented_device("scobc-a1.uartlite6", 0x50050000, 0x10000);
-+    create_unimplemented_device("scobc-a1.i2c1", 0x50060000, 0x10000);
-+    create_unimplemented_device("scobc-a1.i2c2", 0x50070000, 0x10000);
-+    create_unimplemented_device("scobc-a1.qspi", 0x50080000, 0x10000);
-+    create_unimplemented_device("scobc-a1.gpio", 0x50090000, 0x10000);
-+
-+    armv7m_load_kernel(s->armv7m.cpu, machine->kernel_filename,
-+                       SCOBC_A1_HRMEM_BASE, machine->ram_size);
-+}
-+
-+static void scobc_a1_machine_init(MachineClass *mc)
-+{
-+    static const char * const valid_cpu_types[] = {
-+        ARM_CPU_TYPE_NAME("cortex-m3"),
-+        NULL
-+    };
-+
-+    mc->desc = "Space Cubics SC-OBC Module A1 (Cortex-M3)";
-+    mc->init = scobc_a1_init;
-+    mc->default_cpu_type = ARM_CPU_TYPE_NAME("cortex-m3");
-+    mc->valid_cpu_types = valid_cpu_types;
-+    mc->max_cpus = 1;
-+    mc->default_ram_size = 4 * MiB;
-+    mc->default_ram_id = "scobc-a1.hrmem";
-+    mc->no_parallel = true;
-+    mc->no_floppy = true;
-+    mc->no_cdrom = true;
-+}
-+
-+DEFINE_MACHINE_EXTENDED("scobc-a1", MACHINE, SCOBCA1MachineState,
-+                        scobc_a1_machine_init, false, false, NULL)
+Finally, can you confirm *how* you have created these patches ?
 
+Did you do the conversions manually yourself, or use an automated
+tool like coccocinelle to do an automated deterministic conversion,
+or use an LLM agent to do a automated non-deterministic conversion ?
+Knowing the approach taken influences the level of attention that
+reviewers will need to put into the patches.
+
+On Fri, Dec 04, 2026 at 05:43:23AM +0000, Oscar Alejandro Sánchez Lucero wrote:
+> Convert Xilinx Versal/Zynq, PCI test/shared-memory, and LED devices in
+> hw/misc/ from the deprecated device_class_set_legacy_reset() API to the
+> three-phase Resettable interface by implementing the hold phase.
+> 
+> Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+> ---
+> Oscar Alejandro Sánchez Lucero (6):
+>       hw/misc/xlnx-versal-cfu: Convert to Resettable interface
+>       hw/misc/xlnx-zynq-ddrc: Convert to Resettable interface
+>       hw/misc/iommu-testdev: Convert to Resettable interface
+>       hw/misc/ivshmem-pci: Convert to Resettable interface
+>       hw/misc/led: Convert to Resettable interface
+>       hw/misc/pci-testdev: Convert to Resettable interface
+> 
+>  hw/misc/iommu-testdev.c   | 7 ++++---
+>  hw/misc/ivshmem-pci.c     | 7 ++++---
+>  hw/misc/led.c             | 7 ++++---
+>  hw/misc/pci-testdev.c     | 7 ++++---
+>  hw/misc/xlnx-versal-cfu.c | 7 ++++---
+>  hw/misc/xlnx-zynq-ddrc.c  | 7 ++++---
+>  6 files changed, 24 insertions(+), 18 deletions(-)
+> ---
+> base-commit: f210851c088e477e9b79fa906b60c4f15a8bb011
+> change-id: 20261204-misc-resettable-xilinx-pci-8544f5b18208
+> 
+> Best regards,
+> --  
+> Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+> 
+> 
+> 
+
+With regards,
+Daniel
 -- 
-2.55.0
+|: https://berrange.com       ~~        https://hachyderm.io/@berrange :|
+|: https://libvirt.org          ~~          https://entangle-photo.org :|
+|: https://pixelfed.art/berrange   ~~    https://fstop138.berrange.com :|
 
 

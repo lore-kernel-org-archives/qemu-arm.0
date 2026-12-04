@@ -1,104 +1,104 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C358A606A322
-	for <qemu-arm@archiver.kernel.org>; Fri,  4 Dec 2026 16:34:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C87D606A32D
+	for <qemu-arm@archiver.kernel.org>; Fri,  4 Dec 2026 16:36:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ftp9sjHZ
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=D6rK9FZn
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZWEx-0003Yd-FL; Fri, 04 Dec 2026 11:34:31 -0500
+	id 1xZWGe-00041E-8N; Fri, 04 Dec 2026 11:36:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZWEw-0003YK-2c
- for qemu-arm@nongnu.org; Fri, 04 Dec 2026 11:34:30 -0500
-Received: from mail-yw1-x1133.google.com ([2607:f8b0:4864:20::1133])
+ id 1xZWFv-0003oX-QC
+ for qemu-arm@nongnu.org; Fri, 04 Dec 2026 11:35:34 -0500
+Received: from mail-yw1-x1130.google.com ([2607:f8b0:4864:20::1130])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZWEu-0005Xc-AZ
- for qemu-arm@nongnu.org; Fri, 04 Dec 2026 11:34:29 -0500
-Received: by mail-yw1-x1133.google.com with SMTP id
- 00721157ae682-8b4d543b6b6so7379327b3.3
- for <qemu-arm@nongnu.org>; Fri, 04 Dec 2026 08:34:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796402067; cv=none;
+ id 1xZWFu-0000dr-0W
+ for qemu-arm@nongnu.org; Fri, 04 Dec 2026 11:35:31 -0500
+Received: by mail-yw1-x1130.google.com with SMTP id
+ 00721157ae682-8b5e346b658so10748637b3.3
+ for <qemu-arm@nongnu.org>; Fri, 04 Dec 2026 08:35:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796402129; cv=none;
  d=google.com; s=arc-20260327;
- b=lex8Q6CzCBmcFA/q3Jl9vrZZnFEcSx7LDto84QhpmINw8Rl8Le0KhShjldc5Mh1/2/
- CvEMu+Be3xRz9wZ+njINP7Kd8+pR4H78QvQAKucG+z+QKzw04oFcW3R4diw93Petdz6+
- BYUrJWEp5RQBIZcK+rqDmwkvl8kJgvxdyIdzF9SUaCwUONNu7t0U13UeqVD2KQiwr/Al
- xoutZwt6vA29rnJTUSRziN/j7xBz28PDotY/O/ubzavRmZiUTLcyiOWyz1KrA4REMAsH
- Xn483MkqVzdTszKXssvdzfL+TE3YnOtMIRbvGvyxVkXDHbCLV0z5gvUPP+fsf0/g0sAQ
- n3hQ==
+ b=IMGKV8FUnK9u/YA0xRaLCXZP56YapDTh8BJbIZNLwAL67wSbjq+6UdWYodxuKHza/Q
+ hRdRnNb4Kgthp9uRjTnrfqqq0MWW8kUey8n/4AgCKIUyb/Fx6vfiWxZwHNnfwxrdxILh
+ hcq5JdrstgCHMtg89in256GRED8lpfe5hlbO52QAre8ti5ZokDcPPzpvtCGZpfrCwu3N
+ ZoPNT0C/OWzWyBaoyZzmH+8yYFY+a4ROwykmySWEh3KXUskmXh/9rK5GEwx8jIQGO1eZ
+ cfUeUlQJapDClFzrS4zgCrT9wTRp6mUMrOTTMiMt9dqVlOlKWxR/FOKjwRpE9gwxBfLA
+ UA8g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=TcE/6BPgxkreFdGmJ4mp5a5GEr0Phi12XCLIcsvZTOg=;
- fh=LyoJlQntWMUNDZxv2FjNzghZ+vFX0NJfIIThvo+Yu3w=;
- b=WRNxxrieYLvsZkQdtD7hVDR9EZ4kvEwy1otcwVghsB7MfVNH6JavkHrZ0GdH7kkJKC
- /C7CM8NL4bTDH6Ud9cUeNNNsffuCQ+pJvKvfOyRAKdnDhA/ZxI8/dEqqlu6y+CQdTa40
- oz4MeQezKc1fj5TixdNGGa08WvaGDDjR9pGffOU2YL3yJ6Ckuf3ObwQhuZk6CGQBVC8R
- j8F9BRmwXndAcaxH+niKe+tf1Ag1SgNLKdf4woVlhU/BBDCor8lgCoPplJCjwLkRNOPZ
- nQBWbC8ZKrUK2x+XF2QQ/0sLg1LQSoeZu8+uZjQoEGIQu98sbm7eI7n2Rse3FDovYaWj
- nhDA==; darn=nongnu.org
+ bh=je4v2i3EBe7goe4n9KLV9djFK+C50wHV4o8gzVwPi1M=;
+ fh=0nCiZb/SMcLDZe+je9PgNSNWEAYlZl/fx1TzgjCN3Z8=;
+ b=sxw2HmO/8kI3Q/qwvMxqflqsfbg+swvk9RagPRo8qVLeJ3Yv9l6Dv5ZBF4xI7dCe/D
+ /xwTKKmjDb4RGSPgtLFUsy/9KASGe6gwqARTz2GVKgP1uds3iZ6WN1ap0IIelFepaGz0
+ xIt3AOJVBChJSfOj13tGMskIFlNHz9D7A22WcCOn686yo9sxgA0LTigUZybHM1asCn0V
+ 4QFeWLs/y1wJsljbx5rrtMN0BWL3WqsSdBv73IFKhhoZ6eEZwc1sVgmR8MNq2tpOpEID
+ JnAP20hb1Z5hQGS9KIFUhUJ1Fc1WUipo8l2ECD4TN0Df+VjW1FLsjowl61pTXGUAqm2B
+ EsyQ==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796402067; x=1797006867; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796402129; x=1797006929; darn=nongnu.org;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=TcE/6BPgxkreFdGmJ4mp5a5GEr0Phi12XCLIcsvZTOg=;
- b=ftp9sjHZtb6pC3WqxA4HgjXgThPM6HbA0JpDmcZtpffaULwJ2Xs//EIEsReq9LE2jz
- h976kBb0+9nbdA+9NV2EL6v739GF1F20guEgT9ZLh9E+mYcDG6e0UIfIWTkHDzC4SmQa
- LML6C0ILZ48NhGIlkCcVijvRlHzZF19LWiQTtzdWM41ggDEhkO4JPw+SK3l+SZhAAHFP
- toMSjjPt3ND4k8Tmy3jfO3aKB1sFfJAv8SpifIx+hIYKxl8L1J3C2S175a1vSH8fsvgB
- Axqn/L5//Mkw9cZCtPmy8vIKq9n4hobxtEvUGp9rUxjW5P3aauh8ZLN9htXfQ4xQSTqL
- QoWw==
+ bh=je4v2i3EBe7goe4n9KLV9djFK+C50wHV4o8gzVwPi1M=;
+ b=D6rK9FZnRj3JDLi2om0RonYS1HtQc28esUbAXCjI8RS6f933sTLpLV7pI1TWA8fSBB
+ P8kmqQcWLYM1AypcwsLyvP1DwLP0JlAhVc1dfpPDqPmiCAo1cmH+AirxHlGU/+eocyjI
+ oiyihB7cGWtIg6IVxF5nsXQnh6RatkwH839EaaFi/yAmUrRycj+1Hw4FlawPY+a3A8uW
+ /7Y1Kdc0Aiv07FxVnoA9Zoqu17RJ/3mlTbwD7iGSM0fH/TS2/qoEJoVyqTHTN69GrkIU
+ WwLEQdGsUWCRQPyASSdnTWwKBxZcfCj5+EaSg2ZYxO1tppZs8WSkFAIVD+rUTHOZcYcl
+ +EXA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796402067; x=1797006867;
+ d=1e100.net; s=20260707; t=1796402129; x=1797006929;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=TcE/6BPgxkreFdGmJ4mp5a5GEr0Phi12XCLIcsvZTOg=;
- b=GfFbpgYARhaSDpfJCIr+fLVTxMuEWGGjZ2DUiETEF93RKr6cbXbl7Of9qxFsWOJJBU
- ev0duCVE4/eGnZwG/Q8vG7uxyyVYlQ3QT4gIVaPpPA4CA6Iy4rXhdXnJkCpDlhrbuCrk
- 2jIgtndh6HDboA7QLFwZzq93y8s912yIDztVuF3U+9xOUcy8vorIT4bDprTbDyJoJeF2
- kSOJTvlT0J1AH+GLowwEp6etUBLpm+bQqqxsa92TbTZo6wRZt8JHMDD6ShgmFwhNKP5O
- 2xFqjDNvaIwEPdtfArmdEAcWGu5nH06qDUm5iFTEhtYYMyeTQWCYuwCN2Lz7Q7WHKF/s
- qpIA==
+ bh=je4v2i3EBe7goe4n9KLV9djFK+C50wHV4o8gzVwPi1M=;
+ b=TVliLYMvt/U5KLlVelUdAwoTP62jFOoFZXEpIhv0uELw0EtwL/kaZHGxjZ5P1syhq6
+ wTuVdWSOao0HPAQNz8gd2+G6/0D/QhXF+6UqfMEBUjr34gfwSSt26xIKb0Cp8QBiRgs7
+ G0pxXjd86uSY24+VuLKe452Bc6HxtKGG6b4wxeUYTYHWnQ16+kCWQxdWlZtSJRQ3AxVy
+ 0Crt8M9a5Bw+A9aRFWcB0cK1djbc8oQmyH/oPLopfYAMdgm0u74IzOKp+/cVrYZRhkdl
+ J00Iyb8t/y/Y82yprFd8Ca4xuXFgk10znaaY7YK48Bnr6AlkNIFshui/FdkIVTLbER8a
+ dnHA==
 X-Forwarded-Encrypted: i=1;
- AL+hErGWghGf7x/LSaIefePlxJ86tFi8PL2kk2GBt+t4vk77SoExEazCw7FfCpLJL5CMatjvM8mdlfEt4Q==@nongnu.org
-X-Gm-Message-State: AB4q+uHA/VCrVaRCDSCcD1+VH0rUpp2pRnQEKZwlTGZTfxZwzt8v9ZaK
- wDFT02T70nD6phke/D2j0ajtWhB5aL4hnyCks+FAbutYg6fpbVH8NDmfbFzCLyJWLMBrmJocuCI
- QyEvx4VCeGT47qrE+kyWe9+rtWJ1bNjQ7BIpbmneALw==
-X-Gm-Gg: AZFdTZdTo5ECejkfEGWQDg9sVNiOM/uiXJNFGaVfBzcKe6wFd07JtHuFh7CixLk/f3R
- AJScCh+7PSnLrW0IjD1hbn68N18JIU2ey7y3yaUQqLqfJcdqO/RVK4DgNa5SOVnSU10lfl+Tkze
- HRFFoLhg30MDWRyegKwEGfg3rQORDjowNeYHqP3rKTYqwFcpNPqTSzlGpzEw2aVzY22eP/K8XPF
- bbUADY4mGJ1Pnqwg/twVaC7guK9Aqdg3k/Hxy4gfv59lgxzJMkqmEzc6D4HrA/b8XI6yen4mS5r
- RJycn4dd8JMM9Ba/8iC4v14FyU5yszWPT9fsLCoYgfY1c1a9VMJp8vkbGVxA/34zs1Z+I0rR8kT
- DnE8AzRxqZINrOQqrPBi6imJKEc1wlGPsN99/wUGuR4DF7p965qdh1d2jSRfVTzcy0nBk59wvHu
- WMcGQ7QXioawS2NAySdW7d
-X-Received: by 2002:a05:690c:6981:b0:8b4:d554:3245 with SMTP id
- 00721157ae682-8b660627b56mr12028717b3.26.1796402067030; Fri, 04 Dec 2026
- 08:34:27 -0800 (PST)
+ AL+hErGz8HhwPmJJ1wnxgBKMMxXgiiSp6K6LWNag2E3zNb7nkDUD7SP3VKWLvaUYPvJf84yG6F4cE39uwQ==@nongnu.org
+X-Gm-Message-State: AB4q+uHGbE35QWX9qwOBj9sue7tcMsNcjJsi7P9HH/Bpw6iROg1JPPQt
+ PPvvJKEJYpqnLGO2CPl5jsRXZvrDKN0W2io1cPuKBPGmN2TIn9CZjSuK9Apa8Fs9b6NSlRhIlgt
+ cqYzqch708I65VitWuoAgWr91SGPP29lTnfqU/X6d0g==
+X-Gm-Gg: AZFdTZeLAYgnnMpQgQyKSXgXDvUMiNsg4cCWaQe7dLdRUk653BBaDetRtwqLvdnlSJ9
+ +NSIIQFeKMjpkB6mLYG/RnHvlHqi13KFhLSXEaaAEWbN/ZJtokNwMpGYRtaS4VihH/4Hv5qOlya
+ hqcUxfUtamFvb05ncF/gXdVMfLrisFxhKFJP64tphZYYZxTpIATJ/S2REDZ2DP0ji+QWCwtYIHe
+ Fr/aMgqIh9mSbnqVztT73fhARyHwpzNphsmGd+BAb/VUDeek8W/KwECsbUKgpPlterMqNCV0IYp
+ q26ezIdPHMaRvCG/n/48qT9u/DU9a6qPaAXF++xJoEdWOMR4IKbtCbu3xgMF8TzXa+Ky5IlJIw7
+ Z1BormpCkWWR1397wROBS/0rI7e2IueXMuBc3Cb4yJN0+Nsm+ZPmvaUosJV9i2Yz432w93fRb7H
+ SJMQm8uZbzPD3mfXhZJHcloUrDUFHVEzUtLqvNK2U6Rw==
+X-Received: by 2002:a05:690c:dd1:b0:8b0:d785:b850 with SMTP id
+ 00721157ae682-8b660d70becmr16481517b3.29.1796402128533; Fri, 04 Dec 2026
+ 08:35:28 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261203111055.3402076-1-boxzxd@gmail.com>
-In-Reply-To: <20261203111055.3402076-1-boxzxd@gmail.com>
+References: <20261203111028.3402031-1-boxzxd@gmail.com>
+In-Reply-To: <20261203111028.3402031-1-boxzxd@gmail.com>
 From: Peter Maydell <peter.maydell@linaro.org>
-Date: Fri, 4 Dec 2026 16:34:14 +0000
-X-Gm-Features: Aa3M54qwAv3KlW7xW7R5fjhUikp90B-6iU1kBym6d1fR0jv9eJ9X_JZ_11KicEQ
-Message-ID: <CAFEAcA986iZyUyxV91c7+ih43r8cOm7e00kByi67hn_ahCDG1g@mail.gmail.com>
-Subject: Re: [PATCH] target/arm: implement Outer-Shareable Stage-2 IPA TLBI
- instructions
+Date: Fri, 4 Dec 2026 16:35:16 +0000
+X-Gm-Features: Aa3M54qpDyOAI4uPEgigmt8gz6eBM0B_kOFfs3R2Hse9HRhOAl-E29yhsBn6O_Y
+Message-ID: <CAFEAcA8O9ce92B2L-7nz4OtEEVNUJWY11LTaadYROCff1F4rRA@mail.gmail.com>
+Subject: Re: [PATCH] hw/arm/armv7m: register CPU reset handler in
+ armv7m_realize
 To: Xudong Zhang <boxzxd@gmail.com>
 Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1133;
- envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x1133.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1130;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x1130.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -117,30 +117,105 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 3 Dec 2026 at 11:11, Xudong Zhang <boxzxd@gmail.com> wrote:
+On Thu, 3 Dec 2026 at 11:10, Xudong Zhang <boxzxd@gmail.com> wrote:
 >
-> Wire TLBI IPAS2E1OS, TLBI IPAS2LE1OS, TLBI RIPAS2E1OS, and TLBI RIPAS2LE1=
-OS
-> (plus nXS variants) to Stage-2 SoftTLB invalidation handlers instead of
-> ARM_CP_NOP and place the range encodings in tlbirange_reginfo[] per
-> Arm DDI 0487 =C2=A7C5.5.2 and =C2=A7D8.17.6.1.
+> armv7m_reset() was only registered inside armv7m_load_kernel(), which dua=
+l-core
+> SSE-200 / Musca boards invoke solely on CPU0. Register armv7m_reset() in
+> armv7m_realize() so SWRESET.SWRESETREQ resets secondary M-profile CPUs pe=
+r
+> Arm CoreLink SSE-200 TRM (101104_0200) =C2=A72.3.3 and =C2=A73.6.4.
 >
-> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5093
+> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5090
 > Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
+> ---
+>  hw/arm/armv7m.c | 34 +++++++++++++++++-----------------
+>  1 file changed, 17 insertions(+), 17 deletions(-)
+>
+> diff --git a/hw/arm/armv7m.c b/hw/arm/armv7m.c
+> index 68a1cbd..1287a7e 100644
+> --- a/hw/arm/armv7m.c
+> +++ b/hw/arm/armv7m.c
+> @@ -277,6 +277,13 @@ static void armv7m_instance_init(Object *obj)
+>      s->cpuclk =3D qdev_init_clock_in(DEVICE(obj), "cpuclk", NULL, NULL, =
+0);
+>  }
+>
+> +static void armv7m_reset(void *opaque)
+> +{
+> +    ARMCPU *cpu =3D opaque;
+> +
+> +    cpu_reset(CPU(cpu));
+> +}
+> +
+>  static void armv7m_realize(DeviceState *dev, Error **errp)
+>  {
+>      ARMv7MState *s =3D ARMV7M(dev);
+> @@ -548,6 +555,16 @@ static void armv7m_realize(DeviceState *dev, Error *=
+*errp)
+>              object_unparent(OBJECT(&s->bitband[i]));
+>          }
+>      }
+> +
+> +    /*
+> +     * CPU objects (unlike devices) are not automatically reset on syste=
+m
+> +     * reset, so register a per-ARMv7MState reset handler for this CPU h=
+ere.
+> +     * Doing this per ARMv7MState ensures secondary M-profile cores (e.g=
+.
+> +     * SSE-200) and boards that instantiate TYPE_ARMV7M without calling
+> +     * armv7m_load_kernel() are all reset without touching unrelated CPU=
+s
+> +     * on heterogeneous machines.
+> +     */
+> +    qemu_register_reset(armv7m_reset, s->cpu);
+>  }
+>
+>  static const Property armv7m_properties[] =3D {
+> @@ -594,13 +611,6 @@ static const TypeInfo armv7m_info =3D {
+>      .class_init =3D armv7m_class_init,
+>  };
+>
+> -static void armv7m_reset(void *opaque)
+> -{
+> -    ARMCPU *cpu =3D opaque;
+> -
+> -    cpu_reset(CPU(cpu));
+> -}
+> -
+>  void armv7m_load_kernel(ARMCPU *cpu, const char *kernel_filename,
+>                          hwaddr mem_base, int mem_size)
+>  {
+> @@ -630,16 +640,6 @@ void armv7m_load_kernel(ARMCPU *cpu, const char *ker=
+nel_filename,
+>              exit(1);
+>          }
+>      }
+> -
+> -    /* CPU objects (unlike devices) are not automatically reset on syste=
+m
+> -     * reset, so we must always register a handler to do so. Unlike
+> -     * A-profile CPUs, we don't need to do anything special in the
+> -     * handler to arrange that it starts correctly.
+> -     * This is arguably the wrong place to do this, but it matches the
+> -     * way A-profile does it. Note that this means that every M profile
+> -     * board must call this function!
+> -     */
+> -    qemu_register_reset(armv7m_reset, cpu);
+>  }
 
-These changes are both correct, but please don't do two things
-in one patch: "move TLBI R* to tlibrange_reginfo[]" and "fix
-things that should not now be NOPs" are different bug fixes.
-
-It would also be helpful if you identified which commit
-introduces the bug with a Fixes: tag.
+I would prefer it if we continued to follow how A-profile is doing
+this: have armv7m_load_kernel() have a loop over all CPUs registering
+the reset function.
 
 thanks
 -- PMM

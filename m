@@ -1,83 +1,83 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A24606A322
-	for <qemu-arm@archiver.kernel.org>; Fri,  4 Dec 2026 05:25:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E045D606A322
+	for <qemu-arm@archiver.kernel.org>; Fri,  4 Dec 2026 05:25:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yXn1hv92
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B7QOyDDg
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZLme-0002LS-NS; Fri, 04 Dec 2026 00:24:36 -0500
+	id 1xZLmf-0002Ly-5o; Fri, 04 Dec 2026 00:24:37 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xZLmX-0002HM-7o
- for qemu-arm@nongnu.org; Fri, 04 Dec 2026 00:24:29 -0500
+ id 1xZLmZ-0002Hx-OB
+ for qemu-arm@nongnu.org; Fri, 04 Dec 2026 00:24:32 -0500
 Received: from mail-pl1-x632.google.com ([2607:f8b0:4864:20::632])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xZLmT-0004OA-F8
- for qemu-arm@nongnu.org; Fri, 04 Dec 2026 00:24:27 -0500
+ id 1xZLmV-0004Oa-2l
+ for qemu-arm@nongnu.org; Fri, 04 Dec 2026 00:24:28 -0500
 Received: by mail-pl1-x632.google.com with SMTP id
- d9443c01a7336-2f02f04a426so2892855ad.1
- for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 21:24:23 -0800 (PST)
+ d9443c01a7336-2f052ae3c86so4022085ad.1
+ for <qemu-arm@nongnu.org>; Thu, 03 Dec 2026 21:24:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796361863; x=1796966663; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796361864; x=1796966664; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=/DCNHzW2Nh3bHuDGEvLgKfQBawDLwS+aJdFMxR1fsXI=;
- b=yXn1hv9286UN1yIbO4BYK/yAGJV1ia1Gkjv/2NlhN11cEXQ1gkmVGxe9iLTT2NvZZJ
- t9AHQ6qUf98Z3slNl20JR0v86cjPvEfMfAi64anjEx98usqiS3OF48pfqIzSSHL5AfqL
- m7d4AOs+Q6UtqyxwuOSNgN0dd/CC6K0odGpLi0zvvolzRuuBmBiJ2uwWU2ju5hA2pYu1
- siabklIme7X34JutevsdXxYwoU1Tl/LGInKxlrBVp9ONjsmv5FMEYERcDVyh0+0gIJjC
- jfLTMPDWqADnULyG2NuyiisLIPr4HiRtPhZB4mmn1hFijpmvw3liQopaI7sUJ1gBPcJL
- GBGg==
+ bh=LhsujeKlBVebUxqyJLScKu08JNutt2Z0O9qtL51nE/o=;
+ b=B7QOyDDgo7mtvI6MslBeCF4+2f7gdibmDvyGBbpdWIAQWS1Nvvvh2VzUQXcks+wAob
+ mhZx153A2Bf8D/v8HKN42kWEknndCzkPpaPkNeLex2vrzauSbOB1aMPK8hAydPvWfk8P
+ G04X+5P+jjpMz3YVFo2vosWjJwAZZG1tLdistMYRKvjK8NFNuRdxhwK1B+lPxFRqqI7c
+ 2UwoUe6vho5fHXX/851WDzk/Jo1RlKYJS1s3jKiIAxK++rmqTS23/10WaeyDVfFkD7Fp
+ 46VX94Aj3WNVBCmj+zhBejihJjXSRbO45xFLwo/icmAu9OHSCe7puv2HykFLACTIcvj1
+ VUbw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796361863; x=1796966663;
+ d=1e100.net; s=20260707; t=1796361864; x=1796966664;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=/DCNHzW2Nh3bHuDGEvLgKfQBawDLwS+aJdFMxR1fsXI=;
- b=xj7vlSODRDKMbap+4fi01JGfV5lqzqWGnlxzpcX540FT9rlFctQ4PDq0oz5Vc4zNBZ
- d/NRAHnYtLrhEMgs9YQPVarZJF1VTzH12Q8irp0l0bE2WUu0z34ln5qjSNT/CkuQtS4Z
- EiB+4SKopzS99Bk+SBGTuPrFqnb4TeE45Sy5OfhvHuscHsf2ZqejeNq1LNvU6klih6kr
- P3K3hdrFdHPukEjLQAPT4svQw9HHrdfFyXoBnFD/c1hddxen3+M007v2XVbQPdrcYwoK
- XHS0md1dQYO8NbwBZxvkJclXWcdWq4BMN2HFRXNruKkvKwGeG5QgRWpGKjUsU+5VmtQ3
- Swbg==
+ bh=LhsujeKlBVebUxqyJLScKu08JNutt2Z0O9qtL51nE/o=;
+ b=xz5M5Jj4/M47KiehJORxSihtqHSQwQGQPLkCVayCSHgEMQLAh0cRV0YxSgCYFMfnGC
+ peSxDuZ/ga6OOvkANRQflIS2Z6DVd2OkUaw4fGPZDFQuFhdfuXBU51Kq8CSnJPk4mNi7
+ dA5o+YusU8Q77yarIprNbtjWuLkegtCQTniYmfcEkvJ3W8mI4uPNjYIxPNkaoRvz+xBo
+ EMwYAGI4bqkwwrolFM4vjSwThsj1OOW+8YsQzdCXLBSXqDbyszvakRkWMpEukZeuG2Gr
+ OgjE2qL4cBMgmaE9bb/7vqEvelXQ7QhPD6md/PySyy2CtfnIW9KuHgKW/VmZUCuVf25Q
+ ggUw==
 X-Forwarded-Encrypted: i=1;
- AL+hErEBXHw7q0rS8ZNLaXQORYeloCqQcMuRbBdY87xxKmPtWpaH/105AxmsNc5R8d17U2TCrbqVjPDpQQ==@nongnu.org
-X-Gm-Message-State: APuU4Z9Wqqk+LJMBvuh30vJGQzTrD+7WjQoHy38WAQsdrauGldY/ZmPz
- ENFchUSxUZTG9gox/Atl9uOLAPS2NAjpvyMAXWWlhC5QTxSU09Ss/kLP9sWpEo5p3cI=
-X-Gm-Gg: AZFdTZf53WX+abHl2qJsn/PGUEaEpLby5T1ZuO36e1Jl5wFJ7+z07ptg3InI7U4hSz8
- 53NVLdWDvyjqVKdq+aIjm7/4l4NARdjwu6PWKN0kGMI4sjINWWH+A0R23QEjzyO9r0V1XyO+tAy
- UZQXvIwZvu5B5yssD2ERbq6ik/EWoBL9aQAJEOyDv//BaaBG5Pv5aomD55N0SrwwZR/GLFyik4U
- 7YEyWGXgD9KWzaHnUi9bD+rVLZUAh+tLxFl9SCK7gT7R6Q8VtmXZyr23ccF5PWXvLl8OxMay1mk
- +OVmKJ2L1OHwFLS3Ll7gW9BIS2bS/dphHTktb0a463X3X7siMkZ8ryZDQOUxQ4IFRVvG3qqI5wZ
- keXDbYrtwpHhaK3ZCnCuDFlSjBmMItbUnkzUvMynLMo2SH6mBTZljpfMYtBQXN0yN50Dlv9v42n
- guhFdIYleTZf9Hd4K+eN7t6Yfj2C0oPo1eD3nuLIOfaH44J+/gZsim5d7VEwg83f7Vz/LYUC1TE
- RvWEvHAJFMhIVfJ8DcVLX+pkYchuZliLwV1nt7MWpG5xI846LjUi0fgeNJwvnppGhN3dZcLjCZZ
- VKPmbKm0IM2T1CA1A2MtKAdAxIJdksK5jGTvBT2jilZp5K8Z9fD2wcLodmqJ4PbqAXU5SavSOAD
- yAexG7n4sDHhQyk0RdZbFOhKzriK15N8=
-X-Received: by 2002:a17:902:f650:b0:2f0:42b6:eba8 with SMTP id
- d9443c01a7336-2f1ba16a284mr8105635ad.27.1796361862817; 
- Thu, 03 Dec 2026 21:24:22 -0800 (PST)
+ AL+hErGCKHUKXFL4tTDwgt9Z0cY6xpx5ryjl5h1xubokWBmYJ5BYvlSGm70u9XR0f5qW5pRcvBf6pkGT6Q==@nongnu.org
+X-Gm-Message-State: APuU4Z9upwpSIlpEJ6VeH8PcjpXLc8iQ/80zCbW65/bhHePaASsL/YBU
+ K7DsJvrl+6gSpgipbMlYOZ+s/g1u327etz0T8Qj6SF054kPPu6YjfF51MYxvx7xNoiQ=
+X-Gm-Gg: AZFdTZeA3IkLjZuFp08PYa4FbjTWXQh69PetwVT7PX8Y3iworKxe/XQS/Pi8mJSJGok
+ 9QHcm7HuAzLor6aH0mpe6G/CVZ1HUO/S5YgLdNzy+NQobDbsWjbEbG3IdEsq+NaYzViWWaP/hh/
+ jnwRnLRgKqoNkG0EcUbAU2eHB6yswsaohtA4Ctma6WdUE8yzhhYFfGKj1ANj8amanga0GiRRtFk
+ ovO/JcKDQ2/hJ3mNgyhCjuFvMtBPEo/G8rNy+3BiWZmTdMmlbx8ceW8j0rxkjSugtvGib0GyJzI
+ TOfn0ODURQV5ge8pWwPknrLphcSA7rsGa4N+9F9KWcmN/+SMCVkyx1sCPApB8jONE9LrlMOYSKp
+ 9lDwP04846rDXmxi4pi3iwNrVmUhhhSSdqFer6QP3AXmloGQO2EonC11GAsW1zvEj55QUCLxu18
+ P05wRHQrIH+2Y8Mf4XGt4th85cc//NLot3EPQn9cl/dJ+GAEQAHehivJm41dowjN2FVOc4JLhK0
+ jMl6XY4Ut7hAkpdPiwCezbE4d1V0jlm7ENkSrkiWRRFkGV0s4hdMGuo2y+9/HHh4SKdFE3fTiaI
+ 0FZkaatI1VPDMt9FGpyjSbq4kki+wPmb2TJRgTCgWvoZf2zdEMIlMCTgyzveCk9MUxLg76TCYeL
+ WKQDn0nBhRWaVlVq6NzpsojxrTZIR2kg=
+X-Received: by 2002:a17:903:2f87:b0:2ed:eb27:6c5f with SMTP id
+ d9443c01a7336-2f1ba20a1c4mr8350835ad.45.1796361864340; 
+ Thu, 03 Dec 2026 21:24:24 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f1b78f9e7dsm4817805ad.26.2026.12.03.21.24.22
+ d9443c01a7336-2f1b78f9e7dsm4817805ad.26.2026.12.03.21.24.23
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 21:24:22 -0800 (PST)
+ Thu, 03 Dec 2026 21:24:23 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Fri, 04 Dec 2026 05:24:14 +0000
-Subject: [PATCH 3/6] hw/misc/bcm2835_mphi: Convert to Resettable interface
+Date: Fri, 04 Dec 2026 05:24:16 +0000
+Subject: [PATCH 5/6] hw/misc/bcm2835_rng: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261204-misc-resettable-bcm2835-v1-3-daa700c7ce0e@gmail.com>
+Message-Id: <20261204-misc-resettable-bcm2835-v1-5-daa700c7ce0e@gmail.com>
 References: <20261204-misc-resettable-bcm2835-v1-0-daa700c7ce0e@gmail.com>
 In-Reply-To: <20261204-misc-resettable-bcm2835-v1-0-daa700c7ce0e@gmail.com>
 To: qemu-devel@nongnu.org
@@ -114,41 +114,40 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Convert hw/misc/bcm2835_mphi.c from the deprecated
+Convert hw/misc/bcm2835_rng.c from the deprecated
 device_class_set_legacy_reset() interface to the three-phase Resettable
 interface, implementing the hold phase.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/misc/bcm2835_mphi.c | 7 ++++---
+ hw/misc/bcm2835_rng.c | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/misc/bcm2835_mphi.c b/hw/misc/bcm2835_mphi.c
-index 55d79e7e87..8f993004d6 100644
---- a/hw/misc/bcm2835_mphi.c
-+++ b/hw/misc/bcm2835_mphi.c
-@@ -124,9 +124,9 @@ static const MemoryRegionOps mphi_mmio_ops = {
-     .endianness = DEVICE_LITTLE_ENDIAN,
- };
+diff --git a/hw/misc/bcm2835_rng.c b/hw/misc/bcm2835_rng.c
+index 4492e325b4..387649c633 100644
+--- a/hw/misc/bcm2835_rng.c
++++ b/hw/misc/bcm2835_rng.c
+@@ -119,9 +119,9 @@ static void bcm2835_rng_init(Object *obj)
+     sysbus_init_mmio(SYS_BUS_DEVICE(s), &s->iomem);
+ }
  
--static void mphi_reset(DeviceState *dev)
-+static void mphi_hold_reset(Object *obj, ResetType type)
+-static void bcm2835_rng_reset(DeviceState *dev)
++static void bcm2835_rng_hold_reset(Object *obj, ResetType type)
  {
--    BCM2835MphiState *s = BCM2835_MPHI(dev);
-+    BCM2835MphiState *s = BCM2835_MPHI(obj);
+-    BCM2835RngState *s = BCM2835_RNG(dev);
++    BCM2835RngState *s = BCM2835_RNG(obj);
  
-     s->outdda = 0;
-     s->outddb = 0;
-@@ -169,9 +169,10 @@ const VMStateDescription vmstate_mphi_state = {
- static void mphi_class_init(ObjectClass *klass, const void *data)
+     s->rng_ctrl = 0;
+     s->rng_status = 0;
+@@ -130,8 +130,9 @@ static void bcm2835_rng_reset(DeviceState *dev)
+ static void bcm2835_rng_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     dc->realize = mphi_realize;
--    device_class_set_legacy_reset(dc, mphi_reset);
-+    rc->phases.hold = mphi_hold_reset;
-     dc->vmsd = &vmstate_mphi_state;
+-    device_class_set_legacy_reset(dc, bcm2835_rng_reset);
++    rc->phases.hold = bcm2835_rng_hold_reset;
+     dc->vmsd = &vmstate_bcm2835_rng;
  }
  
 

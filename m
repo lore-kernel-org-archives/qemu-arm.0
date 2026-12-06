@@ -1,151 +1,91 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD664606A31F
-	for <qemu-arm@archiver.kernel.org>; Sun,  6 Dec 2026 11:55:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F65606A321
+	for <qemu-arm@archiver.kernel.org>; Sun,  6 Dec 2026 18:39:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bkdTmJOQ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fjNCQQC6
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eeNRuVAR
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xaAq1-0000X8-Rg; Sun, 06 Dec 2026 06:55:29 -0500
+	id 1xaH9J-0007kt-21; Sun, 06 Dec 2026 13:39:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xaApz-0000RZ-3l
- for qemu-arm@nongnu.org; Sun, 06 Dec 2026 06:55:28 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xaApx-000343-Jq
- for qemu-arm@nongnu.org; Sun, 06 Dec 2026 06:55:26 -0500
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B6AKtC02512456
- for <qemu-arm@nongnu.org>; Sun, 6 Dec 2026 11:55:24 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 2Z/qFAYpFpKoSOOufOUI0sGspmTe2ZHyjHNNpwdDETo=; b=bkdTmJOQBrB6JKqT
- PB7yb/pSdUAGuUdQii2Fv7Pr+KNBHw63gf7f4rp9n1Z1JlJFbXhKNvJuIaET9p6f
- LidigKLecII2OYXjS41Tjy/aI9+a1YVq5tMiCC5V66xvo17WF+jCR/PGTfWGK5Ss
- Omv8Q1iC9PHjLy2Croe7QiHIL3B1X6msAPYDZaMPD1mo7/+jFtt/3eaGWTKg2n6p
- aofC9Zgqti1cfqiAZRFE1WJhd6kjEkksN8IESpBBFv3UslHsdEoAar50oZMP/l/q
- hWnZMa2ZnHov08+t24CULCwmnO6UdbisTis0YWHZMRUOWyo8M5A8RHf4YS6NbrDm
- 6oGlgw==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbnvufd0-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-arm@nongnu.org>; Sun, 06 Dec 2026 11:55:23 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id
- af79cd13be357-93cb7f9bb86so468977285a.2
- for <qemu-arm@nongnu.org>; Sun, 06 Dec 2026 03:55:23 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <ralerrdirsardx@gmail.com>)
+ id 1xaH94-0007fd-FP
+ for qemu-arm@nongnu.org; Sun, 06 Dec 2026 13:39:36 -0500
+Received: from mail-ed1-x52f.google.com ([2a00:1450:4864:20::52f])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <ralerrdirsardx@gmail.com>)
+ id 1xaH91-0001OG-W5
+ for qemu-arm@nongnu.org; Sun, 06 Dec 2026 13:39:34 -0500
+Received: by mail-ed1-x52f.google.com with SMTP id
+ 4fb4d7f45d1cf-6b87a92c17eso3237686a12.3
+ for <qemu-arm@nongnu.org>; Sun, 06 Dec 2026 10:39:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796558123; x=1797162923; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:from:references
- :cc:to:content-language:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=2Z/qFAYpFpKoSOOufOUI0sGspmTe2ZHyjHNNpwdDETo=;
- b=fjNCQQC6/6+LU7NTeLxksqnlj255Qq4Evsgbbo3uIAdkRumvln6F8HikkNWYG05USj
- QCXCj+1i0WClbx+3Xi/AoBIo5htz6Ky3SWMff+ph7fTe8z7vLVxLeXLeCmx/xP/1LbAd
- Ux4jiGQUAaZWQFnTfoqmEIkzWDAR97lvfuSwwkkk44eDUxSn6QbrkeFCpvKyScJsgR4r
- h3e9XvVSaXPbmKCmzxQW9++RWTdrmJFx0Jdpb9IKYA0btmIphDvmOC9zQ/ZCUts01jwF
- Hpymi7PyyacOq0lustOftVrVBT0XEvIkDHwhGuBsPgMA4gICD27yPCmkHjOh9TanVPYa
- e/dg==
+ d=gmail.com; s=20260707; t=1796582370; x=1797187170; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=IYsR2OgHC82+4Tz+VqH33sckgMeOb2W97R8nqYkZwh8=;
+ b=eeNRuVARc2JUHp2jpo7nZyhw9IUlR2OwSyQqJ1NuR4BgrtNYr9wWxjWe/yMxYcS8nm
+ QTn2VL7j0La0JAz0oSn0TT5al4ABPPRbrU+T9tMW3l6qNZhaook6uOlyu/ZKT9SaIZ1b
+ /ne+uirfyHT+2JJiPX80TBEpBSEsYWMPd7GkGZcmNkTogAPznWiJvrnvMZ5Tl+rFqiaO
+ N5q/ATsUzqjBB1PzW78QgE2A88Zz9aiZEw8wbtFb9QrXD9S4kZqcVg2JtiIj/7hD6n1J
+ rMtx09ExigYi/+LFg1kH8GEVsG2zmAmHGh7pEE8ehDWQf4L5q3YnyGERSOmwBB38/RWc
+ 3wVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796558123; x=1797162923;
- h=content-transfer-encoding:content-type:in-reply-to:from:references
- :cc:to:content-language:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=1e100.net; s=20260707; t=1796582370; x=1797187170;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=2Z/qFAYpFpKoSOOufOUI0sGspmTe2ZHyjHNNpwdDETo=;
- b=0Y2Y4guOz8QiHaaP4V3jUHTyhInmr0VjyKZjshnJ1eiFzH+frWGD0zMmpk92I+cozc
- ldk7lsoBwzBH1JZEVzzjz+C95YV7w1CR1g3to+maDujThHy3KK2tGhvKDoy8kuywn8K2
- gy1acGn1VxmUfU0iNrTblvKadzHKo2BxFx+FYoxJQyTPz02F654fw5UUvq/mTx6ciXOf
- X+3b3Uv1T4nudxlwqoHQr5ipv3SzpL2XTjbJesEZionkWYujpOP/M+kcSxVnxM8mgoJ+
- hez70TJR2fR4S1W3Rbn4esvK0qXIrDPIX9OpeqwI2+Jx6UiYvKwnbkH1rk+bOK2gXXYB
- r9pw==
+ bh=IYsR2OgHC82+4Tz+VqH33sckgMeOb2W97R8nqYkZwh8=;
+ b=P6T8GS8fBU6zNoqhvqA/feDFMaEBc9IYGkR0fHZiGMwQfoCJo1xufmg9L4ORSRmRF0
+ R/YqcV5aZ1N4fYD0V5f5ajLDIVJp3Vkc7M18VjPEYbqc0lcaO4jgWOW7avjifszewgZn
+ 9Di3ErjGqZowHZ8OH4OuThyICf01KEx88oOUZbSouwCqDfg1TlhxtPaO4l4OgSrX6qTG
+ di0A+C/2OoIp6SzZ3EpqmVboB0IKdfA0EMiQgtcxvduB0IJwIwBQiTvUzQ/LxdhFC5gN
+ 3pUC6cC0qp9mz4OOSvS26QWkGISZEoI7HvxUoNhAGr/3wB51+ngfzTyNK8g1K8hM0PUk
+ x2KQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErEQMIdLscq4aCY/TnluoWJFIMFeKA1NcqM8YV5+NvKdYypb2KFHNixjbnTzsDAyFMnuzLmqrf0c5w==@nongnu.org
-X-Gm-Message-State: APuU4Z90hSFpP1yUtlRa9uA8eciddav2fqWo5O4UR7gawA6W2ujm20QB
- 6BSOzu3cWbmr4RI0Bcr+7jyuqNqsGdHIBiOSLY2hvUYXdd4ueeT9Hp2J23YSmGsKGWpLbWoTcJT
- RRPAxy6L1EbE/4gebrDaZvvyQiWHs3rMbGZ2hHWft/cqV+o9AGEs1xOo=
-X-Gm-Gg: AZFdTZfSRJ8mCsahSkv82HuwpyvwxkIz6aysMQZmdgnm/cpm15A81SPyPMXnpNcmjin
- yopnRtwrgktp/tc8hCHmLYIHFh4x0GRL6/lH92behSRnXNrZ+LrKxQUWbUro7kkSUPrPDsO6c6K
- J5Nl24hfCi5yacK0f1/Tdu7OqPV1weZBQUqxvAykcrENRvSNn6xEvvphViA0dpInNKfUZHua/MK
- DcrE2KUHbSn+4xMuJwNIO64EEHFTBsdgM19kSLmo5qJu1RJIdxZBUnf9BsmiuVOf2EeXjm8F1BC
- OQqBO/qATRCOui4FLq1f4hFPSUJ+TAWYLnr67ZB/JcBJZT3do1Aclh9FfPj4uumqlfaDIXSNQPd
- hqbZriGiZJ5Ro9f/WWxJgHQrhTrx1ki8Ymqme/TQMMYxRnDyIG3SUo4kqQpXq+BKZvK86qil0sC
- /2+fbNaa1mBNrkb4PkhV/K
-X-Received: by 2002:a05:620a:688c:b0:94a:7e2d:e0bb with SMTP id
- af79cd13be357-94a82de2861mr1013061985a.40.1796558123283; 
- Sun, 06 Dec 2026 03:55:23 -0800 (PST)
-X-Received: by 2002:a05:620a:688c:b0:94a:7e2d:e0bb with SMTP id
- af79cd13be357-94a82de2861mr1013060485a.40.1796558122875; 
- Sun, 06 Dec 2026 03:55:22 -0800 (PST)
-Received: from [10.60.206.224] (38.169.128.77.rev.sfr.net. [77.128.169.38])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbf168fc52sm52627395e9.0.2026.12.06.03.55.20
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sun, 06 Dec 2026 03:55:22 -0800 (PST)
-Message-ID: <beb79081-dcbc-4684-a10c-0ec8d21a9fbc@oss.qualcomm.com>
-Date: Sun, 6 Dec 2026 12:55:19 +0100
+ AL+hErGfh4ko31fnxk2gyizfGBzb2qK+Cuxk0mKzo/1TDI7/M4nPxz/wQOcOrfTga/I2w+GqfrTlrsEq1A==@nongnu.org
+X-Gm-Message-State: AB4q+uHs+gbQF0oEstE90haVnb1yIfoewuggpgOgreLy5/xfP/y5BYtC
+ Nh4mQyphQCYK6Qo0Rc1RRKUPIoFTmO7wIZ6VfQi6yzrfZ2OggeKzcZtY
+X-Gm-Gg: AZFdTZeLgPTrBPH068h82f6JyzhxQaSHYkzpAa3gHkKrBeNx/iWBCBB4fEW8qX71U4t
+ zmmSb5Jo17k9a+leIBS58WOQSiFGcs37zN34uyLJv1eTRdXUOKClF8X14Aj0SpkRfaDdVr+ZEra
+ FpybRYzS7I2l+s/e5A4XBJZ0w9K/GL89aXAwFoEkAnpCDSzdfxgb46KjdBN27WVCwl8xdkWSeMR
+ Z6p3PizUp5I4AsS8+K/DPURQ8Wfb2k45Zt4/Dt4sKmJYek/zl9DZT1qKTDCy11zBq/YOV7h/M06
+ lX4maZl2oh4Qw7BR2Xd2pUzL6jUQX5jCTEsZDulRPb/OAirtI4HcrchezfU982HqlKJtN5GNNTj
+ S5eRonA5TdBxtGwmMVciJM5uHKrzXfKEBIqSZS9vN8YCCkRT7989B0l67l220cP3yNkyFE7914n
+ mIScgm9mbS/NSzUwv+5ujHcry+iVxN+eIIci/DDEvZoB/t8IpFbN6BZpT7gGnRs0p4ZZd2D3ciY
+ Hbw+8B4Lhr90J+Cfyq/ffRU1AwW0ffvX0rWJjdLricLkEtDsuUe+o36aGaH9TFNODDtwcaG3Vla
+ 7QpQqw7ngvH+1Wq2Rk+xPdjK1Xop/CeASjzfgCmOQcnNTl1i+mFDPcnJEgYYq7yqKtDAgYA77Wn
+ 0o9s+OsPXLQYrpXopzZs=
+X-Received: by 2002:a05:6402:4598:b0:6b8:8146:a115 with SMTP id
+ 4fb4d7f45d1cf-6bcc06136a1mr4115256a12.2.1796582369766; 
+ Sun, 06 Dec 2026 10:39:29 -0800 (PST)
+Received: from qblck ([138.249.199.206]) by smtp.gmail.com with ESMTPSA id
+ 4fb4d7f45d1cf-6bcbbff8f96sm2566417a12.27.2026.12.06.10.39.27
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 06 Dec 2026 10:39:28 -0800 (PST)
+From: Artemii Mashanov <ralerrdirsardx@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: richard.henderson@linaro.org, qemu-arm@nongnu.org, laurent@vivier.eu,
+ deller@gmx.de, pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
+ alex.bennee@linaro.org
+Subject: [PATCH v4] linux-user: choose PIE load hints with room for brk growth
+Date: Sun,  6 Dec 2026 21:39:11 +0300
+Message-ID: <20261206183911.58189-1-ralerrdirsardx@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] hw/net: cadence: Fix queue count for interrupt
- register masks
-Content-Language: en-US
-To: Bin Meng <bin.meng@processmission.com>, QEMU <qemu-devel@nongnu.org>
-Cc: qemu-stable@nongnu.org, Alistair Francis <alistair@alistair23.me>,
- "Edgar E. Iglesias" <edgar.iglesias@gmail.com>,
- Jason Wang <jasowangio@gmail.com>,
- Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org
-References: <20261205174729.193108-1-bin.meng@processmission.com>
- <20261205174729.193108-2-bin.meng@processmission.com>
-From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-In-Reply-To: <20261205174729.193108-2-bin.meng@processmission.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: rJObq_khgeAzPzh-HJjtNKx2EuvbvVIx
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDAzOCBTYWx0ZWRfXzL1fbmFf4bmc
- 1WT9s9RJuMVPD/8d1KcIf6njaA+ihWnOrNGQjUA7KyV2j85/41i30KDxmWpycHPYlCCU/ciyuol
- RL6NiDOY+MsWckZ7/dXV0M1JeUOw9ZBUTVQv/bK2K55fb2ZQUf0y+EagwYqUIbeqx/CeMUDRt/F
- 0Aq0nPkvAF2Ttf3s+2wBWBnDIDesxywO9/Y6V0WQuxauLn0eUOZ+nqHQAES607B71vPKgmvf7PX
- Rmfpc0trTK09URK/MTPZOjs6TjiklSk3KjNw0SkXAkXvRHcVLJgOxeT3LSRoLmJgtADgusAejZ2
- VhF/SHski/k0/jvATgi7v4MMLBygYUgh/hKq95xl1p6YZk+/blAPulnPXjWvIq1iWR8rSXHo1ui
- +eRkffLQdwG2NjK9s31QtoPuc4+tIMHd0o2syqYSNHAFucHtTf2J8nnu8uI5qouEm/MP4FfdBEZ
- Fn54Q22ICxNuelohZZA==
-X-Authority-Analysis: v=2.4 cv=N5e8hG9B c=1 sm=1 tr=0 ts=6b154d2b cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=S3RjK/zWY7z53hai04+spw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=69wJf7TsAAAA:8 a=FRSEYCzRAAAA:8 a=EUspDBNiAAAA:8 a=1tSEMpTH9XP_W59IOagA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
- a=NFOGd7dJGGMPyQGDc5-O:22 a=Fg1AiH1G6rFz08G2ETeA:22 a=H4N_Y-AU75W7NKDNhZlT:22
-X-Proofpoint-ORIG-GUID: rJObq_khgeAzPzh-HJjtNKx2EuvbvVIx
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDAzOCBTYWx0ZWRfX0GXMqz+WLyB5
- O9nji3p7zUzQxpiL7RBwGzfdFzsxfwZDwZVh25x42GAYQOcd4cpJv0Oco+b45JbnMGNKhSP8L0m
- a6kXbKTsuf3W9remSO4yBR2AFBVRBpU=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-06_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
- priorityscore=1501 spamscore=0 malwarescore=0 bulkscore=0 clxscore=1015
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612060038
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Received-SPF: pass client-ip=2a00:1450:4864:20::52f;
+ envelope-from=ralerrdirsardx@gmail.com; helo=mail-ed1-x52f.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -158,29 +98,339 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 5/12/26 18:47, Bin Meng wrote:
-> Queue 0 uses the main interrupt registers and is included in the
-> configured queue count. The mask loops start at the Q1 registers but
-> iterate over the full count.
-> 
-> Initialize masks for only the additional queues.
-> 
-> Cc: qemu-stable@nongnu.org
-> Fixes: 4c70e32f05fc ("net: cadence_gem: Define access permission for interrupt registers")
-> Signed-off-by: Bin Meng <bin.meng@processmission.com>
-> ---
-> 
->   hw/net/cadence_gem.c | 8 +++++---
->   1 file changed, 5 insertions(+), 3 deletions(-)
+When an x86_64 host cannot honor the preferred AArch64 PIE load
+address, the kernel may place the main image just below an existing
+mapping. The guest heap can then fail to grow by even 64 KiB.
 
-Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+For a main ET_DYN image without reserved guest address space, choose
+the hint before calling target_mmap(). Reuse the guest-base probe to
+look for a range away from the host brk with 16 MiB free above the
+image. Keep a usable prelink address even if less space is available
+above it.
+
+Allow TCG tests to request static PIE linking. Add an AArch64 test
+that grows the heap, writes and reads back a pattern, and restores
+the original break.
+
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4645
+Signed-off-by: Artemii Mashanov <ralerrdirsardx@gmail.com>
+---
+
+Notes (qemu-4645-v4):
+    Changes since v3
+    
+    - Remove the retry loop and choose the load hint before calling
+      target_mmap().
+    - Reuse the guest-base probe to avoid the host brk and find room
+      for the guest heap to grow.
+
+ common-user/probe-guest-base.c  | 110 ++++++++++++++++++++++++--------
+ include/user/probe-guest-base.h |   3 +
+ linux-user/elfload.c            |   3 +
+ tests/tcg/aarch64/brk-pie.c     |  28 ++++++++
+ tests/tcg/aarch64/meson.build   |   1 +
+ tests/tcg/meson.build           |   8 ++-
+ 6 files changed, 124 insertions(+), 29 deletions(-)
+ create mode 100644 tests/tcg/aarch64/brk-pie.c
+
+diff --git a/common-user/probe-guest-base.c b/common-user/probe-guest-base.c
+index 6f1247c..bdbba5a 100644
+--- a/common-user/probe-guest-base.c
++++ b/common-user/probe-guest-base.c
+@@ -19,6 +19,8 @@
+ #define MAP_FIXED_NOREPLACE  (MAP_FIXED | MAP_EXCL)
+ #endif
+ 
++#define BRK_GAP (16 * MiB)
++
+ uintptr_t guest_base;
+ bool have_guest_base;
+ 
+@@ -50,6 +52,16 @@ static int pgb_try_mmap(uintptr_t addr, uintptr_t addr_last, bool keep)
+     return ret;
+ }
+ 
++static uintptr_t pgb_brk_last(uintptr_t brk)
++{
++    return brk + MIN(UINTPTR_MAX - brk, (uintptr_t)BRK_GAP - 1);
++}
++
++static bool pgb_near_brk(uintptr_t addr, uintptr_t last, uintptr_t brk)
++{
++    return addr <= pgb_brk_last(brk) && brk <= last;
++}
++
+ /**
+  * pgb_try_mmap_skip_brk(uintptr_t addr, uintptr_t size, uintptr_t brk)
+  * @addr: host address
+@@ -61,10 +73,8 @@ static int pgb_try_mmap(uintptr_t addr, uintptr_t addr_last, bool keep)
+ static int pgb_try_mmap_skip_brk(uintptr_t addr, uintptr_t addr_last,
+                                  uintptr_t brk, bool keep)
+ {
+-    uintptr_t brk_last = brk + 16 * MiB - 1;
+-
+     /* Do not map anything close to the host brk. */
+-    if (addr <= brk_last && brk <= addr_last) {
++    if (pgb_near_brk(addr, addr_last, brk)) {
+         return 0;
+     }
+     return pgb_try_mmap(addr, addr_last, keep);
+@@ -190,9 +200,10 @@ static void pgb_fixed(const char *image_name, const PGBRange *image_range,
+  * if we don't have the benefit of being able to access /proc/self/map.
+  * It can potentially take a very long time as we can only dumbly iterate
+  * up the host address space seeing if the allocation would work.
++ * For an optional ELF hint, only try the first candidate.
+  */
+ static uintptr_t pgb_find_fallback(const PGBAddrs *ga, uintptr_t align,
+-                                   uintptr_t brk)
++                                   uintptr_t brk, bool exhaustive)
+ {
+     /* TODO: come up with a better estimate of how much to skip. */
+     uintptr_t skip = sizeof(uintptr_t) == 4 ? MiB : GiB;
+@@ -202,7 +213,7 @@ static uintptr_t pgb_find_fallback(const PGBAddrs *ga, uintptr_t align,
+         if (pgb_try_mmap_set(ga, base, brk)) {
+             return base;
+         }
+-        if (base >= -skip) {
++        if (!exhaustive || base >= -skip) {
+             return -1;
+         }
+     }
+@@ -262,27 +273,11 @@ static uintptr_t pgb_find_itree(const PGBAddrs *ga, IntervalTreeRoot *root,
+     return pgb_try_mmap_set(ga, base, brk) ? base : -1;
+ }
+ 
+-static void pgb_dynamic(const char *image_name, const PGBRange *image_range,
+-                        const PGBRange *commpage_range, uintptr_t align)
++static uintptr_t pgb_find_hole(const PGBAddrs *ga, uintptr_t align,
++                               bool exhaustive)
+ {
+     IntervalTreeRoot *root;
+     uintptr_t brk, ret;
+-    PGBAddrs ga;
+-
+-    /* Try the identity map first. */
+-    if (pgb_addr_set(&ga, image_range, commpage_range, true)) {
+-        brk = (uintptr_t)sbrk(0);
+-        if (pgb_try_mmap_set(&ga, 0, brk)) {
+-            guest_base = 0;
+-            return;
+-        }
+-    }
+-
+-    /*
+-     * Rebuild the address set for non-identity map.
+-     * This differs in the mapping of the guest NULL page.
+-     */
+-    pgb_addr_set(&ga, image_range, commpage_range, false);
+ 
+     root = read_self_maps();
+ 
+@@ -290,7 +285,7 @@ static void pgb_dynamic(const char *image_name, const PGBRange *image_range,
+     brk = (uintptr_t)sbrk(0);
+ 
+     if (!root) {
+-        ret = pgb_find_fallback(&ga, align, brk);
++        ret = pgb_find_fallback(ga, align, brk, exhaustive);
+     } else {
+         /*
+          * Reserve the area close to the host brk.
+@@ -298,13 +293,76 @@ static void pgb_dynamic(const char *image_name, const PGBRange *image_range,
+          */
+         IntervalTreeNode *b = g_new0(IntervalTreeNode, 1);
+         b->start = brk;
+-        b->last = brk + 16 * MiB - 1;
++        b->last = pgb_brk_last(brk);
+         interval_tree_insert(b, root);
+ 
+-        ret = pgb_find_itree(&ga, root, align, brk);
++        ret = pgb_find_itree(ga, root, align, brk);
+         free_self_maps(root);
+     }
+ 
++    return ret;
++}
++
++vaddr pgb_find_elf_hint(vaddr preferred, size_t size, bool prelinked)
++{
++    PGBAddrs ga = { .nbounds = 1 };
++    uintptr_t limit = MIN(guest_addr_max, UINTPTR_MAX - guest_base);
++    uintptr_t brk = (uintptr_t)sbrk(0);
++    uintptr_t image_last = size - 1, last, preferred_last, hint;
++
++    assert(!reserved_va);
++
++    if (!size || image_last > limit) {
++        return 0;
++    }
++    if (preferred > limit - image_last ||
++        pgb_near_brk(guest_base + preferred,
++                     guest_base + preferred + image_last, brk)) {
++        preferred = 0;
++    }
++    /* Allow room above the image for initial guest brk growth. */
++    if (BRK_GAP > limit - image_last) {
++        return preferred;
++    }
++    last = image_last + BRK_GAP;
++    /* Honour a usable prelink address even if the space above it is tight. */
++    preferred_last = prelinked ? image_last : last;
++    /* PGB adds each candidate guest address to these host bounds. */
++    ga.bounds[0] = (PGBRange){ guest_base, guest_base + preferred_last };
++
++    if (preferred && preferred <= limit - preferred_last &&
++        pgb_try_mmap_set(&ga, preferred, brk)) {
++        return preferred;
++    }
++    ga.bounds[0].hi = guest_base + last;
++    hint = pgb_find_hole(&ga, MAX(qemu_real_host_page_size(), TARGET_PAGE_SIZE),
++                         false);
++    /* With a tight RLIMIT_AS the image alone may still fit at preferred. */
++    return hint <= limit - last ? hint : preferred;
++}
++
++static void pgb_dynamic(const char *image_name, const PGBRange *image_range,
++                        const PGBRange *commpage_range, uintptr_t align)
++{
++    uintptr_t ret;
++    PGBAddrs ga;
++
++    /* Try the identity map first. */
++    if (pgb_addr_set(&ga, image_range, commpage_range, true)) {
++        if (pgb_try_mmap_set(&ga, 0, (uintptr_t)sbrk(0))) {
++            guest_base = 0;
++            return;
++        }
++    }
++
++    /*
++     * Rebuild the address set for non-identity map.
++     * This differs in the mapping of the guest NULL page.
++     */
++    pgb_addr_set(&ga, image_range, commpage_range, false);
++
++    ret = pgb_find_hole(&ga, align, true);
++
+     if (ret == -1) {
+         int w = target_long_bits() / 4;
+ 
+diff --git a/include/user/probe-guest-base.h b/include/user/probe-guest-base.h
+index d7492ef..f331e60 100644
+--- a/include/user/probe-guest-base.h
++++ b/include/user/probe-guest-base.h
+@@ -34,4 +34,7 @@ typedef struct PGBRange {
+ void probe_guest_base(const char *image_name, const PGBRange *image_range,
+                       const PGBRange *commpage_range);
+ 
++/* Select a load hint for a main PIE in an unreserved guest address space. */
++vaddr pgb_find_elf_hint(vaddr preferred, size_t size, bool prelinked);
++
+ #endif
+diff --git a/linux-user/elfload.c b/linux-user/elfload.c
+index c188fa0..fae6ce9 100644
+--- a/linux-user/elfload.c
++++ b/linux-user/elfload.c
+@@ -1073,6 +1073,9 @@ static void load_elf_image(const char *image_name, const ImageSource *src,
+         align_size += align - 1;
+     }
+ 
++    if (ehdr->e_type == ET_DYN && pinterp_name && !reserved_va) {
++        load_addr = pgb_find_elf_hint(load_addr, align_size, range.lo != 0);
++    }
+     load_addr = target_mmap(load_addr, align_size, PROT_NONE,
+                             MAP_PRIVATE | MAP_ANON | MAP_NORESERVE |
+                             (ehdr->e_type == ET_EXEC ? MAP_FIXED_NOREPLACE : 0),
+diff --git a/tests/tcg/aarch64/brk-pie.c b/tests/tcg/aarch64/brk-pie.c
+new file mode 100644
+index 0000000..a3736ad
+--- /dev/null
++++ b/tests/tcg/aarch64/brk-pie.c
+@@ -0,0 +1,28 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++
++#define _DEFAULT_SOURCE
++#include <assert.h>
++#include <unistd.h>
++
++int main(void)
++{
++    enum { SIZE = 64 * 1024 };
++    void *initial = sbrk(0);
++    /* Keep heap accesses observable to the compiler. */
++    volatile unsigned char *heap = initial;
++
++    assert(initial != (void *)-1);
++    assert(sbrk(SIZE) == initial);
++    assert(sbrk(0) == (char *)initial + SIZE);
++
++    for (unsigned int i = 0; i < SIZE; i++) {
++        heap[i] = i;
++    }
++    for (unsigned int i = 0; i < SIZE; i++) {
++        assert(heap[i] == (unsigned char)i);
++    }
++
++    assert(sbrk(-SIZE) == (char *)initial + SIZE);
++    assert(sbrk(0) == initial);
++    return 0;
++}
+diff --git a/tests/tcg/aarch64/meson.build b/tests/tcg/aarch64/meson.build
+index 2033356..a9a21c5 100644
+--- a/tests/tcg/aarch64/meson.build
++++ b/tests/tcg/aarch64/meson.build
+@@ -8,6 +8,7 @@ tests += tcg_tests['multiarch-linux-user']['tests']
+ # Base architecture tests
+ tests += {
+   '../arm/fcvt.c': {'cflags': '-lm', 'expected_output': 'fcvt.ref'},
++  'brk-pie.c': {'pie': true},
+   'pcalign-a64.c': {},
+   'lse2-fault.c': {},
+   'test-2248.c': {},
+diff --git a/tests/tcg/meson.build b/tests/tcg/meson.build
+index 01c0aaf..32e09a1 100644
+--- a/tests/tcg/meson.build
++++ b/tests/tcg/meson.build
+@@ -35,6 +35,7 @@ tcg_tests = {}
+ #           'exe_name': ['provide an alternative binary name'],
+ #           'test_name': ['provide an alternative test name'],
+ #           'cflags': ['additional cflags to compile test', ...],
++#           'pie': bool,  # compile executable as PIE, default to false
+ #           'depends': [meson_dependency, ...],
+ #           'cc_feat': 'feature name, must be present in cc_feat_cflags',
+ #           'qemu_args': ['qemu command line flags', ...],
+@@ -324,8 +325,8 @@ foreach target, plan: tcg_tests
+       # return a clear error if user misspell a setup entry
+       foreach key, _ : setup
+         allowed = ['exe_name', 'env_var', 'expected_output', 'cc_feat', 'cflags',
+-                   'depends', 'gdb_feat', 'gdb_test', 'plugin_test', 'protocol',
+-                   'qemu_args', 'test_name', 'wrapper']
++                   'depends', 'gdb_feat', 'gdb_test', 'pie', 'plugin_test',
++                   'protocol', 'qemu_args', 'test_name', 'wrapper']
+         if key not in allowed
+           error('unknown tcg setup entry \'' + key + '\' for test ' + src +
+                 ' (possible: [' + ', '.join(allowed) + '])')
+@@ -438,10 +439,11 @@ foreach target, plan: tcg_tests
+ 
+       # build executable if needed
+       if exe_name not in built_tests
++        static_flag = setup.get('pie', false) ? '-static-pie' : '-static'
+         exe = custom_target(exe_name + '.test',
+                             input: file,
+                             command: [cc, '@INPUT@',
+-                                      '-o', '@OUTPUT@', '-static',
++                                      '-o', '@OUTPUT@', static_flag,
+                                       '-MMD', '-MF', '@DEPFILE@',
+                                       '-Wall', '-Werror',
+                                       '-O0', '-g', '-fno-strict-aliasing',
+-- 
+2.56.0
 
 

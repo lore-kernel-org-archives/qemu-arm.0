@@ -1,132 +1,88 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD8BF606A31F
-	for <qemu-arm@archiver.kernel.org>; Sat,  5 Dec 2026 17:48:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F8C606A31F
+	for <qemu-arm@archiver.kernel.org>; Sun,  6 Dec 2026 11:54:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=processmission.com header.i=@processmission.com header.a=rsa-sha256 header.s=selector1 header.b=fURphzai
+	dkim=pass (2048-bit key, unprotected) header.d=wjsota.com header.i=@wjsota.com header.a=rsa-sha256 header.s=sig1 header.b=Vq4StcqQ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xZtrc-0002rW-S6; Sat, 05 Dec 2026 12:48:02 -0500
+	id 1xaApH-0000JK-P4; Sun, 06 Dec 2026 06:54:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <bin.meng@processmission.com>)
- id 1xZtrY-0002q7-Kk; Sat, 05 Dec 2026 12:47:56 -0500
-Received: from mail-japaneastazlp170120005.outbound.protection.outlook.com
- ([2a01:111:f403:c405::5] helo=TYPPR03CU001.outbound.protection.outlook.com)
+ (Exim 4.90_1) (envelope-from <root@wjsota.com>) id 1xaApG-0000JC-3k
+ for qemu-arm@nongnu.org; Sun, 06 Dec 2026 06:54:42 -0500
+Received: from mr-2001k-snip6-11.eps.apple.com ([2a01:b747:3000:200::6f]
+ helo=outbound.mr.icloud.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <bin.meng@processmission.com>)
- id 1xZtrW-0003Tk-K0; Sat, 05 Dec 2026 12:47:56 -0500
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=M2rKtgy0Z89Y04OBpFAslnUpaG78xY8b1n8dxKzKkcdmdVvigaXkg8I6GQL9rrnscOXceHpWYWS9aY/J2u5JNgWh2xJ1Q+Sd9fgqJs3cQ0pkzKl9dKFk95x9koOslLRsHpmiVqVrjTqgwXkCmmWut5iiAYs7a8fHy48yXQYF/fRotlJrMZ5nWZWLa7VSV0ITwwDwbbDEHe1RNt1eKyWqUiSjxHXXlq1K+xscdwu691S6NPm/jhtgbviwwniTRL2qETEAajw9+DD2gTXliVaJwc/vP+IPbtK17kcGHE1fydoGtUGXHiWHQ577FEU+Dvy3rlS1nhYZYS+MV2HKxPLAYw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mH0fh6xY8RZS0edcyvjF03prdE4+UUO8Qt5iVNJ5pGY=;
- b=Z9nJuLWsCl2G6jpC4E/4GyB5OFT/I2rcoisGBgnu/tayfLvVPpM6SeSggOhuDp07jWweuDHl1eCdy+cDXvv3QntP77KgupGJlnv6Eaj6YrxFl/j5wp1RROUo9bNFcnzuKSa4x+l2iWO64J7w98NJVEkZrMEO86nYmU82AIjen7+vBBBuuUSCz2UNlUyIfEmZIYb7O11wrGszmuWV2BQg/LYJuIWXW1vSy2/kLZTsv1YQT0zeR6SdQH9Jbnwhrjt3kZMqyKreeZ62nSh1tvjDo0/SAeelZjd6VX8gCozjHZg46iwHv/1r3+8b0fc0Nz1S/8Zjey5HUO+RiXpZS0ezVQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=processmission.com; dmarc=pass action=none
- header.from=processmission.com; dkim=pass header.d=processmission.com;
- arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=processmission.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mH0fh6xY8RZS0edcyvjF03prdE4+UUO8Qt5iVNJ5pGY=;
- b=fURphzaiAqWFdPRvpdmoDuo1ohlXdAfWyLFv79E173ARcKS+PBE31oHjgH6bB3F6GqXi1voiPph4W7r3ZOmE5B+fMamEs9R9OXpPuTlKlJYAoUtGpzcNzffHUCiKhi5xR1LgWKRlmn54vyPEpeSjyihcZIJquvvjnEe7Rg+98Zig2JMNutAhotlJCHyeX7yUeyhHlCmXByD4vZVkWMrmyEtibRR7hKN2UkH1e7YnOdFqI/dSehFjmCZ1OOkng/0JoydxwfvbvAILpQbZarnMd7FeDjkVIE1KebAXaD+UCWREO+CUV8sCG/2NedS90wcvWOhNDejeblsnNdTu/NXFFg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=processmission.com;
-Received: from TYZPR02MB7121.apcprd02.prod.outlook.com (2603:1096:405:2c::12)
- by TY1PPFF0ECBEF25.apcprd02.prod.outlook.com with HTTP via P2P;
- Sat, 5 Dec 2026 17:47:48 +0000
-Received: from TYZPR02MB7121.apcprd02.prod.outlook.com
- ([fe80::5d81:393:2e5b:6e10]) by TYZPR02MB7121.apcprd02.prod.outlook.com
- ([fe80::5d81:393:2e5b:6e10%6]) with mapi id 15.21.0688.011; Sat, 5 Dec 2026
- 17:47:48 +0000
-From: Bin Meng <bin.meng@processmission.com>
-To: QEMU <qemu-devel@nongnu.org>
-Cc: Alistair Francis <alistair@alistair23.me>,
- "Edgar E. Iglesias" <edgar.iglesias@gmail.com>,
- Jason Wang <jasowangio@gmail.com>,
- Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org
-Subject: [PATCH 2/2] hw/net: cadence: Support write-one-to-clear interrupt
- status
-Date: Sun,  6 Dec 2026 01:47:29 +0800
-Message-Id: <20261205174729.193108-3-bin.meng@processmission.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261205174729.193108-1-bin.meng@processmission.com>
-References: <20261205174729.193108-1-bin.meng@processmission.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SEWP216CA0143.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:2be::9) To TYZPR02MB7121.apcprd02.prod.outlook.com
- (2603:1096:405:2c::12)
+ (Exim 4.90_1) (envelope-from <root@wjsota.com>) id 1xaApE-0000T8-8D
+ for qemu-arm@nongnu.org; Sun, 06 Dec 2026 06:54:41 -0500
+Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
+ by p00-icloudmta-asmtp-us-west-2a-100-percent-10 (Postfix) with ESMTPS id
+ 99B09180015F; Sun, 06 Dec 2026 11:54:34 +0000 (UTC)
+X-ICL-RepId: 01a24b34-b2c0-75c2-aabd-e605caf8f1b5
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wjsota.com; s=sig1;
+ t=1796558075; x=1828094075; bh=aas1ZFiGgcXekEEhXCXMzM0/iGi2ZX/4+hGstxJW0wo=;
+ h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme;
+ b=Vq4StcqQiTwaRQUHr821D4ykI7arHDaVNXVcAq0FSF1z8rdXM5W8EeuC1fhNBL1dDd+oCkEQqIY6tKc+M8KfxkPrmLD5lOGu9IOv47UFNeJvsScO4kEEDwzaIiYsYaebYK0HRA2UHxdAbwwoQL/8CN3heUOMfvS+dgEyi0mwyExQryk7iQCgk/ZY/jZ2rwFSYaQfJg0lCDD5JSHMjkzXYSPeThg5EgYGL3ko3D5nXCTdIDgaGCN4gv5dnwSjQ+ZsLMDg4oOJNqFwIIQ9ssBEiIbleNJiCPAqr78tZgwhhIRxjhgXjBD6KJ9kHp8ZR/0fi/SwDRTvsI3Uri6LjvDIoQ==
+mail-alias-created-date: 1720232268917
+Received: from localhost.localdomain (unknown [17.156.200.36])
+ by p00-icloudmta-asmtp-us-west-2a-100-percent-10 (Postfix) with ESMTPSA id
+ A9A4818000AA; Sun, 06 Dec 2026 11:54:33 +0000 (UTC)
+From: Solomon Tan <root@wjsota.com>
+To: qemu-arm@nongnu.org
+Cc: peter.maydell@linaro.org
+Subject: QEMU emulating A64FX and Neoverse V1 unexpectedly executes SVE2
+ FMAXP/FMINP
+Date: Sun,  6 Dec 2026 19:54:29 +0800
+Message-ID: <20261206115429.60615-1-root@wjsota.com>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TYZPR02MB7121:EE_|TY1PPFF0ECBEF25:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: af4dd74d-6079-43be-af5c-a448a1dc1afe
-request-id: 0a2c211d-d154-4bb8-a705-08df52f7e033
-X-MS-Office365-Filtering-Correlation-Id: 0a2c211d-d154-4bb8-a705-08df52f7e033
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|376014|23010399003|10067099003|56012099006|261009223027099003|261021123027099003|261102123227099003|261022105027099003|261022075727099003|261028144727099003|261026140227099003|261021121427099003|18002099003|22082099003|6133799003;
-X-Microsoft-Antispam-Message-Info: JFBfpY2pObX+3OhMGI3KjrjXgXvcbUBSF85dz1cdSo+774I756RXWHypmFYwV/l/XcZqDy0yy4mDyY4AhH+pRPH1uJ8fze1PaKCAz2xl9zFWFWm6vth8Dyy6z84R0W9GR9o8pe5A31MzGSvqqa93HAGE5UwW3ccaw2UiNxWAqu6lcUhRmOEn6p/JMJ/vSfyv527lBXUhu66mZxcWf9dGtCKm394EE7l+LoD5Fn8c0+F6n/3IKxk+dsJulE/lxg/MkV3nvbSkWtqwT3w7JfJEcI4Ahj9w1BsgJYZUHx/a22KhQ6Dbpp8a15diauQ0KxiWExdLStKAaOrCDPb/2i/nyTYKLYfoKrCPNUHtJiJm2FFGogvY+uukcE9q0XHq2ANlERL5Iqcy3MxXciEO2vx/oPL0u6UlvmygeEh4jVgIEON1FHhjyKCreOsa0OOs+HWP4FLomY0BiHP2HZHfpRJpc3YQuCZ7DtOU2jCvDl1pcrO6tLu6d8InzB5+hXHy+rEij/ep0PyV38+s+eVYG5sUqE+xLQGiDZJUQadRxE3FGufi26MZDElxGbBjf75yfCDuGgHUYJYNW2XZvgsWlU/sfdTltuyj2IqsSLRz07875MDcjCWqeClaQrJwNk3LdRX/eF5GjV7HSBkGyALH5ipxTzEmlyuX6yT9kdg0SFA2EBM=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(10067099003)(56012099006)(261009223027099003)(261021123027099003)(261102123227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026140227099003)(261021121427099003)(18002099003)(22082099003)(6133799003);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?pR+AdZCR5EeliJXjG7/3Eh3u+eFw4mBir92AMic/z5JiE6dCqZYjs0fVbl4g?=
- =?us-ascii?Q?2D0wKP/0xwtyI2A7epZWoIfcnxXv/dISU+BbMLOGAxjSJdG5xu7XXfWYPgYB?=
- =?us-ascii?Q?qdKu3xXWpE9mVbh5nZjJA8BM/dEGLrKR2mzXfRDxjeU7lySlo3zUG1iL+e/i?=
- =?us-ascii?Q?VDfO3fMhVLrNJxTRA1wA7IGKzvq4qBTVHh4agYxtDO9k2xYMcj0iT12cxue0?=
- =?us-ascii?Q?7ucep1M733F++NU30fqrMP8rzI2RNuV7CRiB47IkXQOaHy6zXfFqe4Mbjvhf?=
- =?us-ascii?Q?63rQCAuiUfiuyziMdvKOs5kOkykHMdFt2QSYc4U9kLR3XFDIzvU/qiHeeDQL?=
- =?us-ascii?Q?8WdviUW+hM4uSDT3IoV6c0qWBZbWtXMMspkcx/3aCgtui+2TJBXUWBhuR2dZ?=
- =?us-ascii?Q?auBHU+nW/xFt7cPJLHo8/S6bQ9ROh5pkTWrcBHvzkPZlqSCzcr/NxEVN50fK?=
- =?us-ascii?Q?I3z+ccL8VakG7dOS7fb6V1MUdGtWzXPwRRhiip7YY5CC092jL168xw4gfCjW?=
- =?us-ascii?Q?eh5d62qh/wYuMOsspCeZstXf1UmtoEAe8og0pUDzysuTdp9dKpQUT4f0/m1I?=
- =?us-ascii?Q?jjK4Sswkdyrf1HSmkXTF799c6Ooc2P3pTD0VmcoeV07JyypLgy0ENZ19SAoz?=
- =?us-ascii?Q?Vu79iNk4rbO6FVaGzL+MmPn1+RYEQ6KW+gxBaETb+sDutyD62xQmdLg07eJp?=
- =?us-ascii?Q?XOiMlul/lsJX6CY8dZZNUbSdPmfxusZVnCX124x0G+eI4Cxn/U+PpyUtptMV?=
- =?us-ascii?Q?5TYfH3dxgi0SyIOMvi3HUA7n/Unz4RLnwq+o+lY2p+LU5wwOPaYzJAHQ8JJN?=
- =?us-ascii?Q?SiXpYnUX+lBHCpeS8EXAvVMli5/yBkJcYJX5ydHS+hI0WofcIq11ed7n9+Je?=
- =?us-ascii?Q?hIK7/cZJ0REoX89G/bS0tede628xAILcT3bDDxlUAf1dozW8arE+obiIym7x?=
- =?us-ascii?Q?l8V1vPsGm4etku68GX3C62pslTXrM5GVsa1jKJrUvzyKBQPS0qtmd/Xhir0T?=
- =?us-ascii?Q?I0cUOjObqTtv5Rs26gz0d5kFWoxJ2j6NsipVoZAQ6hwFQiaAROFu7z+XzL+j?=
- =?us-ascii?Q?JRl/labbKtNY2Os8Zf0ZkTMAmi1qjkyrM2fSmnaIStp3cpPMZ9lg6mH59uhY?=
- =?us-ascii?Q?vi6mhIzrebcpJ2YJNpvPtw0vpCRfsX2fFJsBW3qkCMbXUBL5MHSfKJDN2YrR?=
- =?us-ascii?Q?nGjgJDxgqpdi5f5r4itMkcepM0k9ZlwhWMsunzmPJFxexlo3lb2NSqqDW/ci?=
- =?us-ascii?Q?4Fkf+tPrjA3jWDGfhDTM6RR5fWsKCdHsyh6mQ9u7duztmciTSIb3qTxigc0i?=
- =?us-ascii?Q?uJKUGMADWgcEuV79AVW9VKQa+Xi6EOYcLST2RpZGjq/K6RvPYh54dOeckZ8z?=
- =?us-ascii?Q?rh4wk60tUW075H2RWHM9/b7d0WhsMIdv5nyXY4pmZ9pq/8btd3isKQgAALgC?=
- =?us-ascii?Q?GWKb5p6Ye+wlDRrtA974Ply01ju3y8hA++zeS5VbkrYIrmLKCVV0T8uYHkBF?=
- =?us-ascii?Q?KTuPcw0fSNRghX/Ba90hyGtZHgQXSgcVfEoj2g8iX5snTVsAe0+Ujsdv/lK8?=
- =?us-ascii?Q?6NLlfrKIMvoi4gEi2GfFw2/H2MYEIN3o2faR25uv87IskOKYDLwZfsNIaegX?=
- =?us-ascii?Q?RFwBAxejGVIzDU8YRdFXe90hDc5wQP6T0gxlRElihGf9zy7F6NeV8PFRzzDU?=
- =?us-ascii?Q?WYWvIdRaZtxGl3viWggpEx2pFrK6VoptTOtcuIKRz53kXoVXfdDakKI6oEp5?=
- =?us-ascii?Q?zQ84uUDTQ94wYg1sPZ2vG+y+nHyGMFs=3D?=
-X-OriginatorOrg: processmission.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0a2c211d-d154-4bb8-a705-08df52f7e033
-X-MS-Exchange-CrossTenant-AuthSource: TYZPR02MB7121.apcprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Dec 2026 17:47:48.2378 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: e0544bf7-9765-4630-ab69-0b266dc2169c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: uhcSRFQaKaseN+nk3Maf+SSj/kUdDPKEVSBx9mh/ExYwOO0z5bJd5aJ2tfCcZn2mfvChXUK4Kh1/c5rkRvMrOq9rCjdqdoEzmLLzfkDg68w=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY1PPFF0ECBEF25
-Received-SPF: pass client-ip=2a01:111:f403:c405::5;
- envelope-from=bin.meng@processmission.com;
- helo=TYPPR03CU001.outbound.protection.outlook.com
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: DY-fjMh_66SuxUFUpdcktdc4SPbx63Hs
+X-Authority-Info-Out: v=2.4 cv=OMyyTiaB c=1 sm=1 tr=0 ts=6b154cfa
+ cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
+ a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=fajnDIswKVxD1YtQT70F:22 a=M9Sav1zvfn_GK7Wt-FcF:22 a=7CQSdrXTAAAA:8
+ a=HFWW3F5IKu2a9MEwoMQA:9 a=a-qgeE7W1pNrGK8U0ZQC:22
+X-Proofpoint-GUID: DY-fjMh_66SuxUFUpdcktdc4SPbx63Hs
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDAzOCBTYWx0ZWRfX3D19anbiJqxS
+ S7bnVMl2d4NfHhazHU+lTIspI77hqJiXkyVZraqEcPL4/Eq5NW6eH3ck5szijWj7rp8jMeSiAia
+ mVQAoA/Ce1zIS3kDT4BYTkLQXLpRhXRx1xaDm66oBLS+D8tQu/YkFgycblVxKROnYSC19ekxToj
+ kyLWkuHed2SHxH20Ar5qrjP+rVEgGLfbsLPA+S7B45E4vxs0NWu6PnKAKHHNHlGkhqb/X9QxDmn
+ cT1ZAnkYSb6BCTs54fI09Iwhl1bDbrfQl4t8enUqfwj6KUkXkDPHx49olQL4xIKss0zux4x1IwB
+ JPX8+c3J8hljN08Wea6P2mLy0VAQEmJXgLRsHmHxmugXtsjW62H1XXY1jCRkmY=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDAzOCBTYWx0ZWRfX8zIxxA/xrEjE
+ Zjhnohfmcn0LunAIg5o9vmreMNdw4rpQ8pylF7kAQ3ATyg0a+Rry/3NjgvDEANsOsfmTz96N6OV
+ qYwjEMM7tm7rHEicISqECmgiv26UJj8=
+X-JNJ: AAAAAAABSzapDLbxwcu2jkSBRUgAE06Zx8AoYRD3toEz4VN2sSAsSFrDwhDwTNvQmbcsxR
+ b5D5qwRcc0QF/xECJFICEe4gZxiSLHVAyWCVfGdSX6qh0oWHR12m1rzsaB7orrPXo0U0UF
+ QuBV2cyMRj9pIE0IgdFrQHsMeg8Ukqu4bEDpX09oj4NXJAckaV5Ctz6jsuZDjT/dhYfvhG
+ 1epLD4vct0ZGFCM47ndBcDB8mKcxKRAO+s2IVBtjVZxhG8RTe1i5fWrn3nTEAEJgmVou/g
+ 65rbgFJKMTDS1ck7u3bF5HWZX9db+OfuVwZc0XdbQMuKvHyt1/Fie8GH1wBmZHzXVRM/6N
+ kXbFxeTgd7w1YDlXBdvmNndEANEA0VibklGR8xjV5GgW/eUKfHHraCqz4aI2jTTbopG1YL
+ +Xsg6HILEBAU5emkMpdXlV3M3MM0jJxqJuyUpsPTCHnXmHbxMJTFSrWYj2tdR7IV5pxtgi
+ btqJ3wKUq6YV3BNWLi7WiiNWeD36r/PFt2nf0TL4UPjivFLBHQhlST7bG/XEXhIAts6TJm
+ bm2IQ5dmZFtYU0h8bJPZP9Nkt+jNYxdxkX+LvgS3W92E9XTxfY3AKLKMUGUMZ0Yt1sHQXj
+ rfIoPsw2suRadXa/uFjNWTPTinY4+TNb4Enp9SNV/VYDkj024ll9+Ww/zQ3InxwQzbQ/oP
+ a7HduVE5pcIFd/L69QLbljGyY54aPje/9BTPWvrB1jy/Z47ieSzF5X3PxS9uH/1HgefH0v
+ bZmlgeDGreIru6VTWR19qWY9H2VU6UO51NPu8gyKf272pCL5K3emPopl0v1+o41k8Axo7V
+ P+SIcezox/+a5IyCGrHm726kmZnovVD6zjezf3LHdFq/tShopBkCa/LyqgQk8hqMsSIa5Z
+ WKcRQz2dyd1g40TIB0BT0Hes0E+/qus4to1bErCMEccRYsO36+ZoE+xHKFzGG/6Y5yMhL3
+ dBwoq83hq5AR3F4FtONdhif9XFfSa4B4Lfd9k3RXEZd7ZdiU4/Rk84pOmIWXEGxmgui/CO
+ q2u3hhbpsAjTYnK8veHCzcpivrqFbI5uyb0PED3lWAXD2p06RimrFRZdkBiCH1s6s78UW7
+ 8OiNeen5T5ivZjocrVFa4CWED+1twNF1zDOjCctAi38ye034II8x1gWI+Cq3zIt3nZi+ov
+ qd/8tXzLv6MTDByemsu3upb/NxrXMc8ttHd5vWXj/ZhLMh577Zqqmi2DNize0IDvkrhKqk
+ Sfw=
+Received-SPF: pass client-ip=2a01:b747:3000:200::6f;
+ envelope-from=root@wjsota.com; helo=outbound.mr.icloud.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -139,142 +95,55 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The GEM model clears interrupt status on every read. On hardware
-configured for write-one-to-clear, a status read leaves the interrupt
-pending until the driver writes back the bits it handled. Clearing
-those bits on read hides missing acknowledgements in guest drivers.
+Hi!
 
-Use write-one-to-clear by default for Zynq-7000, ZynqMP, Versal,
-SiFive FU540 and PolarFire SoC. Add an irq-read-clear property for
-integrations that clear status on read, and report its value in
-DESCONF. Apply the selected mode to the main and priority queue
-interrupt status registers and update the IRQ lines after a write.
+Is QEMU supposed to execute the SVE2 FMAXP and FMINP instructions when
+emulating a CPU that has SVE but not SVE2, such as -cpu a64fx or
+-cpu neoverse-v1?
 
-Signed-off-by: Bin Meng <bin.meng@processmission.com>
+On master (1774f2209b), with qemu-system-aarch64 -M virt, they execute.
+FADDP, from the same group, does UNDEF.
 
----
+I tested this with a small bare-metal program at EL1. It writes each
+instruction word into memory, executes it, and records what happened:
 
- include/hw/net/cadence_gem.h |  1 +
- hw/net/cadence_gem.c         | 27 +++++++++++++++++++++------
- 2 files changed, 22 insertions(+), 6 deletions(-)
+```
+    -cpu         encoding  instruction                   result
+    a64fx        64568000  fmaxp z0.h, p0/m, z0.h, z0.h  executed
+    a64fx        64578000  fminp z0.h, p0/m, z0.h, z0.h  executed
+    a64fx        64508000  faddp z0.h, p0/m, z0.h, z0.h  UNDEFINED
+    neoverse-v1  64568000  fmaxp z0.h, p0/m, z0.h, z0.h  executed
+    neoverse-v1  64578000  fminp z0.h, p0/m, z0.h, z0.h  executed
+    neoverse-v1  64508000  faddp z0.h, p0/m, z0.h, z0.h  UNDEFINED
+```
 
-diff --git a/include/hw/net/cadence_gem.h b/include/hw/net/cadence_gem.h
-index f5f1fa47c1..3bcc267352 100644
---- a/include/hw/net/cadence_gem.h
-+++ b/include/hw/net/cadence_gem.h
-@@ -63,6 +63,7 @@ struct CadenceGEMState {
-     uint32_t revision;
-     uint16_t jumbo_max_len;
-     bool pcs_enabled;
-+    bool irq_read_clear;
- 
-     /* GEM registers backing store */
-     uint32_t regs[CADENCE_GEM_MAXREG];
-diff --git a/hw/net/cadence_gem.c b/hw/net/cadence_gem.c
-index eb72c3fe77..494b6e234f 100644
---- a/hw/net/cadence_gem.c
-+++ b/hw/net/cadence_gem.c
-@@ -286,6 +286,7 @@ REG32(PTPPRXNS, 0x1ec) /* PTP Peer Frame Received (ns) */
- 
- /* Design Configuration Registers */
- REG32(DESCONF, 0x280)
-+    FIELD(DESCONF, IRQ_READ_CLEAR, 23, 1)
- REG32(DESCONF2, 0x284)
- REG32(DESCONF3, 0x288)
- REG32(DESCONF4, 0x28c)
-@@ -295,6 +296,7 @@ REG32(DESCONF6, 0x294)
- REG32(DESCONF7, 0x298)
- 
- REG32(INT_Q1_STATUS, 0x400)
-+REG32(INT_Q7_STATUS, 0x418)
- REG32(INT_Q1_MASK, 0x640)
- 
- REG32(TRANSMIT_Q1_PTR, 0x440)
-@@ -602,11 +604,13 @@ static void gem_init_register_masks(CadenceGEMState *s)
-     s->regs_ro[R_RXQBASE]  = 0x00000003;
-     s->regs_ro[R_TXQBASE]  = 0x00000003;
-     s->regs_ro[R_RXSTATUS] = 0xFFFFFFF0;
--    s->regs_ro[R_ISR]      = 0xFFFFFFFF;
-+    s->regs_ro[R_ISR]      = s->irq_read_clear ? 0xFFFFFFFF : 0;
-     s->regs_ro[R_IMR]      = 0xFFFFFFFF;
-     s->regs_ro[R_MODID]    = 0xFFFFFFFF;
-+    s->regs_ro[R_DESCONF]  = 0xFFFFFFFF;
-     for (i = 0; i < num_additional_queues; i++) {
--        s->regs_ro[R_INT_Q1_STATUS + i] = 0xFFFFFFFF;
-+        s->regs_ro[R_INT_Q1_STATUS + i] =
-+            s->irq_read_clear ? 0xFFFFFFFF : ~0x00000CE6U;
-         s->regs_ro[R_INT_Q1_ENABLE + i] = 0xFFFFF319;
-         s->regs_ro[R_INT_Q1_DISABLE + i] = 0xFFFFF319;
-         s->regs_ro[R_INT_Q1_MASK + i] = 0xFFFFFFFF;
-@@ -614,15 +618,22 @@ static void gem_init_register_masks(CadenceGEMState *s)
- 
-     /* Mask of register bits which are clear on read */
-     memset(&s->regs_rtc[0], 0, sizeof(s->regs_rtc));
--    s->regs_rtc[R_ISR]      = 0xFFFFFFFF;
-+    s->regs_rtc[R_ISR]      = s->irq_read_clear ? 0xFFFFFFFF : 0;
-     for (i = 0; i < num_additional_queues; i++) {
--        s->regs_rtc[R_INT_Q1_STATUS + i] = 0x00000CE6;
-+        s->regs_rtc[R_INT_Q1_STATUS + i] =
-+            s->irq_read_clear ? 0x00000CE6 : 0;
-     }
- 
-     /* Mask of register bits which are write 1 to clear */
-     memset(&s->regs_w1c[0], 0, sizeof(s->regs_w1c));
-     s->regs_w1c[R_TXSTATUS] = 0x000001F7;
-     s->regs_w1c[R_RXSTATUS] = 0x0000000F;
-+    if (!s->irq_read_clear) {
-+        s->regs_w1c[R_ISR] = 0xFFFFFFFF;
-+        for (i = 0; i < num_additional_queues; i++) {
-+            s->regs_w1c[R_INT_Q1_STATUS + i] = 0x00000CE6;
-+        }
-+    }
- 
-     /* Mask of register bits which are write only */
-     memset(&s->regs_wo[0], 0, sizeof(s->regs_wo));
-@@ -1494,7 +1505,8 @@ static void gem_reset(DeviceState *d)
-     s->regs[R_TXPARTIALSF] = 0x000003ff;
-     s->regs[R_RXPARTIALSF] = 0x000003ff;
-     s->regs[R_MODID] = s->revision;
--    s->regs[R_DESCONF] = 0x02D00110;
-+    s->regs[R_DESCONF] = FIELD_DP32(0x02D00110, DESCONF, IRQ_READ_CLEAR,
-+                                  s->irq_read_clear);
-     if (!s->pcs_enabled) {
-         s->regs[R_DESCONF] |= 0x00000001;
-     }
-@@ -1630,7 +1642,7 @@ static uint64_t gem_read(void *opaque, hwaddr offset, unsigned size)
-         retval = s->rx_desc_addr[offset - R_RECEIVE_Q1_PTR + 1];
-         break;
-     case R_ISR:
--        DB_PRINT("lowering irqs on ISR read\n");
-+        DB_PRINT("ISR read, clear=%d\n", s->irq_read_clear);
-         /* The interrupts get updated at the end of the function. */
-         break;
-     }
-@@ -1701,6 +1713,8 @@ static void gem_write(void *opaque, hwaddr offset, uint64_t val,
-         }
-         break;
- 
-+    case R_ISR:
-+    case R_INT_Q1_STATUS ... R_INT_Q7_STATUS:
-     case R_TXSTATUS:
-         gem_update_int_status(s);
-         break;
-@@ -1869,6 +1883,7 @@ static const Property gem_properties[] = {
-                        jumbo_max_len, 10240),
-     DEFINE_PROP_BOOL("pcs-enabled", CadenceGEMState,
-                        pcs_enabled, false),
-+    DEFINE_PROP_BOOL("irq-read-clear", CadenceGEMState, irq_read_clear, false),
-     DEFINE_PROP_BOOL("phy-connected", CadenceGEMState, phy_connected, true),
-     DEFINE_PROP_LINK("phy-consumer", CadenceGEMState, phy_consumer,
-                      TYPE_CADENCE_GEM, CadenceGEMState *),
--- 
-2.34.1
+    result:
+      UNDEFINED  QEMU took an Undefined Instruction exception
+                 (ESR_EL1.EC == 0) at the instruction
+      executed   no exception was taken; the instruction ran
 
+In the Arm ARM (DDI 0487 M.d), C8.2.202 FMAXP and C8.2.212 FMINP are
+gated on (FEAT_SVE2 || FEAT_SME), the same as C8.2.158 FADDP, and
+their decode is UNDEFINED otherwise:
+
+  https://support.arm.com/documentation/ddi0487/md/-Part-C-The-AArch64-Instruction-Set/-Chapter-C8-SVE-Instruction-Descriptions/-C8-2-Alphabetical-list-of-SVE-instructions/-C8-2-202-FMAXP
+  https://support.arm.com/documentation/ddi0487/md/-Part-C-The-AArch64-Instruction-Set/-Chapter-C8-SVE-Instruction-Descriptions/-C8-2-Alphabetical-list-of-SVE-instructions/-C8-2-212-FMINP
+
+In target/arm/tcg/translate-sve.c, FMAXP and FMINP use aa64_sme_or_sve,
+while FADDP, FMAXNMP and FMINNMP use aa64_sme_or_sve2. They used
+aa64_sme_or_sve2 before cc80ed3524824 ("target/arm: Remove
+DO_ZPZZ_AH_FP from translate-sme.c").
+
+If this is a bug, I can send a patch for it.
+
+Thank you
+Cheers,
+Solomon
 

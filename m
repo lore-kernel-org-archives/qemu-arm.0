@@ -1,144 +1,133 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94B89606A31F
-	for <qemu-arm@archiver.kernel.org>; Mon,  7 Dec 2026 02:18:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 999AB606A31D
+	for <qemu-arm@archiver.kernel.org>; Mon,  7 Dec 2026 03:57:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=V0enqszV
+	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=a8bXypGT
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xaOJQ-0003mz-Ro; Sun, 06 Dec 2026 21:18:45 -0500
+	id 1xaPqb-0006Lw-Kn; Sun, 06 Dec 2026 22:57:05 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jamin_lin@aspeedtech.com>)
- id 1xaOJG-0003jC-TW; Sun, 06 Dec 2026 21:18:36 -0500
-Received: from mail-japanwestazlp170120003.outbound.protection.outlook.com
- ([2a01:111:f403:c406::3] helo=OS8PR02CU002.outbound.protection.outlook.com)
+ id 1xaPqY-0006KB-JM; Sun, 06 Dec 2026 22:57:02 -0500
+Received: from mail-koreacentralazlp170130006.outbound.protection.outlook.com
+ ([2a01:111:f403:c40f::6] helo=SEYPR02CU001.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jamin_lin@aspeedtech.com>)
- id 1xaOJD-0002ym-T3; Sun, 06 Dec 2026 21:18:34 -0500
+ id 1xaPqU-00063f-SC; Sun, 06 Dec 2026 22:57:02 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Ml5WJsmK+J7CZuNIgtV2U0wfdBUoHhOrILwp2yBfTzloTqKi6HQsg6lHXHJho81sfKgMymVMdudCaQ4CcfpG2CGdW0S2xKGmGgL58dyO32GtBJSIBKTpa9YFR3sfvvyZvRQii/E9cwV7y6z98aKFkIFJ5r2oujm+F6UwX3nY40vPBSQ7HGhVHhCjWpb04jGsy8ywV6QzvKiBXoavRTlPJm4ERB5gHGHg4i42rUcPyvkXL23PTDI1JNUBi0wJYR7eIUoAHjn8atPX7lvbQcOiU7S953EanPHAGo05tqLdSV7a4JBwvAjbp6yVG9lLGxuK2o30Ivxfyh6xiqMUdIerDA==
+ b=V667XBFpEfWFZBK3sCXaxxXkyGsRIVBaKOjZhOdqtK87k0lmiyYkdYHNF6m8oDtJwu4QOPy56Mb2PgsEY4MSpARR1BcR9djLgtveIkVPr1F42yrrWkrGzfbIrFjan2+UTNR555LjXynF3HqeQCOqSOBvTD6r+/ueav2Z8GHiKHKCs329EoV9z3Ao7lrFdGnrfWgm/CqE5zOnzflMeY8mvpNoBGh+R1BpRD+DubF+RsQZWNivCU7jBcoaB/hM6DoRFsWal8wrMkXjdL8uhgOJ2hmJxmue9kgj5ZgiSe5HurzXCrFDcJcGFerLu6QjlX+JIMq4E5+TXZYPPs1RU99O1A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=33QZWR+0vh0XMRFzZLFvVa41NOgb7WpMAvNlGh0lxp0=;
- b=Ix3ZhjGo5PD44rH5XD6KPbkQVtk+0hTKmcRPuRDuskNIX9WYzNnoJmTn76U5K7D1+BSuzT6W8SFtmZdp8PgFIhMKGmJtmi0Wubcqggq+RYXwzlCVB0kiidxPrk1ghigecK0C0vaV1saLQQX+t3t2PYF26BUVFkgaBaCaFsac5XEaArNjry7ZclscZ+yCAD5daXiMjqsZQMtVF/JnmcXnDwu/DVhJljJ3CN76PbWf3pPPOdgtQtLy9WQvcdf4a5xUYl0Nkc3I95YNGnU39+Uj0NEf2M7mxbx3JeyslYWOzG1H61ekhwSmJQDXG0AA9AywknwQKSNTS0EjHR1j1PIWdA==
+ bh=a0t9lDi8R8UhsiTYziRjrrFf/FIUb1nwWv4D/Ibv93Q=;
+ b=CM4M02PA6iz4c3CalP+vvM2Xez+5m7vWjLL0AUUGkYRRoW5dwgKPvcMkajOaxRrmpdWSMsdYzIer+xbRFmZp0NTt8L+xFpaa+wtJoKcOpwIzYpSB8Dc74hFEzBM+6FoJVzdrLPr5p5Fr1QRy6B0zNR7PaQmQLpRTEGtPFn39R7mGHbCMaYGtwpqd/YQcukjFldH7tsTIyrl69A0XdMtQqvZC4Z/MiBvd+27HlAPxdFIRwxYAu48fOL3RjY1abVzLL3TkS4xWrP9qG52JPiK5Pz7N7VoV8qf/p3vhYZJ77jSzDo/r9uk8SqGIbNEkPuLG6hU4406kE3zXQuTuewu4gw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
  header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=33QZWR+0vh0XMRFzZLFvVa41NOgb7WpMAvNlGh0lxp0=;
- b=V0enqszV611O4rYv3RPQJ4gQ3SB0pSySUK5B7ApavlwVk2i5VXncpvObES4WjNruy22LLyA/QjUHPcbkAXI+mnspsfXLsLa2CIb5VGaxTLQ71mB10Gf1cE45iW9F93k9fED7zd4peyoM3gK3ax9t0nN6NCFsfyiBodUQZMtaLUbZhac5zXzD6lDD3mxAwPkvM4ZYFDlXEQqoJoe3eXW0LmUUh20X5s8jJ5brOUZHT+Qn+E8QXsigHjQu26MZ2eEv+B1HECU6EFTIPGHmqyB7NRys0b/6CxgYnc2gjAidw/d5kYq1evZlOGY2phJEUYgYp07Cf3EPTFT/jNxJ3IH31Q==
+ bh=a0t9lDi8R8UhsiTYziRjrrFf/FIUb1nwWv4D/Ibv93Q=;
+ b=a8bXypGTX4G3OR8oWWcHeh0u0tJLbedG3atbBKrtV7r+BArFM+aUrGkBOGKo3UvMbB7HcouwWlAm/geAoQ4vxWDZwB+jfYb4G5ihpYgiX5PMg8Sm0NAL138aoMJW6Sokk1YQaGbQyQsM6HJbYnWewAj4EG+fVvfkir5vuABRvaM+hcF7azvyckuyWV1X5SWhmKFOCnWjcZBcWJAcMKgO/bAP4s7+8euKe/4uiJSt8xS1JoWl4WEmRj0+VY31TuB9tK+cfmnuSJ4XcZbdWIAmNIUcOh1KU/zEjiJK6Gr4W5UnO+Y9EwE3nF44sug3nkWHNuu7n0uOtZelvraugPn7yA==
 Received: from SEZPR06MB7362.apcprd06.prod.outlook.com (2603:1096:101:253::10)
- by SEYPR06MB5791.apcprd06.prod.outlook.com with HTTP via P2P;
- Mon, 7 Dec 2026 02:18:23 +0000
+ by KUZPR06MB8823.apcprd06.prod.outlook.com with HTTP via P2P;
+ Mon, 7 Dec 2026 03:56:51 +0000
 Received: from SEZPR06MB7362.apcprd06.prod.outlook.com
  ([fe80::cd2d:35d2:a702:1de6]) by SEZPR06MB7362.apcprd06.prod.outlook.com
  ([fe80::cd2d:35d2:a702:1de6%6]) with mapi id 15.21.0709.005; Mon, 7 Dec 2026
- 02:18:23 +0000
+ 03:56:51 +0000
 From: Jamin Lin <jamin_lin@aspeedtech.com>
-To: =?utf-8?B?Q8OpZHJpYyBMZSBHb2F0ZXI=?= <clg@kaod.org>, Peter Maydell
- <peter.maydell@linaro.org>, Kane Chen <kane_chen@aspeedtech.com>, "open
- list:ASPEED BMCs" <qemu-arm@nongnu.org>, "open list:All patches CC here"
+To: Paolo Bonzini <pbonzini@redhat.com>, Peter Maydell
+ <peter.maydell@linaro.org>, =?iso-8859-1?Q?C=E9dric_Le_Goater?=
+ <clg@kaod.org>, Kane Chen <kane_chen@aspeedtech.com>, "open list:ARM TCG
+ CPUs" <qemu-arm@nongnu.org>, "open list:All patches CC here"
  <qemu-devel@nongnu.org>
-CC: Troy Lee <troy_lee@aspeedtech.com>
-Subject: RE: [PATCH v1 3/3] hw/usb/hcd-ehci-pci-aspeed: Add the AST2700 PCIe
- EHCI
-Thread-Topic: [PATCH v1 3/3] hw/usb/hcd-ehci-pci-aspeed: Add the AST2700 PCIe
- EHCI
-Thread-Index: AQHdfIrOjj4C5dUTOE+cFcLZvDiU87dMrpEAgAQ6qXA=
-Date: Mon, 7 Dec 2026 02:18:23 +0000
-Message-ID: <SEZPR06MB73629BCDA82FD46287D968CCFC572@SEZPR06MB7362.apcprd06.prod.outlook.com>
-References: <20261125031225.3810653-1-jamin_lin@aspeedtech.com>
- <20261125031225.3810653-4-jamin_lin@aspeedtech.com>
- <1d44c4d6-aa96-40b1-bb17-0fd66123e43d@kaod.org>
-In-Reply-To: <1d44c4d6-aa96-40b1-bb17-0fd66123e43d@kaod.org>
+CC: Jamin Lin <jamin_lin@aspeedtech.com>, Troy Lee <troy_lee@aspeedtech.com>
+Subject: [PATCH v2 1/3] hw/pci-host/aspeed_pcie: Fix lost INTx interrupts
+Thread-Topic: [PATCH v2 1/3] hw/pci-host/aspeed_pcie: Fix lost INTx interrupts
+Thread-Index: AQHdhf79QFKbuuPvFUSBlFrpiIuVyg==
+Date: Mon, 7 Dec 2026 03:56:51 +0000
+Message-ID: <20261207035648.3758449-2-jamin_lin@aspeedtech.com>
+References: <20261207035648.3758449-1-jamin_lin@aspeedtech.com>
+In-Reply-To: <20261207035648.3758449-1-jamin_lin@aspeedtech.com>
 Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
+Content-Language: en-US
 X-MS-Has-Attach: 
 X-MS-TNEF-Correlator: 
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=aspeedtech.com;
-x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|SEYPR06MB5791:EE_
+x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|KUZPR06MB8823:EE_
 x-ms-publictraffictype: Email
-client-request-id: 56a90a7c-5b29-49b5-a2c0-2299bac8095b
-request-id: b0de134d-b1c5-4f97-25aa-08df54085e86
-x-ms-office365-filtering-correlation-id: b0de134d-b1c5-4f97-25aa-08df54085e86
+client-request-id: 2815e582-8021-4e90-a659-50dc8b9f5213
+request-id: 6f6aa8b5-1d60-44c0-ec0d-08df54162026
+x-ms-office365-filtering-correlation-id: 6f6aa8b5-1d60-44c0-ec0d-08df54162026
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam: BCL:0;
- ARA:13230040|1800799024|366016|376014|23010399003|38070700021|261022075727099003|260925021311599003|260925021911599003|56012099006|10067099003|261026121527099003|261021121427099003|261026140227099003|261102123227099003|261009223027099003|261021123027099003|260925022911599003|261028144727099003|261022105027099003|22082099003|18002099003|4143699003;
-x-microsoft-antispam-message-info: cUOSP5pM6xlqYHCIZV0CLRTwxPqBN2pMD05IPGYcUxBQwv6fwpAXBm71LvmM+4XytYmZB6W6diY0BBXLeOxfCXzeRI1T92bJeAxLhJ4IL6sMHiq4SlRiRLJPPxi/pG6XbeXo1qAZAnAGxSNd2ObUtaVmOG+fAaKAEK0LXypugXkH2muz7Wz+Z5VdT8bz45WI8/0GJ3NSVF5aQzkZ5r5zv0wgfDQgMRZOTUItv+7cGflDBVFJiny5RLbEVONhoolMK8K8koOyxOrEFY3wNhv/XANPmB1kN9TePwrLxANAdu+gZKKVHkMzBu+BkmQFVK0KNYb0/6O9T0UzzwQ078f4MqzcnbjCROJfWuCULtK5Ysko6Wb4A8hL2f6ZhmVG6nVYAA+L+mDdkw1JNiq9abQRT2YnOMa/aHgUc9gAw6l0caGKISI6SCw6Z/YR43wzPKr+OCsoZzyJWksEgUkC9xlzIjmsrCGfAYbebChtfrdtTWNzNqt7awwWdL9Vd5RKYOexKNu4DKdPYegSEJgBmtFVSdyV31YyqBIMRgLK65RT6upHRfFFOhlejIeDQeZuvP8Ot4U5Ap3llI2AVgSVDtNHhHO75daxSmv2cbCa9Bjac+ioG0n3Y2fSCS5mkoeBEJhqnP1y4p+cgd3NY1I7ToDaPs6fjfU4SO6eL7BUKQFNsIGZVj1jstF1ng+yZoBO0Pi9xSvTHhlid/ypYusq6hDew43I4qrXYkWxrGi4v+WFNLU=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:zh-tw; SCL:1;
- SRV:; IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(38070700021)(261022075727099003)(260925021311599003)(260925021911599003)(56012099006)(10067099003)(261026121527099003)(261021121427099003)(261026140227099003)(261102123227099003)(261009223027099003)(261021123027099003)(260925022911599003)(261028144727099003)(261022105027099003)(22082099003)(18002099003)(4143699003);
+ ARA:13230040|23010399003|366016|1800799024|376014|22082099003|18002099003|38070700021|10067099003|56012099006|261022105027099003|261021121427099003|261021123027099003|261026140227099003|261026121527099003|261022075727099003|261028144727099003|261102123227099003|261009223327099003|261009221227099003|261009223027099003|261009221727099003|261009220027099003;
+x-microsoft-antispam-message-info: GfpygJcZ/qe0ZG4xTn/XORmjw4gXWYahPvlEvG5sOiLlLXYcsUWXJ5LtYpsNrPAbTeVR8YH0xhTQeyvgyo9wbs1lgVtjtiFQkg6Weg4RFmwAUtzvrMnM0rbUUPKOTB1s3rVrQORSqnTwoIrk+QfSrPtkm8CS4QBEbv/MM52CXSBepnCw1n9ASvMspEGlzbpxL789eTk0n+EqTViPvqzCcvCyQO4h1SSl3VHwgDzlDHc48sjFTwHZJhljuPx0NTuBE7fkwcz6taavtOx55GOKatbHa2sPa4SgEOKcnZ6Pjnk8r4oKc45K3Zpn6AJgvRV6jAN3LcY0ruyA3RABjgb0uylFBk3MSVZ+k3kUmqtrqryn7d5pSqJhXWLtqs71NktMrM5b6A/0GPpZKbjvkRSOc4cagkLASBQmoOAmu4P1St0innZXAzUBDv0llFfML+HB/pr5gPi7RCnr3q8RcSqLbIbrP1G9p7rtg26nNY90vCHy79OGNRe4sNfUKCxaH8ILGBYzkgf4MDOXj6G7UC6nrdOSN1W4Vh2lsbb66X2LDyBv0Zf+a9pHtHhBvcj0QWJTk4vYXMXEX3W89n+tIIZkAAuarP8ZRGfIcwE1E3Iuff5iQ8G/iVlgKvOk2yaaTPTrskJcaqPKZjTLWUbECqNsbKX7t7HeYmevzBMHICkZUeDUZrGZa8eyPvESexggqq8LyRnDyxLWzWPH1Nw0tGDSoWtsYtRV0EHlEDsWPLEGRbc=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(22082099003)(18002099003)(38070700021)(10067099003)(56012099006)(261022105027099003)(261021121427099003)(261021123027099003)(261026140227099003)(261026121527099003)(261022075727099003)(261028144727099003)(261102123227099003)(261009223327099003)(261009221227099003)(261009223027099003)(261009221727099003)(261009220027099003);
  DIR:OUT; SFP:1102; 
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?b0xOdGJaOVVrOEtHVE43YlBWTHFRQncycVF0aFg0VGc5WjVOdStIdXBrUUJq?=
- =?utf-8?B?M0MzNW13aFIvQXFSb1l5U1Jjb0gweUV2RlBMUi9uTyttQlk2cklaMURxQmVV?=
- =?utf-8?B?MlBWcmJlRHFZcmQ1Z1lIYUtLTzZNbUZoc1VNUWg3UE5GWVZjRzBrNEVqVjcy?=
- =?utf-8?B?UzlUZnRZbWlISDRDVDdpZitmMWh4ZHZGK3Iycm1jMVNyNjAvcWUxUVNES3VH?=
- =?utf-8?B?cmJ6ZmM1WEpSV3gyckpwTndEZkhNVlRidzQ0RVdSNXVCejZncnBFWkNTRzBK?=
- =?utf-8?B?YjZ4QUVMbXJVZDF4OVhOUkxhZytkS05DRzZJbXgwMVp4Uzc2b3RMKzBVcWZB?=
- =?utf-8?B?MWh3Qy9NR3dmWEF6WEVUV2lFUWxFLzJOSkhoSHpZdXFRWkozK1dWWDFIZTE4?=
- =?utf-8?B?OThQTm5aM1VsSUxwZlNpOFFvaUlocExVSXI3bmJMMkNsOUx2WWE2OVB5RzJq?=
- =?utf-8?B?Z20zWXAyb0hINlowOTBKVUNOb0RlNXFScTZyRFhlTHoyNUorUC9YUzBNRzNY?=
- =?utf-8?B?YUhjcUN6SnhoTzZ3eTVKMk5rWTcwSTh3djEwbTBhQU1uQjVJVlJqUFJyZitK?=
- =?utf-8?B?Nk5UTWp5NFY4aDF2UjdBdGZNclQxMVorb1pJWWtST0wzcytOUS9pL3hUOEJt?=
- =?utf-8?B?c0ZqVjd2dUtSbHhsRTlPWHlMRjdCUDlralRFdldTdlcyQzF6dWFKbzd5QkNQ?=
- =?utf-8?B?RnZBQW1ocFNZUGxLaXk1d0xrNE83bTJsV1NIalZjcnFTYXBPbSt2VVJ1WHRu?=
- =?utf-8?B?SkNwN0Zxdm1xMFJWT0xFbDMrK1hscUsrOHVaV3N1a3BiV29XWmtnemlMWnda?=
- =?utf-8?B?RnZjaFB0ajZCM3N2MHJHakVNUllOZW1BdTc4bjdvSGN4bG9ZUnh3Z2ZWa1RW?=
- =?utf-8?B?QVBCdTk4TjhqbUNvRVhrNWJOcys2cUIxVzdteDZzWER5bm5qdzZPQWdmNmZn?=
- =?utf-8?B?KzJaNmE4NEVSWjBtdTFoSFRpM1hQZGdwUWhjVGJzeXA0Q0paWW9VR2x1UW0w?=
- =?utf-8?B?NE9GSjMzOVViM2pBZXhOdnB4Q1ZEWVNWRHJFeUtoWUZ6MFc2ZFBCb1dJUnpN?=
- =?utf-8?B?MTVyMk1xRVkzcWQ4RjFPcFJ3cUJqekpHZldpUzQwN0JMTFVmU1pualh6ckNV?=
- =?utf-8?B?TGQ3bmlYZkV6Z1VsYmMwbmlBV3BJcFpmdktuUTVkTTRZQ2JqNVdDdnVld1Zu?=
- =?utf-8?B?a0xyL1lGZTRZeTc2dkdCc1pacVE0VDZjSkxtbXMrZU00aXkvNjJQaEhEYlN4?=
- =?utf-8?B?UVdYVmlHVHlEOVk3aDMvRzgzVlVBMTZTbFJrNWtlTHJXYTNSTkdZZFR2bFps?=
- =?utf-8?B?eGZNeHZiVFdaM29nd2pKRE9mUkhTOS9iYW1GczlrVXZ1dkxtc25ndU9US1Ix?=
- =?utf-8?B?U3JhV0dhakI3WVZ1dUhpeEhNbi9CbmU0ekxxVDk5QitrUnVZRStlRFNEUW03?=
- =?utf-8?B?ck8yZW1vY2hCc2p6a0JLWFkzYjlGOS9lZHlXYW5oYTYxNjBHbldJRmMxM3R6?=
- =?utf-8?B?ZUVaeC9zVHllbitZYlJKKzBjalUvakRPNjA2czU5dytaYnd5MitHa2xpRUp4?=
- =?utf-8?B?N2pSTVNFYmRkSVZjYWNtMWR3SDB3bUdDemxaTkxES1hrc0hHVGJNVGpSMnBZ?=
- =?utf-8?B?VFZaS1hkTmtPNWNaQ0RIdEE0UzRpclp0enFxYkJTNzdmcXFsS080am1Vdnla?=
- =?utf-8?B?djhLaWhRcFNua200Z1NiUUVzWGVRRFhkVi9TNGhwV05lMU1ZRHlGckdqNjVp?=
- =?utf-8?B?Y3dKSWw4bVJUN0F6U211QkM4SU5UUzU2ZlZzV1BUWlo5S0E3MVFzbDJVYXFS?=
- =?utf-8?B?RlVMNTRESk5DWS9mOEJFRk4wOG9MOTFjSm96QStTdnUyUjZEKzkvTW1KVWFS?=
- =?utf-8?B?eWozVU1nbmRiZ2FUWHFBSmlFdDQzMis2WEdhSGl5R3c0UU5yUzhpc3Jpd0tB?=
- =?utf-8?B?VTVVaVNVNVYwRVZlczQ0ajlaSGdHaVJPamNSSUR2NnA1WFdtVEI1VjBRZzBU?=
- =?utf-8?B?NUVZL3U0T1p0a0tydFgrV0o5dklhb3RwQlU2ZVRndzFIOXdNaHZsVjdWKyta?=
- =?utf-8?B?NElOMDJ6bVJLMStEUytNZi9WOVdoWVNqRGN1bzVabm4zL21FWHUxb25OemFN?=
- =?utf-8?B?WFVvYkpja2FPaHdPTU1UenoycjUzTXBINEg3N1JFKzVXYkg0bSs1RlFlWjc1?=
- =?utf-8?B?cGxlck9VT0ozRnBXcCtOVmlDeUJYZGVVUXNqYlNwamU4OUtNUkwvazRBaklx?=
- =?utf-8?B?dlU5ZnVaWjNzbkRBc05VbndJUHZkWk92WVd3ajUraDlYV3RvOEVKUjlQZVBD?=
- =?utf-8?B?NElKWXlmYXhUTEpKcXlxNXVaaEtoR04ycTh2MmRoaDlJMjZKM3E2QT09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?zT6Tlkq5SGAHWKJj5oV8kHg9Xo6R9m4EJ8fo+Co5PT1rtfyB4Tyt8uzt7r?=
+ =?iso-8859-1?Q?uW9mO90dsVXFZadVG+vNHOM/FwXD7HsAvHIaq8ywCjOl+onuNnk60b5zLj?=
+ =?iso-8859-1?Q?THvHJCTByO+0YtWUvZJxZ28/0Zyco/MPaY4pnkO8Kkx8ujtb5xCoe0V4o+?=
+ =?iso-8859-1?Q?+8pCGlZR/ckJLnpXbNIN942C3wyzulViZ05mHY5I7B6xx4bdPsqUqM3+6R?=
+ =?iso-8859-1?Q?2F4Jg3TCKCyI7+u+e574cVTMYnLxMXhl4QDL8rhEDH/8sO0ncejcEsydPp?=
+ =?iso-8859-1?Q?WY+i2sRA08D4Bi1DBDBC/V+lawSg/uDbYVT5oB+B6RmeLtqarEI+SWWtBO?=
+ =?iso-8859-1?Q?CI8EpymAzP8ETgRq3gJwbMq9Pxx3csG8NLQ9cS36QJ/w2Ufjc0kGS4jj7H?=
+ =?iso-8859-1?Q?QRz49V7pA7yBUkMel5R/ciqfQsHTeE7xNwLLt/ut77Qk0D4JhVqo380Ejk?=
+ =?iso-8859-1?Q?z3Xtl3afcj3Vg3KAPran0IzrvEYw2NQZz5ncAYskKaSC5FjysTwF+rNTsY?=
+ =?iso-8859-1?Q?pLq2DXiGQNb4uA7byFC8I62wYUFYv7vyruIbg57dnhaaZz+6Tx9b9DPy7C?=
+ =?iso-8859-1?Q?D6waOE+w7/PRr+wKm3LxvsrF0fSvkB0oqrPWtNO789JYF7hEZ8n3yz20Dl?=
+ =?iso-8859-1?Q?RsS99a1YZIPgsl+2RmuWQ0o2Kp+wIcATRnjD7dwzZbRw2x7KwiaM9lk2/a?=
+ =?iso-8859-1?Q?aQIfRlT79fHt5xf3S20EtvGhYRFwJIkcljcm74JYU8ed44/9TQR90ixGG+?=
+ =?iso-8859-1?Q?B1MZ+ZqMNTFIi1obzztN0f+aBhV6A4cYyTxnSe3f16wt0j/4MQJOPvrzEi?=
+ =?iso-8859-1?Q?+50d+GFD61YbE5CLhcPbNq5z9QgOG1T6GfSJ18OEHvr9YqARA0L6aacQG/?=
+ =?iso-8859-1?Q?8rPo0KkkUwPi+EmgpitKbW+UYPMPfL9f85GH479KqWU37zbb2rJB4sZNps?=
+ =?iso-8859-1?Q?6hLNvT4Nry6hmpxMs1bbt+tvKh5whgiVn1iz7sfe1GGUJy9/SL3daaQvVf?=
+ =?iso-8859-1?Q?/AnRRMk6igMLySX6umOCjsuL9X4DAielX8YgPFCLk6XHQU+BD8bkWNlhAG?=
+ =?iso-8859-1?Q?hpSoLNJOYkijU14ipP7Fm0aYy8byVVOC8RWwb6+EbMm/1u5o9smfNa3kIe?=
+ =?iso-8859-1?Q?/RsDkUJ5z6AfWWrT4hbId2022jxYvQyz+eFQs83Ns+y/mw7ncggNDBbAmT?=
+ =?iso-8859-1?Q?1/sLm/DW31E02uNiDUr/1E4cY97h19bte2pA0vf41lFRYZyDZJ7HWXlQIG?=
+ =?iso-8859-1?Q?TtlwiV02wL/5is0ttbr3ggsBJ3hLPrUNAgi/hqUxkZm5nLNiOxrN2kZeIj?=
+ =?iso-8859-1?Q?otjbwGhmE/PqpiROXW3H9tpPJwK327WpkjocF2rDECNtWjMsOV34RQnqIb?=
+ =?iso-8859-1?Q?t2VdlVkrzDeOTiJ+z2cgM7N0J0ecnDLCEXsDnx8It32l/cvv27N8yFAjM3?=
+ =?iso-8859-1?Q?99LiiUbvkFc5C3brQf0mrTjZ+tqExvCY1O9CsOEjtg1pe/xziS6pe/4p3n?=
+ =?iso-8859-1?Q?7Q+Ohiih185mFbmBOiWVi9N/tL4SmLCkgNoEAaad8nwv0lOLz/rZtz0zxm?=
+ =?iso-8859-1?Q?yCTYtNxFHymhUZ+RyuPnhvug7EwDkdjI55P4Z7vY9+mox24FrYQ6p2HGSi?=
+ =?iso-8859-1?Q?+thMwecSVDi77bM5yXCwmpiuyaZDNO0udZBO/6Y9GrVOPUqpm1aA26TzKP?=
+ =?iso-8859-1?Q?XmYe9MWfG60BMkmFKDamIQ9v9KSAfn3bTDj6jh2n7Hnh8vVehSjLEi8dtj?=
+ =?iso-8859-1?Q?x71Gq0gVqlS5W34ihvTumpN0z6Qnn0CfTWGLtdvMIkKvf+8GltdUpLrU1H?=
+ =?iso-8859-1?Q?vuLF5jYpUA=3D=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-OriginatorOrg: aspeedtech.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: SEZPR06MB7362.apcprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b0de134d-b1c5-4f97-25aa-08df54085e86
-X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 02:18:23.2170 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6f6aa8b5-1d60-44c0-ec0d-08df54162026
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 03:56:51.4196 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: NVSY3ZXYiENxhvkg98jm3Tq/reKAg76U8dY1lbnmiMUYhh8pw2JewwSFKXwzjKqMRU2gneYDRMgjFBjkDwKuR6etTmjo89tA9D3enYU/N2A=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR06MB5791
-Received-SPF: pass client-ip=2a01:111:f403:c406::3;
+X-MS-Exchange-CrossTenant-userprincipalname: 0Xylc0LjOugNHHRWzGZsH3vNoo1Vc70NII90ZDekZFiYTXudfCi1lzGgQNlQh3dqoTN6B9tptx6yLt3UoUHHArqabvpeNAkPfG0bo79FV04=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUZPR06MB8823
+Received-SPF: pass client-ip=2a01:111:f403:c40f::6;
  envelope-from=jamin_lin@aspeedtech.com;
- helo=OS8PR02CU002.outbound.protection.outlook.com
+ helo=SEYPR02CU001.outbound.protection.outlook.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -158,115 +147,255 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgQ8OpZHJpYw0KDQo+IFN1YmplY3Q6IFJlOiBbUEFUQ0ggdjEgMy8zXSBody91c2IvaGNkLWVo
-Y2ktcGNpLWFzcGVlZDogQWRkIHRoZSBBU1QyNzAwIFBDSWUNCj4gRUhDSQ0KPiANCj4gT24gMTEv
-MjUvMjYgMDQ6MTIsIEphbWluIExpbiB3cm90ZToNCj4gPiBUaGUgQVNUMjcwMCBQQ0llIEVIQ0kg
-KDFhMDM6MjYwMywgcmV2IDB4NzIsIHN1YnN5c3RlbSAxYTAzOjI2MDMpIGhhcw0KPiA+IGFuIE1T
-SSBjYXBhYmlsaXR5IGF0IDB4NTAgYW5kIHVzZXMgSU5UQS4gSXQgc3VwcG9ydHMgNjQtYml0DQo+
-ID4gYWRkcmVzc2luZy4NCj4gPg0KPiA+IEFkZCBpdCBhcyBhIG5ldyB0eXBlLCAiYXNwZWVkLXVz
-Yi1laGNpIiwgYmFzZWQgb24gdGhlIEVIQ0kgUENJIGRldmljZS4NCj4gPiBUaGUgbmV3IHR5cGUg
-c2V0cyB0aGUgSURzIGFuZCB0aGUgaW50ZXJydXB0IHBpbiwgYWRkcyB0aGUgTVNJDQo+ID4gY2Fw
-YWJpbGl0eSwgYW5kIHR1cm5zIG9uIGNhcHMtNjRiaXQtYWRkciBieSBkZWZhdWx0Lg0KPiA+DQo+
-ID4gVGhlIGd1ZXN0IGRlY2lkZXMgd2hldGhlciB0byB1c2UgTVNJLiBJZiBNU0kgaXMgb24sIHRo
-ZSBkZXZpY2Ugc2VuZHMNCj4gPiBhbiBNU0kgZWFjaCB0aW1lIHRoZSBFSENJIHJhaXNlcyBhbiBp
-bnRlcnJ1cHQuIElmIE1TSSBpcyBvZmYsIHRoZQ0KPiA+IGRldmljZSB1c2VzIElOVEEuIElmIHRo
-ZSBib2FyZCBoYXMgbm8gTVNJIHN1cHBvcnQsIHRoZSBkZXZpY2UgdXNlcw0KPiA+IElOVEEgb25s
-eS4NCj4gPg0KPiA+IFNpZ25lZC1vZmYtYnk6IEphbWluIExpbiA8amFtaW5fbGluQGFzcGVlZHRl
-Y2guY29tPg0KPiA+IC0tLQ0KPiA+ICAgaHcvdXNiL2hjZC1laGNpLXBjaS1hc3BlZWQuYyB8IDEx
-OA0KPiArKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKw0KPiA+ICAgaHcvdXNiL21l
-c29uLmJ1aWxkICAgICAgICAgICB8ICAgMyArLQ0KPiA+ICAgMiBmaWxlcyBjaGFuZ2VkLCAxMjAg
-aW5zZXJ0aW9ucygrKSwgMSBkZWxldGlvbigtKQ0KPiA+ICAgY3JlYXRlIG1vZGUgMTAwNjQ0IGh3
-L3VzYi9oY2QtZWhjaS1wY2ktYXNwZWVkLmMNCj4gPg0KPiA+IGRpZmYgLS1naXQgYS9ody91c2Iv
-aGNkLWVoY2ktcGNpLWFzcGVlZC5jDQo+ID4gYi9ody91c2IvaGNkLWVoY2ktcGNpLWFzcGVlZC5j
-IG5ldyBmaWxlIG1vZGUgMTAwNjQ0IGluZGV4DQo+ID4gMDAwMDAwMDAwMC4uZTE4ZmMwNDdiNQ0K
-PiA+IC0tLSAvZGV2L251bGwNCj4gPiArKysgYi9ody91c2IvaGNkLWVoY2ktcGNpLWFzcGVlZC5j
-DQo+ID4gQEAgLTAsMCArMSwxMTggQEANCj4gPiArLyoNCj4gPiArICogQVNQRUVEIFBDSWUgRUhD
-SQ0KPiA+ICsgKg0KPiA+ICsgKiBDb3B5cmlnaHQgKGMpIDIwMjYgQVNQRUVEIFRlY2hub2xvZ3kg
-SW5jLg0KPiA+ICsgKg0KPiA+ICsgKiBTUERYLUxpY2Vuc2UtSWRlbnRpZmllcjogR1BMLTIuMC1v
-ci1sYXRlciAgKi8NCj4gPiArDQo+ID4gKyNpbmNsdWRlICJxZW11L29zZGVwLmgiDQo+ID4gKyNp
-bmNsdWRlICJxYXBpL2Vycm9yLmgiDQo+ID4gKyNpbmNsdWRlICJody9jb3JlL2lycS5oIg0KPiA+
-ICsjaW5jbHVkZSAiaHcvY29yZS9xZGV2LXByb3BlcnRpZXMuaCINCj4gPiArI2luY2x1ZGUgImh3
-L3BjaS9tc2kuaCINCj4gPiArI2luY2x1ZGUgImh3L3VzYi9oY2QtZWhjaS5oIg0KPiA+ICsNCj4g
-PiArI2RlZmluZSBUWVBFX0FTUEVFRF9FSENJX1BDSSAiYXNwZWVkLXVzYi1laGNpIg0KPiA+ICtP
-QkpFQ1RfREVDTEFSRV9UWVBFKEFzcGVlZEVIQ0lQQ0lTdGF0ZSwgQXNwZWVkRUhDSVBDSUNsYXNz
-LA0KPiA+ICtBU1BFRURfRUhDSV9QQ0kpDQo+ID4gKw0KPiA+ICtzdHJ1Y3QgQXNwZWVkRUhDSVBD
-SVN0YXRlIHsNCj4gPiArICAgIEVIQ0lQQ0lTdGF0ZSBwYXJlbnRfb2JqOw0KPiA+ICt9Ow0KPiA+
-ICsNCj4gPiArc3RydWN0IEFzcGVlZEVIQ0lQQ0lDbGFzcyB7DQo+ID4gKyAgICBQQ0lEZXZpY2VD
-bGFzcyBwYXJlbnRfY2xhc3M7DQo+ID4gKw0KPiA+ICsgICAgdm9pZCAoKnBhcmVudF9yZWFsaXpl
-KShQQ0lEZXZpY2UgKmRldiwgRXJyb3IgKiplcnJwKTsNCj4gPiArICAgIFBDSVVucmVnaXN0ZXJG
-dW5jICpwYXJlbnRfZXhpdDsNCj4gPiArfTsNCj4gPiArDQo+ID4gKyNkZWZpbmUgQVNQRUVEX0VI
-Q0lfUENJX01TSV9DQVAgMHg1MA0KPiA+ICsNCj4gPiArLyogVGhlIEVIQ0kgY29yZSBjYWxscyB0
-aGlzIGZ1bmN0aW9uIHdoZW4gaXRzIGludGVycnVwdCBjaGFuZ2VzLiAqLw0KPiA+ICtzdGF0aWMg
-dm9pZCBhc3BlZWRfZWhjaV9wY2lfc2V0X2lycSh2b2lkICpvcGFxdWUsIGludCBuLCBpbnQgbGV2
-ZWwpIHsNCj4gPiArICAgIFBDSURldmljZSAqZGV2ID0gb3BhcXVlOw0KPiA+ICsNCj4gPiArICAg
-IC8qIE1TSSAqLw0KPiA+ICsgICAgaWYgKG1zaV9lbmFibGVkKGRldikpIHsNCj4gPiArICAgICAg
-ICBpZiAobGV2ZWwpIHsNCj4gPiArICAgICAgICAgICAgbXNpX25vdGlmeShkZXYsIDApOw0KPiA+
-ICsgICAgICAgIH0NCj4gPiArICAgICAgICByZXR1cm47DQo+ID4gKyAgICB9DQo+ID4gKw0KPiA+
-ICsgICAgLyogSU5UeCAqLw0KPiA+ICsgICAgcGNpX3NldF9pcnEoZGV2LCBsZXZlbCk7DQo+ID4g
-K30NCj4gPiArDQo+ID4gK3N0YXRpYyB2b2lkIGFzcGVlZF9laGNpX3BjaV9pbml0KE9iamVjdCAq
-b2JqKSB7DQo+ID4gKyAgICBxZGV2X3Byb3Bfc2V0X2JpdChERVZJQ0Uob2JqKSwgImNhcHMtNjRi
-aXQtYWRkciIsIHRydWUpOyB9DQo+ID4gKw0KPiA+ICtzdGF0aWMgdm9pZCBhc3BlZWRfZWhjaV9w
-Y2lfcmVhbGl6ZShQQ0lEZXZpY2UgKmRldiwgRXJyb3IgKiplcnJwKSB7DQo+ID4gKyAgICBBc3Bl
-ZWRFSENJUENJQ2xhc3MgKmFjID0gQVNQRUVEX0VIQ0lfUENJX0dFVF9DTEFTUyhkZXYpOw0KPiA+
-ICsgICAgQXNwZWVkRUhDSVBDSVN0YXRlICpzID0gQVNQRUVEX0VIQ0lfUENJKGRldik7DQo+ID4g
-KyAgICBFSENJU3RhdGUgKmVoY2kgPSAmcy0+cGFyZW50X29iai5laGNpOw0KPiA+ICsgICAgRXJy
-b3IgKmVyciA9IE5VTEw7DQo+ID4gKyAgICBpbnQgcmV0Ow0KPiA+ICsNCj4gPiArICAgIGFjLT5w
-YXJlbnRfcmVhbGl6ZShkZXYsICZlcnIpOw0KPiA+ICsgICAgaWYgKGVycikgew0KPiA+ICsgICAg
-ICAgIGVycm9yX3Byb3BhZ2F0ZShlcnJwLCBlcnIpOw0KPiA+ICsgICAgICAgIHJldHVybjsNCj4g
-PiArICAgIH0NCj4gPiArDQo+ID4gKyAgICAvKg0KPiA+ICsgICAgICogSU5UeCB1c2VzIElOVEEu
-IFNlbmQgdGhlIEVIQ0kgaW50ZXJydXB0IHRvDQo+ID4gKyAgICAgKiBhc3BlZWRfZWhjaV9wY2lf
-c2V0X2lycSgpLCB3aGljaCBwaWNrcyBNU0kgb3IgSU5UeC4NCj4gPiArICAgICAqLw0KPiA+ICsg
-ICAgcGNpX3NldF9ieXRlKCZkZXYtPmNvbmZpZ1tQQ0lfSU5URVJSVVBUX1BJTl0sIDEpOw0KPiA+
-ICsgICAgcWVtdV9mcmVlX2lycShlaGNpLT5pcnEpOw0KPiA+ICsgICAgZWhjaS0+aXJxID0gcWVt
-dV9hbGxvY2F0ZV9pcnEoYXNwZWVkX2VoY2lfcGNpX3NldF9pcnEsIGRldiwgMCk7DQo+ID4gKw0K
-PiA+ICsgICAgLyogSWYgdGhlIGJvYXJkIGhhcyBubyBNU0ksIHVzZSBJTlR4IG9ubHkuICovDQo+
-ID4gKyAgICByZXQgPSBtc2lfaW5pdChkZXYsIEFTUEVFRF9FSENJX1BDSV9NU0lfQ0FQLCAxLCB0
-cnVlLCBmYWxzZSwgTlVMTCk7DQo+ID4gKyAgICBhc3NlcnQoIXJldCB8fCByZXQgPT0gLUVOT1RT
-VVApOw0KPiANCj4gT0suIFRoaXMgbG9va3MgbGlrZSB0aGUgY3VycmVudCBpZGlvbS4NCj4gDQo+
-ID4gK30NCj4gPiArDQo+ID4gK3N0YXRpYyB2b2lkIGFzcGVlZF9laGNpX3BjaV9leGl0KFBDSURl
-dmljZSAqZGV2KSB7DQo+ID4gKyAgICBBc3BlZWRFSENJUENJQ2xhc3MgKmFjID0gQVNQRUVEX0VI
-Q0lfUENJX0dFVF9DTEFTUyhkZXYpOw0KPiA+ICsNCj4gPiArICAgIG1zaV91bmluaXQoZGV2KTsN
-Cj4gPiArICAgIGFjLT5wYXJlbnRfZXhpdChkZXYpOw0KPiA+ICt9DQo+ID4gKw0KPiA+ICtzdGF0
-aWMgdm9pZCBhc3BlZWRfZWhjaV9wY2lfY2xhc3NfaW5pdChPYmplY3RDbGFzcyAqa2xhc3MsIGNv
-bnN0IHZvaWQNCj4gPiArKmRhdGEpIHsNCj4gPiArICAgIEFzcGVlZEVIQ0lQQ0lDbGFzcyAqYWMg
-PSBBU1BFRURfRUhDSV9QQ0lfQ0xBU1Moa2xhc3MpOw0KPiA+ICsgICAgUENJRGV2aWNlQ2xhc3Mg
-KmsgPSBQQ0lfREVWSUNFX0NMQVNTKGtsYXNzKTsNCj4gPiArICAgIERldmljZUNsYXNzICpkYyA9
-IERFVklDRV9DTEFTUyhrbGFzcyk7DQo+ID4gKw0KPiA+ICsgICAgYWMtPnBhcmVudF9yZWFsaXpl
-ID0gay0+cmVhbGl6ZTsNCj4gPiArICAgIGFjLT5wYXJlbnRfZXhpdCA9IGstPmV4aXQ7DQo+ID4g
-KyAgICBrLT5yZWFsaXplID0gYXNwZWVkX2VoY2lfcGNpX3JlYWxpemU7DQo+ID4gKyAgICBrLT5l
-eGl0ID0gYXNwZWVkX2VoY2lfcGNpX2V4aXQ7DQo+ID4gKyAgICBrLT52ZW5kb3JfaWQgPSBQQ0lf
-VkVORE9SX0lEX0FTUEVFRDsNCj4gPiArICAgIGstPmRldmljZV9pZCA9IDB4MjYwMzsNCj4gPiAr
-ICAgIGstPnJldmlzaW9uID0gMHg3MjsNCj4gPiArICAgIGstPnN1YnN5c3RlbV92ZW5kb3JfaWQg
-PSBQQ0lfVkVORE9SX0lEX0FTUEVFRDsNCj4gPiArICAgIGstPnN1YnN5c3RlbV9pZCA9IDB4MjYw
-MzsNCj4gPiArICAgIHNldF9iaXQoREVWSUNFX0NBVEVHT1JZX1VTQiwgZGMtPmNhdGVnb3JpZXMp
-OyB9DQo+ID4gKw0KPiA+ICtzdGF0aWMgY29uc3QgVHlwZUluZm8gYXNwZWVkX2VoY2lfcGNpX3R5
-cGVzW10gPSB7DQo+ID4gKyAgICB7DQo+ID4gKyAgICAgICAgLm5hbWUgICAgICAgICAgPSBUWVBF
-X0FTUEVFRF9FSENJX1BDSSwNCj4gPiArICAgICAgICAucGFyZW50ICAgICAgICA9IFRZUEVfUENJ
-X0VIQ0ksDQo+ID4gKyAgICAgICAgLmluc3RhbmNlX3NpemUgPSBzaXplb2YoQXNwZWVkRUhDSVBD
-SVN0YXRlKSwNCj4gPiArICAgICAgICAuaW5zdGFuY2VfaW5pdCA9IGFzcGVlZF9laGNpX3BjaV9p
-bml0LA0KPiA+ICsgICAgICAgIC5jbGFzc19zaXplICAgID0gc2l6ZW9mKEFzcGVlZEVIQ0lQQ0lD
-bGFzcyksDQo+ID4gKyAgICAgICAgLmNsYXNzX2luaXQgICAgPSBhc3BlZWRfZWhjaV9wY2lfY2xh
-c3NfaW5pdCwNCj4gPiArICAgIH0sDQo+ID4gK307DQo+ID4gKw0KPiA+ICtERUZJTkVfVFlQRVMo
-YXNwZWVkX2VoY2lfcGNpX3R5cGVzKQ0KPiA+IGRpZmYgLS1naXQgYS9ody91c2IvbWVzb24uYnVp
-bGQgYi9ody91c2IvbWVzb24uYnVpbGQgaW5kZXgNCj4gPiAyNDBjNTM0NGI3Li45ZTA5MzEwZDFh
-IDEwMDY0NA0KPiA+IC0tLSBhL2h3L3VzYi9tZXNvbi5idWlsZA0KPiA+ICsrKyBiL2h3L3VzYi9t
-ZXNvbi5idWlsZA0KPiA+IEBAIC0xOCw3ICsxOCw4IEBAIHN5c3RlbV9zcy5hZGQod2hlbjogJ0NP
-TkZJR19VU0JfT0hDSScsIGlmX3RydWU6DQo+IGZpbGVzKCdoY2Qtb2hjaS5jJykpDQo+ID4gICBz
-eXN0ZW1fc3MuYWRkKHdoZW46ICdDT05GSUdfVVNCX09IQ0lfUENJJywgaWZfdHJ1ZToNCj4gZmls
-ZXMoJ2hjZC1vaGNpLXBjaS5jJykpDQo+ID4gICBzeXN0ZW1fc3MuYWRkKHdoZW46ICdDT05GSUdf
-VVNCX09IQ0lfU1lTQlVTJywgaWZfdHJ1ZToNCj4gZmlsZXMoJ2hjZC1vaGNpLXN5c2J1cy5jJykp
-DQo+ID4gICBzeXN0ZW1fc3MuYWRkKHdoZW46ICdDT05GSUdfVVNCX0VIQ0knLCBpZl90cnVlOiBm
-aWxlcygnaGNkLWVoY2kuYycpKQ0KPiA+IC1zeXN0ZW1fc3MuYWRkKHdoZW46ICdDT05GSUdfVVNC
-X0VIQ0lfUENJJywgaWZfdHJ1ZToNCj4gPiBmaWxlcygnaGNkLWVoY2ktcGNpLmMnKSkNCj4gPiAr
-c3lzdGVtX3NzLmFkZCh3aGVuOiAnQ09ORklHX1VTQl9FSENJX1BDSScsIGlmX3RydWU6DQo+IGZp
-bGVzKCdoY2QtZWhjaS1wY2kuYycsDQo+ID4gKw0KPiA+ICsnaGNkLWVoY2ktcGNpLWFzcGVlZC5j
-JykpDQo+IA0KPiANCj4gSSB0aGluayBpbnN0ZWFkIHdlIHNob3VsZCBpbnRyb2R1Y2UgYSBuZXcg
-VVNCX0VIQ0lfUENJX0FTUEVFRCBjb25maWcNCj4gc2VsZWN0ZWQgYnkgQVNQRUVEX1NPQy4NCj4g
-DQpUaGFua3MgZm9yIHRoZSByZXZpZXcgYW5kIHN1Z2dlc3Rpb25zLg0KV2lsbCBkby4NCg0KSmFt
-aW4NCj4gVGhhbmtzLA0KPiANCj4gQy4NCj4gDQo+IA0KPiANCj4gPiAgIHN5c3RlbV9zcy5hZGQo
-d2hlbjogJ0NPTkZJR19VU0JfRUhDSV9TWVNCVVMnLCBpZl90cnVlOg0KPiBmaWxlcygnaGNkLWVo
-Y2ktc3lzYnVzLmMnKSkNCj4gPiAgIHN5c3RlbV9zcy5hZGQod2hlbjogJ0NPTkZJR19VU0JfWEhD
-SScsIGlmX3RydWU6IGZpbGVzKCdoY2QteGhjaS5jJykpDQo+ID4gICBzeXN0ZW1fc3MuYWRkKHdo
-ZW46ICdDT05GSUdfVVNCX1hIQ0lfUENJJywgaWZfdHJ1ZToNCj4gPiBmaWxlcygnaGNkLXhoY2kt
-cGNpLmMnKSkNCg0K
+The RC has one interrupt line for both INTx and MSI. It should be high=0A=
+when an enabled INTx is pending (INT_STS & INT_EN, bits 3:0) or an=0A=
+enabled MSI is pending (MSI_STS & MSI_EN).=0A=
+=0A=
+The model only updates the line when a device raises or lowers its=0A=
+INTx. A write to INT_EN does not update it. The guest firmware masks an=0A=
+INTx while the handler runs, so an INTx that comes in during the=0A=
+handler is lost.=0A=
+=0A=
+For example, with INTD (bit 3, 0x8):=0A=
+=0A=
+  1. The device raises INTD.=0A=
+  2. The guest firmware masks INTD.=0A=
+  3. The device lowers INTD.=0A=
+  4. The device raises INTD again.=0A=
+  5. The guest firmware unmasks INTD.=0A=
+=0A=
+  step  INT_EN  INT_STS  line=0A=
+  1     0x8     0x8      1=0A=
+  2     0x0     0x8      1=0A=
+  3     0x0     0x0      0=0A=
+  4     0x0     0x8      0=0A=
+  5     0x8     0x8      0    (should be 1)=0A=
+=0A=
+The guest never sees the interrupt from step 4.=0A=
+=0A=
+INTx and MSI also overwrite each other on the line. If an MSI is=0A=
+pending (MSI_STS0 =3D 0x1) and a device lowers INTD, the line drops to 0.=
+=0A=
+If INTD is pending (INT_STS =3D 0x8) and the guest clears the last MSI,=0A=
+the line drops to 0 as well.=0A=
+=0A=
+Compute the line in one place, aspeed_pcie_rc_update_irq(), and call it=0A=
+on INTx changes, MSI changes, and INT_EN, MSI_EN and MSI_STS writes.=0A=
+=0A=
+Fixes: f002aa35f320 ("hw/pci-host/aspeed: Add AST2600 PCIe config space and=
+ host bridge")=0A=
+Signed-off-by: Jamin Lin <jamin_lin@aspeedtech.com>=0A=
+---=0A=
+ include/hw/pci-host/aspeed_pcie.h |  3 ++=0A=
+ hw/pci-host/aspeed_pcie.c         | 63 ++++++++++++++++++++++---------=0A=
+ hw/pci-host/trace-events          |  6 +--=0A=
+ 3 files changed, 51 insertions(+), 21 deletions(-)=0A=
+=0A=
+diff --git a/include/hw/pci-host/aspeed_pcie.h b/include/hw/pci-host/aspeed=
+_pcie.h=0A=
+index 143b356591..bb9f83b8fb 100644=0A=
+--- a/include/hw/pci-host/aspeed_pcie.h=0A=
++++ b/include/hw/pci-host/aspeed_pcie.h=0A=
+@@ -35,6 +35,9 @@ typedef struct AspeedPCIECfgTxDesc {=0A=
+ typedef struct AspeedPCIERcRegs {=0A=
+     uint32_t int_en_reg;=0A=
+     uint32_t int_sts_reg;=0A=
++    uint32_t intx_mask;=0A=
++    uint32_t msi_en0_reg;=0A=
++    uint32_t msi_en1_reg;=0A=
+     uint32_t msi_sts0_reg;=0A=
+     uint32_t msi_sts1_reg;=0A=
+ } AspeedPCIERcRegs;=0A=
+diff --git a/hw/pci-host/aspeed_pcie.c b/hw/pci-host/aspeed_pcie.c=0A=
+index ceb010f213..6a499a148f 100644=0A=
+--- a/hw/pci-host/aspeed_pcie.c=0A=
++++ b/hw/pci-host/aspeed_pcie.c=0A=
+@@ -89,12 +89,31 @@ static void aspeed_pcie_root_port_class_init(ObjectClas=
+s *klass,=0A=
+ =0A=
+ #define ASPEED_PCIE_CFG_RC_MAX_MSI 64=0A=
+ =0A=
++/*=0A=
++ * INTx and MSI share one RC interrupt line. Compute it from both, so one=
+=0A=
++ * does not lower the line while the other is still pending.=0A=
++ */=0A=
++static void aspeed_pcie_rc_update_irq(AspeedPCIECfgState *cfg)=0A=
++{=0A=
++    uint32_t intx =3D cfg->regs[cfg->rc_regs->int_sts_reg] &=0A=
++                    cfg->regs[cfg->rc_regs->int_en_reg] &=0A=
++                    cfg->rc_regs->intx_mask;=0A=
++    uint32_t msi0 =3D cfg->regs[cfg->rc_regs->msi_sts0_reg] &=0A=
++                    cfg->regs[cfg->rc_regs->msi_en0_reg];=0A=
++    uint32_t msi1 =3D cfg->regs[cfg->rc_regs->msi_sts1_reg] &=0A=
++                    cfg->regs[cfg->rc_regs->msi_en1_reg];=0A=
++    bool level;=0A=
++=0A=
++    level =3D intx || msi0 || msi1;=0A=
++    trace_aspeed_pcie_rc_update_irq(cfg->id, intx, msi0, msi1, level);=0A=
++    qemu_set_irq(cfg->rc.irq, level);=0A=
++}=0A=
++=0A=
+ static void aspeed_pcie_rc_set_irq(void *opaque, int irq, int level)=0A=
+ {=0A=
+     AspeedPCIERcState *rc =3D (AspeedPCIERcState *) opaque;=0A=
+     AspeedPCIECfgState *cfg =3D=0A=
+         container_of(rc, AspeedPCIECfgState, rc);=0A=
+-    bool intx;=0A=
+ =0A=
+     assert(irq < PCI_NUM_PINS);=0A=
+ =0A=
+@@ -104,10 +123,8 @@ static void aspeed_pcie_rc_set_irq(void *opaque, int i=
+rq, int level)=0A=
+         cfg->regs[cfg->rc_regs->int_sts_reg] &=3D ~BIT(irq);=0A=
+     }=0A=
+ =0A=
+-    intx =3D !!(cfg->regs[cfg->rc_regs->int_sts_reg] &=0A=
+-              cfg->regs[cfg->rc_regs->int_en_reg]);=0A=
+-    trace_aspeed_pcie_rc_intx_set_irq(cfg->id, irq, intx);=0A=
+-    qemu_set_irq(rc->irq, intx);=0A=
++    trace_aspeed_pcie_rc_intx_set_irq(cfg->id, irq, level);=0A=
++    aspeed_pcie_rc_update_irq(cfg);=0A=
+ }=0A=
+ =0A=
+ static int aspeed_pcie_rc_map_irq(PCIDevice *pci_dev, int irq_num)=0A=
+@@ -129,7 +146,7 @@ static void aspeed_pcie_rc_msi_notify(AspeedPCIERcState=
+ *rc, uint64_t data)=0A=
+     cfg->regs[reg] |=3D BIT(data % 32);=0A=
+ =0A=
+     trace_aspeed_pcie_rc_msi_set_irq(cfg->id, data, 1);=0A=
+-    qemu_set_irq(rc->irq, 1);=0A=
++    aspeed_pcie_rc_update_irq(cfg);=0A=
+ }=0A=
+ =0A=
+ static void aspeed_pcie_rc_msi_write(void *opaque, hwaddr addr, uint64_t d=
+ata,=0A=
+@@ -379,6 +396,9 @@ static const AspeedPCIERegMap aspeed_regmap =3D {=0A=
+     .rc =3D {=0A=
+         .int_en_reg     =3D R_H2X_RC_H_INT_EN,=0A=
+         .int_sts_reg    =3D R_H2X_RC_H_INT_STS,=0A=
++        .intx_mask      =3D H2X_RC_INT_INTX_MASK,=0A=
++        .msi_en0_reg    =3D R_H2X_RC_H_MSI_EN0,=0A=
++        .msi_en1_reg    =3D R_H2X_RC_H_MSI_EN1,=0A=
+         .msi_sts0_reg   =3D R_H2X_RC_H_MSI_STS0,=0A=
+         .msi_sts1_reg   =3D R_H2X_RC_H_MSI_STS1,=0A=
+     },=0A=
+@@ -388,6 +408,9 @@ static const AspeedPCIERegMap aspeed_2700_regmap =3D {=
+=0A=
+     .rc =3D {=0A=
+         .int_en_reg     =3D R_H2X_INT_EN,=0A=
+         .int_sts_reg    =3D R_H2X_INT_STS,=0A=
++        .intx_mask      =3D R_H2X_INT_STS_INTX_MASK,=0A=
++        .msi_en0_reg    =3D R_H2X_MSI_EN0,=0A=
++        .msi_en1_reg    =3D R_H2X_MSI_EN1,=0A=
+         .msi_sts0_reg   =3D R_H2X_MSI_STS0,=0A=
+         .msi_sts1_reg   =3D R_H2X_MSI_STS1,=0A=
+     },=0A=
+@@ -541,6 +564,12 @@ static void aspeed_pcie_cfg_write(void *opaque, hwaddr=
+ addr, uint64_t data,=0A=
+             s->regs[R_H2X_TX_STS] |=3D R_H2X_TX_STS_IDLE_MASK;=0A=
+         }=0A=
+         break;=0A=
++    case R_H2X_RC_H_INT_EN:=0A=
++    case R_H2X_RC_H_MSI_EN0:=0A=
++    case R_H2X_RC_H_MSI_EN1:=0A=
++        s->regs[reg] =3D data;=0A=
++        aspeed_pcie_rc_update_irq(s);=0A=
++        break;=0A=
+     /* preserve INTx status */=0A=
+     case R_H2X_RC_H_INT_STS:=0A=
+         if (data & H2X_RC_INT_INTDONE_MASK) {=0A=
+@@ -557,7 +586,7 @@ static void aspeed_pcie_cfg_write(void *opaque, hwaddr =
+addr, uint64_t data,=0A=
+     case R_H2X_RC_H_MSI_STS0:=0A=
+     case R_H2X_RC_H_MSI_STS1:=0A=
+         if (data =3D=3D 0) {=0A=
+-            return ;=0A=
++            return;=0A=
+         }=0A=
+ =0A=
+         s->regs[reg] &=3D ~data;=0A=
+@@ -565,11 +594,7 @@ static void aspeed_pcie_cfg_write(void *opaque, hwaddr=
+ addr, uint64_t data,=0A=
+             return;=0A=
+         }=0A=
+ =0A=
+-        if (!s->regs[R_H2X_RC_H_MSI_STS0] &&=0A=
+-            !s->regs[R_H2X_RC_H_MSI_STS1]) {=0A=
+-            trace_aspeed_pcie_rc_msi_clear_irq(s->id, 0);=0A=
+-            qemu_set_irq(s->rc.irq, 0);=0A=
+-        }=0A=
++        aspeed_pcie_rc_update_irq(s);=0A=
+         break;=0A=
+     default:=0A=
+         s->regs[reg] =3D data;=0A=
+@@ -718,6 +743,12 @@ static void aspeed_2700_pcie_cfg_write(void *opaque, h=
+waddr addr,=0A=
+         }=0A=
+         break;=0A=
+ =0A=
++    case R_H2X_INT_EN:=0A=
++    case R_H2X_MSI_EN0:=0A=
++    case R_H2X_MSI_EN1:=0A=
++        s->regs[reg] =3D data;=0A=
++        aspeed_pcie_rc_update_irq(s);=0A=
++        break;=0A=
+     case R_H2X_INT_STS:=0A=
+         s->regs[reg] &=3D ~data | R_H2X_INT_STS_INTX_MASK;=0A=
+         break;=0A=
+@@ -730,7 +761,7 @@ static void aspeed_2700_pcie_cfg_write(void *opaque, hw=
+addr addr,=0A=
+     case R_H2X_MSI_STS0:=0A=
+     case R_H2X_MSI_STS1:=0A=
+         if (data =3D=3D 0) {=0A=
+-            return ;=0A=
++            return;=0A=
+         }=0A=
+ =0A=
+         s->regs[reg] &=3D ~data;=0A=
+@@ -738,11 +769,7 @@ static void aspeed_2700_pcie_cfg_write(void *opaque, h=
+waddr addr,=0A=
+             return;=0A=
+         }=0A=
+ =0A=
+-        if (!s->regs[R_H2X_MSI_STS0] &&=0A=
+-            !s->regs[R_H2X_MSI_STS1]) {=0A=
+-            trace_aspeed_pcie_rc_msi_clear_irq(s->id, 0);=0A=
+-            qemu_set_irq(s->rc.irq, 0);=0A=
+-        }=0A=
++        aspeed_pcie_rc_update_irq(s);=0A=
+         break;=0A=
+     default:=0A=
+         s->regs[reg] =3D data;=0A=
+diff --git a/hw/pci-host/trace-events b/hw/pci-host/trace-events=0A=
+index a6fd88c2c4..9017f8118e 100644=0A=
+--- a/hw/pci-host/trace-events=0A=
++++ b/hw/pci-host/trace-events=0A=
+@@ -1,10 +1,10 @@=0A=
+ # See docs/devel/tracing.rst for syntax documentation.=0A=
+ =0A=
+ # aspeed_pcie.c=0A=
+-aspeed_pcie_rc_intx_set_irq(uint32_t id, int num, int level) "%d: num %d s=
+et IRQ leve %d"=0A=
++aspeed_pcie_rc_update_irq(uint32_t id, uint32_t intx, uint32_t msi0, uint3=
+2_t msi1, int level) "%d: INTx 0x%x MSI0 0x%x MSI1 0x%x level %d"=0A=
++aspeed_pcie_rc_intx_set_irq(uint32_t id, int num, int level) "%d: INTx %d =
+level %d"=0A=
+ aspeed_pcie_rc_msi_notify(uint32_t id, uint64_t addr, uint64_t data) "%d: =
+0x%" PRIx64 " data 0x%" PRIx64=0A=
+-aspeed_pcie_rc_msi_set_irq(uint32_t id, uint64_t unm, int level) "%d: num =
+0x%" PRIx64 " set IRQ level %d"=0A=
+-aspeed_pcie_rc_msi_clear_irq(uint32_t id, int level) "%d: clear IRQ level =
+%d"=0A=
++aspeed_pcie_rc_msi_set_irq(uint32_t id, uint64_t num, int level) "%d: num =
+0x%" PRIx64 " set IRQ level %d"=0A=
+ aspeed_pcie_cfg_read(uint32_t id, uint64_t addr, uint32_t value) "%d: addr=
+ 0x%" PRIx64 " value 0x%" PRIx32=0A=
+ aspeed_pcie_cfg_write(uint32_t id, uint64_t addr, uint32_t value) "%d: add=
+r 0x%" PRIx64 " value 0x%" PRIx32=0A=
+ aspeed_pcie_cfg_rw(uint32_t id, const char *dir, uint8_t bus, uint8_t devf=
+n, uint64_t addr, uint64_t data) "%d: %s bus:0x%x devfn:0x%x addr 0x%" PRIx=
+64 " data 0x%" PRIx64=0A=
+-- =0A=
+2.53.0=0A=
 

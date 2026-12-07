@@ -1,68 +1,107 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF4F606A31D
-	for <qemu-arm@archiver.kernel.org>; Mon,  7 Dec 2026 12:38:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BF9D606A33B
+	for <qemu-arm@archiver.kernel.org>; Mon,  7 Dec 2026 15:25:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=08TDO9j5
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ilqhj6dw
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xaXyx-0000dw-Ge; Mon, 07 Dec 2026 07:38:15 -0500
+	id 1xaaa4-000424-TW; Mon, 07 Dec 2026 10:24:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xaXyu-0000de-Vq; Mon, 07 Dec 2026 07:38:13 -0500
-Received: from canpmsgout01.his.huawei.com ([113.46.200.216])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xaXyr-00055Z-Vb; Mon, 07 Dec 2026 07:38:12 -0500
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
- c=relaxed/relaxed; q=dns/txt; h=From;
- bh=PzyV4pkR4xmJzNkBh243v3HD41g+R5c+BI0nlhFrC/U=;
- b=08TDO9j5x1BrIamw7Mq5YfAGGFv4sk98XNs32z6htB2uyPQdpLdZZe4EmqQOhWi6c/LVYmDmX
- bPpxz80JsYZwl6hw8ilpZHwo1nxw5UwfYXFt+SXsM6oOHki8Gbdy/Z9hxVL7UOZ7tsUFZemxTkX
- SddScZXlUJDzr0dDIjroucM=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
- by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jjhRz6s54z1T4Gd;
- Mon,  7 Dec 2026 20:36:47 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 194AC4057F;
- Mon,  7 Dec 2026 20:37:55 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 7 Dec
- 2026 20:37:54 +0800
-Message-ID: <25c1fb9f-56c6-4621-839f-a443d5002cfc@huawei.com>
-Date: Mon, 7 Dec 2026 20:37:53 +0800
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xaaZy-00040G-OC
+ for qemu-arm@nongnu.org; Mon, 07 Dec 2026 10:24:40 -0500
+Received: from mail-yw1-x112b.google.com ([2607:f8b0:4864:20::112b])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xaaZw-0007Od-Qy
+ for qemu-arm@nongnu.org; Mon, 07 Dec 2026 10:24:38 -0500
+Received: by mail-yw1-x112b.google.com with SMTP id
+ 00721157ae682-8b6fc6923f7so22522657b3.3
+ for <qemu-arm@nongnu.org>; Mon, 07 Dec 2026 07:24:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796657074; cv=none;
+ d=google.com; s=arc-20260327;
+ b=s4ADoQJLW1ERVVY1Ic9rnU0u15V9bnkPnsi/FJs5Y3FcDjuzZHH4S5qMvZSv2hDMW4
+ HfA9xIDFHuJmzBnn9RSXwaP4cBdQ51hTgmmKGGBCKQA7WcBPxMLQi2uPPEW3jKS9NItq
+ SdVYwD39SdUhalhfW2IugibqYAnhe2pmG42X0mDB1DpJmALnOSLXLVpApvIUK4fjNfj5
+ w0g8ovdzgY64TCqh74Cxo7vdkaAS5Cvsz4VSQYfTdO3Z0gmMlddtA93nhwWvCoQra22W
+ 13jup5tT3Rp3CGLSQetpNfRlnuFkUdbxSFZZt3e9wXkS4QHz0WjUlXgX1Pq8SsCfhQVt
+ TCig==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=I7tZTg69oxUk5kUY9a7AALJGhqmzqkA+zfOPGd9dY7s=;
+ fh=5POdC1xadjcy0A/3P0HDXRP8MzRt8BmA3jEbsGETMgk=;
+ b=TRrsZshf4XlDmrzgIEv962TqgX++72vyZGpTF+j42v/J+tXGhxe8PtTRvF5mwdlEBv
+ M7O7AtQgM0vYJwUS/GGd5+KeZ+RQXgH56kPjI31YUKNB35XP1q4PiA2ukVjdzLJwZ6XX
+ +VnvE5lT7YTg2+eosFkGcLow3CuIlyOQT2dfmAyWggNxC3chF8fwbB3stheiwGEFMD8w
+ V2dEVa+UAlfJLCrsRg3h+2A8s/7DfV7DcYYzoRUnoyvA2h0XFSGcHh5PzWl08SUWEOsU
+ u3Rzm96uvR0sI/DRvM+BtZl9VFlY2+UuIsq1RgcTUTbnPaZWAyJIjtQAbeB3UbKd+6JJ
+ JIuw==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796657074; x=1797261874; darn=nongnu.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=I7tZTg69oxUk5kUY9a7AALJGhqmzqkA+zfOPGd9dY7s=;
+ b=ilqhj6dwF+nAQwWEyLvHdRnzIHb2isBCw9lab1ZCqqsmp3UNbFUXmJqRPCrDfq6Fr2
+ rs/u/UP1fuUFtdh/3tRU97ewC7Wq1C15cdL7lPOsuBwxI2ogyfy0RWKOpk+BgoN7z7B0
+ QCTjN7cxKV3sctfDEae1AImBFxXdAJxZDLk31TmEJ75QVs7UNFrju7cLo255ZTm4aV7a
+ dgNoNPojMjo46l56bvpokF+uNvZwywuv31XYta4LR9xwakD+UeNy7cfh5RbcRvGAdiwI
+ osqS5DeWbcwo50xLeXrBZqs7rtTvLsACkZxTzuQujOHi2Hys20VDSljx8olqbllI2k1e
+ Onsw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796657074; x=1797261874;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=I7tZTg69oxUk5kUY9a7AALJGhqmzqkA+zfOPGd9dY7s=;
+ b=AGXp5Vr7jpOEaYBVaKtQ/jciiZnHtCZGQVptJm/TrdQtLBrDASsERo6W5zMfiElE6V
+ loQ2KdKCYplQMxVi0CjBciOdeJZEfkLhGSV++o54QfejbCAGpDeuD1H5emr6zOJh8JQP
+ C9MSOHECWjBUe8nsVC9Y6hZXaaUbJX3AF0DZ2XJcvxdrQu7CfEYfELCW3391oAKvG1R0
+ D93RyN9XqkK0KtJ8nc6ObCe4IIKvtWNdvigyWTtqO/zrOEq2vkj3VnYDJQ/8aHekKKL6
+ kZDPsuxfqmzulrTNuUpsq5qFkEekEOYi+d6jdBlhwJgvkP6QEATaHl0Nr2SQyGre8sHu
+ Kj7w==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEOMBMyK6jw0rxLQb/PCldzGSbEJhA8tclEtpOKoG3am3fwNOAJtV0LIBERPnaeO9Qgkt/qkrHbvQ==@nongnu.org
+X-Gm-Message-State: AB4q+uHKQDiMO5YONlnML9f3Ww5mwGsTy9LlTZC0x5m1Rt0dAotlDOpG
+ DjgZWEUXRPDO3197OiioOG5AMAbDNMjJnIeXzd3ldGUwobGjTcn2HJorkrjyN3fyt5QdbqxXCGW
+ 8mC2FM2Ja/37FTib6mBsiJEQF4mq/U5CL257LTs3SCg==
+X-Gm-Gg: AZFdTZcDJq+7+nAQ+5GiVvVSi+2zrC/W+DXbMD5BeyF6mozJQDkZocabqM0Kzez8F84
+ lIJGNyO4uzlCbXHvqFcmpuhloZ8gkQVODsNd4NISgHqZaKoy0PYvvoPb2/tmUkkpzIm9vqJhHRI
+ uSqGGfERCvSebS4KvV8qPUQWaI3S3lebY/lNixADUEPbULp/2qMml0ZuP8UFYv5vg2/gjofFbHU
+ F1GU6TtdRo9WC8U66qPxnuOezdz45mzq2vBee5DmLkdLZldUkbL3GJ9kIq206g+J9X2e97bHffS
+ +x9s/5bm3s8ZDz/VveZ2h8ZFkhpa1nPzG35ZcPBWX259eJsZSa+alSAz2pthaRC33/iZeTBFFkS
+ E1TVA56NZSPVCHpAlIVb7aVPeTO8lN/ib9n9wtuEAr6bk0xh0dtrRGmcJKa/7bGI2NhbA6MoDoy
+ hFAkMOxdyVzgfV+CjHzhxh
+X-Received: by 2002:a05:690c:3681:b0:8b4:d6ad:55fa with SMTP id
+ 00721157ae682-8b660659003mr52497337b3.14.1796657074250; Mon, 07 Dec 2026
+ 07:24:34 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 35/37] hw/arm/virt: Default to implicit node 0 for MPAM
- without -numa
-To: Jonathan Cameron <jic23@kernel.org>, Jinjie Ruan <2118537295@qq.com>
-CC: <anisinha@redhat.com>, <armbru@redhat.com>, <eblake@redhat.com>,
- <imammedo@redhat.com>, <michael.roth@amd.com>, <mst@redhat.com>,
- <pbonzini@redhat.com>, <peter.maydell@linaro.org>, <qemu-devel@nongnu.org>,
- <qemu-arm@nongnu.org>
-References: <20261016101058.1900808-1-2118537295@qq.com>
- <tencent_EA6765326D6BC209B1EEF6434A6E46E93805@qq.com>
- <20261103033240.39b521e1@jic23-hlaptop>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <20261103033240.39b521e1@jic23-hlaptop>
+References: <20261203181029.239590-1-richard.henderson@linaro.org>
+In-Reply-To: <20261203181029.239590-1-richard.henderson@linaro.org>
+From: Peter Maydell <peter.maydell@linaro.org>
+Date: Mon, 7 Dec 2026 15:24:22 +0000
+X-Gm-Features: Aa3M54rk4YUsd-NLpcaYx0yU_gGPrngaK9Hhq-ZUGt-EMWnXkjmHXZ-M83pUXbQ
+Message-ID: <CAFEAcA8+br1DG1-EzKi8-ML60iEA-ZrtH2k6_aw9f5juK67Gug@mail.gmail.com>
+Subject: Re: [PATCH] target/arm: Clear elements of vertical element load first
+To: Richard Henderson <richard.henderson@linaro.org>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org, qemu-stable@nongnu.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.216;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout01.his.huawei.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Received-SPF: pass client-ip=2607:f8b0:4864:20::112b;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x112b.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -74,88 +113,29 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Thu, 3 Dec 2026 at 18:10, Richard Henderson
+<richard.henderson@linaro.org> wrote:
+>
+> Mirror what we do for horizontal loads and clear the lot first,
+> filling the active elements afterward.  Fixes the clearing of
+> the tail inactive elements.
+>
+> Cc: qemu-stable@nongnu.org
+> Fixes: 7390e0e9ab8 ("target/arm: Implement SME LD1, ST1")
+> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5053
+> Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
+> ---
 
 
-在 2026/11/3 11:32, Jonathan Cameron 写道:
-> On Fri, 16 Oct 2026 18:10:55 +0800
-> Jinjie Ruan <2118537295@qq.com> wrote:
-> 
->> From: Jinjie Ruan <ruanjinjie@huawei.com>
->>
->> Instead of failing with 'MPAM support requires NUMA nodes to be
->> specified', -M virt,mpam=on with no -numa now treats all RAM as one
->> implicit node 0 and creates a single memory MSC for it (node 0, one
->> RIS, same partitioning configuration as a per-node instance).  The
->> ACPI MPAM locator keeps proximity domain 0, which the mainline
->> arm_mpam driver resolves to node 0 via its pxm_to_node()
->> NUMA_NO_NODE fallback; no SRAT is fabricated and the guest stays
->> non-NUMA-aware.  Cache MSC creation is unaffected, and explicit
->> -numa / mpam-min-msc paths are unchanged.
-> 
-> I'd push this back to where that check was introduced in the earlier
-> patch.
-> 
->>
->> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
->> ---
->>  hw/arm/virt.c | 30 +++++++++++++++++++++++++-----
->>  1 file changed, 25 insertions(+), 5 deletions(-)
->>
->> diff --git a/hw/arm/virt.c b/hw/arm/virt.c
->> index 4ef7aed..ee4308e 100644
->> --- a/hw/arm/virt.c
->> +++ b/hw/arm/virt.c
->> @@ -2244,11 +2244,31 @@ static void create_mpam_msc(VirtMachineState *vms, Error **errp)
->>      hwaddr base = vms->memmap[VIRT_MPAM_MSC].base;
->>  
->>      if (ms->numa_state->num_nodes == 0) {
->> -        error_setg(errp,
->> -                   "MPAM support requires NUMA nodes to be specified");
->> -        return;
->> -    }
->> -    if (!vms->mpam_min_msc) {
->> +        /*
->> +         * No -numa: treat all RAM as one implicit node 0 -- a single
->> +         * memory MSC with one RIS.  The ACPI locator keeps proximity
->> +         * domain 0, which the arm_mpam driver resolves to node 0 via its
->> +         * pxm_to_node() NUMA_NO_NODE fallback; no SRAT is fabricated and
->> +         * the guest stays non-NUMA-aware.
->> +         */
-> I lost track, but doesn't this just correspond to 1 node 1 ris?  Why can't
-> we use either of the existing paths below having tweaked the number of nodes?
 
-Agree, we can reuse the following code.
+Applied to target-arm.next for 12.0, thanks.
 
-> 
->> +        int err_spi, oflow_spi;
->> +
->> +        dev = qdev_new(TYPE_MPAM_MSC_MEM);
->> +        object_property_set_uint(OBJECT(dev), "node", 0, &error_fatal);
->> +        object_property_set_uint(OBJECT(dev), "num-ris", 1, &error_fatal);
->> +        object_property_set_uint(OBJECT(dev), "num-partid",
->> +                                 MPAM_VIRT_NUM_PARTID, &error_fatal);
->> +        object_property_set_uint(OBJECT(dev), "num-int-partid",
->> +                                 MPAM_VIRT_NUM_INTPARTID, &error_fatal);
->> +        mpam_msc_assign_irqs(dev, &err_spi, &oflow_spi, &next_spi);
->> +        sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_fatal);
->> +        sysbus_mmio_map(SYS_BUS_DEVICE(dev), 0, base);
->> +        sysbus_connect_irq(SYS_BUS_DEVICE(dev), 0,
->> +                           qdev_get_gpio_in(vms->gic, err_spi));
->> +        sysbus_connect_irq(SYS_BUS_DEVICE(dev), 1,
->> +                           qdev_get_gpio_in(vms->gic, oflow_spi));
->> +        base += MPAM_SIZE;
->> +    } else if (!vms->mpam_min_msc) {
->>          for (i = 0; i < ms->numa_state->num_nodes; i++) {
->>              /* at most 16 mem MSCs (4-bit selector space, SPI budget) */
->>              if (ms->numa_state->nodes[i].node_mem > 0 && count < 16) {
-> 
-
+-- PMM
 

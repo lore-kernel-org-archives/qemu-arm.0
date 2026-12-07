@@ -1,92 +1,92 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C056606A31D
-	for <qemu-arm@archiver.kernel.org>; Mon,  7 Dec 2026 15:48:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60ED7606A31D
+	for <qemu-arm@archiver.kernel.org>; Mon,  7 Dec 2026 15:49:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KRFGVVUD
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Su5Whppe
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xaavJ-0000ny-Md; Mon, 07 Dec 2026 10:46:41 -0500
+	id 1xaav6-0000iW-BL; Mon, 07 Dec 2026 10:46:28 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xaauz-0000gY-AR
+ id 1xaauz-0000gT-5S
  for qemu-arm@nongnu.org; Mon, 07 Dec 2026 10:46:21 -0500
-Received: from mail-ej1-x629.google.com ([2a00:1450:4864:20::629])
+Received: from mail-ej1-x634.google.com ([2a00:1450:4864:20::634])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xaauw-0000Xb-Tk
+ id 1xaauw-0000Tb-4k
  for qemu-arm@nongnu.org; Mon, 07 Dec 2026 10:46:20 -0500
-Received: by mail-ej1-x629.google.com with SMTP id
- a640c23a62f3a-c516a574bffso551491166b.3
- for <qemu-arm@nongnu.org>; Mon, 07 Dec 2026 07:46:18 -0800 (PST)
+Received: by mail-ej1-x634.google.com with SMTP id
+ a640c23a62f3a-c505b2e1cb9so489810266b.2
+ for <qemu-arm@nongnu.org>; Mon, 07 Dec 2026 07:46:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796658377; x=1797263177; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796658376; x=1797263176; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=SMY+S4rGSOGyXY8j+lsLJTMgN/dW0XYZ/LwrBEsRi/g=;
- b=KRFGVVUDyVSyAlMRbG25p7ijZlBCuS4RSGG4Esmjl59p2mIo16+sX3KJZiS2tG6UN9
- KlNLZYVOLmgm1IfxuW6RSSNbPzzC9pXydmEk00BB60W2LqA8R5IZ2XH93AcEU6+OgzNG
- jn6xNXeAJCwMPPSCytPrQba8GTcdj5vQPONkuyfTwjqu2A0fn+Wy3gYaXkauFRuMji8D
- 0EcY4+ddyJbIt3h6ly9EhenpRbLsPhsVkIudSl+0jAmnu2RicEObEsQa8YAAB1tWFkAA
- d0fMsDFIvYhxIGYUOzSh2h5L9LbcRCXkNxFxHUK1d3y5Zcs5smgLrl2O0xXVCCFGbuGb
- rCuA==
+ bh=m66mqBWO07eUE8+UMpvOMNBqALv8sefAg5JNX2qbqSI=;
+ b=Su5WhppeNBPKV5879sdyz87mNX4lUsywRSnrvotgP7i2nhdv3wE/S4x5eb1/OYkNIv
+ 6EAe8aU7CbEXJgVnFu/iiaEaGVIo1wvuuKEF1158EQHk14WCXQAWdlkobymakeD98nlL
+ HAt5ZNVo53J/tQnwnXsWOx+BwV+IBDvmTbUdlwmauOWZ/r1lInCi3mAJa6DPFfAurVYm
+ VNl0ZTmvVMyNP9gQx4Y6lfuCHeKyhqHJQaUSzwgvYqIisb4krjZb1WV/bhYsDy6Cm/eS
+ qvRuJEmpi3tcsqEKM6Y4mC/S9dxpv3vP0g6r9Sp+xtErx1lyDKPmBGXRFi4jOUugSclH
+ 1zyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796658377; x=1797263177;
+ d=1e100.net; s=20260707; t=1796658376; x=1797263176;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=SMY+S4rGSOGyXY8j+lsLJTMgN/dW0XYZ/LwrBEsRi/g=;
- b=2CgossMxPXf+IrwG5PZRYFYxlCK4H3Ki79tpyMg0aaXVTPGuxx9f+kUV08ynuAHQIs
- YSbhPF3bVB4Qh5byl3CFjikT8Yy/LoWqWFrHTp2KgJNGp3spgdSKmABwQsEyTGsL3447
- E/6aLHxTKXNz/VvzP01QirLuMVvj2mihu3TVJEmxGK1Ps2uIWyVoaK4b/tTEMRS/3vLI
- 6ibpmQlwijrVJ7Jutb6es2tbR7waB03fBX5schEs4ZXy3Vb/ftOBk8dWE8PicdyM8rqW
- lmGzszJlt67pYwNVwkDVITwGyaknnlSkSNgFZ+7En3ebK1WSX4v761yKJL+wgLYfxUCX
- E06g==
+ bh=m66mqBWO07eUE8+UMpvOMNBqALv8sefAg5JNX2qbqSI=;
+ b=yDummQQVCGw/3v3/hvoAxXuuUItQD9q1PJO7tV+gqeEHkNbsbyrdjUpR+tRQM8eULA
+ o0hxM9OuV7mK45jaX4lPGxV/ICvKpS+NgdDNlyEMs2DAF6WZJO8yActTrwBomJL8PmSD
+ mYX6+fQOVyubz8jjJMTT3oqLOm6K/rSD0rB8CXWhpBKkRYQTndn+Pm4qvpQonHMDG3Ye
+ Hfp2eU+j7fG/955K9cKxpRaAMN+JHGR7SDyI0ocvxVo0e1g73+nkAptrT5pSb7g6Bg5G
+ 2rv44FI4/P+lAgIMojnKQ4hVVp2HnUKwBEnec50bJZzLNu+gAWU6pcc99skVkzibhaBz
+ n/Ig==
 X-Forwarded-Encrypted: i=1;
- AL+hErHmxw6Z/FbKofdia4k6R0+uOCb5kuIvr9q8XHO1WAWHE2ZCxz2xXo8/6ag7OatvZqd/BvkxFB/UWQ==@nongnu.org
-X-Gm-Message-State: APuU4Z/mswlbxCYkT4VnCX14OHVAyOpSGpUPnzu2mufop/1o1SeKUEnG
- L6gQflSdcw1rxV5BHoPTTBmnwORGgBkK+cdq1buXRYZ66AG2c8MnDT/TedIuFgbWeNmrQBJLrhP
- KZCdFOKg=
-X-Gm-Gg: AZFdTZcvdjOV2zJe6XsZlVW//ztHoutv0ScYLfVbUlIyeM0lfPOfb7cc0Klh/Eo6Rki
- s/ehJ0hNdViPrG0vS9DxT+4MxrwkgBWttQpgW0FwTLdhVoMnSLSksPM7w91BuamC6Uqw0t52Vpn
- g+uPLqiqVVYeP8Q4B5ZyxPUgCeLn1T5nCMWyIuUQFNQJEUdRhd9bkV2Osr7IDBTC/o1tA2dqsCK
- R4WVo01hx/S58Seay48VJ+Tu4IrEdVIHUQguk+8iLrfaSP/4XRCclKdGAMn3q5B+rHGNaNE1nLP
- u0ka5iKES/at09Sm4Oj1jLW923oWOJTYqjTKkAxABjstghtu/8+wiLxlR+tu00kM5hAbTfAqYuQ
- j9OoIWWhS/22ev+SgeDjqeIieJCpJg1QfnZQ+9pjlGFg++aAP+JfKPeI8a3rhzYKhCI30vh0PNb
- 1V/FsFBNaCYob3FBC5HUKSylnUQf8rhRvX5fg9mu0UXmhPNQBDx93ZMmAPLx2mCAPkBh5igMNc2
- D6ThquNr/+QL3dsbW5VyBZX4YCDLrT4R/+lCAIO+O1fytDXeaRIUyb/ATRw+5pVqgKtTDbLNTvV
- qa/ilVB4SgbfDgMGx+skavT+nkmtlgbnVySx+DTSJ5DonKucuoeJuvlYy2UiFxoUkT9NhN+62Pw
- MrbVs2JmjFHyj5rPXWIf2f2sgbIzQyq3nU0y3BIAscVkX
-X-Received: by 2002:a17:907:8e08:b0:c55:5db6:a65d with SMTP id
- a640c23a62f3a-c555db6a796mr246950866b.41.1796658377019; 
- Mon, 07 Dec 2026 07:46:17 -0800 (PST)
+ AL+hErHqhwHLKiyTZOxHg64q9S2uL2W2cRh1RlZCXLMylwYhw34ZQG7DWM8a62Kxpu4Q9ybya1N7BSN/mw==@nongnu.org
+X-Gm-Message-State: APuU4Z82eBQI74itdjzqD4dTi8w0iHgWGXatoyI0tc4wZRnyNTdur0He
+ 4viQ/LGVqkHdopj7Wctn/KaktmVZitG4wfsp7Moh63WHhosumc116qJkl3yvHyN/QPSl3ZG8zvg
+ /kCswT64=
+X-Gm-Gg: AZFdTZd2UALU/UiRH3Psakjs31xzvmZJtZ7rWc9LCEyvZIa6BWeW/FTSx7JQr1QWIKg
+ oS/+c55C7CUCCvtCxS/1ctNSdYm4ozUKBjqawYEB62/abbfJzvPgGIblzGeOotZyxq63lV20QtY
+ 16tb5ZMMVl+xsYcG8d/8THueSrssZEhfGjt30gJDRgnxGFqotFu1Ziz1fscFt7sLxXwi5Zz63wS
+ 4PGfrbgIBMnmaqY9YKg/nNt+b+kjVnmkyTnILqcWbpsWZcYW5pfQcjTLgvhDRDfOdrvIPCPULe1
+ ndcuUbM6zwrxCPGriZ1+O3QEK6VVuNrtZOslEhKW91mXgxU1z9aBzO6SncLblyfr6Y5vZFbWJgj
+ 8CjL2Y26hrwa3fGFkTYCcBnx6hqRWhToTNI4l5ZMK0w7TDqAgl3kXukA9chu1FEomZVBBvZUuUl
+ k/zz6msYAWmUQHm0vqWgQLsmPcAw3lshG8ejCCfxsA+eiroWLpVtvvWMCpzbW9TU5V2m/f4myy7
+ xym12Vh/ocyRBhkp2R5KHfnyo5gGiDl5zjQp8IzDB/V42U1H5jINFGNZ1xC7OOnJb2xkxL3m2ad
+ xicEYEzTRLuK1trfz3EqkXumPzp5hT6w4KX7kKw7fx5M4quq9ZGzSLESh+f740JkZ66lCZ4iTe5
+ lmelvpm5KaWUGDTtD10wnqIJtPDIHxPG1Fli6u+K04jjR
+X-Received: by 2002:a17:907:1a8a:b0:c55:5c9d:ffa5 with SMTP id
+ a640c23a62f3a-c555c9e00fdmr277428666b.23.1796658376148; 
+ Mon, 07 Dec 2026 07:46:16 -0800 (PST)
 Received: from localhost.localdomain ([46.189.47.18])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c5573342b0dsm2352066b.47.2026.12.07.07.46.16
+ a640c23a62f3a-c5573342b0dsm2352066b.47.2026.12.07.07.46.15
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Mon, 07 Dec 2026 07:46:16 -0800 (PST)
+ Mon, 07 Dec 2026 07:46:15 -0800 (PST)
 From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
  Zhao Liu <zhao1.liu@intel.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  Mohamed Mediouni <mohamed.mediouni@linaro.org>
-Subject: [PATCH v3 08/10] target/arm: translate-a64: set BTYPE for an always
- taken B.cond
-Date: Mon,  7 Dec 2026 16:46:05 +0100
-Message-ID: <20261207154607.18329-9-mohamed.mediouni@linaro.org>
+Subject: [PATCH v3 07/10] target/arm: translate-a64: set BTYPE on conditional
+ branches
+Date: Mon,  7 Dec 2026 16:46:04 +0100
+Message-ID: <20261207154607.18329-8-mohamed.mediouni@linaro.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261207154607.18329-1-mohamed.mediouni@linaro.org>
 References: <20261207154607.18329-1-mohamed.mediouni@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::629;
- envelope-from=mohamed.mediouni@linaro.org; helo=mail-ej1-x629.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::634;
+ envelope-from=mohamed.mediouni@linaro.org; helo=mail-ej1-x634.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -108,26 +108,208 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Not sure if this design is the right way of doing it though.
+
 Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 ---
- target/arm/tcg/translate-a64.c | 1 +
- 1 file changed, 1 insertion(+)
+ target/arm/tcg/helper-a64-defs.h |  1 +
+ target/arm/tcg/helper-a64.c      | 16 ++++++++
+ target/arm/tcg/translate-a64.c   | 69 +++++++++++++++++++++++++++++---
+ 3 files changed, 81 insertions(+), 5 deletions(-)
 
+diff --git a/target/arm/tcg/helper-a64-defs.h b/target/arm/tcg/helper-a64-defs.h
+index c3e793927f..cadc508ea3 100644
+--- a/target/arm/tcg/helper-a64-defs.h
++++ b/target/arm/tcg/helper-a64-defs.h
+@@ -133,6 +133,7 @@ DEF_HELPER_FLAGS_3(guarded_page_check, TCG_CALL_NO_WG, void, env, i32, i32)
+ DEF_HELPER_FLAGS_2(guarded_page_br, TCG_CALL_NO_RWG, void, env, vaddr)
+ DEF_HELPER_FLAGS_3(guarded_page_b, TCG_CALL_NO_RWG, void, env, vaddr, i32)
+ DEF_HELPER_FLAGS_3(guarded_page_bl, TCG_CALL_NO_RWG, void, env, vaddr, i32)
++DEF_HELPER_FLAGS_3(guarded_page_cond, TCG_CALL_NO_RWG, void, env, vaddr, i32)
+ 
+ DEF_HELPER_FLAGS_5(gvec_fdiv_h, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, fpst, i32)
+ DEF_HELPER_FLAGS_5(gvec_fdiv_s, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, fpst, i32)
+diff --git a/target/arm/tcg/helper-a64.c b/target/arm/tcg/helper-a64.c
+index 2d60f6efee..862db1015c 100644
+--- a/target/arm/tcg/helper-a64.c
++++ b/target/arm/tcg/helper-a64.c
+@@ -1827,3 +1827,19 @@ void HELPER(guarded_page_bl)(CPUARMState *env, vaddr pc, uint32_t small_disp)
+         env->btype = 6;
+     }
+ }
++
++void HELPER(guarded_page_cond)(CPUARMState *env, vaddr pc, uint32_t small_disp)
++{
++    bool is_gp = is_guarded_page(env, pc, GETPC());
++
++    if (is_gp) {
++        if (small_disp) {
++            /* Small displacement */
++            env->btype = 0;
++        } else {
++            env->btype = 5;
++        }
++    } else {
++        env->btype = 7;
++    }
++}
 diff --git a/target/arm/tcg/translate-a64.c b/target/arm/tcg/translate-a64.c
-index bed377a6c5..624b12c786 100644
+index 9fdc9d4dc5..bed377a6c5 100644
 --- a/target/arm/tcg/translate-a64.c
 +++ b/target/arm/tcg/translate-a64.c
-@@ -1942,6 +1942,7 @@ static bool trans_B_cond(DisasContext *s, arg_B_cond *a)
-         return gen_cbranch(s, &c, a->imm);
+@@ -23,6 +23,7 @@
+ #include "helper-sme.h"
+ #include "helper-sve.h"
+ #include "helper-fp8.h"
++#include "tcg/tcg-op-common.h"
+ #include "translate.h"
+ #include "translate-a64.h"
+ #include "tcg/tcg-op.h"
+@@ -592,6 +593,55 @@ static bool gen_direct_branch(DisasContext *s, int64_t diff)
+     return gen_indirect_branch(s);
+ }
+ 
++static void set_btype_for_cond_taken(DisasContext *s, int64_t diff)
++{
++    if (dc_isar_feature(aa64_btie, s)) {
++        uint32_t small_disp = false;
++        if (diff >= -32768 && diff < 32768) {
++            small_disp = true;
++        }
++        TCGv_i64 pc = tcg_temp_new_i64();
++        gen_pc_plus_diff(s, pc, 0);
++        gen_helper_guarded_page_cond(tcg_env, pc,
++            tcg_constant_i32(small_disp));
++        s->btype_set = true;
++        s->tbflags_invalid = true;
++    } else {
++        /* no BTIE: btype = 0 */
++    }
++}
++
++static void set_btype_for_cond_rt(DisasContext *s,
++    const DisasCompare64 *c, int64_t diff)
++{
++    TCGv_i64 btype_var = tcg_temp_new_i64();
++    TCGv_i32 btype_var32 = tcg_temp_new_i32();
++
++    if (dc_isar_feature(aa64_btie, s)) {
++        uint32_t small_disp = false;
++        if (diff >= -32768 && diff < 32768) {
++            small_disp = true;
++        }
++        TCGv_i64 pc = tcg_temp_new_i64();
++        gen_pc_plus_diff(s, pc, 0);
++        gen_helper_guarded_page_cond(tcg_env, pc,
++            tcg_constant_i32(small_disp));
++        s->btype_set = true;
++        s->tbflags_invalid = true;
++    } else {
++        /* no BTIE: btype = 0 */
++        return;
++    }
++
++    tcg_gen_ld_i32(btype_var32, tcg_env, offsetof(CPUARMState, btype));
++    tcg_gen_ext_i32_i64(btype_var, btype_var32);
++    tcg_gen_movcond_i64(c->cond, btype_var, c->v1, c->v2,
++        btype_var, tcg_constant_i64(0));
++    tcg_gen_trunc_tl_i32(btype_var32, btype_var);
++    tcg_gen_st_i32(btype_var32, tcg_env,
++                   offsetof(CPUARMState, btype));
++}
++
+ static bool gen_cbranch(DisasContext *s, const DisasCompare64 *c,
+                         int64_t taken_diff)
+ {
+@@ -599,6 +649,11 @@ static bool gen_cbranch(DisasContext *s, const DisasCompare64 *c,
+     bool may_goto_t = use_goto_tb(s, s->pc_curr + taken_diff);
+     bool may_goto_f = use_goto_tb(s, s->pc_curr + not_taken_diff);
+ 
++    /* in the BTIE case, BTYPE varies on whether the branch is taken */
++    if (dc_isar_feature(aa64_btie, s)) {
++        s->tbflags_invalid = true;
++    }
++
+     /*
+      * If there is a choice, place a real goto_tb path first.
+      * If neither path can use goto_tb, convert to an indirect branch.
+@@ -607,6 +662,7 @@ static bool gen_cbranch(DisasContext *s, const DisasCompare64 *c,
+         DisasLabel l = gen_disas_label(s);
+ 
+         tcg_gen_brcond_i64(c->cond, c->v1, c->v2, l.label);
++        reset_btype(s);
+         gen_goto_tb_int(s, 0, not_taken_diff);
+ 
+         set_disas_label(s, l);
+@@ -616,18 +672,25 @@ static bool gen_cbranch(DisasContext *s, const DisasCompare64 *c,
+             return true;
+         }
+         gen_a64_update_pc(s, taken_diff);
++        set_btype_for_cond_taken(s, taken_diff);
+     } else if (may_goto_t) {
+         DisasLabel l = gen_disas_label(s);
+ 
+         tcg_gen_brcond_i64(tcg_invert_cond(c->cond), c->v1, c->v2, l.label);
++        set_btype_for_cond_taken(s, taken_diff);
+         gen_goto_tb_int(s, 1, taken_diff);
+ 
+         set_disas_label(s, l);
+         gen_a64_update_pc(s, not_taken_diff);
++        reset_btype(s);
+     } else {
+         TCGv_i64 pc_t = tcg_temp_new_i64();
+         TCGv_i64 pc_f = tcg_temp_new_i64();
+ 
++        if (dc_isar_feature(aa64_btie, s)) {
++            set_btype_for_cond_rt(s, c, taken_diff);
++        }
++
+         gen_pc_plus_diff(s, pc_t, taken_diff);
+         gen_pc_plus_diff(s, pc_f, not_taken_diff);
+         tcg_gen_movcond_i64(c->cond, cpu_pc, c->v1, c->v2, pc_t, pc_f);
+@@ -1850,7 +1913,6 @@ static bool trans_CBZ(DisasContext *s, arg_cbz *a)
+         .v2 = tcg_constant_i64(0),
+     };
+ 
+-    reset_btype(s);
+     return gen_cbranch(s, &c, a->imm);
+ }
+ 
+@@ -1862,7 +1924,6 @@ static bool trans_TBZ(DisasContext *s, arg_tbz *a)
+         .v2 = tcg_constant_i64(1ULL << a->bitpos),
+     };
+ 
+-    reset_btype(s);
+     return gen_cbranch(s, &c, a->imm);
+ }
+ 
+@@ -1872,7 +1933,7 @@ static bool trans_B_cond(DisasContext *s, arg_B_cond *a)
+     if (a->c && !dc_isar_feature(aa64_hbc, s)) {
+         return false;
      }
-     /* 0xe and 0xf are both "always" conditions */
-+    set_btype_for_cond_taken(s, a->imm);
-     return gen_direct_branch(s, a->imm);
+-    reset_btype(s);
++
+     if (a->cond < 0x0e) {
+         /* genuinely conditional branches */
+         DisasCompare64 c;
+@@ -1915,7 +1976,6 @@ static bool trans_CB_cond(DisasContext *s, arg_CB_cond *a)
+         c.v1 = tm;
+     }
+ 
+-    reset_btype(s);
+     return gen_cbranch(s, &c, a->imm);
+ }
+ 
+@@ -1951,7 +2011,6 @@ static bool trans_CB_cond_imm(DisasContext *s, arg_CB_cond_imm *a)
+     }
+     c.v2 = tcg_constant_i64(a->imm6);
+ 
+-    reset_btype(s);
+     return gen_cbranch(s, &c, a->imm9);
  }
  
 -- 

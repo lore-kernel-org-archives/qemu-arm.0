@@ -1,133 +1,124 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2283606A31D
-	for <qemu-arm@archiver.kernel.org>; Mon,  7 Dec 2026 03:58:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F035606A31D
+	for <qemu-arm@archiver.kernel.org>; Mon,  7 Dec 2026 05:52:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=I2WnOZZV
+	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm1 header.b=Zt08gqCL;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=p6TMZuBs
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xaPqZ-0006KS-5m; Sun, 06 Dec 2026 22:57:03 -0500
+	id 1xaRdu-0003U6-4L; Mon, 07 Dec 2026 00:52:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jamin_lin@aspeedtech.com>)
- id 1xaPqW-0006Jm-Ur; Sun, 06 Dec 2026 22:57:00 -0500
-Received: from mail-japaneastazlp170120005.outbound.protection.outlook.com
- ([2a01:111:f403:c405::5] helo=TYPPR03CU001.outbound.protection.outlook.com)
+ (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
+ id 1xaRdr-0003TK-Cd
+ for qemu-arm@nongnu.org; Mon, 07 Dec 2026 00:52:03 -0500
+Received: from fout-a2-smtp.messagingengine.com ([103.168.172.145])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jamin_lin@aspeedtech.com>)
- id 1xaPqU-0005zK-SZ; Sun, 06 Dec 2026 22:57:00 -0500
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KdzfqbCDvFAAonAB0Fi84sFm4PWfVRC1Z99BlGSpoWbTVF6MbUr3vLMBrz7E8IdHz+t/jlW5t2pllRiE0EmoHsotVx4zLIap25Qyxc5hlrX/ZF4dEiGaQztHwFUkIXHYXJecg5iLyYjpGAAghxqs+vHLUkBU6L73f1cFwk/224CQKP3KljvTfUnYMuA7UcCbh986CWNBR1A06zEla15rfQB9vezlO23MrxumrbGaPDEnKKyQTH4hkhYwJIrZwpbgtjGHe3pQFxdBjIM+bsyvjmxdI2Njka25vhLV3xcSWYailOpwQMQgZoH2cSpLMc3hEbSzy3aQ6TDTz2nhAkaqEw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3twbCDql2tRILhRMG8QEilSyD9fikB1k4XTmh4eR4ZU=;
- b=buxAS/SEkpWqZEyw32IUJiqiuqkH1c4zUlDuRlV/1w+UlK1ww+biw0DNM0bqFrJ+LANGFx3ByW+27nXZhcUizff3/r67AHRtoFYjaHFyDCZbpOIG6D+Ig/zK+4qsLoTd2x/lzBTLJz+gicnkUoyK3o5NI+Bz/C9RfUl2eroPL+Cdwf8k98Fc3gBXRLn8AtggSWdrj5gItWDs//ftXg3ZPFLhm05vjpDBVO+sD1RaxGSrMMetYx7DsJVjExuORFIXq4APai+9+GewpBkWTEVy/DDwnOaF8632QcgDTUy5d3own2xmeS0s1sgYOTiY5aFSWTM5WcZD3PUB7QlyoBD9vQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
- header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3twbCDql2tRILhRMG8QEilSyD9fikB1k4XTmh4eR4ZU=;
- b=I2WnOZZVNJCKIXxr3hr+VWK1LLf2f5k99dMNxBYmBuw39T+sK1N/wPWrIJb6sIIWKmUdn5/9x0wHwv7mCDgrWjYq2of6Ey0YH1k1z4yXp2fO4Qe7cqguLdNQ4FSbO0c2N14W5opUJT7md2IU0DQel/cnmMar56o19BRdOp/StvIctjjDb0ek4uq5PzVW7S21uZG4tayE6aOEjgiP3QIz523nya6MOMhJK4OBmrBmh4QExrYXGbaSxO7JRGHgQBmBZi6AyOLb4qy7lh3NHn0h2gqyGqVx/u0phv4rRZqNVZfpC5QwWWtisK8HuOun6yXzRw6N/ubFMPjWa6VtF6hWsQ==
-Received: from SEZPR06MB7362.apcprd06.prod.outlook.com (2603:1096:101:253::10)
- by KL1PR06MB6234.apcprd06.prod.outlook.com with HTTP via P2P;
- Mon, 7 Dec 2026 03:56:50 +0000
-Received: from SEZPR06MB7362.apcprd06.prod.outlook.com
- ([fe80::cd2d:35d2:a702:1de6]) by SEZPR06MB7362.apcprd06.prod.outlook.com
- ([fe80::cd2d:35d2:a702:1de6%6]) with mapi id 15.21.0709.005; Mon, 7 Dec 2026
- 03:56:50 +0000
-From: Jamin Lin <jamin_lin@aspeedtech.com>
-To: Paolo Bonzini <pbonzini@redhat.com>, Peter Maydell
- <peter.maydell@linaro.org>, =?iso-8859-1?Q?C=E9dric_Le_Goater?=
- <clg@kaod.org>, Kane Chen <kane_chen@aspeedtech.com>, "open list:ARM TCG
- CPUs" <qemu-arm@nongnu.org>, "open list:All patches CC here"
- <qemu-devel@nongnu.org>
-CC: Jamin Lin <jamin_lin@aspeedtech.com>, Troy Lee <troy_lee@aspeedtech.com>
-Subject: [PATCH v2 0/3] Add the AST2700 PCIe EHCI
-Thread-Topic: [PATCH v2 0/3] Add the AST2700 PCIe EHCI
-Thread-Index: AQHdhf78c4KQtIy8kE2kMBTo8/YrYg==
-Date: Mon, 7 Dec 2026 03:56:50 +0000
-Message-ID: <20261207035648.3758449-1-jamin_lin@aspeedtech.com>
-Accept-Language: zh-TW, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=aspeedtech.com;
-x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|KL1PR06MB6234:EE_
-x-ms-publictraffictype: Email
-client-request-id: 8b5b6e0b-620d-4de4-b7bf-51e105eb5055
-request-id: ea304805-a39c-49fb-22ab-08df54161f7a
-x-ms-office365-filtering-correlation-id: ea304805-a39c-49fb-22ab-08df54161f7a
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|1800799024|366016|23010399003|376014|38070700021|18002099003|56012099006|261021123027099003|261021121427099003|261102123227099003|10067099003|261009223027099003;
-x-microsoft-antispam-message-info: +S6WeRu7pd3Q5MLelhgyZFmhYiQ+MKtihCq7QZWEenhg5pya4PIklb+BzCFvyfzOEoFTHFUEQ44Qr94OigYbn6GTZIm9V57HLd3AwcMh3otKq1/W8DS09rNn4qXkUUhEDeqI8qtWOqP/q9RA7mf5xNCpcbGLQiq0IVnJJD9LggMHRoKbh6tWkGLa7c6XCR0QcyXsxfdp8QpIu+vMq+S7ef8k+1dKVjep11NzGW4nMFHYE/jBlO6YWhDmLTqkIh0/qq/51SkVlF94n+jsFZE/ZfcHWPv8HYx76yVEkO5JcS0jrXcc7mMcmmjYwj9aRngrfsQDVmuBu6IhhxGc9A/MgLudptibUv6IzfL5+afvBOrBldcOSR6HI8d85P2hOeSnksBdOT5Zfk81eX2GcNax6nGwlBZ5fLZHwAGWKVn2RB424iG4jMECVAjZNarTvc850LyEWhABCfs7gY2DohGUsa7JnikvMmDmoken++926DlQ/Fx2O+C9pm0Y09tngPYS9vfEPq3NQtcuiiNT7ruJcPSBrneLu35Sybb6gNnbUMuGZDxk8om9fcPr+EVsuQMj+V1OO9Gr+MK9yZNU56gehOVowpg6oE+AhfTOnDPVqPEm3iR78MmOXpvDGjsl4z21oLVCBWOdMas8tZtCFOXygUdHtoPQhERMQ7mQNXKs3qKYRLyeyi9daE06h0yWwO7nn3UYiIeJQYZZ+A8OSL9QXS/6lKBASjHF9pFw5w5NTvs=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(38070700021)(18002099003)(56012099006)(261021123027099003)(261021121427099003)(261102123227099003)(10067099003)(261009223027099003);
- DIR:OUT; SFP:1102; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?I1OyAwW9aQz+Ttkk1v0LfaGG7avfgur8MyO6+PNO8nfFzAJ4PYI/dfrj9R?=
- =?iso-8859-1?Q?IFGCDgTBAT5b/OyLhCnSNpzkgH1eqhlYXi3wfuV28R0VCbSva92JHc7vn2?=
- =?iso-8859-1?Q?c69xXl7k+Y5n9fWFbi03/uRxT4gZl6gwD4weNl6zzT6PgemwYGnaOQ71lb?=
- =?iso-8859-1?Q?NBJqphecNYdZGBBdMNUWhUITthawd2aHFNEKLzRZRYcNSSu7Ng5JM5wfZ6?=
- =?iso-8859-1?Q?kpqO5sDW79i144BV6iwN6B7dqm1+UaoAe0tt/xvL8QF6RCId0hk+DEXZhJ?=
- =?iso-8859-1?Q?o34GnOqjpi171nhx6lu9/XIuXGvl9lJHct2novsxGi3z8oL3SIMxCygjmx?=
- =?iso-8859-1?Q?BH7Mqm2O3wZO7fEC31uK+j57cry0rBH9E7LoTxgGXlRkhuqZP247hJQr3l?=
- =?iso-8859-1?Q?zlsH8maTRNBIYgdhcu6xv3JAjEqhfEpPaq2W0a9jMJHolVe8d1HFeP2RWG?=
- =?iso-8859-1?Q?cO7rN9pUFcLs8kMkAM2WU6wXOzhzS55afYZ1gm2DGuIZwkr8zlUyeOi7Pv?=
- =?iso-8859-1?Q?8JhiXHfkuZFclgBaXPKcBuyKV1b/9Ri2VcdY9GYYdQBiZ2jFz38xs4imv0?=
- =?iso-8859-1?Q?Z9doSRXugGjO4afLavZgynKzE+Urk7hboO2E0Ps3cRLQ02nuVauajZ3QNO?=
- =?iso-8859-1?Q?t3Efou2FRd5GLcNwN/0X5HmeGdrWpTcbvydIIheQyekICfYq3Z2Go44+K1?=
- =?iso-8859-1?Q?PkfilDryUY0yZJDXfNMb3ubZdF1ArEocf76Be4Gb/srWgjWMX/+oQ7uEsJ?=
- =?iso-8859-1?Q?0AVeMl7BmHIVSM4ospYvTvxeH1SzXAQRCvLZ8W5/44LGl9KD4KkXZyVjtc?=
- =?iso-8859-1?Q?6oJfN4dyuKeHhRTy0v/TOkSjtlg4Z8XaqzPvNsKsRzpMDv8eNPJhIlLQ8t?=
- =?iso-8859-1?Q?Ot4skl13bMhRMVuKJ7VC17pPH5sikzIZvRJsLXhN0eHMYMv4/gGiiJvTs5?=
- =?iso-8859-1?Q?R9nBl5iVe4T/84rYqeCtDwxHs8+5rSmQ215AbxoLvLGsVmnMQfyV1iSZTp?=
- =?iso-8859-1?Q?/pksY6CpdGaB2BPVld1EGUgHWsiVTtc0nd8jzJd2tt98/vdwnnie5SK9i3?=
- =?iso-8859-1?Q?PofELAD4twUPbYyzekloe8LaJYgmEZwjtgXxGvxQxjwDfgzb0/PwTc3a5Q?=
- =?iso-8859-1?Q?xfW+eJvAdTNjjLDLCOfEz9Z+rgohlEwpoCGJ/q8O4Jv87GhZnu2N9T6U6Y?=
- =?iso-8859-1?Q?bhQ/tNgzs3HU8Q6KnDAwNKZKW8fcbpysm4we2nKqyAY8wu2OCFZdxwfv8k?=
- =?iso-8859-1?Q?xt4IldPzNA3Xgq95N2E5ubqA1w6UASkm0AuFZccOw2HT9te+DlGD3YNkNO?=
- =?iso-8859-1?Q?Wo/zCqMDowS8s7PADmbTjvpWgJ0543dqHfZ6qdrQylkC+hgKEu+DirTC2B?=
- =?iso-8859-1?Q?PFrCMBxiBt575gJreFYzb7t1koSaZVMr4djx0tTabZGDH9rZwvDYgve6Mv?=
- =?iso-8859-1?Q?UqbCDVnOfi/5uIZV8YplgdR2NSHL3DXy83hor0LpTnHIVDUlmxGWI4raKA?=
- =?iso-8859-1?Q?jH7GPpUpDrzzfKsKvG5UONrmFtx2KxTeTtnkMyY6ISzfC8ZUaPsEx55BVk?=
- =?iso-8859-1?Q?gIY1B9XqtngtRUyEYbplUG+6n+LMqv756SPlS5BV2nfb2E9QaQAclT/9pT?=
- =?iso-8859-1?Q?LzXwj1tH1H2DiqqWtH5sMJT7agci7qYxugn+s419dRUkEE006S5Yj9lESw?=
- =?iso-8859-1?Q?+goMPfnv4+3W2hjmjbrdqWiw+9wR92WMsGjW0lJy8c/XHjBJwNGa63iEVD?=
- =?iso-8859-1?Q?3x8iHQ8PH5xHpH6F84ezXx0qlZTRd4xNwOkcZs4I1rXV4WU/7H8SmObruB?=
- =?iso-8859-1?Q?35waq+p3Ww=3D=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
+ (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
+ id 1xaRdo-0005db-97
+ for qemu-arm@nongnu.org; Mon, 07 Dec 2026 00:52:01 -0500
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+ by mailfout.phl.internal (Postfix) with ESMTP id B4413EC02CC
+ for <qemu-arm@nongnu.org>; Mon,  7 Dec 2026 00:51:54 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+ by phl-compute-03.internal (MEProxy); Mon, 07 Dec 2026 00:51:54 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alistair23.me;
+ h=cc:cc:content-transfer-encoding:content-type:content-type
+ :date:date:from:from:in-reply-to:in-reply-to:message-id
+ :mime-version:references:reply-to:subject:subject:to:to; s=fm1;
+ t=1796622714; x=1796709114; bh=7xBdyViXgwl2TfeGFTbOSUEFoTV5uUWt
+ YjkJqX06LX8=; b=Zt08gqCLcOaxSqkkCGwA8m4JitYJ66wx3aEeZfwSEip/IRPc
+ HbH7DeGek8FxlTZIUFncN+nc3A7uQgyRpxA1AeTqZ2v4JmGUf8DN3G+pyB7h+O+o
+ sUFCX6ZyOJivRtInlxioNeiiac2StuAAe4JLx2nX9IMD1FIYhwWLWu0RYfSaH1BY
+ LdLau4tCDbJQ+mYTelX7nkQZAiCHMF98xB7rG+vf/dzZLwWZ1ijPO9UvfkAqUSRc
+ BRZ8a7iMyt1/ookMq/DZrZi0v2Wnh5bh+DwbuZh6YOktUoy3438BvdTCBPMWhtCX
+ mWrFOmsbW1nGQQLufizRMqFYDbK3/UbSFPaOmw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:cc:content-transfer-encoding
+ :content-type:content-type:date:date:feedback-id:feedback-id
+ :from:from:in-reply-to:in-reply-to:message-id:mime-version
+ :references:reply-to:subject:subject:to:to:x-me-proxy
+ :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796622714; x=
+ 1796709114; bh=7xBdyViXgwl2TfeGFTbOSUEFoTV5uUWtYjkJqX06LX8=; b=p
+ 6TMZuBsqMNkJWwT20tIL2C8MyHJwqEFPAIITYWnrMPRMJFJTM5oVNqFGtHcSYDW3
+ 6eb9KKndHJooFygUD8myi7Y2K6jZEnF0B4zpTNF8zMJt3/+e6lcB6ait99cyRHfy
+ e4GaVkX7XF4tzPIKhxBQhbSnEso+xLpzOzJ+7rZVAOnrBI0fjlfaVK7haZ7ImnvC
+ iLStlSKlPlUrnfRiVgTzna/jf/dLJybbxPv/yCd2Nuisi56JaIsFAAU1Ww0tvLYl
+ s37Tosc3Mm3JkYyzkPDXXLYXkAdc/HtlI3nQ4bvMH/8ckq7vk8+7JKTGK6R0URzB
+ topPzUYIFD28K6tbPT2fQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=sign d=alistair23.me a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796622714; d=alistair23.me;
+ mf=PGFsaXN0YWlyQGFsaXN0YWlyMjMubWU+;
+ rt=PHFlbXUtYXJtQG5vbmdudS5vcmc+;
+ s=fm1:rsa-sha256:tI6+XSJR5Lrj2P/Os8qTQJ0i4ZzO3KZe33AZD7n5QyfMdgN
+ hStpvU5ukL5WDLNzOvQaIjnGPSahCY7FpH8j/cF7P+dggOlRUtBdpG1Y85J2xqQK
+ uPAwhqwtHHoHo0KKOy391EGbhgcw5AObzEqcjCaEiGtd2IS3natpWLSi97fni3lo
+ j9m0ApLqBQcelgSDnjsG7nOMp9cS/ttXkAGaqTp2+vQXaGSOBqgRuw1/kvY70F6r
+ 2UFTv2ODNh26EvOxHI7oMVXcQbUTrMXOOPENWvrqSjMgMRyNhcIKKh2zsNhW7kWj
+ j97renwDpc0vzYsnIKpjV52R3Lh66ey1T8gqNPg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=mi-m=1; hc=13;
+ hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+ from,in-reply-to,message-id,mime-version,references,subject,to,
+ user-agent;
+Message-Instance: m=1;
+ h=sha256:A515zLQaHF88zN0F/iGQDhm+zFUQ4lc/GAVdikZ78XE=:7xBdyViXgwl2TfeGFTbOSUEFoTV5uUWtYjkJqX06LX8=;
+X-ME-Sender: <xms:eEkWa-Sq9VJ-TgGhiASpptslNq4-oQgqmZxmQkmZIZpTCRuHh8_UaA>
+ <xme:eEkWa5X6BQAx4TWoBd_h_e6iUi3_Ldl-aqXevaMyojhgHjWh4zMRk5EgGyhrOtz_Y
+ wT56ZiZMkRJsFs0FcY6sM2UfNSlQo85vbuJ5hqRV55RfOJR1inZCN0>
+X-ME-Received: <xmr:eEkWa1YXW61yTMMFSmQ7LKQ8FQjp0kY89mVi_VJMEEI--BpvsNXVMihF_98R8twk2B8fvtwSFxoyEL2FWAId6sSF5UM>
+X-ME-Proxy-Cause: dmFkZTEElLLTUM+2aVk4i/f5ykfNERp7d9y7radRK8qf3YMFqOmOKGhaPTPEmm62rD8aSS
+ jzxE1kmF1LDhZMvS+9ICLZNEsocOK7Pgvfs2mDHIKJ+UxZRvGiWNOas4X4XbzA2UAAa1+g
+ JCGN+dJzL6uueYilPdCmoz46wFtXAbKbSeAUsZ52QNSGQlFcjePRU7ynZTC4aHV9IRCKA9
+ h5E5qhBDRVOGpRJ0pxIiwWHPgwLfyWCqylHwrdo8OR5eUo9LwWM+2NgKNwOy5zCQZyyLQJ
+ nkiN0sHoMFV8bYhMdrQX+IFv7Xusk2/M9ixNs4OdUnY1wAq3ewG+J7W1es4MNpnUQiBxUp
+ Meuy5XnJrUAGFOlUh7O3UienOuhr75tfxY+ArcUVC82NWccA8YjbpnRoobkNCOVpbrEH3t
+ J/A5JcfvQ57s8MC75tE9rBX2tjtk8A6IPK46OH1cOxQibGFg6WbXn/tCFjgO1h5u92e/1c
+ cw34+lSj3l419khOVUQXo96hsKvgNp/yi9rLTw1BD2jhdbSI5NOdFK8Q+dlRkqQd/4T2PN
+ v6k7ho5MzOydXBWffawvbGmnceDiCwefQ6hD7a8Lc4bhFKmbUhbYSPuChxw9xJ3e/ZlqHA
+ pd/deLJUlT3tAgCW2Q4KLi0dVjwJUs7QpoxqUJSHR+wcUqdnmt+GbLWY3tdg
+X-ME-Proxy: <xmx:eEkWa65xjp3Do4bHkSSxO6zha5SNJ4C4dZaZcTVvzRoOhMem4AtAnw>
+ <xmx:eEkWa-zWLDaUb7EqisLvpfLMmKvOjxdkiJVNhnLXY-0tle3x191xCw>
+ <xmx:eEkWazrWJfX09MYvBGmWJK0nCuEBGpgYDL_7P88HVsvCqxtf2ibf4A>
+ <xmx:eEkWa42QC_m36gjSNlUNGv7X2IWZXH0FedVHHT2dsVhMSSJdNA2zeA>
+ <xmx:ekkWa_eYEBZpCjphqpUMc_Ba5kUNnv302phGDQerAIjRyg4XqvcEBVO_>
+Feedback-ID: ifd214418:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 00:51:47 -0500 (EST)
+Message-ID: <c3b6b057d1ee4b070c36e43b46573749722dccd7.camel@alistair23.me>
+Subject: Re: [PATCH 1/4] hw/block/m25p80: fix erase past the end of the
+ flash device
+From: Alistair <alistair@alistair23.me>
+To: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-devel@nongnu.org
+Cc: qemu-block@nongnu.org, qemu-arm@nongnu.org, kwolf@redhat.com, 
+ hreitz@redhat.com, clg@kaod.org, peter.maydell@linaro.org, 
+ jamin_lin@aspeedtech.com, kane_chen@aspeedtech.com, farosas@suse.de, 
+ lvivier@redhat.com, pbonzini@redhat.com, bin.meng@processmission.com, 
+ tangtao1634@phytium.com.cn, Chao Liu <chao.liu@processmission.com>
+Date: Mon, 07 Dec 2026 15:51:44 +1000
+In-Reply-To: <2b14e487c5719cb70f78515304293990c0abdccd.1794558546.git.w-yf22@mails.tsinghua.edu.cn>
+References: <cover.1794558546.git.w-yf22@mails.tsinghua.edu.cn>
+ <2b14e487c5719cb70f78515304293990c0abdccd.1794558546.git.w-yf22@mails.tsinghua.edu.cn>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 (by Flathub.org) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: aspeedtech.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SEZPR06MB7362.apcprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ea304805-a39c-49fb-22ab-08df54161f7a
-X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 03:56:50.3402 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: VyyOGcD0RZjOxwY1b7KC+a4OH4jUps/jy0Sxh6Kw+EqLmphgg5zJ/F38C2oU6jhVqmun8Pmuu3590pxsHyPiifZDuXmQX7f5Hoic3BPOcD4=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KL1PR06MB6234
-Received-SPF: pass client-ip=2a01:111:f403:c405::5;
- envelope-from=jamin_lin@aspeedtech.com;
- helo=TYPPR03CU001.outbound.protection.outlook.com
+Received-SPF: pass client-ip=103.168.172.145;
+ envelope-from=alistair@alistair23.me; helo=fout-a2-smtp.messagingengine.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -139,39 +130,75 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-v1=0A=
- 1. fixes lost INTx interrupts in the ASPEED PCIe RC=0A=
- 2. converts hcd-ehci-pci.c to DEFINE_TYPES.=0A=
- 3. adds the AST2700 PCIe EHCI.=0A=
-=0A=
-v2=0A=
- 1. Add a new USB_EHCI_PCI_ASPEED config=0A=
- 2. mask the INTx bits and check MSI_EN when computing the RC interrupt lin=
-e.=0A=
- =0A=
-Jamin Lin (3):=0A=
-  hw/pci-host/aspeed_pcie: Fix lost INTx interrupts=0A=
-  hw/usb/hcd-ehci-pci: Use DEFINE_TYPES=0A=
-  hw/usb/hcd-ehci-pci-aspeed: Add the AST2700 PCIe EHCI=0A=
-=0A=
- include/hw/pci-host/aspeed_pcie.h |   3 +=0A=
- hw/pci-host/aspeed_pcie.c         |  63 +++++++++++-----=0A=
- hw/usb/hcd-ehci-pci-aspeed.c      | 118 ++++++++++++++++++++++++++++++=0A=
- hw/usb/hcd-ehci-pci.c             |  99 ++++++++++++-------------=0A=
- hw/arm/Kconfig                    |   1 +=0A=
- hw/pci-host/trace-events          |   6 +-=0A=
- hw/usb/Kconfig                    |   4 +=0A=
- hw/usb/meson.build                |   1 +=0A=
- 8 files changed, 225 insertions(+), 70 deletions(-)=0A=
- create mode 100644 hw/usb/hcd-ehci-pci-aspeed.c=0A=
-=0A=
--- =0A=
-2.53.0=0A=
+On Fri, 2026-11-13 at 17:41 +0800, Yifan Wang wrote:
+> From: Chao Liu <chao.liu@processmission.com>
+>=20
+> Erase commands are addressed at the containing erase unit; the flash
+> ignores the low address bits, so an erase in the last erase unit of
+> the
+> device must not extend past the end of the backing store.
+>=20
+> Fixes: 82a2499011a7 ("m25p80: Initial implementation of SPI flash
+> device")
+> Signed-off-by: Chao Liu <chao.liu@processmission.com>
+> Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
+
+I think this fixes:
+https://gitlab.com/qemu-project/qemu/-/work_items/4049
+
+> ---
+> =C2=A0hw/block/m25p80.c | 13 +++++++++++++
+> =C2=A01 file changed, 13 insertions(+)
+>=20
+> diff --git a/hw/block/m25p80.c b/hw/block/m25p80.c
+> index baf798c6b5..2a882c392c 100644
+> --- a/hw/block/m25p80.c
+> +++ b/hw/block/m25p80.c
+> @@ -639,6 +639,19 @@ static void flash_erase(Flash *s, int offset,
+> FlashCMD cmd)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 abort();
+> =C2=A0=C2=A0=C2=A0=C2=A0 }
+> =C2=A0
+> +=C2=A0=C2=A0=C2=A0 /*
+> +=C2=A0=C2=A0=C2=A0=C2=A0 * The flash ignores the low address bits of era=
+se commands and
+> erases
+> +=C2=A0=C2=A0=C2=A0=C2=A0 * the containing erase unit. Reject requests wh=
+ose erase unit
+> is not
+> +=C2=A0=C2=A0=C2=A0=C2=A0 * entirely within the device.
+> +=C2=A0=C2=A0=C2=A0=C2=A0 */
+> +=C2=A0=C2=A0=C2=A0 offset &=3D ~(len - 1);
+> +=C2=A0=C2=A0=C2=A0 if (offset + len > s->size) {
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 qemu_log_mask(LOG_GUEST_ERROR=
+,
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 "M25P80: erase at 0x=
+%x for %u bytes is outside
+> the "
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 "device (size 0x%x)\=
+n", offset, len, s->size);
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return;
+> +=C2=A0=C2=A0=C2=A0 }
+
+This isn't the right approach though, see:
+
+https://lists.gnu.org/archive/html/qemu-block/2026-07/msg00293.html
+
+Alistair
+
+> +
+> =C2=A0=C2=A0=C2=A0=C2=A0 trace_m25p80_flash_erase(s, offset, len);
+> =C2=A0
+> =C2=A0=C2=A0=C2=A0=C2=A0 if ((s->pi->flags & capa_to_assert) !=3D capa_to=
+_assert) {
 

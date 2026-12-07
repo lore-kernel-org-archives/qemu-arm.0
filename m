@@ -1,91 +1,142 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F65606A321
-	for <qemu-arm@archiver.kernel.org>; Sun,  6 Dec 2026 18:39:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04159606A31F
+	for <qemu-arm@archiver.kernel.org>; Mon,  7 Dec 2026 02:07:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eeNRuVAR
+	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=KBHByk1W
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xaH9J-0007kt-21; Sun, 06 Dec 2026 13:39:49 -0500
+	id 1xaO8U-0001ix-Lm; Sun, 06 Dec 2026 21:07:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ralerrdirsardx@gmail.com>)
- id 1xaH94-0007fd-FP
- for qemu-arm@nongnu.org; Sun, 06 Dec 2026 13:39:36 -0500
-Received: from mail-ed1-x52f.google.com ([2a00:1450:4864:20::52f])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <ralerrdirsardx@gmail.com>)
- id 1xaH91-0001OG-W5
- for qemu-arm@nongnu.org; Sun, 06 Dec 2026 13:39:34 -0500
-Received: by mail-ed1-x52f.google.com with SMTP id
- 4fb4d7f45d1cf-6b87a92c17eso3237686a12.3
- for <qemu-arm@nongnu.org>; Sun, 06 Dec 2026 10:39:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796582370; x=1797187170; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=IYsR2OgHC82+4Tz+VqH33sckgMeOb2W97R8nqYkZwh8=;
- b=eeNRuVARc2JUHp2jpo7nZyhw9IUlR2OwSyQqJ1NuR4BgrtNYr9wWxjWe/yMxYcS8nm
- QTn2VL7j0La0JAz0oSn0TT5al4ABPPRbrU+T9tMW3l6qNZhaook6uOlyu/ZKT9SaIZ1b
- /ne+uirfyHT+2JJiPX80TBEpBSEsYWMPd7GkGZcmNkTogAPznWiJvrnvMZ5Tl+rFqiaO
- N5q/ATsUzqjBB1PzW78QgE2A88Zz9aiZEw8wbtFb9QrXD9S4kZqcVg2JtiIj/7hD6n1J
- rMtx09ExigYi/+LFg1kH8GEVsG2zmAmHGh7pEE8ehDWQf4L5q3YnyGERSOmwBB38/RWc
- 3wVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796582370; x=1797187170;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=IYsR2OgHC82+4Tz+VqH33sckgMeOb2W97R8nqYkZwh8=;
- b=P6T8GS8fBU6zNoqhvqA/feDFMaEBc9IYGkR0fHZiGMwQfoCJo1xufmg9L4ORSRmRF0
- R/YqcV5aZ1N4fYD0V5f5ajLDIVJp3Vkc7M18VjPEYbqc0lcaO4jgWOW7avjifszewgZn
- 9Di3ErjGqZowHZ8OH4OuThyICf01KEx88oOUZbSouwCqDfg1TlhxtPaO4l4OgSrX6qTG
- di0A+C/2OoIp6SzZ3EpqmVboB0IKdfA0EMiQgtcxvduB0IJwIwBQiTvUzQ/LxdhFC5gN
- 3pUC6cC0qp9mz4OOSvS26QWkGISZEoI7HvxUoNhAGr/3wB51+ngfzTyNK8g1K8hM0PUk
- x2KQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErGfh4ko31fnxk2gyizfGBzb2qK+Cuxk0mKzo/1TDI7/M4nPxz/wQOcOrfTga/I2w+GqfrTlrsEq1A==@nongnu.org
-X-Gm-Message-State: AB4q+uHs+gbQF0oEstE90haVnb1yIfoewuggpgOgreLy5/xfP/y5BYtC
- Nh4mQyphQCYK6Qo0Rc1RRKUPIoFTmO7wIZ6VfQi6yzrfZ2OggeKzcZtY
-X-Gm-Gg: AZFdTZeLgPTrBPH068h82f6JyzhxQaSHYkzpAa3gHkKrBeNx/iWBCBB4fEW8qX71U4t
- zmmSb5Jo17k9a+leIBS58WOQSiFGcs37zN34uyLJv1eTRdXUOKClF8X14Aj0SpkRfaDdVr+ZEra
- FpybRYzS7I2l+s/e5A4XBJZ0w9K/GL89aXAwFoEkAnpCDSzdfxgb46KjdBN27WVCwl8xdkWSeMR
- Z6p3PizUp5I4AsS8+K/DPURQ8Wfb2k45Zt4/Dt4sKmJYek/zl9DZT1qKTDCy11zBq/YOV7h/M06
- lX4maZl2oh4Qw7BR2Xd2pUzL6jUQX5jCTEsZDulRPb/OAirtI4HcrchezfU982HqlKJtN5GNNTj
- S5eRonA5TdBxtGwmMVciJM5uHKrzXfKEBIqSZS9vN8YCCkRT7989B0l67l220cP3yNkyFE7914n
- mIScgm9mbS/NSzUwv+5ujHcry+iVxN+eIIci/DDEvZoB/t8IpFbN6BZpT7gGnRs0p4ZZd2D3ciY
- Hbw+8B4Lhr90J+Cfyq/ffRU1AwW0ffvX0rWJjdLricLkEtDsuUe+o36aGaH9TFNODDtwcaG3Vla
- 7QpQqw7ngvH+1Wq2Rk+xPdjK1Xop/CeASjzfgCmOQcnNTl1i+mFDPcnJEgYYq7yqKtDAgYA77Wn
- 0o9s+OsPXLQYrpXopzZs=
-X-Received: by 2002:a05:6402:4598:b0:6b8:8146:a115 with SMTP id
- 4fb4d7f45d1cf-6bcc06136a1mr4115256a12.2.1796582369766; 
- Sun, 06 Dec 2026 10:39:29 -0800 (PST)
-Received: from qblck ([138.249.199.206]) by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6bcbbff8f96sm2566417a12.27.2026.12.06.10.39.27
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 06 Dec 2026 10:39:28 -0800 (PST)
-From: Artemii Mashanov <ralerrdirsardx@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: richard.henderson@linaro.org, qemu-arm@nongnu.org, laurent@vivier.eu,
- deller@gmx.de, pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
- alex.bennee@linaro.org
-Subject: [PATCH v4] linux-user: choose PIE load hints with room for brk growth
-Date: Sun,  6 Dec 2026 21:39:11 +0300
-Message-ID: <20261206183911.58189-1-ralerrdirsardx@gmail.com>
-X-Mailer: git-send-email 2.56.0
+ (Exim 4.90_1) (envelope-from <jamin_lin@aspeedtech.com>)
+ id 1xaO8S-0001iO-KG; Sun, 06 Dec 2026 21:07:25 -0500
+Received: from mail-koreacentralazlp170130006.outbound.protection.outlook.com
+ ([2a01:111:f403:c40f::6] helo=SEYPR02CU001.outbound.protection.outlook.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <jamin_lin@aspeedtech.com>)
+ id 1xaO8P-0003r8-MG; Sun, 06 Dec 2026 21:07:24 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=y/HuWnMIVoufCN8UrbTUwnoec17p6KmuO/O8mkHJYIPKMR6aWh+0nKLgIXeY0vUBBZdF9W7kXC+CFXh3Dyt6+WqqyPDtZCCPmGQdgg/fSApESXSyFIo3+e1wkoBuL9dwHDdse0PprJtMKSF0PEs/Tee6p2sLGI1YU65PTiv3JJY0ynei/JCYvrQA65iKsD2EzrZJnF58ECu8cpDac1AVlx3kT99Dmww8JNgn2rOnId5lIKAi0f22vqQgvOgi6EAkNe8CYfvJVJXbeBgOUxMKnHyBuOxGSkK7wPYHPmo/mxfVWe36pXnl6KglIwJbtmVNAT6MiBcJ7souaa0BAcc1MQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ynwx6Wwg4iBRvDJRBfRG+wM0sQwAxe6ILGWwV0764o0=;
+ b=leh4/2/8tI176z4OzTBX46lVStwJpAeFiRCiM9MEh03braZZUNuE8jbqtPLwf60XmnEbS16FruiPrNZzorrF+5Y0O96JLAmiQjeFj8WdXKZ+tAnVMnmTLyCgHnf/Acss5wUOFcsiUGbVrprvISccJYO4yIbSzFy0cTbj0SahQMpQ5JFjbscLyxFu5em+qHM7jsNoUuZB5WxEykvG2W0FPsAVJB0vHvHc/8qJRVgrw9xWmKURQTvIn4pbgb9U8p54mCNJlNp9zMfW23yuDQU6aHBX28pJAxjh+fRd88zYui86ycLlohga3BHE4OEtMa+IaCUYIN32jqgSJ/02UHc4Lg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
+ header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ynwx6Wwg4iBRvDJRBfRG+wM0sQwAxe6ILGWwV0764o0=;
+ b=KBHByk1WlmUbpdRkOmlpqJAD/4pz5444uveY8DgS+Tei8ywABD+9BqNCTBopoOnQ8c1Zo28v5n4iC/X/3P4ZV8EvsSslyMRCSjsr04A2EWyOMhORfFjHQbsx41eqpVeWywKpRiLitcz2IUzwxsSSfCUA3AbLoT4XUzuhb6wYdT9uWFedUuuR6yyYQpWKkZsiWR7VLXCXmcHDdo7oBW03xvvsGFYGKKJTMLpBlgNLf5+WDBtrXR7NG+jG6KURWw92bRHjr1NRy8iuPp8bDlVS6XJyxksP/ONdMAS851mYrPHeP5jzWQCxviPzxIz7HJlxf1Byx/qlj1/zke0M4BpCVg==
+Received: from SEZPR06MB7362.apcprd06.prod.outlook.com (2603:1096:101:253::10)
+ by TY0PR06MB5834.apcprd06.prod.outlook.com with HTTP via P2P;
+ Mon, 7 Dec 2026 02:07:12 +0000
+Received: from SEZPR06MB7362.apcprd06.prod.outlook.com
+ ([fe80::cd2d:35d2:a702:1de6]) by SEZPR06MB7362.apcprd06.prod.outlook.com
+ ([fe80::cd2d:35d2:a702:1de6%6]) with mapi id 15.21.0709.005; Mon, 7 Dec 2026
+ 02:07:11 +0000
+From: Jamin Lin <jamin_lin@aspeedtech.com>
+To: =?utf-8?B?Q8OpZHJpYyBMZSBHb2F0ZXI=?= <clg@kaod.org>, Peter Maydell
+ <peter.maydell@linaro.org>, Kane Chen <kane_chen@aspeedtech.com>, "open
+ list:ASPEED BMCs" <qemu-arm@nongnu.org>, "open list:All patches CC here"
+ <qemu-devel@nongnu.org>
+CC: Troy Lee <troy_lee@aspeedtech.com>
+Subject: RE: [PATCH v1 1/3] hw/pci-host/aspeed_pcie: Fix lost INTx interrupts
+Thread-Topic: [PATCH v1 1/3] hw/pci-host/aspeed_pcie: Fix lost INTx interrupts
+Thread-Index: AQHdfIrNAAUN2lc2n0GKOgsZNWDhbLdMquuAgAQ7JXA=
+Date: Mon, 7 Dec 2026 02:07:11 +0000
+Message-ID: <SEZPR06MB7362F7F29EB6D6B379F102EEFC572@SEZPR06MB7362.apcprd06.prod.outlook.com>
+References: <20261125031225.3810653-1-jamin_lin@aspeedtech.com>
+ <20261125031225.3810653-2-jamin_lin@aspeedtech.com>
+ <9792d311-0aec-40d5-ac1a-7646262afc46@kaod.org>
+In-Reply-To: <9792d311-0aec-40d5-ac1a-7646262afc46@kaod.org>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=aspeedtech.com;
+x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|TY0PR06MB5834:EE_
+x-ms-publictraffictype: Email
+client-request-id: 52b70615-46dc-4541-95c2-64b0f5e5ac67
+request-id: 37d4f635-a362-4785-5895-08df5406ce5b
+x-ms-office365-filtering-correlation-id: 37d4f635-a362-4785-5895-08df5406ce5b
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|1800799024|366016|23010399003|376014|4143699003|261009221727099003|261009223027099003|261009220027099003|261009223327099003|261009221227099003|22082099003|18002099003|56012099006|10067099003|261026140227099003|261026121527099003|261028144727099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|38070700021;
+x-microsoft-antispam-message-info: zbLXeDS/ETXO5PwLSDbwkW0VBinf4Pbc2Wcs2ZXPAcqdR+p2Cd+GOrdS/2IEevonyqYQ+OoV+d/VdFKQsS1blOfNuGVVVycpvZlyOnd0kNITKZdOxqNfbrdSc7XSMjp+xWUVsRF7IesUV6uJ+kGP0oLWiE33LVS5AN0UOYmWKX3OZ5T2SRn7X4g62BWJXcy3zIHIo23yB9Ri7+BoFCbHdGjwwcrYcWdy6vFQ/I/9wWs/N/+zoAjn0HD9VDGH9DST7GHosgZSoajYcii8ZXSsIpTCI76xA3TnIKy5zu0xjIHZs7/XMncQCJdWYBzenJJuL4MEktoqhPd2/slpp8uEpZomBBVUs8HHgDpw+4SDWLPbHqgVenHrZwT0yqdQc8IMn2M8mgFalAxT/RMX0D+xMGfpDoh1IM2pCjJ4sAEPtebCm1PP9bSpUTupe36NKMTt4NbyqulQcGiAjfysNrq0XIk16NPNuH1sFt0ycMNub3MIvDdmHwdQSdjKAgbBoD3dt6rZBrXdSrLvvs/nttBtPghMj4HAR/HT9hhUb2fVLrW0/37YAJ7O1hbeNF53FJDQpE2+A5HXps3s8HhjbRFkQQIg0uC+OHAHkZf9B5qUC5OoBcezJ+spX1E0+5pX0/40/OvPZxDoARfWEnl9JE9R4ZiBTAeKSB/olqkckQhVJHdLpS9gFDhUDdffBPqbQaSvh+iMqKAiF/rnFVeknlTAiZS3S+w1RvciXTCn8hMp+5w=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:zh-tw; SCL:1;
+ SRV:; IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(4143699003)(261009221727099003)(261009223027099003)(261009220027099003)(261009223327099003)(261009221227099003)(22082099003)(18002099003)(56012099006)(10067099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(38070700021);
+ DIR:OUT; SFP:1102; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?RXlYeS95emRSb2xDM3VoUXFya2puaEJLNDJLa3lpVzlNUW1KQVMvOEVvUFN5?=
+ =?utf-8?B?VUxaYVhoNy80QzZzdHkzdkcwZGtjUlUxaUVYQ2RVODBNaFdUNXFWVzU0dTVz?=
+ =?utf-8?B?aWpmUzArY0pDYnppL052cXgvaVRNTThib3Aya1laL2srQUxxMTd0VnlOdzBl?=
+ =?utf-8?B?bVFqTVBCWDE4M3J5ZFk3RWQyNHB1U0srYXYyWVBGditDcFYxUGdieHl4aWd2?=
+ =?utf-8?B?QWJQaGs4ZVppSjl5RlQrdDdkaUVMczlkalF3RVE5K0htTWpRUWhSbGh4VFlH?=
+ =?utf-8?B?M3ZDaXBNSG5OSDVSdlV0ZnZtTEpHbmRQVGNxY3JZdUhHWFVOWVEzWS9mSG1U?=
+ =?utf-8?B?WFR5YTRzRmh6NFNVak5XVHl6dW96c2gxWXhTWVVoRjU5QVIvMlNNeWtkMkZF?=
+ =?utf-8?B?Kzc4VGVjSHJwd2RObVczTDVXWUI3MmFnMmlTSWoycXJwSUN3T0t5dWVxN0s3?=
+ =?utf-8?B?UHZjeXRSNjlkd1ViRmZGcUo4ajMzN2FzU21jK2xOYi9UT2xINVNmL09aMDE3?=
+ =?utf-8?B?Y1dZczVmVnNNbjhkWTYra0k5MGtuR3FuTUdsekx3U0hJbFZVcWM3ekxwbCt6?=
+ =?utf-8?B?ZUpQaEZJNjZveUJoemlid0hocTN2ZWhaUmhzTHc0RkorNnpvaWFGOEhPR2Q0?=
+ =?utf-8?B?emNTNk4rRlRwNXl4a2xnbHpMdGVYbVYrUTlQQU1GSXZ5anliQWZSNW1JeWpM?=
+ =?utf-8?B?NGdiS0JzV0ZadlpIMDV5RGwwYjhyaER6QS83SHlkU3MvbGg2endZQk11RDBw?=
+ =?utf-8?B?Q2ZQMGxtM2hzQm4wVW5pUC80Tm9iZ1Y3SnZpMjVzNUsvY1ExT1pPRGpoVlh4?=
+ =?utf-8?B?cTY1ZGF5MlMraXJlQ3NGRXJ6TEtMLzJHUHdZdEdLTEZiWmpId0ZHMG1lY0x0?=
+ =?utf-8?B?Nk9mMDg3Z2ZEd0M0dEswL0hpZ3RzWnhVZjlTdm1LUVBrUTk5RFFEc25ERFJU?=
+ =?utf-8?B?TVF4cFRwM09yRXl6Wk4rRHllUmxXVkdrbGhCRUxVSG5hdmRVUUwyZlkvbmJL?=
+ =?utf-8?B?VmxlUkhaZHYrUndSRVFXZ0Z4akQ0YnVIbGQ4d2VoM2FPYXFPcXNuL1ArY1Nt?=
+ =?utf-8?B?MEZKRzh2bTdpeEVWUHd4YUE2VGNKd1Q1bjd0cHRaMjhnb0hPOFFYd1k4RUFr?=
+ =?utf-8?B?UEhhSVBSdHVRUi9XeUJmeTVZa2x3NDJpLytVeG1rc1ZDc3hHc2t5cHg1ZDhJ?=
+ =?utf-8?B?bVVNYzlCd0dwK0tIeVhkRVBVeTc5SzNsMEhITmhxWEpTMUQ0UzNDS1lmQy9n?=
+ =?utf-8?B?TENRemV1dmppTURBMlRHc01tdlNCbmNMWDdkZkdnWWU0N21ZRzI1ZFBQbVhZ?=
+ =?utf-8?B?T2Q3VHJOZ2VmN0JpTHhCZU9mcjhvSnRjMHBsbUtmQ3F4MXpNbWk2NGxUWTBo?=
+ =?utf-8?B?VHEzUms1Y3RpS0hsR29MeGNIV1JXNmNxUFd6cGtSbHhmc0F2TDUxV1VOZUtD?=
+ =?utf-8?B?b0Y3OE45anJ3V0IvbWF1MFluVTRwWmdyaFRIaGJOSnh0WWtsK3VSaFJ2RERS?=
+ =?utf-8?B?TmZGK21FSmNENGV6TjRsR25kcEpmODR0WjRRcCttdzluenpVUGxxSUkrRkd0?=
+ =?utf-8?B?Nkk4aWo4UkFsRXpxbE1PQUdhaHN4eGQyREVCTUQ1akRlTjdONzJTSFFBQ1B3?=
+ =?utf-8?B?bStyZGJZZjVBekFjd0xwL3lPWUwvY1JIbVpHYW12VjNsb3lUSFBjR3gxMWZn?=
+ =?utf-8?B?MlBqK1ZxWlo4OWgxaG1wVUJjU093YWpacm1zWjhUUHlxcUFQQWNYNW5ITjFt?=
+ =?utf-8?B?MDkvajFDblNoTjkwdVJYcWtGVmFPUkEwYktTYkVrbGtjVHpUUXlYOXVEMWlX?=
+ =?utf-8?B?dkdDZjlKZk5kVUh0S1ZVT2pnais4VDJXUGtqQnRIQlBUQVNTRDNEWGFCMGNx?=
+ =?utf-8?B?NGtNdmFkcmEvS3MrMFZIM201bkNhTFBXMWl1YlZNbWx0dFFiRDB0SU85NFlX?=
+ =?utf-8?B?eVZOeU1tTHFVbXRvU3lQdTFqRHpPWm0wZytOMEZqYVB6ZEpocjVRODhSSnNG?=
+ =?utf-8?B?WUtablVac2R1NXJVVTVLRjJ5MFBZZGRYMm9sajRNNFREMkMwQ3RLZ1lDbWcr?=
+ =?utf-8?B?RWZQcDI5NEdzS0VyckpVUGM3K2J3Nm1WemNqcG9JeXZPbUNJUDh5NldvRTlL?=
+ =?utf-8?B?eU03RkczdWlXRFRxN3NvdmdMckJQVS81RVd0Wmc5L0k0bktEeVpMdG5xaUtr?=
+ =?utf-8?B?TG5hQ0o1Y0cyWmJiTW81cWY0dmxYaXdkMVg5U0pCVUtycldoeDE1VkY3aHZS?=
+ =?utf-8?B?SXpqTkI4a0FuNnUwTHE4UmYxZWcrSGNTNzg3SkUyYW81d012NSthTmxYeWcx?=
+ =?utf-8?B?QTl5LzU0eSs1RnRINFA1LzhuTGptRU1OUklwSEk4K0c1aGVSMG5DQT09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::52f;
- envelope-from=ralerrdirsardx@gmail.com; helo=mail-ed1-x52f.google.com
+X-OriginatorOrg: aspeedtech.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SEZPR06MB7362.apcprd06.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 37d4f635-a362-4785-5895-08df5406ce5b
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 02:07:11.8303 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: IriMMR8elD7GJrsYTudyUi5KYSQ/XTI2ALljwu1A8iYyG5qhKqievav2Xzd77A/XoX06xWhM3JWpmWKZuJZiRnIyE98AXo8ZnpDZ8mzwSrw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY0PR06MB5834
+Received-SPF: pass client-ip=2a01:111:f403:c40f::6;
+ envelope-from=jamin_lin@aspeedtech.com;
+ helo=SEYPR02CU001.outbound.protection.outlook.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -98,339 +149,147 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When an x86_64 host cannot honor the preferred AArch64 PIE load
-address, the kernel may place the main image just below an existing
-mapping. The guest heap can then fail to grow by even 64 KiB.
-
-For a main ET_DYN image without reserved guest address space, choose
-the hint before calling target_mmap(). Reuse the guest-base probe to
-look for a range away from the host brk with 16 MiB free above the
-image. Keep a usable prelink address even if less space is available
-above it.
-
-Allow TCG tests to request static PIE linking. Add an AArch64 test
-that grows the heap, writes and reads back a pattern, and restores
-the original break.
-
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4645
-Signed-off-by: Artemii Mashanov <ralerrdirsardx@gmail.com>
----
-
-Notes (qemu-4645-v4):
-    Changes since v3
-    
-    - Remove the retry loop and choose the load hint before calling
-      target_mmap().
-    - Reuse the guest-base probe to avoid the host brk and find room
-      for the guest heap to grow.
-
- common-user/probe-guest-base.c  | 110 ++++++++++++++++++++++++--------
- include/user/probe-guest-base.h |   3 +
- linux-user/elfload.c            |   3 +
- tests/tcg/aarch64/brk-pie.c     |  28 ++++++++
- tests/tcg/aarch64/meson.build   |   1 +
- tests/tcg/meson.build           |   8 ++-
- 6 files changed, 124 insertions(+), 29 deletions(-)
- create mode 100644 tests/tcg/aarch64/brk-pie.c
-
-diff --git a/common-user/probe-guest-base.c b/common-user/probe-guest-base.c
-index 6f1247c..bdbba5a 100644
---- a/common-user/probe-guest-base.c
-+++ b/common-user/probe-guest-base.c
-@@ -19,6 +19,8 @@
- #define MAP_FIXED_NOREPLACE  (MAP_FIXED | MAP_EXCL)
- #endif
- 
-+#define BRK_GAP (16 * MiB)
-+
- uintptr_t guest_base;
- bool have_guest_base;
- 
-@@ -50,6 +52,16 @@ static int pgb_try_mmap(uintptr_t addr, uintptr_t addr_last, bool keep)
-     return ret;
- }
- 
-+static uintptr_t pgb_brk_last(uintptr_t brk)
-+{
-+    return brk + MIN(UINTPTR_MAX - brk, (uintptr_t)BRK_GAP - 1);
-+}
-+
-+static bool pgb_near_brk(uintptr_t addr, uintptr_t last, uintptr_t brk)
-+{
-+    return addr <= pgb_brk_last(brk) && brk <= last;
-+}
-+
- /**
-  * pgb_try_mmap_skip_brk(uintptr_t addr, uintptr_t size, uintptr_t brk)
-  * @addr: host address
-@@ -61,10 +73,8 @@ static int pgb_try_mmap(uintptr_t addr, uintptr_t addr_last, bool keep)
- static int pgb_try_mmap_skip_brk(uintptr_t addr, uintptr_t addr_last,
-                                  uintptr_t brk, bool keep)
- {
--    uintptr_t brk_last = brk + 16 * MiB - 1;
--
-     /* Do not map anything close to the host brk. */
--    if (addr <= brk_last && brk <= addr_last) {
-+    if (pgb_near_brk(addr, addr_last, brk)) {
-         return 0;
-     }
-     return pgb_try_mmap(addr, addr_last, keep);
-@@ -190,9 +200,10 @@ static void pgb_fixed(const char *image_name, const PGBRange *image_range,
-  * if we don't have the benefit of being able to access /proc/self/map.
-  * It can potentially take a very long time as we can only dumbly iterate
-  * up the host address space seeing if the allocation would work.
-+ * For an optional ELF hint, only try the first candidate.
-  */
- static uintptr_t pgb_find_fallback(const PGBAddrs *ga, uintptr_t align,
--                                   uintptr_t brk)
-+                                   uintptr_t brk, bool exhaustive)
- {
-     /* TODO: come up with a better estimate of how much to skip. */
-     uintptr_t skip = sizeof(uintptr_t) == 4 ? MiB : GiB;
-@@ -202,7 +213,7 @@ static uintptr_t pgb_find_fallback(const PGBAddrs *ga, uintptr_t align,
-         if (pgb_try_mmap_set(ga, base, brk)) {
-             return base;
-         }
--        if (base >= -skip) {
-+        if (!exhaustive || base >= -skip) {
-             return -1;
-         }
-     }
-@@ -262,27 +273,11 @@ static uintptr_t pgb_find_itree(const PGBAddrs *ga, IntervalTreeRoot *root,
-     return pgb_try_mmap_set(ga, base, brk) ? base : -1;
- }
- 
--static void pgb_dynamic(const char *image_name, const PGBRange *image_range,
--                        const PGBRange *commpage_range, uintptr_t align)
-+static uintptr_t pgb_find_hole(const PGBAddrs *ga, uintptr_t align,
-+                               bool exhaustive)
- {
-     IntervalTreeRoot *root;
-     uintptr_t brk, ret;
--    PGBAddrs ga;
--
--    /* Try the identity map first. */
--    if (pgb_addr_set(&ga, image_range, commpage_range, true)) {
--        brk = (uintptr_t)sbrk(0);
--        if (pgb_try_mmap_set(&ga, 0, brk)) {
--            guest_base = 0;
--            return;
--        }
--    }
--
--    /*
--     * Rebuild the address set for non-identity map.
--     * This differs in the mapping of the guest NULL page.
--     */
--    pgb_addr_set(&ga, image_range, commpage_range, false);
- 
-     root = read_self_maps();
- 
-@@ -290,7 +285,7 @@ static void pgb_dynamic(const char *image_name, const PGBRange *image_range,
-     brk = (uintptr_t)sbrk(0);
- 
-     if (!root) {
--        ret = pgb_find_fallback(&ga, align, brk);
-+        ret = pgb_find_fallback(ga, align, brk, exhaustive);
-     } else {
-         /*
-          * Reserve the area close to the host brk.
-@@ -298,13 +293,76 @@ static void pgb_dynamic(const char *image_name, const PGBRange *image_range,
-          */
-         IntervalTreeNode *b = g_new0(IntervalTreeNode, 1);
-         b->start = brk;
--        b->last = brk + 16 * MiB - 1;
-+        b->last = pgb_brk_last(brk);
-         interval_tree_insert(b, root);
- 
--        ret = pgb_find_itree(&ga, root, align, brk);
-+        ret = pgb_find_itree(ga, root, align, brk);
-         free_self_maps(root);
-     }
- 
-+    return ret;
-+}
-+
-+vaddr pgb_find_elf_hint(vaddr preferred, size_t size, bool prelinked)
-+{
-+    PGBAddrs ga = { .nbounds = 1 };
-+    uintptr_t limit = MIN(guest_addr_max, UINTPTR_MAX - guest_base);
-+    uintptr_t brk = (uintptr_t)sbrk(0);
-+    uintptr_t image_last = size - 1, last, preferred_last, hint;
-+
-+    assert(!reserved_va);
-+
-+    if (!size || image_last > limit) {
-+        return 0;
-+    }
-+    if (preferred > limit - image_last ||
-+        pgb_near_brk(guest_base + preferred,
-+                     guest_base + preferred + image_last, brk)) {
-+        preferred = 0;
-+    }
-+    /* Allow room above the image for initial guest brk growth. */
-+    if (BRK_GAP > limit - image_last) {
-+        return preferred;
-+    }
-+    last = image_last + BRK_GAP;
-+    /* Honour a usable prelink address even if the space above it is tight. */
-+    preferred_last = prelinked ? image_last : last;
-+    /* PGB adds each candidate guest address to these host bounds. */
-+    ga.bounds[0] = (PGBRange){ guest_base, guest_base + preferred_last };
-+
-+    if (preferred && preferred <= limit - preferred_last &&
-+        pgb_try_mmap_set(&ga, preferred, brk)) {
-+        return preferred;
-+    }
-+    ga.bounds[0].hi = guest_base + last;
-+    hint = pgb_find_hole(&ga, MAX(qemu_real_host_page_size(), TARGET_PAGE_SIZE),
-+                         false);
-+    /* With a tight RLIMIT_AS the image alone may still fit at preferred. */
-+    return hint <= limit - last ? hint : preferred;
-+}
-+
-+static void pgb_dynamic(const char *image_name, const PGBRange *image_range,
-+                        const PGBRange *commpage_range, uintptr_t align)
-+{
-+    uintptr_t ret;
-+    PGBAddrs ga;
-+
-+    /* Try the identity map first. */
-+    if (pgb_addr_set(&ga, image_range, commpage_range, true)) {
-+        if (pgb_try_mmap_set(&ga, 0, (uintptr_t)sbrk(0))) {
-+            guest_base = 0;
-+            return;
-+        }
-+    }
-+
-+    /*
-+     * Rebuild the address set for non-identity map.
-+     * This differs in the mapping of the guest NULL page.
-+     */
-+    pgb_addr_set(&ga, image_range, commpage_range, false);
-+
-+    ret = pgb_find_hole(&ga, align, true);
-+
-     if (ret == -1) {
-         int w = target_long_bits() / 4;
- 
-diff --git a/include/user/probe-guest-base.h b/include/user/probe-guest-base.h
-index d7492ef..f331e60 100644
---- a/include/user/probe-guest-base.h
-+++ b/include/user/probe-guest-base.h
-@@ -34,4 +34,7 @@ typedef struct PGBRange {
- void probe_guest_base(const char *image_name, const PGBRange *image_range,
-                       const PGBRange *commpage_range);
- 
-+/* Select a load hint for a main PIE in an unreserved guest address space. */
-+vaddr pgb_find_elf_hint(vaddr preferred, size_t size, bool prelinked);
-+
- #endif
-diff --git a/linux-user/elfload.c b/linux-user/elfload.c
-index c188fa0..fae6ce9 100644
---- a/linux-user/elfload.c
-+++ b/linux-user/elfload.c
-@@ -1073,6 +1073,9 @@ static void load_elf_image(const char *image_name, const ImageSource *src,
-         align_size += align - 1;
-     }
- 
-+    if (ehdr->e_type == ET_DYN && pinterp_name && !reserved_va) {
-+        load_addr = pgb_find_elf_hint(load_addr, align_size, range.lo != 0);
-+    }
-     load_addr = target_mmap(load_addr, align_size, PROT_NONE,
-                             MAP_PRIVATE | MAP_ANON | MAP_NORESERVE |
-                             (ehdr->e_type == ET_EXEC ? MAP_FIXED_NOREPLACE : 0),
-diff --git a/tests/tcg/aarch64/brk-pie.c b/tests/tcg/aarch64/brk-pie.c
-new file mode 100644
-index 0000000..a3736ad
---- /dev/null
-+++ b/tests/tcg/aarch64/brk-pie.c
-@@ -0,0 +1,28 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+
-+#define _DEFAULT_SOURCE
-+#include <assert.h>
-+#include <unistd.h>
-+
-+int main(void)
-+{
-+    enum { SIZE = 64 * 1024 };
-+    void *initial = sbrk(0);
-+    /* Keep heap accesses observable to the compiler. */
-+    volatile unsigned char *heap = initial;
-+
-+    assert(initial != (void *)-1);
-+    assert(sbrk(SIZE) == initial);
-+    assert(sbrk(0) == (char *)initial + SIZE);
-+
-+    for (unsigned int i = 0; i < SIZE; i++) {
-+        heap[i] = i;
-+    }
-+    for (unsigned int i = 0; i < SIZE; i++) {
-+        assert(heap[i] == (unsigned char)i);
-+    }
-+
-+    assert(sbrk(-SIZE) == (char *)initial + SIZE);
-+    assert(sbrk(0) == initial);
-+    return 0;
-+}
-diff --git a/tests/tcg/aarch64/meson.build b/tests/tcg/aarch64/meson.build
-index 2033356..a9a21c5 100644
---- a/tests/tcg/aarch64/meson.build
-+++ b/tests/tcg/aarch64/meson.build
-@@ -8,6 +8,7 @@ tests += tcg_tests['multiarch-linux-user']['tests']
- # Base architecture tests
- tests += {
-   '../arm/fcvt.c': {'cflags': '-lm', 'expected_output': 'fcvt.ref'},
-+  'brk-pie.c': {'pie': true},
-   'pcalign-a64.c': {},
-   'lse2-fault.c': {},
-   'test-2248.c': {},
-diff --git a/tests/tcg/meson.build b/tests/tcg/meson.build
-index 01c0aaf..32e09a1 100644
---- a/tests/tcg/meson.build
-+++ b/tests/tcg/meson.build
-@@ -35,6 +35,7 @@ tcg_tests = {}
- #           'exe_name': ['provide an alternative binary name'],
- #           'test_name': ['provide an alternative test name'],
- #           'cflags': ['additional cflags to compile test', ...],
-+#           'pie': bool,  # compile executable as PIE, default to false
- #           'depends': [meson_dependency, ...],
- #           'cc_feat': 'feature name, must be present in cc_feat_cflags',
- #           'qemu_args': ['qemu command line flags', ...],
-@@ -324,8 +325,8 @@ foreach target, plan: tcg_tests
-       # return a clear error if user misspell a setup entry
-       foreach key, _ : setup
-         allowed = ['exe_name', 'env_var', 'expected_output', 'cc_feat', 'cflags',
--                   'depends', 'gdb_feat', 'gdb_test', 'plugin_test', 'protocol',
--                   'qemu_args', 'test_name', 'wrapper']
-+                   'depends', 'gdb_feat', 'gdb_test', 'pie', 'plugin_test',
-+                   'protocol', 'qemu_args', 'test_name', 'wrapper']
-         if key not in allowed
-           error('unknown tcg setup entry \'' + key + '\' for test ' + src +
-                 ' (possible: [' + ', '.join(allowed) + '])')
-@@ -438,10 +439,11 @@ foreach target, plan: tcg_tests
- 
-       # build executable if needed
-       if exe_name not in built_tests
-+        static_flag = setup.get('pie', false) ? '-static-pie' : '-static'
-         exe = custom_target(exe_name + '.test',
-                             input: file,
-                             command: [cc, '@INPUT@',
--                                      '-o', '@OUTPUT@', '-static',
-+                                      '-o', '@OUTPUT@', static_flag,
-                                       '-MMD', '-MF', '@DEPFILE@',
-                                       '-Wall', '-Werror',
-                                       '-O0', '-g', '-fno-strict-aliasing',
--- 
-2.56.0
-
+SGkgQ8OpZHJpYw0KDQo+IFN1YmplY3Q6IFJlOiBbUEFUQ0ggdjEgMS8zXSBody9wY2ktaG9zdC9h
+c3BlZWRfcGNpZTogRml4IGxvc3QgSU5UeCBpbnRlcnJ1cHRzDQo+IA0KPiBIZWxsbywNCj4gDQo+
+IE9uIDExLzI1LzI2IDA0OjEyLCBKYW1pbiBMaW4gd3JvdGU6DQo+ID4gVGhlIFJDIGhhcyBvbmUg
+aW50ZXJydXB0IGxpbmUgZm9yIGJvdGggSU5UeCBhbmQgTVNJLiBJdCBzaG91bGQgYmUgaGlnaA0K
+PiA+IHdoZW4gKElOVF9TVFMgJiBJTlRfRU4pICE9IDAgb3IgYW4gTVNJIGlzIHBlbmRpbmcuDQo+
+ID4NCj4gPiBUaGUgbW9kZWwgb25seSB1cGRhdGVzIHRoZSBsaW5lIHdoZW4gYSBkZXZpY2UgcmFp
+c2VzIG9yIGxvd2VycyBpdHMNCj4gPiBJTlR4LiBBIHdyaXRlIHRvIElOVF9FTiBkb2VzIG5vdCB1
+cGRhdGUgaXQuIFRoZSBndWVzdCBmaXJtd2FyZSBtYXNrcw0KPiA+IGFuIElOVHggd2hpbGUgdGhl
+IGhhbmRsZXIgcnVucywgc28gYW4gSU5UeCB0aGF0IGNvbWVzIGluIGR1cmluZyB0aGUNCj4gPiBo
+YW5kbGVyIGlzIGxvc3QuDQo+ID4NCj4gPiBGb3IgZXhhbXBsZSwgd2l0aCBJTlREIChiaXQgMywg
+MHg4KToNCj4gPg0KPiA+ICAgIDEuIFRoZSBkZXZpY2UgcmFpc2VzIElOVEQuDQo+ID4gICAgMi4g
+VGhlIGd1ZXN0IGZpcm13YXJlIG1hc2tzIElOVEQuDQo+ID4gICAgMy4gVGhlIGRldmljZSBsb3dl
+cnMgSU5URC4NCj4gPiAgICA0LiBUaGUgZGV2aWNlIHJhaXNlcyBJTlREIGFnYWluLg0KPiA+ICAg
+IDUuIFRoZSBndWVzdCBmaXJtd2FyZSB1bm1hc2tzIElOVEQuDQo+ID4NCj4gPiAgICBzdGVwICBJ
+TlRfRU4gIElOVF9TVFMgIGxpbmUNCj4gPiAgICAxICAgICAweDggICAgIDB4OCAgICAgIDENCj4g
+PiAgICAyICAgICAweDAgICAgIDB4OCAgICAgIDENCj4gPiAgICAzICAgICAweDAgICAgIDB4MCAg
+ICAgIDANCj4gPiAgICA0ICAgICAweDAgICAgIDB4OCAgICAgIDANCj4gPiAgICA1ICAgICAweDgg
+ICAgIDB4OCAgICAgIDAgICAgKHNob3VsZCBiZSAxKQ0KPiA+DQo+ID4gVGhlIGd1ZXN0IG5ldmVy
+IHNlZXMgdGhlIGludGVycnVwdCBmcm9tIHN0ZXAgNC4NCj4gPg0KPiA+IElOVHggYW5kIE1TSSBh
+bHNvIG92ZXJ3cml0ZSBlYWNoIG90aGVyIG9uIHRoZSBsaW5lLiBJZiBhbiBNU0kgaXMNCj4gPiBw
+ZW5kaW5nIChNU0lfU1RTMCA9IDB4MSkgYW5kIGEgZGV2aWNlIGxvd2VycyBJTlRELCB0aGUgbGlu
+ZSBkcm9wcyB0byAwLg0KPiA+IElmIElOVEQgaXMgcGVuZGluZyAoSU5UX1NUUyA9IDB4OCkgYW5k
+IHRoZSBndWVzdCBjbGVhcnMgdGhlIGxhc3QgTVNJLA0KPiA+IHRoZSBsaW5lIGRyb3BzIHRvIDAg
+YXMgd2VsbC4NCj4gPg0KPiA+IENvbXB1dGUgdGhlIGxpbmUgaW4gb25lIHBsYWNlLCBhc3BlZWRf
+cGNpZV9yY191cGRhdGVfaXJxKCksIGFuZCBjYWxsDQo+ID4gaXQgb24gSU5UeCBjaGFuZ2VzLCBN
+U0kgY2hhbmdlcyBhbmQgSU5UX0VOIHdyaXRlcy4NCj4gPg0KPiA+IEZpeGVzOiBmMDAyYWEzNWYz
+MjAgKCJody9wY2ktaG9zdC9hc3BlZWQ6IEFkZCBBU1QyNjAwIFBDSWUgY29uZmlnDQo+ID4gc3Bh
+Y2UgYW5kIGhvc3QgYnJpZGdlIikNCj4gPiBTaWduZWQtb2ZmLWJ5OiBKYW1pbiBMaW4gPGphbWlu
+X2xpbkBhc3BlZWR0ZWNoLmNvbT4NCj4gPiAtLS0NCj4gPiAgIGh3L3BjaS1ob3N0L2FzcGVlZF9w
+Y2llLmMgfCA0MQ0KPiArKysrKysrKysrKysrKysrKysrKysrKysrKysrKy0tLS0tLS0tLS0NCj4g
+PiAgIGh3L3BjaS1ob3N0L3RyYWNlLWV2ZW50cyAgfCAgNiArKystLS0NCj4gPiAgIDIgZmlsZXMg
+Y2hhbmdlZCwgMzQgaW5zZXJ0aW9ucygrKSwgMTMgZGVsZXRpb25zKC0pDQo+ID4NCj4gPiBkaWZm
+IC0tZ2l0IGEvaHcvcGNpLWhvc3QvYXNwZWVkX3BjaWUuYyBiL2h3L3BjaS1ob3N0L2FzcGVlZF9w
+Y2llLmMNCj4gPiBpbmRleCBjZWIwMTBmMjEzLi4yMzYyNDA5YWI3IDEwMDY0NA0KPiA+IC0tLSBh
+L2h3L3BjaS1ob3N0L2FzcGVlZF9wY2llLmMNCj4gPiArKysgYi9ody9wY2ktaG9zdC9hc3BlZWRf
+cGNpZS5jDQo+ID4gQEAgLTg5LDEyICs4OSwyOSBAQCBzdGF0aWMgdm9pZA0KPiA+IGFzcGVlZF9w
+Y2llX3Jvb3RfcG9ydF9jbGFzc19pbml0KE9iamVjdENsYXNzICprbGFzcywNCj4gPg0KPiA+ICAg
+I2RlZmluZSBBU1BFRURfUENJRV9DRkdfUkNfTUFYX01TSSA2NA0KPiA+DQo+ID4gKy8qDQo+ID4g
+KyAqIElOVHggYW5kIE1TSSBzaGFyZSBvbmUgUkMgaW50ZXJydXB0IGxpbmUuIENvbXB1dGUgaXQg
+ZnJvbSBib3RoLCBzbw0KPiA+ICtvbmUNCj4gPiArICogZG9lcyBub3QgbG93ZXIgdGhlIGxpbmUg
+d2hpbGUgdGhlIG90aGVyIGlzIHN0aWxsIHBlbmRpbmcuDQo+ID4gKyAqLw0KPiA+ICtzdGF0aWMg
+dm9pZCBhc3BlZWRfcGNpZV9yY191cGRhdGVfaXJxKEFzcGVlZFBDSUVDZmdTdGF0ZSAqY2ZnKSB7
+DQo+ID4gKyAgICB1aW50MzJfdCBtc2lfc3RzMCA9IGNmZy0+cmVnc1tjZmctPnJjX3JlZ3MtPm1z
+aV9zdHMwX3JlZ107DQo+ID4gKyAgICB1aW50MzJfdCBtc2lfc3RzMSA9IGNmZy0+cmVnc1tjZmct
+PnJjX3JlZ3MtPm1zaV9zdHMxX3JlZ107DQo+ID4gKyAgICB1aW50MzJfdCBpbnRfc3RzID0gY2Zn
+LT5yZWdzW2NmZy0+cmNfcmVncy0+aW50X3N0c19yZWddOw0KPiA+ICsgICAgdWludDMyX3QgaW50
+X2VuID0gY2ZnLT5yZWdzW2NmZy0+cmNfcmVncy0+aW50X2VuX3JlZ107DQo+IA0KPiBzaG91bGRu
+J3Qgd2UgbWFzayB3aXRoIEgyWF9SQ19JTlRfSU5UWF9NQVNLID8gU2FtZSBmb3IgdGhlIE1TSXMu
+DQo+IA0KVGhhbmtzIGZvciB0aGUgcmV2aWV3IGFuZCBzdWdnZXN0aW9ucy4NCldpbGwgZG8uDQoN
+Cj4gPiArICAgIGJvb2wgbGV2ZWw7DQo+ID4gKw0KPiA+ICsgICAgbGV2ZWwgPSAoaW50X3N0cyAm
+IGludF9lbikgfHwgbXNpX3N0czAgfHwgbXNpX3N0czE7DQo+IA0KPiBXaHkgZG9uJ3Qgd2UgY2hl
+Y2sgbXNpX2VuWzAxXSB0b28gPw0KPg0KV2lsbCBkby4NCg0KVGhhbmtzLA0KSmFtaW4NCiANCj4g
+VGhhbmtzLA0KPiANCj4gQy4NCj4gDQo+ID4gKyAgICB0cmFjZV9hc3BlZWRfcGNpZV9yY191cGRh
+dGVfaXJxKGNmZy0+aWQsIGludF9zdHMsIGludF9lbiwgbXNpX3N0czAsDQo+ID4gKyAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgIG1zaV9zdHMxLCBsZXZlbCk7DQo+ID4gKyAgICBx
+ZW11X3NldF9pcnEoY2ZnLT5yYy5pcnEsIGxldmVsKTsgfQ0KPiA+ICsNCj4gPiAgIHN0YXRpYyB2
+b2lkIGFzcGVlZF9wY2llX3JjX3NldF9pcnEodm9pZCAqb3BhcXVlLCBpbnQgaXJxLCBpbnQgbGV2
+ZWwpDQo+ID4gICB7DQo+ID4gICAgICAgQXNwZWVkUENJRVJjU3RhdGUgKnJjID0gKEFzcGVlZFBD
+SUVSY1N0YXRlICopIG9wYXF1ZTsNCj4gPiAgICAgICBBc3BlZWRQQ0lFQ2ZnU3RhdGUgKmNmZyA9
+DQo+ID4gICAgICAgICAgIGNvbnRhaW5lcl9vZihyYywgQXNwZWVkUENJRUNmZ1N0YXRlLCByYyk7
+DQo+ID4gLSAgICBib29sIGludHg7DQo+ID4NCj4gPiAgICAgICBhc3NlcnQoaXJxIDwgUENJX05V
+TV9QSU5TKTsNCj4gPg0KPiA+IEBAIC0xMDQsMTAgKzEyMSw4IEBAIHN0YXRpYyB2b2lkIGFzcGVl
+ZF9wY2llX3JjX3NldF9pcnEodm9pZCAqb3BhcXVlLA0KPiBpbnQgaXJxLCBpbnQgbGV2ZWwpDQo+
+ID4gICAgICAgICAgIGNmZy0+cmVnc1tjZmctPnJjX3JlZ3MtPmludF9zdHNfcmVnXSAmPSB+QklU
+KGlycSk7DQo+ID4gICAgICAgfQ0KPiA+DQo+ID4gLSAgICBpbnR4ID0gISEoY2ZnLT5yZWdzW2Nm
+Zy0+cmNfcmVncy0+aW50X3N0c19yZWddICYNCj4gPiAtICAgICAgICAgICAgICBjZmctPnJlZ3Nb
+Y2ZnLT5yY19yZWdzLT5pbnRfZW5fcmVnXSk7DQo+ID4gLSAgICB0cmFjZV9hc3BlZWRfcGNpZV9y
+Y19pbnR4X3NldF9pcnEoY2ZnLT5pZCwgaXJxLCBpbnR4KTsNCj4gPiAtICAgIHFlbXVfc2V0X2ly
+cShyYy0+aXJxLCBpbnR4KTsNCj4gPiArICAgIHRyYWNlX2FzcGVlZF9wY2llX3JjX2ludHhfc2V0
+X2lycShjZmctPmlkLCBpcnEsIGxldmVsKTsNCj4gPiArICAgIGFzcGVlZF9wY2llX3JjX3VwZGF0
+ZV9pcnEoY2ZnKTsNCj4gPiAgIH0NCj4gPg0KPiA+ICAgc3RhdGljIGludCBhc3BlZWRfcGNpZV9y
+Y19tYXBfaXJxKFBDSURldmljZSAqcGNpX2RldiwgaW50IGlycV9udW0pDQo+ID4gQEAgLTEyOSw3
+ICsxNDQsNyBAQCBzdGF0aWMgdm9pZA0KPiBhc3BlZWRfcGNpZV9yY19tc2lfbm90aWZ5KEFzcGVl
+ZFBDSUVSY1N0YXRlICpyYywgdWludDY0X3QgZGF0YSkNCj4gPiAgICAgICBjZmctPnJlZ3NbcmVn
+XSB8PSBCSVQoZGF0YSAlIDMyKTsNCj4gPg0KPiA+ICAgICAgIHRyYWNlX2FzcGVlZF9wY2llX3Jj
+X21zaV9zZXRfaXJxKGNmZy0+aWQsIGRhdGEsIDEpOw0KPiA+IC0gICAgcWVtdV9zZXRfaXJxKHJj
+LT5pcnEsIDEpOw0KPiA+ICsgICAgYXNwZWVkX3BjaWVfcmNfdXBkYXRlX2lycShjZmcpOw0KPiA+
+ICAgfQ0KPiA+DQo+ID4gICBzdGF0aWMgdm9pZCBhc3BlZWRfcGNpZV9yY19tc2lfd3JpdGUodm9p
+ZCAqb3BhcXVlLCBod2FkZHIgYWRkciwNCj4gPiB1aW50NjRfdCBkYXRhLCBAQCAtNTQxLDYgKzU1
+NiwxMCBAQCBzdGF0aWMgdm9pZA0KPiBhc3BlZWRfcGNpZV9jZmdfd3JpdGUodm9pZCAqb3BhcXVl
+LCBod2FkZHIgYWRkciwgdWludDY0X3QgZGF0YSwNCj4gPiAgICAgICAgICAgICAgIHMtPnJlZ3Nb
+Ul9IMlhfVFhfU1RTXSB8PSBSX0gyWF9UWF9TVFNfSURMRV9NQVNLOw0KPiA+ICAgICAgICAgICB9
+DQo+ID4gICAgICAgICAgIGJyZWFrOw0KPiA+ICsgICAgY2FzZSBSX0gyWF9SQ19IX0lOVF9FTjoN
+Cj4gPiArICAgICAgICBzLT5yZWdzW3JlZ10gPSBkYXRhOw0KPiA+ICsgICAgICAgIGFzcGVlZF9w
+Y2llX3JjX3VwZGF0ZV9pcnEocyk7DQo+ID4gKyAgICAgICAgYnJlYWs7DQo+ID4gICAgICAgLyog
+cHJlc2VydmUgSU5UeCBzdGF0dXMgKi8NCj4gPiAgICAgICBjYXNlIFJfSDJYX1JDX0hfSU5UX1NU
+UzoNCj4gPiAgICAgICAgICAgaWYgKGRhdGEgJiBIMlhfUkNfSU5UX0lOVERPTkVfTUFTSykgeyBA
+QCAtNTY3LDggKzU4Niw3DQo+IEBADQo+ID4gc3RhdGljIHZvaWQgYXNwZWVkX3BjaWVfY2ZnX3dy
+aXRlKHZvaWQgKm9wYXF1ZSwgaHdhZGRyIGFkZHIsIHVpbnQ2NF90DQo+ID4gZGF0YSwNCj4gPg0K
+PiA+ICAgICAgICAgICBpZiAoIXMtPnJlZ3NbUl9IMlhfUkNfSF9NU0lfU1RTMF0gJiYNCj4gPiAg
+ICAgICAgICAgICAgICFzLT5yZWdzW1JfSDJYX1JDX0hfTVNJX1NUUzFdKSB7DQo+ID4gLSAgICAg
+ICAgICAgIHRyYWNlX2FzcGVlZF9wY2llX3JjX21zaV9jbGVhcl9pcnEocy0+aWQsIDApOw0KPiA+
+IC0gICAgICAgICAgICBxZW11X3NldF9pcnEocy0+cmMuaXJxLCAwKTsNCj4gPiArICAgICAgICAg
+ICAgYXNwZWVkX3BjaWVfcmNfdXBkYXRlX2lycShzKTsNCj4gPiAgICAgICAgICAgfQ0KPiA+ICAg
+ICAgICAgICBicmVhazsNCj4gPiAgICAgICBkZWZhdWx0Og0KPiA+IEBAIC03MTgsNiArNzM2LDEw
+IEBAIHN0YXRpYyB2b2lkIGFzcGVlZF8yNzAwX3BjaWVfY2ZnX3dyaXRlKHZvaWQNCj4gKm9wYXF1
+ZSwgaHdhZGRyIGFkZHIsDQo+ID4gICAgICAgICAgIH0NCj4gPiAgICAgICAgICAgYnJlYWs7DQo+
+ID4NCj4gPiArICAgIGNhc2UgUl9IMlhfSU5UX0VOOg0KPiA+ICsgICAgICAgIHMtPnJlZ3NbcmVn
+XSA9IGRhdGE7DQo+ID4gKyAgICAgICAgYXNwZWVkX3BjaWVfcmNfdXBkYXRlX2lycShzKTsNCj4g
+PiArICAgICAgICBicmVhazsNCj4gPiAgICAgICBjYXNlIFJfSDJYX0lOVF9TVFM6DQo+ID4gICAg
+ICAgICAgIHMtPnJlZ3NbcmVnXSAmPSB+ZGF0YSB8IFJfSDJYX0lOVF9TVFNfSU5UWF9NQVNLOw0K
+PiA+ICAgICAgICAgICBicmVhazsNCj4gPiBAQCAtNzQwLDggKzc2Miw3IEBAIHN0YXRpYyB2b2lk
+IGFzcGVlZF8yNzAwX3BjaWVfY2ZnX3dyaXRlKHZvaWQNCj4gPiAqb3BhcXVlLCBod2FkZHIgYWRk
+ciwNCj4gPg0KPiA+ICAgICAgICAgICBpZiAoIXMtPnJlZ3NbUl9IMlhfTVNJX1NUUzBdICYmDQo+
+ID4gICAgICAgICAgICAgICAhcy0+cmVnc1tSX0gyWF9NU0lfU1RTMV0pIHsNCj4gPiAtICAgICAg
+ICAgICAgdHJhY2VfYXNwZWVkX3BjaWVfcmNfbXNpX2NsZWFyX2lycShzLT5pZCwgMCk7DQo+ID4g
+LSAgICAgICAgICAgIHFlbXVfc2V0X2lycShzLT5yYy5pcnEsIDApOw0KPiA+ICsgICAgICAgICAg
+ICBhc3BlZWRfcGNpZV9yY191cGRhdGVfaXJxKHMpOw0KPiA+ICAgICAgICAgICB9DQo+ID4gICAg
+ICAgICAgIGJyZWFrOw0KPiA+ICAgICAgIGRlZmF1bHQ6DQo+ID4gZGlmZiAtLWdpdCBhL2h3L3Bj
+aS1ob3N0L3RyYWNlLWV2ZW50cyBiL2h3L3BjaS1ob3N0L3RyYWNlLWV2ZW50cyBpbmRleA0KPiA+
+IGE2ZmQ4OGMyYzQuLjI2NzMwYmVhZmMgMTAwNjQ0DQo+ID4gLS0tIGEvaHcvcGNpLWhvc3QvdHJh
+Y2UtZXZlbnRzDQo+ID4gKysrIGIvaHcvcGNpLWhvc3QvdHJhY2UtZXZlbnRzDQo+ID4gQEAgLTEs
+MTAgKzEsMTAgQEANCj4gPiAgICMgU2VlIGRvY3MvZGV2ZWwvdHJhY2luZy5yc3QgZm9yIHN5bnRh
+eCBkb2N1bWVudGF0aW9uLg0KPiA+DQo+ID4gICAjIGFzcGVlZF9wY2llLmMNCj4gPiAtYXNwZWVk
+X3BjaWVfcmNfaW50eF9zZXRfaXJxKHVpbnQzMl90IGlkLCBpbnQgbnVtLCBpbnQgbGV2ZWwpICIl
+ZDogbnVtICVkIHNldA0KPiBJUlEgbGV2ZSAlZCINCj4gPiArYXNwZWVkX3BjaWVfcmNfdXBkYXRl
+X2lycSh1aW50MzJfdCBpZCwgdWludDMyX3QgaW50X3N0cywgdWludDMyX3QgaW50X2VuLA0KPiB1
+aW50MzJfdCBtc2lfc3RzMCwgdWludDMyX3QgbXNpX3N0czEsIGludCBsZXZlbCkgIiVkOiBJTlRf
+U1RTIDB4JXggSU5UX0VODQo+IDB4JXggTVNJX1NUUzAgMHgleCBNU0lfU1RTMSAweCV4IGxldmVs
+ICVkIg0KPiA+ICthc3BlZWRfcGNpZV9yY19pbnR4X3NldF9pcnEodWludDMyX3QgaWQsIGludCBu
+dW0sIGludCBsZXZlbCkgIiVkOiBJTlR4ICVkDQo+IGxldmVsICVkIg0KPiA+ICAgYXNwZWVkX3Bj
+aWVfcmNfbXNpX25vdGlmeSh1aW50MzJfdCBpZCwgdWludDY0X3QgYWRkciwgdWludDY0X3QgZGF0
+YSkNCj4gPiAiJWQ6IDB4JSIgUFJJeDY0ICIgZGF0YSAweCUiIFBSSXg2NCAtYXNwZWVkX3BjaWVf
+cmNfbXNpX3NldF9pcnEodWludDMyX3QNCj4gaWQsIHVpbnQ2NF90IHVubSwgaW50IGxldmVsKSAi
+JWQ6IG51bSAweCUiIFBSSXg2NCAiIHNldCBJUlEgbGV2ZWwgJWQiDQo+ID4gLWFzcGVlZF9wY2ll
+X3JjX21zaV9jbGVhcl9pcnEodWludDMyX3QgaWQsIGludCBsZXZlbCkgIiVkOiBjbGVhciBJUlEg
+bGV2ZWwNCj4gJWQiDQo+ID4gK2FzcGVlZF9wY2llX3JjX21zaV9zZXRfaXJxKHVpbnQzMl90IGlk
+LCB1aW50NjRfdCBudW0sIGludCBsZXZlbCkgIiVkOiBudW0NCj4gMHglIiBQUkl4NjQgIiBzZXQg
+SVJRIGxldmVsICVkIg0KPiA+ICAgYXNwZWVkX3BjaWVfY2ZnX3JlYWQodWludDMyX3QgaWQsIHVp
+bnQ2NF90IGFkZHIsIHVpbnQzMl90IHZhbHVlKSAiJWQ6DQo+IGFkZHIgMHglIiBQUkl4NjQgIiB2
+YWx1ZSAweCUiIFBSSXgzMg0KPiA+ICAgYXNwZWVkX3BjaWVfY2ZnX3dyaXRlKHVpbnQzMl90IGlk
+LCB1aW50NjRfdCBhZGRyLCB1aW50MzJfdCB2YWx1ZSkgIiVkOg0KPiBhZGRyIDB4JSIgUFJJeDY0
+ICIgdmFsdWUgMHglIiBQUkl4MzINCj4gPiAgIGFzcGVlZF9wY2llX2NmZ19ydyh1aW50MzJfdCBp
+ZCwgY29uc3QgY2hhciAqZGlyLCB1aW50OF90IGJ1cywNCj4gPiB1aW50OF90IGRldmZuLCB1aW50
+NjRfdCBhZGRyLCB1aW50NjRfdCBkYXRhKSAiJWQ6ICVzIGJ1czoweCV4DQo+ID4gZGV2Zm46MHgl
+eCBhZGRyIDB4JSIgUFJJeDY0ICIgZGF0YSAweCUiIFBSSXg2NA0KDQo=
 

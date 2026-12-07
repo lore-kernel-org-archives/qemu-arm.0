@@ -1,56 +1,55 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 926BD606A333
-	for <qemu-arm@archiver.kernel.org>; Mon,  7 Dec 2026 17:42:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE438606A31D
+	for <qemu-arm@archiver.kernel.org>; Mon,  7 Dec 2026 17:43:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=v7UfH04G
+	dkim=pass (2048-bit key, unprotected) header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=sEpT8mwa
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xacj9-0005es-Jf; Mon, 07 Dec 2026 12:42:15 -0500
+	id 1xack3-000637-B8; Mon, 07 Dec 2026 12:43:14 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xacj3-0005dk-V3
- for qemu-arm@nongnu.org; Mon, 07 Dec 2026 12:42:11 -0500
-Received: from 3.mo528.mail-out.ovh.net ([46.105.54.122])
+ (Exim 4.90_1) (envelope-from <clg@kaod.org>)
+ id 1xacjT-0005hE-1o; Mon, 07 Dec 2026 12:42:36 -0500
+Received: from smtpout1.mo2.mail-out.ovh.net ([79.137.123.219])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xaciy-00028q-Jl
- for qemu-arm@nongnu.org; Mon, 07 Dec 2026 12:42:09 -0500
+ (Exim 4.90_1) (envelope-from <clg@kaod.org>)
+ id 1xacjP-0002Ak-1W; Mon, 07 Dec 2026 12:42:34 -0500
 Received: from director2.derp.mail-out.ovh.net
  (director2.derp.mail-out.ovh.net [79.137.60.36])
- by mo528.mail-out.ovh.net (Postfix) with ESMTPS id 4jjqD64kz7z64gV;
- Mon,  7 Dec 2026 17:41:58 +0000 (UTC)
+ by mo2.mail-out.ovh.net (Postfix) with ESMTPS id 4jjqDb2jfrz420P;
+ Mon,  7 Dec 2026 17:42:23 +0000 (UTC)
 Received: from director2.derp.mail-out.ovh.net
  (director2.derp.mail-out.ovh.net. [127.0.0.1])
  by director2.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
- for <alistair@alistair23.me>; Mon,  7 Dec 2026 17:41:58 +0000 (UTC)
-Received: from mta11.priv.ovhmail-u2.ea.mail.ovh.net (unknown [10.110.54.195])
+ for <alistair@alistair23.me>; Mon,  7 Dec 2026 17:42:23 +0000 (UTC)
+Received: from mta11.priv.ovhmail-u2.ea.mail.ovh.net (unknown [10.110.54.105])
  by director2.derp.mail-out.ovh.net (Postfix) with ESMTPS id
- 4jjqD63zfxz1xqZ; Mon,  7 Dec 2026 17:41:58 +0000 (UTC)
-Received: from kaod.org (unknown [10.1.6.0])
+ 4jjqDb1gKwz1xpZ; Mon,  7 Dec 2026 17:42:23 +0000 (UTC)
+Received: from kaod.org (unknown [10.1.6.2])
  (Authenticated sender: clg@kaod.org)
  by mta11.priv.ovhmail-u2.ea.mail.ovh.net (Postfix) with ESMTPSA id
- EB304240440B; Mon,  7 Dec 2026 17:41:57 +0000 (UTC)
+ 3952F240440B; Mon,  7 Dec 2026 17:42:22 +0000 (UTC)
 Authentication-Results: garm.ovh; auth=pass
- (GARM-96R001428f09c2-746d-43e7-a685-1c99effba2d4,
+ (GARM-113S007668d1b92-be60-4c97-830b-d14abdd7ca69,
  1A752642DE65443E0F43A06E821E1853070CCC1D) smtp.auth=clg@kaod.org
 X-OVh-ClientIp: 82.64.250.170
-Message-ID: <ee135b8e-c81f-4df1-894d-cd4bb231e307@kaod.org>
-Date: Mon, 7 Dec 2026 18:41:57 +0100
+Message-ID: <a6c66e97-a52e-4e13-8ba0-f8d55b9ec7b8@kaod.org>
+Date: Mon, 7 Dec 2026 18:42:21 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/10] hw/block: m25p80: Fix program and erase boundaries
+Subject: Re: [PATCH 05/10] tests/qtest: Cover m25p80 programming geometries
 To: Bin Meng <bin.meng@processmission.com>, QEMU <qemu-devel@nongnu.org>
 Cc: Alistair Francis <alistair@alistair23.me>, Fabiano Rosas
- <farosas@suse.de>, Hanna Reitz <hreitz@redhat.com>,
- Jamin Lin <jamin_lin@aspeedtech.com>, Kane Chen <kane_chen@aspeedtech.com>,
- Kevin Wolf <kwolf@redhat.com>, Laurent Vivier <lvivier@redhat.com>,
+ <farosas@suse.de>, Jamin Lin <jamin_lin@aspeedtech.com>,
+ Kane Chen <kane_chen@aspeedtech.com>, Laurent Vivier <lvivier@redhat.com>,
  Paolo Bonzini <pbonzini@redhat.com>, Peter Maydell
- <peter.maydell@linaro.org>, qemu-arm@nongnu.org, qemu-block@nongnu.org,
- Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+ <peter.maydell@linaro.org>, qemu-arm@nongnu.org
 References: <20261205163305.1623319-1-bin.meng@processmission.com>
+ <20261205163305.1623319-6-bin.meng@processmission.com>
 From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>
 Content-Language: en-US, fr
 Autocrypt: addr=clg@kaod.org; keydata=
@@ -95,30 +94,30 @@ Autocrypt: addr=clg@kaod.org; keydata=
  3GlqivBNkmYsHYSlFsbxc37E1HpTEaSWsGfAHQoPn9qrDJgsgcbBVc1gkUT6hnxShKPp4Pls
  ZVMNjvPAnr5TEBgHkk54HQRhhwcYv1T2QumQizDiU6iOrUzBThaMhZO3i927SG2DwWDVzZlt
  KrCMD1aMPvb3NU8FOYRhNmIFR3fcalYr+9gDuVKe8BVz4atMOoktmt0GWTOC8P4=
-In-Reply-To: <20261205163305.1623319-1-bin.meng@processmission.com>
+In-Reply-To: <20261205163305.1623319-6-bin.meng@processmission.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-x-ovh-tracer-id: 17286504223889337389
+Content-Transfer-Encoding: 8bit
+x-ovh-tracer-id: 17293541094858271789
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTF3Zw5lbIRZEQ98Vpzluevt+ops+69qRAUZN9qk2+y4Ot6wQvfla6+UKcwdEQDehAEt5IKZI7jtKr70RcLymuINMWXOjZBh21Zrc9YK1B/1JbRa0vGPP6RcBmSN0c8iZFmvyRz7SgVNvxf3sxG3+zxBN2qSha3InOcBQuS5HYcqp3JDYSL1n5dnCHNUdIu9s9B1aQZwAJmxyYchu1Pr3UQBLaHk93hZLaVOxypaj4AQg/pVVoXo0/VSj7SUubXe6q4Cwiof9YM5KPY7y94bpEBtoTXEIYQgTV/Oax88P6nCgqunfG7EJN7W+EzsBRm41QXxrXtPLdsSfIyhIfmi1Fjuex6SMTOLuZRbAtp37ZO8MPlq+xoUAbG6Qj5zxgjKjbnF15FdDadgh6vRp93XBVgnO+7Y5euu4YA7Nhal/vUqGeDWi0Rq3gn/sftNih85MxEzLXWs0/lfkh8WnmtOODqoS/Ww5gQWpoi8BC70mQccPHXZQcwd8Qhr9ZarVtVgU4+P32PK87e/kQ3+nBmHsfbjnyItA70Gs/HfX8KahlHURnekiRECbZqcFboOZMzUCEyXcacwGNj0BODx5FKap1dyn88I1NkAWPJxFkpkgMTu2DQdVTE8O6YZo97erq0d02zWOKBAqzMrxdUhaXhxQax/iRcfgnneiohjsw5PDKr9EQ
-DKIM-Signature: a=rsa-sha256; bh=DnXutxivpYHzgzGuvhaprVTUjSKD5CwVWA6ckON4/Qg=; 
+X-VR-SPAMCAUSE: dmFkZTERBDUhbFLsEMLzM1O964aDnzViaDNmDD3hGr1Vv3uVNfZ+66DytlLUoNMUhdYbpoKfPhjOUo7zDNzvpfnP+bp6yg82/9QJAAzK0VD3io1nm+hVi2Oen8HBduakWq0mQ4b1Aalhb1xEq8MjmFaCD8vDnRrlCEB+kbIHfdtutOlcRKEdD1IUUDaoxLgRPkWNXZKYkQTm3F9Ni/R4EQaAy4MWB0KEqsOPpRtbAte5hMABIiVIl4XTYSh4yxriB7j7rceTWb668MH7XXSZkHIvW8qT4jZjev5qf5X69/G5Z7jgSIu5EZvGxlW1mOKvNhajSrq7kZplLU0cyFGYEe5e79ZrgvRJV0TRp0rzoNiJhmMsjqwXHnYmw3NTEtWE1V7c6MtntzNcXZIBkb5CHelFeHcc6b/fXJpo3DKKpk20AqWxiVcmKWGyDPD6vAIOjpybU5kNUxmPajK/Ke8vIcKg1Y0+fEZVJJLSyxz4NbgWdKM7tYrjS+M9svQ/u2tH9DDX6mecKokrDGf4QUQhvJyAz/r9va5a9JpgxkXhiOjyKGjsmz3XlfHzJmSfy1KjWShpaDYCK8A6L9qPkL/2x15TsvTtTJq/m4JqZ1nD6isbg/ZMYyzPNkSkoqLKlfsZc13EdLvPAp9FmAKlr2B1mVZ/+dcq5oUhMx7McrjQtQd/Siz3fg
+DKIM-Signature: a=rsa-sha256; bh=pVYNiYPwts8OPZm88lYPZuZck+GDHxy3PqkZvH2BM44=; 
  c=relaxed/relaxed; d=kaod.org; h=From; s=ovhmo393970-selector1;
- t=1796665319; v=1;
- b=v7UfH04GLB86cR6iV2N0bJGDiJ49VWdQYGalGNNJfc7nIm9TaCPyTA9euOeudZMYNIQFkNwD
- t4KwrsWNj/tClfyPp30WEdbR/PUgp1Jj6TTgZlnk3pKABe/pl2NYzoK5bBneHiKKWD3XAOYloIW
- Ek2O0w4stE0nTVC8EcR4HuHnR2dlgxpbVdl/iPIhv1H/8BTXLp8hI3IMVxKn1SJlwpru/8FoApt
- YOs0Wp2L7b0y9NjPxLRKNvBwZTY0SVoAFoseY07JW0l51JhfOHF8fpV3xnZcfdv3BorQIZeBnM/
- DNrA7kyCt7zOts+ypsoZ7RXAcRQ4ToY34bXpyt/jY1/7Q==
-Received-SPF: pass client-ip=46.105.54.122; envelope-from=clg@kaod.org;
- helo=3.mo528.mail-out.ovh.net
+ t=1796665344; v=1;
+ b=sEpT8mwae7kss4qtKyUxipMBLP7pQN06bFTuWqAfLJsAAfsfZItSv/lVlwCQMIABwjT45MNh
+ LzHUPDKVq1WyyaFwIf4C6EnwmxrVtf6LYFYbdtUyJQXfegtIvXeT3oVaq7boafTkoNmclgH8GCQ
+ PNevlH0jSRqoFoyfspFQbmxV0Mi+N3YWqKjio+xMQ4DZBzEXzDYCRPaiqaXI6de2kRPaVmNFqsc
+ m1KVm/I1UnRcPCtObuyFybtlceT3diClVVJ2YDVoAXa/oOB4B8RUZEs/3wfU03nEzjb6L8spauT
+ UqP7WFpvwcQi93he5iL+ANC1lsWKAsPUVuI1+VO83EX0A==
+Received-SPF: pass client-ip=79.137.123.219; envelope-from=clg@kaod.org;
+ helo=smtpout1.mo2.mail-out.ovh.net
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -130,71 +129,196 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello Bin,
-
 On 12/5/26 17:32, Bin Meng wrote:
+> The board tests exercise 256-byte NOR pages but leave other programming
+> geometries and Byte Program commands uncovered.
 > 
-> This series corrects fixed and configurable programming page sizes.
-> It also wraps page-program writes within the selected page and aligns
-> erase addresses to the containing erase unit.
+> Add a common flash fixture with representative cases for a 64-byte
+> EEPROM, a fixed 512-byte Spansion part, Atmel and SST byte-program
+> devices, and both FS-S page configurations. Check aligned writes and
+> the untouched following page. Exercise s25fl512s at 20 MiB with
+> four-byte addresses, and check its 24-bit alias for unintended writes.
 > 
-> Qtests cover programming geometries, page wrapping, SST AAI, four-byte
-> addressing, and unaligned erases.
-> 
-> 
-> Bin Meng (10):
->    hw/block: m25p80: Use 512-byte pages for fixed-page Spansion parts
->    hw/block: m25p80: Correct AT25 EEPROM page sizes
->    hw/block: m25p80: Limit Byte Program commands to one byte
->    hw/block: m25p80: Derive FS-S page sizes from reset configuration
->    tests/qtest: Cover m25p80 programming geometries
->    tests/qtest: Cover SST AAI word programming
->    hw/block: m25p80: Wrap page program writes within the page
->    tests/qtest: Exercise flash page-program wrapping
->    hw/block: m25p80: Align erase addresses to the erase unit
->    tests/qtest: Check unaligned flash sector erases
-> 
->   tests/qtest/aspeed-smc-utils.h |   4 ++
->   hw/block/m25p80.c              |  76 ++++++++++++++------
->   tests/qtest/aspeed-smc-utils.c | 123 +++++++++++++++++++++++++++++++--
->   tests/qtest/aspeed_smc-test.c  |  59 ++++++++++++++++
->   4 files changed, 238 insertions(+), 24 deletions(-)
-> 
+> Signed-off-by: Bin Meng <bin.meng@processmission.com>
 > ---
-> base-commit: 1774f2209b91274da1b83294a08ae1ab08995cd6
-> branch: m25p80
 > 
+>   tests/qtest/aspeed-smc-utils.h |  2 ++
+>   tests/qtest/aspeed-smc-utils.c | 66 ++++++++++++++++++++++++++++++++++
+>   tests/qtest/aspeed_smc-test.c  | 49 +++++++++++++++++++++++++
+>   3 files changed, 117 insertions(+)
+> 
+> diff --git a/tests/qtest/aspeed-smc-utils.h b/tests/qtest/aspeed-smc-utils.h
+> index e4f538e5794..b61cf8ec56e 100644
+> --- a/tests/qtest/aspeed-smc-utils.h
+> +++ b/tests/qtest/aspeed-smc-utils.h
+> @@ -76,6 +76,8 @@ void aspeed_smc_test_read_jedec(const void *data);
+>   void aspeed_smc_test_erase_sector(const void *data);
+>   void aspeed_smc_test_erase_all(const void *data);
+>   void aspeed_smc_test_write_page(const void *data);
+> +void aspeed_smc_test_page_program(const AspeedSMCTestData *data,
+> +                                 uint32_t page_size, unsigned int addr_len);
+>   void aspeed_smc_test_read_page_mem(const void *data);
+>   void aspeed_smc_test_write_page_mem(const void *data);
+>   void aspeed_smc_test_read_status_reg(const void *data);
+> diff --git a/tests/qtest/aspeed-smc-utils.c b/tests/qtest/aspeed-smc-utils.c
+> index 146332240d6..b71b1843f92 100644
+> --- a/tests/qtest/aspeed-smc-utils.c
+> +++ b/tests/qtest/aspeed-smc-utils.c
+> @@ -401,6 +401,72 @@ void aspeed_smc_test_write_page(const void *data)
+>       test_write_page(data, read_page);
+>   }
+>   
+> +static void flash_write_addr(const AspeedSMCTestData *data, uint32_t addr,
+> +                             unsigned int addr_len)
+> +{
+> +    for (int i = addr_len - 1; i >= 0; i--) {
+> +        flash_writeb(data, 0, addr >> (i * 8));
+> +    }
+> +}
+> +
+> +void aspeed_smc_test_page_program(const AspeedSMCTestData *data,
+> +                                 uint32_t page_size, unsigned int addr_len)
+> +{
+> +    uint32_t offsets[] = { 0 };
+> +
+> +    spi_conf(data, 1 << (CONF_ENABLE_W0 + data->cs));
+> +    if (addr_len == 4) {
+> +        spi_ctrl_start_user(data);
+> +        flash_writeb(data, 0, EN_4BYTE_ADDR);
+> +        spi_ctrl_stop_user(data);
+> +    }
+> +
+> +    for (int test = 0; test < ARRAY_SIZE(offsets); test++) {
+> +        uint32_t addr = data->page_addr + test * page_size * 3;
+> +
+> +        spi_ctrl_start_user(data);
+> +        flash_writeb(data, 0, WREN);
+> +        spi_ctrl_stop_user(data);
+> +
+> +        spi_ctrl_start_user(data);
+> +        flash_writeb(data, 0, PP);
+> +        flash_write_addr(data, addr + offsets[test], addr_len);
+> +        for (uint32_t i = 0; i < page_size; i++) {
+> +            uint32_t offset = (offsets[test] + i) % page_size;
+> +
+> +            flash_writeb(data, 0, 0xa5 ^ offset);
+> +        }
+> +        if (page_size == 1) {
+> +            /* Extra bytes must not modify the byte or its neighbours */
+> +            flash_writeb(data, 0, 0);
+> +            flash_writeb(data, 0, 0);
+> +        }
+> +        spi_ctrl_stop_user(data);
+> +
+> +        spi_ctrl_start_user(data);
+> +        flash_writeb(data, 0, READ);
+> +        flash_write_addr(data, addr, addr_len);
+> +        for (uint32_t i = 0; i < page_size; i++) {
+> +            g_assert_cmphex(flash_readb(data, 0), ==, (uint8_t)(0xa5 ^ i));
+> +        }
+> +        for (uint32_t i = 0; i < page_size; i++) {
+> +            g_assert_cmphex(flash_readb(data, 0), ==, 0xff);
+> +        }
+> +        spi_ctrl_stop_user(data);
+> +
+> +        if (addr_len == 4 && addr >= 0x1000000) {
+> +            /* Catch truncation to a 24-bit address */
+> +            spi_ctrl_start_user(data);
+> +            flash_writeb(data, 0, READ);
+> +            flash_write_addr(data, addr & 0xffffff, addr_len);
+> +            for (uint32_t i = 0; i < page_size; i++) {
+> +                g_assert_cmphex(flash_readb(data, 0), ==, 0xff);
+> +            }
+> +            spi_ctrl_stop_user(data);
+> +        }
+> +    }
+> +}
+> +
+>   static void test_read_page_mem(const AspeedSMCTestData *test_data,
+>                                  read_page_mem_fn reader)
+>   {
+> diff --git a/tests/qtest/aspeed_smc-test.c b/tests/qtest/aspeed_smc-test.c
+> index 34010e283f2..b5ba981440a 100644
+> --- a/tests/qtest/aspeed_smc-test.c
+> +++ b/tests/qtest/aspeed_smc-test.c
+> @@ -296,8 +296,49 @@ static void test_ast1040_evb(AspeedSMCTestData *data)
+>                           data, aspeed_smc_test_write_page_qor);
+>   }
+>   
+> +static void init_flash(AspeedSMCTestData *data, const char *model,
+> +                       uint32_t page_addr, const char *options)
+> +{
+> +    *data = (AspeedSMCTestData) {
+> +        .flash_base = 0x20000000,
+> +        .spi_base = 0x1E620000,
+> +        .page_addr = page_addr,
+> +    };
+> +    data->s = qtest_initf("-machine ast2500-evb,fmc-model=%s %s", model,
+> +                         options ?: "");
+> +}
+> +
+> +typedef struct FlashPageTestData {
+> +    const char *model;
+> +    uint32_t page_size;
+> +    unsigned int addr_len;
+> +    uint32_t page_addr;
+> +    const char *options;
+> +} FlashPageTestData;
+> +
+> +static void test_flash_page_program(const void *opaque)
+> +{
+> +    const FlashPageTestData *test = opaque;
+> +    AspeedSMCTestData data;
+> +
+> +    init_flash(&data, test->model, test->page_addr, test->options);
+> +    aspeed_smc_test_page_program(&data, test->page_size, test->addr_len);
+> +    qtest_quit(data.s);
+> +}
+> +
+>   int main(int argc, char **argv)
+>   {
+> +    static const FlashPageTestData page_program_models[] = {
+> +        /* Exercise four-byte addressing at 20 MiB */
+> +        { "s25fl512s", 512, 4, 0x1400000, NULL },
+> +        { "at25128a-nonjedec", 64, 2, 0x1000, NULL },
+> +        { "at26f004", 1, 3, 0x1000, NULL },
+> +        { "sst25vf040b", 1, 3, 0x1000, NULL },
+> +        { "s25fs512s", 256, 3, 0x1000,
+> +          "-global s25fs512s.spansion-cr3nv=0x2" },
+> +        { "s25fs512s", 512, 3, 0x1000,
+> +          "-global s25fs512s.spansion-cr3nv=0x12" },
+> +    };
+>       AspeedSMCTestData palmetto_data;
+>       AspeedSMCTestData ast2500_evb_data;
+>       AspeedSMCTestData ast2600_evb_data;
+> @@ -312,6 +353,14 @@ int main(int argc, char **argv)
+>       test_ast2600_evb(&ast2600_evb_data);
+>       test_ast1030_evb(&ast1030_evb_data);
+>       test_ast1040_evb(&ast1040_evb_data);
+> +
+> +    for (int i = 0; i < ARRAY_SIZE(page_program_models); i++) {
+> +        const FlashPageTestData *test = &page_program_models[i];
+> +        g_autofree char *path = g_strdup_printf("/m25p80/%s/page-program-%u",
+> +                                               test->model, test->page_size);
+> +
+> +        qtest_add_data_func(path, test, test_flash_page_program);
+> +    }
+>       ret = g_test_run();
+>   
+>       qtest_quit(palmetto_data.s);
 
-Anirudh contributed a new series clearing WEL. See [1].
-
-In patch 3, doing :
-
-    s->state = STATE_IGNORING_DATA
-
-introduces a regression, on top of [1], for AT26F004 and the SST25VF/WF
-family (1 byte program). The fix would be :
-
-@@ -1625,7 +1625,8 @@ static int m25p80_cs(SSIPeripheral *ss,
-              complete_collecting_data(s);
-          }
-          /* Deassert WEL at the end of a non-AAI page program */
--        if (s->state == STATE_PAGE_PROGRAM && !s->aai_enable) {
-+        if ((s->state == STATE_PAGE_PROGRAM ||
-+             s->state == STATE_IGNORING_DATA) && !s->aai_enable) {
-              s->write_enable = false;
-          }
-
-How should we proceed ? May be you could include Anirudh's series and
-fold the fix into patch 3 to avoid a follow-up ?
+Reviewed-by: Cédric Le Goater <clg@kaod.org>
 
 Thanks,
 
-[1] https://lore.kernel.org/qemu-devel/20261128-m25p80_write_enable_fix-v3-0-3868feabf9a8@oss.tenstorrent.com/
+C.
+
 

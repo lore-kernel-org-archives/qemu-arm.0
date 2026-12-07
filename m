@@ -1,97 +1,97 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D746606A6BF
-	for <qemu-arm@archiver.kernel.org>; Mon,  7 Dec 2026 15:46:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5AA6606A31D
+	for <qemu-arm@archiver.kernel.org>; Mon,  7 Dec 2026 15:46:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DbcF+8FG
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=l2CEUZp4
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xaav1-0000hh-3i; Mon, 07 Dec 2026 10:46:24 -0500
+	id 1xaav8-0000jq-OB; Mon, 07 Dec 2026 10:46:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xaauu-0000et-TI
+ id 1xaauu-0000eu-TR
  for qemu-arm@nongnu.org; Mon, 07 Dec 2026 10:46:19 -0500
-Received: from mail-ej1-x629.google.com ([2a00:1450:4864:20::629])
+Received: from mail-ej1-x635.google.com ([2a00:1450:4864:20::635])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xaaur-000092-Co
+ id 1xaaus-0000Ar-4W
  for qemu-arm@nongnu.org; Mon, 07 Dec 2026 10:46:16 -0500
-Received: by mail-ej1-x629.google.com with SMTP id
- a640c23a62f3a-c55429585ecso265443566b.3
- for <qemu-arm@nongnu.org>; Mon, 07 Dec 2026 07:46:12 -0800 (PST)
+Received: by mail-ej1-x635.google.com with SMTP id
+ a640c23a62f3a-c516a574bffso551474966b.3
+ for <qemu-arm@nongnu.org>; Mon, 07 Dec 2026 07:46:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=linaro.org; s=google; t=1796658372; x=1797263172; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=8MtfEi+USGtfVF6dnYQbMEPN+MsO9m7mOihRBNy6PD4=;
- b=DbcF+8FG5EnNNOsVvTQ91BIQfht7Ash0bJKYUJdBfbHa2K6Uewk2ONEdO2LlbcCBI6
- 7VViGWFHdNVPC96h7bNfhSQIvavXKzWp7hK8IbvhPgpmndrMHazccJSxONbJVS+MAKSc
- IFZfTwQgx7ZSqRYGo5cgnAmawkb1UO7WBwExfndQQEA1rAPeM407XECsg9gWjIDPeBUx
- cvOUO1eErK3hIuLQ5agGakffwBwoyRj9rvbJNKz8cXe+ddOBUhMqh1AE+dnm9zXZgKQR
- zZ0utbx84WBYwxgmGS4/nni0/jMjlwq5m/OdjGWGECARo1oo3SoThm038ky9KNd0Nd74
- fCgA==
+ bh=CWNUkIxQIAPNjxp/vErbthZuXja+VwlhTxp4zcn01uA=;
+ b=l2CEUZp4hb2hH0n9zWfoybJmV9+k+K9NOc7Xl2PlCErTcofTelFEOqMyCB67G5PYwV
+ P2EFPloWijRylMJqvuP/R+fmFFZdilLzx8FL5jVGdv5hg6tH2CfbVIXMbJo91iY6QQdG
+ /LfixmGQIjckyXivQm1XcHmcjR/sWjqIZWWkJ50FlyyPEPCVR2H2DzNF/3GyEJYIr+gv
+ aVyPnq0s4MxgZtpSdu3ewZZ0HnJctCuWnN2SYz+vKQS8Pk2p/4xgI1xZ1pl8JJgjLWwm
+ unvCVMfNZ4nSv1DGOLNs0byUPFm5lRstED75b9iBqNUyKjy8uaioxtEsEx7uBZjyeLOj
+ WOZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1796658372; x=1797263172;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=8MtfEi+USGtfVF6dnYQbMEPN+MsO9m7mOihRBNy6PD4=;
- b=okGw7q2zTJmSuQTlgluizUSXuUAQFtwjBq9wfD7CmfC1TxLVf1t1swTt/+zqXXG/zt
- Hvbc4MU2PU3v1KjECcs6cwDUghv8KwxX7TsF7LCsRgcEAeG7tTW9D0yBMB9/+0P6rbg4
- ji48xxcZXFKTQw6DwoCPX4zp3raH4Bl1oprffGZl3kiLy2wQXsbCbv3xmzdhDa5AEMfm
- Hs89OOggPYzZD0YCJFn42gsgnXGzllK+Sjwa600yawaB4OSZ5yxpb6NVc9sbsq0JFjUz
- kSL1rynhn408ACy3l0YtlicXXwzLU6wQVzoCaybTsKi/sz3ulQENLguh+IFKzd9Vb0eD
- VcBA==
+ bh=CWNUkIxQIAPNjxp/vErbthZuXja+VwlhTxp4zcn01uA=;
+ b=C4ACRmpvusROsLOofFQgybbGlQ5AOtWlFT7RTGRxr1NJ1ywlcq+5n+cM1na6medAkw
+ T4tl3+RoRwfs3OexpVIA5DDRUfYPgqsoVq6NMXtgYpv0O5/EZKXZzKRMHZwA0V4HiJak
+ W1WvgXzep+FZvNwsnT/Wv5uCYcZNv9p/3xePYTgPzei78g7PJRE0Ux6d/QXXXdxxLF0H
+ 3uvd6YFaH151MyYJy1gdDbskg/V8/ssaOfwueEqDlBoJP3ORLG6ciqGsksUieGqH6qZ5
+ 1rcLcrW0BTCHjOft/n8JDtIEPUip2CuxTR0o5FkHiaC0ws2MScz9IjtJNqaQN0n04Dqr
+ aT/A==
 X-Forwarded-Encrypted: i=1;
- AL+hErGMz1ydljISaV/xC02vk3YCWcPMeiLIOUOvyB5F0i6dJHNelVaS34v81p4V3uq6ZOVlPA7IsecQiA==@nongnu.org
-X-Gm-Message-State: APuU4Z8a3jAZinwlwUNS/P3YtJ2/NtdqP28bDJHI3xjObdWKFct1lG2z
- 9aBLgUUjCO9Imao/wVx4NhDDGZQCCSzuT/unRjQOqDeadv0GwFOj34OXH8QCAe0lnpw=
-X-Gm-Gg: AZFdTZdr6/rwlaD+NcLigTCvPO6Xd+hTKFVBf9W+3DMgnCfxnSo1su7IhruBqa2GLBn
- TnODI9vxtyuwtD1oSv2oDVPX74R7O/cwlMml/hAfVzSlTvBgxJoCxtquIr6nR8SZokX6nv8EZYd
- JXod8LIfxNgRsH0uc63oMy0mQaCInxz+888/vRYy5mE7DhGNYvNHM9wDeGD27Soyy+lHEQULnuJ
- lPnCr8kqDX1rsv3smIJ15VhNwZd2bmtbMmT0qgxZ1/g/eeiXBz5Ieq64SOwDCQCcd9BMZC9VCrk
- u95mMInAu3o0IW6MYPp19k6V3rQFG/jWu2CGgbKjjENsxradCu2ugQPPnK/5L6EZ6cT7G6oe45u
- Qz8tfh7zrVvqGRTAnHHqlODgOuKCxGrFQ3M+oWXga4zd4J0YIYiwkfe9cddKXIXwJU6DaQlmin9
- YETNrBhort+fSF5O8IWxoooGHLYGar4pDQDktidcJUOSZgVjdN2Ug3nbSYtaSuPUOyah4mYLESQ
- 60imGkbYUA4aJCF8sexnN1ix6qeVNxQtnqNw2sfs1n88VeoaFTmlIba9uIDZr+uB5zWkzm7SgmL
- bCr1L9aqot2R7cJ+OeFJIBk8OILxL0Zq2S4oGsyYwvO6jgjl2drCQhla0WFOm3VFpoap5veRo4i
- g/q8pgOqdB19GNfHlSbuOZPCzcGeEpDi4cnWK1MeQ8toL
-X-Received: by 2002:a17:907:9346:b0:c50:5996:5b89 with SMTP id
- a640c23a62f3a-c52624d26bfmr616968066b.23.1796658370586; 
- Mon, 07 Dec 2026 07:46:10 -0800 (PST)
+ AL+hErFt9wf4UEggclDfLjaAu4rrxJRrMU3IewXRn6DxtF6o+uicXzMvgMsXbxLcAOFzKGWuv7rfKvy2sQ==@nongnu.org
+X-Gm-Message-State: APuU4Z+6dS+o+D2t/Ec3UN4aLvJwVHp+jNjbS8SeTAtk0rBY8tengMls
+ QoX3QtFBeTBASjcXZ7jivz+Kl1X59nrCZUzb3I5iUa2/CfRLhQRTp3Ui/oSeR1EQTt4=
+X-Gm-Gg: AZFdTZd/FNJGUWMjtPeM4fa69A269y+JftTz280cQISQo+ZMklGqE/2TGhMjRq3UMUZ
+ ufxzK2Jb+Q8ICQU9MTD5audEoxF9f7exDIOQ4uizRnytLBYViRMmWfs7kw1VU9WnuAprZG6dzUN
+ M98u/Mv/tLhoO9ysChrbMdE4WpX/V3XUMjBmytMFFNQF9c+PzLo/oJlPA+/Q2Mji4ZTx7xyoXpE
+ n5ZBDBu2sLTpUleBJrVeLAYMaCJ01Q0ED49FVnW4bpssrSdKNxwb93nfW/LkoNZWXegobx2pxjL
+ N9vUH2a09XTs6eChlimqVB4Zgk44t+29v/mpT1VB1iDI67lZS917CxzTSCCTuUalmrU2hrBIrMZ
+ FcH9jyXcJWQZh1rtjwopN2kSmb55RScB+jCaN+FGJMldWS9V+4Zm6u7/YciI9NRqR7wEXPd6RSx
+ rCqhIOZ/8mL9Nkm03cpIRArsKkhuwlyxR/hoOAfHuz3SSJQo+kgTEMKUVJPVWnauK4Tph83IlK2
+ T6l1Dj5MjqHUI51Yh3xmgHmlEUCROGvWvotV8f7/8lP3ALzNapBuylLWqp20MuidusEPW439iJQ
+ 3VCymtzeGiSC+k8jZKzxQgR2/KdXQ8BKq/blb7HiAAacWKs1ubDZF6z0lnxOKahLRPmiZSvoRGj
+ nyRAycx/ti6slf3+DfEReHBiN4NUbQuPQ/E4rjvl58rec
+X-Received: by 2002:a17:906:f106:b0:c55:36c9:5907 with SMTP id
+ a640c23a62f3a-c5536c95b78mr298155566b.10.1796658372044; 
+ Mon, 07 Dec 2026 07:46:12 -0800 (PST)
 Received: from localhost.localdomain ([46.189.47.18])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c5573342b0dsm2352066b.47.2026.12.07.07.46.09
+ a640c23a62f3a-c5573342b0dsm2352066b.47.2026.12.07.07.46.11
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Mon, 07 Dec 2026 07:46:10 -0800 (PST)
+ Mon, 07 Dec 2026 07:46:11 -0800 (PST)
 From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
  Zhao Liu <zhao1.liu@intel.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  Mohamed Mediouni <mohamed.mediouni@linaro.org>
-Subject: [PATCH v3 01/10] target/arm: ptw: implement enhanced guarded page bit
-Date: Mon,  7 Dec 2026 16:45:58 +0100
-Message-ID: <20261207154607.18329-2-mohamed.mediouni@linaro.org>
+Subject: [PATCH v3 02/10] target/arm: cpu: handle 3-bit BTYPE
+Date: Mon,  7 Dec 2026 16:45:59 +0100
+Message-ID: <20261207154607.18329-3-mohamed.mediouni@linaro.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261207154607.18329-1-mohamed.mediouni@linaro.org>
 References: <20261207154607.18329-1-mohamed.mediouni@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::629;
- envelope-from=mohamed.mediouni@linaro.org; helo=mail-ej1-x629.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::635;
+ envelope-from=mohamed.mediouni@linaro.org; helo=mail-ej1-x635.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -110,160 +110,108 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-FEAT_BTIE exposes an enhanced guarded page bit
-through FEAT_S1PIE.
+FEAT_BTIE extends the btype to 3 bits.
+
+Take that into account for PSTATE and TBFLAG.
 
 Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 ---
- include/hw/core/cpu.h     |  4 ++++
- target/arm/cpu-features.h |  5 +++++
- target/arm/ptw.c          | 35 ++++++++++++++++++++++++++---------
- 3 files changed, 35 insertions(+), 9 deletions(-)
+ target/arm/cpu.h               | 12 ++++++++----
+ target/arm/syndrome.h          |  2 +-
+ target/arm/tcg/translate-a64.c |  9 +++++++--
+ 3 files changed, 16 insertions(+), 7 deletions(-)
 
-diff --git a/include/hw/core/cpu.h b/include/hw/core/cpu.h
-index 5d1b624e6c..f95552e67b 100644
---- a/include/hw/core/cpu.h
-+++ b/include/hw/core/cpu.h
-@@ -271,11 +271,15 @@ struct CPUTLBEntryFull {
-          * Otherwise, pte_attrs is the same as the MAIR_EL1 8-bit format.
-          * For shareability and guarded, as in the SH and GP fields respectively
-          * of the VMSAv8-64 PTEs.
-+         *
-+         * Enhanced Guarded Page is defined only for FEAT_S1PIE indirect
-+         * permissions.
-          */
-         struct {
-             uint8_t pte_attrs;
-             uint8_t shareability;
-             bool guarded;
-+            bool enhanced_guarded;
-         } arm;
-     } extra;
- };
-diff --git a/target/arm/cpu-features.h b/target/arm/cpu-features.h
-index b0edec2837..c6b8afbdf5 100644
---- a/target/arm/cpu-features.h
-+++ b/target/arm/cpu-features.h
-@@ -1201,6 +1201,11 @@ static inline bool isar_feature_aa64_bti(const ARMISARegisters *id)
-     return FIELD_EX64_IDREG(id, ID_AA64PFR1, BT) != 0;
+diff --git a/target/arm/cpu.h b/target/arm/cpu.h
+index b2f393f501..0602accd0f 100644
+--- a/target/arm/cpu.h
++++ b/target/arm/cpu.h
+@@ -1599,6 +1599,7 @@ void pmu_init(ARMCPU *cpu);
+ #define PSTATE_A (1 << 8)
+ #define PSTATE_D (1 << 9)
+ #define PSTATE_BTYPE (3 << 10)
++#define PSTATE_BTYPE2 (1 << 14)
+ #define PSTATE_SSBS (1 << 12)
+ #define PSTATE_ALLINT (1 << 13)
+ #define PSTATE_IL (1 << 20)
+@@ -1615,7 +1616,8 @@ void pmu_init(ARMCPU *cpu);
+ #define PSTATE_UINJ (1ULL << 36)
+ #define PSTATE_NZCV (PSTATE_N | PSTATE_Z | PSTATE_C | PSTATE_V)
+ #define PSTATE_DAIF (PSTATE_D | PSTATE_A | PSTATE_I | PSTATE_F)
+-#define CACHED_PSTATE_BITS (PSTATE_NZCV | PSTATE_DAIF | PSTATE_BTYPE)
++#define CACHED_PSTATE_BITS (PSTATE_NZCV | PSTATE_DAIF | PSTATE_BTYPE \
++    | PSTATE_BTYPE2)
+ /* Mode values for AArch64 */
+ #define PSTATE_MODE_EL3h 13
+ #define PSTATE_MODE_EL3t 12
+@@ -1656,7 +1658,8 @@ static inline uint64_t pstate_read(CPUARMState *env)
+     ZF = (env->ZF == 0);
+     return (env->NF & 0x80000000) | (ZF << 30)
+         | (env->CF << 29) | ((env->VF & 0x80000000) >> 3)
+-        | env->pstate | env->daif | (env->btype << 10);
++        | env->pstate | env->daif | ((env->btype & 3) << 10)
++        | (((env->btype >> 2) & 1) << 14);
  }
  
-+static inline bool isar_feature_aa64_btie(const ARMISARegisters *id)
-+{
-+    return FIELD_EX64_IDREG(id, ID_AA64PFR1, BT) >= 2;
-+}
-+
- static inline bool isar_feature_aa64_mte_insn_reg(const ARMISARegisters *id)
+ static inline void pstate_write(CPUARMState *env, uint64_t val)
+@@ -1666,7 +1669,7 @@ static inline void pstate_write(CPUARMState *env, uint64_t val)
+     env->CF = (val >> 29) & 1;
+     env->VF = (val << 3) & 0x80000000;
+     env->daif = val & PSTATE_DAIF;
+-    env->btype = (val >> 10) & 3;
++    env->btype = ((val >> 14) & 1) << 2 | ((val >> 10) & 3);
+     env->pstate = val & ~CACHED_PSTATE_BITS;
+ }
+ 
+@@ -2580,7 +2583,7 @@ FIELD(TBFLAG_A64, SVEEXC_EL, 2, 2)
+ FIELD(TBFLAG_A64, VL, 4, 4)
+ FIELD(TBFLAG_A64, PAUTH_ACTIVE, 8, 1)
+ FIELD(TBFLAG_A64, BT, 9, 1)
+-FIELD(TBFLAG_A64, BTYPE, 10, 2)         /* Not cached. */
++/* formerly BTYPE, can be reused */
+ FIELD(TBFLAG_A64, TBID, 12, 2)
+ FIELD(TBFLAG_A64, UNPRIV, 14, 1)
+ FIELD(TBFLAG_A64, ATA, 15, 1)
+@@ -2612,6 +2615,7 @@ FIELD(TBFLAG_A64, FPMR_EL, 45, 2)
+ FIELD(TBFLAG_A64, MTE_STORE_ONLY, 47, 1)
+ FIELD(TBFLAG_A64, MTE0_STORE_ONLY, 48, 1)
+ FIELD(TBFLAG_A64, MTX, 49, 2)
++FIELD(TBFLAG_A64, BTYPE, 51, 3)         /* Not cached. */
+ 
+ /*
+  * Helpers for using the above. Note that only the A64 accessors use
+diff --git a/target/arm/syndrome.h b/target/arm/syndrome.h
+index 2a6fa903f2..ee78584384 100644
+--- a/target/arm/syndrome.h
++++ b/target/arm/syndrome.h
+@@ -452,7 +452,7 @@ static inline uint32_t syn_pactrap(void)
+  * ISS encoding for an exception from a Branch Target Identification
+  * instruction.
+  */
+-FIELD(BTI_ISS, BTYPE, 0, 2)
++FIELD(BTI_ISS, BTYPE, 0, 3)
+ 
+ static inline uint32_t syn_btitrap(int btype)
  {
-     return FIELD_EX64_IDREG(id, ID_AA64PFR1, MTE) != 0;
-diff --git a/target/arm/ptw.c b/target/arm/ptw.c
-index e36d2ff938..551f5ce530 100644
---- a/target/arm/ptw.c
-+++ b/target/arm/ptw.c
-@@ -1625,7 +1625,10 @@ static int get_S1prot(CPUARMState *env, ARMMMUIdx mmu_idx, bool is_aa64,
- #define PAGE_GCS      (1 << 3)
- #define PAGE_WXN      (1 << 4)
- #define PAGE_OVERLAY  (1 << 5)
--QEMU_BUILD_BUG_ON(PAGE_RWX & (PAGE_GCS | PAGE_WXN | PAGE_OVERLAY));
-+/* PAGE_BTIE is passed through to get_phys_addr_lpae */
-+#define PAGE_BTIE     (1 << 6)
-+
-+QEMU_BUILD_BUG_ON(PAGE_RWX & (PAGE_GCS | PAGE_WXN | PAGE_OVERLAY | PAGE_BTIE));
+diff --git a/target/arm/tcg/translate-a64.c b/target/arm/tcg/translate-a64.c
+index b356393661..79e10bec28 100644
+--- a/target/arm/tcg/translate-a64.c
++++ b/target/arm/tcg/translate-a64.c
+@@ -170,8 +170,13 @@ static void set_btype_raw(int val)
  
- static int get_S1prot_indirect(CPUARMState *env, S1Translate *ptw,
-                                ARMMMUIdx mmu_idx, int pi_index, int po_index,
-@@ -1636,14 +1639,14 @@ static int get_S1prot_indirect(CPUARMState *env, S1Translate *ptw,
-         /* 1 */ PAGE_OVERLAY | PAGE_READ,
-         /* 2 */ PAGE_OVERLAY | PAGE_EXEC,
-         /* 3 */ PAGE_OVERLAY | PAGE_READ | PAGE_EXEC,
--        /* 4 */ PAGE_OVERLAY,  /* reserved */
-+        /* 4 */ PAGE_OVERLAY | PAGE_READ | PAGE_WRITE | PAGE_EXEC | PAGE_BTIE,
-         /* 5 */ PAGE_OVERLAY | PAGE_READ | PAGE_WRITE,
-         /* 6 */ PAGE_OVERLAY | PAGE_READ | PAGE_WRITE | PAGE_EXEC | PAGE_WXN,
-         /* 7 */ PAGE_OVERLAY | PAGE_READ | PAGE_WRITE | PAGE_EXEC,
-         /* 8 */ PAGE_READ,
-         /* 9 */ PAGE_READ | PAGE_GCS,
-         /* A */ PAGE_READ | PAGE_EXEC,
--        /* B */ 0,             /* reserved */
-+        /* B */ PAGE_READ | PAGE_EXEC | PAGE_BTIE,
-         /* C */ PAGE_READ | PAGE_WRITE,
-         /* D */ 0,             /* reserved */
-         /* E */ PAGE_READ | PAGE_WRITE | PAGE_EXEC,
-@@ -1722,7 +1725,12 @@ static int get_S1prot_indirect(CPUARMState *env, S1Translate *ptw,
-         perm &= ~PAGE_EXEC;
-     }
- 
--    return perm & PAGE_RWX;
-+    /* Treated as no access when FEAT_BTIE is not implemented */
-+    if (!cpu_isar_feature(aa64_btie, env_archcpu(env)) && (perm & PAGE_BTIE)) {
-+        perm = 0;
+ static void set_btype(DisasContext *s, int val)
+ {
+-    /* BTYPE is a 2-bit field, and 0 should be done with reset_btype.  */
+-    tcg_debug_assert(val >= 1 && val <= 3);
++    /* BTYPE is a 3-bit field for BTIE, and 0 should be done with reset_btype. */
++    if (dc_isar_feature(aa64_btie, s)) {
++        tcg_debug_assert(val >= 1 && val <= 0b111);
++    } else {
++        tcg_debug_assert(val >= 1 && val <= 3);
 +    }
 +
-+    return perm & (PAGE_RWX | PAGE_BTIE);
- }
- 
- static ARMVAParameters aa32_va_parameters(CPUARMState *env, uint32_t va,
-@@ -2380,6 +2388,12 @@ static bool get_phys_addr_lpae(CPUARMState *env, S1Translate *ptw,
-             g_assert_not_reached();
-         }
- 
-+        /* When in aarch64 mode, and BTI is enabled, remember GP in the TLB. */
-+        if (aarch64 && cpu_isar_feature(aa64_bti, cpu)) {
-+            result->f.extra.arm.guarded = extract64(attrs, 50, 1); /* GP */
-+            result->f.extra.arm.enhanced_guarded = false;
-+        }
-+
-         if (param.pie) {
-             int pi = extract64(attrs, 6, 1)
-                    | (extract64(attrs, 51, 1) << 1)
-@@ -2391,6 +2405,10 @@ static bool get_phys_addr_lpae(CPUARMState *env, S1Translate *ptw,
-              */
-             prot = get_S1prot_indirect(env, ptw, mmu_idx, pi, po,
-                                        result->f.attrs.space, out_space);
-+            if (result->f.extra.arm.guarded && (prot & PAGE_BTIE)) {
-+                result->f.extra.arm.enhanced_guarded = 1;
-+            }
-+            prot &= PAGE_RWX;
-         } else if (regime_is_gcs(mmu_idx)) {
-             /*
-              * While one must use indirect permissions to successfully
-@@ -2435,10 +2453,6 @@ static bool get_phys_addr_lpae(CPUARMState *env, S1Translate *ptw,
-         result->cacheattrs.is_s2_format = false;
-         result->cacheattrs.attrs = extract64(mair, attrindx * 8, 8);
- 
--        /* When in aarch64 mode, and BTI is enabled, remember GP in the TLB. */
--        if (aarch64 && cpu_isar_feature(aa64_bti, cpu)) {
--            result->f.extra.arm.guarded = extract64(attrs, 50, 1); /* GP */
--        }
-         device = S1_attrs_are_device(result->cacheattrs.attrs);
-     }
- 
-@@ -3715,7 +3729,7 @@ static bool get_phys_addr_twostage(CPUARMState *env, S1Translate *ptw,
-     hwaddr ipa;
-     int s1_prot, s1_lgpgsz;
-     ARMSecuritySpace in_space = ptw->in_space;
--    bool ret, ipa_secure, s1_guarded;
-+    bool ret, ipa_secure, s1_guarded, s1_enhanced_guarded;
-     ARMCacheAttrs cacheattrs1;
-     ARMSecuritySpace ipa_space;
-     uint64_t hcr;
-@@ -3744,6 +3758,8 @@ static bool get_phys_addr_twostage(CPUARMState *env, S1Translate *ptw,
-     s1_prot = result->f.prot;
-     s1_lgpgsz = result->f.lg_page_size;
-     s1_guarded = result->f.extra.arm.guarded;
-+    s1_enhanced_guarded = result->f.extra.arm.enhanced_guarded;
-+
-     cacheattrs1 = result->cacheattrs;
-     memset(result, 0, sizeof(*result));
- 
-@@ -3797,6 +3813,7 @@ static bool get_phys_addr_twostage(CPUARMState *env, S1Translate *ptw,
- 
-     /* No BTI GP information in stage 2, we just use the S1 value */
-     result->f.extra.arm.guarded = s1_guarded;
-+    result->f.extra.arm.enhanced_guarded = s1_enhanced_guarded;
- 
-     /*
-      * Check if IPA translates to secure or non-secure PA space.
+     set_btype_raw(val);
+     DP_TBFLAG_A64(s->tbflags, BTYPE, val);
+     s->btype_set = true;
 -- 
 2.54.0 (Apple Git-157)
 

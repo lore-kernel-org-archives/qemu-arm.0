@@ -1,137 +1,61 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F24606A31D
-	for <qemu-arm@archiver.kernel.org>; Mon,  7 Dec 2026 11:00:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F53F606A31D
+	for <qemu-arm@archiver.kernel.org>; Mon,  7 Dec 2026 11:08:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Naai51eX;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=a/sZHtq6
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=1cfQAEU2
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xaWRW-0001xr-40; Mon, 07 Dec 2026 05:59:38 -0500
+	id 1xaWa1-0007Ks-Sw; Mon, 07 Dec 2026 06:08:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xaWRL-0001rO-0l
- for qemu-arm@nongnu.org; Mon, 07 Dec 2026 05:59:27 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xaWZl-0007Jm-OO; Mon, 07 Dec 2026 06:08:12 -0500
+Received: from canpmsgout04.his.huawei.com ([113.46.200.219])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xaWRJ-0006l0-Em
- for qemu-arm@nongnu.org; Mon, 07 Dec 2026 05:59:26 -0500
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B7AQ0Ol2875731
- for <qemu-arm@nongnu.org>; Mon, 7 Dec 2026 10:59:24 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 2dx3gpr00hcMq6ohJ8h2Ww4CXKnn6VhXtKDu0ydxHGw=; b=Naai51eXzSinop2P
- +JGRsQm+K+DNP4aKzfZQNN06vHkM9Zgo0q6ayojI5rYf1Ef4Uo6ljU9tPfK8Bi7G
- 0+SgANpjqHioAN2BSVrB20GjeiD/0wPJGHu4CBVQYqunorUehh1cJmKhEm//sE6W
- QDZSeu78oxX6DfvDDLqu1vawzdIryBuN7cK9Ce3+EygJMvyHLngtjxnMc5uFXmJF
- EYmnOGfssD1kpSA4h5lWXmB4MA6Zuztus8VWyaA9pCzw5VFFLsqnPvpH46e88+Tc
- 7ckWZ3Qn89jRN1DHPI4QdOFDugMVPLsbtt/u/DowiqXySf6FKtYmtNMHm5iHbdLP
- n2qR0Q==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com
- [209.85.217.70])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdtau8913-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-arm@nongnu.org>; Mon, 07 Dec 2026 10:59:24 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id
- ada2fe7eead31-7db196d1845so722376137.3
- for <qemu-arm@nongnu.org>; Mon, 07 Dec 2026 02:59:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796641163; x=1797245963; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=2dx3gpr00hcMq6ohJ8h2Ww4CXKnn6VhXtKDu0ydxHGw=;
- b=a/sZHtq6xQZn2gSRCFKrfZoJXNdpK+raE3jpSFn8Zw9zEEpjUL6TPtd3T2rvz0MZHd
- peOiYS0NZhpYgr+eiRqGDTf8GXQwGREhMXCW9YhZgsvR6n9s9iJX5tRenL9KpKtziVg8
- V3d0UQW+asE+Y//+lNTCuTKvsXmUqDnzVSUtUxi0qwhoNF5wL5K2Oc6JaI3dhW6TM6Rw
- /1hGCT5cHheULdpehDgIlwHd57o9XW5LiT/3XftNkLphBUkEw6mJIIGNDYZM4UjAur8o
- +rHgpWErGc+fb54663s/iowezwA8G/jssZz8ap+fGYgZ0Ndaep3BrBKqK8qeV0QH+koi
- GVSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796641163; x=1797245963;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=2dx3gpr00hcMq6ohJ8h2Ww4CXKnn6VhXtKDu0ydxHGw=;
- b=TdP7xkwRWhzhLEyDDiEPVCJKThW5FSL6p4NwizDSMPheLwJrAqB2Fh/X0Qs7crssvt
- DPApVoEznGN/2kOpNBgtipps3rbSrHkZwph+arSe+pmlAhRtxgPD4B5gP3IO34kFPsYC
- n1XqwUjdpAyKeJ1ExT7/pe3+0foGwPcMZGo5aR8RbZPIZwMJsRiBhXT9RpZBaw6OJOy+
- RMJMTDwAhyQY21yJmLL8Fe+dO7vOg06hIELIqE0LoqrNJy5cjHyhG8zeGn5gW+9f+PF3
- ZmkBF2E57Bgoa1pkfIBei+UrvAOih+d2mVExZwRWwI9RIjoLS+dc9kBoyTVltHy9Ok6F
- g0Ng==
-X-Gm-Message-State: AB4q+uENRZtmxT9D57iBNOhqyOcV2/2GMioq1FoUc82tuyaLsVpF06TN
- P4ujQKE7dL4zj1CACBckvC0zlEnLf56CtvFOCHUuENZS9vCxLqH0W1RXRaSB1Y99TxXT9tYiTrg
- 28ETJ0n16iI9BBwh+D4REJFrjGMiXLpdWma1vvJbz5HOpeK3f0nFEKQM=
-X-Gm-Gg: AZFdTZdZLmtmkOe2BewPoms7++jve24khwSxCRvxA8v2nuTlkD3QNGn+mSWjmTNeUkm
- aogDM63tuRKdofpJCRpUu2L7I/TgBGu7fZV+gxhS2ZTUegRscXPF65bCqgQ/nmcGCzgAUhA7tpq
- XQ7SkyjT2Xga/KT0fKYTMM33qoKDBJxW5AoaNDutvbP+r9Po1+NE2V/yFZlem3/5Ul36f9XpWlH
- QXrcSKjvs93WOHaS9asgsr7rS7j3jUNjLJ8p5kZMxYJaYyrmaGCgwu4O5jmfXiXZ4zi5Ymv2Nq6
- 1EiEhVunZnnrp82VA1wpfAZsIyyaF3WWBnCx6tonAcdgZLvsCyquyDkQjpTHTDgICAw1o4e7eoU
- nNfKubXePZcRr/Fa71CMdlfrChXsElK0I0ra9qdSqlEApUXJwXikkqlaMxoW+au5S/sf38uhpeU
- omiQBdVY+pbo4hTQ==
-X-Received: by 2002:a05:6102:1490:b0:7db:21f1:67c7 with SMTP id
- ada2fe7eead31-7db21f17201mr1500216137.36.1796641163556; 
- Mon, 07 Dec 2026 02:59:23 -0800 (PST)
-X-Received: by 2002:a05:6102:1490:b0:7db:21f1:67c7 with SMTP id
- ada2fe7eead31-7db21f17201mr1500207137.36.1796641163108; 
- Mon, 07 Dec 2026 02:59:23 -0800 (PST)
-Received: from localhost.localdomain (pmd666.hd.free.fr. [82.67.153.177])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d17302edc3sm22636929f8f.32.2026.12.07.02.59.22
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Mon, 07 Dec 2026 02:59:22 -0800 (PST)
-From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-To: qemu-devel@nongnu.org
-Cc: qemu-arm@nongnu.org, Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Peter Maydell <peter.maydell@linaro.org>
-Subject: [PATCH 6/6] target/arm: Use CLAMP() in saturation and scalbn helpers
-Date: Mon,  7 Dec 2026 11:58:36 +0100
-Message-ID: <20261207105836.99185-7-philmd@oss.qualcomm.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261207105836.99185-1-philmd@oss.qualcomm.com>
-References: <20261207105836.99185-1-philmd@oss.qualcomm.com>
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xaWZg-0003MN-Hy; Mon, 07 Dec 2026 06:08:08 -0500
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+ c=relaxed/relaxed; q=dns/txt; h=From;
+ bh=7f6UUCxQj0Uu1OwG66csB36ZoQfsfCtZZxJxLsWDuvg=;
+ b=1cfQAEU21WuKbrXBM4aYweFouf3UINQ2pyCilhS1DeAygb3lLI3Q6bTgwAdiSm53PqBKivbWy
+ D173jXzOwIoEifYDGpYson0v3NnkRY9wDUw1YnmAM7z58z7ChYyXZr2MZsVByLDN82TYN/G6PAt
+ HIrolz+cOpcQNAHX3s2nVbo=
+Received: from mail.maildlp.com (unknown [172.19.163.104])
+ by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jjfRm5wNNz1prPm;
+ Mon,  7 Dec 2026 19:06:28 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+ by mail.maildlp.com (Postfix) with ESMTPS id DA2934058C;
+ Mon,  7 Dec 2026 19:07:55 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 7 Dec
+ 2026 19:07:55 +0800
+Message-ID: <899ec729-cc76-4c7b-86e9-ebba067b6570@huawei.com>
+Date: Mon, 7 Dec 2026 19:07:54 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 32/37] hw/arm/mpam: Add error and overflow interrupt
+ outputs
+To: Jonathan Cameron <jic23@kernel.org>, Jinjie Ruan <2118537295@qq.com>
+CC: <anisinha@redhat.com>, <armbru@redhat.com>, <eblake@redhat.com>,
+ <imammedo@redhat.com>, <michael.roth@amd.com>, <mst@redhat.com>,
+ <pbonzini@redhat.com>, <peter.maydell@linaro.org>, <qemu-devel@nongnu.org>,
+ <qemu-arm@nongnu.org>
+References: <20261016101058.1900808-1-2118537295@qq.com>
+ <tencent_92ADA4D4FC4CE571D14A761AF4C425E2DA06@qq.com>
+ <20261103032528.41c52745@jic23-hlaptop>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <20261103032528.41c52745@jic23-hlaptop>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzMyBTYWx0ZWRfXzeHFkWydPqBP
- c32xHksHzMt6E+F3xKwDLxOTIj38bYgTvDH8HMdEqmkPngFpcIAS8dTHfRP+MUGrqTNEH2FAYVW
- 1o3PVqc2lBeiCLwL3G9Gu3t+gcpgK+k=
-X-Proofpoint-ORIG-GUID: 7NG3urWDTaIWw4___VgyKHMqZ6CjSQjg
-X-Proofpoint-GUID: 7NG3urWDTaIWw4___VgyKHMqZ6CjSQjg
-X-Authority-Analysis: v=2.4 cv=HtbjiETS c=1 sm=1 tr=0 ts=6b16918c cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=eID-cXh5yRvUL0MM_gAA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=crWF4MFLhNY0qMRaF8an:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzMyBTYWx0ZWRfXztYxCnd6G0Mh
- FFA/lCEu7v78NsxNvdeom5tYNKN9p2fr/+M/NPDsTvMHXd6SJypjG7SBeIbcp447UoRbCYdJd2P
- HhgN26meK3ohVMkI/GLOqm8XW5WfmuJMZYvQ8n2hCtnbEGJ/Wpx3PjbBjnShTFLEkkRuS1zNXDm
- XyKRB/C2/DI5yZCV6DiM4rmc9kl7KAZc+IMJFkcABH3PupmjDpNO2XnX8EQCXZNt86/B7+I24ou
- mn6eR3wwDq9jsCKeSU2n6DHXOFU0Tk48KHkhUr6vgQgzEptzgCILysIKb+yHzoGTmHL80Jz6/GO
- 1A7btBwh5feR5suTsMLO94WIj5dd+mqU20UONpstvBBIdQdDIxHO5oTViVfvxWgWaFC56HPoizC
- yvFC5cbODyrQisjXmGHQyH/aFNgXOGY1IbuQ1cfPnGP7qOBTsCC88xjZBj6BuaMFSAJrrCxdjVJ
- j98GxIZw7PMUYuye2Dw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 clxscore=1015 impostorscore=0 suspectscore=0 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 phishscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070033
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
+Received-SPF: pass client-ip=113.46.200.219;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout04.his.huawei.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -150,73 +74,171 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The following macro calls are exactly equivalent to GLib
-CLAMP() macro when low <= high, and for no other bounds:
 
-  - MIN(MAX(x, low), high)
-  - MAX(MIN(x, high), low)
 
-Here this is the case because the do_ssat_*() operands are
-signed in all callers. Prefer CLAMP for clarity. Convert using
-the following coccinelle spatch script:
+在 2026/11/3 11:25, Jonathan Cameron 写道:
+> On Fri, 16 Oct 2026 18:10:52 +0800
+> Jinjie Ruan <2118537295@qq.com> wrote:
+> 
+>> From: Jinjie Ruan <ruanjinjie@huawei.com>
+>>
+>> Add the two sysbus irq outputs ([0] error, [1] overflow) with the
+>> IHI 0099 level semantics: the error line is active while
+>> MPAMF_ESR.ERR_CODE is non-zero and MPAMF_ECR.INTEN is set (8.2),
+>> deasserted by writing ERRCODE zero; the overflow line is signalled
+>> while any MBWU monitor has latched OFLOW_STATUS with OFLOW_INTR
+>> set (8.3), deasserted by the write-one-to-clear of every overflowed
+>> monitor.  Counter overflow latches the status exactly once, and
+>> device reset deasserts both lines.
+>>
+>> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> This seems to only send interrupts if someone reads the register?
+> Thus no interrupts if no reading is going on. That seems odd
 
-    @@
-    expression v, low, high;
-    @@
-    (
-    - MIN(MAX(v, low), high)
-    + CLAMP(v, low, high)
-    |
-    - MAX(MIN(v, high), low)
-    + CLAMP(v, low, high)
-    )
+Yes, you are right!
 
-Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
----
- target/arm/tcg/vec_internal.h | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+> or is there a thread or timer making sure we still get those interrupts?
 
-diff --git a/target/arm/tcg/vec_internal.h b/target/arm/tcg/vec_internal.h
-index 6d9d7c35efa0..ba51f83ed560 100644
---- a/target/arm/tcg/vec_internal.h
-+++ b/target/arm/tcg/vec_internal.h
-@@ -256,12 +256,12 @@ int16_t do_sqrdmlah_h(int16_t, int16_t, int16_t, bool, bool, uint32_t *);
- int32_t do_sqrdmlah_s(int32_t, int32_t, int32_t, bool, bool, uint32_t *);
- int64_t do_sqrdmlah_d(int64_t, int64_t, int64_t, bool, bool);
- 
--#define do_ssat_b(val)  MIN(MAX(val, INT8_MIN), INT8_MAX)
--#define do_ssat_h(val)  MIN(MAX(val, INT16_MIN), INT16_MAX)
--#define do_ssat_s(val)  MIN(MAX(val, INT32_MIN), INT32_MAX)
--#define do_usat_b(val)  MIN(MAX(val, 0), UINT8_MAX)
--#define do_usat_h(val)  MIN(MAX(val, 0), UINT16_MAX)
--#define do_usat_s(val)  MIN(MAX(val, 0), UINT32_MAX)
-+#define do_ssat_b(val)  CLAMP(val, INT8_MIN, INT8_MAX)
-+#define do_ssat_h(val)  CLAMP(val, INT16_MIN, INT16_MAX)
-+#define do_ssat_s(val)  CLAMP(val, INT32_MIN, INT32_MAX)
-+#define do_usat_b(val)  CLAMP(val, 0, UINT8_MAX)
-+#define do_usat_h(val)  CLAMP(val, 0, UINT16_MAX)
-+#define do_usat_s(val)  CLAMP(val, 0, UINT32_MAX)
- 
- static inline uint64_t do_urshr(uint64_t x, unsigned sh)
- {
-@@ -380,7 +380,7 @@ float64 float64_famin(float64, float64, float_status *);
- 
- static inline float64 scalbn_d(float64 a, int64_t b, float_status *s)
- {
--    int b_int = MIN(MAX(b, INT_MIN), INT_MAX);
-+    int b_int = CLAMP(b, INT_MIN, INT_MAX);
-     return float64_scalbn(a, b_int, s);
- }
- 
--- 
-2.55.0
+I will try to add a timer to regularly check and trigger these interrupts.
+
+Thanks,
+Jinjie
+
+> 
+> Jonathan
+> 
+>> ---
+>>  hw/arm/mpam.c | 56 ++++++++++++++++++++++++++++++++++++++++++++++++++-
+>>  1 file changed, 55 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
+>> index c4a7567..0389dad 100644
+>> --- a/hw/arm/mpam.c
+>> +++ b/hw/arm/mpam.c
+>> @@ -361,6 +361,10 @@ typedef struct MPAMMSCState {
+>>      uint32_t ecr;
+>>      uint64_t esr;
+>>  
+>> +    /* Wired interrupt outputs: [0] error, [1] overflow (level) */
+>> +    qemu_irq err_irq;
+>> +    qemu_irq oflow_irq;
+>> +
+>>      /*
+>>       * Wired-interrupt GSIVs the board assigned (INTID = SPI + 32).  Zero
+>>       * means "no wired interrupt"; the ACPI MPAM table reports them as-is.
+>> @@ -431,6 +435,43 @@ static void mpam_msc_sync_esr_ecr(MPAMMSCState *s)
+>>      }
+>>  }
+>>  
+>> +/*
+>> + * IHI 0099 8.2: the MPAM error interrupt is level-sensitive; it is active
+>> + * while MPAMF_ESR.ERR_CODE is non-zero and MPAMF_ECR.INTEN is set, and is
+>> + * deactivated by software writing ERRCODE to zero.
+>> + */
+>> +static void mpam_msc_update_err_irq(MPAMMSCState *s)
+>> +{
+>> +    bool int_en = FIELD_EX32(s->ecr, MPAMF_ECR, INTEN);
+>> +    bool active = FIELD_EX64(s->esr, MPAMF_ESR, ERR_CODE) != 0;
+>> +
+>> +    qemu_set_irq(s->err_irq, int_en && active);
+>> +}
+>> +
+>> +/*
+>> + * IHI 0099 8.3: the overflow interrupt is signalled while any monitor has
+>> + * latched OFLOW_STATUS with OFLOW_INTR set; clearing OFLOW_STATUS of all
+>> + * overflowed monitors (W1C) deasserts it.
+>> + */
+>> +static void mpam_msc_update_oflow_irq(MPAMMSCState *s)
+>> +{
+>> +    bool active = false;
+>> +    int i, m;
+>> +
+>> +    for (i = 0; i < s->num_ris && !active; i++) {
+>> +        for (m = 0; m < s->num_mbwu_mon; m++) {
+>> +            MpamMbwuMon *mon = &s->mpamf[i].mbwu_mons[m];
+>> +
+>> +            if (mon->oflow &&
+>> +                FIELD_EX32(mon->ctl, MSMON_CFG_MBWU_CTL, OFLOW_INTR)) {
+>> +                active = true;
+>> +                break;
+>> +            }
+>> +        }
+>> +    }
+>> +    qemu_set_irq(s->oflow_irq, active);
+>> +}
+>> +
+>>  static Mpamf *mpam_mon_ris(MPAMMSCState *s)
+>>  {
+>>      unsigned ris = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, RIS);
+>> @@ -506,7 +547,10 @@ static uint64_t mpam_mbwu_value(MPAMMSCState *s, Mpamf *mf, MpamMbwuMon *m)
+>>          v += muldiv64(delta, rate_mbs, 1000);
+>>          /* 48-bit counter wraps (MSMON_MBWU_L is 48 bits of value). */
+>>          if (v > (1ULL << 48)) {
+>> -            m->oflow = true;
+>> +            if (!m->oflow) {
+>> +                m->oflow = true;
+>> +                mpam_msc_update_oflow_irq(s);
+>> +            }
+>>              v &= (1ULL << 48) - 1;
+>>          }
+>>      }
+>> @@ -966,6 +1010,7 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+>>          if (value & R_MSMON_CFG_MBWU_CTL_OFLOW_STATUS_MASK) {
+>>              m->oflow = false;               /* write-one-to-clear */
+>>          }
+>> +        mpam_msc_update_oflow_irq(s);
+>>          return;
+>>      }
+>>      case A_MSMON_MBWU:
+>> @@ -1006,6 +1051,7 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+>>          }
+>>          s->ecr = value & MPAMF_ECR_WRITE_MASK;
+>>          mpam_msc_sync_esr_ecr(s);
+>> +        mpam_msc_update_err_irq(s);
+>>          return;
+>>      case A_MPAMF_ESR:
+>>          /*
+>> @@ -1014,10 +1060,12 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+>>           */
+>>          s->esr = deposit64(s->esr, 0, 32, value);
+>>          mpam_msc_sync_esr_ecr(s);
+>> +        mpam_msc_update_err_irq(s);
+>>          return;
+>>      case A_MPAMF_ESR + 0x4:
+>>          s->esr = deposit64(s->esr, 32, 32, value);
+>>          mpam_msc_sync_esr_ecr(s);
+>> +        mpam_msc_update_err_irq(s);
+>>          return;
+>>      default:
+>>          qemu_log_mask(LOG_UNIMP,
+>> @@ -1096,6 +1144,9 @@ static void mpam_msc_reset(DeviceState *dev)
+>>      MPAMMSCState *s = MPAM_MSC_DEVICE(dev);
+>>  
+>>      mpam_msc_state_init(s);
+>> +    /* Deassert the wired interrupt lines */
+>> +    mpam_msc_update_err_irq(s);
+>> +    mpam_msc_update_oflow_irq(s);
+>>  }
+>>  
+>>  static void mpam_msc_realize(DeviceState *dev, Error **errp)
+>> @@ -1128,6 +1179,9 @@ static void mpam_msc_realize(DeviceState *dev, Error **errp)
+>>      memory_region_init_io(&s->mr, OBJECT(s), &mpam_msc_ops, s, "mpam_msc",
+>>                            MPAM_SIZE);
+>>      sysbus_init_mmio(SYS_BUS_DEVICE(dev), &s->mr);
+>> +    /* Wired interrupt outputs: index 0 = error, index 1 = overflow */
+>> +    sysbus_init_irq(SYS_BUS_DEVICE(dev), &s->err_irq);
+>> +    sysbus_init_irq(SYS_BUS_DEVICE(dev), &s->oflow_irq);
+>>  }
+>>  
+>>  static void mpam_msc_mem_realize(DeviceState *dev, Error **errp)
+> 
 
 

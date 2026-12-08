@@ -1,68 +1,140 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1896B606A31D
-	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 04:09:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6CAF606A339
+	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 14:45:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=5MZbnqDD
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=eD3WwN+d
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xamQ1-0004T1-3H; Mon, 07 Dec 2026 23:03:09 -0500
+	id 1xawRj-0007WM-7e; Tue, 08 Dec 2026 09:45:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xamLX-00084U-2F; Mon, 07 Dec 2026 22:58:31 -0500
-Received: from canpmsgout06.his.huawei.com ([113.46.200.221])
+ (Exim 4.90_1) (envelope-from <tdave@nvidia.com>)
+ id 1xawRg-0007SN-Kd; Tue, 08 Dec 2026 09:45:32 -0500
+Received: from mail-eastusazon11012049.outbound.protection.outlook.com
+ ([52.101.53.49] helo=BL0PR03CU003.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xamLS-0002DJ-IU; Mon, 07 Dec 2026 22:58:30 -0500
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
- c=relaxed/relaxed; q=dns/txt; h=From;
- bh=w5w3rw9m5XJQ0A3fMCYvy0Ls5eg9IcTP3lK1rd+o4VU=;
- b=5MZbnqDDv7UDEhE+0f8zzEQ5lJBZwHijUWo9EryR+pYcu1Hjg4iLo4D1PMoV4NSjL7HqjsY36
- ny/1sOqol7UJalKu56mH4Ak3FpP766TNwW49hcvmi+Ku3akzJLB3txtk/eYkZtxUGmMYC/Es9Kt
- KZtQyReK/91MFYMT+ErHptk=
-Received: from mail.maildlp.com (unknown [172.19.162.144])
- by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jk4sf54s0zRhsd;
- Tue,  8 Dec 2026 11:56:54 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id E22494056D;
- Tue,  8 Dec 2026 11:58:22 +0800 (CST)
-Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
- 2026 11:58:22 +0800
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
- <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
- <pbonzini@redhat.com>, <ruanjinjie@huawei.com>,
- <jonathan.cameron@oss.qualcomm.com>, <armbru@redhat.com>,
- <michael.roth@amd.com>, <eblake@redhat.com>, <farosas@suse.de>,
- <lvivier@redhat.com>, <qemu-arm@nongnu.org>, <qemu-devel@nongnu.org>,
- <fustini@kernel.org>, <jic23@kernel.org>
-Subject: [PATCH v2 28/29] hw/arm/mpam: Record errors and reject invalid
- configuration writes
-Date: Tue, 8 Dec 2026 11:58:12 +0800
-Message-ID: <20261208035813.3983305-29-ruanjinjie@huawei.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261208035813.3983305-1-ruanjinjie@huawei.com>
-References: <20261208035813.3983305-1-ruanjinjie@huawei.com>
+ (Exim 4.90_1) (envelope-from <tdave@nvidia.com>)
+ id 1xawRe-0005jn-Uk; Tue, 08 Dec 2026 09:45:32 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xqt6GAe81JT43vZVeJ30ykHMvockqth+aTR2YiSRFR7TYfXT9cV5pEfGxExt/CZy/TjI/PgKn4iRZNeJOLfQ4jsaM7tKVt+phIZSK4lj533mjznDv4mfWe65gornPNj7LlnvGS/TVGuxDv+mtNFROX2/anIvvOMsPmX13uCoYMZkqk1JM2JBx0DIp2PfpNZ9S8D/Hy5u9TLZ0eM06yyxMVhzD8wAvvYkzjVwF5EKBmspdn1ZM7hi0G2gaNzBYUA7ifWHM/RRMJXqW+RCvjEPHjcUIO1xFqhe1PwHABQgqP9aXVRd9xWaWue+xEzxQqQRkEdNwGP7BUmd9dPZ2L/KBw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4gcaOVKjA2Eh19V+3PrqZiPQlxYs6KmNjO7Av2/ILzE=;
+ b=DWYQ8QO6JoERWVgVQolzjt+YarngfwlHVPsDc/9ijvlmBkAB9oFgGbupbOMgjKtBPj7y3fPh+srA6YZarX2ZnQAPbLtZ1Z0EUFF1faXrM2QAo7FqPKx4gK5JMb4o5IO7GJQYMEfZfnlgou+w18Agxnrn8Xj+DFDV0nhuVIFcbBefI2BKVT9bKEvyeego86r6ekjbR//fYv9wYI2f2w28307vPCYU6bcXLtnoBQ/6MZ8YzSVY5hEEe0svVq/2EvVbU+8dP30Xmhw1rhYFDGtq82JtXhc22siLZHN/s5d+9b7pfmQUS5KBdrb5cOXQClTGNu7LkilqgCScmcQZYTr33w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4gcaOVKjA2Eh19V+3PrqZiPQlxYs6KmNjO7Av2/ILzE=;
+ b=eD3WwN+dTYPq7OydSPvMbgVCJvXL8EklRt1dE8zOaOW/F42154DjtaT6GuyRAv/8+XT/V7fHUM2SAO0mBDyVXLJtKGhM0Fwgp/MxFWAY1lZbVrHTA6xh3gyda3T06m/jOqipVLdxiRf2Tsfv1N9AQD9wvkVDwM1n4D1puK/sBp/XdJZPqNWWRxwT3FXe4Ob6Lmr9WlPYyeLSzy7tJ61NmsTL54Ck13Kj+dqLIzZ0FL7WIArQ1zcHTis5ApQoI2nTJNrh976RBhUtqu9Mj/HagL45NNUAt4fFE4xDjcUSoXd0Fjowhu+T0O97v1hMMMUCCQAjN1WGJqXd/Uxy4EZTxg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA3PR12MB923065.namprd12.prod.outlook.com
+ (2603:10b6:208:627::17) by SJ0PR12MB7067.namprd12.prod.outlook.com
+ (2603:10b6:a03:4ae::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 14:40:14 +0000
+Received: from IA3PR12MB923065.namprd12.prod.outlook.com
+ ([fe80::1c83:bf47:4202:50b1]) by IA3PR12MB923065.namprd12.prod.outlook.com
+ ([fe80::1c83:bf47:4202:50b1%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 14:40:12 +0000
+Message-ID: <001f2abe-0f47-4631-bd6e-ba9c5e652cdc@nvidia.com>
+Date: Tue, 8 Dec 2026 08:40:08 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/5] hw/pci, hw/arm/virt: fixed PCI BAR placement
+To: qemu-devel@nongnu.org
+Cc: qemu-arm@nongnu.org, peter.maydell@linaro.org, mst@redhat.com,
+ marcel@redhat.com, devel@edk2.groups.io, alwilliamson@nvidia.com,
+ jgg@nvidia.com, skolothumtho@nvidia.com, ardb@kernel.org, kraxel@redhat.com,
+ clg@redhat.com
+References: <20261123221105.37029-1-tdave@nvidia.com>
+From: Tushar Dave <tdave@nvidia.com>
+Content-Language: en-US
+In-Reply-To: <20261123221105.37029-1-tdave@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SJ0PR03CA0284.namprd03.prod.outlook.com
+ (2603:10b6:a03:39e::19) To IA3PR12MB923065.namprd12.prod.outlook.com
+ (2603:10b6:208:627::17)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.221;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout06.his.huawei.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA3PR12MB923065:EE_|SJ0PR12MB7067:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4f62b41f-39e2-4f87-28b8-08df55392a8c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|23010399003|366016|376014|11063799006|22082099003|18002099003|56012099006|10067099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info: OvGYWO2W74/n0EeAg7gsQLcmf4PeLT27HLP6vLXRzjl7W3w97ix5tcq3CuOVhuRGDsnQg6mUw+o/3dsmQPDCwhKrFuD2bfWz71Aem3s96ippLJSEut45OtpCbRPo3ejkVFLpf9uyzRvoDfQ7c7f8lSFVlea4tM8VfOxReEOUNP53/O/ki8OX3+9buKP1S/c2P43TZ30Nb6cp9s/SAS5OrcRP2aIv2UU6JML4sAeR9xt/wPor/GFKnuLlLIzmP42Z2s0aeA347Sz3Od8KNhTzXPoThzrNqaudRVewIpX9vAazlHsXzQLqWOFO+928OSYmC09QAea0q8ojuUdGRu8HHu1A0DJNBBseqCb65/WFSF8MerxKK+M+YJlSycAVSP2WSw9XKYchUDkg2YOVydy6NDcGLO1mfA8PNF9TIr/dFGhHGAEuxwqeQB41VCYmF4+gAwWqH291B2ijVOsZzBVbuTgiraNKkMhFrNTGHY3VKieG3BroIlFSdD4mnP6UgfvlLclApLU+jlw4wPDZnjv0v973ZaHXgnL2qI000bc/V2Ym82UBbwGnnZd17m7wGe0z/lF2XHXpbvB1DS9UPouxzNeIhZiefe9nAL0wONAV2q2l5Sbx4uirSoFyuiMOQL3xDEXpP4y+JnBu+/RMEAEcGOCGymlsmKIRxHpAC/rU4iM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:IA3PR12MB923065.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(11063799006)(22082099003)(18002099003)(56012099006)(10067099003)(261022075727099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?S25hbzNXRXJza1g2YVhXRXdFcTU2ZlpLUFY2Rmw1d2NsN3NnQlpSbUpUci8w?=
+ =?utf-8?B?cW84QW9QcGp4VS90V2c5VWM5WWRpZEpkbk51ZlBJSGpCeWUvVWcvaGxtMDVn?=
+ =?utf-8?B?bEN6c2RPT005V25yODlZSUdlLzZzeFd4YVI1d2F4UUZNTzZ2ZWNrMHdLYkdZ?=
+ =?utf-8?B?NHNUOVlHRDREUnNNNVNzK3lnT05PNmU0Y2g1WC9ONHlJWFVBYXc2eS9FaEZj?=
+ =?utf-8?B?WW0zdm5LbGVEV0hSNWNUSkJjUTdlVC9URmVBMGM1UFU1VVBPckd2aWd0UGVi?=
+ =?utf-8?B?bjc2WkVqUTdzMTRHY3BqcnBncFYraWdsMlhKd2NRZE51NlRXVDZvelpDVlg2?=
+ =?utf-8?B?YU04RGxiY01rcXZYYmdRU0JybEdDaUhRZ0VISHNaTExMU0x2TTdYVGJURFZq?=
+ =?utf-8?B?NDhiVDRjN05vWVQ2Qm9qd09pMnRqbFArOHVuS1BKUWgyaklJb1BWR0xwNk4v?=
+ =?utf-8?B?Ly82cW94TEM1aXdLV2Mxak9qSWlzc1pQTmh3OGM1ZUJIQ1NZSDRyVFpOYnlK?=
+ =?utf-8?B?MzRVdjBkQ2ptc3F0QXViUzZ6dlByUmdnaTl6WlF2MlpGUlRqNUxUYkJFRjBW?=
+ =?utf-8?B?b01kUGlKNDRxSnNHbWtUaTM0dUtIdGI2TVE0K2hYT0ZjY3lIREU4ZjlrWkhR?=
+ =?utf-8?B?Vmw1K09DWWpoTVc5ekN5NTlmWWIxbUxjbW5GRVYxWFh3NVNTUlI2TXpQU3pH?=
+ =?utf-8?B?UWY0OFpRVzdWTVRza2thZU51Q0cyRmxyTkp6UnNmeEp4RitITEdjNlZBSjNB?=
+ =?utf-8?B?UlhwSUhKeWIyWW1YNGZFMiswTDNwSWVGRXJOM3QyaTl4QU9lR3F0ejMwd3Ev?=
+ =?utf-8?B?Z0pLaWlXbWtzL3FmTmx0MEJFQ2lWeUk5eVlBcEFPd1RjelFuc1ZjWUh2Y1gx?=
+ =?utf-8?B?NXVhOE9kYTBuME1LVTVjdm5mTHcyNklNMGZ3VUxxVFZiWjlOVEVRRlNDbTJj?=
+ =?utf-8?B?aHlPT3UrZVZLSWZIbk9vQ1BzNExCRnQrSkI1SldIQ1NOVStVVEdsN05ReXN4?=
+ =?utf-8?B?VDk0YjVHeDc4aFd6dE1VcnJubmJjVnNpM01JeEwxM2Y3RkdlY016WHZtU3FV?=
+ =?utf-8?B?Nlh1Q2gyaWYrU3NBSHBHa3FYaVovOFpubGJDSC9TTklHaDBna0ViWFNKR0pU?=
+ =?utf-8?B?RWNOM0xITlpFdnVnamQwSXlUbGFobzB0d3QrV2hZdEtMeHRYcXFCWnZ6elJP?=
+ =?utf-8?B?SFhKdVpualh0SmMwZVpyQ1lSb244eVRoUDdrZFVPcys2ZTdsMVB6Z0VFOUFy?=
+ =?utf-8?B?OWlra2ZDUWtvV0pJM3lJZ1FwTTdCMkRLeSthbVRJMTdEeHdyNUZVYlFiY0da?=
+ =?utf-8?B?NU5nM3FDcUNIZEhLcGgyN1VEY2E2WGhiQTJGWkRFYnJ2T1JhRnROMnZyRStQ?=
+ =?utf-8?B?Y2hFbFlnemhOZldGTUd6U3ZEQm8ycWYzUnNFMnJBdzNHS3FTeE5RdGp5ZkRz?=
+ =?utf-8?B?cFVoWjVaMERTLzJIMjNMOVF0NWFaSzdNa1F2YkVGOWxhenI2bkVUcjZFbXdn?=
+ =?utf-8?B?ZXdESnFvandRTHdiRS9zc2dPenpHc0JnWUJSS2gvWndrYURCWE5WTGh1Zzds?=
+ =?utf-8?B?Q3luOGhHeWY5LytCVjFDSjRreERuclBXOUJCbWhJOUgwY3g1dkl4QWJWZjMv?=
+ =?utf-8?B?TXZKTklTQzFMRkZIYVB4UDJoSG4yVTZyWExucG9mSUlONk9CZnArVGt1UG9u?=
+ =?utf-8?B?UTROMDVxcnV1VVlqUzZXVUkxQzdvT2FReXZHNjhJMDF6LzBiTTh6dG9tRWZL?=
+ =?utf-8?B?RjNIYTk3dlVQVzNnS0dSMDVLM2tSVVl5RytpYTBFQVE5UmdZSVN4MFM5UEh3?=
+ =?utf-8?B?ZGs1cStOK3VTMkZnOXY5Uy8zekJEZ3hXR3puVWxWaTZscEJTZ1JlSS8vZXN3?=
+ =?utf-8?B?V0lUd0tFUCtQQ3RPdVNXS1l1OVpHZ2UzOUc0dUtYQTdwaGozT1FTYjdkRTMy?=
+ =?utf-8?B?dmhGc3ZPWVhZdUpEeWFhanJ3WDhqM3ltUDRHMWhMUmZFaVp6R1FqY1Jib2h4?=
+ =?utf-8?B?WDRpUENSeDJ4MXlSOHNvbVBPOUJseTdaajZ1SU5JUlduY2wxUHFzQTAvdkxQ?=
+ =?utf-8?B?MVBDamlVZm0veUpHSGF2N2s1VlAvdlQxVGhJNVVjNm1TSEZPM3dNSllYdWU4?=
+ =?utf-8?B?VFJEakdhLzY4ZW1UMWdjeG5qem5kVGVUQUl3SkZFSXJkZnZnU3R4NDcybThK?=
+ =?utf-8?B?QW0vUjJUVEhGS1VScFJoL0dYQWc4ZWlYSW43U1pRcXRvc0NSNXcvMzJZVFNN?=
+ =?utf-8?B?RXVKZkFmSE1pdHVmOUpLblVWWnFLaHVFR1pwSE5WbXVSaDgzY0hwRWVVYzRV?=
+ =?utf-8?B?VGFZdWVUd1NlY0pXdHQ2S2NNUElMLzFzb2xNK2dBcDlCMEhwcTBTZz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4f62b41f-39e2-4f87-28b8-08df55392a8c
+X-MS-Exchange-CrossTenant-AuthSource: IA3PR12MB923065.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 14:40:12.7215 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 2XXj25Z4q1FKD7khOKLirgGyuhFHCGoRY5TGeX1jOwHys777lCy/EZtBXLD69xgMXrl7rMWTUnRfpGS5i5fQNA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB7067
+Received-SPF: permerror client-ip=52.101.53.49; envelope-from=tdave@nvidia.com;
+ helo=BL0PR03CU003.outbound.protection.outlook.com
+X-Spam_score_int: -28
+X-Spam_score: -2.9
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.838,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
+ SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -74,251 +146,21 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add MPAMF_ESR error recording with the IHI 0099 Table 7-1
-encodings this model can raise, injected on the check-and-reject
-write paths: Undefined_RIS_PART_SEL / Undefined_RIS_MON_SEL on
-out-of-range selector RIS (the range check also subsumes nonzero
-RIS on an MSC without RIS support), intPARTID_Range on INTERNAL=0
-or out-of-range intPARTID, Monitor_Range on MON_SEL beyond every
-monitor type, and MSMONCFG_ID_RANGE on out-of-range filter PARTID.
-All of these are write paths; normal operation
-raises nothing.  A recorded error overwrites PARTID_MON/PMG/RIS
-and sets OVRWR if a previous error was still latched.
 
-Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
----
- hw/arm/mpam.c | 141 ++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 141 insertions(+)
 
-diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-index be529fc3e2..79f32f0cf7 100644
---- a/hw/arm/mpam.c
-+++ b/hw/arm/mpam.c
-@@ -219,6 +219,14 @@ REG64(MPAMF_ESR, 0x00f8)
-     R_MPAMF_ESR_ERRCODE_MASK | R_MPAMF_ESR_OVRWR_MASK | \
-     R_MPAMF_ESR_RIS_MASK)
- 
-+/* IHI 0099 Table 7-1: MPAMF_ESR.ERRCODE encodings this model can raise */
-+#define MPAM_ERRCODE_PARTID_SEL_RANGE    1
-+#define MPAM_ERRCODE_MSMONCFG_ID_RANGE   3
-+#define MPAM_ERRCODE_MONITOR_RANGE       5
-+#define MPAM_ERRCODE_INTPARTID_RANGE     6
-+#define MPAM_ERRCODE_UNDEF_RIS_PART_SEL  8
-+#define MPAM_ERRCODE_UNDEF_RIS_MON_SEL  10
-+
- REG32(MPAMCFG_PART_SEL, 0x0100)
-     FIELD(MPAMCFG_PART_SEL, PARTID_SEL, 0, 16)
-     FIELD(MPAMCFG_PART_SEL, INTERNAL, 16, 1)
-@@ -478,6 +486,32 @@ static void mpam_msc_update_err_irq(MPAMMSCState *s)
-     qemu_set_irq(s->err_irq, int_en && active);
- }
- 
-+/*
-+ * Record an error in MPAMF_ESR and raise the error interrupt if enabled.
-+ * PARTID_MON also carries a selector value (e.g. MON_SEL) for the errors
-+ * where Table 7-1 lists "MON_SEL and RIS" as the fields in effect.
-+ */
-+static void mpam_msc_inject_error(MPAMMSCState *s, uint32_t errcode,
-+                                  uint16_t partid_mon, uint8_t pmg,
-+                                  uint8_t ris)
-+{
-+    uint64_t esr = 0;
-+
-+    if (FIELD_EX64(s->esr, MPAMF_ESR, ERRCODE)) {
-+        esr = FIELD_DP64(esr, MPAMF_ESR, OVRWR, 1);
-+    }
-+    esr = FIELD_DP64(esr, MPAMF_ESR, PARTID_MON, partid_mon);
-+    esr = FIELD_DP64(esr, MPAMF_ESR, PMG, pmg);
-+    esr = FIELD_DP64(esr, MPAMF_ESR, ERRCODE, errcode);
-+    esr = FIELD_DP64(esr, MPAMF_ESR, RIS, ris);
-+    s->esr = esr;
-+
-+    qemu_log_mask(LOG_GUEST_ERROR,
-+                  "MPAM: error 0x%x partid/mon %u pmg %u ris %u\n",
-+                  errcode, partid_mon, pmg, ris);
-+    mpam_msc_update_err_irq(s);
-+}
-+
- /*
-  * IHI 0099 8.3: the overflow interrupt is signalled while any monitor has
-  * latched OFLOW_STATUS with OFLOW_INTR set; clearing OFLOW_STATUS of all
-@@ -521,9 +555,12 @@ static MpamMbwuMon *mpam_mbwu_mon(MPAMMSCState *s, Mpamf *mf)
-     unsigned mon = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, MON_SEL);
- 
-     if (mon >= s->num_mbwu_mon) {
-+        unsigned ris = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, RIS);
-+
-         qemu_log_mask(LOG_GUEST_ERROR,
-                       "MPAM: MON_SEL %d out of range (num-mbwu-mon %d)\n",
-                       mon, s->num_mbwu_mon);
-+        mpam_msc_inject_error(s, MPAM_ERRCODE_MONITOR_RANGE, mon, 0, ris);
-         mon = 0;
-     }
-     return &mf->mbwu_mons[mon];
-@@ -682,9 +719,12 @@ static MpamCsuMon *mpam_csu_mon(MPAMMSCState *s, Mpamf *mf)
-     unsigned mon = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, MON_SEL);
- 
-     if (mon >= s->num_csu_mon) {
-+        unsigned ris = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, RIS);
-+
-         qemu_log_mask(LOG_GUEST_ERROR,
-                       "MPAM: MON_SEL %d out of range (num-csu-mon %d)\n",
-                       mon, s->num_csu_mon);
-+        mpam_msc_inject_error(s, MPAM_ERRCODE_MONITOR_RANGE, mon, 0, ris);
-         mon = 0;
-     }
-     return &mf->csu_mons[mon];
-@@ -1142,6 +1182,8 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
-             qemu_log_mask(LOG_GUEST_ERROR,
-                           "MPAM: RIS %d out of range (num-ris %d)\n",
-                           ris, s->num_ris);
-+            mpam_msc_inject_error(s, MPAM_ERRCODE_UNDEF_RIS_PART_SEL,
-+                                  partid_sel, 0, ris);
-             return;
-         }
-         /*
-@@ -1173,6 +1215,19 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
-                           "MPAM: Unexpected write to INTPARTID when !HAS_PARTID_NRW\n");
-             return;
-         }
-+        /*
-+         * Table 7-1: writing INTERNAL as zero, or an out-of-range
-+         * intPARTID, raises intPARTID_Range and is not written.
-+         */
-+        if (!FIELD_EX32(value, MPAMCFG_INTPARTID, INTERNAL) ||
-+            int_partid >= s->num_int_partid) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "MPAM: INTPARTID write invalid (value %x, max %d)\n",
-+                          int_partid, s->num_int_partid - 1);
-+            mpam_msc_inject_error(s, MPAM_ERRCODE_INTPARTID_RANGE, int_partid,
-+                                  0, s->ris);
-+            return;
-+        }
- 
-         mpamf->cfg_intpartid[s->part_sel] = int_partid;
-         return;
-@@ -1376,6 +1431,16 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
-         return;
-     }
-     case A_MSMON_CFG_MON_SEL:
-+    {
-+        uint32_t num_mon = MAX(s->num_csu_mon, s->num_mbwu_mon);
-+        uint32_t mon, ris;
-+
-+        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_MSMON)) {
-+            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected write to MON_SEL with no MSMON\n");
-+            return;
-+        }
-+
-         /*
-          * RIS is RES0 unless both the extended IDR and resource
-          * instance selection are implemented.
-@@ -1384,11 +1449,61 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
-             !FIELD_EX64(mpamf->idr, MPAMF_IDR, HAS_RIS)) {
-             value &= ~R_MSMON_CFG_MON_SEL_RIS_MASK;
-         }
-+        mon = FIELD_EX32(value, MSMON_CFG_MON_SEL, MON_SEL);
-+        ris = FIELD_EX32(value, MSMON_CFG_MON_SEL, RIS);
-+
-+        /*
-+         * Check-and-reject (IHI 0099 7.2.9): RIS selects a nonexistent
-+         * resource instance or MON_SEL exceeds every monitor type this
-+         * MSC implements.
-+         */
-+        if (ris >= s->num_ris) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "MPAM: MON_SEL RIS %d out of range (num-ris %d)\n",
-+                          ris, s->num_ris);
-+            mpam_msc_inject_error(s, MPAM_ERRCODE_UNDEF_RIS_MON_SEL,
-+                                  mon, 0, ris);
-+            return;
-+        }
-+        if (mon >= num_mon) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "MPAM: MON_SEL %d out of range (max %d)\n",
-+                          mon, num_mon - 1);
-+            mpam_msc_inject_error(s, MPAM_ERRCODE_MONITOR_RANGE,
-+                                  mon, 0, ris);
-+            return;
-+        }
-         s->mon_sel = value & (R_MSMON_CFG_MON_SEL_MON_SEL_MASK |
-                               R_MSMON_CFG_MON_SEL_RIS_MASK);
-         return;
-+    }
-     case A_MSMON_CFG_MBWU_FLT:
-     {
-+        uint32_t partid = FIELD_EX32(value, MSMON_CFG_MBWU_FLT, PARTID);
-+        uint32_t pmg = FIELD_EX32(value, MSMON_CFG_MBWU_FLT, PMG);
-+        uint32_t pmg_max = FIELD_EX32(mpamf->idr, MPAMF_IDR, PMG_MAX);
-+        uint32_t ris = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, RIS);
-+
-+        if (!mpam_has_mbwu_mon(mpamf)) {
-+            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected write to MBWU_FLT with no MBWU monitor\n");
-+            return;
-+        }
-+        if (partid >= s->num_partid) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "MPAM: MBWU_FLT PARTID %d out of range\n", partid);
-+            mpam_msc_inject_error(s, MPAM_ERRCODE_MSMONCFG_ID_RANGE,
-+                                  partid, pmg, ris);
-+            return;
-+        }
-+        if (pmg > pmg_max) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "MPAM: MBWU_FLT PMG %d out of range (max %d)\n",
-+                          pmg, pmg_max);
-+            mpam_msc_inject_error(s, MPAM_ERRCODE_MSMONCFG_ID_RANGE,
-+                                  partid, pmg, ris);
-+            return;
-+        }
-         /*
-          * Only PARTID and a PMG up to PMG_MAX are writable;
-          * HAS_RWBW is not advertised.
-@@ -1458,6 +1573,32 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
-         return;
-     case A_MSMON_CFG_CSU_FLT:
-     {
-+        uint32_t partid = FIELD_EX32(value, MSMON_CFG_CSU_FLT, PARTID);
-+        uint32_t pmg = FIELD_EX32(value, MSMON_CFG_CSU_FLT, PMG);
-+        uint32_t pmg_max = FIELD_EX32(mpamf->idr, MPAMF_IDR, PMG_MAX);
-+        uint32_t ris = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, RIS);
-+
-+        if (!mpam_has_csu_mon(mpamf)) {
-+            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected write to CSU_FLT with no CSU monitor\n");
-+            return;
-+        }
-+        if (partid >= s->num_partid) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "MPAM: CSU_FLT PARTID %d out of range\n",
-+                          partid);
-+            mpam_msc_inject_error(s, MPAM_ERRCODE_MSMONCFG_ID_RANGE,
-+                                  partid, pmg, ris);
-+            return;
-+        }
-+        if (pmg > pmg_max) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "MPAM: CSU_FLT PMG %d out of range (max %d)\n",
-+                          pmg, pmg_max);
-+            mpam_msc_inject_error(s, MPAM_ERRCODE_MSMONCFG_ID_RANGE,
-+                                  partid, pmg, ris);
-+            return;
-+        }
-         /*
-          * Only PARTID and a PMG up to PMG_MAX are writable;
-          * HAS_XCL is not advertised.
--- 
-2.34.1
+On 11/23/2026 4:11 PM, Tushar Dave wrote:
+> This patch series introduces a mechanism to specify Guest Physical Addresses
+> (GPAs) for PCI BARs, allowing explicit placement of guest MMIO BAR addresses
+> to match host physical addresses for assigned devices.
 
+Gentle ping on v3. I would appreciate your review. Thank you.
+
+-Tushar
 

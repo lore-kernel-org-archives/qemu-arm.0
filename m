@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EA3E606A31D
-	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 04:09:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1896B606A31D
+	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 04:09:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ZBZKFJY9
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=5MZbnqDD
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xamOY-0003Gn-OO; Mon, 07 Dec 2026 23:01:40 -0500
+	id 1xamQ1-0004T1-3H; Mon, 07 Dec 2026 23:03:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xamLZ-00085i-3N; Mon, 07 Dec 2026 22:58:35 -0500
-Received: from canpmsgout04.his.huawei.com ([113.46.200.219])
+ id 1xamLX-00084U-2F; Mon, 07 Dec 2026 22:58:31 -0500
+Received: from canpmsgout06.his.huawei.com ([113.46.200.221])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xamLP-0002By-OG; Mon, 07 Dec 2026 22:58:32 -0500
+ id 1xamLS-0002DJ-IU; Mon, 07 Dec 2026 22:58:30 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=NxxAa0yW152Cn81fcTYKbqzcalpJXpCAdNDqgRKsEQs=;
- b=ZBZKFJY9fboV4ueq1aVjOH1GKeDF2P78Bl+NZECr2qugd8u4YiRYtwzbu9SOarHV2QqmNQiDB
- gttgQAk1VjEFXIvVMCSGdAk348avMzMjy6qW4wvTB5+05qX9r2Krqxs6csc2/rFVQ+P55QmcZze
- PIyLeYUCX6j88CahDviAKSg=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
- by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jk4sc3cLBz1prMG;
- Tue,  8 Dec 2026 11:56:52 +0800 (CST)
+ bh=w5w3rw9m5XJQ0A3fMCYvy0Ls5eg9IcTP3lK1rd+o4VU=;
+ b=5MZbnqDDv7UDEhE+0f8zzEQ5lJBZwHijUWo9EryR+pYcu1Hjg4iLo4D1PMoV4NSjL7HqjsY36
+ ny/1sOqol7UJalKu56mH4Ak3FpP766TNwW49hcvmi+Ku3akzJLB3txtk/eYkZtxUGmMYC/Es9Kt
+ KZtQyReK/91MFYMT+ErHptk=
+Received: from mail.maildlp.com (unknown [172.19.162.144])
+ by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jk4sf54s0zRhsd;
+ Tue,  8 Dec 2026 11:56:54 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id F36F42017D;
- Tue,  8 Dec 2026 11:58:19 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id E22494056D;
+ Tue,  8 Dec 2026 11:58:22 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
- 2026 11:58:19 +0800
+ 2026 11:58:22 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,10 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <michael.roth@amd.com>, <eblake@redhat.com>, <farosas@suse.de>,
  <lvivier@redhat.com>, <qemu-arm@nongnu.org>, <qemu-devel@nongnu.org>,
  <fustini@kernel.org>, <jic23@kernel.org>
-Subject: [PATCH v2 22/29] hw/acpi: Add the MPAM ACPI table
-Date: Tue, 8 Dec 2026 11:58:06 +0800
-Message-ID: <20261208035813.3983305-23-ruanjinjie@huawei.com>
+Subject: [PATCH v2 28/29] hw/arm/mpam: Record errors and reject invalid
+ configuration writes
+Date: Tue, 8 Dec 2026 11:58:12 +0800
+Message-ID: <20261208035813.3983305-29-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261208035813.3983305-1-ruanjinjie@huawei.com>
 References: <20261208035813.3983305-1-ruanjinjie@huawei.com>
@@ -53,8 +54,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.219;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout04.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.221;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout06.his.huawei.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -81,252 +82,242 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Add MPAMF_ESR error recording with the IHI 0099 Table 7-1
+encodings this model can raise, injected on the check-and-reject
+write paths: Undefined_RIS_PART_SEL / Undefined_RIS_MON_SEL on
+out-of-range selector RIS (the range check also subsumes nonzero
+RIS on an MSC without RIS support), intPARTID_Range on INTERNAL=0
+or out-of-range intPARTID, Monitor_Range on MON_SEL beyond every
+monitor type, and MSMONCFG_ID_RANGE on out-of-range filter PARTID.
+All of these are write paths; normal operation
+raises nothing.  A recorded error overwrites PARTID_MON/PMG/RIS
+and sets OVRWR if a previous error was still latched.
 
-Add the DEN0065 MSC node builders and assemble the table when
-vms->mpam is set.
-
-Each node has a fixed 72-byte header plus one 24-byte resource node
-per RIS, with MAX_NRDY_USEC 100.  Interrupt entries use flags 0
-(wired, level; GSIV 0 means not present).  Memory-controller nodes
-locate their MSC by proximity domain, cache-controller nodes by PPTT
-cache id.
-
-Walk the QOM tree for the board-created MSCs and emit each as a
-memory-controller or cache-controller node with its MMIO base, wired
-interrupt GSIVs and per-RIS locators.  Per-node instances scope their
-locator to their own NUMA node, single-MSC instances span every memory
-node, and cache nodes carry the PPTT-referencing cache id.
-
-Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
-v2:
-- Set the author to Jonathan Cameron, as the patch is split and
-  reworked from his RFC; drop his Reviewed-by accordingly.
----
- hw/arm/virt-acpi-build.c | 194 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 194 insertions(+)
+ hw/arm/mpam.c | 141 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 141 insertions(+)
 
-diff --git a/hw/arm/virt-acpi-build.c b/hw/arm/virt-acpi-build.c
-index 5670d1eca7..89020f57f3 100644
---- a/hw/arm/virt-acpi-build.c
-+++ b/hw/arm/virt-acpi-build.c
-@@ -52,6 +52,7 @@
- #include "hw/pci/pci_bus.h"
- #include "hw/pci-host/gpex.h"
- #include "hw/arm/virt.h"
-+#include "hw/arm/mpam.h"
- #include "hw/intc/arm_gicv3_its_common.h"
- #include "hw/mem/nvdimm.h"
- #include "hw/core/platform-bus.h"
-@@ -855,6 +856,194 @@ build_srat(GArray *table_data, BIOSLinker *linker, VirtMachineState *vms)
-     acpi_table_end(linker, &table);
+diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
+index be529fc3e2..79f32f0cf7 100644
+--- a/hw/arm/mpam.c
++++ b/hw/arm/mpam.c
+@@ -219,6 +219,14 @@ REG64(MPAMF_ESR, 0x00f8)
+     R_MPAMF_ESR_ERRCODE_MASK | R_MPAMF_ESR_OVRWR_MASK | \
+     R_MPAMF_ESR_RIS_MASK)
+ 
++/* IHI 0099 Table 7-1: MPAMF_ESR.ERRCODE encodings this model can raise */
++#define MPAM_ERRCODE_PARTID_SEL_RANGE    1
++#define MPAM_ERRCODE_MSMONCFG_ID_RANGE   3
++#define MPAM_ERRCODE_MONITOR_RANGE       5
++#define MPAM_ERRCODE_INTPARTID_RANGE     6
++#define MPAM_ERRCODE_UNDEF_RIS_PART_SEL  8
++#define MPAM_ERRCODE_UNDEF_RIS_MON_SEL  10
++
+ REG32(MPAMCFG_PART_SEL, 0x0100)
+     FIELD(MPAMCFG_PART_SEL, PARTID_SEL, 0, 16)
+     FIELD(MPAMCFG_PART_SEL, INTERNAL, 16, 1)
+@@ -478,6 +486,32 @@ static void mpam_msc_update_err_irq(MPAMMSCState *s)
+     qemu_set_irq(s->err_irq, int_en && active);
  }
  
 +/*
-+ * DEN0065 4.0: an MSC node is a 72-byte fixed header plus one 24-byte
-+ * resource node per RIS.  MAX_NRDY_USEC 100 is the default ready-time.
++ * Record an error in MPAMF_ESR and raise the error interrupt if enabled.
++ * PARTID_MON also carries a selector value (e.g. MON_SEL) for the errors
++ * where Table 7-1 lists "MON_SEL and RIS" as the fields in effect.
 + */
-+#define MPAM_MSC_NODE_HDR_LEN    72  /* bytes */
-+#define MPAM_MSC_RIS_ENTRY_LEN   24  /* bytes */
-+#define MPAM_MSC_MAX_NRDY_USEC  100  /* microseconds */
-+/* DEN0065 Table 12 locator types */
-+#define MPAM_LOCATOR_TYPE_CACHE     0
-+#define MPAM_LOCATOR_TYPE_MEMORY    1
-+
-+/*
-+ * DEN0065 3.0 Table 5: interrupt flags bit0 = mode (0 level, 1 edge),
-+ * bits[2:1] = type (00b wired), bit4 = affinity valid (must be 0 for an
-+ * SPI).  The MSC model signals both interrupts level, so flags are 0.
-+ * GSIV 0 means the interrupt is not present.
-+ */
-+static void build_msc_interrupt(GArray *table_data, uint32_t gsiv)
++static void mpam_msc_inject_error(MPAMMSCState *s, uint32_t errcode,
++                                  uint16_t partid_mon, uint8_t pmg,
++                                  uint8_t ris)
 +{
-+    build_append_int_noprefix(table_data, gsiv, 4);
-+    build_append_int_noprefix(table_data, 0 /* wired, level */, 4);
-+}
++    uint64_t esr = 0;
 +
-+/*
-+ * DEN0065 MSC node: the fixed header plus one resource node per RIS.
-+ * The locator type and its per-instance values are the only parts
-+ * that differ between the memory-controller and cache-controller
-+ * nodes.
-+ */
-+static void build_msc_controller(GArray *table_data, int identifier,
-+                                 hwaddr base_addr, uint32_t mpam_id,
-+                                 int num_ris, const uint64_t *ids,
-+                                 uint8_t locator_type,
-+                                 uint32_t oflow_gsiv, uint32_t err_gsiv)
-+{
-+    int length = MPAM_MSC_NODE_HDR_LEN + MPAM_MSC_RIS_ENTRY_LEN * num_ris;
-+
-+    build_append_int_noprefix(table_data, length, 2);
-+    /* Interface Type */
-+    build_append_int_noprefix(table_data, 0 /* MMIO */, 1);
-+    /* Reserved */
-+    build_append_int_noprefix(table_data, 0, 1);
-+    build_append_int_noprefix(table_data, identifier, 4);
-+    build_append_int_noprefix(table_data, base_addr, 8);
-+    build_append_int_noprefix(table_data, MPAM_SIZE, 4);
-+    /* Overflow interrupt */
-+    build_msc_interrupt(table_data, oflow_gsiv);
-+    /* Reserved */
-+    build_append_int_noprefix(table_data, 0, 4);
-+    /* Overflow Int Affinity */
-+    build_append_int_noprefix(table_data, 0, 4);
-+    /* Error interrupt */
-+    build_msc_interrupt(table_data, err_gsiv);
-+    /* More reserved */
-+    build_append_int_noprefix(table_data, 0, 4);
-+    /* Error Int Affinity */
-+    build_append_int_noprefix(table_data, 0, 4);
-+    /* MAX_NRDY_USEC */
-+    build_append_int_noprefix(table_data, MPAM_MSC_MAX_NRDY_USEC, 4);
-+    /* Linked Device _HID: zero when no device is linked */
-+    build_append_int_noprefix(table_data, 0, 8);
-+    /* _UID of the linked device: zero when no device is linked */
-+    build_append_int_noprefix(table_data, 0, 4);
-+    build_append_int_noprefix(table_data, num_ris, 4);
-+    for (int i = 0; i < num_ris; i++) {
-+        /* Identifier */
-+        build_append_int_noprefix(table_data, mpam_id, 4);
-+        /* RIS index */
-+        build_append_int_noprefix(table_data, i, 1);
-+        /* Reserved1 */
-+        build_append_int_noprefix(table_data, 0, 2);
-+        /* Locator type */
-+        build_append_int_noprefix(table_data, locator_type, 1);
-+        /* Locator part 1: proximity domain or PPTT cache id */
-+        build_append_int_noprefix(table_data, ids[i], 8);
-+        /* Locator part 2 reserved */
-+        build_append_int_noprefix(table_data, 0, 4);
-+        /* Num functional dependencies */
-+        build_append_int_noprefix(table_data, 0, 4);
++    if (FIELD_EX64(s->esr, MPAMF_ESR, ERRCODE)) {
++        esr = FIELD_DP64(esr, MPAMF_ESR, OVRWR, 1);
 +    }
-+}
++    esr = FIELD_DP64(esr, MPAMF_ESR, PARTID_MON, partid_mon);
++    esr = FIELD_DP64(esr, MPAMF_ESR, PMG, pmg);
++    esr = FIELD_DP64(esr, MPAMF_ESR, ERRCODE, errcode);
++    esr = FIELD_DP64(esr, MPAMF_ESR, RIS, ris);
++    s->esr = esr;
 +
-+struct mpam_stat {
-+    MachineState *ms;
-+    GArray *table_data;
-+    int identifier;
-+    uint32_t mpam_id; /* Just needs to be unique */
-+};
-+
-+static uint64_t mpam_msc_get_prop(Object *obj, const char *name)
-+{
-+    return object_property_get_uint(obj, name, &error_fatal);
-+}
-+
-+static void mpam_add_msc_mem(Object *obj, struct mpam_stat *mpam_s)
-+{
-+    uint32_t oflow_gsiv = mpam_msc_get_prop(obj, "oflow-gsiv");
-+    uint32_t err_gsiv = mpam_msc_get_prop(obj, "err-gsiv");
-+    int num_ris = mpam_msc_get_prop(obj, "num-ris");
-+    uint32_t node = mpam_msc_get_prop(obj, "node");
-+    uint64_t *ids = g_new0(uint64_t, num_ris);
-+    SysBusDevice *s = SYS_BUS_DEVICE(obj);
-+    MachineState *ms = mpam_s->ms;
-+
-+    /*
-+     * A per-node MSC sets "node" to its NUMA node, which is its only
-+     * locator.  A single-MSC instance leaves "node" unset and gets one
-+     * locator per memory-bearing node, one RIS each.
-+     */
-+    if (node != UINT16_MAX) {
-+        ids[0] = node;
-+    } else {
-+        int j = 0;
-+
-+        for (int i = 0; i < ms->numa_state->num_nodes && j < num_ris; i++) {
-+            if (ms->numa_state->nodes[i].node_mem) {
-+                ids[j++] = i;
-+            }
-+        }
-+    }
-+
-+    build_msc_controller(mpam_s->table_data, mpam_s->identifier,
-+                         s->mmio[0].addr, mpam_s->mpam_id++, num_ris, ids,
-+                         MPAM_LOCATOR_TYPE_MEMORY, oflow_gsiv, err_gsiv);
-+    mpam_s->identifier++;
-+    g_free(ids);
-+}
-+
-+static void mpam_add_msc_cache(Object *obj, struct mpam_stat *mpam_s)
-+{
-+    uint8_t cache_level = mpam_msc_get_prop(obj, "cache-level");
-+    int step = virt_cpus_per_cache(mpam_s->ms,
-+                                   (enum CacheLevelAndType)cache_level);
-+    uint8_t cache_type = mpam_msc_get_prop(obj, "cache-type");
-+    uint32_t oflow_gsiv = mpam_msc_get_prop(obj, "oflow-gsiv");
-+    uint32_t err_gsiv = mpam_msc_get_prop(obj, "err-gsiv");
-+    int num_ris = mpam_msc_get_prop(obj, "num-ris");
-+    uint16_t cpu = mpam_msc_get_prop(obj, "cpu");
-+    uint64_t *ids = g_new0(uint64_t, num_ris);
-+    SysBusDevice *s = SYS_BUS_DEVICE(obj);
-+
-+    /*
-+     * One resource node per RIS instance: cache instance i's
-+     * first CPU is cpu + i * step, and its locator points at
-+     * the matching PPTT cache node.
-+     */
-+    for (int i = 0; i < num_ris; i++) {
-+        ids[i] = PPTT_CACHE_ID(cache_type, cache_level, cpu + i * step);
-+    }
-+    build_msc_controller(mpam_s->table_data, mpam_s->identifier,
-+                         s->mmio[0].addr, mpam_s->mpam_id++, num_ris, ids,
-+                         MPAM_LOCATOR_TYPE_CACHE, oflow_gsiv, err_gsiv);
-+    mpam_s->identifier++;
-+    g_free(ids);
-+}
-+
-+static int mpam_add_msc(Object *obj, void *opaque)
-+{
-+    struct mpam_stat *mpam_s = opaque;
-+
-+    if (object_dynamic_cast(obj, TYPE_MPAM_MSC_MEM)) {
-+        mpam_add_msc_mem(obj, mpam_s);
-+    } else if (object_dynamic_cast(obj, TYPE_MPAM_MSC_CACHE)) {
-+        mpam_add_msc_cache(obj, mpam_s);
-+    }
-+
-+    return 0;
-+}
-+
-+static void
-+build_mpam(GArray *table_data, BIOSLinker *linker, VirtMachineState *vms)
-+{
-+    AcpiTable table = {
-+        .sig = "MPAM",
-+        .rev = 1,
-+        .oem_id = vms->oem_id,
-+        .oem_table_id = vms->oem_table_id,
-+    };
-+    struct mpam_stat mpam_s = {
-+        .ms = MACHINE(vms),
-+        .table_data = table_data,
-+    };
-+
-+    acpi_table_begin(&table, table_data);
-+    object_child_foreach_recursive(object_get_root(), mpam_add_msc, &mpam_s);
-+    acpi_table_end(linker, &table);
++    qemu_log_mask(LOG_GUEST_ERROR,
++                  "MPAM: error 0x%x partid/mon %u pmg %u ris %u\n",
++                  errcode, partid_mon, pmg, ris);
++    mpam_msc_update_err_irq(s);
 +}
 +
  /*
-  * ACPI spec, Revision 6.5
-  * 5.2.25 Generic Timer Description Table (GTDT)
-@@ -1387,6 +1576,11 @@ void virt_acpi_build(VirtMachineState *vms, AcpiBuildTables *tables)
-     acpi_add_table(table_offsets, tables_blob);
-     build_gtdt(tables_blob, tables->linker, vms, wdt && !has_wdat);
+  * IHI 0099 8.3: the overflow interrupt is signalled while any monitor has
+  * latched OFLOW_STATUS with OFLOW_INTR set; clearing OFLOW_STATUS of all
+@@ -521,9 +555,12 @@ static MpamMbwuMon *mpam_mbwu_mon(MPAMMSCState *s, Mpamf *mf)
+     unsigned mon = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, MON_SEL);
  
-+    if (vms->mpam) {
-+        acpi_add_table(table_offsets, tables_blob);
-+        build_mpam(tables_blob, tables->linker, vms);
-+    }
+     if (mon >= s->num_mbwu_mon) {
++        unsigned ris = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, RIS);
 +
-     acpi_add_table(table_offsets, tables_blob);
+         qemu_log_mask(LOG_GUEST_ERROR,
+                       "MPAM: MON_SEL %d out of range (num-mbwu-mon %d)\n",
+                       mon, s->num_mbwu_mon);
++        mpam_msc_inject_error(s, MPAM_ERRCODE_MONITOR_RANGE, mon, 0, ris);
+         mon = 0;
+     }
+     return &mf->mbwu_mons[mon];
+@@ -682,9 +719,12 @@ static MpamCsuMon *mpam_csu_mon(MPAMMSCState *s, Mpamf *mf)
+     unsigned mon = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, MON_SEL);
+ 
+     if (mon >= s->num_csu_mon) {
++        unsigned ris = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, RIS);
++
+         qemu_log_mask(LOG_GUEST_ERROR,
+                       "MPAM: MON_SEL %d out of range (num-csu-mon %d)\n",
+                       mon, s->num_csu_mon);
++        mpam_msc_inject_error(s, MPAM_ERRCODE_MONITOR_RANGE, mon, 0, ris);
+         mon = 0;
+     }
+     return &mf->csu_mons[mon];
+@@ -1142,6 +1182,8 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+             qemu_log_mask(LOG_GUEST_ERROR,
+                           "MPAM: RIS %d out of range (num-ris %d)\n",
+                           ris, s->num_ris);
++            mpam_msc_inject_error(s, MPAM_ERRCODE_UNDEF_RIS_PART_SEL,
++                                  partid_sel, 0, ris);
+             return;
+         }
+         /*
+@@ -1173,6 +1215,19 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+                           "MPAM: Unexpected write to INTPARTID when !HAS_PARTID_NRW\n");
+             return;
+         }
++        /*
++         * Table 7-1: writing INTERNAL as zero, or an out-of-range
++         * intPARTID, raises intPARTID_Range and is not written.
++         */
++        if (!FIELD_EX32(value, MPAMCFG_INTPARTID, INTERNAL) ||
++            int_partid >= s->num_int_partid) {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "MPAM: INTPARTID write invalid (value %x, max %d)\n",
++                          int_partid, s->num_int_partid - 1);
++            mpam_msc_inject_error(s, MPAM_ERRCODE_INTPARTID_RANGE, int_partid,
++                                  0, s->ris);
++            return;
++        }
+ 
+         mpamf->cfg_intpartid[s->part_sel] = int_partid;
+         return;
+@@ -1376,6 +1431,16 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+         return;
+     }
+     case A_MSMON_CFG_MON_SEL:
++    {
++        uint32_t num_mon = MAX(s->num_csu_mon, s->num_mbwu_mon);
++        uint32_t mon, ris;
++
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_MSMON)) {
++            qemu_log_mask(LOG_UNIMP,
++                          "MPAM: Unexpected write to MON_SEL with no MSMON\n");
++            return;
++        }
++
+         /*
+          * RIS is RES0 unless both the extended IDR and resource
+          * instance selection are implemented.
+@@ -1384,11 +1449,61 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+             !FIELD_EX64(mpamf->idr, MPAMF_IDR, HAS_RIS)) {
+             value &= ~R_MSMON_CFG_MON_SEL_RIS_MASK;
+         }
++        mon = FIELD_EX32(value, MSMON_CFG_MON_SEL, MON_SEL);
++        ris = FIELD_EX32(value, MSMON_CFG_MON_SEL, RIS);
++
++        /*
++         * Check-and-reject (IHI 0099 7.2.9): RIS selects a nonexistent
++         * resource instance or MON_SEL exceeds every monitor type this
++         * MSC implements.
++         */
++        if (ris >= s->num_ris) {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "MPAM: MON_SEL RIS %d out of range (num-ris %d)\n",
++                          ris, s->num_ris);
++            mpam_msc_inject_error(s, MPAM_ERRCODE_UNDEF_RIS_MON_SEL,
++                                  mon, 0, ris);
++            return;
++        }
++        if (mon >= num_mon) {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "MPAM: MON_SEL %d out of range (max %d)\n",
++                          mon, num_mon - 1);
++            mpam_msc_inject_error(s, MPAM_ERRCODE_MONITOR_RANGE,
++                                  mon, 0, ris);
++            return;
++        }
+         s->mon_sel = value & (R_MSMON_CFG_MON_SEL_MON_SEL_MASK |
+                               R_MSMON_CFG_MON_SEL_RIS_MASK);
+         return;
++    }
+     case A_MSMON_CFG_MBWU_FLT:
      {
-         AcpiMcfgInfo mcfg = {
++        uint32_t partid = FIELD_EX32(value, MSMON_CFG_MBWU_FLT, PARTID);
++        uint32_t pmg = FIELD_EX32(value, MSMON_CFG_MBWU_FLT, PMG);
++        uint32_t pmg_max = FIELD_EX32(mpamf->idr, MPAMF_IDR, PMG_MAX);
++        uint32_t ris = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, RIS);
++
++        if (!mpam_has_mbwu_mon(mpamf)) {
++            qemu_log_mask(LOG_UNIMP,
++                          "MPAM: Unexpected write to MBWU_FLT with no MBWU monitor\n");
++            return;
++        }
++        if (partid >= s->num_partid) {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "MPAM: MBWU_FLT PARTID %d out of range\n", partid);
++            mpam_msc_inject_error(s, MPAM_ERRCODE_MSMONCFG_ID_RANGE,
++                                  partid, pmg, ris);
++            return;
++        }
++        if (pmg > pmg_max) {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "MPAM: MBWU_FLT PMG %d out of range (max %d)\n",
++                          pmg, pmg_max);
++            mpam_msc_inject_error(s, MPAM_ERRCODE_MSMONCFG_ID_RANGE,
++                                  partid, pmg, ris);
++            return;
++        }
+         /*
+          * Only PARTID and a PMG up to PMG_MAX are writable;
+          * HAS_RWBW is not advertised.
+@@ -1458,6 +1573,32 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+         return;
+     case A_MSMON_CFG_CSU_FLT:
+     {
++        uint32_t partid = FIELD_EX32(value, MSMON_CFG_CSU_FLT, PARTID);
++        uint32_t pmg = FIELD_EX32(value, MSMON_CFG_CSU_FLT, PMG);
++        uint32_t pmg_max = FIELD_EX32(mpamf->idr, MPAMF_IDR, PMG_MAX);
++        uint32_t ris = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, RIS);
++
++        if (!mpam_has_csu_mon(mpamf)) {
++            qemu_log_mask(LOG_UNIMP,
++                          "MPAM: Unexpected write to CSU_FLT with no CSU monitor\n");
++            return;
++        }
++        if (partid >= s->num_partid) {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "MPAM: CSU_FLT PARTID %d out of range\n",
++                          partid);
++            mpam_msc_inject_error(s, MPAM_ERRCODE_MSMONCFG_ID_RANGE,
++                                  partid, pmg, ris);
++            return;
++        }
++        if (pmg > pmg_max) {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "MPAM: CSU_FLT PMG %d out of range (max %d)\n",
++                          pmg, pmg_max);
++            mpam_msc_inject_error(s, MPAM_ERRCODE_MSMONCFG_ID_RANGE,
++                                  partid, pmg, ris);
++            return;
++        }
+         /*
+          * Only PARTID and a PMG up to PMG_MAX are writable;
+          * HAS_XCL is not advertised.
 -- 
 2.34.1
 

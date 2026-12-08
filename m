@@ -1,86 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FD7F606A330
-	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 16:39:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AD8E606A333
+	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 16:55:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ih/VC4xS
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gOyh2k2P
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xayE9-0005oz-JU; Tue, 08 Dec 2026 11:39:44 -0500
+	id 1xayTC-000477-EF; Tue, 08 Dec 2026 11:55:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xayE7-0005oW-Bj
- for qemu-arm@nongnu.org; Tue, 08 Dec 2026 11:39:39 -0500
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xayT8-00045G-7d
+ for qemu-arm@nongnu.org; Tue, 08 Dec 2026 11:55:10 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xayE2-0005ru-C3
- for qemu-arm@nongnu.org; Tue, 08 Dec 2026 11:39:38 -0500
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xayT6-0002VI-Jy
+ for qemu-arm@nongnu.org; Tue, 08 Dec 2026 11:55:09 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796747973;
+ s=mimecast20190719; t=1796748907;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=EQnKiQ9uSwwZvOOKUruQB+1OP2q8mcRhr0VfwLqVlwI=;
- b=ih/VC4xSAPGFu/0/b+u7skrMzfY2WWFX6wsOnjpujS5uH1JjKZ93qOf0sN2bQQs9lJavij
- wLtGpXLvHwllD61CH8A1wnXTXlrPmqOmiFeeXWJc8xKz/PbMVw1bvT9MNv+l0YcWJevCK1
- OBYSBT+RKPx0b0ZgmnaBtOyZGv/rAsI=
+ bh=3QTQ1rZo8LcSzdahbBngKql91D7EPfDJLA3v9YYTmeo=;
+ b=gOyh2k2P7AjLnt01uRRWjZPcYLco+2lrJrUvibOM8kdYWE0NRO5SXwQzSKpHxAdPitpC6+
+ 54aPcDOeE/v27yoWsHqBY3sEB1j1y+9HX7kNIzwsNlz/T9sucGVNfpF5VsD/uX3S0JacoP
+ j4nS1T/i7ZpVOHxeu7m3HOwT8I27xjA=
 X-MC-Rep: binary re single
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-391-7uA02cYONz2OG4EkuM60hA-1; Tue, 8 Dec 2026 16:39:31 +0000
-X-MC-Unique: 7uA02cYONz2OG4EkuM60hA-1
-X-Mimecast-MFC-AGG-ID: 7uA02cYONz2OG4EkuM60hA_1796747970
-Received: by mail-wr1-f72.google.com with SMTP id
- ffacd0b85a97d-4bcda4c853aso47354f8f.0
- for <qemu-arm@nongnu.org>; Tue, 08 Dec 2026 08:39:31 -0800 (PST)
+ us-mta-687-5oeHbeNSNJ2XuQrE3nKFHg-1; Tue, 8 Dec 2026 16:55:04 +0000
+X-MC-Unique: 5oeHbeNSNJ2XuQrE3nKFHg-1
+X-Mimecast-MFC-AGG-ID: 5oeHbeNSNJ2XuQrE3nKFHg_1796748903
+Received: by mail-wr1-f70.google.com with SMTP id
+ ffacd0b85a97d-4cb2e59c263so29983f8f.1
+ for <qemu-arm@nongnu.org>; Tue, 08 Dec 2026 08:55:03 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796747970; x=1797352770;
+ d=1e100.net; s=20260707; t=1796748903; x=1797353703;
  h=content-transfer-encoding:content-type:in-reply-to:from
  :content-language:references:cc:to:subject:user-agent:mime-version
  :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=EQnKiQ9uSwwZvOOKUruQB+1OP2q8mcRhr0VfwLqVlwI=;
- b=HbabfLgdH/kywJrnLhL99H86TTYFgd10m7W5mZ02dD/1IRVN42TDjncLEuxZb/e5yh
- sGHRYGpQiiarCzZXXaE8zniIBPd3l9NWcTtBUETvUZVVPrsX6z3TSCdvR/isiUu+tEg1
- cFFQXOBkMKlWqJM8651a5yqLKgbCpR+xXe4Iy/ubHbMSqKDY4R7hXsxRsvTQeX87t3Hj
- 1ZavaNkJR44SZ4uPq+ho6w+7+bIoLMnKv1uGPpL3rdkDvLPhzMHcnk3tcuAy7aGiNxxW
- +7cfZxHamrxXJzYrxvSWbdEj2eWMBQzLJ2c6LYk7LkYYkkumMIqbvfFd5BMpPxhALQxC
- i4xw==
+ bh=3QTQ1rZo8LcSzdahbBngKql91D7EPfDJLA3v9YYTmeo=;
+ b=xLh/+HuUi26XuurlYyZJ/LMTPblRM0KbDw6UtKXcuYEYBNrlfRl/Ua5MFkltF6np0a
+ 0R1nHN9FUE1RXxbqhURJmRJbu8fD8M1wNXso1hZIDY3nfgC2Tf6JO/1+ixoPzE6C/ZM4
+ DrWqLa4dKNXgP4FtQmN1nvEpW2Ropi5NhvrcqNjUaDgA24l3vFagVZ4wLoSvWrKQBIL0
+ 5c/leZQ+Vj8HpPeM+jdH3gzPrA3cJiWs9gWyNiw2le6/By7yfG5vdz89RIzHyKqFVzxJ
+ f+jmd4glN6n88FiJf08Jd2dXvvIHcX/g34vzuAmOv1CTgEywIktBqdpp9j8Tam4vlx/Q
+ 73hQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErHsJmfXtQNo82etZwX+ltc+jLk051niSmIgVSWuLr/4IWlEnPVBukDb9weNvNME3iofmcfkSAaM/w==@nongnu.org
-X-Gm-Message-State: AB4q+uHWgiPv7meqiR3Hz4Y3e7niI59PaEhMyDPAvCLFE5A92htqpBhl
- lzyaStWozM5Rd2G+PqJ9Ocyv7SWLt49c3mmrGwRcOfyY6dRcmCxxXJNXfvQlhiQv0cg6OIz8Uco
- ijuJRTesEoZ3JIQ8xBx3dxOR9h6Bm3RR5Rk9dvnAImKKJbyX/eH14Zg==
-X-Gm-Gg: AZFdTZeCYHVrnZY/7dgX4yqErMIgoIRxg0vMtf2+ItVaKkspHFqbWBch1QPL8a8ypW5
- pFfm6GX3DZaHU3cVi1UDz9kQ/ZfydI9lELjT84p2y3QrczGB4yWMrz+qwI3N3lJkc76xH+rRfWl
- DoV0Cz86iLexD0zLdQ/CqIuJ9izGA3D/pBVlkaPOLQFaruhABVmjRnIrrftcPSuG4yqwHMQ4y6p
- c4d3y9ceIFFsF5Xtdloo3xwBD81jR3oopHtbvkP5t0DoQthUcUyOi5xvi74Vw0u1gAv8pCFQckP
- 69JSRnY3rUIJWa2bxZa/hC0daniUpSZ+W4tQv8ZTU99DSsQghJlZOkuIrifalvXt5E226eFvzMW
- GPHvOa2IWZgRRP41HbTc8BtJGhIgw2ahNWQUvH3eK3yhmfGihd9JJPZcKQYpqVd5K6sON1lxQFc
- R3Jh6UMYZwd5c+DdM=
-X-Received: by 2002:a05:6000:27ce:b0:4ab:6077:32a5 with SMTP id
- ffacd0b85a97d-4d1ea4b3458mr20877473f8f.30.1796747970301; 
- Tue, 08 Dec 2026 08:39:30 -0800 (PST)
-X-Received: by 2002:a05:6000:27ce:b0:4ab:6077:32a5 with SMTP id
- ffacd0b85a97d-4d1ea4b3458mr20877452f8f.30.1796747969899; 
- Tue, 08 Dec 2026 08:39:29 -0800 (PST)
+ AL+hErEhHwksMoi7XpA+m7/odQThiUo9dB5KpHiy1k0nPH0jkPQDiYDdChuvS3MjoamXcV+x2nYBjmz7Pg==@nongnu.org
+X-Gm-Message-State: APuU4Z8HIe12YcTiCOi/qmqJJwI3IyZKA2Wt/XEkoStc6pFDsLG7aJMt
+ cBaxP6+0ffnVgsCb1jnR27baayK3bg5Y7Wo16SCWinlYkM1HlFJydGF7fmATaLU5jUmtSU7DShi
+ pWjPXeWiQubk86oEQIa+ofG6FjxpvHbvny8ly93ZEi+viEGbE6nazHA==
+X-Gm-Gg: AZFdTZecd8VvnM1D5NeBdS9jvRGJpyBLYXWLwztUfTjnde3yscHrg9MjP+nyaoPXwVm
+ QhXsbleEaE7vy7a0OG7EWCvRugDbl0WS/pfk76IZwzSU1E9plEhBaT4wf/KBhfBAtM/zePs6hUZ
+ sFH83Q3/0nNVBdbqyh8mM+WHhSLAi7P6p7I8aDpwy1Mmef4DVypcPWX3xQMZUwaQFzebG3RKhsx
+ 5yXB535ssCwcHwUuwW4jQ1MdskEXGTAPRZEbjb+blm8+XUnQjhj13DDFmOKdhD2tHyqH+eMCVqX
+ PCZ/N+xn5oiZbGuJXKJeYASof4ldBtaDxr3mWS81ISa89+jZEiqvu3H6GCPW8dqeraOA05ISYAc
+ hyKmrUofBajyLTryor8AKC4C0+foZdsXGUI70u/l01njyHqof1r8ttMqW48hVpo1MqdFmHcwUsM
+ iuU+SuH3Gxuu3rTx4=
+X-Received: by 2002:a05:600c:a55:b0:4bb:e5d9:d42 with SMTP id
+ 5b1f17b1804b1-4bbeb91f3e1mr299785345e9.35.1796748902773; 
+ Tue, 08 Dec 2026 08:55:02 -0800 (PST)
+X-Received: by 2002:a05:600c:a55:b0:4bb:e5d9:d42 with SMTP id
+ 5b1f17b1804b1-4bbeb91f3e1mr299785015e9.35.1796748902490; 
+ Tue, 08 Dec 2026 08:55:02 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
  ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e027be5a54sm131803f8f.11.2026.12.08.08.39.28
+ 5b1f17b1804b1-4bc06c4d1bcsm86803545e9.11.2026.12.08.08.55.01
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 08 Dec 2026 08:39:29 -0800 (PST)
-Message-ID: <608d2028-55db-49df-b284-c64e04cf3438@redhat.com>
-Date: Tue, 8 Dec 2026 17:39:28 +0100
+ Tue, 08 Dec 2026 08:55:02 -0800 (PST)
+Message-ID: <5a2eae3a-5bb2-4783-97ea-52a9d4df5e6c@redhat.com>
+Date: Tue, 8 Dec 2026 17:55:00 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 21/35] hw/arm/smmuv3: Make GERROR_IRQ_CFG registers
- RES0 without MSI
+Subject: Re: [PATCH v6 22/35] hw/arm/smmuv3: Ignore CR2 writes while the SMMU
+ is enabled
 To: Tao Tang <tangtao1634@phytium.com.cn>,
  Peter Maydell <peter.maydell@linaro.org>, Eric Auger
  <eric.auger@redhat.com>, =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?=
@@ -91,11 +91,11 @@ Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
  Chen Baozi <chenbaozi@phytium.com.cn>,
  Jim MacArthur <jim.macarthur@linaro.org>
 References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
- <20261114161922.3647707-1-tangtao1634@phytium.com.cn>
+ <20261114161927.3647758-1-tangtao1634@phytium.com.cn>
 From: Eric Auger <eauger@redhat.com>
-In-Reply-To: <20261114161922.3647707-1-tangtao1634@phytium.com.cn>
+In-Reply-To: <20261114161927.3647758-1-tangtao1634@phytium.com.cn>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: dR38I0pMsxvQov78aoz4YTbJfgRe1bzqE-lhlqZsATg_1796747970
+X-Mimecast-MFC-PROC-ID: LAcuUif6Cim47hIPjiAbe1x0ftU_IcVeqKEjtCRGCJA_1796748903
 X-Mimecast-Originator: redhat.com
 Content-Language: en-US
 Content-Type: text/plain; charset=UTF-8
@@ -108,7 +108,7 @@ X-Spam_bar: ---
 X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.838,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -131,13 +131,11 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 On 11/14/26 5:19 PM, Tao Tang wrote:
-> The SMMUv3 model does not advertise MSI support, but writes to
-> GERROR_IRQ_CFG0/1/2 were stored and could be read back. These registers
-> must be RES0 when SMMU_IDR0.MSI is zero.
-> 
-> Make the Non-secure and Secure GERROR_IRQ_CFG0/1/2 registers read as
-> zero and ignore writes. This includes both 64-bit accesses to
-> GERROR_IRQ_CFG0 and accesses to its individual 32-bit halves.
+> CR2 writes currently update the register even when the SMMU is enabled.
+> Ignore these writes after SMMUEN has been updated to one.
+you may mention this behavior is mandated SMMUv3.2 onwards> 
+> The model acknowledges SMMUEN synchronously, so checking the selected
+> bank's enable state is sufficient. Retain writes while it is disabled.
 > 
 > Fixes: fae4be38b35d ("hw/arm/smmuv3: Implement MMIO write operations")
 > Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
@@ -145,70 +143,24 @@ On 11/14/26 5:19 PM, Tao Tang wrote:
 Reviewed-by: Eric Auger <eric.auger@redhat.com>
 
 Eric> ---
->  hw/arm/smmuv3.c | 24 +++++-------------------
->  1 file changed, 5 insertions(+), 19 deletions(-)
+>  hw/arm/smmuv3.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
 > 
 > diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-> index 716520d5eb8..144993243eb 100644
+> index 144993243eb..bd680375b1b 100644
 > --- a/hw/arm/smmuv3.c
 > +++ b/hw/arm/smmuv3.c
-> @@ -1744,7 +1744,6 @@ static MemTxResult smmu_writell(SMMUv3State *s, hwaddr offset,
->  
->      switch (offset) {
->      case A_GERROR_IRQ_CFG0:
-> -        bank->gerror_irq_cfg0 = data;
->          return MEMTX_OK;
->      case A_STRTAB_BASE:
->          bank->strtab_base = data;
-> @@ -1811,18 +1810,11 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
->           */
->          smmuv3_cmdq_consume(s, &local_err, reg_sec_sid);
+> @@ -1797,7 +1797,10 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
+>          bank->cr[1] = data;
 >          break;
-> -    case A_GERROR_IRQ_CFG0: /* 64b */
-> -        bank->gerror_irq_cfg0 = deposit64(bank->gerror_irq_cfg0, 0, 32, data);
-> -        break;
-> +    case A_GERROR_IRQ_CFG0:
->      case A_GERROR_IRQ_CFG0 + 4:
-> -        bank->gerror_irq_cfg0 = deposit64(bank->gerror_irq_cfg0, 32, 32, data);
-> -        break;
->      case A_GERROR_IRQ_CFG1:
-> -        bank->gerror_irq_cfg1 = data;
-> -        break;
->      case A_GERROR_IRQ_CFG2:
-> -        bank->gerror_irq_cfg2 = data;
-> -        break;
-> +        return MEMTX_OK;
->      case A_GBPA:
->          /*
->           * If UPDATE is not set, the write is ignored. This is the only
-> @@ -1947,7 +1939,7 @@ static MemTxResult smmu_readll(SMMUv3State *s, hwaddr offset,
->  
->      switch (offset) {
->      case A_GERROR_IRQ_CFG0:
-> -        *data = bank->gerror_irq_cfg0;
-> +        *data = 0;
->          return MEMTX_OK;
->      case A_STRTAB_BASE:
->          *data = bank->strtab_base;
-> @@ -2014,17 +2006,11 @@ static MemTxResult smmu_readl(SMMUv3State *s, hwaddr offset,
->      case A_GERRORN:
->          *data = bank->gerrorn;
->          return MEMTX_OK;
-> -    case A_GERROR_IRQ_CFG0: /* 64b */
-> -        *data = extract64(bank->gerror_irq_cfg0, 0, 32);
-> -        return MEMTX_OK;
-> +    case A_GERROR_IRQ_CFG0:
->      case A_GERROR_IRQ_CFG0 + 4:
-> -        *data = extract64(bank->gerror_irq_cfg0, 32, 32);
-> -        return MEMTX_OK;
->      case A_GERROR_IRQ_CFG1:
-> -        *data = bank->gerror_irq_cfg1;
-> -        return MEMTX_OK;
->      case A_GERROR_IRQ_CFG2:
-> -        *data = bank->gerror_irq_cfg2;
-> +        *data = 0;
->          return MEMTX_OK;
->      case A_STRTAB_BASE: /* 64b */
->          *data = extract64(bank->strtab_base, 0, 32);
+>      case A_CR2:
+> -        bank->cr[2] = data;
+> +        if (!smmu_enabled(s, reg_sec_sid)) {
+> +            /* SMMUEN is acknowledged synchronously in this model. */
+> +            bank->cr[2] = data;
+> +        }
+>          break;
+>      case A_IRQ_CTRL:
+>          bank->irq_ctrl = data;
 
 

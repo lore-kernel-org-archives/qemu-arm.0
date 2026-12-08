@@ -1,117 +1,67 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC3B606A32D
-	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 02:18:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F421B606A31D
+	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 03:58:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=VGhD9+o3
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=zNuvwDFJ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xakmE-0005yd-Gv; Mon, 07 Dec 2026 21:17:58 -0500
+	id 1xamLV-00083P-Sv; Mon, 07 Dec 2026 22:58:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xakm7-0005x4-4X
- for qemu-arm@nongnu.org; Mon, 07 Dec 2026 21:17:52 -0500
-Received: from mail-yw1-x112e.google.com ([2607:f8b0:4864:20::112e])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xakm4-0002Me-Ir
- for qemu-arm@nongnu.org; Mon, 07 Dec 2026 21:17:50 -0500
-Received: by mail-yw1-x112e.google.com with SMTP id
- 00721157ae682-8b10d24345dso33209787b3.3
- for <qemu-arm@nongnu.org>; Mon, 07 Dec 2026 18:17:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796696266; cv=none;
- d=google.com; s=arc-20260327;
- b=elz54KWPiTu5FyoxSFCJq99IZFZKR3+fGKtt6E9+NH9S5CmmrOa0H1m9Fq1/sZ9zXh
- T4QiOcO1aK/acgjhfQ8OIAaHTl8zJSGZxtecajwIygVy8Jgp8+4BjSrXlzGNpbHm5PNa
- WntQvh/oo01Hq2u/LQ7dedqavFO/IP/GP8+LDh2AKfG6Cj0olVHiQPE0hvjZu9Nc6MPR
- N+k+6CtlOy/lSUXMOh20wGBVj5nI++ZzXBkMxYPJoQePEwYUfkQK33RY4YqH5MFLe+61
- 2hmXRAyXa6ESFfb7ttuRLBe/eyPhZHZgo+jrpuzPWPalLerx5weNrPLEXZd4yFRAnahx
- yrNw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=lH0PLyjpd+5kDJorhxA0cswnomNV71I0lvq+kOrND4M=;
- fh=Ji2173rV5p/SM8W48r61uq7vBneN4C/qWBoClem7y7I=;
- b=IMdvH4eSSGhuPtwqi36dgWxBQZeSBI/ciE/RT4i4OXJEV+jAl0+qHIfdxAA9Vvlf4A
- Lm5C1qNjoYKoM3xcaGdirldSE8ns/+eTUkfweJjO53K0Ktmf8AfGDrEnAxva+kqle3PG
- icKmgTTZsHTsxnE2Q0H4fv3OpV7wSnZprUBZEKWKB6+Tv1BDDyP25Src3f5b3eEQhQZg
- uqcnp4Pnm+P8gXK32iaHsTNU6UyF5kkEDv7gHdX+VkTjbes7F8MDdaSUl4p6jvq/1oEv
- kJdzy2mOw10W2XiN437YgrNCq0mCfdL7SSEiESyIjNRE9X954gx7FsX4a78J1JF18Bcf
- UjCw==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1796696266; x=1797301066; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=lH0PLyjpd+5kDJorhxA0cswnomNV71I0lvq+kOrND4M=;
- b=VGhD9+o37buLGsmp1bbcEoI5dPjsLg+e3krNJU9/IPAcOZ5Mlh+BfGySxayAbH3mGv
- Rl8JnEYOQWwU8jsqez4hw87GMUhaItnXX7bOQhMruG1DIzJ4DfCIspLOoGsm8O39MyFO
- eHkj00ftk/8CugHwBkjWEeJAJEq3kGauks10rQWuSLSh4jMavokkgUZpn2j4IE99CkBI
- xxDNxBvJEKQJKKFqY9MIE4lhEZD2d5rAb6NHoOLz+hYOwRelJxdtoBM1prqVdQJZjQAc
- HdmqrbKR7Gb+R5pvXbP48Y2EL2aO5WxsMXFWSEh2DAfSYYi6D5wD7hfaApZLOxj+Idcd
- yMCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796696266; x=1797301066;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=lH0PLyjpd+5kDJorhxA0cswnomNV71I0lvq+kOrND4M=;
- b=YtAo9kI3b39SCiIE4v5wsRpK8/OGvexKG04zrvPiY7I8Dg8ApHu+v20BwczeF84MrC
- mzB9D0xdBHvTYvGPVFCSVyrO5gK1Y0D5QMcK75iskQk01RE7a0mJFqQv7R25oijjbcrs
- 0ZzMbCPQ6xzihlZcbDef18Fzdz35FQ3gGO2BRYah5Be6LrLQzWi7YbMB/b66LJNW63yp
- hPu2gXnAZEDTTnqy2Xlo6HJmLIErnSMIEFIhLHD1HozMHae99xSI1ap0hg0OwvHsES7S
- D518cQEn9NMpX8yLRiJp8xvAWqHVXW17obNpojhpJ6DzWmtDKtrihokC8p4LdyWeN1Fg
- JFWA==
-X-Forwarded-Encrypted: i=1;
- AL+hErGLfd+J5FhKqQwohHXL7M8/d2YQ5HrKOSJWDQNhze+AqBUsPY6vnX3aj23ItxRZFhdNKcmJS7b/zA==@nongnu.org
-X-Gm-Message-State: AB4q+uEMyYGVGe8akR+/ILQFVtyM8pOxY398GJHg/kKX0qQHetXO1oCC
- qQ0uYawvVb/JPg954cfj03XRx7Mok/pE5638mN5ULaP6QHPYQBd9cu4P/AqJhE3sB7hvSfTDGYU
- +lKNsN9hth5qEO/Y8SBKNGtLo9GE7MDuLC1ch+Jkt8w==
-X-Gm-Gg: AZFdTZdEPl/eilzzL8FPNi8Bidkc/PmKZ+nSLDDjdN7zHGu8vrncjrgkHyB9shykbVy
- 48DqEA3KVipAvX4jr7qdaNuUNAvIRvxU1yY18aKeDJ3usO5sV3DYctyO8MWHLVg1oIj7oq7WQZi
- Tb8CXjp/s/Jcwo1vwnuzrLxYZym76y3gf96SzhvCwbP7q819PQikIObHbnaJN0QIsiij961PBom
- d1j9W9rcMT2PPUbRRi0/6+xcJKLxadaSsMGr8nQA9r2VT6S0ONjBe3QK3hAwsIqMeZYWql1+kXo
- 6Ew/E0k0hunwLwxXyreq4gZnbaLUQbe/LZRlM8Pi3zi+L1LdQsohpsCQHygRCaOilw5AdtLObnr
- VRFQIXujEuDOK0Cunrf96U227sRH3WLUmEh/ymYtRUjVbkjEsa1EsrbE50g7UWj8n1hnXNVYMR9
- IpWHLcrxhFscD6Z5HyOdOg7JWfZQ==
-X-Received: by 2002:a05:690e:43c3:b0:67d:bd3b:1e7f with SMTP id
- 956f58d0204a3-67f72485b9dmr3480328d50.109.1796696266300; Mon, 07 Dec 2026
- 18:17:46 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xamLN-00080M-Eh; Mon, 07 Dec 2026 22:58:21 -0500
+Received: from canpmsgout12.his.huawei.com ([113.46.200.227])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xamLJ-0002AB-Sf; Mon, 07 Dec 2026 22:58:21 -0500
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+ c=relaxed/relaxed; q=dns/txt; h=From;
+ bh=XAkXelA9AJbv1Zqt4VjRAfGf+vnnf7fD4wKa5QyJHRk=;
+ b=zNuvwDFJHmwlPxhXcAbR/+v86/nYYgIA5b31meoJtKVML90RnxCHEdoyACtBxxzGAkbwxzprj
+ bgBFFeJkfBjnBR6wh0SVceYU3lPI1QoHxygkrhsZH8erhLeLtMIFpukGauF+r84ovc3mwN7/m8F
+ sQptmFwKjUvI9pqfj83S0to=
+Received: from mail.maildlp.com (unknown [172.19.163.15])
+ by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jk4tM2hBYznTw2;
+ Tue,  8 Dec 2026 11:57:31 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+ by mail.maildlp.com (Postfix) with ESMTPS id F1AF0405A0;
+ Tue,  8 Dec 2026 11:58:12 +0800 (CST)
+Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
+ 2026 11:58:12 +0800
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
+ <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
+ <pbonzini@redhat.com>, <ruanjinjie@huawei.com>,
+ <jonathan.cameron@oss.qualcomm.com>, <armbru@redhat.com>,
+ <michael.roth@amd.com>, <eblake@redhat.com>, <farosas@suse.de>,
+ <lvivier@redhat.com>, <qemu-arm@nongnu.org>, <qemu-devel@nongnu.org>,
+ <fustini@kernel.org>, <jic23@kernel.org>
+Subject: [PATCH v2 07/29] hw/arm/mpam: Add MPAM MSC register map
+Date: Tue, 8 Dec 2026 11:57:51 +0800
+Message-ID: <20261208035813.3983305-8-ruanjinjie@huawei.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261208035813.3983305-1-ruanjinjie@huawei.com>
+References: <20261208035813.3983305-1-ruanjinjie@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261205163305.1623319-1-bin.meng@processmission.com>
- <ee135b8e-c81f-4df1-894d-cd4bb231e307@kaod.org>
- <CAEUhbmWKYH+d9C-wowXCHKMJM9NKz0qQX=EaPWAe_Hng_n5e7A@mail.gmail.com>
-In-Reply-To: <CAEUhbmWKYH+d9C-wowXCHKMJM9NKz0qQX=EaPWAe_Hng_n5e7A@mail.gmail.com>
-From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Date: Mon, 7 Dec 2026 20:17:35 -0600
-X-Gm-Features: Aa3M54qr7ouCdUNQx3fmk9AJBQ7iOABcBWMJ3FfojmmjrAV16Nr15TR5iuvR7XU
-Message-ID: <CAEev2e9rUFY=3cb1Tn6qc+qGGUJEwYdEUE_xrvO1ThvP3TYEzA@mail.gmail.com>
-Subject: Re: [PATCH 00/10] hw/block: m25p80: Fix program and erase boundaries
-To: Bin Meng <bmeng.cn@gmail.com>, Alistair Francis <alistair@alistair23.me>
-Cc: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>, 
- Bin Meng <bin.meng@processmission.com>, QEMU <qemu-devel@nongnu.org>, 
- Fabiano Rosas <farosas@suse.de>, Hanna Reitz <hreitz@redhat.com>, 
- Jamin Lin <jamin_lin@aspeedtech.com>, Kane Chen <kane_chen@aspeedtech.com>, 
- Kevin Wolf <kwolf@redhat.com>, Laurent Vivier <lvivier@redhat.com>, 
- Paolo Bonzini <pbonzini@redhat.com>, Peter Maydell <peter.maydell@linaro.org>,
- qemu-arm@nongnu.org, qemu-block@nongnu.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::112e;
- envelope-from=asrinivasan@tenstorrent.com; helo=mail-yw1-x112e.google.com
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
+Received-SPF: pass client-ip=113.46.200.227;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout12.his.huawei.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ UPPERCASE_50_75=0.008 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -123,96 +73,321 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UPPERCASE_50_75,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Alistair,
+From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
-On Mon, Dec 7, 2026 at 7:12=E2=80=AFPM Bin Meng <bmeng.cn@gmail.com> wrote:
->
-> Hi C=C3=A9dric,
->
-> On Tue, Dec 8, 2026 at 1:44=E2=80=AFAM C=C3=A9dric Le Goater <clg@kaod.or=
-g> wrote:
-> >
-> > Hello Bin,
-> >
-> > On 12/5/26 17:32, Bin Meng wrote:
-> > >
-> > > This series corrects fixed and configurable programming page sizes.
-> > > It also wraps page-program writes within the selected page and aligns
-> > > erase addresses to the containing erase unit.
-> > >
-> > > Qtests cover programming geometries, page wrapping, SST AAI, four-byt=
-e
-> > > addressing, and unaligned erases.
-> > >
-> > >
-> > > Bin Meng (10):
-> > >    hw/block: m25p80: Use 512-byte pages for fixed-page Spansion parts
-> > >    hw/block: m25p80: Correct AT25 EEPROM page sizes
-> > >    hw/block: m25p80: Limit Byte Program commands to one byte
-> > >    hw/block: m25p80: Derive FS-S page sizes from reset configuration
-> > >    tests/qtest: Cover m25p80 programming geometries
-> > >    tests/qtest: Cover SST AAI word programming
-> > >    hw/block: m25p80: Wrap page program writes within the page
-> > >    tests/qtest: Exercise flash page-program wrapping
-> > >    hw/block: m25p80: Align erase addresses to the erase unit
-> > >    tests/qtest: Check unaligned flash sector erases
-> > >
-> > >   tests/qtest/aspeed-smc-utils.h |   4 ++
-> > >   hw/block/m25p80.c              |  76 ++++++++++++++------
-> > >   tests/qtest/aspeed-smc-utils.c | 123 ++++++++++++++++++++++++++++++=
-+--
-> > >   tests/qtest/aspeed_smc-test.c  |  59 ++++++++++++++++
-> > >   4 files changed, 238 insertions(+), 24 deletions(-)
-> > >
-> > > ---
-> > > base-commit: 1774f2209b91274da1b83294a08ae1ab08995cd6
-> > > branch: m25p80
-> > >
-> >
-> > Anirudh contributed a new series clearing WEL. See [1].
-> >
-> > In patch 3, doing :
-> >
-> >     s->state =3D STATE_IGNORING_DATA
-> >
-> > introduces a regression, on top of [1], for AT26F004 and the SST25VF/WF
-> > family (1 byte program). The fix would be :
-> >
-> > @@ -1625,7 +1625,8 @@ static int m25p80_cs(SSIPeripheral *ss,
-> >               complete_collecting_data(s);
-> >           }
-> >           /* Deassert WEL at the end of a non-AAI page program */
-> > -        if (s->state =3D=3D STATE_PAGE_PROGRAM && !s->aai_enable) {
-> > +        if ((s->state =3D=3D STATE_PAGE_PROGRAM ||
-> > +             s->state =3D=3D STATE_IGNORING_DATA) && !s->aai_enable) {
-> >               s->write_enable =3D false;
-> >           }
-> >
-> > How should we proceed ? May be you could include Anirudh's series and
-> > fold the fix into patch 3 to avoid a follow-up ?
-> >
->
-> Sure, I will include Anirudh's series in v2. Thanks for the review and te=
-st.
+Declare the register layout of an MPAM 1.1 Memory System Component
+(IHI 0099 sections 4-6) with registerfields macros: the offsets, the
+field positions and the write masks for the fields software may
+program.  These are declarations only; the behaviour arrives with the
+patches that implement each register group.
 
-I know that you picked up v1 of my series and added it your for-next
-branch. Could you please drop it, since it'll now come along with
-Bin's series.
+Link: https://patchew.org/QEMU/20230808115713.2613-1-Jonathan.Cameron@huawei.com/
+Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+---
+v2:
+- Match the IHI 0099 register names, field names and addresses.
+---
+ hw/arm/Kconfig        |   4 +
+ hw/arm/meson.build    |   1 +
+ hw/arm/mpam.c         | 214 ++++++++++++++++++++++++++++++++++++++++++
+ include/hw/arm/mpam.h |  23 +++++
+ 4 files changed, 242 insertions(+)
+ create mode 100644 hw/arm/mpam.c
+ create mode 100644 include/hw/arm/mpam.h
 
->
-> > Thanks,
-> >
-> > [1] https://lore.kernel.org/qemu-devel/20261128-m25p80_write_enable_fix=
--v3-0-3868feabf9a8@oss.tenstorrent.com/
-> >
->
-> Regards,
-> Bin
+diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
+index e9f796f718..b97cdde4f3 100644
+--- a/hw/arm/Kconfig
++++ b/hw/arm/Kconfig
+@@ -37,6 +37,7 @@ config ARM_VIRT
+     select ACPI_CXL
+     select ACPI_HMAT
+     select WDT_SBSA
++    select MPAM
+ 
+ config CUBIEBOARD
+     bool
+@@ -685,6 +686,9 @@ config ARM_SMMUV3
+     select ARM_SMMUV3_ACCEL if IOMMUFD
+     imply TEGRA241_CMDQV
+ 
++config MPAM
++    bool
++
+ config FSL_IMX6UL
+     bool
+     default y
+diff --git a/hw/arm/meson.build b/hw/arm/meson.build
+index f3c1b0e00f..816786b916 100644
+--- a/hw/arm/meson.build
++++ b/hw/arm/meson.build
+@@ -108,6 +108,7 @@ arm_common_ss.add(when: 'CONFIG_RASPI', if_true: files(
+     'bcm2838_peripherals.c',
+     'bcm2838_pcie.c'))
+ arm_common_ss.add(when: 'CONFIG_STRONGARM', if_true: files('strongarm.c'))
++arm_common_ss.add(when: 'CONFIG_MPAM', if_true: files('mpam.c'))
+ arm_common_ss.add(when: 'CONFIG_SX1', if_true: files('omap_sx1.c'))
+ arm_common_ss.add(when: 'CONFIG_VERSATILE', if_true: files('versatilepb.c'))
+ arm_common_ss.add(when: 'CONFIG_VEXPRESS', if_true: files('vexpress.c'))
+diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
+new file mode 100644
+index 0000000000..6899f7f9c4
+--- /dev/null
++++ b/hw/arm/mpam.c
+@@ -0,0 +1,214 @@
++/*
++ * MPAM emulation
++ *
++ * Copyright (c) 2023 Huawei
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#include "qemu/osdep.h"
++#include "qapi/error.h"
++#include "qemu/log.h"
++#include "hw/core/irq.h"
++#include "hw/core/qdev-properties.h"
++#include "hw/core/registerfields.h"
++#include "hw/core/sysbus.h"
++#include "qom/object.h"
++#include "hw/arm/mpam.h"
++
++REG64(MPAMF_IDR, 0)
++    FIELD(MPAMF_IDR, PARTID_MAX, 0, 16)
++    FIELD(MPAMF_IDR, PMG_MAX, 16, 8)
++    FIELD(MPAMF_IDR, HAS_CCAP_PART, 24, 1)
++    FIELD(MPAMF_IDR, HAS_CPOR_PART, 25, 1)
++    FIELD(MPAMF_IDR, HAS_MBW_PART, 26, 1)
++    FIELD(MPAMF_IDR, HAS_PRI_PART, 27, 1)
++    FIELD(MPAMF_IDR, EXT, 28, 1)
++    FIELD(MPAMF_IDR, HAS_IMPL_IDR, 29, 1)
++    FIELD(MPAMF_IDR, HAS_MSMON, 30, 1)
++    FIELD(MPAMF_IDR, HAS_PARTID_NRW, 31, 1)
++    FIELD(MPAMF_IDR, HAS_RIS, 32, 1)
++    FIELD(MPAMF_IDR, NO_IMPL_PART, 36, 1)
++    FIELD(MPAMF_IDR, NO_IMPL_MSMON, 37, 1)
++    FIELD(MPAMF_IDR, HAS_EXTD_ESR, 38, 1)
++    FIELD(MPAMF_IDR, HAS_ESR, 39, 1)
++    FIELD(MPAMF_IDR, HAS_ERR_MSI, 40, 1)
++    FIELD(MPAMF_IDR, SP4, 41, 1)
++    FIELD(MPAMF_IDR, HAS_ENDIS, 42, 1)
++    FIELD(MPAMF_IDR, HAS_NFU, 43, 1)
++    FIELD(MPAMF_IDR, RIS_MAX, 56, 4)
++
++REG32(MPAMF_IIDR, 0x0018)
++    FIELD(MPAMF_IIDR, IMPLEMENTER, 0, 12)
++    FIELD(MPAMF_IIDR, REVISION, 12, 4)
++    FIELD(MPAMF_IIDR, VARIANT, 16, 4)
++    FIELD(MPAMF_IIDR, PRODUCT_ID, 20, 12)
++
++REG32(MPAMF_AIDR, 0x0020)
++    FIELD(MPAMF_AIDR, ARCH_MINOR_REV, 0, 4)
++    FIELD(MPAMF_AIDR, ARCH_MAJOR_REV, 4, 4)
++
++REG32(MPAMF_CPOR_IDR, 0x0030)
++    FIELD(MPAMF_CPOR_IDR, CPBM_WD, 0, 16)
++
++REG32(MPAMF_CCAP_IDR, 0x0038)
++    FIELD(MPAMF_CCAP_IDR, CMAX_WD, 0, 6)
++    FIELD(MPAMF_CCAP_IDR, CASSOC_WD, 8, 5)
++    FIELD(MPAMF_CCAP_IDR, HAS_CASSOC, 28, 1)
++    FIELD(MPAMF_CCAP_IDR, HAS_CMIN, 29, 1)
++    FIELD(MPAMF_CCAP_IDR, NO_CMAX, 30, 1)
++    FIELD(MPAMF_CCAP_IDR, HAS_CMAX_SOFTLIM, 31, 1)
++
++REG32(MPAMF_MBW_IDR, 0x0040)
++    FIELD(MPAMF_MBW_IDR, BWA_WD, 0, 6)
++    FIELD(MPAMF_MBW_IDR, HAS_MIN, 10, 1)
++    FIELD(MPAMF_MBW_IDR, HAS_MAX, 11, 1)
++    FIELD(MPAMF_MBW_IDR, HAS_PBM, 12, 1)
++    FIELD(MPAMF_MBW_IDR, HAS_PROP, 13, 1)
++    FIELD(MPAMF_MBW_IDR, WINDWR, 14, 1)
++    FIELD(MPAMF_MBW_IDR, BWPBM_WD, 16, 13)
++
++REG32(MPAMF_PRI_IDR, 0x0048)
++    FIELD(MPAMF_PRI_IDR, HAS_INTPRI, 0, 1)
++    FIELD(MPAMF_PRI_IDR, INTPRI_0_IS_LOW, 1, 1)
++    FIELD(MPAMF_PRI_IDR, INTPRI_WD, 4, 6)
++    FIELD(MPAMF_PRI_IDR, HAS_DSPRI, 16, 1)
++    FIELD(MPAMF_PRI_IDR, DSPRI_0_IS_LOW, 17, 1)
++    FIELD(MPAMF_PRI_IDR, DSPRI_WD, 20, 6)
++
++REG32(MPAMF_PARTID_NRW_IDR, 0x0050)
++    FIELD(MPAMF_PARTID_NRW_IDR, INTPARTID_MAX, 0, 16)
++
++REG32(MPAMF_MSMON_IDR, 0x0080)
++    FIELD(MPAMF_MSMON_IDR, MSMON_CSU, 16, 1)
++    FIELD(MPAMF_MSMON_IDR, MSMON_MBWU, 17, 1)
++    FIELD(MPAMF_MSMON_IDR, HAS_OFLOW_SR, 28, 1)
++    FIELD(MPAMF_MSMON_IDR, HAS_OFLW_MSI, 29, 1)
++    FIELD(MPAMF_MSMON_IDR, NO_HW_OFLW_INTR, 30, 1)
++    FIELD(MPAMF_MSMON_IDR, HAS_LOCAL_CAPT_EVNT, 31, 1)
++
++REG32(MPAMF_CSUMON_IDR, 0x0088)
++    FIELD(MPAMF_CSUMON_IDR, NUM_MON, 0, 16)
++    FIELD(MPAMF_CSUMON_IDR, HAS_OFLOW_CAPT, 24, 1)
++    FIELD(MPAMF_CSUMON_IDR, HAS_CEVNT_OFLW, 25, 1)
++    FIELD(MPAMF_CSUMON_IDR, HAS_OFSR, 26, 1)
++    FIELD(MPAMF_CSUMON_IDR, HAS_OFLOW_LNKG, 27, 1)
++    FIELD(MPAMF_CSUMON_IDR, HAS_XCL, 29, 1)
++    FIELD(MPAMF_CSUMON_IDR, CSU_RO, 30, 1)
++    FIELD(MPAMF_CSUMON_IDR, HAS_CAPTURE, 31, 1)
++
++REG32(MPAMF_MBWUMON_IDR, 0x0090)
++    FIELD(MPAMF_MBWUMON_IDR, NUM_MON, 0, 16)
++    FIELD(MPAMF_MBWUMON_IDR, SCALE, 16, 5)
++    FIELD(MPAMF_MBWUMON_IDR, HAS_OFLOW_CAPT, 24, 1)
++    FIELD(MPAMF_MBWUMON_IDR, HAS_CEVNT_OFLW, 25, 1)
++    FIELD(MPAMF_MBWUMON_IDR, HAS_OFSR, 26, 1)
++    FIELD(MPAMF_MBWUMON_IDR, HAS_OFLOW_LNKG, 27, 1)
++    FIELD(MPAMF_MBWUMON_IDR, HAS_RWBW, 28, 1)
++    FIELD(MPAMF_MBWUMON_IDR, LWD, 29, 1)
++    FIELD(MPAMF_MBWUMON_IDR, HAS_LONG, 30, 1)
++    FIELD(MPAMF_MBWUMON_IDR, HAS_CAPTURE, 31, 1)
++
++REG32(MPAMF_ERR_MSI_MPAM, 0x00dc)
++REG32(MPAMF_ERR_MSI_ADDR_L, 0x00e0)
++REG32(MPAMF_ERR_MSI_ADDR_H, 0x00e4)
++REG32(MPAMF_ERR_MSI_DATA, 0x00e8)
++REG32(MPAMF_ERR_MSI_ATTR, 0x00ec)
++
++REG32(MPAMF_ECR, 0x00f0)
++    FIELD(MPAMF_ECR, INTEN, 0, 1)
++#define MPAMF_ECR_WRITE_MASK ( \
++    R_MPAMF_ECR_INTEN_MASK)
++
++REG64(MPAMF_ESR, 0x00f8)
++    FIELD(MPAMF_ESR, PARTID_MON, 0, 16)
++    FIELD(MPAMF_ESR, PMG, 16, 8)
++    FIELD(MPAMF_ESR, ERRCODE, 24, 4)
++    FIELD(MPAMF_ESR, OVRWR, 31, 1)
++    FIELD(MPAMF_ESR, RIS, 32, 4)
++
++REG32(MPAMCFG_PART_SEL, 0x0100)
++    FIELD(MPAMCFG_PART_SEL, PARTID_SEL, 0, 16)
++    FIELD(MPAMCFG_PART_SEL, INTERNAL, 16, 1)
++    FIELD(MPAMCFG_PART_SEL, RIS, 24, 4)
++#define MPAMCFG_PART_SEL_WRITE_MASK ( \
++    R_MPAMCFG_PART_SEL_PARTID_SEL_MASK | \
++    R_MPAMCFG_PART_SEL_INTERNAL_MASK | \
++    R_MPAMCFG_PART_SEL_RIS_MASK)
++
++REG32(MPAMCFG_CMAX, 0x0108)
++    FIELD(MPAMCFG_CMAX, CMAX, 0, 16)
++    FIELD(MPAMCFG_CMAX, SOFTLIM, 31, 1)
++#define MPAMCFG_CMAX_WRITE_MASK ( \
++    R_MPAMCFG_CMAX_CMAX_MASK | \
++    R_MPAMCFG_CMAX_SOFTLIM_MASK)
++
++REG32(MPAMCFG_CMIN, 0x0110)
++    FIELD(MPAMCFG_CMIN, CMIN, 0, 16)
++#define MPAMCFG_CMIN_WRITE_MASK ( \
++    R_MPAMCFG_CMIN_CMIN_MASK)
++
++REG32(MPAMCFG_CASSOC, 0x0118)
++    FIELD(MPAMCFG_CASSOC, CASSOC, 0, 16)
++#define MPAMCFG_CASSOC_WRITE_MASK ( \
++    R_MPAMCFG_CASSOC_CASSOC_MASK)
++
++REG32(MPAMCFG_MBW_MIN, 0x0200)
++    FIELD(MPAMCFG_MBW_MIN, MIN, 0, 16)
++#define MPAMCFG_MBW_MIN_WRITE_MASK ( \
++    R_MPAMCFG_MBW_MIN_MIN_MASK)
++
++REG32(MPAMCFG_MBW_MAX, 0x0208)
++    FIELD(MPAMCFG_MBW_MAX, MAX, 0, 16)
++    FIELD(MPAMCFG_MBW_MAX, HARDLIM, 31, 1)
++#define MPAMCFG_MBW_MAX_WRITE_MASK ( \
++    R_MPAMCFG_MBW_MAX_MAX_MASK | \
++    R_MPAMCFG_MBW_MAX_HARDLIM_MASK)
++
++REG32(MPAMCFG_MBW_WINWD, 0x0220)
++    FIELD(MPAMCFG_MBW_WINWD, US_FRAC, 0, 8)
++    FIELD(MPAMCFG_MBW_WINWD, US_INT, 8, 16)
++#define MPAMCFG_MBW_WINWD_WRITE_MASK ( \
++    R_MPAMCFG_MBW_WINWD_US_FRAC_MASK | \
++    R_MPAMCFG_MBW_WINWD_US_INT_MASK)
++
++/*
++ * MPAMCFG_EN / MPAMCFG_DIS / MPAMCFG_EN_FLAGS (0x300-0x320) are not
++ * implemented: MPAMF_IDR.HAS_ENDIS is never advertised (IHI 0099 9.5),
++ * so accesses fall through to the default RAZ/WI handler.
++ */
++
++REG32(MPAMCFG_PRI, 0x0400)
++    FIELD(MPAMCFG_PRI, INTPRI, 0, 16)
++    FIELD(MPAMCFG_PRI, DSPRI, 16, 16)
++#define MPAMCFG_PRI_WRITE_MASK ( \
++    R_MPAMCFG_PRI_INTPRI_MASK | \
++    R_MPAMCFG_PRI_DSPRI_MASK)
++
++REG32(MPAMCFG_MBW_PROP, 0x0500)
++    FIELD(MPAMCFG_MBW_PROP, STRIDEM1, 0, 16)
++    FIELD(MPAMCFG_MBW_PROP, EN, 31, 1)
++#define MPAMCFG_MBW_PROP_WRITE_MASK ( \
++    R_MPAMCFG_MBW_PROP_STRIDEM1_MASK | \
++    R_MPAMCFG_MBW_PROP_EN_MASK)
++
++REG32(MPAMCFG_INTPARTID, 0x0600)
++    FIELD(MPAMCFG_INTPARTID, INTPARTID, 0, 16)
++    FIELD(MPAMCFG_INTPARTID, INTERNAL, 16, 1)
++#define MPAMCFG_INTPARTID_WRITE_MASK ( \
++    R_MPAMCFG_INTPARTID_INTPARTID_MASK | \
++    R_MPAMCFG_INTPARTID_INTERNAL_MASK)
++
++REG32(MPAMCFG_CPBM0, 0x1000)
++
++REG32(MPAMCFG_MBW_PBM0, 0x2000)
++
++#define TYPE_MPAM_MSC "mpam-msc"
++/*
++ * Max number of portions this model exposes for the cache-portion (CPOR)
++ * bitmap and the memory-bandwidth-portion (MBW_PBM) bitmap.  IHI 0099
++ * dimensions CPBM_WD/BWPBM_WD by these widths (see MPAMF_CPOR/MBW_IDR).
++ */
++#define MPAM_MBW_PART 4
++#define MPAM_CACHE_PART 32
++/* Implementer 0 is reserved for software; product ID 'Q'. */
++#define MPAM_IIDR_IMPLEMENTER 0
+diff --git a/include/hw/arm/mpam.h b/include/hw/arm/mpam.h
+new file mode 100644
+index 0000000000..815c038674
+--- /dev/null
++++ b/include/hw/arm/mpam.h
+@@ -0,0 +1,23 @@
++/*
++ * MPAM emulation
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#ifndef _MPAM_H_
++#define _MPAM_H_
++
++#include "qom/object.h"
++
++#define TYPE_MPAM_MSC_MEM "mpam-msc-mem"
++#define TYPE_MPAM_MSC_CACHE "mpam-msc-cache"
++
++/*
++ * MMIO window of one MSC: IHI 0099 places the register block in a 16 KiB
++ * region (0x4000).
++ */
++#define MPAM_SIZE 0x4000
++#define MPAM_MSC_SLOTS 256
++/* IHI 0099: MPAMCFG_PART_SEL.RIS is 4 bits. */
++#define MPAM_MSC_MAX_NUM_RIS 16
++
++#endif /* _MPAM_H_ */
+-- 
+2.34.1
+
 

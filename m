@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88FEC606A31D
-	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 03:59:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 185B7606A31D
+	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 03:59:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=dtXo0wnI
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=DUZb7hRd
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xamLx-0008AU-FR; Mon, 07 Dec 2026 22:58:59 -0500
+	id 1xamLu-0008AM-RE; Mon, 07 Dec 2026 22:58:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xamLQ-000811-Cz; Mon, 07 Dec 2026 22:58:25 -0500
-Received: from canpmsgout10.his.huawei.com ([113.46.200.225])
+ id 1xamLP-00080j-4i; Mon, 07 Dec 2026 22:58:23 -0500
+Received: from canpmsgout01.his.huawei.com ([113.46.200.216])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xamLL-0002AN-9J; Mon, 07 Dec 2026 22:58:24 -0500
+ id 1xamLK-0002AK-Nc; Mon, 07 Dec 2026 22:58:22 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=gc5nESEyhxMWfzywfYm9jOnQRCgGxmQ1zQvos/8g6mw=;
- b=dtXo0wnIdmxXxmNXFFLrkvihqflagtSSrmz0oT6a82CtH7S476WdPF56QENVG79ECUm2bluB/
- 5IU+2aizx4ZF+ia5945zbuBWlvW4enmPUvxfBhEBVfDlnUw8IEOz9fzT3zj9Umd1iLlWZljPY8l
- +KOFcmv1vlHho7hT8CQRevI=
-Received: from mail.maildlp.com (unknown [172.19.163.127])
- by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jk4sX0Wvpz1K9ZW;
- Tue,  8 Dec 2026 11:56:48 +0800 (CST)
+ bh=x08IuvzgCfwRBiSzE6MPF1xOCsBegIuG0c0MIO4NvDo=;
+ b=DUZb7hRdj/dSpxfdjpbIocDcCSX34fTk12gO/p3FILc3N2JfrG0z2/hOkOJ0O+5NuYCaUXnc3
+ frCPew0bUZ8qJvaXgDtPR++KPBLLygSdJzaG3a045E7dUwaDO49ZPNNSZ22oouF61+we5Tc/24j
+ sBx+a3s7Zs+wLzFQtdrV1Sg=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+ by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jk4ss68m4z1T4HF;
+ Tue,  8 Dec 2026 11:57:05 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 4644D40573;
- Tue,  8 Dec 2026 11:58:15 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id E1EEE2017D;
+ Tue,  8 Dec 2026 11:58:13 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
- 2026 11:58:14 +0800
+ 2026 11:58:13 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,9 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <michael.roth@amd.com>, <eblake@redhat.com>, <farosas@suse.de>,
  <lvivier@redhat.com>, <qemu-arm@nongnu.org>, <qemu-devel@nongnu.org>,
  <fustini@kernel.org>, <jic23@kernel.org>
-Subject: [PATCH v2 12/29] hw/arm/mpam: Add per-RIS partition config storage
-Date: Tue, 8 Dec 2026 11:57:56 +0800
-Message-ID: <20261208035813.3983305-13-ruanjinjie@huawei.com>
+Subject: [PATCH v2 09/29] hw/arm/mpam: Add mpam-msc-mem memory-side MSC subtype
+Date: Tue, 8 Dec 2026 11:57:53 +0800
+Message-ID: <20261208035813.3983305-10-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261208035813.3983305-1-ruanjinjie@huawei.com>
 References: <20261208035813.3983305-1-ruanjinjie@huawei.com>
@@ -53,8 +53,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.225;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout10.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.216;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout01.his.huawei.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -76,90 +76,149 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
-Add the per-internal-PARTID configuration storage: MpamfPerNrwId
-holds every partition's CPBM bitmap, bandwidth, priority and
-capacity settings, allocated per RIS at realize together with the
-request-to-internal PARTID indirection table.
+Add the mpam-msc-mem subtype, a memory-side MSC.  It advertises the
+identity features every MSC has (the PARTID space, RIS, the ESR
+surface, and PARTID narrowing when the internal space is smaller) and
+no partitioning controls; the bandwidth controls arrive with their
+own patch.
 
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
 v2:
-- Set the author to Jonathan Cameron, as the patch is split and
-  reworked from his RFC.
+- Match the IHI 0099 register names, field names and addresses.
 ---
- hw/arm/mpam.c | 31 +++++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
+ hw/arm/mpam.c | 80 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 80 insertions(+)
 
 diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-index ec1033c6e9..ffb8d0a828 100644
+index 0c0465b849..cf091a0389 100644
 --- a/hw/arm/mpam.c
 +++ b/hw/arm/mpam.c
-@@ -213,6 +213,22 @@ REG32(MPAMCFG_MBW_PBM0, 0x2000)
- /* Implementer 0 is reserved for software; product ID 'Q'. */
- #define MPAM_IIDR_IMPLEMENTER 0
+@@ -247,6 +247,10 @@ typedef struct MPAMMSCState {
+     uint8_t num_ris;
+ } MPAMMSCState;
  
-+/* 32-bit words in a partition bitmap of 'bits' bits. */
-+#define MPAM_PBM_WORD_BITS 32
-+#define MPAM_PBM_WORDS(bits) DIV_ROUND_UP(bits, MPAM_PBM_WORD_BITS)
-+#define MPAM_CPBM_WORDS MPAM_PBM_WORDS(MPAM_CACHE_PART)
-+#define MPAM_MBW_PBM_WORDS MPAM_PBM_WORDS(MPAM_MBW_PART)
++typedef struct MPAMMSCMemState {
++    MPAMMSCState parent;
++} MPAMMSCMemState;
 +
-+typedef struct MpamfPerNrwId {
-+    uint32_t cfg_cpbm[MPAM_CPBM_WORDS];
-+    uint32_t cfg_mbw_pbm[MPAM_MBW_PBM_WORDS];
-+    uint32_t cfg_pri;
-+    uint32_t cfg_cmax;
-+    uint32_t cfg_mbw_min;
-+    uint32_t cfg_mbw_max;
-+    uint32_t cfg_mbw_prop;
-+} MpamfPerNrwId;
-+
- typedef struct Mpamf {
-     uint64_t idr;
-     uint32_t iidr;
-@@ -231,6 +247,9 @@ typedef struct Mpamf {
-     uint32_t err_msi_data;
-     uint32_t err_msi_attr;
-     uint32_t cfg_part_sel;
-+    uint32_t *cfg_intpartid;
-+
-+    MpamfPerNrwId *per_nrw_id;
- } Mpamf;
+ DECLARE_INSTANCE_CHECKER(MPAMMSCState, MPAM_MSC_DEVICE, TYPE_MPAM_MSC);
  
- typedef struct MPAMMSCState {
-@@ -400,6 +419,13 @@ static void mpam_msc_state_init(MPAMMSCState *s)
-     s->ris = 0;
-     s->part_sel = 0;
-     s->internal_part_sel = false;
+ static bool mpam_has_csu_mon(Mpamf *mf)
+@@ -261,6 +265,9 @@ static bool mpam_has_mbwu_mon(Mpamf *mf)
+            FIELD_EX32(mf->msmon_idr, MPAMF_MSMON_IDR, MSMON_MBWU);
+ }
+ 
++DECLARE_INSTANCE_CHECKER(MPAMMSCMemState, MPAM_MSC_MEM_DEVICE,
++                         TYPE_MPAM_MSC_MEM);
 +
+ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset,
+                                   unsigned size)
+ {
+@@ -387,6 +394,64 @@ static void mpam_msc_realize(DeviceState *dev, Error **errp)
+     sysbus_init_mmio(SYS_BUS_DEVICE(dev), &s->mr);
+ }
+ 
++/*
++ * Fill in the identity registers every MSC implements: the PARTID and
++ * RIS geometry, the ESR surface and the PARTID narrowing map.  The
++ * partitioning and monitor IDRs are subtype specific.
++ */
++static void mpamf_init_common(MPAMMSCState *s, bool has_extd_esr)
++{
 +    for (int i = 0; i < s->num_ris; i++) {
 +        Mpamf *mpamf = &s->mpamf[i];
 +
-+        memset(mpamf->per_nrw_id, 0, sizeof(MpamfPerNrwId) * s->num_int_partid);
-+        memset(mpamf->cfg_intpartid, 0, sizeof(uint32_t) * s->num_partid);
++        /*
++         * No implementation-defined IDRs: HAS_IMPL_IDR == 0, so
++         * NO_IMPL_PART/NO_IMPL_MSMON are RES0 (IHI 0099 9.5).
++         */
++        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, PARTID_MAX,
++                                s->num_partid - 1);
++        /* PMG partitioning is not modelled: a single PMG (PMG_MAX == 0). */
++        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, PMG_MAX, 0);
++        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, EXT, 1);
++        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_RIS,
++                                s->num_ris > 1);
++        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, RIS_MAX,
++                                s->num_ris > 1 ? s->num_ris - 1 : 0);
++        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_ESR, 1);
++        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_EXTD_ESR,
++                                has_extd_esr);
++        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_PARTID_NRW,
++                                s->num_int_partid < s->num_partid);
++
++        mpamf->iidr = FIELD_DP32(mpamf->iidr, MPAMF_IIDR, IMPLEMENTER,
++                                 MPAM_IIDR_IMPLEMENTER);
++        mpamf->iidr = FIELD_DP32(mpamf->iidr, MPAMF_IIDR, REVISION, 0);
++        mpamf->iidr = FIELD_DP32(mpamf->iidr, MPAMF_IIDR, VARIANT, 0);
++        mpamf->iidr = FIELD_DP32(mpamf->iidr, MPAMF_IIDR, PRODUCT_ID, 'Q');
++
++        mpamf->aidr = FIELD_DP32(mpamf->aidr, MPAMF_AIDR, ARCH_MINOR_REV, 1);
++        mpamf->aidr = FIELD_DP32(mpamf->aidr, MPAMF_AIDR, ARCH_MAJOR_REV, 1);
++
++        if (s->num_int_partid < s->num_partid) {
++            mpamf->partid_nrw_idr =
++                FIELD_DP32(mpamf->partid_nrw_idr, MPAMF_PARTID_NRW_IDR,
++                           INTPARTID_MAX, s->num_int_partid - 1);
++        }
 +    }
- }
- 
- static void mpam_msc_reset(DeviceState *dev)
-@@ -432,6 +458,11 @@ static void mpam_msc_realize(DeviceState *dev, Error **errp)
-         return;
-     }
-     s->mpamf = g_new0(Mpamf, s->num_ris);
-+    for (int i = 0; i < s->num_ris; i++) {
-+        s->mpamf[i].per_nrw_id = g_new0(MpamfPerNrwId, s->num_int_partid);
-+        s->mpamf[i].cfg_intpartid = g_new0(uint32_t, s->num_partid);
++}
++
++static void mpam_msc_mem_realize(DeviceState *dev, Error **errp)
++{
++    MPAMMSCState *s = MPAM_MSC_DEVICE(dev);
++
++    mpam_msc_realize(dev, errp);
++    if (*errp) {
++        return;
 +    }
 +
-     mpam_msc_state_init(s);
++    mpamf_init_common(s, true);
++}
++
+ static const Property mpam_msc_props[] = {
+     DEFINE_PROP_UINT8("num-ris", MPAMMSCState, num_ris, 1),
+     DEFINE_PROP_UINT32("num-partid", MPAMMSCState, num_partid, 1),
+@@ -404,6 +469,13 @@ static void mpam_msc_init(ObjectClass *klass, const void *data)
+     device_class_set_legacy_reset(dc, mpam_msc_reset);
+ }
  
-     memory_region_init_io(&s->mr, OBJECT(s), &mpam_msc_ops, s, "mpam_msc",
++static void mpam_msc_mem_init(ObjectClass *klass, const void *data)
++{
++    DeviceClass *dc = DEVICE_CLASS(klass);
++
++    dc->realize = mpam_msc_mem_realize;
++}
++
+ static const TypeInfo mpam_msc_info = {
+     .name = TYPE_MPAM_MSC,
+     .parent = TYPE_SYS_BUS_DEVICE,
+@@ -411,8 +483,16 @@ static const TypeInfo mpam_msc_info = {
+     .class_init = mpam_msc_init
+ };
+ 
++static const TypeInfo mpam_msc_mem_info = {
++    .name = TYPE_MPAM_MSC_MEM,
++    .parent = TYPE_MPAM_MSC,
++    .instance_size = sizeof(MPAMMSCMemState),
++    .class_init = mpam_msc_mem_init
++};
++
+ static void mpam_register_types(void)
+ {
+     type_register_static(&mpam_msc_info);
++    type_register_static(&mpam_msc_mem_info);
+ }
+ type_init(mpam_register_types);
 -- 
 2.34.1
 

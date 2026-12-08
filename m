@@ -1,100 +1,101 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06887606A32D
-	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 17:18:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C477160A2603
+	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 17:46:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LA4Tk4YS
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RTZGpEYE
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xaypj-0004X2-60; Tue, 08 Dec 2026 12:18:31 -0500
+	id 1xazGo-0003Cx-Si; Tue, 08 Dec 2026 12:46:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xaypa-0004WQ-0A
- for qemu-arm@nongnu.org; Tue, 08 Dec 2026 12:18:22 -0500
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xazGh-0003Bc-T2
+ for qemu-arm@nongnu.org; Tue, 08 Dec 2026 12:46:23 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xaypW-0008Ja-Nf
- for qemu-arm@nongnu.org; Tue, 08 Dec 2026 12:18:20 -0500
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xazGf-0005kn-Kk
+ for qemu-arm@nongnu.org; Tue, 08 Dec 2026 12:46:23 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796750297;
+ s=mimecast20190719; t=1796751980;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=T0hzILD87+vRq/FYWJ/0RTV8RnsN3NeDnx3UgcVDlzI=;
- b=LA4Tk4YSGXbg4BfylrCAXH2bm6IYIqYZv0upQ435D6Bzma0H7T1W4A0TjMtTzEX+hyX0Bq
- eEtBUCbzhGi0LHmu6QNfs4XvhqficKw5zvDkG9wWX7gVYncTeIhjG5QRpgjr9N+3JoYDQY
- YxOoGhZH1Zch8oSfe3bEJAGE175In3E=
+ bh=osSwHIDII1mJBbr9OhB8762AZOpjqBK8yWoqLbcdCZo=;
+ b=RTZGpEYE8FDCMO09QAe8N3kSxYguS1DWU2uskbOtwPVVs1FlsLj6xpqG4qhYKcTtXexgfs
+ j6QhGLMy/i27zgm8UNrN5uiTkSopd8AiOXHxyxTMZLSqUBXxASQ2Yd0TJSNqPGK6ehJQCN
+ nceN6Ux8LqZh1XK3oa/O3R5JnLatUxQ=
 X-MC-Rep: binary re single
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-497-NLCOAQ7-OXCHOYc-nD0bsw-1; Tue, 8 Dec 2026 17:18:15 +0000
-X-MC-Unique: NLCOAQ7-OXCHOYc-nD0bsw-1
-X-Mimecast-MFC-AGG-ID: NLCOAQ7-OXCHOYc-nD0bsw_1796750294
-Received: by mail-wr1-f70.google.com with SMTP id
- ffacd0b85a97d-4cdb04d7ecaso67515f8f.1
- for <qemu-arm@nongnu.org>; Tue, 08 Dec 2026 09:18:15 -0800 (PST)
+ us-mta-45-jywvfsPWMqes2e565vzyeA-1; Tue, 8 Dec 2026 17:46:16 +0000
+X-MC-Unique: jywvfsPWMqes2e565vzyeA-1
+X-Mimecast-MFC-AGG-ID: jywvfsPWMqes2e565vzyeA_1796751975
+Received: by mail-wr1-f71.google.com with SMTP id
+ ffacd0b85a97d-49090fde23aso78367f8f.2
+ for <qemu-arm@nongnu.org>; Tue, 08 Dec 2026 09:46:16 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796750294; x=1797355094;
+ d=1e100.net; s=20260707; t=1796751975; x=1797356775;
  h=content-transfer-encoding:content-type:in-reply-to:from
  :content-language:references:cc:to:subject:user-agent:mime-version
  :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=T0hzILD87+vRq/FYWJ/0RTV8RnsN3NeDnx3UgcVDlzI=;
- b=en03ZxfdY+WppoZDbIzOiFuo/ZmtuuO9DHfUwC/t3TwlHtw4qlkmquL51Dw3VqUy+O
- ww89tdFRQM1H2aa2lfVnj5D4znsYW+WD9cgwIHmPNXZwhwQAlf61rb7O4VO1YtJrCBnw
- 2Y90ZYQ6auISslFy9ghA2VJpn6Mn62AMWuZ/3OBKoYLPs1O8y4ns8ep5G+zCOawh0Ccm
- 8HU/iNUa9BTpfTMLNgOtNW9BrM4XxaZaEUZ8orOFJfG7p0w7PZubW9aTLX+gObeeHwv+
- GdLMSoq0TZcaByq+rKYmI9AHEioFBgIiu2Z04F4y/o6p8Tm1DvWOBT0qQbVI74ZbNdwb
- w0Tw==
+ bh=osSwHIDII1mJBbr9OhB8762AZOpjqBK8yWoqLbcdCZo=;
+ b=mIPJGKWMDM0FOFElnzSG1mdgYSRYL3mXvZoMJ0mnxm6qV5kgUN0Tq0rj3ZlpHswHif
+ DQK4s5cz8ZEpSAacxcawZaD16u0MV+5K+j5odLkPViRYXskKpZ9PD15mso1V0ueYKqio
+ ycf335BeNEpwLGHYi3V8nhU5EdW9lLWKGMM0gyvlTElleWonuhHk2NSGGuewkTAU69Jb
+ JtomwPzVyPRwFypcCNKAhv9x7tQDC1ccUxLL31GSM7Hg0+D7r3QwbSix6ohT0F8/kJn0
+ sWK9rNnmwXqe6v3vfkT0q+oMUJ8YPGKe7aH1U0t40edRCygh7tDIik3sQEsAS2VJiXWO
+ Xi/g==
 X-Forwarded-Encrypted: i=1;
- AL+hErG06OBJ7AULx1hLZZlxmoln0dMqd57HXej+VCjpu2dKM+4BrX2GDa+rD6VRKResKIn67/L+Cquhtw==@nongnu.org
-X-Gm-Message-State: APuU4Z9yjKmbwdulZKQN+QE5zZ47FEOXvkbqk83FD7oURdfzQOVAJlS0
- xAx1BxdYp1d7uqxKIQSLYF221/sgv16F0qv8uNIuTu4jCEXLI8shy2oezGnb25sw6Q4EAZ5ufFU
- 7oo1xezpl2wWhHVwa7wEOMlM6PKt181GMku9ePGvCKrCo+D6nD8ieNQ==
-X-Gm-Gg: AZFdTZdq0QT78VEr2JPdxaR/vcAMas2FhaiCMfRxl3ph7DyOjcQ4JhV78ZsuoX3b/mE
- kmMdlwkQspr3BrUy1uzqf/ZbX5Kmx4xixQCh7R+gTuYa94Y1KxGX12OfjBF83jcMALIufQVPYMP
- TXeQD3qCUbT4E1pGotufPDyKEXXGxnrsGk4A1GF1wNlK2oZyXUlrw/TpJf+RQTzyWRQa4MH9qbw
- Eqrrwv4bLfA0s26wn0cD4GvpNjdo9oRHg56Me14gRLXC7mbc1LC66RZm8fg1va0WqBercgbFXgs
- 9oVLEJHOcGMtWGYDSntjTgWxV9tX2U6HIF+jVTsB7kaMiTJuSWeRX7FHbRxZNTCxajS7Rj6FCkA
- h3YNgxW016cSG6bYA+RJXJEtoyOaY9s2Qwo/qPp+5YuDHryR7VUVsaYnh/4RhArI12JbNbYTdra
- hEbjU1ORts9b5dymI=
-X-Received: by 2002:a05:600c:630a:b0:4a2:133:45e1 with SMTP id
- 5b1f17b1804b1-4bbeb8b91d1mr294225475e9.24.1796750294035; 
- Tue, 08 Dec 2026 09:18:14 -0800 (PST)
-X-Received: by 2002:a05:600c:630a:b0:4a2:133:45e1 with SMTP id
- 5b1f17b1804b1-4bbeb8b91d1mr294224865e9.24.1796750293622; 
- Tue, 08 Dec 2026 09:18:13 -0800 (PST)
+ AL+hErGwV7Ty3rpF0zT3Y73lVyZE8U8JW/DrJZVZSOkry85PCMHHXqY0VdqrNlCR4uHNE+E52OomBfv8kg==@nongnu.org
+X-Gm-Message-State: AB4q+uEMgoT0jH8C29oQ94+xUQ8PBLHC2BSBuyn/mY6I5YQ29Fwyk26o
+ idAK4YpYQWi6rEBiN/djH8LPh+KhoH8L6rwhzVC3XkOefE/bzH5xR7bLGy3A/ykPR4sznLZN8pu
+ 1jvEOpi0UI8Y27tq5jT9TanWicVg3wsGsWwYtGO45yDPRNPAVlYs3uw==
+X-Gm-Gg: AZFdTZfmhYVneQtpsK6GffEVJwR1bQSywxUgJWXXWZcUfWf1YXCf3asWIhF2T35MX61
+ pK98eK+cPJTnTuHKm/bqZHBaT2nG81eFNrGk9Qf+XNNitWVI+7qtTvrbNccmlKPcVvBqh91gJlg
+ 88R1qb27K+lcwRqkF8ulmbF+WPgW8edOIbTnDECNgzytdlnNDqc2+GdytFr7sP2PzWq3nvtXQni
+ T0+zQpn1TG/9asDEz84UY2JlZhjPCmvKcNmW0iC4fqLB7rr04ooK0KPnVTmK/zBgQgDMqmQSiaE
+ KQKQcCo5mRz4nRilm9EALZlJOPSLvByjtRCUEEFVXhf7TZD2NQ20Kl/ZrgZzFzqAfFkimDIQNKy
+ 0pYa9iqEUWukCQ0eAi3BWZhKuDtv1J7rQrqOZd4ADJ022olUKx6U3j5mPs272JMjNZ5HRHEebfX
+ ye5Ul2ZSBZ5vyJ+jA=
+X-Received: by 2002:adf:f9c6:0:b0:4dd:46df:f17d with SMTP id
+ ffacd0b85a97d-4e049f8a500mr111657f8f.40.1796751975065; 
+ Tue, 08 Dec 2026 09:46:15 -0800 (PST)
+X-Received: by 2002:adf:f9c6:0:b0:4dd:46df:f17d with SMTP id
+ ffacd0b85a97d-4e049f8a500mr111609f8f.40.1796751974629; 
+ Tue, 08 Dec 2026 09:46:14 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
  ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc06c3b1easm95130925e9.10.2026.12.08.09.18.12
+ ffacd0b85a97d-4e02a521b70sm442373f8f.58.2026.12.08.09.46.13
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 08 Dec 2026 09:18:13 -0800 (PST)
-Message-ID: <a34bd8b6-d8c0-46e6-a39a-3dcfb5b5c0d1@redhat.com>
-Date: Tue, 8 Dec 2026 18:18:12 +0100
+ Tue, 08 Dec 2026 09:46:14 -0800 (PST)
+Message-ID: <d69cb3c5-3dc5-4c04-b36c-209e3e24732b@redhat.com>
+Date: Tue, 8 Dec 2026 18:46:12 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 23/35] hw/arm/smmuv3: Guard stream table register writes
-To: Mostafa Saleh <smostafa@google.com>, Tao Tang <tangtao1634@phytium.com.cn>
-Cc: Peter Maydell <peter.maydell@linaro.org>,
- Eric Auger <eric.auger@redhat.com>,
- =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- qemu-devel@nongnu.org, qemu-arm@nongnu.org,
+Subject: Re: [PATCH v6 24/35] hw/arm/smmuv3: Guard command queue register
+ writes
+To: Tao Tang <tangtao1634@phytium.com.cn>,
+ Peter Maydell <peter.maydell@linaro.org>, Eric Auger
+ <eric.auger@redhat.com>, =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?=
+ <philmd@oss.qualcomm.com>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Chao Liu <chao.liu@processmission.com>, Chen Baozi
- <chenbaozi@phytium.com.cn>, Jim MacArthur <jim.macarthur@linaro.org>
+ Mostafa Saleh <smostafa@google.com>, Chao Liu <chao.liu@processmission.com>,
+ Chen Baozi <chenbaozi@phytium.com.cn>,
+ Jim MacArthur <jim.macarthur@linaro.org>
 References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
- <20261114161930.3647973-1-tangtao1634@phytium.com.cn>
- <axHMiqD3cE-bAFf7@google.com>
+ <20261114161934.3648016-1-tangtao1634@phytium.com.cn>
 From: Eric Auger <eauger@redhat.com>
-In-Reply-To: <axHMiqD3cE-bAFf7@google.com>
+In-Reply-To: <20261114161934.3648016-1-tangtao1634@phytium.com.cn>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 0QIUWcNvdm2_wNkWgW0uMN_Fw87wo3r9_VR07DgSEbU_1796750294
+X-Mimecast-MFC-PROC-ID: scCvwp4R2CsvSm4vMODzB2iNtY2Aj86bV0iL2xJdzLI_1796751975
 X-Mimecast-Originator: redhat.com
 Content-Language: en-US
 Content-Type: text/plain; charset=UTF-8
@@ -127,124 +128,88 @@ X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Tao,
 
+On 11/14/26 5:19 PM, Tao Tang wrote:
+> CMDQ_BASE and CMDQ_CONS can currently be modified while the command
+> queue is enabled. Ignore these writes while CMDQEN is set, using the
+> model's synchronous enable and acknowledgement state.
 
-On 12/3/26 9:09 PM, Mostafa Saleh wrote:
-> On Sun, Nov 15, 2026 at 12:19:30AM +0800, Tao Tang wrote:
->> STRTAB_BASE and STRTAB_BASE_CFG can currently be modified while the SMMU
->> is enabled. Ignore their writes until SMMUEN is clear. The model updates
->> CR0ACK synchronously with CR0, so no separate transition check is needed.
+Mostafa's comment on previous patch also applied here.
+In SMMUv3.1 and earlier, this is CONSTRAINED_UNPREDICTABLE. So explicitly say that you implement the behavior mandated in 3.2 and later, write is ignored.
 > 
-> According to the spec,
-> In SMMUv3.1 and earlier, a write while SMMU_CR0.SMMUEN == 1 is CONSTRAINED UNPREDICTABLE and
-> has one of the following behaviors:
-> - The register takes on any value, which might cause STEs to be fetched from an UNPREDICTABLE address.
-> - The write is ignored.
-> - A read following such a write will return an UNKNOWN value.
+> Mask reserved CMDQ_BASE bits and update the queue size when writing its
+what do you mean by "update the queue size when writing itswhat do you mean by its low half"> low half. Use the high-half mask for writes to CMDQ_BASE + 4.
+I would suggest
+"also sanitize written data according to RES0 bits"> 
+> Fixes: fae4be38b35d ("hw/arm/smmuv3: Implement MMIO write operations")
+> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
+> Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
+> ---
+>  hw/arm/smmuv3.c | 28 +++++++++++++++++++++++++++-
+>  1 file changed, 27 insertions(+), 1 deletion(-)
 > 
-> So the current behaviour is OK also.
-> 
-> I am fine with that change but I think it should be sent separately as
-> this series is already too large, and same for the next 2 patches, so
-> it may be sent a long the previous ones also a fixes.
-+1
-Also highlight you implement SMMUv3.2 onwards mandated behavior which is not strictly mandated in currently advertised 3.1 version.
-> 
->>
->> Mask reserved bits in STRTAB_BASE for both 64-bit writes and writes to
->> its 32-bit halves. Shift the mask when handling the high half.
->>
->> Fixes: fae4be38b35d ("hw/arm/smmuv3: Implement MMIO write operations")
-so this is not strictly needed>> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
->> Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
->> ---
->>  hw/arm/smmuv3.c | 35 ++++++++++++++++++++++++++++++++++-
->>  1 file changed, 34 insertions(+), 1 deletion(-)
->>
->> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
->> index bd680375b1b..127be4ac8e9 100644
->> --- a/hw/arm/smmuv3.c
->> +++ b/hw/arm/smmuv3.c
->> @@ -1421,6 +1421,12 @@ smmu_cmdq_stage2_supported(SMMUv3State *s, SMMUSecSID sec_sid)
->>      return true;
->>  }
->>  
->> +/* Check if STRTAB_BASE register is writable */
->> +static bool smmu_strtab_base_writable(SMMUv3State *s, SMMUSecSID sec_sid)
->> +{
->> +    return !smmu_enabled(s, sec_sid);
->> +}
-> 
-> 
-> This condition never changes, you can just inline it.
-I would rather directly use !smmu_enabled() directly in the MMIO handlers.
-> 
-> Thanks,
-> Mostafa
-> 
->> +
->>  static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->>  {
->>      SMMUState *bs = ARM_SMMU(s);
->> @@ -1746,7 +1752,14 @@ static MemTxResult smmu_writell(SMMUv3State *s, hwaddr offset,
->>      case A_GERROR_IRQ_CFG0:
->>          return MEMTX_OK;
->>      case A_STRTAB_BASE:
->> -        bank->strtab_base = data;
->> +        if (!smmu_strtab_base_writable(s, reg_sec_sid)) {
->> +            qemu_log_mask(LOG_GUEST_ERROR,
->> +                          "STRTAB_BASE write ignored: register is RO\n");
->> +            return MEMTX_OK;
->> +        }
->> +
->> +        /* Clear reserved bits according to spec */
->> +        bank->strtab_base = data & SMMU_STRTAB_BASE_RESERVED;
->>          return MEMTX_OK;
->>      case A_CMDQ_BASE:
->>          bank->cmdq.base = data;
->> @@ -1830,12 +1843,32 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
->>          }
->>          break;
->>      case A_STRTAB_BASE: /* 64b */
->> +        if (!smmu_strtab_base_writable(s, reg_sec_sid)) {
->> +            qemu_log_mask(LOG_GUEST_ERROR,
->> +                          "STRTAB_BASE write ignored: register is RO\n");
->> +            return MEMTX_OK;
->> +        }
->> +
->> +        data &= SMMU_STRTAB_BASE_RESERVED;
->>          bank->strtab_base = deposit64(bank->strtab_base, 0, 32, data);
->>          break;
->>      case A_STRTAB_BASE + 4:
->> +        if (!smmu_strtab_base_writable(s, reg_sec_sid)) {
->> +            qemu_log_mask(LOG_GUEST_ERROR,
->> +                          "STRTAB_BASE + 4 write ignored: register is RO\n");
->> +            return MEMTX_OK;
->> +        }
->> +
->> +        data &= SMMU_STRTAB_BASE_RESERVED >> 32;
->>          bank->strtab_base = deposit64(bank->strtab_base, 32, 32, data);
->>          break;
->>      case A_STRTAB_BASE_CFG:
->> +        if (!smmu_strtab_base_writable(s, reg_sec_sid)) {
->> +            qemu_log_mask(LOG_GUEST_ERROR,
->> +                          "STRTAB_BASE_CFG write ignored: register is RO\n");
->> +            return MEMTX_OK;
->> +        }
->> +
->>          bank->strtab_base_cfg = data;
->>          if (FIELD_EX32(data, STRTAB_BASE_CFG, FMT) == 1) {
->>              bank->sid_split = FIELD_EX32(data, STRTAB_BASE_CFG, SPLIT);
->> -- 
->> 2.34.1
->>
-> 
-with this taken into account
-
-Reviewed-by: Eric Auger <eric.auger@redhat.com>
+> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
+> index 127be4ac8e9..e5f057113e1 100644
+> --- a/hw/arm/smmuv3.c
+> +++ b/hw/arm/smmuv3.c
+> @@ -1762,7 +1762,13 @@ static MemTxResult smmu_writell(SMMUv3State *s, hwaddr offset,
+>          bank->strtab_base = data & SMMU_STRTAB_BASE_RESERVED;
+>          return MEMTX_OK;
+>      case A_CMDQ_BASE:
+> -        bank->cmdq.base = data;
+> +        if (smmuv3_cmdq_enabled(s, reg_sec_sid)) {
+> +            qemu_log_mask(LOG_GUEST_ERROR,
+> +                          "CMDQ_BASE write ignored: register is RO\n");
+> +            return MEMTX_OK;
+> +        }
+> +
+> +        bank->cmdq.base = data & SMMU_QUEUE_BASE_RESERVED;
+>          bank->cmdq.log2size = extract64(bank->cmdq.base, 0, 5);
+>          if (bank->cmdq.log2size > SMMU_CMDQS) {
+>              bank->cmdq.log2size = SMMU_CMDQS;
+> @@ -1884,6 +1890,13 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
+>          }
+>          break;
+>      case A_CMDQ_BASE: /* 64b */
+> +        if (smmuv3_cmdq_enabled(s, reg_sec_sid)) {
+> +            qemu_log_mask(LOG_GUEST_ERROR,
+> +                          "CMDQ_BASE write ignored: register is RO\n");
+> +            return MEMTX_OK;
+> +        }
+> +
+> +        data &= SMMU_QUEUE_BASE_RESERVED;
+>          bank->cmdq.base = deposit64(bank->cmdq.base, 0, 32, data);
+>          bank->cmdq.log2size = extract64(bank->cmdq.base, 0, 5);
+>          if (bank->cmdq.log2size > SMMU_CMDQS) {
+> @@ -1891,6 +1904,13 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
+>          }
+>          break;
+>      case A_CMDQ_BASE + 4: /* 64b */
+please remove this /* 64b */ which was there before and is meaningless?> +        if (smmuv3_cmdq_enabled(s, reg_sec_sid)) {
+> +            qemu_log_mask(LOG_GUEST_ERROR,
+> +                          "CMDQ_BASE + 4 write ignored: register is RO\n");
+> +            return MEMTX_OK;
+> +        }
+> +
+> +        data &= SMMU_QUEUE_BASE_RESERVED >> 32;
+>          bank->cmdq.base = deposit64(bank->cmdq.base, 32, 32, data);
+>          break;
+>      case A_CMDQ_PROD:
+> @@ -1898,6 +1918,12 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
+>          smmuv3_cmdq_consume(s, &local_err, reg_sec_sid);
+>          break;
+>      case A_CMDQ_CONS:
+> +        if (smmuv3_cmdq_enabled(s, reg_sec_sid)) {
+> +            qemu_log_mask(LOG_GUEST_ERROR,
+> +                          "CMDQ_CONS write ignored: register is RO\n");
+> +            return MEMTX_OK;
+> +        }
+> +
+>          bank->cmdq.cons = data;
+>          break;
+>      case A_EVENTQ_BASE: /* 64b */
+Thanks
 
 Eric
-
-
-
 

@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BA06606A31D
-	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 04:07:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EA3E606A31D
+	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 04:09:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=GRrtfvr1
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ZBZKFJY9
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xamMb-0000Ex-Oc; Mon, 07 Dec 2026 22:59:37 -0500
+	id 1xamOY-0003Gn-OO; Mon, 07 Dec 2026 23:01:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xamLV-00083C-Ln; Mon, 07 Dec 2026 22:58:29 -0500
-Received: from canpmsgout08.his.huawei.com ([113.46.200.223])
+ id 1xamLZ-00085i-3N; Mon, 07 Dec 2026 22:58:35 -0500
+Received: from canpmsgout04.his.huawei.com ([113.46.200.219])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xamLQ-0002BQ-QV; Mon, 07 Dec 2026 22:58:29 -0500
+ id 1xamLP-0002By-OG; Mon, 07 Dec 2026 22:58:32 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=VGko5mAumU8ZQgHRb5bemHakd5Hxe6yFpfUR0i/OwUo=;
- b=GRrtfvr194X0QhNNhB++C4ozFrc/094Dlc65xotOr2ZCfcZFJmyND+cVtF7nDfnrBwLITqz0y
- aBClHL8myungIzNcWVvZSpVMttjXSYcmyC7H7a2U7c6dm7TCbncXcnnOY4WAEMwyLkWBu7rHzSg
- W/ZVsk9zrf8ymZUGCF0Z1TU=
-Received: from mail.maildlp.com (unknown [172.19.163.200])
- by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jk4sS43FGzmV7g;
- Tue,  8 Dec 2026 11:56:44 +0800 (CST)
+ bh=NxxAa0yW152Cn81fcTYKbqzcalpJXpCAdNDqgRKsEQs=;
+ b=ZBZKFJY9fboV4ueq1aVjOH1GKeDF2P78Bl+NZECr2qugd8u4YiRYtwzbu9SOarHV2QqmNQiDB
+ gttgQAk1VjEFXIvVMCSGdAk348avMzMjy6qW4wvTB5+05qX9r2Krqxs6csc2/rFVQ+P55QmcZze
+ PIyLeYUCX6j88CahDviAKSg=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+ by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jk4sc3cLBz1prMG;
+ Tue,  8 Dec 2026 11:56:52 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id AED964055B;
- Tue,  8 Dec 2026 11:58:18 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id F36F42017D;
+ Tue,  8 Dec 2026 11:58:19 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
- 2026 11:58:17 +0800
+ 2026 11:58:19 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,9 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <michael.roth@amd.com>, <eblake@redhat.com>, <farosas@suse.de>,
  <lvivier@redhat.com>, <qemu-arm@nongnu.org>, <qemu-devel@nongnu.org>,
  <fustini@kernel.org>, <jic23@kernel.org>
-Subject: [PATCH v2 19/29] hw/arm/virt: Add the mpam machine property
-Date: Tue, 8 Dec 2026 11:58:03 +0800
-Message-ID: <20261208035813.3983305-20-ruanjinjie@huawei.com>
+Subject: [PATCH v2 22/29] hw/acpi: Add the MPAM ACPI table
+Date: Tue, 8 Dec 2026 11:58:06 +0800
+Message-ID: <20261208035813.3983305-23-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261208035813.3983305-1-ruanjinjie@huawei.com>
 References: <20261208035813.3983305-1-ruanjinjie@huawei.com>
@@ -53,8 +53,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.223;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout08.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.219;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout04.his.huawei.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -81,199 +81,252 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the mpam=on machine property, which enables MSC emulation for the
-virt board.  Alongside the property itself this reserves the MSC MMIO
-window (16 KiB per MSC, 256 slots at 0x0b006000).  MSC creation
-arrives with the later patches.
+From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
-The MPAM ACPI table cross-references PPTT cache nodes by Cache ID, so
-with mpam=on and no -smp-cache topology given, the board picks a
-default cache topology (per-core L1/L2, L2 at cluster level when the
-machine has more than one cluster, per-socket L3) that the PPTT and
-the cache MSCs agree on.  The property is documented in
-docs/system/arm/virt.rst.
+Add the DEN0065 MSC node builders and assemble the table when
+vms->mpam is set.
 
+Each node has a fixed 72-byte header plus one 24-byte resource node
+per RIS, with MAX_NRDY_USEC 100.  Interrupt entries use flags 0
+(wired, level; GSIV 0 means not present).  Memory-controller nodes
+locate their MSC by proximity domain, cache-controller nodes by PPTT
+cache id.
+
+Walk the QOM tree for the board-created MSCs and emit each as a
+memory-controller or cache-controller node with its MMIO base, wired
+interrupt GSIVs and per-RIS locators.  Per-node instances scope their
+locator to their own NUMA node, single-MSC instances span every memory
+node, and cache nodes carry the PPTT-referencing cache id.
+
+Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
 v2:
-- A default cache topology is picked when the user did not describe
-  one, so the MPAM table's cache references match the PPTT.
+- Set the author to Jonathan Cameron, as the patch is split and
+  reworked from his RFC; drop his Reviewed-by accordingly.
 ---
- docs/system/arm/virt.rst | 10 ++++++
- hw/arm/virt.c            | 75 ++++++++++++++++++++++++++++++++++++++++
- include/hw/arm/virt.h    |  2 ++
- 3 files changed, 87 insertions(+)
+ hw/arm/virt-acpi-build.c | 194 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 194 insertions(+)
 
-diff --git a/docs/system/arm/virt.rst b/docs/system/arm/virt.rst
-index 5f6dd17978..d6cd701c0c 100644
---- a/docs/system/arm/virt.rst
-+++ b/docs/system/arm/virt.rst
-@@ -120,6 +120,16 @@ mte
-   Set ``on``/``off`` to enable/disable emulating a guest CPU which implements the
-   Arm Memory Tagging Extensions. The default is ``off``.
- 
-+mpam
-+  Set ``on``/``off`` to enable/disable the Arm Memory System Resource
-+  Partitioning and Monitoring (MPAM) emulation. The default is ``off``.
-+  Enabling MPAM adds a set of memory-system components (MSCs) to the machine
-+  and describes them in the ACPI MPAM table, so it is only usable with ACPI
-+  firmware; a device-tree boot does not describe them. If no ``-smp-cache``
-+  topology is given, a default cache topology of per-core L1 and L2 (L2 at
-+  cluster level when the machine has more than one cluster) and per-socket L3
-+  is assumed so that the MPAM table's cache identifiers match the PPTT.
-+
- highmem
-   Set ``on``/``off`` to enable/disable placing devices and RAM in physical
-   address space above 32 bits. The default is ``on`` for machine types
-diff --git a/hw/arm/virt.c b/hw/arm/virt.c
-index 0b11f7e328..b6b85bbb50 100644
---- a/hw/arm/virt.c
-+++ b/hw/arm/virt.c
-@@ -89,6 +89,7 @@
- #include "hw/virtio/virtio-md-pci.h"
- #include "hw/virtio/virtio-iommu.h"
- #include "hw/char/pl011.h"
+diff --git a/hw/arm/virt-acpi-build.c b/hw/arm/virt-acpi-build.c
+index 5670d1eca7..89020f57f3 100644
+--- a/hw/arm/virt-acpi-build.c
++++ b/hw/arm/virt-acpi-build.c
+@@ -52,6 +52,7 @@
+ #include "hw/pci/pci_bus.h"
+ #include "hw/pci-host/gpex.h"
+ #include "hw/arm/virt.h"
 +#include "hw/arm/mpam.h"
- #include "hw/core/cpu.h"
- #include "hw/cxl/cxl.h"
- #include "hw/cxl/cxl_host.h"
-@@ -211,6 +212,7 @@ static const MemMapEntry base_memmap[] = {
-     [VIRT_SECURE_GPIO] =        { 0x090b0000, 0x00001000 },
-     [VIRT_ACPI_PCIHP] =         { 0x090c0000, ACPI_PCIHP_SIZE },
-     [VIRT_MMIO] =               { 0x0a000000, 0x00000200 },
-+    [VIRT_MPAM_MSC] =           { 0x0b006000, MPAM_SIZE * MPAM_MSC_SLOTS },
-     /* ...repeating for a total of NUM_VIRTIO_TRANSPORTS, each of that size */
-     [VIRT_PLATFORM_BUS] =       { 0x0c000000, 0x02000000 },
-     [VIRT_SECURE_MEM] =         { 0x0e000000, 0x01000000 },
-@@ -2888,6 +2890,45 @@ static void virt_post_cpus_gic_realized(VirtMachineState *vms,
-     }
+ #include "hw/intc/arm_gicv3_its_common.h"
+ #include "hw/mem/nvdimm.h"
+ #include "hw/core/platform-bus.h"
+@@ -855,6 +856,194 @@ build_srat(GArray *table_data, BIOSLinker *linker, VirtMachineState *vms)
+     acpi_table_end(linker, &table);
  }
  
-+static bool is_default_topo_level(MachineState *ms, CacheLevelAndType c)
++/*
++ * DEN0065 4.0: an MSC node is a 72-byte fixed header plus one 24-byte
++ * resource node per RIS.  MAX_NRDY_USEC 100 is the default ready-time.
++ */
++#define MPAM_MSC_NODE_HDR_LEN    72  /* bytes */
++#define MPAM_MSC_RIS_ENTRY_LEN   24  /* bytes */
++#define MPAM_MSC_MAX_NRDY_USEC  100  /* microseconds */
++/* DEN0065 Table 12 locator types */
++#define MPAM_LOCATOR_TYPE_CACHE     0
++#define MPAM_LOCATOR_TYPE_MEMORY    1
++
++/*
++ * DEN0065 3.0 Table 5: interrupt flags bit0 = mode (0 level, 1 edge),
++ * bits[2:1] = type (00b wired), bit4 = affinity valid (must be 0 for an
++ * SPI).  The MSC model signals both interrupts level, so flags are 0.
++ * GSIV 0 means the interrupt is not present.
++ */
++static void build_msc_interrupt(GArray *table_data, uint32_t gsiv)
 +{
-+    return machine_get_cache_topo_level(ms, c) == CPU_TOPOLOGY_LEVEL_DEFAULT;
++    build_append_int_noprefix(table_data, gsiv, 4);
++    build_append_int_noprefix(table_data, 0 /* wired, level */, 4);
 +}
 +
 +/*
-+ * The MPAM ACPI table cross-references PPTT cache nodes by Cache ID.  If the
-+ * user did not describe the cache topology, PPTT is built without cache
-+ * nodes, so the cache MSCs created below would point at IDs that do not
-+ * exist and the guest would fail to probe the whole MPAM device.  Pick a
-+ * topology that matches the MSCs the board creates.
++ * DEN0065 MSC node: the fixed header plus one resource node per RIS.
++ * The locator type and its per-instance values are the only parts
++ * that differ between the memory-controller and cache-controller
++ * nodes.
 + */
-+static void virt_mpam_default_cache_topo(VirtMachineState *vms)
++static void build_msc_controller(GArray *table_data, int identifier,
++                                 hwaddr base_addr, uint32_t mpam_id,
++                                 int num_ris, const uint64_t *ids,
++                                 uint8_t locator_type,
++                                 uint32_t oflow_gsiv, uint32_t err_gsiv)
 +{
-+    MachineState *ms = MACHINE(vms);
++    int length = MPAM_MSC_NODE_HDR_LEN + MPAM_MSC_RIS_ENTRY_LEN * num_ris;
 +
-+    if (!vms->mpam) {
-+        return;
++    build_append_int_noprefix(table_data, length, 2);
++    /* Interface Type */
++    build_append_int_noprefix(table_data, 0 /* MMIO */, 1);
++    /* Reserved */
++    build_append_int_noprefix(table_data, 0, 1);
++    build_append_int_noprefix(table_data, identifier, 4);
++    build_append_int_noprefix(table_data, base_addr, 8);
++    build_append_int_noprefix(table_data, MPAM_SIZE, 4);
++    /* Overflow interrupt */
++    build_msc_interrupt(table_data, oflow_gsiv);
++    /* Reserved */
++    build_append_int_noprefix(table_data, 0, 4);
++    /* Overflow Int Affinity */
++    build_append_int_noprefix(table_data, 0, 4);
++    /* Error interrupt */
++    build_msc_interrupt(table_data, err_gsiv);
++    /* More reserved */
++    build_append_int_noprefix(table_data, 0, 4);
++    /* Error Int Affinity */
++    build_append_int_noprefix(table_data, 0, 4);
++    /* MAX_NRDY_USEC */
++    build_append_int_noprefix(table_data, MPAM_MSC_MAX_NRDY_USEC, 4);
++    /* Linked Device _HID: zero when no device is linked */
++    build_append_int_noprefix(table_data, 0, 8);
++    /* _UID of the linked device: zero when no device is linked */
++    build_append_int_noprefix(table_data, 0, 4);
++    build_append_int_noprefix(table_data, num_ris, 4);
++    for (int i = 0; i < num_ris; i++) {
++        /* Identifier */
++        build_append_int_noprefix(table_data, mpam_id, 4);
++        /* RIS index */
++        build_append_int_noprefix(table_data, i, 1);
++        /* Reserved1 */
++        build_append_int_noprefix(table_data, 0, 2);
++        /* Locator type */
++        build_append_int_noprefix(table_data, locator_type, 1);
++        /* Locator part 1: proximity domain or PPTT cache id */
++        build_append_int_noprefix(table_data, ids[i], 8);
++        /* Locator part 2 reserved */
++        build_append_int_noprefix(table_data, 0, 4);
++        /* Num functional dependencies */
++        build_append_int_noprefix(table_data, 0, 4);
 +    }
-+
-+    if (!is_default_topo_level(ms, CACHE_LEVEL_AND_TYPE_L1D) ||
-+        !is_default_topo_level(ms, CACHE_LEVEL_AND_TYPE_L1I) ||
-+        !is_default_topo_level(ms, CACHE_LEVEL_AND_TYPE_L2) ||
-+        !is_default_topo_level(ms, CACHE_LEVEL_AND_TYPE_L3)) {
-+        return;
-+    }
-+
-+    machine_set_cache_topo_level(ms, CACHE_LEVEL_AND_TYPE_L1D,
-+                                 CPU_TOPOLOGY_LEVEL_CORE);
-+    machine_set_cache_topo_level(ms, CACHE_LEVEL_AND_TYPE_L1I,
-+                                 CPU_TOPOLOGY_LEVEL_CORE);
-+    machine_set_cache_topo_level(ms, CACHE_LEVEL_AND_TYPE_L2,
-+                                 ms->smp.clusters > 1 ?
-+                                 CPU_TOPOLOGY_LEVEL_CLUSTER :
-+                                 CPU_TOPOLOGY_LEVEL_CORE);
-+    machine_set_cache_topo_level(ms, CACHE_LEVEL_AND_TYPE_L3,
-+                                 CPU_TOPOLOGY_LEVEL_SOCKET);
 +}
 +
- static void machvirt_init(MachineState *machine)
- {
-     VirtMachineState *vms = VIRT_MACHINE(machine);
-@@ -2906,6 +2947,13 @@ static void machvirt_init(MachineState *machine)
- 
-     possible_cpus = mc->possible_cpu_arch_ids(machine);
- 
++struct mpam_stat {
++    MachineState *ms;
++    GArray *table_data;
++    int identifier;
++    uint32_t mpam_id; /* Just needs to be unique */
++};
++
++static uint64_t mpam_msc_get_prop(Object *obj, const char *name)
++{
++    return object_property_get_uint(obj, name, &error_fatal);
++}
++
++static void mpam_add_msc_mem(Object *obj, struct mpam_stat *mpam_s)
++{
++    uint32_t oflow_gsiv = mpam_msc_get_prop(obj, "oflow-gsiv");
++    uint32_t err_gsiv = mpam_msc_get_prop(obj, "err-gsiv");
++    int num_ris = mpam_msc_get_prop(obj, "num-ris");
++    uint32_t node = mpam_msc_get_prop(obj, "node");
++    uint64_t *ids = g_new0(uint64_t, num_ris);
++    SysBusDevice *s = SYS_BUS_DEVICE(obj);
++    MachineState *ms = mpam_s->ms;
++
 +    /*
-+     * Must happen before create_fdt() and the ACPI/PPTT build: the MPAM
-+     * table points at PPTT Cache IDs, so a default topology is needed
-+     * whenever MPAM is enabled but the user did not describe the caches.
++     * A per-node MSC sets "node" to its NUMA node, which is its only
++     * locator.  A single-MSC instance leaves "node" unset and gets one
++     * locator per memory-bearing node, one RIS each.
 +     */
-+    virt_mpam_default_cache_topo(vms);
++    if (node != UINT16_MAX) {
++        ids[0] = node;
++    } else {
++        int j = 0;
 +
-     /*
-      * In accelerated mode, the memory map is computed earlier in kvm_type()
-      * for Linux, or hvf_get_physical_address_range() for macOS to create a
-@@ -3069,6 +3117,14 @@ static void machvirt_init(MachineState *machine)
-             object_property_set_bool(cpuobj, "has_el2", false, NULL);
-         }
- 
-+        /*
-+         * Advertise FEAT_MPAM only when the machine also exposes the
-+         * memory-system components it describes.
-+         */
-+        if (vms->mpam && object_property_find(cpuobj, "has_mpam")) {
-+            object_property_set_bool(cpuobj, "has_mpam", true, NULL);
++        for (int i = 0; i < ms->numa_state->num_nodes && j < num_ris; i++) {
++            if (ms->numa_state->nodes[i].node_mem) {
++                ids[j++] = i;
++            }
 +        }
++    }
 +
-         if (vmc->no_kvm_steal_time &&
-             object_property_find(cpuobj, "kvm-steal-time")) {
-             object_property_set_bool(cpuobj, "kvm-steal-time", false, NULL);
-@@ -3515,6 +3571,20 @@ static void virt_set_virtio_transports(Object *obj, Visitor *v,
-     vms->virtio_transports = transports;
- }
- 
-+static bool virt_get_mpam(Object *obj, Error **errp)
-+{
-+    VirtMachineState *vms = VIRT_MACHINE(obj);
-+
-+    return vms->mpam;
++    build_msc_controller(mpam_s->table_data, mpam_s->identifier,
++                         s->mmio[0].addr, mpam_s->mpam_id++, num_ris, ids,
++                         MPAM_LOCATOR_TYPE_MEMORY, oflow_gsiv, err_gsiv);
++    mpam_s->identifier++;
++    g_free(ids);
 +}
 +
-+static void virt_set_mpam(Object *obj, bool value, Error **errp)
++static void mpam_add_msc_cache(Object *obj, struct mpam_stat *mpam_s)
 +{
-+    VirtMachineState *vms = VIRT_MACHINE(obj);
++    uint8_t cache_level = mpam_msc_get_prop(obj, "cache-level");
++    int step = virt_cpus_per_cache(mpam_s->ms,
++                                   (enum CacheLevelAndType)cache_level);
++    uint8_t cache_type = mpam_msc_get_prop(obj, "cache-type");
++    uint32_t oflow_gsiv = mpam_msc_get_prop(obj, "oflow-gsiv");
++    uint32_t err_gsiv = mpam_msc_get_prop(obj, "err-gsiv");
++    int num_ris = mpam_msc_get_prop(obj, "num-ris");
++    uint16_t cpu = mpam_msc_get_prop(obj, "cpu");
++    uint64_t *ids = g_new0(uint64_t, num_ris);
++    SysBusDevice *s = SYS_BUS_DEVICE(obj);
 +
-+    vms->mpam = value;
++    /*
++     * One resource node per RIS instance: cache instance i's
++     * first CPU is cpu + i * step, and its locator points at
++     * the matching PPTT cache node.
++     */
++    for (int i = 0; i < num_ris; i++) {
++        ids[i] = PPTT_CACHE_ID(cache_type, cache_level, cpu + i * step);
++    }
++    build_msc_controller(mpam_s->table_data, mpam_s->identifier,
++                         s->mmio[0].addr, mpam_s->mpam_id++, num_ris, ids,
++                         MPAM_LOCATOR_TYPE_CACHE, oflow_gsiv, err_gsiv);
++    mpam_s->identifier++;
++    g_free(ids);
 +}
 +
- static bool virt_get_dtb_randomness(Object *obj, Error **errp)
- {
-     VirtMachineState *vms = VIRT_MACHINE(obj);
-@@ -4317,6 +4387,11 @@ static void virt_machine_class_init(ObjectClass *oc, const void *data)
-                                           "guest CPU which implements the ARM "
-                                           "Memory Tagging Extension");
- 
-+    object_class_property_add_bool(oc, "mpam", virt_get_mpam, virt_set_mpam);
-+    object_class_property_set_description(oc, "mpam",
-+                                          "Set on/off to enable/disable "
-+                                          "emulation of MPAM MSCs");
++static int mpam_add_msc(Object *obj, void *opaque)
++{
++    struct mpam_stat *mpam_s = opaque;
 +
-     object_class_property_add_bool(oc, "its", virt_get_its,
-                                    virt_set_its);
-     object_class_property_set_description(oc, "its",
-diff --git a/include/hw/arm/virt.h b/include/hw/arm/virt.h
-index 22e66d1a11..35374c8bfb 100644
---- a/include/hw/arm/virt.h
-+++ b/include/hw/arm/virt.h
-@@ -81,6 +81,7 @@ enum {
-     VIRT_SMMU,
-     VIRT_UART0,
-     VIRT_MMIO,
-+    VIRT_MPAM_MSC,
-     VIRT_RTC,
-     VIRT_FW_CFG,
-     VIRT_PCIE,
-@@ -177,6 +178,7 @@ struct VirtMachineState {
-     bool ras;
-     bool mte;
-     bool dtb_randomness;
-+    bool mpam;
-     bool second_ns_uart_present;
-     OnOffAuto acpi;
-     VirtGICType gic_version;
++    if (object_dynamic_cast(obj, TYPE_MPAM_MSC_MEM)) {
++        mpam_add_msc_mem(obj, mpam_s);
++    } else if (object_dynamic_cast(obj, TYPE_MPAM_MSC_CACHE)) {
++        mpam_add_msc_cache(obj, mpam_s);
++    }
++
++    return 0;
++}
++
++static void
++build_mpam(GArray *table_data, BIOSLinker *linker, VirtMachineState *vms)
++{
++    AcpiTable table = {
++        .sig = "MPAM",
++        .rev = 1,
++        .oem_id = vms->oem_id,
++        .oem_table_id = vms->oem_table_id,
++    };
++    struct mpam_stat mpam_s = {
++        .ms = MACHINE(vms),
++        .table_data = table_data,
++    };
++
++    acpi_table_begin(&table, table_data);
++    object_child_foreach_recursive(object_get_root(), mpam_add_msc, &mpam_s);
++    acpi_table_end(linker, &table);
++}
++
+ /*
+  * ACPI spec, Revision 6.5
+  * 5.2.25 Generic Timer Description Table (GTDT)
+@@ -1387,6 +1576,11 @@ void virt_acpi_build(VirtMachineState *vms, AcpiBuildTables *tables)
+     acpi_add_table(table_offsets, tables_blob);
+     build_gtdt(tables_blob, tables->linker, vms, wdt && !has_wdat);
+ 
++    if (vms->mpam) {
++        acpi_add_table(table_offsets, tables_blob);
++        build_mpam(tables_blob, tables->linker, vms);
++    }
++
+     acpi_add_table(table_offsets, tables_blob);
+     {
+         AcpiMcfgInfo mcfg = {
 -- 
 2.34.1
 

@@ -1,113 +1,100 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1A68606A689
-	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 18:33:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4588D606A31D
+	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 19:48:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=B89awU3a
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IIsywCZn
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xazzs-00076z-SM; Tue, 08 Dec 2026 13:33:07 -0500
+	id 1xb1AC-00006Q-Gm; Tue, 08 Dec 2026 14:47:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xazzk-00076Q-Us
- for qemu-arm@nongnu.org; Tue, 08 Dec 2026 13:32:58 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xazzb-00021t-JI
- for qemu-arm@nongnu.org; Tue, 08 Dec 2026 13:32:50 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796754766;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=3FIG0mTKIzXOEemxOhA1gZZM2ERy9gWMkesueq8xFWs=;
- b=B89awU3awFrAsvEjGbCxzOx20YKuPVVLkDWeSq55SQI3Ocji+MOyF6PVovQo2MsYqN2kji
- sVlNwhQuaFdFHTpVdv3FJtqsRZNlimOZy5PAJw4mSnHUI0BmqNrS8/a5qa4ZRJfyikXN8p
- WUg0+dPDKA6ZNRIXOSA94o4Ipu3O6+Y=
-X-MC-Rep: binary re single
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-397-D9bDGmbRPLu_ZYEurPv93A-1; Tue, 8 Dec 2026 18:32:43 +0000
-X-MC-Unique: D9bDGmbRPLu_ZYEurPv93A-1
-X-Mimecast-MFC-AGG-ID: D9bDGmbRPLu_ZYEurPv93A_1796754763
-Received: by mail-wm1-f69.google.com with SMTP id
- 5b1f17b1804b1-4a1fdde384cso253485e9.3
- for <qemu-arm@nongnu.org>; Tue, 08 Dec 2026 10:32:43 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
+ id 1xb1A8-00005G-Lx
+ for qemu-arm@nongnu.org; Tue, 08 Dec 2026 14:47:45 -0500
+Received: from mail-pl1-x635.google.com ([2607:f8b0:4864:20::635])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
+ id 1xb1A6-0001mv-AP
+ for qemu-arm@nongnu.org; Tue, 08 Dec 2026 14:47:44 -0500
+Received: by mail-pl1-x635.google.com with SMTP id
+ d9443c01a7336-2f046b0adc0so1611855ad.1
+ for <qemu-arm@nongnu.org>; Tue, 08 Dec 2026 11:47:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796759259; x=1797364059; darn=nongnu.org;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=cZVI33EFByyeO1vv57uCt0BpSYZ+KzlZUltHosWDU9A=;
+ b=IIsywCZnjGjltLMsRHWrLb3cIo+ICHMT433JWxPzesk68w+3nNYJcFa4xWR6KdG45H
+ l/FBH68Ecdbt02N27mMpmkCmTNcKAcPj4F+oisHwRKlxmqDuDBiuZh7VCbRl4ZMl8Fjr
+ orRU4Ti6wg+Bg6/+DkZYHr0Vmk9SN5YUfnh++4kkGqIOxCtUDhfUTsImCLPManRdkfDj
+ FcEw5Fqykxo/UnDab5LmfttEVOEooCgJhakT2otuVxQ+FeSM/+q2/AVR6652tDQ/3F7v
+ vDEzvXnh1nGKCqw+Kymv0ner5VogCLYZyfEoSz/33UGjm3hB0SAIIYNrRgXCaeKhSvwy
+ Fm1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796754762; x=1797359562;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=3FIG0mTKIzXOEemxOhA1gZZM2ERy9gWMkesueq8xFWs=;
- b=tdPzrgo0URMwf/5uAIDaosRpzu/SYVvzI9Is+5mh87xgn3sGCXzj2ESP9urweZnycH
- v/EDBPJZId4j3EcAVsMn3B510Q/ihTbI5/AeRuiZFuGRkaw+YjDc0yTLeK6sXIlEMN4S
- F4L+aoUKaUgN7fkLH5XKL+tEgkMPD3dx+sGwxD0PegXSgDe5nrtrZlPeJy1ZPqfPcNLv
- adSUX2MyKIpUkqKSLH6SWaDzNj8skFe4kHP6oLiwhna0wNEys3cRyFlq2kqp3rUap+9Z
- YJe5nFjwAK3+rrKQSyKrxoht7tlPhRYh8RuvD5cE5FovA3jQC4TPlK4+qw7Hq/i/qBmW
- 4Qzw==
+ d=1e100.net; s=20260707; t=1796759259; x=1797364059;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=cZVI33EFByyeO1vv57uCt0BpSYZ+KzlZUltHosWDU9A=;
+ b=FysjpsChW90SV+12ciSQxO32Mr6cijhq6HkYZnmBJnStPua3obz0O+lawomHos0K+7
+ K7EWhVQQ5mB8EZwwzub6on+IJ6qIwH35setHtD9zaD4nCjv07Y8HOZl18LAj48rzZW7m
+ LcPUXMYvkmhID57e5kJ3wyUub7BMB+7q7Ti0yDgAeKPx59NgQuB734c2nsl5aMMLwfN/
+ SKmEiVga3oYKFpmlp20JptIVl+Sp4mpyQwPUKv++wTxzLMQwvVk7sh636Ts4DvGcZHTx
+ oNy5VnSpgic2C93MnDkxFyKnA5x9J9zFAP0iL/Uqy9J7eAFr+NF0DGwen8LBRGDxROQv
+ Bo+g==
 X-Forwarded-Encrypted: i=1;
- AL+hErGkSeD9xdwNdScMD8Qmif3H3n0TC6wG3nheaiB/JF/sVQEheogzVzukge3uKXWAjMMCR4WUFrLWGQ==@nongnu.org
-X-Gm-Message-State: APuU4Z+thQ3qr9y+Lxeh7i/5XHuFedajp38/doVP0dAtE5gnJYLcFOcN
- Bc8ORiOfFRUiErKA6ABCCoPsSMHjN+inJn7Vgr0hPrsUwMrMzwuQEE9Wj+PQuQDUlnZoWah+tUM
- r+UkGsrKwlM7deNONhhsHeZDyVDpe3cORU/U61lQ+1uRJWSJRoNvDZQ==
-X-Gm-Gg: AZFdTZf6T9O0yjeNRrRtbsNJBax4yHP5huyjEoKoge4wwMhnum2hpZe10TUchq7AcU2
- mXr+zCShS848KrYREVUO/H9EGjvZImDP1noBENJg38+QRCRg4pyl/zAsMHZd7sBYAlxt1Pi/yFm
- AFZxc6MoE9UWhbMIMSqK/6e2seq76uT/vTU91vl2yhS7ejTAg5QRZfpAXHsur05KyhnRf3Fwy4Y
- Rco3/ttQD87dPeZDcV8tfP3igA1hGIG9P5BsAzIJ2cp6s9bmDaKbt4VJZCZnXVy86pa7x6O7suf
- Ja63JAeTxRw9cFR7+07nVQPs+SE2UCJwdGl8+l1nPGybCQAs0X0Rzry+wL3CaiFvZZaKqWiIBm0
- An7SB/FzVYTHJh/WKAriapxQVJrM34xljzK3GujJFDBbf9LRKMDmm4G/d3mv9DJ87i3LYDHO3Ny
- QQuMkjOfpqBYkk/ew=
-X-Received: by 2002:a05:600c:8b28:b0:4bb:6752:8400 with SMTP id
- 5b1f17b1804b1-4bc0ed484afmr3700965e9.17.1796754762691; 
- Tue, 08 Dec 2026 10:32:42 -0800 (PST)
-X-Received: by 2002:a05:600c:8b28:b0:4bb:6752:8400 with SMTP id
- 5b1f17b1804b1-4bc0ed484afmr3700625e9.17.1796754762347; 
- Tue, 08 Dec 2026 10:32:42 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
- ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
+ AL+hErEVVtyVIMpt/z9e1yamCereLNUxy2CJovf+l5d2g+cg9NVWF17qYKUES57XT9dO7N8WWuJ5+SgpgA==@nongnu.org
+X-Gm-Message-State: AB4q+uGwQL4vnRV0fWS81MWPLNGQKUbwoR9ybgeB14ooQ/6RwW/LIkuG
+ Jt5716DnNGMzk+JmpmxNt3NGdkOcD2TWuQjRxNVeA09OeWbjw6zQpq3g9UPNjA2mn2g=
+X-Gm-Gg: AZFdTZf/CnEwch4HbDSS3VfQRVuzyAy5yAVtr4Ydgv4rFx0WwzWcteDNS9brO5gF9gP
+ k51PXc0bFa8ABGgjIE6ywX002A38T8kU5HomEYyZ9y+7L1UKoYStCKAksGM4cxZsxBZvicsQ4O5
+ v3AWW+XSXruIFJJV7dcw7wx99g1rOTQkki04tf+6YWkh+A/EqvaNVEJCw1aSDhdOJ/k4XlROqWz
+ jIz/WJg8MRkheROhBC7rRtWfEP9p7cuKwKnQWlLxqwvnRG2ITij01OilYIGaAbfVy9KqWWmc+t1
+ wlTOeTAN8LAPJDPvszXkTCCpMEcq5qQn9aDqusjM68SxvuQ5LIBGWZAyPBxNVMt0EoogzsoGSuk
+ LhXA+o4m4fsz3uqgbyuLrCKp3+Uv8RHw4hbfJKTytEKX34izoUB7XmR1imfL8X+oCr4qPGeEO/v
+ UYDg7tC8l+XfgNVx4jwVrHVWIYcTuCIA1RuyxK5QmrK9Tds2xuMK2yXFssz9+f59TpG32KHsBDh
+ wyl+QdcUQzbDyh/BgNyFGZ0A2sEYarcqdwUeEpL9v94Iyt+FoGBRHKkD13D19g0AX7Fu8q4qfj0
+ A3o5y3JHzJWyQPhXrev0ld2S4st+XcSYVck9bGDqkERsdGa+vo5w
+X-Received: by 2002:a17:903:324d:b0:2ed:1350:59ff with SMTP id
+ d9443c01a7336-2f42c34fcd5mr2954925ad.3.1796759259293; 
+ Tue, 08 Dec 2026 11:47:39 -0800 (PST)
+Received: from p14s ([2604:3d09:148c:c800:3cc0:305:3786:f7bb])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc0eca145fsm5183285e9.4.2026.12.08.10.32.41
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 08 Dec 2026 10:32:41 -0800 (PST)
-Message-ID: <dd51ff9e-cb2d-4e93-a711-60339d9b9d4b@redhat.com>
-Date: Tue, 8 Dec 2026 19:32:40 +0100
+ d9443c01a7336-2f42c3ddc8fsm1262935ad.48.2026.12.08.11.47.37
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 08 Dec 2026 11:47:38 -0800 (PST)
+Date: Tue, 8 Dec 2026 13:47:35 -0600
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Gavin Shan <gshan@redhat.com>
+Cc: berrange@redhat.com, kchamart@redhat.com,
+ pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
+ mst@redhat.com, cohuck@redhat.com, pbonzini@redhat.com,
+ eblake@redhat.com, armbru@redhat.com, lorenzo.pieralisi@linaro.org,
+ enju.kohei@fujitsu.com, qemu-devel@nongnu.org, qemu-arm@nongnu.org,
+ kvm@vger.kernel.org
+Subject: Re: [RFC v4 00/24] Add Realm support to QEMU-VMM
+Message-ID: <axhe13DE5ZPpg409@p14s>
+References: <20260903193611.1058589-1-mathieu.poirier@linaro.org>
+ <7dea93a6-b119-4882-9c56-557a372b646a@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 25/35] hw/arm/smmuv3: Guard event queue register writes
-To: Tao Tang <tangtao1634@phytium.com.cn>,
- Peter Maydell <peter.maydell@linaro.org>, Eric Auger
- <eric.auger@redhat.com>, =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?=
- <philmd@oss.qualcomm.com>
-Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Mostafa Saleh <smostafa@google.com>, Chao Liu <chao.liu@processmission.com>,
- Chen Baozi <chenbaozi@phytium.com.cn>,
- Jim MacArthur <jim.macarthur@linaro.org>
-References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
- <20261114161937.3648060-1-tangtao1634@phytium.com.cn>
-From: Eric Auger <eauger@redhat.com>
-In-Reply-To: <20261114161937.3648060-1-tangtao1634@phytium.com.cn>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: tgR4Ex0CyZ0vwjMWcAfPV2BKrhm8ehpddqKuQlkgMu0_1796754763
-X-Mimecast-Originator: redhat.com
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=eauger@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -35
-X-Spam_score: -3.6
-X-Spam_bar: ---
-X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.838,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <7dea93a6-b119-4882-9c56-557a372b646a@redhat.com>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::635;
+ envelope-from=mathieu.poirier@linaro.org; helo=mail-pl1-x635.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -119,140 +106,190 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Mon, Sep 21, 2026 at 02:05:19PM +1000, Gavin Shan wrote:
+> Hi Mathieu,
+> 
+> On 9/4/26 5:35 AM, Mathieu Poirier wrote:
+> > This patchset provides minimal functionality to start a Realm VM
+> > from an Arm RME capable host using the following command line:
+> > 
+> > qemu-system-aarch64 \
+> >   -M confidential-guest-support=rme0,memory-backend=ram0 \
+> >   -object rme-guest,id=rme0,convert-in-place=on \
+> >   -object memory-backend-guest-memfd,id=ram0,size=1G,share=on \
+> >   -cpu host -M virt -enable-kvm -M gic-version=3,its=on -nodefaults ..
+> > 
+> > It is a refactoring of Jean-Philippe Brucker's initial work dating from a while
+> > back.  It is compatible with Steven Price's v16 revision [1] of his work adding
+> > CCA support to KVM.
+> > 
+> > This revision is based on Michael Roth's work on guest memfd in-place memory
+> > conversion [2], rebased to QEMU master.  I left out the AMD specific changes
+> > from Michael's work because I can't test the result.  Other than the
+> > modications to the linux headers, this series is identical to V3.
+> > 
+> > It was tested on the QEMU SBSA machine.  For convenience, a repository is hosted
+> > here [3], along with the TF-A [4] and RMM [5] for the SBSA machine (compatible
+> > with Steven's v16 patchset).  The Repository for the kernel [6] is also
+> > available.  Note that for the latter, defines for
+> > KVM_CAP_GUEST_MEMFD_MEMORY_ATTRIBUTES and KVM_CAP_ARM_RMI have been modified to
+> > follow QEMU master.
+> > 
+> > Instructions to compile and run the entire stack can be found here [7].
+> > 
+> > Device Assignment is not included.
+> > 
+> > Thanks,
+> > Mathieu
+> > 
+> > [1]. https://lore.kernel.org/kvm/20260803134403.80630-1-steven.price@arm.com/
+> > [2]. https://lore.kernel.org/kvm/20260528000416.8161-1-michael.roth@amd.com/
+> > [3]. https://gitlab.com/Linaro/cca-public/qemu/-/tree/upstream-v4?ref_type=heads
+> > [4]. https://gitlab.com/Linaro/cca-public/tf-a/trusted-firmware-a/-/tree/cca/v13?ref_type=heads
+> > [5]. https://gitlab.com/Linaro/cca-public/rmm/-/tree/cca/v16?ref_type=heads
+> > [6]. https://gitlab.com/Linaro/cca-public/linux/-/tree/upstream-v4?ref_type=heads
+> > [7]. https://gitlab.com/Linaro/cca-public/build-instructions
+> > 
+> 
+> Give this series and (v19) arm/cca host series [1] a try, and found the following
+> issues. I'm sharing the found issues that I need take chance to look at them
+> closely in future.
+> 
+> [1] https://git.gitlab.arm.com/linux-arm/linux-cca.git  (branch: cca/cca-host/kvm-v19/integration)
+> 
+> Note that the host is emulated using qemu (TCG mode) via 'virt' platform, using
+> the following command lines
+> 
+> laptop$ /home/gshan/sandbox/cca/host/qemu/build/qemu-system-aarch64                 \
+>         -M virt,virtualization=on,secure=on,gic-version=3,acpi=off                  \
+>         -cpu max,x-rme=on -m 4G -smp 8                                              \
+>         -serial mon:stdio -monitor none -nographic -nodefaults                      \
+>         -bios /home/gshan/sandbox/cca/host/tf-a/flash.bin                           \
+>         -kernel /home/gshan/sandbox/cca/host/linux/arch/arm64/boot/Image            \
+>         -initrd /home/gshan/sandbox/cca/host/buildroot/output/images/rootfs.cpio.xz \
+>         -append kvm-arm.mode=rmm                                                    \
+>         -device pcie-root-port,bus=pcie.0,chassis=1,id=pcie.1                       \
+>         -device pcie-root-port,bus=pcie.0,chassis=2,id=pcie.2                       \
+>         -device pcie-root-port,bus=pcie.0,chassis=3,id=pcie.3                       \
+>         -device pcie-root-port,bus=pcie.0,chassis=4,id=pcie.4                       \
+>         -device virtio-9p-device,fsdev=shr0,mount_tag=shr0                          \
+>         -fsdev local,security_model=none,path=/home/gshan/sandbox/cca/guest,id=shr0 \
+>         -netdev tap,id=tap1,script=/etc/qemu-ifup,downscript=/etc/qemu-ifdown       \
+>         -device virtio-net-pci,bus=pcie.2,netdev=tap1,mac=b8:3f:d2:1d:3e:80
+> 
+> The realm VM is started using the following command lines.
+> 
+> host$ qemu-system-aarch64 -enable-kvm -object rme-guest,id=rme0,convert-in-place=on \
+>       -machine virt,gic-version=3,confidential-guest-support=rme0 -m 2G -cpu host   \
+>       -smp maxcpus=4,cpus=4,sockets=1,clusters=1,cores=2,threads=2                  \
+>       -object memory-backend-guest-memfd,id=mem0,size=2G,share=on                   \
+>       -numa node,nodeid=0,cpus=0-3,memdev=mem0                                      \
+>       -serial mon:stdio -monitor none -nographic -nodefaults                        \
+>       -kernel /mnt/linux/arch/arm64/boot/Image                                      \
+>       -initrd /mnt/buildroot/output/images/rootfs.cpio.xz                           \
+>       -append earlycon=pl011,mmio,0x10009000000
+> 
+> Found issues
+> ============
+> 
+> (1) qemu is terminiated on qmp command 'dump-guest-memory'
+> 
+> (qemu) dump-guest-memory -p "/tmp/mem" 0x40000000 0x10000000
+> **
+> ERROR:../system/memory_mapping.c:215:guest_phys_block_add_section: assertion failed: (predecessor->target_end <= target_start)
+> Bail out! ERROR:../system/memory_mapping.c:215:guest_phys_block_add_section: assertion failed: (predecessor->target_end <= target_start)
+> 
+> (2) qemu emulation can't be stopped and resumed
+> 
+> (qemu) stop
+> (qemu) cont
+> Failed to set KVM_REG_ARM_TIMER_CNT
+> 
+> (3) qemu is terminiated on qmp command 'system_reset'
+> 
+> (qemu) system_reset
+> cpus are not resettable, terminating
+> 
+> (4) 'reboot' from the guest doesn't work
+> 
+> root@guest:~# reboot
+>    :
+> Requesting system reboot
+> [  123.264893] reboot: Restarting system
+> qemu-system-aarch64: cpus are not resettable, terminating
+> 
 
+Hi,
 
-On 11/14/26 5:19 PM, Tao Tang wrote:
-> EVENTQ_BASE and EVENTQ_PROD can currently be modified while the event
-> queue is enabled. Ignore these writes while EVENTQEN is set, using the
-> model's synchronous enable and acknowledgement state.
-> 
-> Mask reserved EVENTQ_BASE bits and update the queue size when writing
-same remark, you do not change anything regarding the queue size in this patch, don't you; so no use to talk about that> its low half. Use the high-half mask for writes to EVENTQ_BASE + 4.
-> 
-> The model does not advertise MSI support. Make EVENTQ_IRQ_CFG0/1/2 read
-> as zero and ignore writes, including accesses to both halves of CFG0.
-> 
-> Fixes: fae4be38b35d ("hw/arm/smmuv3: Implement MMIO write operations")
-> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
-> Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
-Besides
-Reviewed-by: Eric Auger <eric.auger@redhat.com>
-Eric> ---
->  hw/arm/smmuv3.c | 49 ++++++++++++++++++++++++++++++++++++++-----------
->  1 file changed, 38 insertions(+), 11 deletions(-)
-> 
-> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-> index e5f057113e1..138ca178a1a 100644
-> --- a/hw/arm/smmuv3.c
-> +++ b/hw/arm/smmuv3.c
-> @@ -1775,14 +1775,19 @@ static MemTxResult smmu_writell(SMMUv3State *s, hwaddr offset,
->          }
->          return MEMTX_OK;
->      case A_EVENTQ_BASE:
-> -        bank->eventq.base = data;
-> +        if (smmuv3_eventq_enabled(s, reg_sec_sid)) {
-> +            qemu_log_mask(LOG_GUEST_ERROR,
-> +                          "EVENTQ_BASE write ignored: register is RO\n");
-> +            return MEMTX_OK;
-> +        }
-> +
-> +        bank->eventq.base = data & SMMU_QUEUE_BASE_RESERVED;
->          bank->eventq.log2size = extract64(bank->eventq.base, 0, 5);
->          if (bank->eventq.log2size > SMMU_EVENTQS) {
->              bank->eventq.log2size = SMMU_EVENTQS;
->          }
->          return MEMTX_OK;
->      case A_EVENTQ_IRQ_CFG0:
-> -        bank->eventq_irq_cfg0 = data;
->          return MEMTX_OK;
->      default:
->          qemu_log_mask(LOG_UNIMP,
-> @@ -1927,6 +1932,13 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
->          bank->cmdq.cons = data;
->          break;
->      case A_EVENTQ_BASE: /* 64b */
-> +        if (smmuv3_eventq_enabled(s, reg_sec_sid)) {
-> +            qemu_log_mask(LOG_GUEST_ERROR,
-> +                          "EVENTQ_BASE write ignored: register is RO\n");
-> +            return MEMTX_OK;
-> +        }
-> +
-> +        data &= SMMU_QUEUE_BASE_RESERVED;
->          bank->eventq.base = deposit64(bank->eventq.base, 0, 32, data);
->          bank->eventq.log2size = extract64(bank->eventq.base, 0, 5);
->          if (bank->eventq.log2size > SMMU_EVENTQS) {
-> @@ -1934,26 +1946,32 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
->          }
->          break;
->      case A_EVENTQ_BASE + 4:
-> +        if (smmuv3_eventq_enabled(s, reg_sec_sid)) {
-> +            qemu_log_mask(LOG_GUEST_ERROR,
-> +                          "EVENTQ_BASE + 4 write ignored: register is RO\n");
-> +            return MEMTX_OK;
-> +        }
-> +
-> +        data &= SMMU_QUEUE_BASE_RESERVED >> 32;
->          bank->eventq.base = deposit64(bank->eventq.base, 32, 32, data);
->          break;
->      case A_EVENTQ_PROD:
-> +        if (smmuv3_eventq_enabled(s, reg_sec_sid)) {
-> +            qemu_log_mask(LOG_GUEST_ERROR,
-> +                          "EVENTQ_PROD write ignored: register is RO\n");
-> +            return MEMTX_OK;
-> +        }
-> +
->          bank->eventq.prod = data;
->          break;
->      case A_EVENTQ_CONS:
->          bank->eventq.cons = data;
->          break;
-> -    case A_EVENTQ_IRQ_CFG0: /* 64b */
-> -        bank->eventq_irq_cfg0 = deposit64(bank->eventq_irq_cfg0, 0, 32, data);
-> -        break;
-> +    case A_EVENTQ_IRQ_CFG0:
->      case A_EVENTQ_IRQ_CFG0 + 4:
-> -        bank->eventq_irq_cfg0 = deposit64(bank->eventq_irq_cfg0, 32, 32, data);
-> -        break;
->      case A_EVENTQ_IRQ_CFG1:
-> -        bank->eventq_irq_cfg1 = data;
-> -        break;
->      case A_EVENTQ_IRQ_CFG2:
-> -        bank->eventq_irq_cfg2 = data;
-> -        break;
-> +        return MEMTX_OK;
->      default:
->          qemu_log_mask(LOG_UNIMP,
->                        "%s Unexpected 32-bit access to 0x%"PRIx64" (WI)\n",
-> @@ -2012,6 +2030,9 @@ static MemTxResult smmu_readll(SMMUv3State *s, hwaddr offset,
->      case A_EVENTQ_BASE:
->          *data = bank->eventq.base;
->          return MEMTX_OK;
-> +    case A_EVENTQ_IRQ_CFG0:
-> +        *data = 0;
-> +        return MEMTX_OK;
->      default:
->          *data = 0;
->          qemu_log_mask(LOG_UNIMP,
-> @@ -2107,6 +2128,12 @@ static MemTxResult smmu_readl(SMMUv3State *s, hwaddr offset,
->      case A_EVENTQ_CONS:
->          *data = bank->eventq.cons;
->          return MEMTX_OK;
-> +    case A_EVENTQ_IRQ_CFG0:
-> +    case A_EVENTQ_IRQ_CFG0 + 4:
-> +    case A_EVENTQ_IRQ_CFG1:
-> +    case A_EVENTQ_IRQ_CFG2:
-> +        *data = 0;
-> +        return MEMTX_OK;
->      default:
->          *data = 0;
->          qemu_log_mask(LOG_UNIMP,
+I did a fair amount of research into rebooting a Realm.  The Realm lifecycle
+described in the specification does not support transitionning back to
+REALM_ACTIVE once it has entered REALM_SYSTEM_OFF [1].  From a QEMU-VMM
+perspective there may be a way to destroy and rebuild the Realm when the exit
+reason is KVM_EXIT_SYSTEM_EVENT but it would be hackish and amount to destroying
+the current Realm and creating another one from the host's command line.  All
+the context from the original Realm would be lost. 
 
+Thanks,
+Mathieu
+
+[1]. Page 68 of DEN0137 2.0-bet4
+
+> (5) Incompatible to virtio-iommu-pci. The realm guest doesn't boot up if a virtio-iommu-pci
+>     device is specified in the command lines
+> 
+> host$ qemu-system-aarch64 -enable-kvm                                          \
+> -object rme-guest,id=rme0,convert-in-place=on                                  \
+> -machine virt,gic-version=3,confidential-guest-support=rme0                    \
+> -m 2G -cpu host -smp maxcpus=4,cpus=4,sockets=1,clusters=1,cores=2,threads=2   \
+> -object memory-backend-guest-memfd,id=mem0,size=2G,share=on                    \
+> -numa node,nodeid=0,cpus=0-3,memdev=mem0                                       \
+> -serial mon:stdio -monitor none -nographic -nodefaults                         \
+> -kernel /mnt/linux/arch/arm64/boot/Image                                       \
+> -initrd /mnt/buildroot/output/images/rootfs.cpio.xz                            \
+> -append earlycon=pl011,mmio,0x10009000000                                      \
+> -device pcie-root-port,bus=pcie.0,chassis=1,id=pcie.1                          \
+> -device pcie-root-port,bus=pcie.0,chassis=2,id=pcie.2                          \
+> -device virtio-iommu-pci,bus=pcie.0                                            \
+> -drive file=/mnt/disk.qcow2,if=none,id=drive0                                  \
+> -device virtio-blk-pci,id=virtblk0,bus=pcie.1,drive=drive0,num-queues=4        \
+> -netdev tap,id=tap1,vhost=on,script=/etc/qemu-ifup,downscript=/etc/qemu-ifdown \
+> -device virtio-net-pci,bus=pcie.2,netdev=tap1,mac=b8:3f:d2:1d:3e:c0
+>      :
+> [    0.000000] Booting Linux on physical CPU 0x0000000000 [0x000f0510]
+> [    0.000000] Linux version 7.2.0-rc5-gavin-gf5098b6bae76 (gshan@nvidia-grace-hopper-01.khw.eng.bos2.dc.redhat.com) (gcc (GCC) 14.3.1 20251022 (Red Hat 14.3.1-4), GNU ld version 2.41-65.el10) #47 SMP PREEMPT Mon Jul 27 02:29:03 EDT 2026
+> [    0.000000] KASLR enabled
+> [    0.000000] Machine model: linux,dummy-virt
+> [    0.000000] earlycon: pl11 at MMIO 0x0000010009000000 (options '')
+> [    0.000000] printk: legacy bootconsole [pl11] enabled
+> [    0.000000] efi: UEFI not found.
+> [    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+> [    0.000000] NODE_DATA(0) allocated [mem 0xbfbecb00-0xbfbf09bf]
+> [    0.000000] psci: probing for conduit method from DT.
+> [    0.000000] psci: PSCIv1.1 detected in firmware.
+> [    0.000000] psci: Using standard PSCI v0.2 function IDs
+> [    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+> [    0.000000] psci: SMC Calling Convention v1.2
+> [    0.000000] RME: Using RSI version 1.0
+> [    0.000000] Zone ranges:
+> [    0.000000]   DMA      [mem 0x0000000040000000-0x00000000bfffffff]
+> [    0.000000]   DMA32    empty
+> [    0.000000]   Normal   empty
+> [    0.000000] Movable zone start for each node
+>      :
+> [    6.664423] Serial: AMBA PL011 UART driver
+> [    7.151312] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+> [    7.213181] printk: console [ttyAMA0] enabled
+> [    8.536454] HugeTLB: registered 1.00 Gi
+> <...The realm guest stops here, no output since then...>
+> 
+> Thanks,
+> Gavin
+> 
 

@@ -1,140 +1,116 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C47AD606A32D
-	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 01:03:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A83B606A32F
+	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 01:12:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=cGXvwAai
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PWnmPqoB
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xajbo-0004Lj-B9; Mon, 07 Dec 2026 20:03:08 -0500
+	id 1xajkm-0005gx-Ml; Mon, 07 Dec 2026 20:12:25 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jamin_lin@aspeedtech.com>)
- id 1xajbm-0004Kx-0k; Mon, 07 Dec 2026 20:03:06 -0500
-Received: from mail-koreacentralazlp170130006.outbound.protection.outlook.com
- ([2a01:111:f403:c40f::6] helo=SEYPR02CU001.outbound.protection.outlook.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jamin_lin@aspeedtech.com>)
- id 1xajbj-00058V-Fc; Mon, 07 Dec 2026 20:03:05 -0500
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WIanrQgzsuVLf4aS97BIPegv2kg2oQcSJf+mQwP2FbJLwigOy3HjDL0a1AFoWzFwIvgLXmUxD4pzMSSmLqijhycBmn1R03IebeDvPkxW+WibliwMet9T91XwsuZBdBJ2pURMwnGFB4aXIYfl5MDDuPqCvTbLpoYgR4eCQ5agHV86fKSZz3/iXu3CaMTNRvytga2/wCJrjWusYdRxFW5T8DvU+B2/anhK5yV3lBvkcBgaUBJdmzI9BRbI5c7JTBj70c29aeXdmTwfAE1got9yUZirR1l+KHOgPZ/5Q1aNpI1gCA5dLqiy1yMmgh+/yZ4Mbxlq/JWMNVkMkdXdxheIjA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tldlFNAXpguLuy5iaEvP+tIdC197MF7YfICGxCHcBdo=;
- b=ZxB9+Tw4H6gpYlc/ycNv/wZ3I4cRkAXMT1lz2WvMCWorWHUxtLZqKUYfY9/RX2S+c9C7sQzD76WczI4RluYl265M/+pHV1xeOLUUGUEMqmW6XNymROCBmmZNqepj7OGK//S7G+ksfP5il2ZlVyTzh2FAdi45LgLoOYYqj0O2oJBq4xU/urRvusMN5cKjMBRN3j4J8rW44+Yln9xtCOImJkKTfEjsyQbxOQ8JOAEbI1Ig6ko/aMhXL/mBr/m8SdFKHsCwx8we80Psmgz5EYDgyjf8IMfBTp48jKU+RdQXc3dkhQhvuyZnFJeX5/u0cjsVlP42gn6p3qpNhY/6xmjDlQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
- header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tldlFNAXpguLuy5iaEvP+tIdC197MF7YfICGxCHcBdo=;
- b=cGXvwAaiF0TRdt9zVY/TR/EwgaJK6ki4eY//LyO0LshseKuQF/AvCQzB8uuNCkfDX6BwunlIy/M7FV6sVb+p6Ye7G0tSNhkMpPFCsZNZ1IYUAzskQzs7iOOrY3xpB9EEikjtbNrzxedscvrS7RX1fu6IaHkry+FyrzY2b5AOqG4zghTxFhg4fxCy82YK/RoL89yBQHElAHVBp2o1Q/mFoHtXBUcIXHhlaat6/m0RusvKuF5UN+99mF3cePyV+whfjxTyj4i2s3ieTmZ2tzk3jgQTlLxxe7v/arsPnXPG7yjf7KkOcqxAl/aZCe8KFmnV9f+8vo92lVSb7h36hDDylA==
-Received: from SEZPR06MB7362.apcprd06.prod.outlook.com (2603:1096:101:253::10)
- by OSNPR06MB9289.apcprd06.prod.outlook.com with HTTP via P2P;
- Tue, 8 Dec 2026 01:02:56 +0000
-Received: from SEZPR06MB7362.apcprd06.prod.outlook.com
- ([fe80::cd2d:35d2:a702:1de6]) by SEZPR06MB7362.apcprd06.prod.outlook.com
- ([fe80::cd2d:35d2:a702:1de6%6]) with mapi id 15.21.0709.005; Tue, 8 Dec 2026
- 01:02:55 +0000
-From: Jamin Lin <jamin_lin@aspeedtech.com>
-To: =?utf-8?B?Q8OpZHJpYyBMZSBHb2F0ZXI=?= <clg@redhat.com>,
- "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>, "qemu-arm@nongnu.org"
- <qemu-arm@nongnu.org>
-CC: Peter Maydell <peter.maydell@linaro.org>, Kane Chen
- <kane_chen@aspeedtech.com>
-Subject: RE: [PATCH for-12.0 0/2] tests/functional/arm/aspeed: image updates
-Thread-Topic: [PATCH for-12.0 0/2] tests/functional/arm/aspeed: image updates
-Thread-Index: AQHdhjWi4oJRjcGu+UyLPShHo9PCNLdSUuvQ
-Date: Tue, 8 Dec 2026 01:02:55 +0000
-Message-ID: <SEZPR06MB73620AF4DD4EFC8C620AEF33FC562@SEZPR06MB7362.apcprd06.prod.outlook.com>
-References: <20261207102746.405133-1-clg@redhat.com>
-In-Reply-To: <20261207102746.405133-1-clg@redhat.com>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=aspeedtech.com;
-x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|OSNPR06MB9289:EE_
-x-ms-publictraffictype: Email
-client-request-id: 05aa5b6b-c964-4caa-aa99-84b86dbf765c
-request-id: c78d7424-bdde-40bd-3abb-08df54c6fe61
-x-ms-office365-filtering-correlation-id: c78d7424-bdde-40bd-3abb-08df54c6fe61
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|1800799024|376014|366016|23010399003|18002099003|22082099003|38070700021|10067099003|261102123227099003|56012099006|261026140227099003|261022115727099003|261028144727099003|261022105027099003|261022075727099003|261021123027099003|261021121427099003|261009223027099003;
-x-microsoft-antispam-message-info: frlqoWvTjjVDe18FdxT1pFl9Ac6jawQJvYnpaaebPQwePlwBdYf03eDZID0hmbiS6/RjRKQVNkboHT3637swyPSyXFphO6w/7uPEdcn3miTlWfSr1b+2lNVKO8WYHrtWVFtz78myOiPk+Cud4sAJEv3neID4IDKuetA6lKJ16NGz4fsMwkvCSn17ZbPOo615EczTxRBZrDLR02VzWMOdUMyF6dL8CAmJOwuHuI3Vzk+l3Qw5DUtEnej1/vUQouRLzRlF5bcNB0bt6k5JzYnSIXOitx4dJMmTDTEQMeyGPdq9SL/wSW01KSIgr+MUALfG35RQkGVw4F3XIrkS9/305uRdz8rriHueEXPfnEUWpy8brR5W7QssBV3J9W36vSOHJFM5pIjBUXCd/sZTWkLOe2mGzHoJotVvjGmkERLzXbrhHn1XMWHBUF0uZN2E/JvAyo5a9Lt0pS4obhT8WY4MhWcZwUkVxnGLRHRrBTKEiHZmM66+HMwR5Djb6DKCjg1p7O4vDI0NBGEFEfgeVV8+kJTjyAYn5gFF0CdYdq+9hVcsNXaGhw/0xs5aNZVeVDdiEsx+WafvKHC0VtvyKgFIVvoV3yK+J6+5GauPrBvZijPyU2mcYLnX847lK6SjGSMavPqieBdSeABQQjUIRfc+9q1xn7mRKMI6dERv1fUelymsMlyTUSK3Bt6fz1xUCdDezv2kmV1MJ0gMeHHOxhi1SEPcp3BMsxMWSlT0fb1/6b8=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:zh-tw; SCL:1;
- SRV:; IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(18002099003)(22082099003)(38070700021)(10067099003)(261102123227099003)(56012099006)(261026140227099003)(261022115727099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021123027099003)(261021121427099003)(261009223027099003);
- DIR:OUT; SFP:1102; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?Y2ZlN21qWVF4U1NTOFpZdjVKUzRUWEQ1b1BTeTdnYVpYOGpPa1I1bk9vcFRp?=
- =?utf-8?B?NVhNMm5zRldYbXdyanE4dHVXdS8xM0hRc0N3eDl1dzdXNmE2a2M4UlZoUTg2?=
- =?utf-8?B?a0luZ05LajJHSDRDRk41b3F0d2MycnVpQnNUOTk3eVZkU0hJT3cvcFRQV0VC?=
- =?utf-8?B?SXplK1JVd2d2UlViM1AzejFtUEVvVWF0dVF2TjVvTzIrUExMdjNGRzN2SEta?=
- =?utf-8?B?UFIrOTd3cVBJbDlrdmEzRnQ2TzlZRnNKbXhqVFpEWVhUVmIwQU5STlVVOVZK?=
- =?utf-8?B?Mks0dFJTL1Q4TGVJaTNJSTk5cDR2UXc1dFVMaGUzK2ZHU2JoK0tvZzJJbEdK?=
- =?utf-8?B?b0pWZjNhWmlXbkI3c08wbzJNaVRNOWY3SEdZdWptbkh2VFNMSGVrWjc4Q0NU?=
- =?utf-8?B?SHNaMG00WndBVjFOVUhndkkwdHY2TjNIT2ViSTM2d0k4U2pxRDdYempFbWhO?=
- =?utf-8?B?eHJ0NXBQb3lQYXdjeXdnNDJSOUpHV1NPcS82dHV0SVdKdzhaeFBWeTgwZEJv?=
- =?utf-8?B?QW04NklOOTZLc1U2T3FWUFpDNTN0UGRvUS9iQ2FpNTRsYStBMGk5emVwN2Vm?=
- =?utf-8?B?czNrUE9EeDdjbTNyY2gvWHBBVFNQTEVlTlkzV0RwcjAvb1lObUd1aGJHTjFk?=
- =?utf-8?B?T2tESFNaWlp4VDR2ZXMvdjJVci9YL2dvbHNPakhja3ZUeHIwdDd3MGVPMklO?=
- =?utf-8?B?ZWJCMTVnUTdVaFBKTDl6alJaOGhaODR6Vzk0K2ZrRXVDQm1FenNadS9XcjRP?=
- =?utf-8?B?RGVxRlRSdCt6aUtvMithQmw2bHBvWWxsSkdMc29OWDgwN2FRdmtoZllqd0ZH?=
- =?utf-8?B?bHg3cG4xekg1RzdnaXJobDBxQStNalY3akQ4QTQ4SkdtZnlBTmQ1UWd5eWFP?=
- =?utf-8?B?K0w1ODVxanhoS2ZpV0k4aURrb3RuTWYrUGhYMVhMZjNyd0ZIZHducGN0a0JN?=
- =?utf-8?B?N0lyVVVickt5SVgyeUlEWXRFdzBwUUExNjRPdUhqeDU1MVZnOTlpdm9yeFVu?=
- =?utf-8?B?VENFU2lraHZaYzViSXlxRjJBR09TZTA1NXJMRlhSSzVPUmdwS2NxK0g3dWVH?=
- =?utf-8?B?TkZveGtEaFBFVGlFcVpVbDNsRmxScTBDdUNaTEwyYUZQZDRWVCtSS1h2MzJ6?=
- =?utf-8?B?UXB0NmRVY1pXSGNBNFNHUFhPaWFjTUlwdWFWNkRJQ1lUdGlYR3RJN0FMOEdJ?=
- =?utf-8?B?RTZIRWxyazFpM0V5cWRVVkwvYXNTRUU5THdZeUdMNkpSL3VkcUxPUkRFZGZh?=
- =?utf-8?B?ZktqSnBsVk5XTCs3RC93YXA3S2RNTGdDV1JPeThQN2NyMGhmK0ZQUmRwYjlC?=
- =?utf-8?B?TmxhSjhsSnhXek91QU4vSkdEMzYrTGZRNUFUWVRyQ2FuWjZ4a3dDQ25FM2Z4?=
- =?utf-8?B?aWllV1Q4S21IVHVsVHprdTBvcVllOEtJU2t5MlZKT2FLaFlESXlUZVFQcGI4?=
- =?utf-8?B?Y1dISUNWK1VNRnMyQmwwbGJiS1ZRK2VEUUwwM0hXNm0wV3ZwZzQxaFVsVHhl?=
- =?utf-8?B?c0VKWUpQZ2tkdjQ5VGx0QlYrQS95cm5vV1dQTXIvZlFVKy9xNnh3aFA0bkJh?=
- =?utf-8?B?V0RNZGJOOEJZK01qZlh1ekRxazV3OC9DeDRmTDlJRHFjdnVITkdRcjdpOVRS?=
- =?utf-8?B?T3p6emFrTW1RMGZUK2VrTzRwMlNzLzRxUVJQN0hGYUxZRmtaMVlJVWpYc2Iz?=
- =?utf-8?B?YWtyMmY5TDUzMU5rVmtjZEc0SnFncFhBakQwZU5uUXJUNEtCLy9oTHc4NnJl?=
- =?utf-8?B?UkhGWUsxUE9yOHlySGw0emNYNzZaL1lZWEkxdlhjSDZLLytMb3J6QWJKYUF5?=
- =?utf-8?B?V1ZqdVFxNzNKREJPbWdMNmlhVnBoMjdLMW5rRWJsS1A5WWh1M2xlNlJzZW1W?=
- =?utf-8?B?RVg3N3pPYlNFSzBGVytNK2k4cVNZek9ZS0JHUlh5Ykw1RTRtelZ4ZGpNY1dh?=
- =?utf-8?B?OGxqdk8rN2J1b2JjRVJvckhJdWFBZGRPaGU0Ty9xR2RhUWRGUXZIdFMvaGxz?=
- =?utf-8?B?THQyYVNBWkRHcjdBNXZyYXJKSWFudTFpWWJTcU4yLzBrbi9odmhwdHo1T01V?=
- =?utf-8?B?Nk5VQXJFbElNU1FkekpRSmR1SDkzZDlCMGUyZTVBWUZHaUpjTGVhd3NYVnd5?=
- =?utf-8?B?dkYwVFQ5ejFseHVDOTYwWmdGc3l3VVZqTTRXZ2U3RGZOVnJrNWprU3UyeFAv?=
- =?utf-8?B?aTBLL3RwNVJWL1NUZXlYeTJkdzRJNjFhbitnSnFzUFRPWUlBZDFGUVZRQThi?=
- =?utf-8?B?MzBSeVNZOVdST2dxblo4RkNpTEx1cU5mdjh3U1QweHNBYmdXa0xFV3YxeTF1?=
- =?utf-8?B?SHNiRkJDTXdaUHNxWUhoV0ZGTEVDL3VXUGNuMXBYZU5QMndvY3F6Zz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+ (Exim 4.90_1) (envelope-from <bmeng.cn@gmail.com>)
+ id 1xajkj-0005gG-J5
+ for qemu-arm@nongnu.org; Mon, 07 Dec 2026 20:12:21 -0500
+Received: from mail-yw1-x112f.google.com ([2607:f8b0:4864:20::112f])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <bmeng.cn@gmail.com>)
+ id 1xajkh-0007E7-Vp
+ for qemu-arm@nongnu.org; Mon, 07 Dec 2026 20:12:21 -0500
+Received: by mail-yw1-x112f.google.com with SMTP id
+ 00721157ae682-8b4d07494b0so4807047b3.0
+ for <qemu-arm@nongnu.org>; Mon, 07 Dec 2026 17:12:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796692339; cv=none;
+ d=google.com; s=arc-20260327;
+ b=GtWyGhnAVe+IVJyCfE+2eJmzQMYmAs1uwmkGwbPGygPZFiDzkoV/yfBzsB2QDFcE/d
+ nPDQ311L/G3AAQZyFQ0yFfyZd68G983h4bTt1BF2S2chjD6eFWLoiCx1NsJ2h84sTZHo
+ IORDroEuIgEgizyPOvBEgk8pQkTVO8KaltXnJ7BQ3NwmYbb0HItr/G8t4/6OFq9cqOLQ
+ bkz+pfidU7TXGwpZMbVwolsu2INPUTz2Sjsb12cUsBPDbCmQCuN7H31E8LE2scmsWNGP
+ N5ZMkyWHKTPjOkfh22va3hX704GFKsXBcPmIkcbiiz/lzf/lLU4POruaeUzxFvUQt5Ga
+ EIzQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=2xkICxLXlRiCCRHtuYjv/wRHjg2JI55F4Qxe5lfM7vs=;
+ fh=DiuIPAD+ph5+25rB9gQogdriDQchy33Q0XGSu1lkQUU=;
+ b=dvtkreasiBzcfx3/ypbEE6MJDHeE47xHH3T9OPf91Nv0c435Bq3X9fnbAiQ+HWsbqI
+ QErKwGAzcRDE5TupziU4sLB8b1TIDPy68tbemND4KmltrOEAw6C89l39FJ+mf7SDmsDv
+ MkftrpvXomPJczyGV9NaS5qyg3NxJF1Ewsm6YSPTQzriMmXfT8Lvtu3M7o5BUdXeOLyl
+ EJjVkAmFjSGvetsk1nQsEMnwYceAAcfLmSzvA27o5ZfDy9Gh23ZsQMnfmdJKWVchYsxZ
+ 4DjP97EJjGi1kyXgl59VxP9qMxLMNzUcJtFLn0LWcNvmIJIQjPGynpExjEY3qwhsT6KK
+ hj6w==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796692339; x=1797297139; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=2xkICxLXlRiCCRHtuYjv/wRHjg2JI55F4Qxe5lfM7vs=;
+ b=PWnmPqoBDT8nbIEgUVP4SKJnkJKXHBXk8ANUJdjr7UMots7BesXD9a+rOIU1fb4Pd1
+ WPr0hCBevAKjSlQmiTjZK+ZWYD69tWjV48hnAJ8x12XTeFmqb8k4zy1lmaw9gjnMFPWh
+ 2E72h8xJzMSnOGDLZfKCMeB27OlVwZ4N1lU8TkCmjUzdYWkKMwKAiO4xQ9VzI4TQ+6t1
+ 7wh7bvxe6MAkSRFVzclAMvkQCBWktJbqIwIrACSYxBRChsQgYUfGbL/jUIlg9814B9oo
+ C3DgfGJePKHfyxHeIMWha7Nm+8ADCPv4cwCR6GpuPEiHSLyY68dVwh7Vm6y12WpFVFqQ
+ yzCw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796692339; x=1797297139;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=2xkICxLXlRiCCRHtuYjv/wRHjg2JI55F4Qxe5lfM7vs=;
+ b=V4Drrq8ThSE78c6z4ZXucqP02trdlya+wRGvcCfcG1lOiipSxPY143syEw75k+Ps/E
+ bI2hSzoABHr9aumNVKhJjJ6cnmDOflLbwIg/qmQLKNHqrX5Y6tWTawN3XW8SEHPuHg3i
+ /cDBSpJTNkn1TcyT2M8sPftRVaR4VhK9VV+ZB9xoiKZK9bR90fj3gLPh+KI7ly5Y6JxS
+ L2y0F/DsU1ADqu3n3nHKLlTiYetgVJEaxH4tBCoLEZM4PxRZwyI/JO32U2U9BXxDtbq6
+ p8zfjR9ybN6iksayua2doOWIq7jm+83ZMyJxd/YOUnRCPIyMJKta1SLxG2kjKibV46QI
+ iJgA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErElEgzfgUFbIV7ZPAYzJoNvz4iWKH8cUTlAj9V2zSpDIgeTI4QbsUq6GAMY/z9ELTU1KIP2DKJVzg==@nongnu.org
+X-Gm-Message-State: AB4q+uFe/YMWmKmjqq5UqJ5l21fgH/YJtnxO2sCI4WdKysGP7nzAb8ex
+ 5GvhSesTzl49nMCAJF1Uz1QlgqRT4BIJzqEBcGqhciPVN3sWLZjxJGklevwiXNJb1Bc//IXB+m+
+ ZhD8TSnWFAjvqqtbm/V308dChh4WCTGg=
+X-Gm-Gg: AZFdTZe4RTaENAapqJ3pUdWoHNy+ncxVgAX+mTUS9U1xPdcFXaxir4Ws3gNyncnD/YC
+ H763WY5oH+54f6o7kQGUg9bpSo32gzj60/wpZXMJvRInhueHSkpxDZ4GkpLgEHjABHjwmvsoKsF
+ Rsnb3roQB1LTKUkm+caSZER5xdNUH7qG3qchuQi3ePeHtgnrYQGVTF/ltYX8TkI1oB2ajRoVg4x
+ GcVWS8t5GYcBzdMx8uwEU8kBm5zkPFaCANNlh5wFQKziQ3Hk46tmlWSXepi/DIZtm5ayDLcOHyB
+ JyaFK9HWcGaZ4PVwgf8IelGepdP6kDHrgg4axusnpYD/2rK4QnKABmyx0ZnP66lai+C0CGlRqCD
+ COnmpODPO1ulMTwzACg3Qem8vqX1FthixmvsJBH2eGEIUgisogq3ExYe5PG0DHZfJwHTF
+X-Received: by 2002:a05:690c:e18e:20b0:8b3:4dd:5fb5 with SMTP id
+ 00721157ae682-8b724e9638dmr4438997b3.27.1796692338615; Mon, 07 Dec 2026
+ 17:12:18 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: aspeedtech.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SEZPR06MB7362.apcprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c78d7424-bdde-40bd-3abb-08df54c6fe61
-X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 01:02:55.6840 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: mNFL67yjWelYMKwQsUpqHjKObQBJOkvBuJuv3SSYcICapjOonYhfwK6eCSBNEr0yTa/fRW3fB1v7AipCyLyjriikC1DeBJmSBV9ecWxS4V4=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSNPR06MB9289
-Received-SPF: pass client-ip=2a01:111:f403:c40f::6;
- envelope-from=jamin_lin@aspeedtech.com;
- helo=SEYPR02CU001.outbound.protection.outlook.com
+References: <20261205163305.1623319-1-bin.meng@processmission.com>
+ <ee135b8e-c81f-4df1-894d-cd4bb231e307@kaod.org>
+In-Reply-To: <ee135b8e-c81f-4df1-894d-cd4bb231e307@kaod.org>
+From: Bin Meng <bmeng.cn@gmail.com>
+Date: Tue, 8 Dec 2026 09:12:07 +0800
+X-Gm-Features: Aa3M54pgwwQM8CJ4gPLQSdKsaeEMnQ0IziodbKGUvSkM0FYOokbOQPe864oBsZc
+Message-ID: <CAEUhbmWKYH+d9C-wowXCHKMJM9NKz0qQX=EaPWAe_Hng_n5e7A@mail.gmail.com>
+Subject: Re: [PATCH 00/10] hw/block: m25p80: Fix program and erase boundaries
+To: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>
+Cc: Bin Meng <bin.meng@processmission.com>, QEMU <qemu-devel@nongnu.org>, 
+ Alistair Francis <alistair@alistair23.me>, Fabiano Rosas <farosas@suse.de>, 
+ Hanna Reitz <hreitz@redhat.com>, Jamin Lin <jamin_lin@aspeedtech.com>, 
+ Kane Chen <kane_chen@aspeedtech.com>, Kevin Wolf <kwolf@redhat.com>, 
+ Laurent Vivier <lvivier@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+ Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
+ qemu-block@nongnu.org, 
+ Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::112f;
+ envelope-from=bmeng.cn@gmail.com; helo=mail-yw1-x112f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -147,23 +123,86 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DQo+IFN1YmplY3Q6IFtQQVRDSCBmb3ItMTIuMCAwLzJdIHRlc3RzL2Z1bmN0aW9uYWwvYXJtL2Fz
-cGVlZDogaW1hZ2UgdXBkYXRlcw0KPiANCj4gSGVsbG8sDQo+IA0KPiBVcGRhdGUgcmFpbmllciBh
-bmQgYXN0Mls1Nl0wMCBidWlsZHJvb3QgaW1hZ2VzLg0KPiANCj4gVGhhbmtzLA0KPiANCj4gQy4N
-Cj4gDQo+IEPDqWRyaWMgTGUgR29hdGVyICgyKToNCj4gICB0ZXN0cy9mdW5jdGlvbmFsL2FybS9h
-c3BlZWQ6IFVwZGF0ZSByYWluaWVyIGVNTUMgaW1hZ2UNCj4gICB0ZXN0cy9mdW5jdGlvbmFsL2Fy
-bS9hc3BlZWQ6IFVwZGF0ZSBidWlsZHJvb3QgaW1hZ2VzIHRvIDIwMjYuMTENCj4gDQo+ICB0ZXN0
-cy9mdW5jdGlvbmFsL2FybS90ZXN0X2FzcGVlZF9hc3QyNTAwX2J1aWxkcm9vdC5weSB8IDQgKyst
-LQ0KPiB0ZXN0cy9mdW5jdGlvbmFsL2FybS90ZXN0X2FzcGVlZF9hc3QyNjAwX2J1aWxkcm9vdC5w
-eSB8IDQgKystLQ0KPiAgdGVzdHMvZnVuY3Rpb25hbC9hcm0vdGVzdF9hc3BlZWRfcmFpbmllci5w
-eSAgICAgICAgICAgfCA0ICsrLS0NCj4gIDMgZmlsZXMgY2hhbmdlZCwgNiBpbnNlcnRpb25zKCsp
-LCA2IGRlbGV0aW9ucygtKQ0KPiANCj4gLS0NCj4gMi41Ni4xDQoNClJldmlld2VkLWJ5OiBKYW1p
-biBMaW4gPGphbWluX2xpbkBhc3BlZWR0ZWNoLmNvbT4NCg0KVGhhbmtzDQo=
+Hi C=C3=A9dric,
+
+On Tue, Dec 8, 2026 at 1:44=E2=80=AFAM C=C3=A9dric Le Goater <clg@kaod.org>=
+ wrote:
+>
+> Hello Bin,
+>
+> On 12/5/26 17:32, Bin Meng wrote:
+> >
+> > This series corrects fixed and configurable programming page sizes.
+> > It also wraps page-program writes within the selected page and aligns
+> > erase addresses to the containing erase unit.
+> >
+> > Qtests cover programming geometries, page wrapping, SST AAI, four-byte
+> > addressing, and unaligned erases.
+> >
+> >
+> > Bin Meng (10):
+> >    hw/block: m25p80: Use 512-byte pages for fixed-page Spansion parts
+> >    hw/block: m25p80: Correct AT25 EEPROM page sizes
+> >    hw/block: m25p80: Limit Byte Program commands to one byte
+> >    hw/block: m25p80: Derive FS-S page sizes from reset configuration
+> >    tests/qtest: Cover m25p80 programming geometries
+> >    tests/qtest: Cover SST AAI word programming
+> >    hw/block: m25p80: Wrap page program writes within the page
+> >    tests/qtest: Exercise flash page-program wrapping
+> >    hw/block: m25p80: Align erase addresses to the erase unit
+> >    tests/qtest: Check unaligned flash sector erases
+> >
+> >   tests/qtest/aspeed-smc-utils.h |   4 ++
+> >   hw/block/m25p80.c              |  76 ++++++++++++++------
+> >   tests/qtest/aspeed-smc-utils.c | 123 +++++++++++++++++++++++++++++++-=
+-
+> >   tests/qtest/aspeed_smc-test.c  |  59 ++++++++++++++++
+> >   4 files changed, 238 insertions(+), 24 deletions(-)
+> >
+> > ---
+> > base-commit: 1774f2209b91274da1b83294a08ae1ab08995cd6
+> > branch: m25p80
+> >
+>
+> Anirudh contributed a new series clearing WEL. See [1].
+>
+> In patch 3, doing :
+>
+>     s->state =3D STATE_IGNORING_DATA
+>
+> introduces a regression, on top of [1], for AT26F004 and the SST25VF/WF
+> family (1 byte program). The fix would be :
+>
+> @@ -1625,7 +1625,8 @@ static int m25p80_cs(SSIPeripheral *ss,
+>               complete_collecting_data(s);
+>           }
+>           /* Deassert WEL at the end of a non-AAI page program */
+> -        if (s->state =3D=3D STATE_PAGE_PROGRAM && !s->aai_enable) {
+> +        if ((s->state =3D=3D STATE_PAGE_PROGRAM ||
+> +             s->state =3D=3D STATE_IGNORING_DATA) && !s->aai_enable) {
+>               s->write_enable =3D false;
+>           }
+>
+> How should we proceed ? May be you could include Anirudh's series and
+> fold the fix into patch 3 to avoid a follow-up ?
+>
+
+Sure, I will include Anirudh's series in v2. Thanks for the review and test=
+.
+
+> Thanks,
+>
+> [1] https://lore.kernel.org/qemu-devel/20261128-m25p80_write_enable_fix-v=
+3-0-3868feabf9a8@oss.tenstorrent.com/
+>
+
+Regards,
+Bin
 

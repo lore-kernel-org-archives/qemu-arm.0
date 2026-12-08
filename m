@@ -1,174 +1,113 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1903606A31D
-	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 17:12:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06887606A32D
+	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 17:18:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=ha14RX9o;
-	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b=WHn4KJdu
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LA4Tk4YS
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xayjJ-00087l-Su; Tue, 08 Dec 2026 12:11:53 -0500
+	id 1xaypj-0004X2-60; Tue, 08 Dec 2026 12:18:31 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mark.caveayland@nutanix.com>)
- id 1xaydZ-0006ns-MN; Tue, 08 Dec 2026 12:06:01 -0500
-Received: from mx0a-002c1b01.pphosted.com ([148.163.151.68])
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xaypa-0004WQ-0A
+ for qemu-arm@nongnu.org; Tue, 08 Dec 2026 12:18:22 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mark.caveayland@nutanix.com>)
- id 1xaydM-0001j7-Ef; Tue, 08 Dec 2026 12:05:46 -0500
-Received: from pps.filterd (m0127839.ppops.net [127.0.0.1])
- by mx0a-002c1b01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B8EkvmG540484; Tue, 8 Dec 2026 09:05:09 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com; h=
- content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=
- proofpoint20171006; bh=Y6SmVcV2AhsQhjdxJJBT3K/sSzww0kObsxeHibcIy
- +U=; b=ha14RX9oE4phd02KPq2Egj3C1kcuQd+ZDveZ8ALgIM3YW9YqCshGG6Yye
- 7grFa8qNmXGBkk2lFJFb5gKlAzy+YFN0C9dbRweLzI/YmSstjBwQhQlX3YkFdLsJ
- 6FtEIuQwshcDCsyLJrnAYRdDou4XUFVIcj76zCLoLj1rvvsDpPSvUN3diwPv7TB0
- yZXPhCLcLcBytopTQ+q3gITFyhWp2aWCq/KwVIip6gI3lzdG9X59iEPvTdToO89a
- Mq4OcHwuJjyOmrqze5rvNn1a7nrlnAVBmYsAXknZxo2ft+CKfmSz543yVr5KFhBG
- k6A8JMNjWehv94FbOPn1KJr4AlBoA==
-Received: from bn8pr05cu002.outbound.protection.outlook.com
- (mail-eastus2azon11021116.outbound.protection.outlook.com [52.101.57.116])
- by mx0a-002c1b01.pphosted.com (PPS) with ESMTPS id 4jeggfguey-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Tue, 08 Dec 2026 09:05:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GJntVdV/I+xEoYofK+O4GLerZYsTwsoXALfnZxgcXsSgTnYWM7B0GwZnmKhyk5en9Ee18cH6lHRdyi5OKopdtHKzcZXR0/SylQ08j58QeUwNm8Ql3vYY58I9axHim3gaX7iwaKEPmjloaZLBahrsVCroNt4b/5vsegVli1s0KKrWJzEixzfxwlJqDY7HDYWydW8WKJ+EuA/mSFQLOGRV5jLQpbt3/Ejj2yN/TL71B630iwChWkg5FuK3G1AY828FbT4Jlt7EIfe0szRe8BxMajO2JNl9IHIMSMv6NkB85YW6XG3JXI5547BzYWJpujwkq4jUI4anSIU0IzhWkn7jng==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Y6SmVcV2AhsQhjdxJJBT3K/sSzww0kObsxeHibcIy+U=;
- b=t3M7VDsMt8eVPT5/Bcd+sJ0QNnYIVNBXCUtyoDZjir5i3HlAA4ScdY8QLjwNLdlXSgxXE7u0tAnkZPpdIqJEaABGLXot40fqT6vKXQ+M71YCbiI0gpZeZtqse6dH91ekqfNi69/qLvHDrhRabZMSBwujiYwvI3w5pqBjihAzR/8L+sOR5YQ/2EEt96RC15R7lwXhcJY9VuV7iaaJbLJ8gn9kwggywGLjQ/HsRncIVUCNrNvZlBf4lYm+QSKN+wdX5lOiqMdGLQw8MIxkVF+UJamM7F0z8EbuCH9S2hOgCdbktAKhAwN0IWkwQQufeTHccPV7XD+qeauZnKZwzWBZxw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nutanix.com; dmarc=pass action=none header.from=nutanix.com;
- dkim=pass header.d=nutanix.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Y6SmVcV2AhsQhjdxJJBT3K/sSzww0kObsxeHibcIy+U=;
- b=WHn4KJduXJR3gqtYgu77yFNgg91ejjtbKVaUi/HC1IJzQcPo8mLaUKwcDKFvSpAf3LBcO8noA8umR37RMBVhj3seY5Ktye6sjFYHr7LPqCE9aNsxgwkjrB3UEThxL8NnloKRM1nK/BRfIegi/TFHpb0lFq9lWabtUqpAEjcsmEarwR4Xj7NsX3/t9ZgKlxpGgcpAGT7suh6+jHBq49XpEaB4BfWaW85IeTYCFIu/M3aq+EDGy8wwpVZavYfg5c5Z5iWtdOsPNXYzFUL9F+HWnpbl8Ji+LuDE/0+xlT51mIdLdeIWiNIV9pql+/W8lEPcGraL4zfmSE5CY+d+G68q+g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nutanix.com;
-Received: from PH0PR02MB7159.namprd02.prod.outlook.com (2603:10b6:510:16::8)
- by BL3PR02MB8217.namprd02.prod.outlook.com (2603:10b6:208:33b::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
- 17:05:02 +0000
-Received: from PH0PR02MB7159.namprd02.prod.outlook.com
- ([fe80::8e97:bc32:822c:b250]) by PH0PR02MB7159.namprd02.prod.outlook.com
- ([fe80::8e97:bc32:822c:b250%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 17:05:01 +0000
-From: Mark Cave-Ayland <mark.caveayland@nutanix.com>
-To: armbru@redhat.com, emmanuel.blot@free.fr, clg@kaod.org,
- jamin_lin@aspeedtech.com, kane_chen@aspeedtech.com,
- milesg@linux.ibm.com, npiggin@gmail.com, adityag@linux.ibm.com,
- harshpb@linux.ibm.com, qemu-devel@nongnu.org, qemu-arm@nongnu.org,
- qemu-ppc@nongnu.org
-Subject: [PATCH 26/27] hw/gpio/pca9554.c: remove old device implementation and
- header files
-Date: Tue,  8 Dec 2026 17:00:23 +0000
-Message-ID: <20261208170322.2021845-27-mark.caveayland@nutanix.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261208170322.2021845-1-mark.caveayland@nutanix.com>
-References: <20261208170322.2021845-1-mark.caveayland@nutanix.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: BY1P220CA0039.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:a03:59e::7) To PH0PR02MB7159.namprd02.prod.outlook.com
- (2603:10b6:510:16::8)
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xaypW-0008Ja-Nf
+ for qemu-arm@nongnu.org; Tue, 08 Dec 2026 12:18:20 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796750297;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=T0hzILD87+vRq/FYWJ/0RTV8RnsN3NeDnx3UgcVDlzI=;
+ b=LA4Tk4YSGXbg4BfylrCAXH2bm6IYIqYZv0upQ435D6Bzma0H7T1W4A0TjMtTzEX+hyX0Bq
+ eEtBUCbzhGi0LHmu6QNfs4XvhqficKw5zvDkG9wWX7gVYncTeIhjG5QRpgjr9N+3JoYDQY
+ YxOoGhZH1Zch8oSfe3bEJAGE175In3E=
+X-MC-Rep: binary re single
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-497-NLCOAQ7-OXCHOYc-nD0bsw-1; Tue, 8 Dec 2026 17:18:15 +0000
+X-MC-Unique: NLCOAQ7-OXCHOYc-nD0bsw-1
+X-Mimecast-MFC-AGG-ID: NLCOAQ7-OXCHOYc-nD0bsw_1796750294
+Received: by mail-wr1-f70.google.com with SMTP id
+ ffacd0b85a97d-4cdb04d7ecaso67515f8f.1
+ for <qemu-arm@nongnu.org>; Tue, 08 Dec 2026 09:18:15 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796750294; x=1797355094;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=T0hzILD87+vRq/FYWJ/0RTV8RnsN3NeDnx3UgcVDlzI=;
+ b=en03ZxfdY+WppoZDbIzOiFuo/ZmtuuO9DHfUwC/t3TwlHtw4qlkmquL51Dw3VqUy+O
+ ww89tdFRQM1H2aa2lfVnj5D4znsYW+WD9cgwIHmPNXZwhwQAlf61rb7O4VO1YtJrCBnw
+ 2Y90ZYQ6auISslFy9ghA2VJpn6Mn62AMWuZ/3OBKoYLPs1O8y4ns8ep5G+zCOawh0Ccm
+ 8HU/iNUa9BTpfTMLNgOtNW9BrM4XxaZaEUZ8orOFJfG7p0w7PZubW9aTLX+gObeeHwv+
+ GdLMSoq0TZcaByq+rKYmI9AHEioFBgIiu2Z04F4y/o6p8Tm1DvWOBT0qQbVI74ZbNdwb
+ w0Tw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErG06OBJ7AULx1hLZZlxmoln0dMqd57HXej+VCjpu2dKM+4BrX2GDa+rD6VRKResKIn67/L+Cquhtw==@nongnu.org
+X-Gm-Message-State: APuU4Z9yjKmbwdulZKQN+QE5zZ47FEOXvkbqk83FD7oURdfzQOVAJlS0
+ xAx1BxdYp1d7uqxKIQSLYF221/sgv16F0qv8uNIuTu4jCEXLI8shy2oezGnb25sw6Q4EAZ5ufFU
+ 7oo1xezpl2wWhHVwa7wEOMlM6PKt181GMku9ePGvCKrCo+D6nD8ieNQ==
+X-Gm-Gg: AZFdTZdq0QT78VEr2JPdxaR/vcAMas2FhaiCMfRxl3ph7DyOjcQ4JhV78ZsuoX3b/mE
+ kmMdlwkQspr3BrUy1uzqf/ZbX5Kmx4xixQCh7R+gTuYa94Y1KxGX12OfjBF83jcMALIufQVPYMP
+ TXeQD3qCUbT4E1pGotufPDyKEXXGxnrsGk4A1GF1wNlK2oZyXUlrw/TpJf+RQTzyWRQa4MH9qbw
+ Eqrrwv4bLfA0s26wn0cD4GvpNjdo9oRHg56Me14gRLXC7mbc1LC66RZm8fg1va0WqBercgbFXgs
+ 9oVLEJHOcGMtWGYDSntjTgWxV9tX2U6HIF+jVTsB7kaMiTJuSWeRX7FHbRxZNTCxajS7Rj6FCkA
+ h3YNgxW016cSG6bYA+RJXJEtoyOaY9s2Qwo/qPp+5YuDHryR7VUVsaYnh/4RhArI12JbNbYTdra
+ hEbjU1ORts9b5dymI=
+X-Received: by 2002:a05:600c:630a:b0:4a2:133:45e1 with SMTP id
+ 5b1f17b1804b1-4bbeb8b91d1mr294225475e9.24.1796750294035; 
+ Tue, 08 Dec 2026 09:18:14 -0800 (PST)
+X-Received: by 2002:a05:600c:630a:b0:4a2:133:45e1 with SMTP id
+ 5b1f17b1804b1-4bbeb8b91d1mr294224865e9.24.1796750293622; 
+ Tue, 08 Dec 2026 09:18:13 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
+ ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc06c3b1easm95130925e9.10.2026.12.08.09.18.12
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 08 Dec 2026 09:18:13 -0800 (PST)
+Message-ID: <a34bd8b6-d8c0-46e6-a39a-3dcfb5b5c0d1@redhat.com>
+Date: Tue, 8 Dec 2026 18:18:12 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH0PR02MB7159:EE_|BL3PR02MB8217:EE_
-X-MS-Office365-Filtering-Correlation-Id: c670eb3b-b0f1-4340-c756-08df554d651b
-x-proofpoint-crosstenant: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|376014|7416014|366016|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261022113327099003|261026140227099003|261026121527099003|261009223027099003|921020|261028144727099003|261102123227099003|56012099006|260925021911599003|260925022911599003|260925021311599003|10067099003|22082099003|18002099003|3023799007|41080700001;
-X-Microsoft-Antispam-Message-Info: vmLYoJBEYcDBhYl6GSJd04u/nK1no/yyoq+eXEmxPOzyfsjaQ8eCWGVF15lAU89hhzO88oNatCPQZQFylboPDMTpooTVr1Mdd9toUloaMn9LNiS3z9XuG5IQAkXtI+nX7urJtzJqQb/vKJgWFfd6jpJQbGpfzxbZNtELJ+e46EcG/31Uks7JH+7PMv7fYegxCz1njbFEq3OWu8af9vxEoArX31YipnZieeNFMSTWEgEwQPNUxgT03n3GJSipbMYkacC5fS2JRv/XB2w+e/+MHxPj0H6LhPI80htrMJihBFvBNz1nufIsRTDF0oozYARW1gJuBW6rtHx+2AlXTY48wxLnjQornoS8ixLoaA86yplCNXCIl6jxCgKgLY7/h5ZVSqpsH0/HxKY+TUwWN+sp7dmUf0OhnOSars/BLeg+JmRU8zB75Folz+eJMDIac23/VS8LPupZFIWVosf+KEFB7SKzDIBXrAkiKkfVXLbi39GpHzv0K/zKiISv8E+WDgY+9Hocrs5VUyqbN9nqZXYd6lJCY3glIo61gESutl+EYR/W3qWVV+gBOUYoZjDytA5fhm2v6mBMJgk2F6Q9oxwLnLw4FVXlCyuwAWiyvqqfSwbYgfcuXS+3RWMvtOTcXAheUnMPCTVfXSVcIEtKYordCLZ3Ro5f0zbIDjSLnmrpfvbnMaQflLcL8/QVN3Vv2LlApYMLmjxrta9vWg8Y/j6FIoXBevk3gmR2p3cO+Sjzt5cp8mlvg9FP/5GHP2yoBsf7
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH0PR02MB7159.namprd02.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(376014)(7416014)(366016)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261022113327099003)(261026140227099003)(261026121527099003)(261009223027099003)(921020)(261028144727099003)(261102123227099003)(56012099006)(260925021911599003)(260925022911599003)(260925021311599003)(10067099003)(22082099003)(18002099003)(3023799007)(41080700001);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?eFtN7Lyq9OzQG0ZxBTb+bFKi1Gyw5CGagoApaJRFt3fK8ENNPFwih8qVdFS5?=
- =?us-ascii?Q?ZumqwmHX6h0gmbawPEn9GsYFG5X1Mu5AngfNceI4iU5UXwAiEg+Lw1Jl1pDd?=
- =?us-ascii?Q?M/ct4S2+/+41uB3kLwtlQZYhT3g5RuXy7fc6xHmgnnnbLyNuLhGnFXXt1omE?=
- =?us-ascii?Q?TBh/OxC8y//WE/xArkBoL9pUuLlO/kjbb8eRyCaSSZ11tm8sdsa+WYPrZ4Jd?=
- =?us-ascii?Q?H25rWWLMgX/gneBGFeUesIFM2iDnfB49Rr/bcgqaB429xsHmpsSNMHiTWvIK?=
- =?us-ascii?Q?K3pfLIpd0Ut5bXNq/rkHfgVxU3m6VJKG5LNC+QQHuBIGf5rlJYDJzBaza50I?=
- =?us-ascii?Q?TE+fduyFB8bns/3ABKC5E5quq7t+jgG+ATUPkL5eJXQut+d75vVnw2VIvlmB?=
- =?us-ascii?Q?xKbQy5Lw3JACL24yPvnzuMiYSrICchL8j1Mk4N7ru2B/3zIkoHxyqiWCdxVY?=
- =?us-ascii?Q?Ejdzy6JUTzTOSrwtAu9Q1GHEDS8uEyVaRtqPw9uoWX+111bxBYKzZiRLloOf?=
- =?us-ascii?Q?7PymOzPsZ6d7e7O+NYxACHmakNU0ZRHh+1Ec+aAW5aj+Cp2GD3TDoBRZ3CWP?=
- =?us-ascii?Q?yihf5IK74AhSE5Jas1EKnD2JtyGe8lc78GH9ArwRvHqMLr6fYQsAQFMaOqvK?=
- =?us-ascii?Q?Q/QUnjVTvjx1kuXFxseeZ3Oz6StMwWChcah9ruH6+E6nwnBbjhRgZu9V/oSB?=
- =?us-ascii?Q?niVLieiou2L9gr2xxRwkZ4MBfjL+aQ17k46vh8t3cyEM7Ee51gu6d/HIECNg?=
- =?us-ascii?Q?lXiZx73mF+h79qF6CaqhyiH98E2FpvfpbvqYOq4UfBJXesBV95CTCQT8mj0s?=
- =?us-ascii?Q?1v/+4h2cwsAOHB77h2NU7QvnJJm6ienY0rjpylVLTpCOJeJLS4k6J6D67LoV?=
- =?us-ascii?Q?0anUaYlN/70y+kqqT0QmTLEUDUFu3Ura+dX0MLJ/I+tnnTbmJGwrlT4rupre?=
- =?us-ascii?Q?GL0AQC66IZK6RpLCqo0PfPeRPVrC3PStBm5TIXbM2nvR+z2ZjPv8rcsh9/K+?=
- =?us-ascii?Q?K+gO8pNw5GCOp2+2HPaDDCX12FBo1NJm3bX5VkNLfpP9q+zvQ/5hulN+5Pgd?=
- =?us-ascii?Q?svQL0FNInh7D8dvbw5wGCLo3NNkmy0inI8Be0pj8uJfQ9UZJF+XbFO3ra4IJ?=
- =?us-ascii?Q?Ql7LjvZAM/vGgYua4pOhFE9JHY7xUB8bPnhgvk9Kl8qdSJIz5W6OgWA5RKk5?=
- =?us-ascii?Q?qoUvCbS8RlN3OBKD/wzgo/ADbRlP+WnhYqNPt5xiy77R5WC75MHbUZpE2CRE?=
- =?us-ascii?Q?RCw/yIEMEDe50LBXPEC4CwG74pOB1NYck7WmirbmlVw/SoRWD7iGz6j2YsRU?=
- =?us-ascii?Q?7OBMAY50G8K89neLtS6I9Z3UZvujx4ujJ9UNp6uJllV53BbY0+4NtUDxl0dU?=
- =?us-ascii?Q?uNbzmbNmK95PCzRcNtwwdC8ihcjRCwhhGZr/r+QVlDx7UicgKd0MdD/BhBZ2?=
- =?us-ascii?Q?p5U2jMhLqnmm/ojmVqkQ/39GjQI336W8GV0X/JH2E/lPJRwk6oJrzzSWCvRU?=
- =?us-ascii?Q?C5RZBWFrIc97c+gQOjiM0jKj2cmWRvWDYuEImHr1vjQ0pUU7F6vWejiZZR09?=
- =?us-ascii?Q?CbDxK/X3p/UKcCJaUlEIM2alsuholiC7phZaZbHSQUATqzrXXObJ1RT768/k?=
- =?us-ascii?Q?Z1pBdp6YUN6P+opCyfDpatIa8mEyZ/ymhn2djbidpGaIZOEZMknzetZyLqyO?=
- =?us-ascii?Q?OQDHvv44sTAbQAH+jdpHU4sIn6sKXqQ393FKT9I6Vh+M2gbZ9dTxkjY35pAW?=
- =?us-ascii?Q?TjrAdSU/xpwMLNznCI9wuNM4arFSTFk=3D?=
-X-Exchange-RoutingPolicyChecked: m6nql0fOxhVXBZL/HTQzBmuZvHni5w09Y+AyvD0KdzYsqvmE0IG0SUKzBrGtEsRStBybs4TcW/JpTSApiwL/S23PxehNbUSu+1tgSpkGcj+bXyc8+OOcL0Ze5DU/c06A5CSgJiDuafoGCUqL38NeIxOTc+t95I81Nia8QvBK4qJA+h1Yd0zgFYvnrNpoZh5Kml3YOMy1VkYlwCK9d7DCbIbFZBB6L+u67X0WjEo94U4NIttMwO/vUqSbGkC3yRnPWj+7AwhwW+KOw6bdCA8NlRiarnTuU/1pv8nW3NmvWslTQDAmj3tSJE5FAffHCS3vHecQylV9LWyJfEGFPLWI5A==
-X-OriginatorOrg: nutanix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c670eb3b-b0f1-4340-c756-08df554d651b
-X-MS-Exchange-CrossTenant-AuthSource: PH0PR02MB7159.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 17:05:00.9965 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bb047546-786f-4de1-bd75-24e5b6f79043
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: hKfsSeiSqbNQoM1jCzgavnfylMeoUjuk8WPuEuXBeS+nAvKkvHJP08XFy2qe5nr/TPO8yW4jSAj5WAxb29Btk5ekDixVbPRI5u13nEUc+E8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR02MB8217
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA2MCBTYWx0ZWRfX3Ax5IiteQes0
- d3KwJUA+97lUExFjpE6LxLAT6ljAPto1MBu1OzpyX+iYizC57ImgRsD7LHGFjkqGAQX4cGHHEfg
- 0L7ToPhi+1ekciH64GCp/nlq83iMmF0=
-X-Authority-Analysis: v=2.4 cv=WtC+otfv c=1 sm=1 tr=0 ts=6b1838c0 cx=c_pps
- a=VPmHu6eXMPg+68oZcjUWEA==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
- a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=0kUYKlekyDsA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=VofLwUrZ8Iiv6rRUPXIb:22 a=y4UcunY2MAxhM4LwGdWI:22
- a=64Cc0HZtAAAA:8 a=eHD2BpAdMdAMUtAsYEIA:9
-X-Proofpoint-GUID: SWITLB6dHPpFd2E662BNVNmC71r71Oa_
-X-Proofpoint-ORIG-GUID: SWITLB6dHPpFd2E662BNVNmC71r71Oa_
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA2MCBTYWx0ZWRfX+0HFOabvVJ5u
- GMR8O5CbXzbstK9oQsyRv/FW3Uo2LGhiVJ3KFfSglzOaBTIusiBbgFS9DyaLT4Z+4SUrjCpnhih
- 6ldSjTOPKMEsUjJEznTCm2LZd9FgKSPi0ojdNNfzpDf/FcOuIu9e8vtNfe92omvG7w1lCO+vAD2
- nAsowb8v0vozRmDkJ3UjmBvEju3CdE3C///HUsbmvJ0nyG6Vbia96j/1p5OCnnR++4Yh1xGHTEn
- EMpT1c+Mof9Hs/WH0KawyAP4wmU9ypnrNZGUPP/J2IubrxDRbJOAxSPueWwrP13ozVSP0NebGkO
- oGCKo7bcYX/8l7kifQkGn7gXVH/WUEqhPLysBs1ABw4VGuqwS9keu3JenqOQjMeJON7VsgSxK3Z
- Y4NZk9l6VbsVDKs30cowZuZNKRT0FlBi7qX0lyoEUzu6dc3/qcHGuH7IVZ9lJK1M3xCbqOhl91a
- h9oNS0AYbVOsIG8FS4g==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_02,2025-10-01_01
-X-Proofpoint-Spam-Reason: safe
-Received-SPF: pass client-ip=148.163.151.68;
- envelope-from=mark.caveayland@nutanix.com; helo=mx0a-002c1b01.pphosted.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 23/35] hw/arm/smmuv3: Guard stream table register writes
+To: Mostafa Saleh <smostafa@google.com>, Tao Tang <tangtao1634@phytium.com.cn>
+Cc: Peter Maydell <peter.maydell@linaro.org>,
+ Eric Auger <eric.auger@redhat.com>,
+ =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ qemu-devel@nongnu.org, qemu-arm@nongnu.org,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Chao Liu <chao.liu@processmission.com>, Chen Baozi
+ <chenbaozi@phytium.com.cn>, Jim MacArthur <jim.macarthur@linaro.org>
+References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
+ <20261114161930.3647973-1-tangtao1634@phytium.com.cn>
+ <axHMiqD3cE-bAFf7@google.com>
+From: Eric Auger <eauger@redhat.com>
+In-Reply-To: <axHMiqD3cE-bAFf7@google.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 0QIUWcNvdm2_wNkWgW0uMN_Fw87wo3r9_VR07DgSEbU_1796750294
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=eauger@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -35
 X-Spam_score: -3.6
 X-Spam_bar: ---
 X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.838,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -180,462 +119,132 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-These are no longer needed now that everything is contained within pca9552.c.
 
-Signed-off-by: Mark Cave-Ayland <mark.caveayland@nutanix.com>
----
- include/hw/gpio/pca9554.h      |  39 ----
- include/hw/gpio/pca9554_regs.h |  19 --
- hw/gpio/pca9554.c              | 359 ---------------------------------
- 3 files changed, 417 deletions(-)
- delete mode 100644 include/hw/gpio/pca9554.h
- delete mode 100644 include/hw/gpio/pca9554_regs.h
- delete mode 100644 hw/gpio/pca9554.c
 
-diff --git a/include/hw/gpio/pca9554.h b/include/hw/gpio/pca9554.h
-deleted file mode 100644
-index ac835371aa..0000000000
---- a/include/hw/gpio/pca9554.h
-+++ /dev/null
-@@ -1,39 +0,0 @@
--/*
-- * PCA9554 I/O port
-- *
-- * Copyright (c) 2023, IBM Corporation.
-- *
-- * SPDX-License-Identifier: GPL-2.0-or-later
-- */
--#ifndef PCA9554_H
--#define PCA9554_H
--
--#include "hw/i2c/i2c.h"
--#include "qom/object.h"
--
--#define TYPE_PCA9554 "pca9554"
--#define TYPE_PCA9536 "pca9536"
--typedef struct PCA9554State PCA9554State;
--DECLARE_INSTANCE_CHECKER(PCA9554State, PCA9554,
--                         TYPE_PCA9554)
--
--#define PCA9554_NR_REGS 4
--#define PCA9554_PIN_COUNT 8
--#define PCA9536_PIN_COUNT 4
--
--struct PCA9554State {
--    /*< private >*/
--    I2CSlave i2c;
--    /*< public >*/
--
--    uint8_t len;
--    uint8_t pointer;
--
--    uint8_t regs[PCA9554_NR_REGS];
--    qemu_irq gpio_out[PCA9554_PIN_COUNT];
--    uint8_t ext_state[PCA9554_PIN_COUNT];
--    char *description; /* For debugging purpose only */
--    bool hw_dir; /* Honor pin direction */
--};
--
--#endif
-diff --git a/include/hw/gpio/pca9554_regs.h b/include/hw/gpio/pca9554_regs.h
-deleted file mode 100644
-index 602c4a90e0..0000000000
---- a/include/hw/gpio/pca9554_regs.h
-+++ /dev/null
-@@ -1,19 +0,0 @@
--/*
-- * PCA9554 I/O port registers
-- *
-- * Copyright (c) 2023, IBM Corporation.
-- *
-- * SPDX-License-Identifier: GPL-2.0-or-later
-- */
--#ifndef PCA9554_REGS_H
--#define PCA9554_REGS_H
--
--/*
-- * Bits [0:1] are used to address a specific register.
-- */
--#define PCA9554_INPUT       0 /* read only input register */
--#define PCA9554_OUTPUT      1 /* read/write pin output state */
--#define PCA9554_POLARITY    2 /* Set polarity of input register */
--#define PCA9554_CONFIG      3 /* Set pins as inputs our ouputs */
--
--#endif
-diff --git a/hw/gpio/pca9554.c b/hw/gpio/pca9554.c
-deleted file mode 100644
-index 07bb00babf..0000000000
---- a/hw/gpio/pca9554.c
-+++ /dev/null
-@@ -1,359 +0,0 @@
--/*
-- * PCA9554 I/O port
-- *
-- * Copyright (c) 2023, IBM Corporation.
-- *
-- * SPDX-License-Identifier: GPL-2.0-or-later
-- */
--
--#include "qemu/osdep.h"
--#include "qemu/log.h"
--#include "qemu/module.h"
--#include "qemu/bitops.h"
--#include "hw/core/qdev-properties.h"
--#include "hw/gpio/pca9554.h"
--#include "hw/gpio/pca9554_regs.h"
--#include "hw/core/irq.h"
--#include "migration/vmstate.h"
--#include "qapi/error.h"
--#include "qapi/qapi-builtin-type-infos.h"
--#include "qapi/visitor.h"
--#include "trace.h"
--#include "qom/object.h"
--
--struct PCA9554Class {
--    /*< private >*/
--    I2CSlaveClass parent_class;
--    /*< public >*/
--
--    uint8_t pin_count;
--};
--typedef struct PCA9554Class PCA9554Class;
--
--DECLARE_CLASS_CHECKERS(PCA9554Class, PCA9554,
--                       TYPE_PCA9554)
--
--#define PCA9554_PIN_LOW  0x0
--#define PCA9554_PIN_HIZ  0x1
--
--static const char *pin_state[] = {"low", "high"};
--
--static void pca9554_update_pin_input(PCA9554State *s)
--{
--    PCA9554Class *pc = PCA9554_GET_CLASS(s);
--    int i;
--    uint8_t config = s->regs[PCA9554_CONFIG];
--    uint8_t output = s->regs[PCA9554_OUTPUT];
--
--    for (i = 0; i < pc->pin_count; i++) {
--        uint8_t bit_mask = 1 << i;
--        uint8_t old_value = s->regs[PCA9554_INPUT] & bit_mask;
--        uint8_t new_value;
--
--        if (config & bit_mask) {
--            /*
--             * Input: the pin is Hi-Z with a pull-up, so it reads high
--             * unless an external device drives it low.
--             */
--            if (s->ext_state[i] == PCA9554_PIN_LOW) {
--                s->regs[PCA9554_INPUT] &= ~bit_mask;
--            } else {
--                s->regs[PCA9554_INPUT] |= bit_mask;
--            }
--        } else {
--            /* Output: the push-pull stage drives the output register level. */
--            s->regs[PCA9554_INPUT] = (s->regs[PCA9554_INPUT] & ~bit_mask) |
--                                     (output & bit_mask);
--        }
--
--        /* drive the per-pin GPIO output only if the pin level changed */
--        new_value = s->regs[PCA9554_INPUT] & bit_mask;
--        if (new_value != old_value) {
--            qemu_set_irq(s->gpio_out[i], !!new_value);
--        }
--    }
--}
--
--static uint8_t pca9554_read(PCA9554State *s, uint8_t reg)
--{
--    switch (reg) {
--    case PCA9554_INPUT:
--        return s->regs[PCA9554_INPUT] ^ s->regs[PCA9554_POLARITY];
--    case PCA9554_OUTPUT:
--    case PCA9554_POLARITY:
--    case PCA9554_CONFIG:
--        return s->regs[reg];
--    default:
--        qemu_log_mask(LOG_GUEST_ERROR, "%s: unexpected read to register %d\n",
--                      __func__, reg);
--        return 0xFF;
--    }
--}
--
--static void pca9554_write(PCA9554State *s, uint8_t reg, uint8_t data)
--{
--    PCA9554Class *pc = PCA9554_GET_CLASS(s);
--    uint8_t pin_mask = (1 << pc->pin_count) - 1;
--
--    /* Variants narrower than 8 bits ignore the unimplemented upper pins. */
--    data &= pin_mask;
--
--    switch (reg) {
--    case PCA9554_OUTPUT:
--    case PCA9554_CONFIG:
--        s->regs[reg] = data;
--        pca9554_update_pin_input(s);
--        break;
--    case PCA9554_POLARITY:
--        s->regs[reg] = data;
--        break;
--    case PCA9554_INPUT:
--    default:
--        qemu_log_mask(LOG_GUEST_ERROR, "%s: unexpected write to register %d\n",
--                      __func__, reg);
--    }
--}
--
--static uint8_t pca9554_recv(I2CSlave *i2c)
--{
--    PCA9554State *s = PCA9554(i2c);
--
--    return pca9554_read(s, s->pointer & 0x3);
--}
--
--static int pca9554_send(I2CSlave *i2c, uint8_t data)
--{
--    PCA9554State *s = PCA9554(i2c);
--
--    /* First byte sent by is the register address */
--    if (s->len == 0) {
--        s->pointer = data;
--        s->len++;
--    } else {
--        pca9554_write(s, s->pointer & 0x3, data);
--    }
--
--    return 0;
--}
--
--static int pca9554_event(I2CSlave *i2c, enum i2c_event event)
--{
--    PCA9554State *s = PCA9554(i2c);
--
--    s->len = 0;
--    return 0;
--}
--
--static void pca9554_set_ext_state(PCA9554State *s, int pin, int level)
--{
--    if (s->ext_state[pin] != level) {
--        s->ext_state[pin] = level;
--        pca9554_update_pin_input(s);
--    }
--}
--
--static void pca9554_get_pin(Object *obj, Visitor *v, const char *name,
--                            void *opaque, Error **errp)
--{
--    PCA9554State *s = PCA9554(obj);
--    int pin, rc;
--    uint8_t state;
--
--    rc = sscanf(name, "pin%2d", &pin);
--    if (rc != 1) {
--        error_setg(errp, "%s: error reading %s", __func__, name);
--        return;
--    }
--    if (pin < 0 || pin >= PCA9554_GET_CLASS(s)->pin_count) {
--        error_setg(errp, "%s invalid pin %s", __func__, name);
--        return;
--    }
--
--    /*
--     * Report the physical pin level. The input register is kept in sync by
--     * pca9554_update_pin_input(): output pins mirror the OUTPUT register and
--     * input pins reflect the externally driven (or pulled-up) level, so it
--     * holds the wire level regardless of the configured direction.
--     */
--    state = (s->regs[PCA9554_INPUT] >> pin) & 0x1;
--    visit_type_str(v, name, (char **)&pin_state[state], errp);
--}
--
--static void pca9554_set_pin(Object *obj, Visitor *v, const char *name,
--                            void *opaque, Error **errp)
--{
--    PCA9554State *s = PCA9554(obj);
--    int pin, rc, val;
--    uint8_t state, mask;
--    g_autofree char *state_str = NULL;
--
--    if (!visit_type_str(v, name, &state_str, errp)) {
--        return;
--    }
--    rc = sscanf(name, "pin%2d", &pin);
--    if (rc != 1) {
--        error_setg(errp, "%s: error reading %s", __func__, name);
--        return;
--    }
--    if (pin < 0 || pin >= PCA9554_GET_CLASS(s)->pin_count) {
--        error_setg(errp, "%s invalid pin %s", __func__, name);
--        return;
--    }
--
--    for (state = 0; state < ARRAY_SIZE(pin_state); state++) {
--        if (!strcmp(state_str, pin_state[state])) {
--            break;
--        }
--    }
--    if (state >= ARRAY_SIZE(pin_state)) {
--        error_setg(errp, "%s invalid pin state %s", __func__, state_str);
--        return;
--    }
--
--    if (s->hw_dir) {
--        /* Warn and ignore if the guest has configured this pin as output */
--        if (!((s->regs[PCA9554_CONFIG] >> pin) & 0x1)) {
--            qemu_log_mask(LOG_UNIMP,
--                          "%s: pin %d is configured as output, "
--                          "ignoring external set\n",
--                          s->description, pin);
--            return;
--        }
--        /* Drive the external input level */
--        pca9554_set_ext_state(s, pin, state != PCA9554_PIN_LOW);
--    } else {
--        /* Legacy behavior: force output mode and drive */
--        /* First, modify the output register bit */
--        val = pca9554_read(s, PCA9554_OUTPUT);
--        mask = 0x1 << pin;
--        if (state == PCA9554_PIN_LOW) {
--            val &= ~(mask);
--        } else {
--            val |= mask;
--        }
--        pca9554_write(s, PCA9554_OUTPUT, val);
--
--        /* Then, clear the config register bit for output mode */
--        val = pca9554_read(s, PCA9554_CONFIG);
--        val &= ~mask;
--        pca9554_write(s, PCA9554_CONFIG, val);
--    }
--}
--
--static const VMStateDescription pca9554_vmstate = {
--    .name = "PCA9554",
--    .version_id = 0,
--    .minimum_version_id = 0,
--    .fields = (VMStateField[]) {
--        VMSTATE_UINT8(len, PCA9554State),
--        VMSTATE_UINT8(pointer, PCA9554State),
--        VMSTATE_UINT8_ARRAY(regs, PCA9554State, PCA9554_NR_REGS),
--        VMSTATE_UINT8_ARRAY(ext_state, PCA9554State, PCA9554_PIN_COUNT),
--        VMSTATE_I2C_SLAVE(i2c, PCA9554State),
--        VMSTATE_END_OF_LIST()
--    }
--};
--
--static void pca9554_reset(DeviceState *dev)
--{
--    PCA9554State *s = PCA9554(dev);
--    PCA9554Class *pc = PCA9554_GET_CLASS(s);
--    uint8_t pin_mask = (1 << pc->pin_count) - 1;
--
--    s->regs[PCA9554_INPUT] = pin_mask;
--    s->regs[PCA9554_OUTPUT] = pin_mask;
--    s->regs[PCA9554_POLARITY] = 0x0; /* No pins are inverted */
--    s->regs[PCA9554_CONFIG] = pin_mask; /* All pins are inputs */
--
--    memset(s->ext_state, PCA9554_PIN_HIZ, pc->pin_count);
--    pca9554_update_pin_input(s);
--
--    s->pointer = 0x0;
--    s->len = 0;
--}
--
--static void pca9554_initfn(Object *obj)
--{
--    PCA9554Class *pc = PCA9554_GET_CLASS(obj);
--    int pin;
--
--    for (pin = 0; pin < pc->pin_count; pin++) {
--        char *name;
--
--        name = g_strdup_printf("pin%d", pin);
--        object_property_add(obj, name, "str", &str_type_info,
--                            pca9554_get_pin, pca9554_set_pin,
--                            NULL, NULL);
--        g_free(name);
--    }
--}
--
--static void pca9554_gpio_in_handler(void *opaque, int pin, int level)
--{
--    PCA9554State *s = PCA9554(opaque);
--    PCA9554Class *pc = PCA9554_GET_CLASS(s);
--
--    assert((pin >= 0) && (pin < pc->pin_count));
--    pca9554_set_ext_state(s, pin, level);
--}
--
--static void pca9554_realize(DeviceState *dev, Error **errp)
--{
--    PCA9554State *s = PCA9554(dev);
--    PCA9554Class *pc = PCA9554_GET_CLASS(s);
--
--    if (!s->description) {
--        s->description = g_strdup(object_get_typename(OBJECT(dev)));
--    }
--
--    qdev_init_gpio_out(dev, s->gpio_out, pc->pin_count);
--    qdev_init_gpio_in(dev, pca9554_gpio_in_handler, pc->pin_count);
--}
--
--static const Property pca9554_properties[] = {
--    DEFINE_PROP_STRING("description", PCA9554State, description),
--    DEFINE_PROP_BOOL("hw-dir", PCA9554State, hw_dir, false),
--};
--
--static void pca9554_class_init(ObjectClass *klass, const void *data)
--{
--    DeviceClass *dc = DEVICE_CLASS(klass);
--    I2CSlaveClass *k = I2C_SLAVE_CLASS(klass);
--    PCA9554Class *pc = PCA9554_CLASS(klass);
--
--    k->event = pca9554_event;
--    k->recv = pca9554_recv;
--    k->send = pca9554_send;
--    dc->realize = pca9554_realize;
--    device_class_set_legacy_reset(dc, pca9554_reset);
--    dc->vmsd = &pca9554_vmstate;
--    device_class_set_props(dc, pca9554_properties);
--
--    pc->pin_count = PCA9554_PIN_COUNT;
--}
--
--static void pca9536_class_init(ObjectClass *klass, const void *data)
--{
--    PCA9554Class *pc = PCA9554_CLASS(klass);
--
--    pc->pin_count = PCA9536_PIN_COUNT;
--}
--
--static const TypeInfo pca9554_types[] = {
--    {
--        .name          = TYPE_PCA9554,
--        .parent        = TYPE_I2C_SLAVE,
--        .instance_init = pca9554_initfn,
--        .instance_size = sizeof(PCA9554State),
--        .class_init    = pca9554_class_init,
--        .class_size    = sizeof(PCA9554Class),
--        .abstract      = false,
--    },
--    {
--        .name          = TYPE_PCA9536,
--        .parent        = TYPE_PCA9554,
--        .class_init    = pca9536_class_init,
--    }
--};
--
--DEFINE_TYPES(pca9554_types);
--- 
-2.43.0
+On 12/3/26 9:09 PM, Mostafa Saleh wrote:
+> On Sun, Nov 15, 2026 at 12:19:30AM +0800, Tao Tang wrote:
+>> STRTAB_BASE and STRTAB_BASE_CFG can currently be modified while the SMMU
+>> is enabled. Ignore their writes until SMMUEN is clear. The model updates
+>> CR0ACK synchronously with CR0, so no separate transition check is needed.
+> 
+> According to the spec,
+> In SMMUv3.1 and earlier, a write while SMMU_CR0.SMMUEN == 1 is CONSTRAINED UNPREDICTABLE and
+> has one of the following behaviors:
+> - The register takes on any value, which might cause STEs to be fetched from an UNPREDICTABLE address.
+> - The write is ignored.
+> - A read following such a write will return an UNKNOWN value.
+> 
+> So the current behaviour is OK also.
+> 
+> I am fine with that change but I think it should be sent separately as
+> this series is already too large, and same for the next 2 patches, so
+> it may be sent a long the previous ones also a fixes.
++1
+Also highlight you implement SMMUv3.2 onwards mandated behavior which is not strictly mandated in currently advertised 3.1 version.
+> 
+>>
+>> Mask reserved bits in STRTAB_BASE for both 64-bit writes and writes to
+>> its 32-bit halves. Shift the mask when handling the high half.
+>>
+>> Fixes: fae4be38b35d ("hw/arm/smmuv3: Implement MMIO write operations")
+so this is not strictly needed>> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
+>> Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
+>> ---
+>>  hw/arm/smmuv3.c | 35 ++++++++++++++++++++++++++++++++++-
+>>  1 file changed, 34 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
+>> index bd680375b1b..127be4ac8e9 100644
+>> --- a/hw/arm/smmuv3.c
+>> +++ b/hw/arm/smmuv3.c
+>> @@ -1421,6 +1421,12 @@ smmu_cmdq_stage2_supported(SMMUv3State *s, SMMUSecSID sec_sid)
+>>      return true;
+>>  }
+>>  
+>> +/* Check if STRTAB_BASE register is writable */
+>> +static bool smmu_strtab_base_writable(SMMUv3State *s, SMMUSecSID sec_sid)
+>> +{
+>> +    return !smmu_enabled(s, sec_sid);
+>> +}
+> 
+> 
+> This condition never changes, you can just inline it.
+I would rather directly use !smmu_enabled() directly in the MMIO handlers.
+> 
+> Thanks,
+> Mostafa
+> 
+>> +
+>>  static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+>>  {
+>>      SMMUState *bs = ARM_SMMU(s);
+>> @@ -1746,7 +1752,14 @@ static MemTxResult smmu_writell(SMMUv3State *s, hwaddr offset,
+>>      case A_GERROR_IRQ_CFG0:
+>>          return MEMTX_OK;
+>>      case A_STRTAB_BASE:
+>> -        bank->strtab_base = data;
+>> +        if (!smmu_strtab_base_writable(s, reg_sec_sid)) {
+>> +            qemu_log_mask(LOG_GUEST_ERROR,
+>> +                          "STRTAB_BASE write ignored: register is RO\n");
+>> +            return MEMTX_OK;
+>> +        }
+>> +
+>> +        /* Clear reserved bits according to spec */
+>> +        bank->strtab_base = data & SMMU_STRTAB_BASE_RESERVED;
+>>          return MEMTX_OK;
+>>      case A_CMDQ_BASE:
+>>          bank->cmdq.base = data;
+>> @@ -1830,12 +1843,32 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
+>>          }
+>>          break;
+>>      case A_STRTAB_BASE: /* 64b */
+>> +        if (!smmu_strtab_base_writable(s, reg_sec_sid)) {
+>> +            qemu_log_mask(LOG_GUEST_ERROR,
+>> +                          "STRTAB_BASE write ignored: register is RO\n");
+>> +            return MEMTX_OK;
+>> +        }
+>> +
+>> +        data &= SMMU_STRTAB_BASE_RESERVED;
+>>          bank->strtab_base = deposit64(bank->strtab_base, 0, 32, data);
+>>          break;
+>>      case A_STRTAB_BASE + 4:
+>> +        if (!smmu_strtab_base_writable(s, reg_sec_sid)) {
+>> +            qemu_log_mask(LOG_GUEST_ERROR,
+>> +                          "STRTAB_BASE + 4 write ignored: register is RO\n");
+>> +            return MEMTX_OK;
+>> +        }
+>> +
+>> +        data &= SMMU_STRTAB_BASE_RESERVED >> 32;
+>>          bank->strtab_base = deposit64(bank->strtab_base, 32, 32, data);
+>>          break;
+>>      case A_STRTAB_BASE_CFG:
+>> +        if (!smmu_strtab_base_writable(s, reg_sec_sid)) {
+>> +            qemu_log_mask(LOG_GUEST_ERROR,
+>> +                          "STRTAB_BASE_CFG write ignored: register is RO\n");
+>> +            return MEMTX_OK;
+>> +        }
+>> +
+>>          bank->strtab_base_cfg = data;
+>>          if (FIELD_EX32(data, STRTAB_BASE_CFG, FMT) == 1) {
+>>              bank->sid_split = FIELD_EX32(data, STRTAB_BASE_CFG, SPLIT);
+>> -- 
+>> 2.34.1
+>>
+> 
+with this taken into account
+
+Reviewed-by: Eric Auger <eric.auger@redhat.com>
+
+Eric
+
+
 
 

@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C204606A31D
-	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 04:03:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E33EA606A31D
+	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 04:03:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=psouD4Ah
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ZzWFkkCl
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xamPX-000415-Jr; Mon, 07 Dec 2026 23:02:44 -0500
+	id 1xamOJ-0002jg-4C; Mon, 07 Dec 2026 23:01:23 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xamLU-000832-5i; Mon, 07 Dec 2026 22:58:29 -0500
-Received: from canpmsgout10.his.huawei.com ([113.46.200.225])
+ id 1xamLQ-000810-8X; Mon, 07 Dec 2026 22:58:25 -0500
+Received: from canpmsgout04.his.huawei.com ([113.46.200.219])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xamLQ-0002Bi-6C; Mon, 07 Dec 2026 22:58:27 -0500
+ id 1xamLL-0002A5-7L; Mon, 07 Dec 2026 22:58:23 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=y3Y1f+KoRs4nGn9AykPX0CY0wiP32XYU3aQZEzqsXX4=;
- b=psouD4AhkFIfYYq8UheIZ20wqCRm4jgiTd3HgZZEbp2Tdc/3as3q5f1B1pXOik+9voJo7bgkO
- +1z+Wey6y4HP5il9zNd+HsBxedbVguMBu+gYGLnQzshJYZe9YyTrSOxKJCMkSpkwBkbdu9xxI7m
- UhvqCGzzia7xS/X9G1KdEkY=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
- by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jk4sc2f8kz1K9ZW;
- Tue,  8 Dec 2026 11:56:52 +0800 (CST)
+ bh=wP/T53w2aJ4a50aEvluXpAZ6lg4LPjjXdzcqDPpQKWE=;
+ b=ZzWFkkClHzIw7adD20gagbRh7jQmlVCYnrYh9c4QOCAtkpguM4rWNjAgShzLJlS7U9VarKy5N
+ dg60PNtR/vbA294pDRWV0W8UlRYd+yHmPnicLFXdIVjzr6iuIsYvKuNnrWXZzAmE1jAI+bDs2Af
+ KKNZEcHF//hplvYdGO1LxYk=
+Received: from mail.maildlp.com (unknown [172.19.163.104])
+ by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jk4sR40vzz1prLY;
+ Tue,  8 Dec 2026 11:56:43 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 8E429405A0;
- Tue,  8 Dec 2026 11:58:19 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id 0C3944057F;
+ Tue,  8 Dec 2026 11:58:11 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
- 2026 11:58:18 +0800
+ 2026 11:58:10 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,9 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <michael.roth@amd.com>, <eblake@redhat.com>, <farosas@suse.de>,
  <lvivier@redhat.com>, <qemu-arm@nongnu.org>, <qemu-devel@nongnu.org>,
  <fustini@kernel.org>, <jic23@kernel.org>
-Subject: [PATCH v2 21/29] hw/arm/virt: Create L2/L3 cache MPAM MSCs
-Date: Tue, 8 Dec 2026 11:58:05 +0800
-Message-ID: <20261208035813.3983305-22-ruanjinjie@huawei.com>
+Subject: [PATCH v2 03/29] target/arm: Add MPAMSM_EL1 register
+Date: Tue, 8 Dec 2026 11:57:47 +0800
+Message-ID: <20261208035813.3983305-4-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261208035813.3983305-1-ruanjinjie@huawei.com>
 References: <20261208035813.3983305-1-ruanjinjie@huawei.com>
@@ -53,8 +53,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.225;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout10.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.219;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout04.his.huawei.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -80,118 +80,96 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Derive the L2/L3 cache MSCs from the smp cache topology: the
-sharing step comes from machine_get_cache_topo_level() so L3
-instances group per socket and L2 instances per cluster, and each
-cache's id (cpu | level << 16 | type << 24) matches the PPTT cache
-node the MPAM table will point at.
-
-Create one MSC per level with one RIS instance per cache: a single
-MSC covering several instances of a resource is the shape of
-topology RIS exists for, with each RIS selected through
-MPAMCFG_PART_SEL.RIS.  One MSC per level also takes one MMIO
-window and one pair of wired interrupt SPIs instead of one per
-cache; the GSIVs are recorded for the ACPI MPAM table.
+FEAT_MPAM_SMS's MPAMSM_EL1 was missing.  The MPAM enable path writes
+the register unconditionally when SME is present, so enabling MPAM
+takes an UNDEFINED instruction.  Register it backed by CPU state like
+the other MPAM registers.
 
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
- hw/arm/virt.c         | 62 +++++++++++++++++++++++++++++++++++++++++++
- include/hw/arm/virt.h |  1 +
- 2 files changed, 63 insertions(+)
+v2:
+- Drop ARM_CP_ALIAS and mask the RES0 bits on write (Jonathan).
+- Only expose MPAMSM_EL1 when FEAT_SME is present; trap access unless
+  MPAM2_EL2.EnMPAMSM is set (Jonathan).
+---
+ target/arm/cpu-features.h |  2 ++
+ target/arm/cpu.h          |  1 +
+ target/arm/helper.c       | 30 ++++++++++++++++++++++++++++++
+ 3 files changed, 33 insertions(+)
 
-diff --git a/hw/arm/virt.c b/hw/arm/virt.c
-index ee62baaf6d..b0944612ab 100644
---- a/hw/arm/virt.c
-+++ b/hw/arm/virt.c
-@@ -2192,6 +2192,65 @@ static void mpam_msc_realize_and_wire(VirtMachineState *vms, DeviceState *dev,
-     *base += MPAM_SIZE;
+diff --git a/target/arm/cpu-features.h b/target/arm/cpu-features.h
+index cb68c3f873..0831aa6c74 100644
+--- a/target/arm/cpu-features.h
++++ b/target/arm/cpu-features.h
+@@ -485,6 +485,8 @@ FIELD(MPAM1_EL1, PMG_D, 40, 8)
+ FIELD(MPAM1_EL1, PARTID_I, 0, 16)
+ FIELD(MPAM1_EL1, PMG_I, 32, 8)
+ FIELD(MPAM1_EL1, MPAMEN, 63, 1)
++FIELD(MPAMSM_EL1, PARTID_D, 16, 16)
++FIELD(MPAMSM_EL1, PMG_D, 40, 8)
+ 
+ FIELD(DBGDEVID1, PCSROFFSET, 0, 4)
+ 
+diff --git a/target/arm/cpu.h b/target/arm/cpu.h
+index c8b883b1dd..5c66a58986 100644
+--- a/target/arm/cpu.h
++++ b/target/arm/cpu.h
+@@ -762,6 +762,7 @@ typedef struct CPUArchState {
+     uint64_t mpam0_el1;
+     uint64_t mpam1_el1;
+     uint64_t mpam2_el2;
++    uint64_t mpamsm_el1;
+ 
+     /* Optional fault info across tlb lookup. */
+     ARMMMUFaultInfo *tlb_fi;
+diff --git a/target/arm/helper.c b/target/arm/helper.c
+index f78d7af1ee..96a2d01e3e 100644
+--- a/target/arm/helper.c
++++ b/target/arm/helper.c
+@@ -6643,6 +6643,35 @@ static CPAccessResult access_mpam0(CPUARMState *env,
+     return CP_ACCESS_OK;
  }
  
-+/*
-+ * CPUs that share one cache instance at this level: the cache
-+ * topology level decides the grouping, so the first CPU of cache
-+ * instance i is i * the return value.  The MPAM table builder uses
-+ * the same grouping to point each RIS locator at the matching PPTT
-+ * cache node.
-+ */
-+int virt_cpus_per_cache(MachineState *ms, enum CacheLevelAndType cache_level)
-+{
-+    CpuTopologyLevel topo = machine_get_cache_topo_level(ms, cache_level);
-+    const CPUArchIdList *cpu_list = ms->possible_cpus;
-+    int step;
++#define MPAMSM_EL1_VALID_MASK \
++    (R_MPAMSM_EL1_PARTID_D_MASK | R_MPAMSM_EL1_PMG_D_MASK)
 +
-+    if (topo == CPU_TOPOLOGY_LEVEL_SOCKET && ms->smp.sockets > 0) {
-+        step = cpu_list->len / ms->smp.sockets;
-+    } else if (topo == CPU_TOPOLOGY_LEVEL_CLUSTER && ms->smp.clusters > 0) {
-+        /*
-+         * ms->smp.clusters is per socket; possible_cpus is ordered
-+         * socket-major, so dividing by the total cluster count keeps
-+         * each group inside one cluster.
-+         */
-+        step = cpu_list->len / (ms->smp.sockets * ms->smp.clusters);
-+    } else {
-+        step = ms->smp.threads;
++static void mpamsm_el1_write(CPUARMState *env, const ARMCPRegInfo *ri,
++                             uint64_t value)
++{
++    raw_write(env, ri, value & MPAMSM_EL1_VALID_MASK);
++}
++
++static CPAccessResult access_mpamsm(CPUARMState *env,
++                                    const ARMCPRegInfo *ri, bool isread)
++{
++    if (arm_current_el(env) < 2 && arm_is_el2_enabled(env) &&
++        !(env->mpam2_el2 & R_MPAM2_EL2_EnMPAMSM_MASK)) {
++        return CP_ACCESS_TRAP_EL2;
 +    }
-+    return step < 1 ? 1 : step;
++    return CP_ACCESS_OK;
 +}
 +
-+static void create_mpam_msc_cache(VirtMachineState *vms,
-+                                  enum CacheLevelAndType level,
-+                                  hwaddr *base, int *next_spi)
-+{
-+    MachineState *ms = MACHINE(vms);
-+    const CPUArchIdList *cpu_list = ms->possible_cpus;
-+    int step = virt_cpus_per_cache(ms, level);
-+    int groups = (cpu_list->len + step - 1) / step;
-+    int err_spi, oflow_spi;
-+    DeviceState *dev;
++static const ARMCPRegInfo mpamsm_el1_reginfo = {
++    .name = "MPAMSM_EL1", .state = ARM_CP_STATE_AA64,
++    .opc0 = 3, .opc1 = 0, .crn = 0xa, .crm = 5, .opc2 = 3,
++    .access = PL1_RW,
++    .accessfn = access_mpamsm,
++    .fieldoffset = offsetof(CPUARMState, mpamsm_el1),
++    .resetvalue = 0,
++    .writefn = mpamsm_el1_write, .raw_writefn = raw_write,
++};
 +
-+    /*
-+     * One MSC per level, one RIS instance per cache: a single MSC
-+     * covering several instances of a resource is the shape of
-+     * topology RIS exists for; each RIS is selected through
-+     * MPAMCFG_PART_SEL.RIS.
-+     */
-+    dev = qdev_new(TYPE_MPAM_MSC_CACHE);
-+    object_property_set_uint(OBJECT(dev), "num-ris", groups, &error_fatal);
-+    object_property_set_uint(OBJECT(dev), "num-partid",
-+                             MPAM_VIRT_NUM_PARTID, &error_fatal);
-+    object_property_set_uint(OBJECT(dev), "num-int-partid",
-+                             MPAM_VIRT_NUM_INTPARTID, &error_fatal);
-+    object_property_set_uint(OBJECT(dev), "cache-level", level, &error_fatal);
-+    object_property_set_uint(OBJECT(dev), "cache-type", UNIFIED_CACHE,
-+                             &error_fatal);
-+    object_property_set_uint(OBJECT(dev), "cpu", 0, &error_fatal);
-+    mpam_msc_assign_irqs(dev, &err_spi, &oflow_spi, next_spi);
-+    mpam_msc_realize_and_wire(vms, dev, err_spi, oflow_spi, base);
-+}
-+
- /* Create one mpam-msc-mem for the given NUMA node and wire it up. */
- static void create_mpam_msc_mem(VirtMachineState *vms, int node,
-                                 hwaddr *base, int *next_spi)
-@@ -2240,6 +2299,9 @@ static void create_mpam_msc(VirtMachineState *vms)
-         create_mpam_msc_mem(vms, i, &base, &next_spi);
-         count++;
+ void register_cp_regs_for_features(ARMCPU *cpu)
+ {
+     /* Register all the coprocessor registers based on feature bits */
+@@ -7895,6 +7924,7 @@ void register_cp_regs_for_features(ARMCPU *cpu)
+ 
+     if (cpu_isar_feature(aa64_sme, cpu)) {
+         define_arm_cp_regs(cpu, sme_reginfo);
++        define_one_arm_cp_reg(cpu, &mpamsm_el1_reginfo);
      }
-+
-+    create_mpam_msc_cache(vms, CACHE_LEVEL_AND_TYPE_L3, &base, &next_spi);
-+    create_mpam_msc_cache(vms, CACHE_LEVEL_AND_TYPE_L2, &base, &next_spi);
- }
- 
- static void create_pcie(VirtMachineState *vms)
-diff --git a/include/hw/arm/virt.h b/include/hw/arm/virt.h
-index 35374c8bfb..2e26fad570 100644
---- a/include/hw/arm/virt.h
-+++ b/include/hw/arm/virt.h
-@@ -232,6 +232,7 @@ bool virt_is_acpi_enabled(const VirtMachineState *vms);
- 
- unsigned int virt_get_caches(const VirtMachineState *vms,
-                              CPUCoreCaches *caches);
-+int virt_cpus_per_cache(MachineState *ms, enum CacheLevelAndType cache_level);
- void set_cpu_cache(CPUCoreCaches *cpu_cache, enum CacheType cache_type,
-                    int cache_level, bool is_i_cache);
- 
+     if (cpu_isar_feature(aa64_pauth, cpu)) {
+         define_arm_cp_regs(cpu, pauth_reginfo);
 -- 
 2.34.1
 

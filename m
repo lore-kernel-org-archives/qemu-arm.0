@@ -1,165 +1,167 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76239606A31D
-	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 17:05:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADCCB606A31D
+	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 17:06:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=EO6MfSs5;
-	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b=vHpfAXtE
+	dkim=pass (2048-bit key) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=Y7HZw4Y2;
+	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b=qvzyj10h
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xayd2-0006c3-UJ; Tue, 08 Dec 2026 12:05:25 -0500
+	id 1xaydg-0006rR-OX; Tue, 08 Dec 2026 12:06:05 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mark.caveayland@nutanix.com>)
- id 1xaybY-00069p-9F; Tue, 08 Dec 2026 12:03:55 -0500
-Received: from mx0b-002c1b01.pphosted.com ([148.163.155.12])
+ id 1xaybi-0006Ai-4K; Tue, 08 Dec 2026 12:04:10 -0500
+Received: from mx0a-002c1b01.pphosted.com ([148.163.151.68])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mark.caveayland@nutanix.com>)
- id 1xaybV-0004tY-EJ; Tue, 08 Dec 2026 12:03:51 -0500
-Received: from pps.filterd (m0127842.ppops.net [127.0.0.1])
- by mx0b-002c1b01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B8EjaAF1930078; Tue, 8 Dec 2026 09:03:27 -0800
+ id 1xaybf-0005qF-Nc; Tue, 08 Dec 2026 12:04:01 -0500
+Received: from pps.filterd (m0127840.ppops.net [127.0.0.1])
+ by mx0a-002c1b01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B8EkqjA1662198; Tue, 8 Dec 2026 09:03:37 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com; h=
- content-transfer-encoding:content-type:date:from:message-id
- :mime-version:subject:to; s=proofpoint20171006; bh=jhNENgpB08ysQ
- YjC5bq728d358yY9+hNzrNOR3vIjns=; b=EO6MfSs5GGfI+EgQ14B3n1+zwDgV5
- mEU8Q/WTaVPS44aMIYUNagKm/ycYyhJ939tATaBpHAujBQGuO1xfTmKzAVuMCmpd
- 4CZDSYoLrP6DhN0ESZgxXWWb8pe/wXsMQkuNuU33EKE0cmALL+0hHjf1ujNLoaL3
- Hodj1j2B7dUSzTa3DyHbFIr+08D6W/5ugrhrVktybCi9rZGw46KWWZxI2s25FBEt
- 168UIYKjVuQJ9PtZ7xToO9gO1wmesc6/0o88Cm0b0h18B0p74WfVNJJUvcyqxqyD
- CKx4T08DAEofIxfurEVjFTPJudYRSCdu7zDAid3MP8bgmIrA2Tx8BylGw==
-Received: from cy3pr05cu001.outbound.protection.outlook.com
- (mail-westcentralusazon11023141.outbound.protection.outlook.com
- [40.93.201.141])
- by mx0b-002c1b01.pphosted.com (PPS) with ESMTPS id 4jegjq8tfp-1
+ content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=
+ proofpoint20171006; bh=Ubi+k7Vgj11hgqvvUclu9rAb1WguyQcZRrEdAeqTN
+ Iw=; b=Y7HZw4Y2VoL+D1n5OuJteTPwTVnmr7kTqXCIOHbDgHX9q/QjzaBVfTkl4
+ Bvlwg59Fb+UKwDU3bapUr7G9IUUCfd6FWITXMkilcuI/w9FMzmL9Ps73r+oaVqow
+ GBPRD/P4j1sbCr9nXHJ/uZeFkwNUI50dbSxOTdNgWXH9YNnZ89LNyv+7QtKBZ8uj
+ YIbGJ4OULCN/taR8KH8qZw+hm0sFZ8MJUqK9xOaOUUUXuKmjEN72WWRjCSk4Jz73
+ yrBn9CxmWhh7ut3dxCjzTaKmP2/VChtdSA+dBg9kLiJT0wIegTUygsyd3W9YItib
+ H5PFNL967r+KCcSdNBLKFTq8sxdgQ==
+Received: from ch4pr04cu002.outbound.protection.outlook.com
+ (mail-northcentralusazon11023124.outbound.protection.outlook.com
+ [40.107.201.124])
+ by mx0a-002c1b01.pphosted.com (PPS) with ESMTPS id 4je0v0k8b7-1
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Tue, 08 Dec 2026 09:03:26 -0800 (PST)
+ Tue, 08 Dec 2026 09:03:36 -0800 (PST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GnoeN2fbcc75WUHGQ9Na7cWFc56MB+KtkIThE7zNVwpeoQ/TGA87/IKGg21XSJ/AZlUblzL4Bf+k3U2cQcwm8LupnR68xOxyqoxpuu+Dm22rN0eywAjpsBYOPlAhVV/0i7PJrQcEEzh00O4GBYm1eXxtFaq8Wsf8ip+kUTqt/E5TyJ8jBE+W4yhp6Cu56DQP2Azbv91C3eWyaJJWNdBzZPc6xMcPGmLDFEu7n+nEdwrUC47chZRTaNffN0eSfpvsWLdl4fAX6tJhOnsQ6vlZPbtPW5rYGTKhzKATo6wrBoUVGc+IpuvCyNtOQ9zQJPU8X3wEqKSRPZ27GkWhH/fXuw==
+ b=ZC8wx0TbM1P/jNymldTrhXONVMj0mxqAYwdibGB2qjTmVxpS+m48Tnjcpen5obAhi6hFWY6yx2J/LkRnAD75Rrdm/BDx4lrHqxfCgvuXCgLUbNAckLJVwBdkrUKIqFC6DL25u0ik8RI3w9LCeP+GF0BeRddreKhfafRWfALXdFiAFU078VmVvXwdTFq7PGntwffX9Bj0x0xo6CBEhYqqSXLFtDs6W7MM/fIS1Zu4ylF9LC/rRxa3EdE637H0pye9YNcwNVT1dQIORlrw29gQU8XVzc4Q6fYYUNl2Qn9R6jDk/yRn8WUIJjDXBLMaf/CGn06aVOG02QDYxafrkqHIVA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jhNENgpB08ysQYjC5bq728d358yY9+hNzrNOR3vIjns=;
- b=fhJk9JAuCUwb59IljpcU3iyeas8V8vBehYFugdg1H0K2FmnDoqctq2JXFQhQOV7thJ/4t1kDojADmSWIrjGfiftepC+TUxeaCxlksPqnmXkr8tYe19GDDyvRd1gOZ5TOZfp1llIg2Hlis3ZG0/hc5lI0Gg6l0r0fRtLRuDiPdgQjn5cyFuzdyYLGEw8x/XXev7P4BMxheQTCuUtSWHdbcH2DkayF+uK3A6ZClOilrybhk728hTG0cotlfQqaWobKv0K4PNCgW8e5hZYRoOZ2uAeabKZEdkNAjokUUqmO/mjT6tClfrIEhfRLPX1r9ADS6y7M39wXZYRS2IzaLAnr/A==
+ bh=Ubi+k7Vgj11hgqvvUclu9rAb1WguyQcZRrEdAeqTNIw=;
+ b=Tk5gGtPEqFWQGGfBftn6UM9VPzrWtvD4orB8LdjVVfE2c9H8e7M4CU04MqDXhSTkZYXaV5R4CIHPIuPIVcV76qPvMue7PLvCbYjolppKgCVEHTZaF8VnHIpOtYnWL+PB7A7Wto9cF+g3/FeHCOK9uh4JTCguPfTM5J599jP3gaJNcxKRHkczy6Bs4EewSDHleWCEP5767dBhhl9jU/AsJFjh9ue5WWS3h8Uup717RCNQqTde3zouPjcNQV7yuOp/0tuQfTN1gF/6VJduFwWANO/qvp4Kl+ewbkPZKjAI/cGHhoqswMLaWx0dheumy/ykqKhXkc9sIuDyxToZgDYxBw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nutanix.com; dmarc=pass action=none header.from=nutanix.com;
  dkim=pass header.d=nutanix.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jhNENgpB08ysQYjC5bq728d358yY9+hNzrNOR3vIjns=;
- b=vHpfAXtEBDkzHcJ5+TeSRIqRSWCbw0/pNthzYNrp3qCVp6yvj/y3QIj15UracHGAkHjR8GPhE0Iyi6k5CvtraIz/5WGYz98fWevRbNJb2H6glsrRO8O1n4NCfuY11TyaGtglEM2HBK2dFQQNXkU9zKAChd6722n+NAwu/JsJaPIsI1lS5/oBF8WVQhX265okX8TvKwFC8Avlu3n59mN0Kh5q/L6lXlVwN2gJIMD39ZLzANQ3lICCRU2s1smh49QX4MbxvWzoRKu4PQm/0ArytFZ7T32/T7Cf/Z59K88MjuZyljE0WF97PzbxcHycXJxwvwaChAlaZyl+NjV3WUbTVg==
+ bh=Ubi+k7Vgj11hgqvvUclu9rAb1WguyQcZRrEdAeqTNIw=;
+ b=qvzyj10h+fxXbtlkBgag6UCVCJssUCfEAtCteXvPp5sGH3ln31ACvgo7tKZDUJxwSAiRuuzs1bO+FtWl3XSRkQ3Gh3KFfcDLt0TO7xkHkYgAgP4R6oDzEO30KTqLEaP2OeTgBCM8dtm14t3ZJHBTCDJLMCoZJGxXao/BxrhjCoUM36U7Vd9y9rU+M1FzMKCbQM7Ix3iiTgCWClVjx6hn0BIoGMjWxezEENuf3aLUM2Qtm2K2DB0G83JZOhDxjmW+ISSEbrgtCCudrd/yH1E1PTwhCUJp+FpQ+HH6r3FgwAqC4QHImlAzvj6nlDN8Urw9ipAs9YB35yF6yNT+UQPAKw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nutanix.com;
 Received: from PH0PR02MB7159.namprd02.prod.outlook.com (2603:10b6:510:16::8)
  by SJ0PR02MB7629.namprd02.prod.outlook.com (2603:10b6:a03:32c::9) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 17:03:25 +0000
+ 2026 17:03:32 +0000
 Received: from PH0PR02MB7159.namprd02.prod.outlook.com
  ([fe80::8e97:bc32:822c:b250]) by PH0PR02MB7159.namprd02.prod.outlook.com
  ([fe80::8e97:bc32:822c:b250%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 17:03:25 +0000
+ 17:03:32 +0000
 From: Mark Cave-Ayland <mark.caveayland@nutanix.com>
 To: armbru@redhat.com, emmanuel.blot@free.fr, clg@kaod.org,
  jamin_lin@aspeedtech.com, kane_chen@aspeedtech.com,
  milesg@linux.ibm.com, npiggin@gmail.com, adityag@linux.ibm.com,
  harshpb@linux.ibm.com, qemu-devel@nongnu.org, qemu-arm@nongnu.org,
  qemu-ppc@nongnu.org
-Subject: [PATCH 00/27] pca95xx: merge PCA9554/PCA9536 devices
-Date: Tue,  8 Dec 2026 16:59:57 +0000
-Message-ID: <20261208170322.2021845-1-mark.caveayland@nutanix.com>
+Subject: [PATCH 02/27] hw/gpio/pca9552.c: rename PCA955xState to PCA95xxState
+Date: Tue,  8 Dec 2026 16:59:59 +0000
+Message-ID: <20261208170322.2021845-3-mark.caveayland@nutanix.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261208170322.2021845-1-mark.caveayland@nutanix.com>
+References: <20261208170322.2021845-1-mark.caveayland@nutanix.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: SJ0PR13CA0080.namprd13.prod.outlook.com
- (2603:10b6:a03:2c4::25) To PH0PR02MB7159.namprd02.prod.outlook.com
+X-ClientProxiedBy: BY3PR03CA0030.namprd03.prod.outlook.com
+ (2603:10b6:a03:39a::35) To PH0PR02MB7159.namprd02.prod.outlook.com
  (2603:10b6:510:16::8)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: PH0PR02MB7159:EE_|SJ0PR02MB7629:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6536edcb-1058-4d4b-4fb6-08df554d2c0b
+X-MS-Office365-Filtering-Correlation-Id: e8c9446b-3ba0-45c0-a337-08df554d3070
 x-proofpoint-crosstenant: true
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|366016|376014|23010399003|7416014|18002099003|921020|261102123227099003|10067099003|56012099006|261022075727099003|261026140227099003|261022105027099003|261028144727099003|261021123027099003|261009223027099003|261021121427099003|6133799003|3023799007|41080700001;
-X-Microsoft-Antispam-Message-Info: 7x/9G05KPitVRbyWHTqsZej96ZcFPU3hcU3PtUX7nl7jBthC+uV/Kq1AQb2TH3wEZomthYiU8rAeVd/D48l4/Kaz8y/UOZZRwh7ESnzrUPFX3zAb9OFlQ8R/vBY4uc3jLoutEf/+hB/NZl9jNtMhjdfD6yC7YoLH8rTFQ0L7abEWdFWfDUIzB88foPII/ZMkLZf8JQF98Px0btfrIcdEJPvNoGalHRftDvnH9Qm3yLbwFdBi6YNYq+WN7ziU4Xl84yI+T8f8e6qGaZSD5VXWED3xh1ws8DGS9hdaTQRnFSYO0AcCvMf0oxLRCsg8ljpi0Oo4ReHULplpzmKU7rZQtIIEnwkPyxy+Z4qfNwKrScR/c6UbbEaIw2Fi9N4Azvg1hrsBil86VWoTkdFRArHnN+Orc4gO6cLnYp5okUOCZXCd+/qhUjefRf1K1LwSZMT5X2ojlmxI/qMmt9di6C0ulPoXEMPy4budgrb+EUQpwQV6KH7MaBKDHqvERz/D+KMgNTgWTxfIErJyfE7ZoZqYJzYHGMxWrhwLoXIp94o/uhyc54KyiZ3b7P+quDkXzB/EMoP1Bui/jjD6myRFFiExk/iZ1mwD/BfuqHbYOf57Eu6p72pkNDYSo2q83hJhxfd/qQXcqSDrIghZ55XA3YLxS8kkoVBs+O7UVppnS6QcP8whvtNMZe8B2rfUe6eqaLAX
+ ARA:13230040|1800799024|366016|376014|23010399003|7416014|18002099003|22082099003|921020|261102123227099003|10067099003|56012099006|261022075727099003|261026140227099003|261022105027099003|261026121527099003|261028144727099003|261021123027099003|261009223027099003|261021121427099003|3023799007|41080700001;
+X-Microsoft-Antispam-Message-Info: 8vJH+1chKW/z9gcc2fdnbtJ8HBdu9kyar1KKvptH/MVVkGUkk13RT7xQjO5XsHjYEkgxmWteOAJgATpQdmIB6RMv1W4FRmpSBelfye78j4j97zO0I3bSzxeU9nC32fDaB9DXAMpncLyJTVT7aOef1wesPof+UJZ+hzsBl1PlFF1FN6gDPBztxW2dhHv9MDPeZQ+Ui59UmMMl9a5juMZre4ILPzwG8KpQdNlqqB0AQiQ35JXrGwtQw8Ka2VBVLDdOZ7GNlZnQpQh5sp5f4xYestmLpX67iY0478PkDGAWwP8Ip1J/WzSCZcQHG3bxC+m1+SjGOnMsOLkjt3ASTXZQuseDUn/rmH+11oD+QVeXHxaVQAKCez7CVIM45a7Ky2UvaOZRqjW7sfBU5tj8Q+4N+DC05dXvGnog+R0J+XiZ1+tBM1r4GADrQzm0G3onuWG67wWU//tuhJ/NBPIFLIBjjM4c5GwoIjSgfsx5RdJlCokTQA9sTm0U5Akf9n1eX03SZ8l70zTe5u/WNdI3OmE1v4VsZhmKjCO2WhbhkBKiRIegHAvX0Xjy/sEoZvENmOFp6Iqp9LZ8EgSn57Zwb3CG5XvlyFrH6xa1ZTP6VK4JUTsI0skv7XMNvbGYLdUmKdwNocEvTpsBnywgyDr0/Id1QlGhLUZHzYlAC6mO+vcyYzmAZDL/ARnvo5bJKBjLXa1O8zrlOkU2jEE4+ba45iwU2bUr0RAI9ocIwAFDoiJt0zk7yV+0RqaJAEEBwXkYSlGW
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH0PR02MB7159.namprd02.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(7416014)(18002099003)(921020)(261102123227099003)(10067099003)(56012099006)(261022075727099003)(261026140227099003)(261022105027099003)(261028144727099003)(261021123027099003)(261009223027099003)(261021121427099003)(6133799003)(3023799007)(41080700001);
+ SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(7416014)(18002099003)(22082099003)(921020)(261102123227099003)(10067099003)(56012099006)(261022075727099003)(261026140227099003)(261022105027099003)(261026121527099003)(261028144727099003)(261021123027099003)(261009223027099003)(261021121427099003)(3023799007)(41080700001);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?F393AnH4MXHl/2lVBvml7LDJUfQ21ediNFOi6rCaY9hRnmZxnIL8VMBFvqNk?=
- =?us-ascii?Q?OEIwAu57QW9YSTgO+3JV3zIuwXfsIVW0VHI8OOD1yJaeYm41fHXWIphQ6heP?=
- =?us-ascii?Q?8zLMDeku4o4vPqCc3m8ICK9PWNK6F/EhScny/bFIzlFarwWjakEKL3gawQSu?=
- =?us-ascii?Q?t0jvgMjDEWRY7Jdu8lvk/+g2EqRTxulzTCQAvgvE7e6lk2OcD1fKZ+x2cEH4?=
- =?us-ascii?Q?Pl1mTZyWiT/WuUveQOvF3a8Y7hmu/uyKtxLdKr7wEed0Q1ZapaaccySKwsMz?=
- =?us-ascii?Q?YW4lPBBZrjmA3ppDhZ4ecBBHzzrJFZIt0wt0UiftNgz2rBwyyZ1bwYUTPG+R?=
- =?us-ascii?Q?YOmCYg3CpljVXRGiT69GUnY62ZdYJJU7PWcLpxCt2/BfC6ZVj6fx3v8KynFX?=
- =?us-ascii?Q?bko6MZ67/Ei/EgMl5ZT6AC83Eib8rKn7nHT6hRIfS/usGO8Z3lhWVLZg3jU0?=
- =?us-ascii?Q?Dx1XNTW9sK15mVE6SLJN2w6QYp1vr4RwNTdGnS2zjEmqzw/ZK67IEpkPtBWy?=
- =?us-ascii?Q?MXWCMhbTB+Xjw3lY8AxhAN5OIWwP6JeISVlB/og/a7ayKYeLPCEcW2QS+tf2?=
- =?us-ascii?Q?Q09awS4Qh93iIm8dTarymmbklQemItJo3+jDzEKykwp0E8ucgq0XTKbxmHzD?=
- =?us-ascii?Q?lsvLH0b+iZVMMoq91eHmNWx3unFZDlOj61YNvchqD5PIOOTLP57V08Hbaukc?=
- =?us-ascii?Q?DfG5P+Y3eebF5BWAloCvuHABwjt3b0rctXHHP77y05wdCkpSQkwR2ZpMr5l/?=
- =?us-ascii?Q?EuwF1pfiizQC0wQK0NBqOGXvmYRUuodfmgNx1LiBtDUWrQZO1Ce24Xx7+U0u?=
- =?us-ascii?Q?Y3ioO07aKh25gqpNt3cRaI4VS/xPnKYZEELw8wAWDW61kEUHGm5eczKSRo2H?=
- =?us-ascii?Q?fPmQwhF4UStrgWWOYYeFdKT28ZpJMhcOAFRNKz8uOroUWogK0Qi45itZrHC+?=
- =?us-ascii?Q?/I6TodToo6I3lSBqf5QMA9DZY8PUHpNyLimckoJrhXoycSehRI0YA4W6jwWn?=
- =?us-ascii?Q?F9TfOI7EL44xFAk9tgIz7np4BEFaOtCk2fI+oEnVhxbBzEpRM9tVJlm0jS4e?=
- =?us-ascii?Q?+Q+RINNoFm6lAkOJeEh7n9Q+A1Wm1oyujQhqEz6j0ePTgIoDmqsQNLWcAo+B?=
- =?us-ascii?Q?aR95Dpoc7RFA0STs+A67K66zLc+UPDTASyokH90ipP6WG8DxAQL5l9E8FdQ+?=
- =?us-ascii?Q?AcToYKVH7rQIRTyRH4BvLN4CfRYCBKMYYcm+SsgrHrnxyheyqzKhO1rOA2lq?=
- =?us-ascii?Q?q+sAQTzbI8UhSoEyF3b7JsBd+yodHUTP61JS32dCID+cNruByVR1wZORkc1w?=
- =?us-ascii?Q?llCR0Mnqz9WHP23uACMh8D09ICOmG1y1wzekDtpY2w6ME1GXenIkUH7mCxaw?=
- =?us-ascii?Q?4IY+2edmJC29SBLzC+MGTiYU1LsImOyykxihfSLXZfUDwjCL7Llqy2mfG/FS?=
- =?us-ascii?Q?DYewdGJ6oi9BMDhC4aHH8ePJccfZka61bJeUSGj6ywI6lGyVfIp2H54ckywB?=
- =?us-ascii?Q?G+EqodZy5+Z/awYWHeCqXwjAx0D2nsDfsMchLG8qETZ8v0dDf5awJPjMVR1h?=
- =?us-ascii?Q?I3EeSlO8JUAwfSNwHsa9XuFoVag8cofIsevOiChMlKCCEbCd5wAYxizvbRPd?=
- =?us-ascii?Q?Ht7GNeiNaOS4lhEGvwq/GAI5PURGLzF9RmI915ivnqLc5vPA3cfoYT2c+RJ4?=
- =?us-ascii?Q?/638CjdnuAP+vg3Rl46TfbAD4Y1tbNFaDOD4zPRKRaUeUBUBJnBZRG36/uqU?=
- =?us-ascii?Q?ozz/+VBJgRm3Qbx5aeqe4CkWLeXoz8M=3D?=
-X-Exchange-RoutingPolicyChecked: NxU5ampmrWlJlYH9clpy25W7NUfLTrDs9/hf0vZgOaYUlyYUEHtQpeXH5+HTPnLVeBdh7Dq596KT7JRQOq6+WYdFULrKISsy1otVfTR1perwsEUDkjs2OGG+unUN8bklrPgtmOf64CueudVfecUJ5FIy6om7f01ptP8J+VIH5r+ME15Dguw5GesVg6ZlG2fsc24aeN3K8N8pyCBaGWFaChqX0hi5lf90j35N1530rUDOxxRu+vGHs03kwxHixNYh6Bme83DvcOj9uwoTeR2t8PvUmdufO2F/T9XNykAQKEdm4KXYLY69ySlBlCtsnVbbxG16ptbmAUmyGWbm3wjIQg==
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?tsnmtAfr+PoplZj0xVHmsZpzxHyAvWrIajHFNbmhm3VshUVTxvQ8Jbo94kM/?=
+ =?us-ascii?Q?w8nsCLSSraaqa4+u1W3YKbU7s0ujjrimvCOg+pOEQCAtMU5N1W3W+io6GAJ3?=
+ =?us-ascii?Q?JeR2lt4i/6pi9NdBxJs+d2ApKAJGjLWcBKgcRXnruvekne3cg6CnOVFTMIuA?=
+ =?us-ascii?Q?qbu8xp2/71odQgTt4qLAETBM4bDq3hBfPxJPM5k8Gx6Cn/onbaF83YAD/6jI?=
+ =?us-ascii?Q?vVQmrwMn+8703axZaNaoUvhYd1DrEL5lkdBK1EoDXC3k7NpOx6YKIYnNpxDf?=
+ =?us-ascii?Q?wfz0hRu9UF9sO5YE4OTT/B8xAo60tx4AwXNiAHN6VrrR1MZqKwmqajjCNTIc?=
+ =?us-ascii?Q?GMlfd1xmVpYxVV6JGVcoOLcXh5ve66bgRPSVAXP5h4LSStLgIzOhrpSSFmIM?=
+ =?us-ascii?Q?gd5jkXXq9G/jhR0ftEny3y8KO49vPsNcraMi1pwgTdy0e/zdfCpePON6b9L0?=
+ =?us-ascii?Q?0W0IR/nPDKJuRondUfTtaqBYDV1h0MG2s46lWmlskzWnlztJQqRpl9VvZHZP?=
+ =?us-ascii?Q?zz30Foh3GZiDU8+lcq/BiL5GitWuf6eimCjl97x1uUTMdUORSJrF6pL2yQxw?=
+ =?us-ascii?Q?6fNUJaJaF+oxBOUb12JSzMK+33snfrnroOYVurq70ZXPylgxKg0R9tobMzCS?=
+ =?us-ascii?Q?Go3o9DpZM6RQNhEEFZjXfSwnrSGmG+HZi44Du3H6XYsfdE6vfai5M/95M43O?=
+ =?us-ascii?Q?p9LwbotwN09JWm9QOoiXEokB0GqXf/ZG9vz7lNIEtvP1plWsXhsfmGpZjv3T?=
+ =?us-ascii?Q?QBJi5/B1Jf+6t6EVD/h2tKiciiYkSEVqlLtj8Bt5PGWqD/smUcsJ32Zq3tEe?=
+ =?us-ascii?Q?wH8+fbIwnJN6HhBqtwfGo3OpRxAY/jx1PwiuEJNRxpn53/WNmf/xvty82lep?=
+ =?us-ascii?Q?cRlUpTiQgBgJ04fmudT7zwS1Qx4Z4LHRC6OwVct+4kCa1vQvWpQfHhDGa+wd?=
+ =?us-ascii?Q?+QavIGVretmdFRNG30eqW+Yj5E81kDWyG/2acfN/yDJIsuWa6vc/zLcHUSIb?=
+ =?us-ascii?Q?zcJ+zm3brZAb3abkrjNCuJ/myh0Dc3hfgW87e3JEl69o7g6FHMr60F02cz8v?=
+ =?us-ascii?Q?OgK1wYJEvHVfE5rnD25dHcnBT5xsXSU+sVTgNZEj8jWkNylgWTJaJyPEdEUB?=
+ =?us-ascii?Q?gPjqbHUDBmUD+fz5mD0SJH2+EdazWGqmryZXyocYxsHd8aXMsx0kNShIlDV1?=
+ =?us-ascii?Q?GjoTsL1zZrBtihLT5lfuOZCIiY6w5KIjc7nl2KA8/PVsqP16ghBr2pp5UOQ3?=
+ =?us-ascii?Q?0lzxWmhlTvSuxVrTlbnZhpB+TvLd7rmpvBJm30m62gDNfhGx7gLEeI6MKipy?=
+ =?us-ascii?Q?FAy5kW/RJm0xtCG/rfoRKPC///lsMHeMdxNiAkCan3qjDdrwrQk7VAcMomzT?=
+ =?us-ascii?Q?Fr17TxynsGnO1mJ3EHD9F1f8SWdpHtUCaLMuY6/UZaSD0Tfum9ZAUwmCCTdr?=
+ =?us-ascii?Q?BkTMGP/gVwppMN5qR/nhxBBtL5z5ap0MsQEuqd57yW65nIdNwoKEXpjNw+w8?=
+ =?us-ascii?Q?Iw9Q+fJxerM9T1Jbs8kZRBVKetftGpt+DMrpjHHDy5EORX2yazTVHrJiKtS1?=
+ =?us-ascii?Q?xlk9BD0fOWjBmBrvEIOPL0+39Vc/gnG4mWyThcuL3Iqkg4LT/eNwH/vGzXjy?=
+ =?us-ascii?Q?nD9a9JCxbXBb12wWoWh8y5cfUFS52UG0Bi1N9ZIU/nDx77EYjLjmUBLzU+eQ?=
+ =?us-ascii?Q?uQ76S2e4PS/c1xo3PxOI+Oyu9EUs1SfRrL5piQjcQjN/1KrHJA/zWnT1ou8v?=
+ =?us-ascii?Q?xtIJwtiJc2mhqB1OHtpRRqs9W6Nm3Yc=3D?=
+X-Exchange-RoutingPolicyChecked: JVRE+gy9yixawfLZsfSMSPMg0noFqGnT7Be1yTMa0N8CaHX+J9r1p7a0A+CkVrjAwaxjN3KF9sodMa2jmY9FOo0ou+g73ajMvXtraj9atVJdN/IyJ8EOrIvdalKaJnYqauRhAa9I/3N4UwQt805fmngwohvq0SpenoiIiCzm7Q1NqvN0qVXHiA/O3OymBRsNVo/VjzAXE9eV7qkjpAlOWTDDCuF6iXeuhh35PCg7jWuZWBuV+fqrucK0U2gSngyFSQx0ULvVk1idrZmJlSPDSHwUibu3DCTCEtSlE6S0heOQ+utEEVas0XgbcGMhzJ+VuqFfgULMoH7ebsKvmh3zMg==
 X-OriginatorOrg: nutanix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6536edcb-1058-4d4b-4fb6-08df554d2c0b
+X-MS-Exchange-CrossTenant-Network-Message-Id: e8c9446b-3ba0-45c0-a337-08df554d3070
 X-MS-Exchange-CrossTenant-AuthSource: PH0PR02MB7159.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 17:03:25.3001 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 17:03:32.7585 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: bb047546-786f-4de1-bd75-24e5b6f79043
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jWlDtdc7NCVFvpVtnh6zVbwSR4dBLyClBHm2zoKGCVHO1Q53bSC1PzYez5yH4SEqOHush0qJAcWAstoy+A0cW5tYiojKs79kXgR2hnPoEhs=
+X-MS-Exchange-CrossTenant-UserPrincipalName: 0NLyiq4zJxctMWFPV2PLyAw4P4X9Czetoy/kSAKIV73wCGiMc9lHceS0ZYTPiGzAH+ZaCqhGJY8JzQUFyQr5GqjjK3RS/InkF8JAx2utyC4=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR02MB7629
-X-Proofpoint-GUID: APvTdWi4_ayOOPFmXVUxQlVngxCah7OZ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA2MCBTYWx0ZWRfX0W7F8USjo2rW
- xK7XIemkLbQRsFEcSwsXfiueKiqT4SOg7VcOZQSUg1tRg7Rb8xb4hzWGpl3PjGITFWqiy81TQOV
- tlz/4tGZEUURbcKmEW0GBxKYVfNpyxw=
-X-Proofpoint-ORIG-GUID: APvTdWi4_ayOOPFmXVUxQlVngxCah7OZ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA2MCBTYWx0ZWRfXyQT6PzIAyZ4u
- yD4HZGe/4Ofj5SVRcymvhWjpzUxXhK1UPRctDMDAdMAoCuXuOLLQF+QilgBunE+e1Tx1GL7AM/N
- 8MbsIEiFp96smcxSuszyBDGJmC2f2jz5F7Aguq7Y/gsADB9fgfCw1B+zuPv5GD8FZbXyDWVQDLx
- NMr87pfFvH6t5nnkfEpn7CPSq7gme0ng1NkE0FP8Q/foLx9AkzYVWj0DNapC/KUntjrBwt6nC68
- YYNUFcxHgQCuEei9sJBjN/nq/niLodsgrQ02YiuUyr1Y6RulvT8d1EsWnGZWbOkOGj5DYB6nd15
- 2VIVt/te5pPNHjHtrwP3eKRnfuDGmaN5bChfy3DB5Eb7KyZg9TpA8V6HlHy+kE+tH6Fd0i/Qt1g
- KltazivTbzQbFufzQpy204eumhDaDbVXgyveNDcg0oPqQCRWy61BTWigwfwJZmh2FtJpjjJztNt
- WvSYFkN3HBzYLrinRhQ==
-X-Authority-Analysis: v=2.4 cv=Aq17T+9P c=1 sm=1 tr=0 ts=6b18385e cx=c_pps
- a=CCbTjXOBCEiPRml7Y9u42A==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA2MCBTYWx0ZWRfX4D3ePfoY38Ql
+ FSFMRWA1WV/G43cqEnCwHJDs/KtJNfwZTAGcNq1q6+VLwUWWwo9LqqtCD71+9dO1eGSJONYwfGE
+ t1MdfH/wckGq5dVTSzwFcv/B2wAAYag=
+X-Proofpoint-ORIG-GUID: ojGF49HE-lrybA0l3KzVylgJrGxQmkCH
+X-Authority-Analysis: v=2.4 cv=BJ8mP1QG c=1 sm=1 tr=0 ts=6b183868 cx=c_pps
+ a=6mrLUOsRrbGUgCFc9Veheg==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
  a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
  a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=0kUYKlekyDsA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=VofLwUrZ8Iiv6rRUPXIb:22 a=VUi8bpU7OL1Oj2-RSIOF:22
- a=GaQpPoNlAAAA:8 a=20KFwNOVAAAA:8 a=64Cc0HZtAAAA:8 a=izQ2hpJgODkd7_bajW0A:9
- a=xF5q_uoM5gZT5J3czcBi:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=VofLwUrZ8Iiv6rRUPXIb:22 a=_-M8LpHI31CeLmyZm6wg:22
+ a=64Cc0HZtAAAA:8 a=8DOkKrFk-xX3yQNyDGgA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA2MCBTYWx0ZWRfX7vsAezNpTaY0
+ lpFkiZulbhwviPOOqBJIJrPevbgtLhLvauenBF1u0dZYr+XPuCGgT0Ga9oXdDgkTVftAZ/+sgnV
+ FX1BUEEg1j/MsW+sOa+LjZAlEgEQyXxIASkADVNZxsLiXJAp1rYecpg2E9I4f+Q/wxmVP4P4fyX
+ 1x4zjIKrur2Sk+dwQir/UTucISZi8E6mv9KXnmq47J2oXDmNtBBHl8npsDgcDtktXHLAKByds7q
+ M1eIEkF2q3y9NBfBwAwTGZCGvlgSw2ng3VPC8nUg10+JjidMEGHSH5tB0L8tmmAI9161M6XKcm5
+ 2MDg2gVCpmR0MVCICi2rftgILtThmtOfmGHMEpOeo1LlqvSgKSQw8oID54nkF5VKsuKDWwwRUgM
+ HFMCnc0IJV7/tQFOaOvwShX0mhsfH16s/Dr1PrDmE5y73AUivBcW42mrjIBlDP6KRCXPgfUWqsC
+ Qx20FPT17SaBzUk9Atw==
+X-Proofpoint-GUID: ojGF49HE-lrybA0l3KzVylgJrGxQmkCH
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-08_01,2026-12-08_02,2025-10-01_01
 X-Proofpoint-Spam-Reason: safe
-Received-SPF: pass client-ip=148.163.155.12;
- envelope-from=mark.caveayland@nutanix.com; helo=mx0b-002c1b01.pphosted.com
+Received-SPF: pass client-ip=148.163.151.68;
+ envelope-from=mark.caveayland@nutanix.com; helo=mx0a-002c1b01.pphosted.com
 X-Spam_score_int: -35
 X-Spam_score: -3.6
 X-Spam_bar: ---
@@ -185,104 +187,247 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-As part of the recent QAPI schema work, Markus proposed a series at
-https://patchew.org/QEMU/20261106110440.3552588-1-armbru@redhat.com/
-which requires the introduction of a separate base class for the
-PCA9554/PCA9536 devices.
-
-Taking a closer look, it seems that in fact these devices can use the same
-common PCA955xClass and PCA955xState in hw/gpio/pca9552.c since these
-devices are all members of the same family.
-
-This series updates the implementation in hw/gpio/pca9552.c to allow support
-for PCA9554/PCA9536 devices with lower pin counts, and then trivially merges
-these devices into hw/gpio/pca95xx.c. Finally the state, class and filenames
-are updated to use a pca95xx prefix indicating wider device support within
-the file.
-
-The series passes "make check" along with a Gitlab CI run which was helped
-by previous authors adding a comprehensive set of qtests to cover the various
-bits of PCA95XX device functionality.
+This is a better representation of the chips supported.
 
 Signed-off-by: Mark Cave-Ayland <mark.caveayland@nutanix.com>
+---
+ hw/gpio/pca9552.c | 60 +++++++++++++++++++++++------------------------
+ 1 file changed, 30 insertions(+), 30 deletions(-)
 
-
-Mark Cave-Ayland (27):
-  hw/gpio/pca9552.c: rename PCA955xClass to PCA95xxClass
-  hw/gpio/pca9552.c: rename PCA955xState to PCA95xxState
-  hw/gpio/pca9552.c: rename QOM type from PCA955X to PCA95XX
-  hw/gpio/pca9552.c: move LED chip autoincrement warning to
-    pca955x_autoinc()
-  hw/gpio/pca9552.c: add autoinc function pointer to PCA95xxClass
-  hw/gpio/pca9552.c: rename pca955x_pin_get_config() to
-    pca95xx_led_pin_get_config()
-  hw/gpio/pca9552.c: add read_reg function pointer to PCA95xxClass
-  hw/gpio/pca9552.c: add write_reg function pointer to PCA95xxClass
-  hw/gpio/pca9552.c: add update_pin_input function pointer to
-    PCA95xxClass
-  hw/gpio/pca9552.c: remove dependence of pca955x_cmd_reg() on
-    has_led_support
-  hw/gpio/pca9552.c: split pca954x_initfn() into gpio and led
-    implementations
-  hw/gpio/pca9552.c: remove has_led_support from PCA95xxClass
-  hw/gpio/pca9552.c: rename pca955x_class_init() to pca95xx_class_init()
-  hw/gpio/pca9552.c: change pca955x_ prefix functions to use pca95xx_
-    prefix
-  hw/gpio/pca9552.c: move led class initialisers into
-    pca95xx_led_class_init()
-  hw/gpio/pca9552.c: move gpio class initialisers into
-    pca95xx_gpio_class_init()
-  hw/gpio/pca9552.c: use oc for ObjectClass parameter to
-    pca95xx_class_init()
-  hw/gpio/pca9552.c: prepare pca95xx_pins_get_status() to accept lower
-    pin counts
-  hw/gpio/pca9552.c: prepare pca95xx_{gpio,led}_update_pin_input() to
-    accept lower pin counts
-  hw/gpio/pca9552.c: prepare pca95xx_gpio_{read,write}_reg() to accept
-    lower pin counts
-  hw/gpio/pca9552.c: prepare pca95xx_{get,set}_pin() to accept lower pin
-    counts
-  hw/gpio/pca9552.c: rename PCA9552_LED_ prefix constants to
-    PCA95XX_LED_
-  hw/gpio/pca9552.c: rename PCA9552_PIN_ prefix constants to
-    PCA95XX_PIN_
-  hw/gpio/pca9552.c: merge hw_dir legacy functionality into
-    pca95xx_set_pin()
-  hw/gpio/pca9552.c: merge PCA9554 and PCA9536 GPIO devices
-  hw/gpio/pca9554.c: remove old device implementation and header files
-  hw/gpio/pca9552.c: rename to pca95xx.c
-
- MAINTAINERS                                   |   6 +-
- include/hw/gpio/pca9554.h                     |  39 -
- include/hw/gpio/pca9554_regs.h                |  19 -
- include/hw/gpio/{pca9552.h => pca95xx.h}      |   4 +-
- .../gpio/{pca9552_regs.h => pca95xx_regs.h}   |  15 +
- hw/arm/aspeed.c                               |   3 +-
- hw/arm/aspeed_ast2500_witherspoon.c           |   2 +-
- hw/arm/aspeed_ast2600_anacapa.c               |   2 +-
- hw/arm/aspeed_ast2600_bletchley.c             |   2 +-
- hw/arm/aspeed_ast2600_catalina.c              |   3 +-
- hw/arm/aspeed_ast2600_sanmiguel.c             |   3 +-
- hw/gpio/pca9552.c                             | 685 -------------
- hw/gpio/pca9554.c                             | 359 -------
- hw/gpio/pca95xx.c                             | 911 ++++++++++++++++++
- tests/qtest/pca9552-test.c                    |   2 +-
- tests/qtest/pca9554-test.c                    |   2 +-
- tests/qtest/pca9555-test.c                    |   2 +-
- tests/qtest/pnv-host-i2c-test.c               |   3 +-
- hw/arm/Kconfig                                |   3 +-
- hw/gpio/Kconfig                               |   6 +-
- hw/gpio/meson.build                           |   3 +-
- hw/ppc/Kconfig                                |   3 +-
- 22 files changed, 946 insertions(+), 1131 deletions(-)
- delete mode 100644 include/hw/gpio/pca9554.h
- delete mode 100644 include/hw/gpio/pca9554_regs.h
- rename include/hw/gpio/{pca9552.h => pca95xx.h} (80%)
- rename include/hw/gpio/{pca9552_regs.h => pca95xx_regs.h} (79%)
- delete mode 100644 hw/gpio/pca9552.c
- delete mode 100644 hw/gpio/pca9554.c
- create mode 100644 hw/gpio/pca95xx.c
-
+diff --git a/hw/gpio/pca9552.c b/hw/gpio/pca9552.c
+index b91fb6cf74..221091925a 100644
+--- a/hw/gpio/pca9552.c
++++ b/hw/gpio/pca9552.c
+@@ -31,9 +31,9 @@
+ #define PCA955X_NR_REGS 10
+ #define PCA955X_PIN_COUNT_MAX 16
+ 
+-OBJECT_DECLARE_TYPE(PCA955xState, PCA95xxClass, PCA955X)
++OBJECT_DECLARE_TYPE(PCA95xxState, PCA95xxClass, PCA955X)
+ 
+-struct PCA955xState {
++struct PCA95xxState {
+     /*< private >*/
+     I2CSlave parent_obj;
+     /*< public >*/
+@@ -71,7 +71,7 @@ struct PCA95xxClass {
+ static const char *led_state[] = {"on", "off", "pwm0", "pwm1"};
+ static const char *pin_state[] = {"low", "high"};
+ 
+-static uint8_t pca955x_pin_get_config(PCA955xState *s, int pin)
++static uint8_t pca955x_pin_get_config(PCA95xxState *s, int pin)
+ {
+     uint8_t reg   = PCA9552_LS0 + (pin / 4);
+     uint8_t shift = (pin % 4) << 1;
+@@ -80,12 +80,12 @@ static uint8_t pca955x_pin_get_config(PCA955xState *s, int pin)
+ }
+ 
+ /* Return INPUT status (bit #N belongs to GPIO #N) */
+-static uint16_t pca955x_pins_get_status(PCA955xState *s)
++static uint16_t pca955x_pins_get_status(PCA95xxState *s)
+ {
+     return (s->regs[PCA9552_INPUT1] << 8) | s->regs[PCA9552_INPUT0];
+ }
+ 
+-static void pca955x_display_pins_status(PCA955xState *s,
++static void pca955x_display_pins_status(PCA95xxState *s,
+                                         uint16_t previous_pins_status)
+ {
+     PCA95xxClass *k = PCA955X_GET_CLASS(s);
+@@ -127,7 +127,7 @@ static void pca955x_display_pins_status(PCA955xState *s,
+     }
+ }
+ 
+-static void pca955x_update_pin_input(PCA955xState *s)
++static void pca955x_update_pin_input(PCA95xxState *s)
+ {
+     PCA95xxClass *k = PCA955X_GET_CLASS(s);
+     int i;
+@@ -197,7 +197,7 @@ static void pca955x_update_pin_input(PCA955xState *s)
+     }
+ }
+ 
+-static uint8_t pca955x_read(PCA955xState *s, uint8_t reg)
++static uint8_t pca955x_read(PCA95xxState *s, uint8_t reg)
+ {
+     PCA95xxClass *k = PCA955X_GET_CLASS(s);
+ 
+@@ -222,7 +222,7 @@ static uint8_t pca955x_read(PCA955xState *s, uint8_t reg)
+     return s->regs[reg];
+ }
+ 
+-static void pca955x_write(PCA955xState *s, uint8_t reg, uint8_t data)
++static void pca955x_write(PCA95xxState *s, uint8_t reg, uint8_t data)
+ {
+     PCA95xxClass *k = PCA955X_GET_CLASS(s);
+     uint16_t pins_status;
+@@ -272,7 +272,7 @@ static void pca955x_write(PCA955xState *s, uint8_t reg, uint8_t data)
+  * pointer stays within the addressed register pair
+  * (input/output/polarity/config), as specified by their datasheet.
+  */
+-static void pca955x_autoinc(PCA955xState *s)
++static void pca955x_autoinc(PCA95xxState *s)
+ {
+     PCA95xxClass *k = PCA955X_GET_CLASS(s);
+ 
+@@ -294,7 +294,7 @@ static void pca955x_autoinc(PCA955xState *s)
+  * the GPIO variants only decode 3 bits (the command wraps into the 8-register
+  * window).
+  */
+-static inline uint8_t pca955x_cmd_reg(PCA955xState *s)
++static inline uint8_t pca955x_cmd_reg(PCA95xxState *s)
+ {
+     PCA95xxClass *k = PCA955X_GET_CLASS(s);
+ 
+@@ -303,7 +303,7 @@ static inline uint8_t pca955x_cmd_reg(PCA955xState *s)
+ 
+ static uint8_t pca955x_recv(I2CSlave *i2c)
+ {
+-    PCA955xState *s = PCA955X(i2c);
++    PCA95xxState *s = PCA955X(i2c);
+     PCA95xxClass *k = PCA955X_GET_CLASS(s);
+     uint8_t ret;
+ 
+@@ -332,7 +332,7 @@ static uint8_t pca955x_recv(I2CSlave *i2c)
+ 
+ static int pca955x_send(I2CSlave *i2c, uint8_t data)
+ {
+-    PCA955xState *s = PCA955X(i2c);
++    PCA95xxState *s = PCA955X(i2c);
+ 
+     /* First byte sent by is the register address */
+     if (s->len == 0) {
+@@ -349,7 +349,7 @@ static int pca955x_send(I2CSlave *i2c, uint8_t data)
+ 
+ static int pca955x_event(I2CSlave *i2c, enum i2c_event event)
+ {
+-    PCA955xState *s = PCA955X(i2c);
++    PCA95xxState *s = PCA955X(i2c);
+ 
+     s->len = 0;
+     return 0;
+@@ -359,7 +359,7 @@ static void pca955x_get_led(Object *obj, Visitor *v, const char *name,
+                             void *opaque, Error **errp)
+ {
+     PCA95xxClass *k = PCA955X_GET_CLASS(obj);
+-    PCA955xState *s = PCA955X(obj);
++    PCA95xxState *s = PCA955X(obj);
+     int led, rc, reg;
+     uint8_t state;
+ 
+@@ -396,7 +396,7 @@ static void pca955x_set_led(Object *obj, Visitor *v, const char *name,
+                             void *opaque, Error **errp)
+ {
+     PCA95xxClass *k = PCA955X_GET_CLASS(obj);
+-    PCA955xState *s = PCA955X(obj);
++    PCA95xxState *s = PCA955X(obj);
+     int led, rc, reg, val;
+     uint8_t state;
+     g_autofree char *state_str = NULL;
+@@ -430,13 +430,13 @@ static void pca955x_set_led(Object *obj, Visitor *v, const char *name,
+     pca955x_write(s, reg, val);
+ }
+ 
+-static void pca955x_set_ext_state(PCA955xState *s, int pin, int level);
++static void pca955x_set_ext_state(PCA95xxState *s, int pin, int level);
+ 
+ static void pca955x_get_pin(Object *obj, Visitor *v, const char *name,
+                             void *opaque, Error **errp)
+ {
+     PCA95xxClass *k = PCA955X_GET_CLASS(obj);
+-    PCA955xState *s = PCA955X(obj);
++    PCA95xxState *s = PCA955X(obj);
+     int pin, rc;
+     uint8_t input_reg, state;
+ 
+@@ -463,7 +463,7 @@ static void pca955x_set_pin(Object *obj, Visitor *v, const char *name,
+                             void *opaque, Error **errp)
+ {
+     PCA95xxClass *k = PCA955X_GET_CLASS(obj);
+-    PCA955xState *s = PCA955X(obj);
++    PCA95xxState *s = PCA955X(obj);
+     int pin, rc;
+     uint8_t state, config_reg;
+     g_autofree char *state_str = NULL;
+@@ -508,18 +508,18 @@ static const VMStateDescription pca9552_vmstate = {
+     .version_id = 0,
+     .minimum_version_id = 0,
+     .fields = (const VMStateField[]) {
+-        VMSTATE_UINT8(len, PCA955xState),
+-        VMSTATE_UINT8(pointer, PCA955xState),
+-        VMSTATE_UINT8_ARRAY(regs, PCA955xState, PCA955X_NR_REGS),
+-        VMSTATE_UINT8_ARRAY(ext_state, PCA955xState, PCA955X_PIN_COUNT_MAX),
+-        VMSTATE_I2C_SLAVE(parent_obj, PCA955xState),
++        VMSTATE_UINT8(len, PCA95xxState),
++        VMSTATE_UINT8(pointer, PCA95xxState),
++        VMSTATE_UINT8_ARRAY(regs, PCA95xxState, PCA955X_NR_REGS),
++        VMSTATE_UINT8_ARRAY(ext_state, PCA95xxState, PCA955X_PIN_COUNT_MAX),
++        VMSTATE_I2C_SLAVE(parent_obj, PCA95xxState),
+         VMSTATE_END_OF_LIST()
+     }
+ };
+ 
+ static void pca9552_reset_hold(Object *obj, ResetType type)
+ {
+-    PCA955xState *s = PCA955X(obj);
++    PCA95xxState *s = PCA955X(obj);
+ 
+     s->regs[PCA9552_PSC0] = 0xFF;
+     s->regs[PCA9552_PWM0] = 0x80;
+@@ -539,7 +539,7 @@ static void pca9552_reset_hold(Object *obj, ResetType type)
+ 
+ static void pca9535_reset_hold(Object *obj, ResetType type)
+ {
+-    PCA955xState *s = PCA955X(obj);
++    PCA95xxState *s = PCA955X(obj);
+ 
+     s->regs[PCA9535_INPUT0] = 0xFF;   /* All inputs high (pull-ups) */
+     s->regs[PCA9535_INPUT1] = 0xFF;   /* All inputs high (pull-ups) */
+@@ -580,7 +580,7 @@ static void pca955x_initfn(Object *obj)
+     }
+ }
+ 
+-static void pca955x_set_ext_state(PCA955xState *s, int pin, int level)
++static void pca955x_set_ext_state(PCA95xxState *s, int pin, int level)
+ {
+     if (s->ext_state[pin] != level) {
+         uint16_t pins_status = pca955x_pins_get_status(s);
+@@ -593,7 +593,7 @@ static void pca955x_set_ext_state(PCA955xState *s, int pin, int level)
+ static void pca955x_gpio_in_handler(void *opaque, int pin, int level)
+ {
+ 
+-    PCA955xState *s = PCA955X(opaque);
++    PCA95xxState *s = PCA955X(opaque);
+     PCA95xxClass *k = PCA955X_GET_CLASS(s);
+ 
+     assert((pin >= 0) && (pin < k->pin_count));
+@@ -603,7 +603,7 @@ static void pca955x_gpio_in_handler(void *opaque, int pin, int level)
+ static void pca955x_realize(DeviceState *dev, Error **errp)
+ {
+     PCA95xxClass *k = PCA955X_GET_CLASS(dev);
+-    PCA955xState *s = PCA955X(dev);
++    PCA95xxState *s = PCA955X(dev);
+ 
+     if (!s->description) {
+         s->description = g_strdup(object_get_typename(OBJECT(dev)));
+@@ -614,7 +614,7 @@ static void pca955x_realize(DeviceState *dev, Error **errp)
+ }
+ 
+ static const Property pca955x_properties[] = {
+-    DEFINE_PROP_STRING("description", PCA955xState, description),
++    DEFINE_PROP_STRING("description", PCA95xxState, description),
+ };
+ 
+ static void pca955x_class_init(ObjectClass *klass, const void *data)
+@@ -660,7 +660,7 @@ static const TypeInfo pca955x_types[] = {
+         .name          = TYPE_PCA955X,
+         .parent        = TYPE_I2C_SLAVE,
+         .instance_init = pca955x_initfn,
+-        .instance_size = sizeof(PCA955xState),
++        .instance_size = sizeof(PCA95xxState),
+         .class_init    = pca955x_class_init,
+         .class_size    = sizeof(PCA95xxClass),
+         .abstract      = true,
 -- 
 2.43.0
 

@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20335606A33B
-	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 04:05:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAFEB606A31D
+	for <qemu-arm@archiver.kernel.org>; Tue,  8 Dec 2026 04:06:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=njdpahZH
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=pirkg+RV
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xamPA-0003op-KJ; Mon, 07 Dec 2026 23:02:17 -0500
+	id 1xamOO-000377-Hj; Mon, 07 Dec 2026 23:01:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xamLV-000838-1y; Mon, 07 Dec 2026 22:58:29 -0500
-Received: from canpmsgout03.his.huawei.com ([113.46.200.218])
+ id 1xamLQ-000813-TG; Mon, 07 Dec 2026 22:58:25 -0500
+Received: from canpmsgout01.his.huawei.com ([113.46.200.216])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xamLP-0002C9-FQ; Mon, 07 Dec 2026 22:58:28 -0500
+ id 1xamLM-0002AU-0M; Mon, 07 Dec 2026 22:58:24 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=cd8Eyu55sPxOUBBU5fgNtHA4K5OolJJHpc0fusrxyrs=;
- b=njdpahZHmGt4lsoOsdWxCaz247V4r9o3hGZ0lYBP/OFJlRaSx7vBBWVp+YyRcoXuMrkhgcNFV
- KUQHAlVV0f3WBR6ge2depU2bZW5DP4Qegm3ZfA1B17RIuxKPyUmRK1+wW4nuzgBcRNkjhZvEIkF
- fQR6yzl9OM/c9aZn8rcGJgY=
+ bh=tbQ+5V67BN0lA+bdgWnCndToMK0sHpzmK0c0juDRAHY=;
+ b=pirkg+RVUsewR8jq1K5rmgnGDDbLhKnmdWD5AwkmBS84nIBmR8ZGiidpjN8tGA6pEbvM5eIww
+ CqUnXfeN5yaoIsF56Gasu9Sox9iUr5PaHy+LYwwpyBE/IsDyc2Nvct2JLmsgDryO/4EwzKCkL8c
+ +XHsqiTpq7E9sQ3gcpoEYW0=
 Received: from mail.maildlp.com (unknown [172.19.162.223])
- by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jk4sg2t4JzpSx3;
- Tue,  8 Dec 2026 11:56:55 +0800 (CST)
+ by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jk4ss2fnTz1T4HF;
+ Tue,  8 Dec 2026 11:57:05 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 7B11540561;
- Tue,  8 Dec 2026 11:58:20 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id 68FD440561;
+ Tue,  8 Dec 2026 11:58:13 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
- 2026 11:58:19 +0800
+ 2026 11:58:12 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,9 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <michael.roth@amd.com>, <eblake@redhat.com>, <farosas@suse.de>,
  <lvivier@redhat.com>, <qemu-arm@nongnu.org>, <qemu-devel@nongnu.org>,
  <fustini@kernel.org>, <jic23@kernel.org>
-Subject: [PATCH v2 23/29] hw/arm/mpam: Emulate MBWU bandwidth monitoring
-Date: Tue, 8 Dec 2026 11:58:07 +0800
-Message-ID: <20261208035813.3983305-24-ruanjinjie@huawei.com>
+Subject: [PATCH v2 08/29] hw/arm/mpam: Add MPAM MSC base device
+Date: Tue, 8 Dec 2026 11:57:52 +0800
+Message-ID: <20261208035813.3983305-9-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261208035813.3983305-1-ruanjinjie@huawei.com>
 References: <20261208035813.3983305-1-ruanjinjie@huawei.com>
@@ -53,8 +53,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.218;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout03.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.216;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout01.his.huawei.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -81,590 +81,239 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the monitor infrastructure: MSMON_CFG_MON_SEL selection, the
-monitoring-config registers (FLT/CTL) and MSMON_MBWU(_L), driven by
-QEMU_CLOCK_VIRTUAL so the counter tracks the configured bandwidth
-control (MBW_MAX / PBM via the linked memory-side MSC).
+From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
-MSMON_MBWU.VALUE is bits [30:0] (bit 31 is NRDY, never set here) and
-MSMON_MBWU_L.VALUE is 44 bits when LWD == 0 and 63 bits when LWD == 1;
-each overflow latches its own CTL bit (OFLOW_STATUS / OFLOW_STATUS_L)
-at the next wrap boundary, so clearing the status does not re-latch
-until the counter wraps again.  OFLOW_FRZ freezes the value, and the
-OFLOW_INTR_L enable for the long view is defined here.
-MPAMF_MSMON_IDR.HAS_OFLOW_SR is advertised and backed by the read-only
-MSMON_OFLOW_SR summary.  The capture registers and CTL capture bits are
-not implemented (HAS_CAPTURE == 0) and read/write as reserved
-locations; HAS_RWBW is not advertised either, so MBWU_FLT only stores
-PARTID and PMG.
+Add the mpam-msc sysbus device: the per-RIS register bank, the
+selector state and the device properties the board sets (num-ris,
+num-partid, num-int-partid), the MMIO region and the handlers for the
+identification registers.
 
+The MMIO interface is 32-bit only, as IHI 0099 9.1 only requires
+32-bit MMR accesses to be single-copy atomic; the 64-bit MPAMF_IDR is
+read as two 32-bit halves, with its EXT high half at 0x4.
+
+The base type registers no features; the mpam-msc-mem and
+mpam-msc-cache subtypes assemble their feature IDR fields.  The
+power-on state is shared between realize and reset.
+
+Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
- hw/arm/mpam.c | 446 +++++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 444 insertions(+), 2 deletions(-)
+ hw/arm/mpam.c | 204 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 204 insertions(+)
 
 diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-index 0026f85db2..a2db0f9a1d 100644
+index 6899f7f9c4..0c0465b849 100644
 --- a/hw/arm/mpam.c
 +++ b/hw/arm/mpam.c
-@@ -8,6 +8,9 @@
- #include "qemu/osdep.h"
- #include "qapi/error.h"
- #include "qemu/log.h"
-+#include "qemu/timer.h"
-+#include "qemu/host-utils.h"
-+#include "qemu/bitops.h"
- #include "hw/core/irq.h"
- #include "hw/core/qdev-properties.h"
- #include "hw/core/registerfields.h"
-@@ -108,6 +111,64 @@ REG32(MPAMF_MBWUMON_IDR, 0x0090)
-     FIELD(MPAMF_MBWUMON_IDR, HAS_LONG, 30, 1)
-     FIELD(MPAMF_MBWUMON_IDR, HAS_CAPTURE, 31, 1)
- 
-+REG32(MSMON_CFG_MON_SEL, 0x0800)
-+    FIELD(MSMON_CFG_MON_SEL, MON_SEL, 0, 16)
-+    FIELD(MSMON_CFG_MON_SEL, RIS, 24, 4)
+@@ -212,3 +212,207 @@ REG32(MPAMCFG_MBW_PBM0, 0x2000)
+ #define MPAM_CACHE_PART 32
+ /* Implementer 0 is reserved for software; product ID 'Q'. */
+ #define MPAM_IIDR_IMPLEMENTER 0
 +
-+REG32(MSMON_CFG_MBWU_FLT, 0x0820)
-+    FIELD(MSMON_CFG_MBWU_FLT, PARTID, 0, 16)
-+    FIELD(MSMON_CFG_MBWU_FLT, PMG, 16, 8)
-+    FIELD(MSMON_CFG_MBWU_FLT, RWBW, 30, 2)
++typedef struct Mpamf {
++    uint64_t idr;
++    uint32_t iidr;
++    uint32_t aidr;
++    uint32_t cpor_idr;
++    uint32_t ccap_idr;
++    uint32_t mbw_idr;
++    uint32_t pri_idr;
++    uint32_t partid_nrw_idr;
++    uint32_t msmon_idr;
++    uint32_t csumon_idr;
++    uint32_t mbwumon_idr;
++    uint32_t err_msi_mpam;
++    uint32_t err_msi_addr_l;
++    uint32_t err_msi_addr_h;
++    uint32_t err_msi_data;
++    uint32_t err_msi_attr;
++    uint32_t cfg_part_sel;
++} Mpamf;
 +
-+REG32(MSMON_CFG_MBWU_CTL, 0x0828)
-+    FIELD(MSMON_CFG_MBWU_CTL, TYPE, 0, 8)
-+    FIELD(MSMON_CFG_MBWU_CTL, OFLOW_INTR_L, 14, 1)
-+    FIELD(MSMON_CFG_MBWU_CTL, OFLOW_STATUS_L, 15, 1)
-+    FIELD(MSMON_CFG_MBWU_CTL, MATCH_PARTID, 16, 1)
-+    FIELD(MSMON_CFG_MBWU_CTL, MATCH_PMG, 17, 1)
-+    FIELD(MSMON_CFG_MBWU_CTL, SCLEN, 19, 1)
-+    FIELD(MSMON_CFG_MBWU_CTL, SUBTYPE, 20, 3)
-+    FIELD(MSMON_CFG_MBWU_CTL, OFLOW_FRZ, 24, 1)
-+    FIELD(MSMON_CFG_MBWU_CTL, OFLOW_INTR, 25, 1)
-+    FIELD(MSMON_CFG_MBWU_CTL, OFLOW_STATUS, 26, 1)
-+    FIELD(MSMON_CFG_MBWU_CTL, CAPT_RESET, 27, 1)
-+    FIELD(MSMON_CFG_MBWU_CTL, CAPT_EVNT, 28, 3)
-+    FIELD(MSMON_CFG_MBWU_CTL, EN, 31, 1)
++typedef struct MPAMMSCState {
++    SysBusDevice parent_obj;
 +
-+/* MSMON_CFG_MBWU_CTL.TYPE: read-only monitor type code. */
-+#define MSMON_MBWU_TYPE 0x42
++    Mpamf *mpamf;
 +
-+#define MSMON_CFG_MBWU_CTL_WRITE_MASK ( \
-+    R_MSMON_CFG_MBWU_CTL_MATCH_PARTID_MASK | \
-+    R_MSMON_CFG_MBWU_CTL_MATCH_PMG_MASK | \
-+    R_MSMON_CFG_MBWU_CTL_SCLEN_MASK | \
-+    R_MSMON_CFG_MBWU_CTL_OFLOW_FRZ_MASK | \
-+    R_MSMON_CFG_MBWU_CTL_OFLOW_INTR_MASK | \
-+    R_MSMON_CFG_MBWU_CTL_OFLOW_INTR_L_MASK | \
-+    R_MSMON_CFG_MBWU_CTL_EN_MASK)
++    uint8_t ris;
++    uint16_t part_sel; /* Technically per ris, but in same reg */
++    bool internal_part_sel;
++    struct MemoryRegion mr;
++    uint32_t num_partid;
++    uint32_t num_int_partid;
++    uint8_t num_ris;
++} MPAMMSCState;
 +
-+REG32(MSMON_MBWU, 0x0860)           /* 31-bit counter, bit31 NRDY */
-+REG32(MSMON_MBWU_L, 0x0880)         /* 44-bit (LWD 0) or 63-bit VALUE */
-+
-+/*
-+ * MSMON_MBWU.VALUE is bits [30:0]; bit 31 is NRDY.  MSMON_MBWU_L.VALUE
-+ * is 44 bits when MPAMF_MBWUMON_IDR.LWD == 0 and 63 bits when LWD == 1.
-+ */
-+#define MPAM_MBWU_VALUE_BITS 31
-+#define MPAM_MBWU_L_BITS_LWD0 44
-+#define MPAM_MBWU_L_BITS_LWD1 63
-+#define MPAM_MBWU_REG_BITS 32
-+REG32(MSMON_MBWU_CAPTURE, 0x0868)
-+REG32(MSMON_MBWU_L_CAPTURE, 0x0890)
-+REG32(MSMON_CAPT_EVNT, 0x0808)
-+REG32(MSMON_OFLOW_SR, 0x08f0)
-+    FIELD(MSMON_OFLOW_SR, RIS_PND, 0, 16)
-+    FIELD(MSMON_OFLOW_SR, MBWU_OFLOW_PND, 30, 1)
-+    FIELD(MSMON_OFLOW_SR, CSU_OFLOW_PND, 31, 1)
-+
-+REG32(MSMON_CFG_CSU_FLT, 0x0810)
-+REG32(MSMON_CFG_CSU_CTL, 0x0818)
-+
- REG32(MPAMF_ERR_MSI_MPAM, 0x00dc)
- REG32(MPAMF_ERR_MSI_ADDR_L, 0x00e0)
- REG32(MPAMF_ERR_MSI_ADDR_H, 0x00e4)
-@@ -229,6 +290,24 @@ typedef struct MpamfPerNrwId {
-     uint32_t cfg_mbw_prop;
- } MpamfPerNrwId;
- 
-+/* State of one MBWU monitor instance (see mpam_mbwu_value()). */
-+typedef struct MpamMbwuMon {
-+    uint32_t flt;
-+    uint32_t ctl;
-+    uint64_t base;
-+    int64_t t0;
-+    uint64_t next_oflow;     /* next 31-bit wrap boundary, in bytes */
-+    uint64_t next_oflow_l;   /* next long-view wrap boundary, or 0 */
-+    bool oflow;      /* 32-bit MSMON_MBWU overflow -> CTL.OFLOW_STATUS */
-+    bool oflow_l;    /* MSMON_MBWU_L overflow -> CTL.OFLOW_STATUS_L */
-+    /*
-+     * OFLOW_FRZ latched the count.  IHI 0099 9.7: a write to the count
-+     * register unfreezes it.  One count backs both MSMON_MBWU and
-+     * MSMON_MBWU_L here, so a write to either resumes it.
-+     */
-+    bool frozen;
-+} MpamMbwuMon;
-+
- typedef struct Mpamf {
-     uint64_t idr;
-     uint32_t iidr;
-@@ -250,6 +329,8 @@ typedef struct Mpamf {
-     uint32_t *cfg_intpartid;
- 
-     MpamfPerNrwId *per_nrw_id;
-+
-+    MpamMbwuMon *mbwu_mons;
- } Mpamf;
- 
- typedef struct MPAMMSCState {
-@@ -260,10 +341,13 @@ typedef struct MPAMMSCState {
-     uint8_t ris;
-     uint16_t part_sel; /* Technically per ris, but in same reg */
-     bool internal_part_sel;
-+    uint32_t mon_sel;
-     struct MemoryRegion mr;
-     uint32_t num_partid;
-     uint32_t num_int_partid;
-     uint8_t num_ris;
-+    uint32_t num_mbwu_mon;
-+    uint64_t bw_nominal_bps;
- 
-     /*
-      * Wired-interrupt GSIVs the board assigned (INTID = SPI + 32).  Zero
-@@ -283,6 +367,8 @@ typedef struct MPAMMSCState {
-     qemu_irq oflow_irq;
- } MPAMMSCState;
- 
 +DECLARE_INSTANCE_CHECKER(MPAMMSCState, MPAM_MSC_DEVICE, TYPE_MPAM_MSC);
 +
- /*
-  * Resolve a request PARTID onto the internal PARTID that holds its
-  * configuration.  Without narrowing, both are the same.
-@@ -310,6 +396,160 @@ static uint32_t mpam_get_nrw_id(MPAMMSCState *s)
-     return mpam_partid_to_intpartid(s, mpamf, s->part_sel);
- }
- 
-+static Mpamf *mpam_mon_ris(MPAMMSCState *s)
++static bool mpam_has_csu_mon(Mpamf *mf)
 +{
-+    unsigned ris = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, RIS);
-+
-+    if (ris >= s->num_ris) {
-+        qemu_log_mask(LOG_GUEST_ERROR,
-+                      "MPAM: MON_SEL RIS %d out of range (num-ris %d)\n",
-+                      ris, s->num_ris);
-+        ris = 0;
-+    }
-+    return &s->mpamf[ris];
++    return FIELD_EX32(mf->idr, MPAMF_IDR, HAS_MSMON) &&
++           FIELD_EX32(mf->msmon_idr, MPAMF_MSMON_IDR, MSMON_CSU);
 +}
 +
-+static MpamMbwuMon *mpam_mbwu_mon(MPAMMSCState *s, Mpamf *mf)
++static bool mpam_has_mbwu_mon(Mpamf *mf)
 +{
-+    unsigned mon = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, MON_SEL);
-+
-+    if (mon >= s->num_mbwu_mon) {
-+        qemu_log_mask(LOG_GUEST_ERROR,
-+                      "MPAM: MON_SEL %d out of range (num-mbwu-mon %d)\n",
-+                      mon, s->num_mbwu_mon);
-+        mon = 0;
-+    }
-+    return &mf->mbwu_mons[mon];
++    return FIELD_EX32(mf->idr, MPAMF_IDR, HAS_MSMON) &&
++           FIELD_EX32(mf->msmon_idr, MPAMF_MSMON_IDR, MSMON_MBWU);
 +}
 +
-+/* Return the MBWU monitor selected by MSMON_CFG_MON_SEL. */
-+static MpamMbwuMon *mpam_sel_mbwu_mon(MPAMMSCState *s)
++static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset,
++                                  unsigned size)
 +{
-+    return mpam_mbwu_mon(s, mpam_mon_ris(s));
-+}
++    MPAMMSCState *s = MPAM_MSC_DEVICE(opaque);
++    Mpamf *mpamf = &s->mpamf[s->ris];
 +
-+static unsigned mpam_mbwu_l_bits(Mpamf *mf)
-+{
-+    return FIELD_EX32(mf->mbwumon_idr, MPAMF_MBWUMON_IDR, LWD) ?
-+           MPAM_MBWU_L_BITS_LWD1 : MPAM_MBWU_L_BITS_LWD0;
-+}
-+
-+/* Return the next wrap boundary above v, or UINT64_MAX if none fits. */
-+static uint64_t mpam_mbwu_next_wrap(uint64_t v, unsigned bits)
-+{
-+    uint64_t next;
-+
-+    if (bits >= MPAM_MBWU_L_BITS_LWD1) {
-+        /*
-+         * After 2^63 the next boundary is 2^64, which uint64_t cannot
-+         * represent; saturate so the status is not re-latched.
-+         */
-+        return UINT64_MAX;
-+    }
-+    next = (v >> bits) + 1;
-+    if (next > (UINT64_MAX >> bits)) {
-+        return UINT64_MAX;
-+    }
-+    return next << bits;
-+}
-+
-+/*
-+ * Fraction of full bandwidth for one PARTID.  The PBM bitmap grants
-+ * bandwidth; MBW_MAX caps it when HARDLIM is set.  Use the more
-+ * restrictive of the two.  The PBM resets to all ones.
-+ */
-+static void mpam_mbw_fraction(MpamfPerNrwId *cfg,
-+                              uint64_t *num, uint64_t *den)
-+{
-+    uint32_t max = cfg->cfg_mbw_max & R_MPAMCFG_MBW_MAX_MAX_MASK;
-+
-+    *num = ctpop32(cfg->cfg_mbw_pbm[0] &
-+                   MAKE_64BIT_MASK(0, MPAM_MBW_PART));
-+    *den = MPAM_MBW_PART;
-+
-+    if (FIELD_EX32(cfg->cfg_mbw_max, MPAMCFG_MBW_MAX, HARDLIM) &&
-+        max * *den < *num * UINT16_MAX) {
-+        *num = max;
-+        *den = UINT16_MAX;
-+    }
-+}
-+
-+/* Latch OFLOW at the next wrap boundary; clearing it waits for the next. */
-+static void mpam_mbwu_latch_oflow(MpamMbwuMon *m, uint64_t v,
-+                                  uint64_t *next, bool *oflow, unsigned bits)
-+{
-+    if (!*next) {
-+        *next = BIT_ULL(bits);
-+    }
-+    if (*next != UINT64_MAX && v >= *next) {
-+        *oflow = true;
-+        *next = mpam_mbwu_next_wrap(v, bits);
-+        if (FIELD_EX32(m->ctl, MSMON_CFG_MBWU_CTL, OFLOW_FRZ)) {
-+            m->frozen = true;
++    switch (offset) {
++    case A_MPAMF_IDR:
++        return mpamf->idr;
++    case A_MPAMF_IDR + 0x04:
++        /* 64-bit MPAMF_IDR (EXT == 1 in this model): the high half. */
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, EXT)) {
++            return 0;
 +        }
++        return extract64(mpamf->idr, 32, 32);
++    case A_MPAMF_IIDR:
++        return mpamf->iidr;
++    case A_MPAMF_AIDR:
++        return mpamf->aidr;
++    case A_MPAMF_PARTID_NRW_IDR: {
++        return mpamf->partid_nrw_idr;
 +    }
-+}
-+
-+/*
-+ * Lazily advance the monitor's counter on register access, which keeps
-+ * it deterministic under TCG.  While enabled it accumulates the nominal
-+ * bandwidth scaled by the MBW_MAX fraction of the PARTID the filter
-+ * selects, so monitor readings track the configured bandwidth control.
-+ */
-+static uint64_t mpam_mbwu_value(MPAMMSCState *s, Mpamf *mf, MpamMbwuMon *m)
-+{
-+    uint64_t v = m->base;
-+    unsigned lwd_bits;
-+    int64_t now = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
-+    int64_t delta = now - m->t0;
-+
-+    if (FIELD_EX32(m->ctl, MSMON_CFG_MBWU_CTL, EN) && delta > 0) {
-+        if (m->frozen) {
-+            /* OFLOW_FRZ froze the count; a write unfreezes it. */
-+            m->t0 = now;
-+            return m->base;
-+        }
-+        /*
-+         * Scale the configured bandwidth by the partition fraction.
-+         * Use decimal MB/s: muldiv64() takes a 32-bit multiplier and
-+         * the nominal bandwidth in bytes/s (10 GB/s by default) does
-+         * not fit.  Factoring 10^9 as 10^6 * 10^3, the /1000 below
-+         * turns ns * MB/s into bytes.
-+         */
-+        uint64_t rate_mbs = s->bw_nominal_bps / 1000000;
-+
-+        if (FIELD_EX32(m->ctl, MSMON_CFG_MBWU_CTL, MATCH_PARTID)) {
-+            uint32_t partid = FIELD_EX32(m->flt, MSMON_CFG_MBWU_FLT, PARTID);
-+            MPAMMSCState *cs = s;
-+            Mpamf *cmf = mf;
-+            MpamfPerNrwId *cfg;
-+            uint64_t frac_num, frac_den;
-+            uint32_t nrw;
-+
-+            nrw = mpam_partid_to_intpartid(cs, cmf, partid);
-+            cfg = &cmf->per_nrw_id[nrw];
-+
-+            mpam_mbw_fraction(cfg, &frac_num, &frac_den);
-+            rate_mbs = muldiv64(rate_mbs, frac_num, frac_den);
-+        }
-+
-+        /* rate_mbs is MB/s and delta is ns: ns * MB/s / 1000 = bytes. */
-+        v += muldiv64(delta, rate_mbs, 1000);
-+        /*
-+         * VALUE is bits [30:0]; the long view is 44 or 63 bits per LWD.
-+         * Each latches its own OFLOW_STATUS at the next wrap boundary.
-+         */
-+        mpam_mbwu_latch_oflow(m, v, &m->next_oflow, &m->oflow,
-+                              MPAM_MBWU_VALUE_BITS);
-+        lwd_bits = mpam_mbwu_l_bits(mf);
-+        mpam_mbwu_latch_oflow(m, v, &m->next_oflow_l, &m->oflow_l, lwd_bits);
-+    }
-+    m->base = v;
-+    m->t0 = now;
-+
-+    return v;
-+}
-+
- typedef struct MPAMMSCMemState {
-     MPAMMSCState parent;
- } MPAMMSCMemState;
-@@ -321,8 +561,6 @@ typedef struct MPAMMSCCacheState {
-     uint16_t cpu;
- } MPAMMSCCacheState;
- 
--DECLARE_INSTANCE_CHECKER(MPAMMSCState, MPAM_MSC_DEVICE, TYPE_MPAM_MSC);
--
- /*
-  * IHI 0099 9.4: a width-reported fraction field occupies the most
-  * significant 'wd' bits of its 16-bit field; the remaining low bits are
-@@ -432,6 +670,96 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset,
-             return 0;
-         }
-         return mpamf->mbwumon_idr;
-+    case A_MSMON_CFG_MON_SEL:
++    case A_MPAMF_MSMON_IDR:
 +        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_MSMON)) {
 +            return 0;
 +        }
-+        return s->mon_sel;
-+    case A_MSMON_CFG_MBWU_FLT:
++        return mpamf->msmon_idr;
++    case A_MPAMF_CSUMON_IDR:
++        if (!mpam_has_csu_mon(mpamf)) {
++            qemu_log_mask(LOG_UNIMP,
++                "MPAM: Unexpected read of CSUMON_IDR with no CSU monitor\n");
++            return 0;
++        }
++        return mpamf->csumon_idr;
++    case A_MPAMF_MBWUMON_IDR:
 +        if (!mpam_has_mbwu_mon(mpamf)) {
 +            qemu_log_mask(LOG_UNIMP,
-+                "MPAM: Unexpected read of MBWU_FLT with no MBWU monitor\n");
++                "MPAM: Unexpected read of MBWUMON_IDR with no MBWU monitor\n");
 +            return 0;
 +        }
-+        return mpam_sel_mbwu_mon(s)->flt;
-+    case A_MSMON_CFG_MBWU_CTL:
-+    {
-+        MpamMbwuMon *m;
-+        uint32_t ctl;
-+
-+        if (!mpam_has_mbwu_mon(mpamf)) {
-+            qemu_log_mask(LOG_UNIMP,
-+                "MPAM: Unexpected read of MBWU_CTL with no MBWU monitor\n");
-+            return 0;
-+        }
-+        m = mpam_sel_mbwu_mon(s);
-+        ctl = m->ctl;
-+
-+        if (m->oflow) {
-+            ctl |= R_MSMON_CFG_MBWU_CTL_OFLOW_STATUS_MASK;
-+        }
-+        if (m->oflow_l) {
-+            ctl |= R_MSMON_CFG_MBWU_CTL_OFLOW_STATUS_L_MASK;
-+        }
-+        return ctl;
++        return mpamf->mbwumon_idr;
++    default:
++        qemu_log_mask(LOG_UNIMP, "MPAM: Unexpected read of %lx\n", offset);
++        return 0x0;
 +    }
-+    case A_MSMON_MBWU ... (A_MSMON_MBWU + 3):
-+    {
-+        unsigned shift = (offset - A_MSMON_MBWU) * 8;
-+        uint64_t v;
++}
 +
-+        if (!mpam_has_mbwu_mon(mpamf)) {
-+            return 0;
-+        }
-+        v = mpam_mbwu_value(s, mpam_mon_ris(s), mpam_sel_mbwu_mon(s));
-+
-+        return extract64(v, shift, MPAM_MBWU_VALUE_BITS - shift);
-+    }
-+    case A_MSMON_MBWU_L ... (A_MSMON_MBWU_L + 7):
-+    {
-+        uint64_t v;
-+
-+        if (!mpam_has_mbwu_mon(mpamf)) {
-+            return 0;
-+        }
-+        v = mpam_mbwu_value(s, mpam_mon_ris(s), mpam_sel_mbwu_mon(s));
-+
-+        /*
-+         * VALUE is 44 bits when LWD == 0 (bits [43:0], bit 63 NRDY)
-+         * and 63 bits when LWD == 1 (bits [62:0]).
-+         */
-+        if (offset == A_MSMON_MBWU_L + 4) {
-+            unsigned bits = mpam_mbwu_l_bits(mpamf);
-+
-+            return extract64(v, MPAM_MBWU_REG_BITS, bits - MPAM_MBWU_REG_BITS);
-+        }
-+        return extract64(v, 0, MPAM_MBWU_REG_BITS);
-+    }
-+    case A_MSMON_OFLOW_SR:
-+    {
-+        uint32_t sr = 0;
-+
-+        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_MSMON) ||
-+            !FIELD_EX32(mpamf->msmon_idr, MPAMF_MSMON_IDR, HAS_OFLOW_SR)) {
-+            return 0;
-+        }
-+        for (int r = 0; r < s->num_ris; r++) {
-+            for (int m = 0; m < s->num_mbwu_mon; m++) {
-+                MpamMbwuMon *mon = &s->mpamf[r].mbwu_mons[m];
-+
-+                /* PND covers both OFLOW_STATUS and OFLOW_STATUS_L. */
-+                if (mon->oflow || mon->oflow_l) {
-+                    sr |= BIT(r);  /* RIS_PND<r> */
-+                    sr |= R_MSMON_OFLOW_SR_MBWU_OFLOW_PND_MASK;
-+                }
-+            }
-+        }
-+        /*
-+         * CSU occupancy is a snapshot bounded by the cache capacity,
-+         * so CSU_OFLOW_PND can never be set in this model.
-+         */
-+        return sr;
-+    }
-     case A_MPAMF_ERR_MSI_MPAM:
-     case A_MPAMF_ERR_MSI_ADDR_L:
-     case A_MPAMF_ERR_MSI_ADDR_H:
-@@ -785,6 +1113,74 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
-             value & mask;
-         return;
-     }
-+    case A_MSMON_CFG_MON_SEL:
-+        /*
-+         * RIS is RES0 unless both the extended IDR and resource
-+         * instance selection are implemented.
-+         */
-+        if (!FIELD_EX64(mpamf->idr, MPAMF_IDR, EXT) ||
-+            !FIELD_EX64(mpamf->idr, MPAMF_IDR, HAS_RIS)) {
-+            value &= ~R_MSMON_CFG_MON_SEL_RIS_MASK;
-+        }
-+        s->mon_sel = value & (R_MSMON_CFG_MON_SEL_MON_SEL_MASK |
-+                              R_MSMON_CFG_MON_SEL_RIS_MASK);
-+        return;
-+    case A_MSMON_CFG_MBWU_FLT:
-+    {
-+        /*
-+         * Only PARTID and a PMG up to PMG_MAX are writable;
-+         * HAS_RWBW is not advertised.
-+         */
-+        mpam_sel_mbwu_mon(s)->flt = value & (R_MSMON_CFG_MBWU_FLT_PARTID_MASK |
-+                                             R_MSMON_CFG_MBWU_FLT_PMG_MASK);
-+        return;
-+    }
-+    case A_MSMON_CFG_MBWU_CTL:
-+    {
-+        MpamMbwuMon *m;
-+
-+        if (!mpam_has_mbwu_mon(mpamf)) {
-+            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected write to MBWU_CTL with no MBWU monitor\n");
-+            return;
-+        }
-+        m = mpam_sel_mbwu_mon(s);
-+
-+        m->ctl = FIELD_DP32(value & MSMON_CFG_MBWU_CTL_WRITE_MASK,
-+                            MSMON_CFG_MBWU_CTL, TYPE, MSMON_MBWU_TYPE);
-+        if (!(value & R_MSMON_CFG_MBWU_CTL_OFLOW_STATUS_MASK)) {
-+            m->oflow = false;               /* write-zero-to-clear */
-+        }
-+        if (!(value & R_MSMON_CFG_MBWU_CTL_OFLOW_STATUS_L_MASK)) {
-+            m->oflow_l = false;             /* write-zero-to-clear */
-+        }
-+        return;
-+    }
-+    case A_MSMON_MBWU:
-+    case A_MSMON_MBWU_L:
-+    {
-+        MpamMbwuMon *m;
-+
-+        if (!mpam_has_mbwu_mon(mpamf)) {
-+            return;
-+        }
-+        m = mpam_sel_mbwu_mon(s);
-+
-+        /* IHI 0099 9.7: a write to the count register unfreezes it. */
-+        m->frozen = false;
-+        m->base = 0;
-+        m->next_oflow = BIT_ULL(MPAM_MBWU_VALUE_BITS);
-+        m->next_oflow_l = 0;
-+        m->t0 = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
-+        return;
-+    }
-+    case A_MSMON_CAPT_EVNT:
-+    case A_MSMON_CFG_CSU_FLT:
-+    case A_MSMON_CFG_CSU_CTL:
++static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
++                               unsigned size)
++{
++    switch (offset) {
++    default:
 +        qemu_log_mask(LOG_UNIMP,
-+                      "MPAM: cache-usage monitoring not implemented (write %lx)\n",
-+                      offset);
-+        return;
-     default:
-         qemu_log_mask(LOG_UNIMP,
-                       "MPAM: Write to unexpected register Addr %lx Value=%lx\n",
-@@ -821,12 +1217,29 @@ static void mpam_msc_state_init(MPAMMSCState *s)
-     s->ris = 0;
-     s->part_sel = 0;
-     s->internal_part_sel = false;
-+    s->mon_sel = 0;
- 
-     for (int i = 0; i < s->num_ris; i++) {
-         Mpamf *mpamf = &s->mpamf[i];
- 
-         memset(mpamf->per_nrw_id, 0, sizeof(MpamfPerNrwId) * s->num_int_partid);
-         memset(mpamf->cfg_intpartid, 0, sizeof(uint32_t) * s->num_partid);
-+        memset(mpamf->mbwu_mons, 0, sizeof(MpamMbwuMon) * s->num_mbwu_mon);
-+        /*
-+         * t0 is a virtual-clock timestamp; zero is a valid value (the
-+         * clock starts at zero), so initialise it explicitly rather than
-+         * treating zero as "unset" on the first read.
-+         */
-+        for (int m = 0; m < s->num_mbwu_mon; m++) {
-+            /* TYPE is read-only and reports 0x42 for MBWU monitors. */
-+            mpamf->mbwu_mons[m].ctl =
-+                FIELD_DP32(0, MSMON_CFG_MBWU_CTL, TYPE, MSMON_MBWU_TYPE);
-+            mpamf->mbwu_mons[m].next_oflow =
-+                BIT_ULL(MPAM_MBWU_VALUE_BITS);
-+            /* 0: derive the long-view boundary from LWD on first use. */
-+            mpamf->mbwu_mons[m].next_oflow_l = 0;
-+            mpamf->mbwu_mons[m].t0 = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
-+        }
-         /*
-          * Until software programs the map, wrap each request PARTID onto an
-          * internal PARTID so the narrowing indirection is always in range.
-@@ -889,10 +1302,25 @@ static void mpam_msc_realize(DeviceState *dev, Error **errp)
-         error_setg(errp, "num-int-partid must be <= 65536");
-         return;
-     }
++                      "MPAM: Write to unexpected register Addr %lx Value=%lx\n",
++                      offset, value);
++    }
++}
 +
-+    /*
-+     * A memory-side MSC always advertises an MBWU monitor, and both
-+     * subtypes allocate the array, so it must not be empty.
-+     */
-+    /*
-+     * NUM_MON (MPAMF_MBWUMON_IDR) is a 16-bit count of monitor
-+     * instances, so UINT16_MAX is the largest value it can encode.
-+     */
-+    if (s->num_mbwu_mon < 1 || s->num_mbwu_mon > UINT16_MAX) {
-+        error_setg(errp, "num-mbwu-mon must be in the range 1..%d",
-+                   UINT16_MAX);
++/*
++ * IHI 0099 B.d 9.1 only requires 32-bit MMR accesses to be single-copy
++ * atomic.  The interface is therefore 32-bit only: the 64-bit MPAMF_IDR
++ * is read as two halves, with the high half at offset 0x4 present when
++ * MPAMF_IDR.EXT is set.
++ */
++static const MemoryRegionOps mpam_msc_ops = {
++    .read = mpam_msc_read_reg,
++    .write = mpam_msc_write_reg,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = {
++        .min_access_size = 4,
++        .max_access_size = 4,
++        .unaligned = false,
++    },
++    .impl = {
++        .min_access_size = 4,
++        .max_access_size = 4,
++    },
++};
++
++/*
++ * Power-on state of the MSC, shared between realize and reset.
++ */
++static void mpam_msc_state_init(MPAMMSCState *s)
++{
++    s->ris = 0;
++    s->part_sel = 0;
++    s->internal_part_sel = false;
++}
++
++static void mpam_msc_reset(DeviceState *dev)
++{
++    MPAMMSCState *s = MPAM_MSC_DEVICE(dev);
++
++    mpam_msc_state_init(s);
++}
++
++static void mpam_msc_realize(DeviceState *dev, Error **errp)
++{
++    MPAMMSCState *s = MPAM_MSC_DEVICE(dev);
++
++    /* IHI 0099: MPAMCFG_PART_SEL.RIS is 4 bits, so at most 16 RIS. */
++    if (s->num_ris < 1 || s->num_ris > MPAM_MSC_MAX_NUM_RIS) {
++        error_setg(errp, "num-ris must be in the range 1..%d",
++                   MPAM_MSC_MAX_NUM_RIS);
 +        return;
 +    }
-     s->mpamf = g_new0(Mpamf, s->num_ris);
-     for (int i = 0; i < s->num_ris; i++) {
-         s->mpamf[i].per_nrw_id = g_new0(MpamfPerNrwId, s->num_int_partid);
-         s->mpamf[i].cfg_intpartid = g_new0(uint32_t, s->num_partid);
-+        s->mpamf[i].mbwu_mons = g_new0(MpamMbwuMon, s->num_mbwu_mon);
-     }
- 
-     mpam_msc_state_init(s);
-@@ -932,6 +1360,17 @@ static void mpamf_init_common(MPAMMSCState *s, bool has_extd_esr)
-                                 has_extd_esr);
-         mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_PARTID_NRW,
-                                 s->num_int_partid < s->num_partid);
-+        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_MSMON, 1);
++    /* PARTID_MAX is a 16-bit field. */
++    if (s->num_partid < 1 || s->num_partid > 65536) {
++        error_setg(errp, "num-partid must be in the range 1..65536");
++        return;
++    }
++    if (s->num_int_partid == 0) {
++        s->num_int_partid = s->num_partid;
++    }
++    if (s->num_int_partid > 65536) {
++        error_setg(errp, "num-int-partid must be <= 65536");
++        return;
++    }
++    s->mpamf = g_new0(Mpamf, s->num_ris);
++    mpam_msc_state_init(s);
 +
-+        mpamf->msmon_idr = FIELD_DP32(mpamf->msmon_idr,
-+                                      MPAMF_MSMON_IDR, MSMON_MBWU, 1);
-+        mpamf->msmon_idr = FIELD_DP32(mpamf->msmon_idr,
-+                                      MPAMF_MSMON_IDR, HAS_OFLOW_SR, 1);
-+        mpamf->mbwumon_idr = FIELD_DP32(mpamf->mbwumon_idr,
-+                                        MPAMF_MBWUMON_IDR, NUM_MON,
-+                                        s->num_mbwu_mon);
-+        mpamf->mbwumon_idr = FIELD_DP32(mpamf->mbwumon_idr,
-+                                        MPAMF_MBWUMON_IDR, HAS_LONG, 1);
- 
-         mpamf->iidr = FIELD_DP32(mpamf->iidr, MPAMF_IIDR, IMPLEMENTER,
-                                  MPAM_IIDR_IMPLEMENTER);
-@@ -1030,6 +1469,9 @@ static const Property mpam_msc_props[] = {
-     DEFINE_PROP_UINT8("num-ris", MPAMMSCState, num_ris, 1),
-     DEFINE_PROP_UINT32("num-partid", MPAMMSCState, num_partid, 1),
-     DEFINE_PROP_UINT32("num-int-partid", MPAMMSCState, num_int_partid, 0),
-+    DEFINE_PROP_UINT32("num-mbwu-mon", MPAMMSCState, num_mbwu_mon, 8),
-+    DEFINE_PROP_UINT64("bw-nominal-bps", MPAMMSCState, bw_nominal_bps,
-+                       10000000000ULL),  /* 10 GB/s default bandwidth */
-     DEFINE_PROP_UINT32("err-gsiv", MPAMMSCState, err_gsiv, 0),
-     DEFINE_PROP_UINT32("oflow-gsiv", MPAMMSCState, oflow_gsiv, 0),
-     DEFINE_PROP_UINT16("node", MPAMMSCState, node, UINT16_MAX),
++    memory_region_init_io(&s->mr, OBJECT(s), &mpam_msc_ops, s, "mpam_msc",
++                          MPAM_SIZE);
++    sysbus_init_mmio(SYS_BUS_DEVICE(dev), &s->mr);
++}
++
++static const Property mpam_msc_props[] = {
++    DEFINE_PROP_UINT8("num-ris", MPAMMSCState, num_ris, 1),
++    DEFINE_PROP_UINT32("num-partid", MPAMMSCState, num_partid, 1),
++    DEFINE_PROP_UINT32("num-int-partid", MPAMMSCState, num_int_partid, 0),
++};
++
++static void mpam_msc_init(ObjectClass *klass, const void *data)
++{
++    DeviceClass *dc = DEVICE_CLASS(klass);
++
++    device_class_set_props(dc, mpam_msc_props);
++    dc->realize = mpam_msc_realize;
++    /* Board-internal sysbus devices; not creatable from the command line. */
++    dc->user_creatable = false;
++    device_class_set_legacy_reset(dc, mpam_msc_reset);
++}
++
++static const TypeInfo mpam_msc_info = {
++    .name = TYPE_MPAM_MSC,
++    .parent = TYPE_SYS_BUS_DEVICE,
++    .instance_size = sizeof(MPAMMSCState),
++    .class_init = mpam_msc_init
++};
++
++static void mpam_register_types(void)
++{
++    type_register_static(&mpam_msc_info);
++}
++type_init(mpam_register_types);
 -- 
 2.34.1
 

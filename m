@@ -1,114 +1,119 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D5C3606A32D
-	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 12:13:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59CFA606A31D
+	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 13:12:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=RnWOlwft
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JZDxEFRu
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xbGYB-0003UW-VZ; Wed, 09 Dec 2026 07:13:36 -0500
+	id 1xbHTM-0002Hm-9E; Wed, 09 Dec 2026 08:12:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xbGYA-0003U2-I0
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 07:13:34 -0500
-Received: from mail-yw1-x1131.google.com ([2607:f8b0:4864:20::1131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xbGY8-0002oo-OT
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 07:13:34 -0500
-Received: by mail-yw1-x1131.google.com with SMTP id
- 00721157ae682-8b4e2ec4b42so6116617b3.0
- for <qemu-arm@nongnu.org>; Wed, 09 Dec 2026 04:13:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796818411; cv=none;
- d=google.com; s=arc-20260327;
- b=iinMr5AGLO7KUFYNlmy+MTCn1Rr8FWNarCJJMqWoTQeKPitJ0lKi2gj0MgRDHb7gom
- t2YYW+c9+W/40TlX++ug0OgSAEqKA/tr/yuYCcytBK1VcXsWlj6IE6jR0H2CvgirZVOT
- uHuW7eYPextw1z/sbGhTgGH5Da3NLcH2Hm2lVRzITLNZUnXW9Pc+s3M3ftlAfnGaAgju
- IfHty0hGC1OPZUHUdeUh5eXFqdO2w6bEdIdKfFYaDnGFJUzmCU7NDkzlkeAX5f1Y8wMB
- OoP7oZa23AAoLIynboofPVVdO9jA23oK0+5RKlLUsTCQcMXcWEDdgrclXOUZDaH6dVBu
- 7pKA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=U198nWgdySUp80S7lHmsVlTVEpuvUuxSXRXTfnZwy2I=;
- fh=Ftp4JtgN12cwSViGRHklen7Kr3qLDuaXuSSZna/eo3Q=;
- b=ed9wWZI6bijbHOFb0T+jwn61xyQPlU1i4ctO+dV4V6IrPrYxs6fOyTWyUGCHcsMoQD
- GUPM7UA8oTgWO9vDu5TYOWc6UaZCu/9BQ44l6mhmq8qnb3hT9LmJV8hwsvlMqkJCLUO6
- 5gH3JqKP+v0UbJc44kt88fZLUWqADh+/cOK1DbmmTMRcquKxifVmhG+RB6N9H++i9zbM
- +TcPbi1kSLWRI760B6291GOTovvj8Mb+9Eiwcg9hC1Z2C6AqfMPjYcack7r3Tp/zm7cI
- hIj8DJVyihQK8ArhGpXPvNhFB5kkUuaIILMqLML9qtNHUrK6iPp2DndR4KibhAv0c8dI
- W4qw==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796818411; x=1797423211; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=U198nWgdySUp80S7lHmsVlTVEpuvUuxSXRXTfnZwy2I=;
- b=RnWOlwftVk5zjXeb39s1I4qfKDSV3phMS+RE2wxI4KqWZXxKNtGBgWiz0YfLteYyq+
- EdCClkF32cvSruIcaAeSJ6nq00VuoY7rYaHAdXHjSIP6OWD/h0V9KfFYZ6QlAypEl+tG
- 5W87CJtkl5dMTK4wvdFkoRiSIpBrbjY3Xfi7+n2puweVbRg2M2c2UaQYfuSRu7DGqyw2
- 3pUmnsZUNi+DaMd3vNeFm4B8HTvE3gSHFv+9p05um+lfI5QrMYuWzb0ySni6snSy0JL0
- YfnSAkwcZkpp54qXPXYQ/zyD0S1ub4XHr40GMFlvRD9Fnn+78/6A6+WaiE+hH6AtUCI5
- sMNg==
+ (Exim 4.90_1) (envelope-from <mlureau@redhat.com>)
+ id 1xbHTL-0002HL-71
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 08:12:39 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <mlureau@redhat.com>)
+ id 1xbHTI-00015M-8q
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 08:12:38 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796821955;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=vSej2Omw6QwtZ70vbEZ9MscRVAqrmzN0IlpG1Vh9UhI=;
+ b=JZDxEFRuBls323gB+8oYqHIDYhG7CKpsaQbue/OOhQjSV6AlwKlMc+W+AQKKehq6OOQKVu
+ 6tl1Bj7hbIuzRyD3E+xJ1nNvmWv1WNOaqATqMK9FGJ1KAL4O0t0qnyBVSoTKlZI4EhjSHb
+ Rh/6z2Yn3qj6mefXDh1Fi4DZmIXkD4k=
+X-MC-Rep: binary re single
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com
+ [209.85.215.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-130-wfrD3pL9MkGUvyGReyDWAA-1; Wed, 9 Dec 2026 13:12:33 +0000
+X-MC-Unique: wfrD3pL9MkGUvyGReyDWAA-1
+X-Mimecast-MFC-AGG-ID: wfrD3pL9MkGUvyGReyDWAA_1796821952
+Received: by mail-pg1-f198.google.com with SMTP id
+ 41be03b00d2f7-cd5fd34fee0so638551a12.3
+ for <qemu-arm@nongnu.org>; Wed, 09 Dec 2026 05:12:33 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796818411; x=1797423211;
+ d=1e100.net; s=20260707; t=1796821952; x=1797426752;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=U198nWgdySUp80S7lHmsVlTVEpuvUuxSXRXTfnZwy2I=;
- b=AyfT1NNkyUFO14D941uAKpHvI+KduYqIKgNMVP2W/4gi4XAHan+jA8ALiuVyZMEXuI
- 4J7sM19CWGNwYeV8JiRegp1x4XGzzyO7ohLK8oDJqDlHjfyk/nvrQuNF/8auVbpEQQTm
- H2TN2JH+d/yHWRA/mciYavTaUF4pmhHyVJ+QfYmg7Vgi64YI2RxRrMEmySFOq9FEA+un
- nUfydpZJCuThX1vBqfYS1wrCUXWCmYXtfekuCfRf8aP3nUtz+xmhk+2g57/4UfDn29Or
- P9xxux/KrW1HMMKDSrpue2JDlsvqJGsu6hb29koXRHeFPxZ4Ho20iJB6dM8+wlJutPwG
- OU5Q==
+ bh=vSej2Omw6QwtZ70vbEZ9MscRVAqrmzN0IlpG1Vh9UhI=;
+ b=fQ4xCa7Xc0mmzPcJjx8BrW0Up7SGO9Sw+6Y1VmJDx4G9Wz9ulWMETKIww62eiLNJpn
+ 76d0PTGuUM7QBmrxnNleWeCUuQUZl+/R8SiEBF/9GXwiRu8y++8dx+1loCb7ll7T0MXg
+ sFiLF+Mt6x2ZibBexi/gyuQrtaEA3mc4XzRLndwsjx1vLQy3C/6Ix/i80nBKkPWlQCEP
+ 5Xlawbtp4PTnPG/appkzJBrf9PO6+rAFcBfDP59JFhUdVqUbtFfSKvW4HsUmD3S8IRK4
+ JQ9rvM6f4fY9JZxjfz4AyPM6NJokHAYaZ6B/4lPZjyQN0fi2G2/OTPW34wYGp2zbrqa7
+ rMZw==
 X-Forwarded-Encrypted: i=1;
- AL+hErF2yKXtBC/HY0SrROiTIIZp6rHqFTeFyz7o0xWZAFMlT5BckYWQkF50iIO7YiXiW9ql9AmR0vAiCw==@nongnu.org
-X-Gm-Message-State: APuU4Z8Da+479ToyYcRmRsyqCkywvumz2p0LqwidutDJ0cs7XxtM+P2i
- w2XPMRvQvfXFU8I56TbqtqOX9FF6bMTTLqda5ELgeZr7WB4Ym8QXkmyZSgay6wFJDya0HDInGVB
- CtYkpPzpUfeK4cz4uMqUAXdjhXAzDXJ/o4k3i7XCYvxoknYJW379PePE=
-X-Gm-Gg: AZFdTZeyuFOBif0GZwWTqbkQcuMFY28dED6aed3xySfMTIM1WbhZxHoBkH4JyXjXDX0
- 2kZrz+NffQkH4GvUWhKg3uVNpuBnhjFyRZyMEbArdekn9FMk1HOr08wj0KXRoxEbcHlum3AB94/
- Mj7vKO3oRd+XdkrtxeicOH0fM2+IxnVKUiigaoTdNDmi/MIUo2ObvFFsZcmgvsYz4qPmyOMmhCu
- 24P67ZLnrXjur9L+iC9qFNg/yNVHAOnBpuquu88VvCYbf3ifpWnDS/V2yKJ0xtNX8SRYzyItxMR
- rIeUhGz8TNv1sif2g1Af8gufbZ4HfOEXrpjaFiVuNk7NJGNhePLu1Sr4++vLb/oJRcNvJCQRSer
- qeHiGG98ywHwbRgI1DT1v2NDjAj6JkNYihnL0Dho9nInh1OOfHlqGRHyYzFIRovqwpax7kWUWPT
- xyPK8aO59Qyz6hdooYKMaA
-X-Received: by 2002:a05:690c:30c:b0:8b3:1390:fc1a with SMTP id
- 00721157ae682-8b7358e6fefmr13871137b3.2.1796818411253; Wed, 09 Dec 2026
- 04:13:31 -0800 (PST)
+ AL+hErF60aUae1jG096SEtnjkFEWLWdedU+qtixFqn87WCJV+bVIqiMtGMSulQGW2JxsAIDvcQD59MCC4Q==@nongnu.org
+X-Gm-Message-State: AB4q+uGBeTnY5FQ2jCt5+eVFNakxgqpZ/lLMuyRPBsw4+tzNB9dMkM4C
+ KHoe9ULuceT6khu3AG/NxiNiTYTd/4iPEDndqXHUOcnTbWUrTgwAf4TuOTrc3PZQ4qbWM530trl
+ V0y1Bj/Dt9OcjBXGERw4T+v8v+Y3meVejKJR1L6pGUjQz12ESHoels88X3rjdms+5lm3/OhY2T/
+ K4coNwcJ8bM0fe99F6GKrv2GIc9+Ba
+X-Gm-Gg: AZFdTZdPG/WdWDtug52NvHwGPYl86QUeZxGvxZI0FfdQZH1ivch07sO6vwGAF5x2f/s
+ FW923sjMeINwc0LxfAbEHo9EJVrvXAG+aLCItecx2aRsBt4EzqonYHFu4OoZLHKyhWq3yY+EYiY
+ ey2tB0qdvbJi3+AB73XXJwd/7ZILLfDm3DwXduPvuF5Vq2ZFe4jfhJYAOGG2mHPGwDIzKkv5icz
+ HiXZr/QAXnKBG38WP3X04OPpnlVfHZpJIOTVbFsjZUnIoNo/gB2gJwXnKn8URKnZWz1WpStiKF8
+ nA==
+X-Received: by 2002:a17:90b:6cf:b0:39e:21a7:5df5 with SMTP id
+ 98e67ed59e1d1-3b86f6ebdd2mr2990151a91.24.1796821952016; 
+ Wed, 09 Dec 2026 05:12:32 -0800 (PST)
+X-Received: by 2002:a17:90b:6cf:b0:39e:21a7:5df5 with SMTP id
+ 98e67ed59e1d1-3b86f6ebdd2mr2990096a91.24.1796821951324; Wed, 09 Dec 2026
+ 05:12:31 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <1465915112-29272-1-git-send-email-peter.maydell@linaro.org>
- <1465915112-29272-7-git-send-email-peter.maydell@linaro.org>
- <4c4e8180-0709-4709-a3ed-843d00ea8c92@oss.qualcomm.com>
-In-Reply-To: <4c4e8180-0709-4709-a3ed-843d00ea8c92@oss.qualcomm.com>
-From: Peter Maydell <peter.maydell@linaro.org>
-Date: Wed, 9 Dec 2026 12:13:18 +0000
-X-Gm-Features: Aa3M54qoNXsqxqUiKGx9_RMAhDKfSaCmq9e0oxdK4i_hP7JwJL208_cgj0loMtU
-Message-ID: <CAFEAcA9LjjRpDCj7o-px1X3rw0DwB_tcZMn6ShH1dUvfk4hHWg@mail.gmail.com>
-Subject: Re: [Qemu-devel] [PATCH v3 06/20] hw/intc/arm_gicv3: Add state
- information
-To: =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>
-Cc: qemu-devel@nongnu.org, qemu-arm <qemu-arm@nongnu.org>, 
- Markus Armbruster <armbru@redhat.com>
+References: <20261022-query-reg-v3-0-7ad902b9a7cf@redhat.com>
+ <20261022-query-reg-v3-13-7ad902b9a7cf@redhat.com>
+ <9b038f45-04f7-4753-9ac9-d1836d16058a@vivier.eu>
+In-Reply-To: <9b038f45-04f7-4753-9ac9-d1836d16058a@vivier.eu>
+From: =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>
+Date: Wed, 9 Dec 2026 17:12:19 +0400
+X-Gm-Features: Aa3M54qyB3Q41ZTt_To7-P7952Abk8GWVCUw3O8-wT6q1bnMXQ5_SMyWrNYPZ0E
+Message-ID: <CAMxuvaxLqnNYA+VjTmY8V5THtKq2NytC30i=KxFxi6afC7ULhw@mail.gmail.com>
+Subject: Re: [PATCH v3 13/18] target/m68k: expose system registers to monitors
+ via gdbstub
+To: Laurent Vivier <laurent@vivier.eu>
+Cc: qemu-devel@nongnu.org, "Dr. David Alan Gilbert" <dave@treblig.org>, 
+ =?UTF-8?B?QWxleCBCZW5uw6ll?= <alex.bennee@linaro.org>, 
+ =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>, 
+ Zhao Liu <zhao1.liu@intel.com>, Peter Maydell <peter.maydell@linaro.org>, 
+ Chinmay Rath <rathc@linux.ibm.com>, Nicholas Piggin <npiggin@gmail.com>, 
+ Glenn Miles <milesg@linux.ibm.com>, Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ Palmer Dabbelt <palmer@dabbelt.com>,
+ Alistair Francis <alistair.francis@wdc.com>, 
+ Weiwei Li <liwei1518@gmail.com>, 
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
+ Chao Liu <chao.liu@processmission.com>, Max Filippov <jcmvbkbc@gmail.com>,
+ qemu-arm@nongnu.org, qemu-ppc@nongnu.org, qemu-riscv@nongnu.org, 
+ Paolo Bonzini <pbonzini@redhat.com>,
+ Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>, 
+ Artyom Tarasenko <atar4qemu@gmail.com>, Helge Deller <deller@gmx.de>, 
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Warner Losh <imp@bsdimp.com>, Kyle Evans <kevans@freebsd.org>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: HLXONiu4JKUyyGT1fdppsmeCfIN37TuQgvKABem3o0c_1796821952
+X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1131;
- envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x1131.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=mlureau@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -35
+X-Spam_score: -3.6
+X-Spam_bar: ---
+X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -120,68 +125,230 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 9 Dec 2026 at 07:35, Philippe Mathieu-Daud=C3=A9
-<philmd@oss.qualcomm.com> wrote:
+Hi
+
+On Mon, Nov 2, 2026 at 4:00=E2=80=AFPM Laurent Vivier <laurent@vivier.eu> w=
+rote:
 >
-> (commit 07e2034d0817b8006ae4eff07d9d67169d52855a, old)
->
-> On 14/6/16 16:38, Peter Maydell wrote:
-> > From: Pavel Fedin <p.fedin@samsung.com>
+> Le 22/10/2026 =C3=A0 12:56, Marc-Andr=C3=A9 Lureau a =C3=A9crit :
+> > Replace the HMP-specific MonitorDef with a GDB feature that exposes
+> > supervisor stack pointers (ssp, usp, isp), function code registers (sfc=
+,
+> > dfc), MMU registers (urp, srp, dttr0/1, ittr0/1, mmusr) as read-only
+> > system registers through the internal GDB coprocessor interface.
 > >
-> > Add state information to GICv3 object structure and implement
-> > arm_gicv3_common_reset().
-
-> > +    s->cpu =3D g_new0(GICv3CPUState, s->num_cpu);
-> > +
-> > +    for (i =3D 0; i < s->num_cpu; i++) {
-> > +        CPUState *cpu =3D qemu_get_cpu(i);
-> > +        uint64_t cpu_affid;
-> > +        int last;
-> > +
-> > +        s->cpu[i].cpu =3D cpu;
-> > +        s->cpu[i].gic =3D s;
-> > +
-> > +        /* Pre-construct the GICR_TYPER:
-> > +         * For our implementation:
-> > +         *  Top 32 bits are the affinity value of the associated CPU
-> > +         *  CommonLPIAff =3D=3D 01 (redistributors with same Aff3 shar=
-e LPI table)
-> > +         *  Processor_Number =3D=3D CPU index starting from 0
-> > +         *  DPGS =3D=3D 0 (GICR_CTLR.DPG* not supported)
-> > +         *  Last =3D=3D 1 if this is the last redistributor in a serie=
-s of
-> > +         *            contiguous redistributor pages
-> > +         *  DirectLPI =3D=3D 0 (direct injection of LPIs not supported=
-)
-> > +         *  VLPIS =3D=3D 0 (virtual LPIs not supported)
-> > +         *  PLPIS =3D=3D 0 (physical LPIs not supported)
-> > +         */
-> > +        cpu_affid =3D object_property_get_int(OBJECT(cpu), "mp-affinit=
-y", NULL);
+> > Signed-off-by: Marc-Andr=C3=A9 Lureau <marcandre.lureau@redhat.com>
+> > ---
+> >   configs/targets/m68k-softmmu.mak |  2 +-
+> >   gdbstub/gdb-xml/m68k-system.xml  | 32 ++++++++++++++++++++++++++
+> >   target/m68k/cpu.c                | 22 ------------------
+> >   target/m68k/helper.c             | 49 +++++++++++++++++++++++++++++++=
+++++++++-
+> >   4 files changed, 81 insertions(+), 24 deletions(-)
+> >
+> > diff --git a/configs/targets/m68k-softmmu.mak b/configs/targets/m68k-so=
+ftmmu.mak
+> > index 0bc889f326e3..f3ac9b74c862 100644
+> > --- a/configs/targets/m68k-softmmu.mak
+> > +++ b/configs/targets/m68k-softmmu.mak
+> > @@ -1,4 +1,4 @@
+> >   TARGET_ARCH=3Dm68k
+> >   TARGET_BIG_ENDIAN=3Dy
+> > -TARGET_XML_FILES=3D cf-core.xml cf-fp.xml m68k-core.xml m68k-fp.xml
+> > +TARGET_XML_FILES=3D cf-core.xml cf-fp.xml m68k-core.xml m68k-fp.xml m6=
+8k-system.xml
+> >   TARGET_LONG_BITS=3D32
+> > diff --git a/gdbstub/gdb-xml/m68k-system.xml b/gdbstub/gdb-xml/m68k-sys=
+tem.xml
+> > new file mode 100644
+> > index 000000000000..0a91be0edc00
+> > --- /dev/null
+> > +++ b/gdbstub/gdb-xml/m68k-system.xml
+> > @@ -0,0 +1,32 @@
+> > +<?xml version=3D"1.0"?>
+> > +<!--
+> > +  SPDX-License-Identifier: GPL-2.0-or-later
+> > +-->
+> > +<!DOCTYPE feature SYSTEM "gdb-target.dtd">
+> > +<!-- System-register values are read-only; writes are ignored. -->
+> > +<feature name=3D"org.qemu.gdb.m68k.system">
+> > +  <reg name=3D"ssp" bitsize=3D"32" type=3D"uint32"
+> > +       group=3D"qemu-debug" save-restore=3D"no"/>
+> > +  <reg name=3D"usp" bitsize=3D"32" type=3D"uint32"
+> > +       group=3D"qemu-debug" save-restore=3D"no"/>
+> > +  <reg name=3D"isp" bitsize=3D"32" type=3D"uint32"
+> > +       group=3D"qemu-debug" save-restore=3D"no"/>
 >
-> Design question, do we really need to access this field with QOM
-> getter? It is initialized as ARM64_AFFINITY_MASK =3D 0xFF00FFFFFF or
-> set externally. What do we gain in parsing it (besides discarding
-> error with errp=3DNULL)?
-> Is it not safe to directly access the field instead?:
+> I think ssp, usp and isp can be type=3D"data_ptr"
+
+Yes, let's treat them like "sp"
+
 >
->             cpu_affid =3D ARM_CPU(cs)->mp_affinity;
+> > +  <reg name=3D"sfc" bitsize=3D"32" type=3D"uint32"
+> > +       group=3D"qemu-debug" save-restore=3D"no"/>
+> > +  <reg name=3D"dfc" bitsize=3D"32" type=3D"uint32"
+> > +       group=3D"qemu-debug" save-restore=3D"no"/>
+> > +  <reg name=3D"urp" bitsize=3D"32" type=3D"uint32"
+> > +       group=3D"qemu-debug" save-restore=3D"no"/>
+> > +  <reg name=3D"srp" bitsize=3D"32" type=3D"uint32"
+> > +       group=3D"qemu-debug" save-restore=3D"no"/>
+> > +  <reg name=3D"dttr0" bitsize=3D"32" type=3D"uint32"
+> > +       group=3D"qemu-debug" save-restore=3D"no"/>
+> > +  <reg name=3D"dttr1" bitsize=3D"32" type=3D"uint32"
+> > +       group=3D"qemu-debug" save-restore=3D"no"/>
+> > +  <reg name=3D"ittr0" bitsize=3D"32" type=3D"uint32"
+> > +       group=3D"qemu-debug" save-restore=3D"no"/>
+> > +  <reg name=3D"ittr1" bitsize=3D"32" type=3D"uint32"
+> > +       group=3D"qemu-debug" save-restore=3D"no"/>
+> > +  <reg name=3D"mmusr" bitsize=3D"32" type=3D"uint32"
+> > +       group=3D"qemu-debug" save-restore=3D"no"/>
+> > +</feature>
+> > diff --git a/target/m68k/cpu.c b/target/m68k/cpu.c
+> > index 9b52ad5fc234..ad7303305848 100644
+> > --- a/target/m68k/cpu.c
+> > +++ b/target/m68k/cpu.c
+> > @@ -25,7 +25,6 @@
+> >   #include "disas/capstone.h"
+> >   #ifndef CONFIG_USER_ONLY
+> >   #include "migration/vmstate.h"
+> > -#include "monitor/hmp.h"
+> >   #endif
+> >
+> >   #include "cpu.h"
+> > @@ -666,32 +665,11 @@ static const VMStateDescription vmstate_m68k_cpu =
+=3D {
+> >       },
+> >   };
+> >
+> > -#ifdef CONFIG_HMP
+> > -static const MonitorDef m68k_monitor_defs[] =3D {
+> > -    { "ssp", offsetof(CPUM68KState, sp[0]) },
+> > -    { "usp", offsetof(CPUM68KState, sp[1]) },
+> > -    { "isp", offsetof(CPUM68KState, sp[2]) },
+> > -    { "sfc", offsetof(CPUM68KState, sfc) },
+> > -    { "dfc", offsetof(CPUM68KState, dfc) },
+> > -    { "urp", offsetof(CPUM68KState, mmu.urp) },
+> > -    { "srp", offsetof(CPUM68KState, mmu.srp) },
+> > -    { "dttr0", offsetof(CPUM68KState, mmu.ttr[M68K_DTTR0]) },
+> > -    { "dttr1", offsetof(CPUM68KState, mmu.ttr[M68K_DTTR1]) },
+> > -    { "ittr0", offsetof(CPUM68KState, mmu.ttr[M68K_ITTR0]) },
+> > -    { "ittr1", offsetof(CPUM68KState, mmu.ttr[M68K_ITTR1]) },
+> > -    { "mmusr", offsetof(CPUM68KState, mmu.mmusr) },
+> > -    { NULL },
+> > -};
+> > -#endif
+> > -
+> >   #include "hw/core/sysemu-cpu-ops.h"
+> >
+> >   static const struct SysemuCPUOps m68k_sysemu_ops =3D {
+> >       .has_work =3D m68k_cpu_has_work,
+> >       .get_phys_addr_debug =3D m68k_cpu_get_phys_addr_debug,
+> > -#ifdef CONFIG_HMP
+> > -    .monitor_defs =3D m68k_monitor_defs,
+> > -#endif
+> >   };
+> >   #endif /* !CONFIG_USER_ONLY */
+> >
+> > diff --git a/target/m68k/helper.c b/target/m68k/helper.c
+> > index 5f91d206f596..1a29eaaf37f6 100644
+> > --- a/target/m68k/helper.c
+> > +++ b/target/m68k/helper.c
+> > @@ -123,6 +123,48 @@ static int m68k_fpu_gdb_set_reg(CPUState *cs, uint=
+8_t *mem_buf, int n)
+> >       return 0;
+> >   }
+> >
+> > +#ifndef CONFIG_USER_ONLY
+> > +static int m68k_gdb_read_system_register(CPUState *cs, GByteArray *buf=
+, int n)
+> > +{
+> > +    CPUM68KState *env =3D cpu_env(cs);
+> > +    static const int stacks[] =3D { M68K_SSP, M68K_USP, M68K_ISP };
+> > +
+> > +    if (n >=3D 0 && n < ARRAY_SIZE(stacks)) {
+> > +        int sp =3D stacks[n];
+> > +
+> > +        return gdb_get_reg32(buf, env->sp[sp]);
+> > +    }
+>
+> Why do we need stacks[]?
+>
+> Could it be:
+>
+> > +    switch (n) {
+>
+>         case 0: case 1: case 2:
+>             return gdb_get_reg32(buf, env->sp[n]);
 
-My general rule of thumb is that one device shouldn't be
-peeking into the internal fields of another device if there's
-a more public API for getting the information. The GICv3 is
-more tightly tied to the CPU than most, so there are definitely
-places where they are more closely coupled, though.
+yes, thanks for the suggestion
 
-I suspect in this particular case I was also trying to avoid
-having the GIC source file have to include the arm cpu.h header.
-
--- PMM
+>
+> > +    case 3:
+> > +        return gdb_get_reg32(buf, env->sfc);
+> > +    case 4:
+> > +        return gdb_get_reg32(buf, env->dfc);
+> > +    case 5:
+> > +        return gdb_get_reg32(buf, env->mmu.urp);
+> > +    case 6:
+> > +        return gdb_get_reg32(buf, env->mmu.srp);
+> > +    case 7:
+> > +        return gdb_get_reg32(buf, env->mmu.ttr[M68K_DTTR0]);
+> > +    case 8:
+> > +        return gdb_get_reg32(buf, env->mmu.ttr[M68K_DTTR1]);
+> > +    case 9:
+> > +        return gdb_get_reg32(buf, env->mmu.ttr[M68K_ITTR0]);
+> > +    case 10:
+> > +        return gdb_get_reg32(buf, env->mmu.ttr[M68K_ITTR1]);
+> > +    case 11:
+> > +        return gdb_get_reg32(buf, env->mmu.mmusr);
+> > +    default:
+> > +        return 0;
+> > +    }
+> > +}
+> > +
+> > +static int m68k_gdb_write_system_register(CPUState *cs, uint8_t *buf, =
+int n)
+> > +{
+> > +    /* These registers are exposed for inspection only. Ignore writes.=
+ */
+> > +    return 4;
+> > +}
+> > +#endif
+> > +
+> >   void m68k_cpu_init_gdb(M68kCPU *cpu)
+> >   {
+> >       CPUState *cs =3D CPU(cpu);
+> > @@ -135,7 +177,12 @@ void m68k_cpu_init_gdb(M68kCPU *cpu)
+> >           gdb_register_coprocessor(cs, m68k_fpu_gdb_get_reg, m68k_fpu_g=
+db_set_reg,
+> >                                    gdb_find_static_feature("m68k-fp.xml=
+"));
+> >       }
+> > -    /* TODO: Add [E]MAC registers.  */
+> > +    /* TODO: Add [E]MAC registers. */
+> > +#ifndef CONFIG_USER_ONLY
+> > +    gdb_register_internal_coprocessor(cs, m68k_gdb_read_system_registe=
+r,
+> > +                                      m68k_gdb_write_system_register,
+> > +                                      gdb_find_static_feature("m68k-sy=
+stem.xml"));
+> > +#endif
+> >   }
+> >
+> >   void HELPER(cf_movec_to)(CPUM68KState *env, uint32_t reg, uint32_t va=
+l)
+> >
+>
+> Otherwise it looks good to me.
+>
+> Thanks,
+> Laurent
+>
 

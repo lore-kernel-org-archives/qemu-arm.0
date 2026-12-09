@@ -1,60 +1,59 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 375EE606A32F
-	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 14:42:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB8D606A32D
+	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 14:43:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=W6jeBAE0
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PCO3sPJL
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xbIse-0001ki-RW; Wed, 09 Dec 2026 09:42:52 -0500
+	id 1xbIsN-0001Lh-IW; Wed, 09 Dec 2026 09:42:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xbIs7-0001BD-RG
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 09:42:23 -0500
+ id 1xbIs0-00019g-5f
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 09:42:16 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xbIs1-0000XP-N7
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 09:42:19 -0500
+ id 1xbIrq-0000H2-Tp
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 09:42:05 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796827333;
+ s=mimecast20190719; t=1796827322;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=xw5HsiTD0wiuy+Gr7dHGulItEeO5xOGbRkQZE8XNutM=;
- b=W6jeBAE04N+UIi5sFJGHZE8uRwb7KFMwmQv6t1yqV+Ria8O1n2NYXGctUejSg0gVNXAp2L
- IUpOv5HQaATJ72rhcfYIQ7b9FarG2qv54+oxHcDeszzYjsmOYZNhtyZtkU2MlwSwNkXrPY
- Fq+dg/Etk7egswgD7CSqI9n+/W6kWrI=
+ bh=zlfwsPGlJR64NTI8aU8Awq/CCNmLWhlVtf3Kz66cbO8=;
+ b=PCO3sPJLHUMLzi3kX5OyP6jXHYJ4zgqkIPwKFET7u45QsRanpLSfkXi3iScr3salhGyMvJ
+ UP9OQcCGbisIQjKfM/eE7gwhN0Xuzy7SnwODJilO6ZS3PexQpTR8C/RAe2MlgELvU7aIy/
+ rtGEip7HufC/pqZF1TaNs2UPMwS3f10=
 X-MC-Rep: binary re single
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-385-XYUwJlwcMHy90_op3kuMcw-1; Wed,
- 9 Dec 2026 14:42:00 +0000
-X-MC-Unique: XYUwJlwcMHy90_op3kuMcw-1
-X-Mimecast-MFC-AGG-ID: XYUwJlwcMHy90_op3kuMcw_1796827315
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-17-9X0DKsHTO3a81do-oCwmjQ-1; Wed,
+ 9 Dec 2026 14:41:56 +0000
+X-MC-Unique: 9X0DKsHTO3a81do-oCwmjQ-1
+X-Mimecast-MFC-AGG-ID: 9X0DKsHTO3a81do-oCwmjQ_1796827309
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 5C93D1801362; Wed,  9 Dec 2026 14:41:55 +0000 (UTC)
+ by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id C613B19AA3C9; Wed,  9 Dec 2026 14:41:48 +0000 (UTC)
 Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
- by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 47B2D19560B8; Wed,  9 Dec 2026 14:41:53 +0000 (UTC)
+ by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id 9F0BC3000C24; Wed,  9 Dec 2026 14:41:47 +0000 (UTC)
 From: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-Date: Wed, 09 Dec 2026 17:57:59 +0400
-Subject: [PATCH v4 06/17] target/i386: fix FPU tag word in GDB register
- read
+Date: Wed, 09 Dec 2026 17:57:57 +0400
+Subject: [PATCH v4 04/17] gdbstub: add gdb_register_internal_coprocessor()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261209-query-reg-v4-6-ede1d5c5856c@redhat.com>
+Message-Id: <20261209-query-reg-v4-4-ede1d5c5856c@redhat.com>
 References: <20261209-query-reg-v4-0-ede1d5c5856c@redhat.com>
 In-Reply-To: <20261209-query-reg-v4-0-ede1d5c5856c@redhat.com>
 To: qemu-devel@nongnu.org
@@ -77,40 +76,40 @@ Cc: "Dr. David Alan Gilbert" <dave@treblig.org>,
  Artyom Tarasenko <atar4qemu@gmail.com>, Helge Deller <deller@gmx.de>, 
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
  Warner Losh <imp@bsdimp.com>, Kyle Evans <kevans@freebsd.org>, 
- =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>, 
- Richard Henderson <richard.henderson@linaro.org>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4417;
+ =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9140;
  i=marcandre.lureau@redhat.com; h=from:subject:message-id;
- bh=Hojl/DhPG82EXtaycTHd8VJ3t4jtZL3wOL9U1aQFS2c=;
- b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrGWiYThNFG+IONXaPQ2lhklCWDCnNO2scgLCGp
- A8P6jfzcZmJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCaxlomAAKCRDa6OEJdZac
- 5SQiD/0R+vYQViKcI86V9B/CHaQalUMp+od466aM++YzrAk0ZhNHFss/onChMl67M4Jnfi6LaKU
- Xwt5mEg2uLDktXrAkLlXAinNk87q4Jh44KjVj55YDH1dFJ5Axw/QM/hPZgruKwazLZYkfMiKPzy
- UxcDagsUa4B3ZABbe878WlrZ+m/O9fX5X9ZsPtcajfCsj6a5Cqb4q546MErR2uKscSY5fyFDDD8
- JuIudYN/uu4ZYl7FUBYiWft/wOjO2TNBoHLmsdrD81TO0dRyYjWwIaTCfXiemwcDuCznfgdqoQw
- XJs+XA0FNOyUzW7C4bsckMPrgDOkRe4R8Ige8v5gh+O9YdCF6O30OwUtREh/k5+jI+GfEHGC9A0
- ZouZLDH85aoKum/IDJ81Ie7gKtLJNxd0n1yhvHKz5CQoXHNr5rj0w51XDRDgC25uSHv2hu+V8bK
- shylNn7bCbABjoekrJxOIqj15XJirb++FGfiWG6+76h9pys7MTpeLt4HtZNSoCG/j387VeEfjcv
- GuO43XBqi8iX2SKxUaU2Yv5upPMO05lNyxwB5V5zkaX79FTxQsCR5l/iI6P+VDtEsaod9DMoaoV
- 9QuTgizKqV6Y9awiGyNCqMsCdOdJv9vB4MObsdYJc5mt86NgkuT/RnAl2QujBRObXEPXBerYoNR
- 0najoaS1mVY2maQ==
+ bh=GREgnFINeHGA2oTTb9I0EN+sYo4Ap22kItUQ568dKpI=;
+ b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrGWiYK6DuhJO7JzYKfZkcSRlZwnwsp3c+rUVqQ
+ bGNPJrzpU6JAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCaxlomAAKCRDa6OEJdZac
+ 5RreD/9IY+SJtWMikJ8I5uLNm9U6fOFkTabnbSHgQ/DILTGeTIESqG7KzJ11lQXEPLhhzA7FXky
+ A1IaRfaRhMk9iuiYGdXQf8YHBkwXm0fft5kG7xciv1bdLyN1/5ocY+aPOyK5Xt0qODybM4Mm399
+ MgRPZa+mtPNiQBtWOBCSmMo82ndHEqHfyiqMX2EhwAoS3delzFgzM47j+3DCuhmoUS7fp0vpylT
+ 00eg7O7PcQe1jkuXlmADkYTSYjSue8aQZYOxFbDO5Y2KjiQvrS/P3OkWFliZ7w/CMIr+WKfG+zd
+ BQyoJNsdTqq0xZKn5b/Cxs612SVYsz8bjeLoO4wmSuMUr81aQ22k2EZw3/iHxYlylBU+qEQbs1J
+ Ra/A4o9bg8YkUds/NrQGt9q4uzI0uoY2VYzQH1gFxHo6KVf3q2p4F6W5fmxd2y4DOyzSI1fQCso
+ 0V7raySZ8I0DHsQO/3WayrBq8yLlmejg0Aid990xA5UAYhii+sjDrB3+z+MS/3tMHQRKGxBX1It
+ uj+kZvfR8foaaCW/myHrR3XktK8r0ivS3Riic5wK9g54cTlxyNXACzoni2wJWEGXrA9opdR3KRd
+ fKNUg+iME0ZLXgX5x5j8O2t73oHShK3lpcBaTyKfnnXku2L/9M2VCz93AaLF4UQeD3BlnpIy3xG
+ zfaDa8pAk0iJyEQ==
 X-Developer-Key: i=marcandre.lureau@redhat.com; a=openpgp;
  fpr=87A9BD933F87C606D276F62DDAE8E10975969CE5
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-X-Mimecast-MFC-PROC-ID: 1epKttdFI4xwQGMyHdpVzpGPKembweN0HoZsxkOdPDs_1796827315
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+X-Mimecast-MFC-PROC-ID: cscCkrX5bwdMxs1_dtzXha4rGjJMnKSZ_sDDSsRGQ_M_1796827309
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=170.10.129.124;
  envelope-from=marcandre.lureau@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -35
-X-Spam_score: -3.6
-X-Spam_bar: ---
-X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
+X-Spam_score_int: -2
+X-Spam_score: -0.3
+X-Spam_bar: /
+X-Spam_report: (-0.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -129,128 +128,229 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The GDB stub was returning a hardcoded 0 for the x87 FPU tag word
-register (ftag). Factor out cpu_compute_fptag() helper. Simplify a
-little bit the code by dropping unnecessary CPU_LDoubleU
-reinterpretation, building the value 0..7, avoiding signed-shifting.
+Add support for registering coprocessor features that are only visible
+to QEMU's internal APIs (HMP monitor $register expressions, plugins) but
+hidden from GDB's target description XML.
 
+When a feature is registered as internal:
+- It is excluded from the target.xml sent to GDB
+- Its XML is not served via qXfer:features:read
+- 'p'/'P' packets for internal register numbers return E14
+
+This is useful for exposing system registers to the HMP monitor without
+affecting GDB's register namespace. Exposing aliases or synthetic
+registers through GDB's target description can cause problems: name
+collisions with GDB's pseudo-registers, independent register caching,
+and missing DWARF unwind rules.
+
+Internal features must be registered after all GDB-visible features to
+keep remote register numbering consistent. This ordering is enforced
+with an assertion.
+
+Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 ---
- target/i386/cpu.c            | 28 ++++++++++++++++++++++++++++
- target/i386/cpu.h            |  9 +++++++++
- target/i386/gdbstub.c        |  2 +-
- target/i386/tcg/fpu_helper.c | 24 ++----------------------
- 4 files changed, 40 insertions(+), 23 deletions(-)
+ gdbstub/gdbstub.c      | 71 ++++++++++++++++++++++++++++++++++++++++++++------
+ include/exec/gdbstub.h | 21 +++++++++++++++
+ 2 files changed, 84 insertions(+), 8 deletions(-)
 
-diff --git a/target/i386/cpu.c b/target/i386/cpu.c
-index 99c47210efcf..60d076d6b402 100644
---- a/target/i386/cpu.c
-+++ b/target/i386/cpu.c
-@@ -9402,6 +9402,34 @@ const char *x86_exception_name(int excp)
-     return STR_ARRAY_ELEM_OR_NULL(excp_names, excp) ?: "unknown";
+diff --git a/gdbstub/gdbstub.c b/gdbstub/gdbstub.c
+index afe75fd71c9b..a84b13ac637a 100644
+--- a/gdbstub/gdbstub.c
++++ b/gdbstub/gdbstub.c
+@@ -54,6 +54,7 @@ typedef struct GDBRegisterState {
+     gdb_get_reg_cb get_reg;
+     gdb_set_reg_cb set_reg;
+     const GDBFeature *feature;
++    bool internal; /* hidden from GDB, accessible via API/monitor */
+ } GDBRegisterState;
+ 
+ GDBState gdbserver_state;
+@@ -385,6 +386,11 @@ static const char *get_feature_xml(const char *p, const char **newp,
+             }
+             for (guint i = 0; i < cpu->gdb_regs->len; i++) {
+                 r = &g_array_index(cpu->gdb_regs, GDBRegisterState, i);
++                /* The core target.xml feature must never be internal. */
++                g_assert(i > 0 || !r->internal);
++                if (r->internal) {
++                    continue;
++                }
+                 g_ptr_array_add(
+                     xml,
+                     g_markup_printf_escaped("<xi:include href=\"%s\"/>",
+@@ -400,6 +406,9 @@ static const char *get_feature_xml(const char *p, const char **newp,
+     /* Is it one of the features? */
+     for (guint i = 0; i < cpu->gdb_regs->len; i++) {
+         r = &g_array_index(cpu->gdb_regs, GDBRegisterState, i);
++        if (r->internal) {
++            continue;
++        }
+         if (strncmp(p, r->feature->xmlname, len) == 0) {
+             return r->feature->xml;
+         }
+@@ -563,13 +572,14 @@ int gdb_write_register(CPUState *cpu, uint8_t *mem_buf, int reg)
+ 
+ static void gdb_register_feature(CPUState *cpu, int base_reg,
+                                  gdb_get_reg_cb get_reg, gdb_set_reg_cb set_reg,
+-                                 const GDBFeature *feature)
++                                 const GDBFeature *feature, bool internal)
+ {
+     GDBRegisterState s = {
+         .base_reg = base_reg,
+         .get_reg = get_reg,
+         .set_reg = set_reg,
+-        .feature = feature
++        .feature = feature,
++        .internal = internal
+     };
+ 
+     trace_gdbxml_register_feature(feature->name, feature->xmlname,
+@@ -605,7 +615,7 @@ void gdb_init_cpu(CPUState *cpu)
+         assert(feature->base_reg == 0);
+         gdb_register_feature(cpu, 0,
+                              cc->gdb_read_register, cc->gdb_write_register,
+-                             feature);
++                             feature, false);
+         cpu->gdb_next_base_reg = cpu->gdb_num_g_regs = feature->num_regs;
+     } else {
+         cpu->gdb_next_base_reg = cpu->gdb_num_g_regs = cc->gdb_num_core_regs;
+@@ -616,20 +626,26 @@ void gdb_init_cpu(CPUState *cpu)
+                           cc->gdb_num_core_regs);
  }
  
-+uint16_t cpu_compute_fptag(CPUX86State *env)
-+{
-+    uint16_t fptag = 0;
-+
-+    for (int i = 0; i < 8; i++) {
-+        unsigned tag;
-+
-+        if (env->fptags[i]) {
-+            tag = 3; /* empty */
-+        } else {
-+            floatx80 f = env->fpregs[i].d;
-+            uint16_t exponent = f.high & 0x7fff;
-+            uint64_t mantissa = f.low;
-+
-+            if (exponent == 0 && mantissa == 0) {
-+                tag = 1; /* zero */
-+            } else if (exponent == 0 || exponent == 0x7fff ||
-+                       !(mantissa & (1ULL << 63))) {
-+                tag = 2; /* NaNs, infinity, denormal */
-+            } else {
-+                tag = 0; /* valid */
-+            }
+-void gdb_register_coprocessor(CPUState *cpu,
+-                              gdb_get_reg_cb get_reg, gdb_set_reg_cb set_reg,
+-                              const GDBFeature *feature)
++static void do_gdb_register_coprocessor(CPUState *cpu,
++                                        gdb_get_reg_cb get_reg,
++                                        gdb_set_reg_cb set_reg,
++                                        const GDBFeature *feature,
++                                        bool internal)
+ {
+     GDBRegisterState *s;
+     guint i;
+     int base_reg = cpu->gdb_next_base_reg;
+ 
+     for (i = 0; i < cpu->gdb_regs->len; i++) {
+-        /* Check for duplicates.  */
+         s = &g_array_index(cpu->gdb_regs, GDBRegisterState, i);
++        /* Check for duplicates. */
+         if (s->feature == feature) {
+             return;
+         }
++        /* GDB-visible features must not follow internal ones.  */
++        if (!internal) {
++            g_assert(!s->internal);
 +        }
-+        fptag |= tag << (2 * i);
-+    }
-+    return fptag;
+     }
+ 
+     if (base_reg < feature->base_reg) {
+@@ -637,12 +653,27 @@ void gdb_register_coprocessor(CPUState *cpu,
+                                               feature->base_reg);
+         base_reg = feature->base_reg;
+     }
+-    gdb_register_feature(cpu, base_reg, get_reg, set_reg, feature);
++    gdb_register_feature(cpu, base_reg, get_reg, set_reg, feature, internal);
+ 
+     /* Add to end of list.  */
+     cpu->gdb_next_base_reg = base_reg + feature->num_regs;
+ }
+ 
++void gdb_register_coprocessor(CPUState *cpu,
++                              gdb_get_reg_cb get_reg, gdb_set_reg_cb set_reg,
++                              const GDBFeature *feature)
++{
++    do_gdb_register_coprocessor(cpu, get_reg, set_reg, feature, false);
 +}
 +
- static void x86_cpu_reset_hold(Object *obj, ResetType type)
++void gdb_register_internal_coprocessor(CPUState *cpu,
++                                       gdb_get_reg_cb get_reg,
++                                       gdb_set_reg_cb set_reg,
++                                       const GDBFeature *feature)
++{
++    do_gdb_register_coprocessor(cpu, get_reg, set_reg, feature, true);
++}
++
+ void gdb_unregister_coprocessor_all(CPUState *cpu)
  {
-     CPUState *cs = CPU(obj);
-diff --git a/target/i386/cpu.h b/target/i386/cpu.h
-index 3945e90371ba..1432cbddfe6e 100644
---- a/target/i386/cpu.h
-+++ b/target/i386/cpu.h
-@@ -2991,6 +2991,15 @@ static inline void cpu_set_mxcsr(CPUX86State *env, uint32_t mxcsr)
+     /*
+@@ -1223,6 +1254,18 @@ static void handle_remove_bp(GArray *params, void *user_ctx)
+  * the remote gdb to fallback to older methods.
+  */
+ 
++static bool gdb_register_is_internal(CPUState *cpu, int reg)
++{
++    for (guint i = 0; i < cpu->gdb_regs->len; i++) {
++        GDBRegisterState *r = &g_array_index(cpu->gdb_regs, GDBRegisterState, i);
++
++        if (r->base_reg <= reg && reg < r->base_reg + r->feature->num_regs) {
++            return r->internal;
++        }
++    }
++    return false;
++}
++
+ static void handle_set_reg(GArray *params, void *user_ctx)
+ {
+     int reg_size;
+@@ -1232,6 +1275,12 @@ static void handle_set_reg(GArray *params, void *user_ctx)
+         return;
      }
- }
+ 
++    if (gdb_register_is_internal(gdbserver_state.g_cpu,
++                                 gdb_get_cmd_param(params, 0)->val_ull)) {
++        gdb_put_packet("E14");
++        return;
++    }
++
+     reg_size = strlen(gdb_get_cmd_param(params, 1)->data) / 2;
+     gdb_hextomem(gdbserver_state.mem_buf, gdb_get_cmd_param(params, 1)->data, reg_size);
+     gdb_write_register(gdbserver_state.g_cpu, gdbserver_state.mem_buf->data,
+@@ -1248,6 +1297,12 @@ static void handle_get_reg(GArray *params, void *user_ctx)
+         return;
+     }
+ 
++    if (gdb_register_is_internal(gdbserver_state.g_cpu,
++                                 gdb_get_cmd_param(params, 0)->val_ull)) {
++        gdb_put_packet("E14");
++        return;
++    }
++
+     reg_size = gdb_read_register(gdbserver_state.g_cpu,
+                                  gdbserver_state.mem_buf,
+                                  gdb_get_cmd_param(params, 0)->val_ull);
+diff --git a/include/exec/gdbstub.h b/include/exec/gdbstub.h
+index 75eb4d9c365e..1bc778324758 100644
+--- a/include/exec/gdbstub.h
++++ b/include/exec/gdbstub.h
+@@ -40,6 +40,27 @@ void gdb_register_coprocessor(CPUState *cpu,
+                               gdb_get_reg_cb get_reg, gdb_set_reg_cb set_reg,
+                               const GDBFeature *feature);
  
 +/**
-+ * cpu_compute_fptag - Compute the full 16-bit x87 FPU tag word.
++ * gdb_register_internal_coprocessor() - register internal registers
 + *
-+ * Reconstructs the 16-bit tag word from the fpregs and fptags arrays.
-+ * Each of the 8 physical registers gets a 2-bit tag in bits [2*i+1 : 2*i]:
-+ *   0 = valid, 1 = zero, 2 = special (NaN/Inf/denormal), 3 = empty.
++ * Like gdb_register_coprocessor(), but the feature is NOT exposed to
++ * GDB via the target description XML. The registers are only
++ * accessible through QEMU's internal APIs (HMP monitor ``$register``
++ * expressions via gdb_get_register_list()).
++ *
++ * Internal features must be registered after all GDB-visible features
++ * to avoid register numbering mismatches with GDB.
++ *
++ * @cpu - the CPU associated with registers
++ * @get_reg - get function
++ * @set_reg - set function
++ * @feature - the GDBFeature describing the registers
 + */
-+uint16_t cpu_compute_fptag(CPUX86State *env);
++void gdb_register_internal_coprocessor(CPUState *cpu,
++                                       gdb_get_reg_cb get_reg,
++                                       gdb_set_reg_cb set_reg,
++                                       const GDBFeature *feature);
 +
- static inline void cpu_set_fpuc(CPUX86State *env, uint16_t fpuc)
- {
-      env->fpuc = fpuc;
-diff --git a/target/i386/gdbstub.c b/target/i386/gdbstub.c
-index c0cde26d978c..420ce845eeae 100644
---- a/target/i386/gdbstub.c
-+++ b/target/i386/gdbstub.c
-@@ -186,7 +186,7 @@ int x86_cpu_gdb_read_register(CPUState *cs, GByteArray *mem_buf, int n)
-             return gdb_get_reg32(mem_buf, (env->fpus & ~0x3800) |
-                                           (env->fpstt & 0x7) << 11);
-         case IDX_FP_REGS + 10:
--            return gdb_get_reg32(mem_buf, 0); /* ftag */
-+            return gdb_get_reg32(mem_buf, cpu_compute_fptag(env));
-         case IDX_FP_REGS + 11:
-             return gdb_get_reg32(mem_buf, 0); /* fiseg */
-         case IDX_FP_REGS + 12:
-diff --git a/target/i386/tcg/fpu_helper.c b/target/i386/tcg/fpu_helper.c
-index ef4ca2a0c46e..7a0d9c43b5bf 100644
---- a/target/i386/tcg/fpu_helper.c
-+++ b/target/i386/tcg/fpu_helper.c
-@@ -2459,30 +2459,10 @@ void HELPER(fxam_ST0)(CPUX86State *env)
- static void do_fstenv(X86Access *ac, target_ulong ptr, int data32)
- {
-     CPUX86State *env = ac->env;
--    int fpus, fptag, exp, i;
--    uint64_t mant;
--    CPU_LDoubleU tmp;
-+    int fpus, fptag;
- 
-     fpus = (env->fpus & ~0x3800) | (env->fpstt & 0x7) << 11;
--    fptag = 0;
--    for (i = 7; i >= 0; i--) {
--        fptag <<= 2;
--        if (env->fptags[i]) {
--            fptag |= 3;
--        } else {
--            tmp.d = env->fpregs[i].d;
--            exp = EXPD(tmp);
--            mant = MANTD(tmp);
--            if (exp == 0 && mant == 0) {
--                /* zero */
--                fptag |= 1;
--            } else if (exp == 0 || exp == MAXEXPD
--                       || (mant & (1LL << 63)) == 0) {
--                /* NaNs, infinity, denormal */
--                fptag |= 2;
--            }
--        }
--    }
-+    fptag = cpu_compute_fptag(env);
-     if (data32) {
-         /* 32 bit */
-         access_stl(ac, ptr, env->fpuc);
+ /**
+  * gdb_unregister_coprocessor_all() - unregisters supplemental set of registers
+  * @cpu - the CPU associated with registers
 
 -- 
 2.56.1.663.g77904e546de3

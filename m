@@ -1,93 +1,94 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A1FD606A325
-	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 17:52:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4AB606A31A
+	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 18:05:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=W4oxhU9D;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=g4w4+g98
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=d2AlxnwU;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gnPSBA4A
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xbLq2-0004Nc-BI; Wed, 09 Dec 2026 12:52:22 -0500
+	id 1xbM2N-0007A8-Hf; Wed, 09 Dec 2026 13:05:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jonathan.cameron@oss.qualcomm.com>)
- id 1xbLq0-0004N8-5J
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 12:52:20 -0500
+ id 1xbM1x-00077D-3S
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 13:04:42 -0500
 Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jonathan.cameron@oss.qualcomm.com>)
- id 1xbLpw-0007Sn-Ev
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 12:52:19 -0500
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+ id 1xbM1t-0001oM-Ow
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 13:04:40 -0500
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B9G1c3l3088611
- for <qemu-arm@nongnu.org>; Wed, 9 Dec 2026 17:52:13 GMT
+ 6B9Gg2nf1062773
+ for <qemu-arm@nongnu.org>; Wed, 9 Dec 2026 18:04:34 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 09D+ZTZnkKNF+LEcoekX/NaMVfeBhgpGxageFG4kL9c=; b=W4oxhU9DUgzRRMB1
- znu8cwgaMYggIOBOoWmaXAX9iO3wqiFcMcZX3X1486d4NcNeOyucYpShFlQRw5q3
- 1PPLLWqvHlauggf8GHoppUSoaGyYvhOu2KsDPnDGLLnWvA83KcvtkBNd2Rszkmgg
- ch0GNC/fgcBncx8DWD4ySQaOHSQFAf1H2s+G9yWICL4xPvKSUoxYN8G4581wjtHE
- yM2gwmg0U+d3AVyww759aux9gyYsfGpBinDb8+UtTnrSI5xym80k0Ga0QCGxJXmR
- wBRioHV01WXmfrovx01HFyEp7RYTXv6MF7gSNv6N4tMce0s5ZeofLTPXeYpeSIxx
- bDgIMQ==
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf173u3af-1
+ Fkz8cGvQ2VNq9HJ8gJKth2F9J8GrYVaufOoPRO/5UC8=; b=d2AlxnwUJ1pZsKkt
+ QfScV16SHCeE4s3bwRX1zhhXZ+4qhIdS2lYk7SRaY49HlyXebzvb0aDdHpnD33K7
+ 2da/m3FWpiY8T6gcCmaVMZSw6px8Y41CLq5l7hoC5msRYGYhShb+fthQzUNpD7pr
+ 8vbTySr4YMcqr1JV3N06YBTeua5mWi3H/3XFLH4v/Ur5fsx/TUDdy/69Cu2iC8zA
+ YetR0EBPfTERnD5PrDnZH3bQDSipP0vW4rlq/D77AvOaxK95ZaI3lwzY8dWyd1Fy
+ 2VoE4CuaK1PwOkg+vh47FEs5Im/blGPVm1i9efj9FIRvNeIRXboI09jeP6WBO9Ga
+ mWTU8w==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
+ [74.125.82.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf5xqt2p3-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-arm@nongnu.org>; Wed, 09 Dec 2026 17:52:13 +0000 (GMT)
-Received: by mail-dl1-f69.google.com with SMTP id
- a92af1059eb24-1b5fdc87860so1710226c88.0
- for <qemu-arm@nongnu.org>; Wed, 09 Dec 2026 09:52:13 -0800 (PST)
+ for <qemu-arm@nongnu.org>; Wed, 09 Dec 2026 18:04:34 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id
+ 5a478bee46e88-38531c1a566so3133630eec.1
+ for <qemu-arm@nongnu.org>; Wed, 09 Dec 2026 10:04:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796838732; x=1797443532; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1796839473; x=1797444273; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:organization
  :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=09D+ZTZnkKNF+LEcoekX/NaMVfeBhgpGxageFG4kL9c=;
- b=g4w4+g98wUr4Y0X0nuhfe7tngwsf4vneGUECykafwazuquCmQMKKlDs5ZW9b8oJzOO
- XgUgv6jhUThoNFD8xHxLLuy6CRMnY95NFgHmnffjSUlMkcoGtVCARnc+OAdtJiKP9aaq
- xuk7AOOJIA2K1IEEiBwm5p/U2ZAGd8N+AW86SNUuDo+W+7eE/mu78xCOJLiSJFHYLv7g
- TE/MFm9LzEbT6aFNzvw5t3FtLlFjJXjR7hm+p9FVA79U8FSTRazHnsLkqF4qMYobF+QU
- Nyf6jNDakl0+vG03X2Y3mh+BbuHO7MLGyAcqdyazk6sZmU4uIGskx+L18bAJ1gJzSeLo
- 99Kw==
+ bh=Fkz8cGvQ2VNq9HJ8gJKth2F9J8GrYVaufOoPRO/5UC8=;
+ b=gnPSBA4APjL48SKGkqRs4MegkCkdCIJQ+7+GaBtwvKUCXn1UJFXds38wU7sbShX+U6
+ qAdeBi82uq+Atz8ExCzWsFUOVJIZ39Ew9zLFy5QzeUgk5KFYSs9i6hWg6NPaNrAiZMh8
+ aQNOaFsP4+gaqeq11SUt0bdPUkNlulOjck8CFs3Z4juel1suMCp5UtoXruX2Jw7WGlNg
+ vAFpd0rWQdYxGClDONfCJEb3vxpS199+zG2WO5SEC42Iw0azwnxJQNou+S7enHwACBk+
+ VykNi+/SCVsnsPrHDLXhG3QMmQoh8AZ+0PHM2l0xn4o1VkeLHWZv99MNehWIQ0gj6gtP
+ TdJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796838732; x=1797443532;
+ d=1e100.net; s=20260707; t=1796839473; x=1797444273;
  h=content-transfer-encoding:content-type:mime-version:organization
  :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=09D+ZTZnkKNF+LEcoekX/NaMVfeBhgpGxageFG4kL9c=;
- b=1vRoBxUahdUA3gedvb5O73IvelZgL188q1e7E32syPnHQhCuH9bQhV6+A7LIV2ooJf
- ja3GJrkY68qr1jIqWK6Wcs09DdAwK9jMvbb7Islq/tBspIHHhYteO/DUBz++auFRlXTZ
- IQ+3XIDkO5R1LDDpVUWH5zqTcwAcYpa45ljts/ODD5dr5R5uF+cRlmdI9BC9oRENmtHF
- J7UtBKHgSlVsTktdUrvpVYPwhsvc06/9wHyLdfvn96K27mPWCXeRLEZxzzapgcmGU6Ap
- xeYmUBlM1cAYEm02utkppAft2TEKaNoqHeZfLxYSk0gQjSc25LHY5nXJ+hFoPyp6I6VC
- x+WQ==
+ bh=Fkz8cGvQ2VNq9HJ8gJKth2F9J8GrYVaufOoPRO/5UC8=;
+ b=PRkw0C4t9pbNjmFSWhUULoC5kWcj/lOhMA5Iu/Wrw9FRDX/Veu35fDq0xBTuJqTJb9
+ IXOCdoPQIl8luyz/Dl9Lx2mw2kfWeJSs23BXiAgZ9WAnByFZZicF3HmCNRKC+ZmXlWvq
+ dg/gAhQEN6eJ5KHS5har/OnfTch/SETP7jKLuxV8YjzdmFVYhqSOnEm+JulRls4kV7nU
+ Oow2/5W/XnLLplh0DHP2wlWdw0r8ZVjUI8z5wUc+uFQRzQE1SueT5iN0l9dKlkbh1NIN
+ 5lGGiLEZcfI7UzyuAvn5L3B11Hza+kB++WHFVfsmbt1LyOzbtKbk+Ax9i9DsSRFolk4S
+ ZUKw==
 X-Forwarded-Encrypted: i=1;
- AL+hErFcmeXBMubVckX87KpoCSrU+ss5BBfrcPXGGnOipk18CpvLr1eioa+xxuTg1O1qCNdqrhLBzyQhcg==@nongnu.org
-X-Gm-Message-State: APuU4Z+azI6BwhjWQz9iGyi2B0Y/oJhCoMtCyHQGiBBHGkXyAskKIcV0
- zzaEYESRmzkOuVuKGAMrrnoicoskg2y3p4BEc60F7sePtzaCpWK7foC9YEHolNnIaApvGzM02R7
- HGkzPnctxgfnN1QerIYhEOFAOmPr/xgk8CGHocMux2i4HmnCACsDR19o=
-X-Gm-Gg: AZFdTZcDKFKA8PwM9NmOi3F3NldHlTHCqKQiNZYiRl3DC+Rcj0OpowMsXtqhhTH3HAw
- 0nhF7OoYtSTmUfb+dWS5YerLTzAP+33ga/oFEOgz924dSoKhOWedvgao5EbS7hEk9kMIjEiis0y
- Mnbuau3JqaEj4Rnq6QtRLWNjjVpFSgM1kTrS16eC3hG6AETqlYojE0TuXojh0Ye4PVL0/hCPRKn
- U1pewxRwU4CteSRAJsbwwvAq+bEZeTijYTiA4iBwVwpHaJ6JJOu7qXlzoQE0nsQt0kNxqlyBd+t
- 75zp0h4awtaLFGXf5WWDIIiJh5shYrSdAvHjASP3J14XodKPdsP8zcTi4QKh6SnJSrwFySM4/gA
- cmoZehP+AxL79/PS4Xq3rr72ADLOZ8JhETo2aHjEqd1AH6E7e40O/bTm7HebyW7FhAUfdvAxp
-X-Received: by 2002:a05:7022:b143:20b0:1b5:c472:7e83 with SMTP id
- a92af1059eb24-1b5fe8085e0mr2512596c88.11.1796838732219; 
- Wed, 09 Dec 2026 09:52:12 -0800 (PST)
-X-Received: by 2002:a05:7022:b143:20b0:1b5:c472:7e83 with SMTP id
- a92af1059eb24-1b5fe8085e0mr2512576c88.11.1796838731620; 
- Wed, 09 Dec 2026 09:52:11 -0800 (PST)
+ AL+hErGE9ylQ/s4dk5U/JLlgBcmGQzVWQ+gYF7SdR0mj+GMqqufM8a/ujkpDhiF35JjrdYszb2ZuYuG2Tw==@nongnu.org
+X-Gm-Message-State: AB4q+uHOVuYA1oiHDUYZfzuOovTVVR30y/jEYHK3jqiJL+lbTJcpwsRQ
+ Pn8V6HZYlKJhg5IV82woTmsO8b8DEvf728tgZlmaAlQD5Aem+8uTl6Q9+LvgoSPKStHmLWdvBZk
+ qYn6jRnOjljW6eLu++nJCz2gnqAPVQKAmU9QuPpk9jD5ewsuSEm/+fu0=
+X-Gm-Gg: AZFdTZcPK4ZQ5OFJrm8e9vfcq2I9DZXV4itI19diVQbkRZjvDHHGXUyrBzRiDH8UWrx
+ ZJeujypwCumCt0jYVFdsq6Zjd93VaEV4eZWIEG3IWc1keGCqO0Ke5YfXrDsCJJV66whFMtwrn14
+ ZTTcqX/PksJ4LMvy3JywmhdXVzzCEYP5bQ0+hD3GdH1V4YT2pu1MA4QB4edkNfHsHxtAUouRdPZ
+ U8apFDC9t132IOAm1UduWDBTheHIs8Lbtt/rh5TdZHIyQf7rO8/K0nvP996c4GSOUpaE/AbE1UK
+ rAhKKiDbd6cQSY6xj+NPu+VuRErIghUTenkog2IewopEF1H7/9vMbJiyUC0oioYyD27Bqx3CrDS
+ 6XbiX8mU0OixYqODCp657cIG8Yf/q3ju4YuXbArEzAp5KtutWH/sD+EC+/uJYtqrRI5EVtSxP
+X-Received: by 2002:a05:7301:2402:b0:382:48a5:cd53 with SMTP id
+ 5a478bee46e88-389bc5c202fmr3404370eec.31.1796839473281; 
+ Wed, 09 Dec 2026 10:04:33 -0800 (PST)
+X-Received: by 2002:a05:7301:2402:b0:382:48a5:cd53 with SMTP id
+ 5a478bee46e88-389bc5c202fmr3404330eec.31.1796839472740; 
+ Wed, 09 Dec 2026 10:04:32 -0800 (PST)
 Received: from localhost ([50.35.35.18]) by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b5fe66c8ffsm9495893c88.6.2026.12.09.09.52.10
+ 5a478bee46e88-389becad15fsm10974540eec.2.2026.12.09.10.04.31
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 09:52:11 -0800 (PST)
-Date: Wed, 9 Dec 2026 09:52:08 -0800
+ Wed, 09 Dec 2026 10:04:32 -0800 (PST)
+Date: Wed, 9 Dec 2026 10:04:29 -0800
 From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 To: Jinjie Ruan <ruanjinjie@huawei.com>
 Cc: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
@@ -96,43 +97,43 @@ Cc: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <eblake@redhat.com>, <farosas@suse.de>, <lvivier@redhat.com>,
  <qemu-arm@nongnu.org>, <qemu-devel@nongnu.org>, <fustini@kernel.org>,
  <jic23@kernel.org>
-Subject: Re: [PATCH v2 07/29] hw/arm/mpam: Add MPAM MSC register map
-Message-ID: <20261209095208.000042b9@oss.qualcomm.com>
-In-Reply-To: <20261208035813.3983305-8-ruanjinjie@huawei.com>
+Subject: Re: [PATCH v2 18/29] hw/arm/mpam: Implement PARTID narrowing
+Message-ID: <20261209100429.0000699c@oss.qualcomm.com>
+In-Reply-To: <20261208035813.3983305-19-ruanjinjie@huawei.com>
 References: <20261208035813.3983305-1-ruanjinjie@huawei.com>
- <20261208035813.3983305-8-ruanjinjie@huawei.com>
+ <20261208035813.3983305-19-ruanjinjie@huawei.com>
 Organization: Qualcomm
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: c-c6qZb4CYI4K4Eg_Y7SVOBKAndjiVfZ
-X-Authority-Analysis: v=2.4 cv=Ut72pOwB c=1 sm=1 tr=0 ts=6b19954d cx=c_pps
- a=kVLUcbK0zfr7ocalXnG1qA==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
+X-Authority-Analysis: v=2.4 cv=OJWyTiaB c=1 sm=1 tr=0 ts=6b199832 cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
  a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=GaQpPoNlAAAA:8 a=i0EeH86SAAAA:8 a=T1QGqKIy6Hyzu0xceqMA:9 a=CjuIK1q_8ugA:10
- a=vr4QvYf-bLy2KjpDp97w:22 a=xF5q_uoM5gZT5J3czcBi:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA2NyBTYWx0ZWRfX9qzcB95UOfJS
- JdBluFNZ6rJeCa+SiHSfv56mid8eYL2lmjL+25AFZFHDoYBBivrGOB88wgFetsvggcC/FLmB/5s
- QOkaRb46EdbYQtF0yq/EbLrKA80IvaM=
-X-Proofpoint-ORIG-GUID: c-c6qZb4CYI4K4Eg_Y7SVOBKAndjiVfZ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA2NyBTYWx0ZWRfX5d0F46w/oQUW
- h74xa3Pyg1PJG87qbwdCcgw0CMW9M4unaXkmYGZm6CUsvFm8Dkj+UlQYFN7+5YblKq0rc/Y0Yx8
- guWzWTZ+Dh2/GcRDeUDY0gGIDgYDGE/+6mpVf0Tl4yLP0g+nt+x3jFDJMZM5aB1I/OreGVS41M7
- oXrPs0DWPL+ypRIa/UtR57qlBK8iQWysM2XiBKw5LZ4ydVG3gWpvLC4vK0EJoAeRUqNpQoojdpq
- 77I1y3PNG2YuyfCJ/Qkq4OzFNplLUBaVYUL6EuHlTj6+PmfJ8eP48e85R0WiqK8QW/KEPn8ZJjz
- J8oBbt54ySHs+PFwKyrtNVvesdKsjwNn7YpYP5JI+RhjOGPigbFjP/LFqM1iyoE/GzzwnOymtQ/
- B8cnUE9TumaJFmNyB6yS8nfMGp4a8QDdhuv7JFVoc1oa1FEurMn/Hzk+WpRO4b65B3WCrGoFbsF
- 7ggc9AMgQxDnhkY7u4g==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=NLiCwHATAAAA:8 a=i0EeH86SAAAA:8 a=EUspDBNiAAAA:8 a=jgLHWdvdctox675nF0YA:9
+ a=CjuIK1q_8ugA:10 a=bBxd6f-gb0O0v-kibOvt:22 a=F9tHCgz3TLBaZgltkx5D:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA2NyBTYWx0ZWRfX2Wm7Ij27wrHV
+ GdSq3Yh+uYGvg5HtUgDgTQOwPfDMV6s0QVkUEWvqeIFokUoYe5LRHuRvdCyXCP0BRXuCjJepdYe
+ kpAt+27x8U3NHyO4mzF33bHqZhPfun4=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA2NyBTYWx0ZWRfX04CqWJsMnIam
+ sXyKPfp3t7OApFWOL3tRxAcOWpkmSTefhXyPxdgHu1xZ0++G3V2F4I31kT+t9lKeQMwr8+YQkSR
+ j1jYYH9DfAb4TIAwkzTdMhG/Z5W3oerQQmH5aHGSyLfIka1ju5JyKhNjzHNFNUdowB2YmOKX2HK
+ WmpNQwSussTkyJcC04CqNcM7NX7EH2f78r5ZpYj4B2T4a/+0XgORY1GAEBRubOkR6OAR9Nx8sHH
+ zlHuN9hG+lIr8XzSJyO0iewMPqCf0DkD4+17dpSo7C/iHHk8WjR3S+HZby6pi4iBXnZbfR/48+B
+ cRj3OP7EYq6n/KaZGCiNR2TRhxok/T2qN7Tabs4iUZUthT/JBBDrsWTWasRy90IgBVkkQg5sVjo
+ 8/pAOuMPHSl1aLnplEbSEp+TjSkabeeJ1wPQfhvW+bZDGg6Gt7gn0D1OFEC85JBnvXWpB4XebzS
+ +845O2rLITwtzaL4m0g==
+X-Proofpoint-ORIG-GUID: eWikIfKKoExnRRXcDhkksdMlqIRxZSHs
+X-Proofpoint-GUID: eWikIfKKoExnRRXcDhkksdMlqIRxZSHs
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 phishscore=0 bulkscore=0 spamscore=0
- malwarescore=0 adultscore=0 suspectscore=0 priorityscore=1501
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ clxscore=1015 suspectscore=0 bulkscore=0 adultscore=0 spamscore=0
+ priorityscore=1501 malwarescore=0 impostorscore=0 lowpriorityscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612090067
 Received-SPF: pass client-ip=205.220.180.131;
@@ -159,43 +160,89 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_2 autolearn=ham autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_2 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 8 Dec 2026 11:57:51 +0800
+On Tue, 8 Dec 2026 11:58:02 +0800
 Jinjie Ruan <ruanjinjie@huawei.com> wrote:
 
-> From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+> The MPAMCFG_INTPARTID register (0x600) has been defined but not yet
+> handled, so software could not program the request PARTID to internal
+> PARTID
+> mapping that PARTID narrowing is based on. Add read/write support:
 > 
-> Declare the register layout of an MPAM 1.1 Memory System Component
-> (IHI 0099 sections 4-6) with registerfields macros: the offsets, the
-> field positions and the write masks for the fields software may
-> program.  These are declarations only; the behaviour arrives with the
-> patches that implement each register group.
+> - Writing MPAMCFG_INTPARTID stores the mapping for the request PARTID
+>   selected by MPAMCFG_PART_SEL; reads return the stored mapping.
+> - At reset, initialise the map to partid % num_int_partid so the
+>   indirection is always in range before software programs it.
+>   MBW_MAX also resets
+>   to 0xffff (full bandwidth) for every internal PARTID, matching
+>   hardware: an unprogrammed PARTID must not read as zero bandwidth.
+> - Clamp the narrowing indirection lookup to num_int_partid, and wrap
+>   MPAMCFG_PART_SEL writes into the supported PARTID space (the
+>   narrowed space for INTERNAL selectors) so software cannot trigger
+>   out-of-bounds accesses on the emulated arrays.
 > 
-> Link: https://patchew.org/QEMU/20230808115713.2613-1-Jonathan.Cameron@huawei.com/
-> Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+> Software can now exercise PARTID narrowing: several request PARTIDs
+> share one internal PARTID's configuration, and the mappings can be
+> re-programmed at runtime.
+> 
 > Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-> diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-> new file mode 100644
-> index 0000000000..6899f7f9c4
-> --- /dev/null
-> +++ b/hw/arm/mpam.c
-> @@ -0,0 +1,214 @@
-> +/*
-> + * MPAM emulation
-> + *
-> + * Copyright (c) 2023 Huawei
+Just a small style thing.
 
-Seems to me that 2023-2026 is definitely valid given your extensions and
-revisions since then!
 
-> + * SPDX-License-Identifier: GPL-2.0-or-later
-> + */
-> +#include "qemu/osdep.h"
-> +#include "qapi/error.h"
-> +#include "qemu/log.h"
+>      case A_MPAMCFG_CMAX:
+>      {
+>          uint32_t wd = FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, CMAX_WD);
+> @@ -766,6 +810,36 @@ static void mpam_msc_state_init(MPAMMSCState *s)
+>  
+>          memset(mpamf->per_nrw_id, 0, sizeof(MpamfPerNrwId) * s->num_int_partid);
+>          memset(mpamf->cfg_intpartid, 0, sizeof(uint32_t) * s->num_partid);
+> +        /*
+> +         * Until software programs the map, wrap each request PARTID onto an
+> +         * internal PARTID so the narrowing indirection is always in range.
+> +         */
+> +        for (int p = 0; p < s->num_partid; p++) {
+> +            mpamf->cfg_intpartid[p] = p % s->num_int_partid;
+> +        }
+> +        /*
+> +         * per_nrw_id is indexed by INTERNAL PARTID: it has num_int_partid
+> +         * entries, not num_partid.
+> +         */
+> +        uint32_t cmax_wd = FIELD_EX32(mpamf->ccap_idr,
+> +                                      MPAMF_CCAP_IDR, CMAX_WD);
+The qemu code style https://qemu-project.gitlab.io/qemu/devel/style.html
+section on Declarations says that generally mixing them in with code
+isn't allowed.  I haven't really been looking for this but please check
+all the patches. 
+
+	uint32_t cmax_wd, cmax_mask;
+
+at top of scope and just assign them here.
+
+> +        uint32_t cmax_mask = cmax_wd ? mpam_fracwd_mask(cmax_wd) : 0;
+> +
+> +        for (int p = 0; p < s->num_int_partid; p++) {
+> +            MpamfPerNrwId *cfg = &mpamf->per_nrw_id[p];
+> +
+> +            /*
+> +             * IHI 0099 Table 3-8: the default PARTID must be able to
+> +             * access all resources after reset.  Apply the same values
+> +             * to every internal PARTID so the model is deterministic.
+> +             */
+> +            cfg->cfg_cpbm[0] = (uint32_t)MAKE_64BIT_MASK(0, MPAM_CACHE_PART);
+> +            cfg->cfg_cmax = cmax_mask;
+> +            cfg->cfg_mbw_pbm[0] = (uint32_t)MAKE_64BIT_MASK(0, MPAM_MBW_PART);
+> +            /* MAX/MIN are full bandwidth; HARDLIM stays 0. */
+> +            cfg->cfg_mbw_max = R_MPAMCFG_MBW_MAX_MAX_MASK;
+> +            cfg->cfg_mbw_min = R_MPAMCFG_MBW_MIN_MIN_MASK;
+> +        }
+>      }
+>  }
+>  
+
 

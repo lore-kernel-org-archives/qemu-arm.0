@@ -1,74 +1,74 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6280606A32E
-	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 20:19:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A8EF606A31A
+	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 20:19:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DoojATgC
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HAJY69qR
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xbO6H-0005Sx-JR; Wed, 09 Dec 2026 15:17:18 -0500
+	id 1xbO6k-0005vS-26; Wed, 09 Dec 2026 15:17:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xbO5p-0005IX-QN
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 15:16:49 -0500
-Received: from mail-pl1-x635.google.com ([2607:f8b0:4864:20::635])
+ id 1xbO67-0005QS-T9
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 15:17:09 -0500
+Received: from mail-pl1-x62b.google.com ([2607:f8b0:4864:20::62b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xbO5n-0001iQ-7m
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 15:16:49 -0500
-Received: by mail-pl1-x635.google.com with SMTP id
- d9443c01a7336-2f03eeda984so8546895ad.2
- for <qemu-arm@nongnu.org>; Wed, 09 Dec 2026 12:16:46 -0800 (PST)
+ id 1xbO64-0001n1-7N
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 15:17:07 -0500
+Received: by mail-pl1-x62b.google.com with SMTP id
+ d9443c01a7336-2f1d18fbb98so10013355ad.3
+ for <qemu-arm@nongnu.org>; Wed, 09 Dec 2026 12:17:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796847406; x=1797452206; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=CyA3SEtVAYsvKr4mkOVI+9l6CkCv7zCE6lbG/JjjfMo=;
- b=DoojATgCbUaZFDZAF5xpRw1J8OklFYYv5gepvgWFuRQHobXsvr+yVgWEMcCElGrnxH
- Qf08yc/awbcDXEHMtz6REquQXx0EsPEqiYLAORhYMx5amQlGw1Iyo0V2XAW3vvQolcKk
- 6nrAnvwjwUPEPjTYeX6mIO9WFI34I0/ORfJn7kYIhTeXksnD8oknVUns+JKVyFLuZrfr
- QIS2J209GTynqbIt3df6pE0tosyyDhIW6KJNDjYyc06Zkx1U9fs/Bx9vbRuhA7ZkPLn0
- b3C7gvhBU/KAQI/0Mdx9UnXo7K6JkEYC4Eo0Y05NKSoyN4CFhVxptANnmcTO5gQ6Xtej
- 63OA==
+ d=linaro.org; s=google; t=1796847422; x=1797452222; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=8gAMKO+bBoKDKwjxX1fSr59h7XZItuue3T5wyjTtfu4=;
+ b=HAJY69qRT5KREJWG7d4GEYrIXoL9M3qIk1AKrJ2tp5M4NRraY2PJe57BWIE+CEkA6a
+ cgTVZI3CkB6XoOiT98G42GybwELWiX3xVInto00xCL1dzeF4nqpHUSqoBM4lquzkTtwr
+ BysdLuP26pcKWEC2FTMvXSg5wq0dWa0+SYskrmLUJ8Ut2o/2TCJIRXeKQ++vQNKr3xlC
+ xGQMtcEaA8nW1qtpVEgYdtQtAcySSsECiZu5Pz8BZ7GG9rW7z7JeydcPTj5KTn+VfO6a
+ 8t+oC9Pn8zggiGfjqOfgr24IGDz9kdx3Q5SRr2FM07okgTgf5PZc05nYvT+5oZkvzTXX
+ 5E7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796847406; x=1797452206;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=CyA3SEtVAYsvKr4mkOVI+9l6CkCv7zCE6lbG/JjjfMo=;
- b=WAFNPpqs4megM+Tm9qXhyUEulp30WufsoYdWLgepMd2Rbj+ZBpagyP2g7PYkTrj0Xx
- 7CvyOxd2L3djpDd+7Coxg9SrvyuGnDf9tqsFg3oEjJWK9wEipP8H6dDnnyBfLxoCTKpp
- AOe5NqhqsTrc3ftPoz1DQYMDwOKDCGieT18u/xeXWlBTym7zCl4c74SzqSedQpVwGFnH
- AJCRNQM27VS0LpM+aB5ppcttnCho4TpukjMWrNhksGqa0p9NdS1GH809vXuZUp/gIfBM
- zUDIB5RG572XY+p9qbSQe3yWbXequ6Jxj9AZcUrdaH/k7uBZQpYiG2JwnJepMWQ3Ng7y
- jMxA==
+ d=1e100.net; s=20260707; t=1796847422; x=1797452222;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=8gAMKO+bBoKDKwjxX1fSr59h7XZItuue3T5wyjTtfu4=;
+ b=BNNLH8OHc3tY9u8CtJa6z6f0NqTYK2GINWxvFwQ0pFIUUr8pRdZF7LtN+5VvOf7N2j
+ KsGm65ZXUZ7zezJY7YwpIlF5NcQ5PGQ4GRkFj78vLZ5A9sVkPA2PB7Z5PLagGFvii1xM
+ DTIgojGzUlIBWKYyTjAoDDgrDPydlwumUneTW/ruIvtJZSV1GaF4qeOg3YMnMjBT+ceZ
+ +twPehUnY/FtMUzY+gPmVlNkY5Msi3TkcKmQ4OfjNFkck3u74wvOq+JiYaPoPWS/ZiiY
+ qpLHloVaeyRRBxEV3y+c1PmE484q7CF415tOJW6P7/vN57kMf4BxVjrAAzbT8fy/K6aH
+ 9MOA==
 X-Forwarded-Encrypted: i=1;
- AL+hErG3oTFSsLdzPMaKx+s4LtsY+6Ps7pDJFtP1oqbOEwaAsmraXW6gte2FOyYUSgb1X7dyOSrBCjXFng==@nongnu.org
-X-Gm-Message-State: AB4q+uEAkx3sAlCYxIi3FgWmw/PU8A2xStPb/xU4k1RIozPDEEuY8OHc
- T53//wmUakEkl6ZCeYj2CLSK+dW1vazZTgwV6KHcfLfHMqd8GyYwziGUyXk7p/5eXAc=
-X-Gm-Gg: AZFdTZfw2Z/NKrSNz/REkaRXeAufeP0FoYC1tlPbWiyf1stK5HtFS/OX9YS7ZGaH4JP
- IxuHnJH0qcCBHS33PBngF3PxiR3FdQ/3FtqboOxMpUv1A5KXhWRfXQOaZJbAIrFtb4QhLncjpJN
- +qRQZ9cLALU9/gFZlXPbR0trlweEeqmqZFkKMzM7za2QtQynEDdyDpqscS4NvkJTnvgmmoM+4xQ
- ofEgIwWz/iMXoLWUgLYxEe4Syz0gVOznFh9un9DPZoUh06rUPetWUn7EwXWRiRy2Qi1SLwYkNDA
- m5uuZQWUaonscxSO5VeHWWxYgthq2v+tQV4UFvUbcLitGQW3rN9eMiJ+8aPICLNRd9c0MkyPdk2
- AOoiCyVNeD2lEBh6G/hvsFBNcEIYO9DxfLESH4YPqA16dKjVqQ9Qh1OTVAefUzIjHxM7CjFLPWt
- yuyNc9UGpUwJTUNLHj9Ipxitk+Q8ZrDQ5PpBFJtS5U6846lGij6wNU5Fb7j2KfPtFnKWEltkBBL
- DzvO+bp9ucYvQS4COy34iNkqNZgY4HRfow/HpBTDCgS6cMa04WMHL9RW81FZzah4NGWzyyEFOnH
- sfhzSzfF9l/IQL33rOIvvPevobMez6uoMmalAptJq2D/Sd17b/U3MHY715am6boIe5bzo6gNJYL
- w
-X-Received: by 2002:a17:903:1ae7:b0:2ef:e044:290c with SMTP id
- d9443c01a7336-2f42c43a6aamr40100245ad.25.1796847405840; 
- Wed, 09 Dec 2026 12:16:45 -0800 (PST)
+ AL+hErEFY+h9eGbDrOfKMk/I/DLZcnEfIZR0Qepu2gPdkB33wWQoQs4Y2Y7uzGJ47oFECDEYsC7a65Seng==@nongnu.org
+X-Gm-Message-State: AB4q+uEaQ+3Q2l7p5WQ12bcuL//eJ5Eczw2ICV0q9ETbM5RuFE5eRsOd
+ nx5mlrvTSVl5BWsCziABncSMuZ5Br64qKbO1SQh0N3LsT6+c0Hx9b8cn9Ij1v2cymVA=
+X-Gm-Gg: AZFdTZd4j4g+amwAWQwbgXfwvLEDNHAe0IoZGQADWdF887uUyN51z0bSeOxkWS7HDB4
+ 1fAg7Gl3LQfLXjGUa2klOoTrJ9zVmK8kbJM+XRB1B1Cq19OQo2/JJBASPtXiWYt4NfZF30iCto7
+ Y9t1IFXtfyyO2+ChCx+/f5TYBTU09idyrQr5FS13SzzQFhzRDfBD7Da811e59Ve56F3Z/whxhhR
+ q6VrCCKwxcpjAOTC+mTgWTb2H0xOstlP3JL1umZDEh6crb95iVSF+G27i1ERGQyvRfstu45avDr
+ qNvWgeTrKBUDgsK0RC7uckfw7U6FwO7p5bjJW+NUA2vFe/gTeJR1qztmtXrsuihHl5hU2NR2EZH
+ sL5DMn+9/5G/uDUfZ80VhY4sfVZPL17SehPWK9QY0l8AU7Jn969My5H5UkwHa0J9EA0IA1Y5lFI
+ MJPQoBsDXNdfJDJ0ZDMk7p5JLGRI6bafzwnWu+rjXIyMDB0dQYjSW5sE9I6zT//EPl/IWVFcxOF
+ /hnkEOw6oh2fTQGFhnZScvROX9h2LLHy0gJuDsLFoEI1u5b9TceYMwd+VY7mJ5wbSh0joQRCWCX
+ eWcqGTFfSA0+th3w/ctykSBK/ZMoUHVW6DwbXs9VpKz2qxUK12Ngybw=
+X-Received: by 2002:a17:902:d481:b0:2ee:1fab:158f with SMTP id
+ d9443c01a7336-2f42c42ac08mr40197345ad.43.1796847421765; 
+ Wed, 09 Dec 2026 12:17:01 -0800 (PST)
 Received: from p14s.cg.shawcable.net
  ([2604:3d09:148c:c800:e9f1:78b2:5f84:ec43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.44
+ d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.17.00
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 12:16:45 -0800 (PST)
+ Wed, 09 Dec 2026 12:17:01 -0800 (PST)
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
 To: berrange@redhat.com, kchamart@redhat.com,
  pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
@@ -78,18 +78,19 @@ To: berrange@redhat.com, kchamart@redhat.com,
 Cc: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org,
 	kvm@vger.kernel.org
-Subject: [PATCH v7 11/24] target/arm/cpu: Set number of breakpoints and
- watchpoints in KVM
-Date: Wed,  9 Dec 2026 14:16:14 -0600
-Message-ID: <20261209201627.358877-12-mathieu.poirier@linaro.org>
+Subject: [PATCH v7 22/24] docs/interop/firmware.json: Add arm-rme firmware
+ feature
+Date: Wed,  9 Dec 2026 14:16:25 -0600
+Message-ID: <20261209201627.358877-23-mathieu.poirier@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::635;
- envelope-from=mathieu.poirier@linaro.org; helo=mail-pl1-x635.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62b;
+ envelope-from=mathieu.poirier@linaro.org; helo=mail-pl1-x62b.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -111,242 +112,54 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Jean-Philippe Brucker <jean-philippe@linaro.org>
 
-Add "num-breakpoints" and "num-watchpoints" CPU parameters to configure
-the debug features that KVM presents to the guest. The KVM vCPU
-configuration is modified by calling SET_ONE_REG on the ID register.
+Some distributions provide packages continaing firmware to be run under
+QEMU, such as "qemu-efi-aarch64" or "edk2-aarch64". Those packages also
+contain descriptors in /usr/share/qemu/firmware/*.json listing the
+firmware features, so that environments like libvirt can figure out
+which firmware they can load.
 
-This is needed for Realm VMs, whose parameters include breakpoints and
-watchpoints, and influence the Realm Initial Measurement.
+Define an optional feature for arm64 firmware to indicate that a
+firmware supports running in a Realm. Firmware implementations need
+extra support for running in a Realm, in particular to distinguish
+shared from private guest memory.
 
 Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
+Acked-by: Markus Armbruster <armbru@redhat.com>
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 ---
- target/arm/arm-qmp-cmds.c |  1 +
- target/arm/cpu.h          |  4 ++
- target/arm/cpu64.c        | 94 +++++++++++++++++++++++++++++++++++++++
- target/arm/kvm.c          | 49 ++++++++++++++++++++
- 4 files changed, 148 insertions(+)
+ docs/interop/firmware.json | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/target/arm/arm-qmp-cmds.c b/target/arm/arm-qmp-cmds.c
-index 9d3a3d9aa472..1c2f31db0d30 100644
---- a/target/arm/arm-qmp-cmds.c
-+++ b/target/arm/arm-qmp-cmds.c
-@@ -77,6 +77,7 @@ static const char *cpu_model_advertised_features[] = {
-     "sve1408", "sve1536", "sve1664", "sve1792", "sve1920", "sve2048",
-     "kvm-no-adjvtime", "kvm-steal-time",
-     "pauth", "pauth-impdef", "pauth-qarma3", "pauth-qarma5",
-+    "num-breakpoints", "num-watchpoints",
-     NULL
- };
- 
-diff --git a/target/arm/cpu.h b/target/arm/cpu.h
-index b2f393f50184..dfabcfc5eda1 100644
---- a/target/arm/cpu.h
-+++ b/target/arm/cpu.h
-@@ -1203,6 +1203,10 @@ struct ArchCPU {
- 
-     /* Generic timer counter frequency, in Hz */
-     uint64_t gt_cntfrq_hz;
-+
-+    /* Override the default configuration, only for RME vCPUs */
-+    uint8_t num_bps;
-+    uint8_t num_wps;
- };
- 
- typedef struct ARMCPUInfo {
-diff --git a/target/arm/cpu64.c b/target/arm/cpu64.c
-index 0e5956e5fe6b..a34de3d2947c 100644
---- a/target/arm/cpu64.c
-+++ b/target/arm/cpu64.c
-@@ -33,6 +33,7 @@
- #include "system/tcg.h"
- #include "kvm_arm.h"
- #include "hvf_arm.h"
-+#include "hw/core/boards.h"
- #include "whpx_arm.h"
- #include "qapi/visitor.h"
- #include "hw/core/qdev-properties.h"
-@@ -680,6 +681,98 @@ void aarch64_add_pauth_properties(Object *obj)
-     }
- }
- 
-+#if defined(CONFIG_KVM)
-+static void arm_cpu_get_num_wps(Object *obj, Visitor *v, const char *name,
-+                                void *opaque, Error **errp)
-+{
-+    uint8_t val;
-+    ARMCPU *cpu = ARM_CPU(obj);
-+
-+    val = cpu->num_wps;
-+    if (val == 0) {
-+        val = FIELD_EX64(cpu->isar.idregs[ID_AA64DFR0_EL1_IDX],
-+                         ID_AA64DFR0, WRPS) + 1;
-+    }
-+
-+    visit_type_uint8(v, name, &val, errp);
-+}
-+
-+static void arm_cpu_set_num_wps(Object *obj, Visitor *v, const char *name,
-+                                void *opaque, Error **errp)
-+{
-+    uint8_t val;
-+    ARMCPU *cpu = ARM_CPU(obj);
-+    uint8_t max_wps = FIELD_EX64(cpu->isar.idregs[ID_AA64DFR0_EL1_IDX],
-+                                 ID_AA64DFR0, WRPS) + 1;
-+
-+    if (!visit_type_uint8(v, name, &val, errp)) {
-+        return;
-+    }
-+
-+    if (!MACHINE(qdev_get_machine())->cgs) {
-+        error_setg(errp, "num-watchpoints option is only valid with "
-+                   "condifential-guest-support");
-+        return;
-+    }
-+
-+    if (val < 2 || val > max_wps) {
-+        error_setg(errp, "invalid number of watchpoints");
-+        return;
-+   }
-+
-+   cpu->num_wps = val;
-+}
-+
-+static void arm_cpu_get_num_bps(Object *obj, Visitor *v, const char *name,
-+                                void *opaque, Error **errp)
-+{
-+    uint8_t val;
-+    ARMCPU *cpu = ARM_CPU(obj);
-+
-+    val = cpu->num_bps;
-+    if (val == 0) {
-+        val = FIELD_EX64(cpu->isar.idregs[ID_AA64DFR0_EL1_IDX],
-+                         ID_AA64DFR0, BRPS) + 1;
-+    }
-+
-+    visit_type_uint8(v, name, &val, errp);
-+}
-+
-+static void arm_cpu_set_num_bps(Object *obj, Visitor *v, const char *name,
-+                                void *opaque, Error **errp)
-+{
-+    uint8_t val;
-+    ARMCPU *cpu = ARM_CPU(obj);
-+    uint8_t max_bps = FIELD_EX64(cpu->isar.idregs[ID_AA64DFR0_EL1_IDX],
-+                                 ID_AA64DFR0, BRPS) + 1;
-+
-+    if (!visit_type_uint8(v, name, &val, errp)) {
-+        return;
-+    }
-+
-+    if (!MACHINE(qdev_get_machine())->cgs) {
-+        error_setg(errp, "num-breakpoints option is only valid with "
-+                   "condifential-guest-support");
-+        return;
-+    }
-+
-+    if (val < 2 || val > max_bps) {
-+        error_setg(errp, "invalid number of breakpoints");
-+        return;
-+    }
-+
-+    cpu->num_bps = val;
-+}
-+
-+static void aarch64_add_kvm_writable_properties(Object *obj)
-+{
-+    object_property_add(obj, "num-breakpoints", "uint8", &uint8_type_info,
-+                        arm_cpu_get_num_bps, arm_cpu_set_num_bps, NULL, NULL);
-+    object_property_add(obj, "num-watchpoints", "uint8", &uint8_type_info,
-+                        arm_cpu_get_num_wps, arm_cpu_set_num_wps, NULL, NULL);
-+}
-+#endif /* CONFIG_KVM */
-+
- void aarch64_cpu_lpa2_finalize(ARMCPU *cpu, Error **errp)
- {
-     uint64_t t;
-@@ -829,6 +922,7 @@ void aarch64_host_initfn(Object *obj)
-     kvm_arm_set_cpreg_mig_tolerances(cpu);
-     kvm_arm_set_cpu_features_from_host(cpu);
-     aarch64_add_sve_properties(obj);
-+    aarch64_add_kvm_writable_properties(obj);
- #elif defined(CONFIG_HVF)
-     hvf_arm_set_cpu_features_from_host(cpu);
- #elif defined(CONFIG_WHPX)
-diff --git a/target/arm/kvm.c b/target/arm/kvm.c
-index 80296e0a867c..c8a821d7fab6 100644
---- a/target/arm/kvm.c
-+++ b/target/arm/kvm.c
-@@ -985,6 +985,51 @@ out:
-     return ret;
- }
- 
-+#define KVM_REG_ARM_ID_AA64DFR0_EL1     ARM64_SYS_REG(3, 0, 0, 5, 0)
-+
-+static void kvm_arm_configure_aa64dfr0(ARMCPU *cpu)
-+{
-+    int ret;
-+    uint64_t val, newval;
-+    CPUState *cs = CPU(cpu);
-+
-+    if (!cpu->num_bps && !cpu->num_wps) {
-+        return;
-+    }
-+
-+    newval = cpu->isar.idregs[ID_AA64DFR0_EL1_IDX];
-+    if (cpu->num_bps) {
-+        uint64_t ctx_cmps = FIELD_EX64(newval, ID_AA64DFR0, CTX_CMPS);
-+
-+        /* CTX_CMPs is never greater than BRPs */
-+        ctx_cmps = MIN(ctx_cmps, cpu->num_bps - 1);
-+        newval = FIELD_DP64(newval, ID_AA64DFR0, BRPS, cpu->num_bps - 1);
-+        newval = FIELD_DP64(newval, ID_AA64DFR0, CTX_CMPS, ctx_cmps);
-+    }
-+    if (cpu->num_wps) {
-+        newval = FIELD_DP64(newval, ID_AA64DFR0, WRPS, cpu->num_wps - 1);
-+    }
-+    ret = kvm_set_one_reg(cs, KVM_REG_ARM_ID_AA64DFR0_EL1, &newval);
-+    if (ret) {
-+        error_report("Failed to set KVM_REG_ARM_ID_AA64DFR0_EL1");
-+        return;
-+    }
-+
-+    /*
-+     * Check if the write succeeded. KVM does offer the writable mask for this
-+     * register, but this way we also check if the value we wrote was sane.
-+     */
-+    ret = kvm_get_one_reg(cs, KVM_REG_ARM_ID_AA64DFR0_EL1, &val);
-+    if (ret || val != newval) {
-+        error_report("Failed to update KVM_REG_ARM_ID_AA64DFR0_EL1");
-+    }
-+}
-+
-+static void kvm_arm_configure_vcpu_regs(ARMCPU *cpu)
-+{
-+    kvm_arm_configure_aa64dfr0(cpu);
-+}
-+
- /**
-  * kvm_arm_cpreg_level:
-  * @regidx: KVM register index
-@@ -1201,6 +1246,10 @@ void kvm_arm_reset_vcpu(ARMCPU *cpu)
-         fprintf(stderr, "kvm_arm_vcpu_init failed: %s\n", strerror(-ret));
-         abort();
-     }
-+
-+    /* Update KVM state before it's loaded to CPUState */
-+    kvm_arm_configure_vcpu_regs(cpu);
-+
-     if (!write_kvmstate_to_list(cpu)) {
-         fprintf(stderr, "write_kvmstate_to_list failed\n");
-         abort();
+diff --git a/docs/interop/firmware.json b/docs/interop/firmware.json
+index c8bf0ef1a1bf..a5e36de8db6c 100644
+--- a/docs/interop/firmware.json
++++ b/docs/interop/firmware.json
+@@ -156,6 +156,9 @@
+ #     options related to this feature are documented in
+ #     "docs/system/i386/amd-memory-encryption.rst".
+ #
++# @arm-rme: The firmware supports running in a Realm, under the Arm Realm
++#     Management Extension (RME).
++#
+ # @intel-tdx: The firmware supports running under Intel Trust Domain
+ #     Extensions (TDX).
+ #
+@@ -224,7 +227,7 @@
+ { 'enum' : 'FirmwareFeature',
+   'data' : [ 'acpi-s3', 'acpi-s4',
+              'amd-sev', 'amd-sev-es', 'amd-sev-snp',
+-             'intel-tdx',
++             'arm-rme', 'intel-tdx',
+              'enrolled-keys', 'requires-smm',
+              'secure-boot', 'host-uefi-vars',
+              'verbose-dynamic', 'verbose-static' ] }
 -- 
 2.53.0
 

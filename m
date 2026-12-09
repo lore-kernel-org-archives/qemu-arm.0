@@ -1,74 +1,73 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D552606A31D
-	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 20:19:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 683C2606A31D
+	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 20:20:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DEDXt+/E
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FaD/ZJBq
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xbO7L-0006qR-Lm; Wed, 09 Dec 2026 15:18:24 -0500
+	id 1xbO7r-0007jS-Co; Wed, 09 Dec 2026 15:18:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xbO60-0005OF-Ik
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 15:17:02 -0500
-Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
+ id 1xbO62-0005Or-9c
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 15:17:04 -0500
+Received: from mail-pl1-x633.google.com ([2607:f8b0:4864:20::633])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xbO5y-0001ln-NE
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 15:17:00 -0500
-Received: by mail-pl1-x629.google.com with SMTP id
- d9443c01a7336-2f0464dd6b6so8740825ad.1
- for <qemu-arm@nongnu.org>; Wed, 09 Dec 2026 12:16:58 -0800 (PST)
+ id 1xbO60-0001mI-3U
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 15:17:01 -0500
+Received: by mail-pl1-x633.google.com with SMTP id
+ d9443c01a7336-2f07a960666so11448635ad.1
+ for <qemu-arm@nongnu.org>; Wed, 09 Dec 2026 12:16:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796847417; x=1797452217; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=/mw9MRLyLESc8KIvtqveP6obTMbEMi6oIn8oBDFbEyA=;
- b=DEDXt+/EVeoygy+KCITNN1tMJ/NLSiVqo56vX9zaI56TH0HNVSVuc6pG+mE5eDuC1K
- syusmgv6BFtWei1Y9AurV++09QAZfs2TISSmI4035x+Gj6jdNMZ0OKTloLm8hyKI4pas
- b5UUbUT7WI1rtareYV9EmU3TiLUPZGa3rwevzfGq06zeSZyqg9Ut8UsVU2/igEuRvSLK
- Tx3Pi7tEPsWVqPcSQCCKHcU/XqR+oH+xbIpMrJMtzvWgBPrmz8qfhZf+4MhASkpCTI42
- FqqYi60u/SIP/koWJ/E27rFd49UVlbBiFLVAj4Bn+vrI6PU+tObH0HjSQEODsjPSr3rm
- 9xsg==
+ d=linaro.org; s=google; t=1796847419; x=1797452219; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=h5Uqi6g/D0f15AV2QVQ/dcG50oz8u/1r9m7QJ4cPsVg=;
+ b=FaD/ZJBq1NyX7sEMOAoKJUMwdjpoXxhED3O+CMwlBUe3Cv+rdY9QDU5ZHywABhFfWv
+ FPWOlvOH7U3SBS827NCYt16DRFLNGAGsW1K+z5Ei/fgL3sr/F5BIm8eCvmcmswPrEuu7
+ J5k/JhLuqxoJf0riXYNZMOTVzFFdfm4LNuUL7RVxYK6ezT2/fjnZlo8gncMk/qP+2hIH
+ uX2ehMamCVfagNfbdYA493jibZttl7byH6dVATeDEzim14d6nIgI7A3ZnVh0SqX5HU5H
+ VLww1ONXAdCJ5DWufv+jCDZOIbh03rxq1FqhfBZgrLXzGjBOnPzS4vWbpu3w5RlbxYYH
+ oNmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796847417; x=1797452217;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=/mw9MRLyLESc8KIvtqveP6obTMbEMi6oIn8oBDFbEyA=;
- b=Qn3mWdm/okzEyaMfoHtd/vYW1wpopUSUnXbu8u6XTYWxADdEKnB7fxmrZAf5cqEYy+
- ECEy/DlevF6E4pmzXeBrK9WGXb82+6L8YhXOO/yh4JpFPUY9ws85NUYcfg011xvgSLfM
- vLaaVjfWZJvrsDycMRmEe0Pm1ttgcpQiTtUh04OBCe01eFR3j2vvq31pM5Lp/M+hpApl
- JAeG93xMOZTJP+z5+VlUPMwt0PYTfLMLbtLtThXwB7emnn+XaBqFfWrPXFCQIhYbdnxp
- 9NOcSmuBXWyLQUGUP4q1z8dfhxgA84BQGQKoL3srv+gJ5EXM39fKxEiXvzuA+cKRo4Ww
- RsCg==
+ d=1e100.net; s=20260707; t=1796847419; x=1797452219;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=h5Uqi6g/D0f15AV2QVQ/dcG50oz8u/1r9m7QJ4cPsVg=;
+ b=JMHurWe6bvgxDIuss5goM0qFVI07jDF+gS8075JP2C6gtoAygNlpkc0C3wkUHVvzEk
+ FC3/62RiJVwC9UOHyDWJSb0Jpk+O956l6d2FGXeGhQAgYtxnz8NGSDocsqXwG2fcc6er
+ VeQFtI8FrOmaXr8tI5APqwy04kGRrBLdFA7J/V7sxH3EjoeQAWV1w7bFAKY3cOATNbxI
+ ie3EMuevnrM+L1cikRZzMmwajOaxnLEmnANaPBr8RAEVl4ZU5B2LOkt2B7gNRIqwxuXp
+ /TmKp1A0lP6M2xYl4+mridND8WIchztwEj3VqYxbITsOeOcLtsAu4NojmAapAbsPRY3T
+ U+VQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGuN3fhbkPs7AIDLvSH5eMlTOS0qLhDbWknAefPJw69TOwwbrmQMweliKTz40DBFVgJbDqrkYsLRw==@nongnu.org
-X-Gm-Message-State: AB4q+uEFjbsJ/I1oOL+L1MIhdNlRA4oDiFbgk7O15J9WCy7Wg7FOPOI4
- QxfvDl324nthdpg+GjgQDGQuyY0VCqh1QUZPe2G8oV8bhGMkp37hOOgMY2zYS02pq/g=
-X-Gm-Gg: AZFdTZdipw6xyhuXsQhhBfwkBBgC/wRUZsPJ2/sHx3suGBaqywFZJwRq78pKBbJVdqS
- YinrVc6SnhFZFzcFoqMvSnfdvsQ4TMXJ6cDOf9Uqk4cOJ9sVloRfl89FrSaSve/6Vq8gdncvHwf
- ldgVwjjRmmYjaTENg2B5axRz73ohOfSSpJUJtGZ2jF+A5AD7SZV5JgqZ9Ap1eOnJQxdVAFq0H2c
- ShRRhQb/bR7oEhf7P1eVMFM+hcSI5kop8WdLI6c/SPH5K5R5uvcc+QNBbkn4cyO8jseCdMZjmhJ
- ULC80ektojQJtyY0L5NKuFBePqVysRscf/k/AA4nBtzQCHauMTJVHgjsjGp+OrISOO2LAQ8xlwb
- KGXKG/R/mYM2BGfzzY4RHavia3Yw5U+ax9rz+PK+U07Ky83FPDFUJ4at61OuJso8uN0j+ZNI7L0
- xp/msa54WOZl2nodv+VchQSR1UsBwZrZIdsfZqleOWKb0762t7wvRWJlaXpdTuqBRk0ekoAPJv3
- gJrQXTOMILOYwTfLzGGMpgwZ7nxStAubHbhEHM/fZnp+qCfxK9WQh5r5YkZN1kKKFXmooTrN5gJ
- GRFfdxugtQR4g7FmJK63rA9Z8FmEQt7y4HInYTIv26rfRvELR0iGS74=
-X-Received: by 2002:a17:903:22c3:b0:2e8:18ca:5f46 with SMTP id
- d9443c01a7336-2f42c559480mr38796725ad.14.1796847417386; 
- Wed, 09 Dec 2026 12:16:57 -0800 (PST)
+ AL+hErGzOuKQslyS+9fdpVwSJu75IpNvUpLUz78m5zsnTCXNRUjcYSubhJo6/DBm1YmFIbejuYFrZgwwgA==@nongnu.org
+X-Gm-Message-State: AB4q+uFPeeuWkeABQM3eBcdyKCp1ETJbzM4HxLs0aevdivGQiXXBNeMN
+ N0Fe7GeszObb4Gj7MD6eKFE6J1BVNtDu8QMCKMWxGAiN3wwEG1u+lJXZ5IoZDNX4nU8=
+X-Gm-Gg: AZFdTZdawoDj9dQO93L/cQ1HTFRznUeyEn0ZLgb4gGLypEJcHmmZdKBtUoszZ1pQZZR
+ tvGkfTWbOpQxO496McE3TbH++nKk+3ZP8UxqXWTgDn3g7JpZ7ie8mXAb9qKql6Ye5n2rf4H60Ab
+ D6/ObLy7Ab0Ce7gtzYWox7SAABrqK780Cmdg6qP1IKHj/NWfuslZAzYfq2DP5CH3FJPd0VFjdEj
+ OlBvogDvbPlVK45+lJGMG3btixXf1hFjDkk5QKqMIyRN8bAG1r5TWbT1Xo6DoeEFNrLPkkH0ypk
+ cvrPnTLEFDxl/CJ1w81CDvwguDJlSZyOWxxnmBQkGzxUh25nNzLuhwZLotHEpcFf2gvR0lK7z7b
+ rQ+yNmDhLn8T0e5W6MPI+HJqmREbSfgfBY19NGriYl/zKCATyrzdLkW8kGr+j8x4gtJeWU4+61J
+ Y8ioXCaTQnIRYaq+m9EpeYXwjsp/vnheD7FwxGTxixMEMhJ54YCYNkZ9Po6c9WGx52qGI5K2mt/
+ HYZqaxjLdL53vvdGjUagJW/gyJS5ynMBj2cmtDsueDapkb9WDrka2qnwikuRTVT5+Cj/0UfD/xV
+ EPp5KOXAt1P6XJ2RdVD/5TioIK7WpL1arpQAiW4PNsd4INiHV5gcszE=
+X-Received: by 2002:a17:902:da86:b0:2f0:39c6:8ec8 with SMTP id
+ d9443c01a7336-2f42c34fc9amr42532125ad.2.1796847418740; 
+ Wed, 09 Dec 2026 12:16:58 -0800 (PST)
 Received: from p14s.cg.shawcable.net
  ([2604:3d09:148c:c800:e9f1:78b2:5f84:ec43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.56
+ d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.57
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 12:16:57 -0800 (PST)
+ Wed, 09 Dec 2026 12:16:58 -0800 (PST)
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
 To: berrange@redhat.com, kchamart@redhat.com,
  pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
@@ -78,19 +77,18 @@ To: berrange@redhat.com, kchamart@redhat.com,
 Cc: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org,
 	kvm@vger.kernel.org
-Subject: [PATCH v7 19/24] hw/arm/virt: Move virt_flash_create() to
- machvirt_init()
-Date: Wed,  9 Dec 2026 14:16:22 -0600
-Message-ID: <20261209201627.358877-20-mathieu.poirier@linaro.org>
+Subject: [PATCH v7 20/24] hw/arm/virt: Use RAM instead of flash for
+ confidential guest firmware
+Date: Wed,  9 Dec 2026 14:16:23 -0600
+Message-ID: <20261209201627.358877-21-mathieu.poirier@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::629;
- envelope-from=mathieu.poirier@linaro.org; helo=mail-pl1-x629.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::633;
+ envelope-from=mathieu.poirier@linaro.org; helo=mail-pl1-x633.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -112,48 +110,213 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Jean-Philippe Brucker <jean-philippe@linaro.org>
 
-For confidential VMs we'll want to skip flash device creation.
-Unfortunately, in virt_instance_init() the machine->cgs member has not
-yet been initialized, so we cannot check whether confidential guest is
-enabled. Move virt_flash_create() to machvirt_init(), where we can
-access the machine->cgs member.
+Use RAM instead of flash to store firmware image and boot information,
+including UEFI variables.  That way the firmware can be measured and
+included in the Realm's initial measurements.  It also prevents
+variable stored in flash and modified as part of the boot process to
+be leaked outside the Realm.
 
 Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
-Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 ---
- hw/arm/virt.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ hw/arm/boot.c         | 37 +++++++++++++++++++++++++--
+ hw/arm/virt.c         | 58 +++++++++++++++++++++++++++++++++++++++++++
+ include/hw/arm/boot.h |  9 +++++++
+ 3 files changed, 102 insertions(+), 2 deletions(-)
 
+diff --git a/hw/arm/boot.c b/hw/arm/boot.c
+index 9b7553dde5e1..1e8efada209f 100644
+--- a/hw/arm/boot.c
++++ b/hw/arm/boot.c
+@@ -1112,7 +1112,36 @@ static void arm_setup_direct_kernel_boot(ARMCPU *cpu,
+     }
+ }
+ 
+-static void arm_setup_firmware_boot(ARMCPU *cpu, struct arm_boot_info *info)
++static void arm_setup_confidential_firmware_boot(ARMCPU *cpu,
++                                                 struct arm_boot_info *info,
++                                                 const char *firmware_filename)
++{
++    ssize_t fw_size;
++    const char *fname;
++    AddressSpace *as = arm_boot_address_space(cpu, info);
++
++    fname = qemu_find_file(QEMU_FILE_TYPE_BIOS, firmware_filename);
++    if (!fname) {
++        error_report("Could not find firmware image '%s'", firmware_filename);
++        exit(1);
++    }
++
++    /*
++     * Load the firmware image in the Realm's address space.  Mapping of the
++     * firmware area in the Realm's address space is done in function
++     * virt_confidential_firmware_init().
++     */
++    fw_size = load_image_targphys_as(firmware_filename,
++                                     info->firmware_base,
++                                     info->firmware_max_size, as, NULL);
++    if (fw_size <= 0) {
++        error_report("could not load firmware '%s'", firmware_filename);
++        exit(1);
++    }
++}
++
++static void arm_setup_firmware_boot(ARMCPU *cpu, struct arm_boot_info *info,
++                                    const char *firmware_filename)
+ {
+     /* Set up for booting firmware (which might load a kernel via fw_cfg) */
+ 
+@@ -1168,6 +1197,10 @@ static void arm_setup_firmware_boot(ARMCPU *cpu, struct arm_boot_info *info)
+         }
+     }
+ 
++    if (info->confidential) {
++        arm_setup_confidential_firmware_boot(cpu, info, firmware_filename);
++    }
++
+     /*
+      * We will start from address 0 (typically a boot ROM image) in the
+      * same way as hardware. Leave env->boot_info NULL, so that
+@@ -1212,7 +1245,7 @@ void arm_load_kernel(ARMCPU *cpu, MachineState *ms, struct arm_boot_info *info)
+ 
+     /* Load the kernel.  */
+     if (!info->kernel_filename || info->firmware_loaded) {
+-        arm_setup_firmware_boot(cpu, info);
++        arm_setup_firmware_boot(cpu, info, ms->firmware);
+     } else {
+         arm_setup_direct_kernel_boot(cpu, info);
+     }
 diff --git a/hw/arm/virt.c b/hw/arm/virt.c
-index 9d53ed4d51ca..f1ca233a1566 100644
+index f1ca233a1566..dbb5d2d6fc0c 100644
 --- a/hw/arm/virt.c
 +++ b/hw/arm/virt.c
-@@ -2922,6 +2922,8 @@ static void machvirt_init(MachineState *machine)
-     unsigned int smp_cpus = machine->smp.cpus;
-     unsigned int max_cpus = machine->smp.max_cpus;
+@@ -1832,6 +1832,16 @@ static PFlashCFI01 *virt_flash_create1(VirtMachineState *vms,
  
-+    virt_flash_create(vms);
+ static void virt_flash_create(VirtMachineState *vms)
+ {
++    /*
++     * For Realms, the firmware image is placed directly in the guest's
++     * RAM area.  The association between the final location in the
++     * guest's RAM and the system memory is done in function
++     * virt_confidential_firmware_init().
++     */
++    if (virt_machine_is_confidential(vms)) {
++        return;
++    }
 +
-     possible_cpus = mc->possible_cpu_arch_ids(machine);
+     vms->flash[0] = virt_flash_create1(vms, "virt.flash0", "pflash0");
+     vms->flash[1] = virt_flash_create1(vms, "virt.flash1", "pflash1");
+ }
+@@ -1882,6 +1892,16 @@ static void virt_flash_fdt(VirtMachineState *vms,
+     MachineState *ms = MACHINE(vms);
+     char *nodename;
  
-     /*
-@@ -4444,8 +4446,6 @@ static void virt_instance_init(Object *obj)
++    /*
++     * For Realms the firmware images are stored in the guest's address
++     * space.  As such there is no need for flash configuration in the FDT.
++     * See function virt_confidential_firmware_init() and
++     * arm_setup_confidential_firmware_boot() for details.
++     */
++    if (virt_machine_is_confidential(vms)) {
++        return;
++    }
++
+     if (sysmem == secure_sysmem) {
+         /* Report both flash devices as a single node in the DT */
+         nodename = g_strdup_printf("/flash@%" PRIx64, flashbase);
+@@ -1917,6 +1937,32 @@ static void virt_flash_fdt(VirtMachineState *vms,
+     }
+ }
  
-     vms->virtio_transports = NUM_VIRTIO_TRANSPORTS;
++static bool virt_confidential_firmware_init(VirtMachineState *vms,
++                                            MemoryRegion *sysmem)
++{
++    MemoryRegion *fw_ram;
++    hwaddr fw_base = vms->memmap[VIRT_FLASH].base;
++    hwaddr fw_size = vms->memmap[VIRT_FLASH].size;
++
++    if (!MACHINE(vms)->firmware) {
++        return false;
++    }
++
++    assert(machine_require_guest_memfd_private(MACHINE(vms)));
++
++    fw_ram = g_new(MemoryRegion, 1);
++    memory_region_init_ram_guest_memfd_private(fw_ram, NULL, "fw_ram", fw_size,
++                                               &error_fatal);
++    /*
++     * Map the guest's firmware image directly in its address space.
++     * Copying of the firmware image itself is done in function
++     * arm_setup_confidential_firmware_boot().
++     */
++    memory_region_add_subregion(sysmem, fw_base, fw_ram);
++
++    return true;
++}
++
+ static bool virt_firmware_init(VirtMachineState *vms,
+                                MemoryRegion *sysmem,
+                                MemoryRegion *secure_sysmem)
+@@ -1925,6 +1971,15 @@ static bool virt_firmware_init(VirtMachineState *vms,
+     const char *bios_name;
+     BlockBackend *pflash_blk0;
  
--    virt_flash_create(vms);
--
-     vms->oem_id = g_strndup(ACPI_BUILD_APPNAME6, 6);
-     vms->oem_table_id = g_strndup(ACPI_BUILD_APPNAME8, 8);
-     cxl_machine_init(obj, &vms->cxl_devices_state);
++    /*
++     * For a confidential VM, the firmware image and any boot information,
++     * including EFI variables, are stored in RAM in order to be measurable and
++     * private. Create a RAM region and load the firmware image there.
++     */
++    if (virt_machine_is_confidential(vms)) {
++        return virt_confidential_firmware_init(vms, sysmem);
++    }
++
+     /* Map legacy -drive if=pflash to machine properties */
+     for (i = 0; i < ARRAY_SIZE(vms->flash); i++) {
+         pflash_cfi01_legacy_drive(vms->flash[i],
+@@ -3289,7 +3344,10 @@ static void machvirt_init(MachineState *machine)
+     vms->bootinfo.get_dtb = machvirt_dtb;
+     vms->bootinfo.skip_dtb_autoload = true;
+     vms->bootinfo.firmware_loaded = firmware_loaded;
++    vms->bootinfo.firmware_base = vms->memmap[VIRT_FLASH].base;
++    vms->bootinfo.firmware_max_size = vms->memmap[VIRT_FLASH].size;
+     vms->bootinfo.psci_conduit = vms->psci_conduit;
++    vms->bootinfo.confidential = virt_machine_is_confidential(vms);
+     arm_load_kernel(ARM_CPU(first_cpu), machine, &vms->bootinfo);
+ 
+     vms->machine_done.notify = virt_machine_done;
+diff --git a/include/hw/arm/boot.h b/include/hw/arm/boot.h
+index 94386fdbea6c..fe7e14e94651 100644
+--- a/include/hw/arm/boot.h
++++ b/include/hw/arm/boot.h
+@@ -113,6 +113,10 @@ struct arm_boot_info {
+      */
+     bool firmware_loaded;
+ 
++    /* Used when loading firmware into RAM */
++    hwaddr firmware_base;
++    hwaddr firmware_max_size;
++
+     /* Address at which board specific loader/setup code exists. If enabled,
+      * this code-blob will run before anything else. It must return to the
+      * caller via the link register. There is no stack set up. Enabled by
+@@ -136,6 +140,11 @@ struct arm_boot_info {
+ 
+     /* CPU having load the kernel and that should be the first to boot.  */
+     ARMCPU *primary_cpu;
++
++    /*
++     * Confidential guest boot loads everything into RAM so it can be measured.
++     */
++    bool confidential;
+ };
+ 
+ /**
 -- 
 2.53.0
 

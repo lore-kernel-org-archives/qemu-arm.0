@@ -1,60 +1,59 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93B59606A336
-	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 14:45:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F915606A31D
+	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 14:46:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KA1RKWil
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CEkqTJT1
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xbIsN-0001Lf-Hk; Wed, 09 Dec 2026 09:42:35 -0500
+	id 1xbIu2-00047J-E9; Wed, 09 Dec 2026 09:44:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xbIsA-0001C0-Ve
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 09:42:27 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ id 1xbIsQ-0001OZ-IY
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 09:42:38 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xbIs7-0001UZ-H3
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 09:42:22 -0500
+ id 1xbIsN-0002pD-Ru
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 09:42:38 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796827339;
+ s=mimecast20190719; t=1796827355;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=Sh0Mj2ZTz3I4xMGBZRZgoA7JY+GHdjPQVBTmoFg/c3k=;
- b=KA1RKWilwIL4KqCxpSpohktqTtK1OCtagZ5g3dPwRzMk8OUuXfaPTpgZdVrbVr9ANZGNJ2
- pIA6mZyT3w5d5Gwqnla+ehR+AVts/DNXEThm/XT8If8N5Lh2MrLBI3RBQOpLUU9l8zsrJu
- uXR93hk6zT3xYGVVPuQqLpHc1CKvveg=
+ bh=KlXILe5q9pf1cKCax6dr+gF7SSCJROTlhoK1Hct8zdo=;
+ b=CEkqTJT1GLpif9amZHaLu/wLqy0cVHEyl4Fq8FyZJYda4trhWwlcDbtAZzVIytPkIDd2ed
+ ig98GVt6sJmO7UPm0RYGn7aQSH51xTDU3yL+BIrU0u9yv+p+tLM4ZPiTIFl93m1hQ9gbYB
+ sQrUL+8TdYc9cxryDmdIYUjHJPso/gs=
 X-MC-Rep: binary re single
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-328-EBv-PLpDPyC6F8-WMo_eKg-1; Wed,
- 9 Dec 2026 14:42:12 +0000
-X-MC-Unique: EBv-PLpDPyC6F8-WMo_eKg-1
-X-Mimecast-MFC-AGG-ID: EBv-PLpDPyC6F8-WMo_eKg_1796827322
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-131-qRHMRGmgNcisDSCehKOV9A-1; Wed,
+ 9 Dec 2026 14:42:28 +0000
+X-MC-Unique: qRHMRGmgNcisDSCehKOV9A-1
+X-Mimecast-MFC-AGG-ID: qRHMRGmgNcisDSCehKOV9A_1796827344
 Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 6265C1977308; Wed,  9 Dec 2026 14:42:02 +0000 (UTC)
+ by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 981021830727; Wed,  9 Dec 2026 14:42:24 +0000 (UTC)
 Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
  by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 5EA951803A90; Wed,  9 Dec 2026 14:42:01 +0000 (UTC)
+ id D5F611803A90; Wed,  9 Dec 2026 14:42:23 +0000 (UTC)
 From: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-Date: Wed, 09 Dec 2026 17:58:01 +0400
-Subject: [PATCH v4 08/17] target/i386: expose system registers to monitors
- via gdbstub
+Date: Wed, 09 Dec 2026 17:58:08 +0400
+Subject: [PATCH v4 15/17] monitor/hmp: remove legacy MonitorDef infrastructure
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261209-query-reg-v4-8-ede1d5c5856c@redhat.com>
+Message-Id: <20261209-query-reg-v4-15-ede1d5c5856c@redhat.com>
 References: <20261209-query-reg-v4-0-ede1d5c5856c@redhat.com>
 In-Reply-To: <20261209-query-reg-v4-0-ede1d5c5856c@redhat.com>
 To: qemu-devel@nongnu.org
@@ -78,39 +77,38 @@ Cc: "Dr. David Alan Gilbert" <dave@treblig.org>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
  Warner Losh <imp@bsdimp.com>, Kyle Evans <kevans@freebsd.org>, 
  =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12853;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5338;
  i=marcandre.lureau@redhat.com; h=from:subject:message-id;
- bh=E+kf5cJ4eo0aCd8OxAbShmTC3X+jlW+F+Zi4WyXQ9HU=;
- b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrGWiYLQA4tu0E8hzZ1t5du0SQ0LIiy7Jdr8LUB
- 8PWxm/02NKJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCaxlomAAKCRDa6OEJdZac
- 5bnGD/9nnmMGrOO6rGiwF9UburpAMu1K7kbYmejLU6+EMj8FmayI1PXa9kpGRKrhOU7H4inxjRK
- XAvJVNx5as5kveST/owaUaBGMHh/add8UpI40bVBWZQlFaCkUSJeLDMHv2uBPpXyJwq+9TLvZfX
- jGlTmeo/a4s9+k8rnh7VvAlcgaKsB0Vnuy1GNbtW7uZf7d2AgyIU9JNJdA6jm6vCyqiVWGI8Piy
- j1Bz2ITvlYIwYqgwVpsFZJjxQPUK2Cmxd3t5g7OcmnkoXpB9uw1+7oqpvFIpXIcmOYNC0NELbkQ
- r1mTUZbdxffqHbtWFP1WFh++Q6LZWL2C+Rxsp9CwxJymEhKc/aG6eGNTbQH+Lye51Gj97m5YzmH
- +4y3/SPudsOHkv8zk8aT2PI104/qIDFM5WivuOUy4muUa1BwxfY4yCjAZHIO6UJfQn09VReVZeg
- mIkA7X50byA1d2vzBIWEzC3J4Cct/BSiq0Zs9vBVwlsp4WvHzvvpDko6t3WUNLqzlW4ch3+3Ajk
- uHNT8psTC8tbGn/psW/ryEhgqOMZvdg22ZdlT/+yAQKDGHmA1k0EgQfbez3JiL9hV/HLnjAzeRX
- lvBAZpeEsfhbSRLGNUB3cuDE48QnCDVBnht38ieeFsbyjJSucWeAJgNL57QCf9KUInwic8soSzb
- uhUELTUDQAjQsUQ==
+ bh=UNlZScDmbkofMPLpYsm1H0S52ae/9EYkFKaqZEdM/Y4=;
+ b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrGWiZ5EHmMlsFR5S3tCXoi1XelVJLEwhgKGiGS
+ SpcTI3stSSJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCaxlomQAKCRDa6OEJdZac
+ 5b5yD/wM0g+yiR6hX2NaCFkSc15QDIVveqPW1DK+W55UewwLIMXjSsqO2ky/QIr4d0R5BLWJ+RG
+ /RKsqsceztjG/Fq4/YSr9W4af1X6rtQrgCjhyKrGvWg76M6NkZmj4dIndFA/GjYfec23nVKCdwA
+ BCN5MX0wJ3JVvAvBvPVf6daUI+5p7A3UyWPXZcRgdy1sCat1vxcJogHfox35Bofetd1FobRa9fi
+ M0uDQKnbxBsKx098xV7Dc81nYSQU56C/FZlwBZsjUjEaJdMnuLlf9v/dJ63DOHsrTNforA9M9P1
+ 0h+E1BT3nRy0zz4vhzMJbSnjHTMwrYj+wWJ4mH2pGtR8PxwkZ4CnOPYMlQalF9s0JfxdP+EDQ9n
+ fR8kFlDwHuNsRjgweGXrKN/PtnIKKeVS8kapsl+9SoAS1qAZtNEjOEkT3LRF2S+iL3axtc2YONV
+ iojtzr/YCXaywjLvfZRexewnss4tbXJ/33fyUVH/2IlFDVaekqCSo8jSFCPIkBSost1Yjf5Pu1E
+ CHaiF6y0dMe5XQis/NTub3n332hjdsqwD4G8duHxJAULNDpAceJenXnwkOgHUE/T8LxlYGZgecQ
+ Qx4FpqC+YcY7cPQklStoRp6aHQ7gykqgIPVFAIKwH1dq/4vAPZGwqlNGJRJusM3yLBVog+8Dj8A
+ AtHOaHtDxkwYAMg==
 X-Developer-Key: i=marcandre.lureau@redhat.com; a=openpgp;
  fpr=87A9BD933F87C606D276F62DDAE8E10975969CE5
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
-X-Mimecast-MFC-PROC-ID: fy3wKBK-hbHjo1oi-8gWko-vWlN491mpygwtht1LgF0_1796827322
+X-Mimecast-MFC-PROC-ID: 5ahfZ4er04Rshp5P1ExpI_Yy9CaAYoKAbxufj0LnO5U_1796827344
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=170.10.133.124;
+Received-SPF: pass client-ip=170.10.129.124;
  envelope-from=marcandre.lureau@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -2
-X-Spam_score: -0.3
-X-Spam_bar: /
-X-Spam_report: (-0.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
+X-Spam_score_int: -35
+X-Spam_score: -3.6
+X-Spam_bar: ---
+X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -129,288 +127,153 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Expand the org.qemu.gdb.i386.system feature to expose additional
-read-only registers to HMP/monitor:
+Now that all targets expose their system registers via internal GDB
+register descriptions (i386 segment limits, m68k, sparc64, RISC-V
+aliases), the legacy MonitorDef table and
+SysemuCPUOps::monitor_get_register callback are no longer needed.
 
-  - segment cache bases and flags (cs/ds/es/ss/fs/gs)
-  - GDT/IDT base and limit
-  - LDT/TR selector, base, limit, and flags
-  - debug registers (dr0-dr3, dr6, dr7)
-  - CPU status fields: CPL, interrupt-inhibit, A20, SMM, HLT
-  - xcr0
-  - abridged x87 tag word (ftw)
+HMP $register expressions now use gdb_get_register_list() exclusively.
 
-This will allow to implement an HMP "info registers" (cpu dump)
-equivalent based on QMP register query some day.
-
+Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 ---
- gdbstub/gdb-xml/i386-system.xml |  41 ++++++++++++-
- target/i386/cpu-dump.c          |   5 +-
- target/i386/cpu.h               |  16 +++++
- target/i386/gdbstub.c           | 132 +++++++++++++++++++++++++++++++++++++---
- 4 files changed, 181 insertions(+), 13 deletions(-)
+ include/hw/core/sysemu-cpu-ops.h | 16 ---------------
+ include/monitor/hmp.h            |  6 ------
+ include/qemu/typedefs.h          |  1 -
+ monitor/hmp.c                    | 43 +---------------------------------------
+ 4 files changed, 1 insertion(+), 65 deletions(-)
 
-diff --git a/gdbstub/gdb-xml/i386-system.xml b/gdbstub/gdb-xml/i386-system.xml
-index 9868b887eab8..7e7a5fb2e21f 100644
---- a/gdbstub/gdb-xml/i386-system.xml
-+++ b/gdbstub/gdb-xml/i386-system.xml
-@@ -3,7 +3,7 @@
-   SPDX-License-Identifier: GPL-2.0-or-later
- -->
- <!DOCTYPE feature SYSTEM "gdb-target.dtd">
--<!-- Segment-cache values are read-only; writes are ignored. -->
-+<!-- System-register values are read-only; writes are ignored. -->
- <feature name="org.qemu.gdb.i386.system">
-   <reg name="cs.limit" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-   <reg name="ds.limit" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-@@ -11,4 +11,43 @@
-   <reg name="ss.limit" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-   <reg name="fs.limit" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-   <reg name="gs.limit" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-+  <!-- fs/gs in core regs -->
-+  <reg name="cs.base" bitsize="64" type="uint64" group="qemu-debug" save-restore="no"/>
-+  <reg name="ds.base" bitsize="64" type="uint64" group="qemu-debug" save-restore="no"/>
-+  <reg name="es.base" bitsize="64" type="uint64" group="qemu-debug" save-restore="no"/>
-+  <reg name="ss.base" bitsize="64" type="uint64" group="qemu-debug" save-restore="no"/>
-+  <reg name="cs.flags" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-+  <reg name="ds.flags" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-+  <reg name="es.flags" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-+  <reg name="ss.flags" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-+  <reg name="fs.flags" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-+  <reg name="gs.flags" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-+  <reg name="gdt.base" bitsize="64" type="uint64" group="qemu-debug" save-restore="no"/>
-+  <reg name="gdt.limit" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-+  <reg name="idt.base" bitsize="64" type="uint64" group="qemu-debug" save-restore="no"/>
-+  <reg name="idt.limit" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-+  <reg name="ldt.selector" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-+  <reg name="ldt.base" bitsize="64" type="uint64" group="qemu-debug" save-restore="no"/>
-+  <reg name="ldt.limit" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-+  <reg name="ldt.flags" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-+  <reg name="tr.selector" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-+  <reg name="tr.base" bitsize="64" type="uint64" group="qemu-debug" save-restore="no"/>
-+  <reg name="tr.limit" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-+  <reg name="tr.flags" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-+  <reg name="dr0" bitsize="64" type="uint64" group="qemu-debug" save-restore="no"/>
-+  <reg name="dr1" bitsize="64" type="uint64" group="qemu-debug" save-restore="no"/>
-+  <reg name="dr2" bitsize="64" type="uint64" group="qemu-debug" save-restore="no"/>
-+  <reg name="dr3" bitsize="64" type="uint64" group="qemu-debug" save-restore="no"/>
-+  <reg name="dr6" bitsize="64" type="uint64" group="qemu-debug" save-restore="no"/>
-+  <reg name="dr7" bitsize="64" type="uint64" group="qemu-debug" save-restore="no"/>
-+  <!-- CPU status values, matching the fields printed by info registers. -->
-+  <reg name="cpl" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-+  <!-- ii: interrupt inhibit -->
-+  <reg name="ii" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-+  <reg name="a20" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-+  <reg name="smm" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-+  <reg name="hlt" bitsize="32" type="uint32" group="qemu-debug" save-restore="no"/>
-+  <reg name="xcr0" bitsize="64" type="uint64" group="qemu-debug" save-restore="no"/>
-+  <!-- Abridged x87 tag word: one bit per physical register, 1 = nonempty. -->
-+  <reg name="ftw" bitsize="8" type="uint8" group="qemu-debug" save-restore="no"/>
- </feature>
-diff --git a/target/i386/cpu-dump.c b/target/i386/cpu-dump.c
-index 9e290c0b9b42..d8d7ebaf0e03 100644
---- a/target/i386/cpu-dump.c
-+++ b/target/i386/cpu-dump.c
-@@ -511,10 +511,7 @@ void x86_cpu_dump_state(CPUState *cs, FILE *f, int flags)
-                                      XSTATE_Hi16_ZMM_MASK | \
-                                      XSTATE_YMM_MASK | XSTATE_SSE_MASK,
-                        avx_mask = XSTATE_YMM_MASK | XSTATE_SSE_MASK;
--        fptag = 0;
--        for(i = 0; i < 8; i++) {
--            fptag |= ((!env->fptags[i]) << i);
--        }
-+        fptag = x86_fptags_to_abridged(env);
-         update_mxcsr_from_sse_status(env);
-         qemu_fprintf(f, "FCW=%04x FSW=%04x [ST=%d] FTW=%02x MXCSR=%08x\n",
-                      env->fpuc,
-diff --git a/target/i386/cpu.h b/target/i386/cpu.h
-index 1432cbddfe6e..d55467198b0a 100644
---- a/target/i386/cpu.h
-+++ b/target/i386/cpu.h
-@@ -3000,6 +3000,22 @@ static inline void cpu_set_mxcsr(CPUX86State *env, uint32_t mxcsr)
-  */
- uint16_t cpu_compute_fptag(CPUX86State *env);
+diff --git a/include/hw/core/sysemu-cpu-ops.h b/include/hw/core/sysemu-cpu-ops.h
+index 4654a2a43d2e..844ab6774853 100644
+--- a/include/hw/core/sysemu-cpu-ops.h
++++ b/include/hw/core/sysemu-cpu-ops.h
+@@ -115,22 +115,6 @@ typedef struct SysemuCPUOps {
+      */
+     bool (*internal_is_big_endian)(CPUState *cpu);
  
-+/**
-+ * x86_fptags_to_abridged - Pack fptags[] into the 8-bit abridged tag word.
-+ *
-+ * Returns the FXSAVE/XSAVE-style tag byte: bit i is 1 when ST(i) is
-+ * nonempty (fptags[i] == 0) and 0 when empty (fptags[i] == 1).
-+ */
-+static inline uint8_t x86_fptags_to_abridged(const CPUX86State *env)
-+{
-+    uint8_t ftw = 0;
-+
-+    for (int i = 0; i < 8; i++) {
-+        ftw |= (!env->fptags[i]) << i;
-+    }
-+    return ftw;
-+}
-+
- static inline void cpu_set_fpuc(CPUX86State *env, uint16_t fpuc)
- {
-      env->fpuc = fpuc;
-diff --git a/target/i386/gdbstub.c b/target/i386/gdbstub.c
-index 2b4c28aac162..9a46c46ecff9 100644
---- a/target/i386/gdbstub.c
-+++ b/target/i386/gdbstub.c
-@@ -510,21 +510,135 @@ static int i386_cpu_gdb_set_egprs(CPUState *cs, uint8_t *mem_buf, int n)
- #endif
- 
- #ifndef CONFIG_USER_ONLY
-+enum {
-+    /* Segment limits: cs, ds, es, ss, fs, gs (6 × 32-bit) */
-+    X86_GDB_SEG_LIMIT_FIRST,
-+    X86_GDB_SEG_LIMIT_LAST = X86_GDB_SEG_LIMIT_FIRST + 5,
-+    /* Segment bases: cs, ds, es, ss (4 × 64-bit; fs/gs in core regs) */
-+    X86_GDB_SEG_BASE_FIRST,
-+    X86_GDB_SEG_BASE_LAST = X86_GDB_SEG_BASE_FIRST + 3,
-+    /* Segment flags: cs, ds, es, ss, fs, gs (6 × 32-bit) */
-+    X86_GDB_SEG_FLAGS_FIRST,
-+    X86_GDB_SEG_FLAGS_LAST = X86_GDB_SEG_FLAGS_FIRST + 5,
-+    /* Descriptor tables */
-+    X86_GDB_GDT_BASE,
-+    X86_GDB_GDT_LIMIT,
-+    X86_GDB_IDT_BASE,
-+    X86_GDB_IDT_LIMIT,
-+    X86_GDB_LDT_SELECTOR,
-+    X86_GDB_LDT_BASE,
-+    X86_GDB_LDT_LIMIT,
-+    X86_GDB_LDT_FLAGS,
-+    X86_GDB_TR_SELECTOR,
-+    X86_GDB_TR_BASE,
-+    X86_GDB_TR_LIMIT,
-+    X86_GDB_TR_FLAGS,
-+    /* Debug registers: dr0-dr3, dr6, dr7 (6 × 64-bit) */
-+    X86_GDB_DR0,
-+    X86_GDB_DR1,
-+    X86_GDB_DR2,
-+    X86_GDB_DR3,
-+    X86_GDB_DR6,
-+    X86_GDB_DR7,
-+    /* CPU status */
-+    X86_GDB_CPL,
-+    X86_GDB_II,
-+    X86_GDB_A20,
-+    X86_GDB_SMM,
-+    X86_GDB_HLT,
-+    X86_GDB_XCR0,
-+    X86_GDB_FTW,
-+    X86_GDB_SYSTEM_COUNT,
-+};
-+
- static int x86_gdb_read_system(CPUState *cs, GByteArray *buf, int n)
- {
-     CPUX86State *env = cpu_env(cs);
-     static const int segments[] = { R_CS, R_DS, R_ES, R_SS, R_FS, R_GS };
- 
--    if (n < 0 || n >= ARRAY_SIZE(segments)) {
-+    switch (n) {
-+    case X86_GDB_SEG_LIMIT_FIRST ... X86_GDB_SEG_LIMIT_LAST:
-+        return gdb_get_reg32(buf,
-+                             env->segs[segments[n - X86_GDB_SEG_LIMIT_FIRST]].limit);
-+    case X86_GDB_SEG_BASE_FIRST ... X86_GDB_SEG_BASE_LAST:
-+        return gdb_get_reg64(buf,
-+                             env->segs[segments[n - X86_GDB_SEG_BASE_FIRST]].base);
-+    case X86_GDB_SEG_FLAGS_FIRST ... X86_GDB_SEG_FLAGS_LAST:
-+        return gdb_get_reg32(buf,
-+                             env->segs[segments[n - X86_GDB_SEG_FLAGS_FIRST]].flags);
-+    case X86_GDB_GDT_BASE:
-+        return gdb_get_reg64(buf, env->gdt.base);
-+    case X86_GDB_GDT_LIMIT:
-+        return gdb_get_reg32(buf, env->gdt.limit);
-+    case X86_GDB_IDT_BASE:
-+        return gdb_get_reg64(buf, env->idt.base);
-+    case X86_GDB_IDT_LIMIT:
-+        return gdb_get_reg32(buf, env->idt.limit);
-+    case X86_GDB_LDT_SELECTOR:
-+        return gdb_get_reg32(buf, env->ldt.selector);
-+    case X86_GDB_LDT_BASE:
-+        return gdb_get_reg64(buf, env->ldt.base);
-+    case X86_GDB_LDT_LIMIT:
-+        return gdb_get_reg32(buf, env->ldt.limit);
-+    case X86_GDB_LDT_FLAGS:
-+        return gdb_get_reg32(buf, env->ldt.flags);
-+    case X86_GDB_TR_SELECTOR:
-+        return gdb_get_reg32(buf, env->tr.selector);
-+    case X86_GDB_TR_BASE:
-+        return gdb_get_reg64(buf, env->tr.base);
-+    case X86_GDB_TR_LIMIT:
-+        return gdb_get_reg32(buf, env->tr.limit);
-+    case X86_GDB_TR_FLAGS:
-+        return gdb_get_reg32(buf, env->tr.flags);
-+    case X86_GDB_DR0 ... X86_GDB_DR3:
-+        return gdb_get_reg64(buf, env->dr[n - X86_GDB_DR0]);
-+    case X86_GDB_DR6:
-+        return gdb_get_reg64(buf, env->dr[6]);
-+    case X86_GDB_DR7:
-+        return gdb_get_reg64(buf, env->dr[7]);
-+    case X86_GDB_CPL:
-+        return gdb_get_reg32(buf, env->hflags & HF_CPL_MASK);
-+    case X86_GDB_II:
-+        return gdb_get_reg32(buf, !!(env->hflags & HF_INHIBIT_IRQ_MASK));
-+    case X86_GDB_A20:
-+        return gdb_get_reg32(buf, (env->a20_mask >> 20) & 1);
-+    case X86_GDB_SMM:
-+        return gdb_get_reg32(buf, !!(env->hflags & HF_SMM_MASK));
-+    case X86_GDB_HLT:
-+        return gdb_get_reg32(buf, cs->halted);
-+    case X86_GDB_XCR0:
-+        return gdb_get_reg64(buf, env->xcr0);
-+    case X86_GDB_FTW:
-+        return gdb_get_reg8(buf, x86_fptags_to_abridged(env));
-+    default:
-         return 0;
+-    /**
+-     * @monitor_get_register: Callback to fill @pval with register @name value.
+-     *                        This field is legacy, use @gdb_core_xml_file
+-     *                        to dump registers instead.
+-     * Returns: 0 on success or negative errno on failure.
+-     */
+-    int (*monitor_get_register)(CPUState *cs, const char *name, int64_t *pval);
+-
+-#ifdef CONFIG_HMP
+-    /**
+-     * @monitor_defs: Array of MonitorDef entries. This field is legacy,
+-     *                use @gdb_core_xml_file to dump registers instead.
+-     */
+-    const MonitorDef *monitor_defs;
+-#endif
+-
+     /**
+      * @legacy_vmsd: Legacy state for migration.
+      *               Do not use in new targets, use #DeviceClass::vmsd instead.
+diff --git a/include/monitor/hmp.h b/include/monitor/hmp.h
+index ef53e87f7608..950dd931d452 100644
+--- a/include/monitor/hmp.h
++++ b/include/monitor/hmp.h
+@@ -31,12 +31,6 @@ MonitorHMP *monitor_cur_hmp(void);
+         g_assert_not_reached(); \
      }
--    return gdb_get_reg32(buf, env->segs[segments[n]].limit);
- }
  
- static int x86_gdb_write_system(CPUState *cs, uint8_t *buf, int n)
+-struct MonitorDef {
+-    const char *name;
+-    int offset;
+-    int64_t (*get_value)(MonitorHMP *hmp, const MonitorDef *md, int offset);
+-};
+-
+ void monitor_new_hmp(const char *id, const char *chardev_id,
+                      bool use_readline, Error **errp);
+ 
+diff --git a/include/qemu/typedefs.h b/include/qemu/typedefs.h
+index 488d2556670f..0f5b673335c6 100644
+--- a/include/qemu/typedefs.h
++++ b/include/qemu/typedefs.h
+@@ -74,7 +74,6 @@ typedef struct MemoryRegionSection MemoryRegionSection;
+ typedef struct MigrationIncomingState MigrationIncomingState;
+ typedef struct MigrationState MigrationState;
+ typedef struct Monitor Monitor;
+-typedef struct MonitorDef MonitorDef;
+ typedef struct MSIMessage MSIMessage;
+ typedef struct NetClientState NetClientState;
+ typedef struct NetFilterState NetFilterState;
+diff --git a/monitor/hmp.c b/monitor/hmp.c
+index e97e0a9ff0d7..feb604da27f2 100644
+--- a/monitor/hmp.c
++++ b/monitor/hmp.c
+@@ -25,7 +25,6 @@
+ #include "qemu/osdep.h"
+ #include <dirent.h>
+ #include "hw/core/qdev.h"
+-#include "hw/core/sysemu-cpu-ops.h"
+ #include "monitor-internal.h"
+ #include "monitor-hmp-internal.h"
+ #include "monitor/hmp.h"
+@@ -443,8 +442,6 @@ static bool gdb_get_register(MonitorHMP *hmp, int64_t *pval, const char *name)
+ static const char *pch;
+ static sigjmp_buf expr_env;
+ 
+-static int get_monitor_def(MonitorHMP *mon, int64_t *pval, const char *name);
+-
+ static G_NORETURN G_GNUC_PRINTF(2, 3)
+ void expr_error(MonitorHMP *mon, const char *fmt, ...)
  {
--    /* Segment caches are exposed for inspection only. Ignore writes. */
--    return 4;
-+    /* System registers are exposed for inspection only. Ignore writes. */
-+    static const uint8_t sizes[X86_GDB_SYSTEM_COUNT] = {
-+        [X86_GDB_SEG_LIMIT_FIRST ... X86_GDB_SEG_LIMIT_LAST] = 4,
-+        [X86_GDB_SEG_BASE_FIRST  ... X86_GDB_SEG_BASE_LAST]  = 8,
-+        [X86_GDB_SEG_FLAGS_FIRST ... X86_GDB_SEG_FLAGS_LAST] = 4,
-+        [X86_GDB_GDT_BASE] = 8, [X86_GDB_GDT_LIMIT] = 4,
-+        [X86_GDB_IDT_BASE] = 8, [X86_GDB_IDT_LIMIT] = 4,
-+        [X86_GDB_LDT_SELECTOR] = 4, [X86_GDB_LDT_BASE] = 8,
-+        [X86_GDB_LDT_LIMIT] = 4, [X86_GDB_LDT_FLAGS] = 4,
-+        [X86_GDB_TR_SELECTOR] = 4, [X86_GDB_TR_BASE] = 8,
-+        [X86_GDB_TR_LIMIT] = 4, [X86_GDB_TR_FLAGS] = 4,
-+        [X86_GDB_DR0 ... X86_GDB_DR7] = 8,
-+        [X86_GDB_CPL] = 4, [X86_GDB_II] = 4,
-+        [X86_GDB_A20] = 4, [X86_GDB_SMM] = 4,
-+        [X86_GDB_HLT] = 4, [X86_GDB_XCR0] = 8,
-+        [X86_GDB_FTW] = 1,
-+    };
-+
-+    if (n < 0 || n >= X86_GDB_SYSTEM_COUNT) {
-+        return 0;
-+    }
-+    return sizes[n];
+@@ -526,8 +523,7 @@ static int64_t expr_unary(MonitorHMP *mon)
+                 pch++;
+             }
+             *q = 0;
+-            if (!gdb_get_register(mon, &reg, buf)
+-                && get_monitor_def(mon, &reg, buf) < 0) {
++            if (!gdb_get_register(mon, &reg, buf)) {
+                 expr_error(mon, "unknown register");
+             }
+             n = reg;
+@@ -1720,43 +1716,6 @@ void monitor_register_hmp_info_hrt(const char *name,
+     g_assert_not_reached();
  }
- #endif
  
-@@ -559,9 +673,11 @@ void x86_cpu_gdb_init(CPUState *cs)
- #endif
- #endif
- #ifndef CONFIG_USER_ONLY
--    gdb_register_internal_coprocessor(
--        cs, x86_gdb_read_system,
--        x86_gdb_write_system,
--        gdb_find_static_feature("i386-system.xml"));
-+    {
-+        const GDBFeature *sysregs = gdb_find_static_feature("i386-system.xml");
-+        g_assert(sysregs->num_regs == X86_GDB_SYSTEM_COUNT);
-+        gdb_register_internal_coprocessor(cs, x86_gdb_read_system,
-+                                          x86_gdb_write_system, sysregs);
-+    }
- #endif
- }
+-/*
+- * Set @pval to the value in the register identified by @name.
+- * return 0 if OK, -1 if not found
+- */
+-static int get_monitor_def(MonitorHMP *hmp, int64_t *pval, const char *name)
+-{
+-    CPUState *cs = monitor_hmp_get_cpu(hmp);
+-    const MonitorDef *md = NULL;
+-    void *ptr;
+-
+-    if (cs == NULL) {
+-        return -1;
+-    }
+-    md = cs->cc->sysemu_ops->monitor_defs;
+-    if (md == NULL) {
+-        return -1;
+-    }
+-
+-    for (; md->name != NULL; md++) {
+-        if (hmp_compare_cmd(name, md->name)) {
+-            if (md->get_value) {
+-                *pval = md->get_value(hmp, md, md->offset);
+-            } else {
+-                CPUArchState *env = monitor_hmp_get_cpu_env(hmp);
+-                ptr = (uint8_t *)env + md->offset;
+-                *pval = *(int32_t *)ptr;
+-            }
+-            return 0;
+-        }
+-    }
+-
+-    if (!cs->cc->sysemu_ops->monitor_get_register) {
+-        return -1;
+-    }
+-    return cs->cc->sysemu_ops->monitor_get_register(cs, name, pval);
+-}
+-
+ int monitor_hmp_vprintf(MonitorHMP *hmp, const char *fmt, va_list ap)
+ {
+     g_autofree char *buf = g_strdup_vprintf(fmt, ap);
 
 -- 
 2.56.1.663.g77904e546de3

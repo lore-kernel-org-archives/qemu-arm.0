@@ -1,73 +1,73 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE1E606A31A
-	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 20:18:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87976606A31A
+	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 20:18:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jYPwj1pZ
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fK/pFoGC
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xbO6O-0005WU-HZ; Wed, 09 Dec 2026 15:17:24 -0500
+	id 1xbO7f-0007Ak-Eq; Wed, 09 Dec 2026 15:18:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xbO5i-0005G8-Ii
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 15:16:46 -0500
-Received: from mail-pl1-x62b.google.com ([2607:f8b0:4864:20::62b])
+ id 1xbO66-0005QH-9G
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 15:17:08 -0500
+Received: from mail-pl1-x632.google.com ([2607:f8b0:4864:20::632])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xbO5g-0001gK-45
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 15:16:41 -0500
-Received: by mail-pl1-x62b.google.com with SMTP id
- d9443c01a7336-2f037bc348dso11549765ad.0
- for <qemu-arm@nongnu.org>; Wed, 09 Dec 2026 12:16:39 -0800 (PST)
+ id 1xbO61-0001mg-Ng
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 15:17:03 -0500
+Received: by mail-pl1-x632.google.com with SMTP id
+ d9443c01a7336-2f1a4443407so7095145ad.3
+ for <qemu-arm@nongnu.org>; Wed, 09 Dec 2026 12:17:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796847399; x=1797452199; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796847420; x=1797452220; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=e6cGpCW9ua2cMf+lJeF3kZN84gK1Yf677YZr+Kh5B/8=;
- b=jYPwj1pZe86ixcdaI4es3QG47kIvxtSo+a/Zc5IghxgToRKvAb384zvyWXUQcw8+wr
- 9mfZogie4csLuK+0KNP1Z/jjaFvDLq+TTDLwieeC2jM0o8sWNEkPcV6LxvcVtavjMbMG
- m2dJx8hMZ6kZbTJtw2uN4Ikw6DECITw4sBuwn7fq9kgCwynbhlx7ugnDVOif2U/TZ1As
- YTkGt/H34v46Vwmz6wH0i//zPMcQZitB2bF3K09OITs2zd6eWvDYLG0DDlc52STXY77L
- cG27LWxR9gRYG9hpy1tZQJlosrXzA3/aI6cMShxYq1Fvix3A5zJTqzvuwvi29WNBdmQp
- dhoA==
+ bh=wKgrrb+rx7HuVm9Uxl9r0pUFMwYXtZRcBhcO70ngG2o=;
+ b=fK/pFoGCT3xgF7nga2D7kAtP0jK+t0XJgI4WYGQLX2aiKytVOytegngY7Ovoi89ANZ
+ 2wZVOoYZJ4Svv088efYjFZaq48NCnEG48a5BTiZLGhGI1WCDshzfqBR6z0SA/FSGuC81
+ 0Cd692eJg4I/JdIXrur6n3M06Fwe4FNu604g8hks3HnG9xa1iay6ZlPTMyfFXMQeT4cP
+ JOuWwG+sUlJYg0ZHH+BUJJxdEMqUKQc0meV523l/joYwSuoqrCar9TXBRznv9DxTg5L6
+ 6Ytem96cs/B4ZhBaSA/4BUWgEtOStWtBQ1hSKn6ju7L0lycrRTdwi+3rWoMmNpYNzjMx
+ DFew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796847399; x=1797452199;
+ d=1e100.net; s=20260707; t=1796847420; x=1797452220;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=e6cGpCW9ua2cMf+lJeF3kZN84gK1Yf677YZr+Kh5B/8=;
- b=yTKfEG+3xUv32hTL2dSRnGhijoMKvfJqPR6QqDzS2hiYTZJCux472ZRmYmJdjJvOxH
- yBEvpWsHXnd2ZmFNBEUZ1HTkPtiG8ZEY5DDhzVdYfBq2AHOb7q/MXXcs/e2dDKK4rr/Y
- LgFZ7alBOpSxzG9eJaPv+39XIYlrLyRWoOG3yt9E0Nc0WY3vgXn3aWJpWZoOo4jclBgO
- uByfDxz70qyoJuteylUC69ZknAV2uvRkcqtg2h4c/DJL+hZBBq2KOqVg/DWZh2J1hJB8
- nz6ZrsgbywekOUNfmyudN2WzKh/aki8ok95ZikA1dfSG1k+T0zbYr/8WUp7CUoyIcj4B
- MEWQ==
+ bh=wKgrrb+rx7HuVm9Uxl9r0pUFMwYXtZRcBhcO70ngG2o=;
+ b=sTP10HHwvc18AP7Hy31PMqFhaFyMtzKsGiq7Nv/jTCCk8Q7B6ha+9flpxDYqTQ7Rsd
+ GsmTITAIM4FZp3MHTYUnI8Ex5C7c6RKis288sk7DTwBX9pYopF4zw6un++hPNbCRub5v
+ nmpIh/iFF4FWf7Wf9CDO+LuUzTBjsh6JkLWdXeVBKK2PMsceyBmKdppzMBQY7G9FiM6Y
+ IirhWvj3EB1Gw9TtpwwRqN6/cRvpBrUwU5vaZYEPylc04q8kLA1tZqRm2U7OyTWLNmUE
+ 1O4HcSP65fi/ZN1p4cuwK708toPjnj7KtuxqO5Vuyd6e4tCUtJX+63vMsLzTC/WqJQuD
+ mI1w==
 X-Forwarded-Encrypted: i=1;
- AL+hErHjFQiDAx3Vgris4XgR9HxfX38KrLTuuQSsHEzW1WRWG2dPCK2uYPHjOD55En7IFUrv4sWzElWkMg==@nongnu.org
-X-Gm-Message-State: AB4q+uHTsI1PMQI2qpA2Qs/OMpJ55n9mTVr4csA4zTdrM9xYxHBA5Zra
- J6rGvVXuN/kF7vL04ocLWf45SfeBY+3bN/79S7HPOjOLvRKM/YjosR7MIZ3k2F+urL0=
-X-Gm-Gg: AZFdTZdLjcjojhCSPlbiPrLl7MdcjKIaYboNATaRHVq0K+ZwOnMAUGtClAeZexPsHSM
- Kk+6A112fV+XRYtWvC2VsoyHaCbuTnK+s/AEP45F8xrsKMzE/sTFWk9cHF8gaKhCJnWnKEC7ywL
- 4lsfX4cqQGBvuGyq79TNlYeGqzmJh3UsfIW1KgswpKBIRXZ18XrjLSCz9L/1QBNkh8s7x+Fgb0x
- +NE46OFaRedFLTY2cAtJzUBCHB9EAcBvoffVEo5E4ZSMI/sa1T4mAEnqf3Cp9hrdkRev6DRUKL2
- ONdtgEq+Iq844/Hf9H6kOsqXiuKE+6cu2pjMfXBIJJCLM6kqMU6DDcxQbAnht+VBQ/wjOiMgri0
- W8ESY43wEZ6pst+GD2MKHNx8HN/m07BbbFVmBtx1ZIhkwW43s8kB0j6kALMeiiKhFdHjLGHSl9p
- Xt02W7GOVs7+Op4prcoRIP0DOJFij9HG22/8qkJ15BSxdHJtH3AA+Uqg1XMf0aagX9lRU7uW929
- SGRLq+kidxJPboYbRcProh1RH2KkMvdMsp078Ntjv42FEMic96xIAuxgQ3HxWYnkvd1CYHuX5fz
- 9DQX0hhpgfYp0brPwOfVzy6Kz8n14C6vlGzuhEFMsT/gGaZkf2Vbw44=
-X-Received: by 2002:a17:902:da8d:b0:2dd:b795:9cb6 with SMTP id
- d9443c01a7336-2f42c42f517mr42308565ad.21.1796847398707; 
- Wed, 09 Dec 2026 12:16:38 -0800 (PST)
+ AL+hErERJfShhtSdbKlKP9qPbdPsrdhSqGFbCL4MTG8vCYRse1QLqQh1BG3iG8ahMuvkxIAyXsorZP3c9w==@nongnu.org
+X-Gm-Message-State: AB4q+uFTSjhyPNbKpPF1tM3VnKo2UwJY1P06eoyzUnn7awhdPexI2vKn
+ mc61BnyKg37QbEniC2m1IH7KFiGKQVb+ejaiG4xZ8oE1FVtbJ3MCJacdMDX8BVMyRqs=
+X-Gm-Gg: AZFdTZdT+HYUxI8YGApiNk2zRmAgT990KuO3hyvgfwxwG66SaH7g25YQ4ujcz8kE+sk
+ qXvHtXMFHDbTicAQNxh3NJx0z4PmPpQk5WBSoxK9EudZecst8VGsaWfct5qxA8yqae/XfffVGtM
+ +KeLP6rKqbniMwe8M8hPr1tkYDNgwW5LqPJTSTkW56Kr0L5+BHtLexeBmm0DmOPdd98Zg0R7I5B
+ fNST51XT8RO7df9n05LhO3itZu6zlSDSMhBXpmqo2xeZMO5xXl3xOdnOdEQ9AHYm8oH5aYKgS55
+ v6ZkqRQy7Xyl/sp9OeO5O2oh7OjQuywJSiLyP5eGeoZMhObXpueTRMhs/2MOzSZzPyad0glpnM5
+ 8EZsFrCFLh9Y0LxVA1fk9gfMb1fad+OVkd3cBNY4OKHHPTVdqaKd+/BDZsFNWB9ZBQJoWJgC/7W
+ 9pi7pVfp6jozqoFi4XzxDCFlrqnP0UjT/PoUUIjbPsCIw+SvFhzKWrvi2wG1ADBKbBq5PEMto+K
+ 5D6P8mRXUzz/hjKx28Hk168fHkieZQcG5r8Il4aOcCX2Sv3USa41KF6DnEYQbKL1KdH+CxuZQF7
+ IaO3MVtL9AKlrd4yOKhdyJ1gmt1sUEnOutimQlDDzsIaurMjgKXUP74=
+X-Received: by 2002:a17:902:f786:b0:2f1:3a0d:b4b with SMTP id
+ d9443c01a7336-2f42c577080mr38661595ad.24.1796847420318; 
+ Wed, 09 Dec 2026 12:17:00 -0800 (PST)
 Received: from p14s.cg.shawcable.net
  ([2604:3d09:148c:c800:e9f1:78b2:5f84:ec43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.37
+ d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.59
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 12:16:38 -0800 (PST)
+ Wed, 09 Dec 2026 12:16:59 -0800 (PST)
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
 To: berrange@redhat.com, kchamart@redhat.com,
  pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
@@ -77,25 +77,25 @@ To: berrange@redhat.com, kchamart@redhat.com,
 Cc: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org,
 	kvm@vger.kernel.org
-Subject: [PATCH v7 06/24] target/arm/kvm: Create scratch Realm VM when
- requested
-Date: Wed,  9 Dec 2026 14:16:09 -0600
-Message-ID: <20261209201627.358877-7-mathieu.poirier@linaro.org>
+Subject: [PATCH v7 21/24] target/arm/kvm-rme: Add DMA remapping for the shared
+ memory region
+Date: Wed,  9 Dec 2026 14:16:24 -0600
+Message-ID: <20261209201627.358877-22-mathieu.poirier@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62b;
- envelope-from=mathieu.poirier@linaro.org; helo=mail-pl1-x62b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::632;
+ envelope-from=mathieu.poirier@linaro.org; helo=mail-pl1-x632.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -110,45 +110,221 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Jean-Philippe Brucker <jean-philippe@linaro.org>
 
-When a Realm is requested, create a scratch Realm VM by setting bit 30
-of the argument given to the KVM_CREATE_VM ioctl().  Bit 7-0 are reserved
-for the guest PA size.
+In Arm CCA, the guest-physical address space is split in half. The top
+half represents memory shared between guest and host, and the bottom
+half is private to the guest. From QEMU's point of view, the two halves
+are merged into a single region, and pages within this region are either
+shared or private.
+
+Virtual devices implemented by the host are only allowed to access the
+top half. For emulated MMIO, KVM strips the GPA before returning to
+QEMU, so the GPA already belongs to QEMU's merged view of guest memory.
+However DMA addresses cannot be stripped this way and need special
+handling by the VMM.
+
+When emulating DMA the VMM needs to translate the addresses into its
+merged view. Add an IOMMU memory region on the top half, that
+retargets DMA accesses to the merged sysmem.
 
 Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
 Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 ---
- target/arm/kvm.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ hw/arm/virt.c         |   2 +
+ target/arm/kvm-rme.c  | 106 ++++++++++++++++++++++++++++++++++++++++++
+ target/arm/kvm-stub.c |   4 ++
+ target/arm/kvm_arm.h  |  10 ++++
+ 4 files changed, 122 insertions(+)
 
-diff --git a/target/arm/kvm.c b/target/arm/kvm.c
-index 941951a9bc05..63a3e78efd53 100644
---- a/target/arm/kvm.c
-+++ b/target/arm/kvm.c
-@@ -110,6 +110,8 @@ bool kvm_arm_create_scratch_host_vcpu(int *fdarray,
-                                       struct kvm_vcpu_init *init, Error **errp)
- {
-     int ret = 0, kvmfd = -1, vmfd = -1, cpufd = -1;
-+    MachineState *ms = MACHINE(qdev_get_machine());
-+    int vm_type = ms->cgs ? KVM_VM_TYPE_ARM_REALM : KVM_VM_TYPE_ARM_NORMAL;
-     int max_vm_pa_size;
- 
-     kvmfd = qemu_open_old("/dev/kvm", O_RDWR);
-@@ -122,7 +124,7 @@ bool kvm_arm_create_scratch_host_vcpu(int *fdarray,
-         max_vm_pa_size = 0;
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index dbb5d2d6fc0c..db39d08c8831 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -3338,6 +3338,8 @@ static void machvirt_init(MachineState *machine)
+                                vms->fw_cfg, OBJECT(vms));
      }
-     do {
--        vmfd = ioctl(kvmfd, KVM_CREATE_VM, max_vm_pa_size);
-+        vmfd = ioctl(kvmfd, KVM_CREATE_VM, max_vm_pa_size | vm_type);
-     } while (vmfd == -1 && errno == EINTR);
-     if (vmfd < 0) {
-         error_setg_errno(errp, errno, "Failed to create the scratch VM");
+ 
++    kvm_arm_rme_init_gpa_space(vms->highest_gpa, vms->bus);
++
+     vms->bootinfo.ram_size = machine->ram_size;
+     vms->bootinfo.board_id = -1;
+     vms->bootinfo.loader_start = vms->memmap[VIRT_MEM].base;
+diff --git a/target/arm/kvm-rme.c b/target/arm/kvm-rme.c
+index 0996cddf0849..3676e34c494e 100644
+--- a/target/arm/kvm-rme.c
++++ b/target/arm/kvm-rme.c
+@@ -11,11 +11,13 @@
+ #include "hw/core/boards.h"
+ #include "hw/core/cpu.h"
+ #include "hw/core/loader.h"
++#include "hw/pci/pci.h"
+ #include "kvm_arm.h"
+ #include "migration/blocker.h"
+ #include "qapi/error.h"
+ #include "qemu/error-report.h"
+ #include "qemu/memalign.h"
++#include "qemu/units.h"
+ #include "qom/object_interfaces.h"
+ #include "system/confidential-guest-support.h"
+ #include "system/kvm.h"
+@@ -24,10 +26,31 @@
+ #define TYPE_RME_GUEST "rme-guest"
+ OBJECT_DECLARE_SIMPLE_TYPE(RmeGuest, RME_GUEST)
+ 
++/*
++ * Realms have a split guest-physical address space: the bottom half is private
++ * to the realm, and the top half is shared with the host. Within QEMU, we use a
++ * merged view of both halves. Most of RAM is private to the guest and not
++ * accessible to us, but the guest shares some pages with us.
++ *
++ * RealmDmaRegion performs remapping of top-half accesses to system memory.
++ */
++struct RealmDmaRegion {
++    IOMMUMemoryRegion parent_obj;
++};
++
++#define TYPE_REALM_DMA_REGION "realm-dma-region"
++OBJECT_DECLARE_SIMPLE_TYPE(RealmDmaRegion, REALM_DMA_REGION)
++OBJECT_DEFINE_SIMPLE_TYPE(RealmDmaRegion, realm_dma_region,
++                          REALM_DMA_REGION, IOMMU_MEMORY_REGION);
++
+ struct RmeGuest {
+     ConfidentialGuestSupport parent_obj;
+     Notifier rom_load_notifier;
+     GSList *ram_regions;
++    uint8_t ipa_bits;
++
++    RealmDmaRegion *dma_region;
++    AddressSpace dma_as;
+ };
+ 
+ typedef struct RmeAlignedSlab {
+@@ -287,3 +310,86 @@ static void rme_guest_init(Object *obj)
+ static void rme_guest_finalize(Object *obj)
+ {
+ }
++
++static AddressSpace *rme_dma_get_address_space(PCIBus *bus, void *opaque,
++                                               int devfn)
++{
++    return &rme_guest->dma_as;
++}
++
++static const PCIIOMMUOps rme_dma_ops = {
++    .get_address_space = rme_dma_get_address_space,
++};
++
++void kvm_arm_rme_init_gpa_space(hwaddr highest_gpa, PCIBus *pci_bus)
++{
++    RealmDmaRegion *dma_region;
++    const unsigned int ipa_bits = 64 - clz64(highest_gpa) + 1;
++
++    if (!rme_guest) {
++        return;
++    }
++
++    assert(ipa_bits < 64);
++
++    /*
++     * Setup a DMA translation from the shared top half of the guest-physical
++     * address space to our merged view of RAM.
++     */
++    dma_region = g_new0(RealmDmaRegion, 1);
++
++    memory_region_init_iommu(dma_region, sizeof(*dma_region),
++                             TYPE_REALM_DMA_REGION, OBJECT(rme_guest),
++                             "realm-dma-region", 1ULL << ipa_bits);
++    address_space_init(&rme_guest->dma_as, MEMORY_REGION(dma_region),
++                       TYPE_REALM_DMA_REGION);
++    rme_guest->dma_region = dma_region;
++    rme_guest->ipa_bits = ipa_bits;
++
++    pci_setup_iommu(pci_bus, &rme_dma_ops, NULL);
++}
++
++static void realm_dma_region_init(Object *obj)
++{
++}
++
++static IOMMUTLBEntry realm_dma_region_translate(IOMMUMemoryRegion *mr,
++                                                hwaddr addr,
++                                                IOMMUAccessFlags flag,
++                                                int iommu_idx)
++{
++    const hwaddr address_mask = MAKE_64BIT_MASK(0, rme_guest->ipa_bits - 1);
++    IOMMUTLBEntry entry = {
++        .target_as = &address_space_memory,
++        .iova = addr,
++        .translated_addr = addr & address_mask,
++        /*
++         * Somewhat arbitrary granule for users that need one, such as
++         * address_space_get_iotlb_entry(). Should be relatively large to
++         * avoid frequent TLB misses. It can't be larger than memory region
++         * alignment (eg. address_mask) because that would mask the whole
++         * address, preventing vhost from finding the correct memory region.
++         */
++        .addr_mask = 4 * KiB - 1,
++        .perm = IOMMU_RW,
++    };
++
++    return entry;
++}
++
++static void realm_dma_region_replay(IOMMUMemoryRegion *mr, IOMMUNotifier *n)
++{
++    /* Nothing is shared at boot */
++}
++
++static void realm_dma_region_finalize(Object *obj)
++{
++}
++
++static void realm_dma_region_class_init(ObjectClass *oc, const void *data)
++{
++    IOMMUMemoryRegionClass *imrc = IOMMU_MEMORY_REGION_CLASS(oc);
++
++    imrc->translate = realm_dma_region_translate;
++    imrc->replay = realm_dma_region_replay;
++}
+diff --git a/target/arm/kvm-stub.c b/target/arm/kvm-stub.c
+index 88cbe8d85c41..d17980cc8043 100644
+--- a/target/arm/kvm-stub.c
++++ b/target/arm/kvm-stub.c
+@@ -42,6 +42,10 @@ bool kvm_arm_el2_supported(void)
+     return false;
+ }
+ 
++void kvm_arm_rme_init_gpa_space(hwaddr highest_gpa, PCIBus *pci_bus)
++{
++}
++
+ /*
+  * These functions should never actually be called without KVM support.
+  */
+diff --git a/target/arm/kvm_arm.h b/target/arm/kvm_arm.h
+index 9c7e7f654a0b..4dcb661e4447 100644
+--- a/target/arm/kvm_arm.h
++++ b/target/arm/kvm_arm.h
+@@ -241,4 +241,14 @@ void arm_gic_cap_kvm_probe(GICCapability *v2, GICCapability *v3);
+  */
+ char *kvm_print_register_name(uint64_t regidx);
+ 
++/**
++ * kvm_arm_rme_setup_gpa
++ * @highest_gpa: highest address of the lower half of the guest address space
++ * @pci_bus: The main PCI bus, for which PCI queries DMA address spaces
++ *
++ * Setup the guest-physical address space for a Realm. Install a memory region
++ * and notifier to manage the shared upper half of the address space.
++ */
++void kvm_arm_rme_init_gpa_space(hwaddr highest_gpa, PCIBus *pci_bus);
++
+ #endif
 -- 
 2.53.0
 

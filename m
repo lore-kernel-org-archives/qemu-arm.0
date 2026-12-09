@@ -1,74 +1,73 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFE6A606A31A
-	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 20:19:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9FCC606A31D
+	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 20:19:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PN+7Wn6C
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Rs5tOVHZ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xbO6k-00060t-QB; Wed, 09 Dec 2026 15:17:46 -0500
+	id 1xbO6O-0005Wh-JR; Wed, 09 Dec 2026 15:17:24 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xbO5z-0005O2-Bx
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 15:17:00 -0500
-Received: from mail-pl1-x635.google.com ([2607:f8b0:4864:20::635])
+ id 1xbO5o-0005Ge-5L
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 15:16:48 -0500
+Received: from mail-pl1-x62c.google.com ([2607:f8b0:4864:20::62c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xbO5x-0001lS-DP
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 15:16:59 -0500
-Received: by mail-pl1-x635.google.com with SMTP id
- d9443c01a7336-2f06ff94acfso8036535ad.0
- for <qemu-arm@nongnu.org>; Wed, 09 Dec 2026 12:16:57 -0800 (PST)
+ id 1xbO5m-0001i2-6K
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 15:16:47 -0500
+Received: by mail-pl1-x62c.google.com with SMTP id
+ d9443c01a7336-2f03f3631b2so9465845ad.2
+ for <qemu-arm@nongnu.org>; Wed, 09 Dec 2026 12:16:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796847416; x=1797452216; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796847404; x=1797452204; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=2v6GFCmmyVopOT4+6X7oJautrva+0tDipmVQjAHAiYU=;
- b=PN+7Wn6CF+dpi/rIP4Fj+xB0WgThwlYY722+L5QEYLK6mRyyGkT7ASy+tkjSpeC3uu
- UrKgcPHO/GvoIZXetX2ammsXFPEj2lcMvI+eYunc2qmPAz97nvXZr4cZiRsesdNTtZ/5
- Pu5DhiRSTv3vPTtjkMBVsj2zAP9RBtZOeQTW0wHvyO0/MgYYCMLi8EmSy+/X6ptw+0jA
- UXDANlNXv9ef2Eg8Tfyfhvm9oauYrXzW/MzJNSeVH6SwnvtD2VIU+f3EHX5fmBwIM6KN
- o9VMlS5E28UmtNDtaHUd8IpaMPWg0ztYgsyWNBBS+lBeofRI6zLwcgGUQBRzR6TT8n3S
- N9JQ==
+ bh=btUbetnuXJs/xXAN/qzDAKN55zdtCIUFJdsrBrK8sZE=;
+ b=Rs5tOVHZc0yp8K2YcmHsDfd2hfFOQqTSnKefwmX92J5gcEe6tYtoJajzqzYkMro6se
+ ny6iCl+OtYkTHB1pMTK+D2pg+8wSM9Ejl+VCFn7+ZlA6Nobf2s8SxzOFho/1VYJT6Cjw
+ rc1kILS1LnfBzm90W4Rz7y3u5830jPGBcMhBZYqA4LGNdDlWsc0Wqd9q/gMQdzlUovaZ
+ tfh0pCebQEQ/jFYjhVcOBFwFBTFyCj0nk2MTVQGTDwBcXq+roYUybjBmS2abYDL31E7o
+ f1RbmYqsnPyXv4egv56A4UL9kFMsSIaCXsCGYoR64sg44g15IszEPgWy9HcZ+XKkbXg2
+ ytLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796847416; x=1797452216;
+ d=1e100.net; s=20260707; t=1796847404; x=1797452204;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=2v6GFCmmyVopOT4+6X7oJautrva+0tDipmVQjAHAiYU=;
- b=wwnTqLHetzklmbDaxiwRrxMqJg2RGen68CD0/kglTI2xM5jgME9y9O4hVka9hsa73Q
- j7GGMvoAx+SfyUoMiltQToG3Y4pFoHKGJ9YRjh2oDJQ6hEgts4t9aIrr3PCB0uWjZO+P
- yGGGy2/6PY7+48OqBOyl3mtwtohxDUcwCswpV7PrbkWgcn1X9WN0nfTVr6WC4fJ36ULn
- wbtVDL1yV2HQs7YuoBYq3arby8s2F+toScCPU2nFXj5mSsMYLdSTcNaL2bEuqKqdjrvc
- vbIEOu8LchXsJJKhHUB9eVpGUyVRyrmCt7mGnufzoTYgbUkeUgpL6A8nB7eYh7xWPg55
- HWkQ==
+ bh=btUbetnuXJs/xXAN/qzDAKN55zdtCIUFJdsrBrK8sZE=;
+ b=t8N3ZUxPNYvjrM2qmnAr0QA8mkgF6+h3KFsP+KMIrdlhCpgarVYawKGLTT+0OP4QjY
+ Om+wf0dQ8qKZt66tTUH+o0sycWKlwf9ADj88I0Fz1gJxn2XkH9X+0RZrrXg1ft/xvR40
+ y9M5s5wkhj9lmU2hcc2z4A0RMrN8Bfjkd9azgicZSb1VSZqsp0CiDbOuubJshwTzUb+q
+ b/bzjaCfZlI/7uHUgjcUcWolaxFtZv8C4IhE/cBq5Z8eYXj1hjxtE3DC7Zt5mhAJrx94
+ UwYceXkpvUyYwk8neB3qJKcSxSCWl0flqLTpBKwhCFgYarMdp5+uFqIenK5Uey7ANG4v
+ aYnA==
 X-Forwarded-Encrypted: i=1;
- AL+hErGKTCUOKzqkP47n250d6v/AbTySGyBkZSCB/ETYjD5Q8/SP+RgdSQsjeY31P3UiSLuD2cUMhXqbOA==@nongnu.org
-X-Gm-Message-State: AB4q+uHabXq2JArhvm64NLsJfVMip45jF6lA6nPVDbzSp9XcnJ+KrctX
- v2drv9OGFTeiM4KO3M+ZgMngdlq5CX3vdtcwtDhnLlaZi9yGCGx4F3gQIvWpxdb15t8=
-X-Gm-Gg: AZFdTZf09WSyNqe+Z8n9H/0NLKhf8nu1wtj6hHa/cT04xn6BGcnafX+uEEogIYS4u/3
- LNm/xTup+et7F6ANjhvnHrjw5dWAs3UvQzNlUBR2JK3Np46BgtSKgQz6xoaDX9E4GFrLKlKkaCx
- DXEDZj0K1m8jXY74Fxl/M+LA1jYvgQRM2GllXvIqxhppOeGV6UDeucato/W5Wqruqur2Eawg/M2
- Ui0wJ3HpGSgAnICcpkUfSjP2iCqNbMLI7l0EqgAoVw+Or9FFr0T/j50AS2FPEoskyw2CrJll8jM
- aul0MxMgzuOzrinkk5miTkbjRF65Nj61CtnBxrsxryA5l1Xzd02YoFXoH4vOutVbWJuv33+sG87
- k7fQs366eoFS6bHsg1NNQDcuMVdsAyVxa8JSrIzPeWBkrP4MORUZ8HSj0L3zp2nD0VZqtDJPldu
- xTrXsuJtXYvNSBkzdDEw8dfEGLPXCO62uxvL91g9nBc8JCDuS5eqiOb5BDpMAkECSGPTvYqxfBq
- pU4NzB5KRfNQ+scjq2PRQzpFhor8nn7K4yImHl+OMsw2YFwtTH89r85/qplvP5LHV+cymmhH5ZB
- nLfSGp6A3GwT8/GwRbnpvUMTcCP4gbcnj3p3WKjiveAYvEwNA58CSDqusBrtvgheqMvbjCOM4bZ
- 3
-X-Received: by 2002:a17:903:8cc:b0:2f3:ca00:8b22 with SMTP id
- d9443c01a7336-2f42c5586a1mr35435935ad.65.1796847415964; 
- Wed, 09 Dec 2026 12:16:55 -0800 (PST)
+ AL+hErHQ0TRG/AmQVjXNHXJpxl7sz8hYKuklZzPGKZVJxsmX/CvlC4tsMS17ZUL1bcGh9VCr8uJ6q8qJYQ==@nongnu.org
+X-Gm-Message-State: AB4q+uEInxgIvIhyD27th2FJQrny6347MHL9TfWW6pqhXbOq+PARrGTz
+ vPICGv+3nOq3fsuCDng4qGmWPgiZjon17SZBZXuw8t0TN9g1TCXBDFrPVCQomb8wlLs=
+X-Gm-Gg: AZFdTZcclf3pO0vlMTs5NiRFDfGTG80E2X2d8O8pVABt6W4d8nwaC8wPkZ6fbAcf7b8
+ Ylff4iCfmRloWfZ6D6shaY5OWtUFZSn3K40O65mLqjAgMdqR5nzFk8YLZfDUictzafWOb8HMU0z
+ ZKTBDT215a84YdKuDtM8mwsWA5RW5ciqWtTAcPRURCTOm3LPkeg79ejTdzqTW2ucnRUm3RTpz4U
+ 2Rs34hpTmP5Yvy80xwNvHrHGB8LpahArDl0qjlIQa8LKC6IEoWyfhtOr9NoKunA68BQ8cWXAC1j
+ AaZHCkG3fhnSXXnZyMHRRTXZpsJx6PFB2GeqKWke/BMoWRJ11VVZsUe1aQ46e9CE7xdYLdNypiJ
+ SJIC76AOSuelcO8n/EwTJMKJL6Sl8rfz9GEiQi5YUahS6U7MW7ZT06bSZtVIg6LADEP6zECCk7l
+ zcnd1HjFBsKSUHWicsXKAAQYJwh1M4dmB5/K6+76kCHP26V4m/bad9WsoveY7uihCzaWVAAX8N/
+ p+Cj4Fntg0pYyDMJf+51Wj7rIWO3ENOcTm6Qdaqg4p6mttSU9M0GkqXmK/NlH5u8n+hzNbArutX
+ WfpjFZ0GYv84ugxfI9AhxpPhxpEYA+2TlkKNHJ3jt6hQDFlqZD/ii4s=
+X-Received: by 2002:a17:902:f650:b0:2e8:4f3f:60dd with SMTP id
+ d9443c01a7336-2f42c5389c2mr33021435ad.37.1796847404479; 
+ Wed, 09 Dec 2026 12:16:44 -0800 (PST)
 Received: from p14s.cg.shawcable.net
  ([2604:3d09:148c:c800:e9f1:78b2:5f84:ec43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.54
+ d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.43
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 12:16:55 -0800 (PST)
+ Wed, 09 Dec 2026 12:16:44 -0800 (PST)
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
 To: berrange@redhat.com, kchamart@redhat.com,
  pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
@@ -78,18 +77,18 @@ To: berrange@redhat.com, kchamart@redhat.com,
 Cc: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org,
 	kvm@vger.kernel.org
-Subject: [PATCH v7 18/24] hw/arm/virt: Disable DTB randomness for confidential
- VMs
-Date: Wed,  9 Dec 2026 14:16:21 -0600
-Message-ID: <20261209201627.358877-19-mathieu.poirier@linaro.org>
+Subject: [PATCH v7 10/24] target/arm/kvm-rme: Populate Realm with runtime
+ images
+Date: Wed,  9 Dec 2026 14:16:13 -0600
+Message-ID: <20261209201627.358877-11-mathieu.poirier@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::635;
- envelope-from=mathieu.poirier@linaro.org; helo=mail-pl1-x635.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62c;
+ envelope-from=mathieu.poirier@linaro.org; helo=mail-pl1-x62c.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -115,165 +114,222 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jean-Philippe Brucker <jean-philippe@linaro.org>
+Once the Realm descriptor has been created, tell KVM to transfer runtime
+images (kernel, DT, and rootfs) from guest memory to Realm memory.
 
-The dtb-randomness feature, which adds random seeds to the DTB, isn't
-really compatible with confidential VMs since it randomizes the Realm
-Initial Measurement. Enabling it is not an error, but it prevents
-attestation. It also isn't useful to a Realm, which doesn't trust host
-input.
+This patch was originally authored by Jean-Philippe Brucker
+<jean-philippe@linaro.org> and updated to account for guest-memfd
+convert-in-place by Lorenzo Pieralisi <lorenzo.pieralisi@linaro.org>.
+It was later completely refactored by the current author.
 
-Currently the feature is automatically enabled, unless the user disables
-it on the command-line. Change it to OnOffAuto, and automatically
-disable it for confidential VMs, unless the user explicitly enables it.
-
-Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
 Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 ---
- docs/system/arm/virt.rst |  9 +++++----
- hw/arm/virt.c            | 43 ++++++++++++++++++++++++++--------------
- include/hw/arm/virt.h    |  2 +-
- 3 files changed, 34 insertions(+), 20 deletions(-)
+ target/arm/kvm-rme.c | 166 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 166 insertions(+)
 
-diff --git a/docs/system/arm/virt.rst b/docs/system/arm/virt.rst
-index 5f6dd1797862..9882b842ddd5 100644
---- a/docs/system/arm/virt.rst
-+++ b/docs/system/arm/virt.rst
-@@ -238,10 +238,11 @@ dtb-randomness
-   rng-seed and kaslr-seed nodes (in both "/chosen" and
-   "/secure-chosen") to use for features like the random number
-   generator and address space randomisation. The default is
--  ``on``. You will want to disable it if your trusted boot chain
--  will verify the DTB it is passed, since this option causes the
--  DTB to be non-deterministic. It would be the responsibility of
--  the firmware to come up with a seed and pass it on if it wants to.
-+  ``off`` for confidential VMs, and ``on`` otherwise. You will want
-+  to disable it if your trusted boot chain will verify the DTB it is
-+  passed, since this option causes the DTB to be non-deterministic.
-+  It would be the responsibility of the firmware to come up with a
-+  seed and pass it on if it wants to.
+diff --git a/target/arm/kvm-rme.c b/target/arm/kvm-rme.c
+index ca90bf5af890..0996cddf0849 100644
+--- a/target/arm/kvm-rme.c
++++ b/target/arm/kvm-rme.c
+@@ -15,6 +15,7 @@
+ #include "migration/blocker.h"
+ #include "qapi/error.h"
+ #include "qemu/error-report.h"
++#include "qemu/memalign.h"
+ #include "qom/object_interfaces.h"
+ #include "system/confidential-guest-support.h"
+ #include "system/kvm.h"
+@@ -29,18 +30,182 @@ struct RmeGuest {
+     GSList *ram_regions;
+ };
  
- dtb-kaslr-seed
-   A deprecated synonym for dtb-randomness.
-diff --git a/hw/arm/virt.c b/hw/arm/virt.c
-index 9dd89f39a044..9d53ed4d51ca 100644
---- a/hw/arm/virt.c
-+++ b/hw/arm/virt.c
-@@ -410,6 +410,7 @@ static int gic_fdt_irq_type_spi(const VirtMachineState *vms)
++typedef struct RmeAlignedSlab {
++    hwaddr aligned_start, aligned_end;
++    hwaddr end;
++    GList *region_list;
++} RmeAlignedSlab;
++
+ OBJECT_DEFINE_SIMPLE_TYPE_WITH_INTERFACES(RmeGuest, rme_guest, RME_GUEST,
+                                           CONFIDENTIAL_GUEST_SUPPORT,
+                                           { TYPE_USER_CREATABLE }, { })
  
- static void create_fdt(VirtMachineState *vms)
- {
-+    bool dtb_randomness = true;
-     MachineState *ms = MACHINE(vms);
-     int nb_numa_nodes = ms->numa_state->num_nodes;
-     void *fdt = create_device_tree(&vms->fdt_size);
-@@ -419,6 +420,16 @@ static void create_fdt(VirtMachineState *vms)
-         exit(1);
-     }
+ static RmeGuest *rme_guest;
  
-+    /*
-+     * Including random data in the DTB causes random intial measurement on CCA,
-+     * so disable it for confidential VMs.
-+     */
-+    if (vms->dtb_randomness == ON_OFF_AUTO_OFF ||
-+        (vms->dtb_randomness == ON_OFF_AUTO_AUTO &&
-+         virt_machine_is_confidential(vms))) {
-+        dtb_randomness = false;
++static void rme_populate_slab(gpointer data, gpointer err)
++{
++    RmeAlignedSlab *slab = data;
++    hwaddr aligned_start = slab->aligned_start;
++    hwaddr aligned_end = slab->aligned_end;
++    unsigned long page_size = qemu_real_host_page_size();
++    size_t aligned_size = aligned_end - aligned_start;
++    struct kvm_arm_rmi_populate populate_args;
++    GList *list = slab->region_list;
++    Error **errp = err;
++    void *buffer;
++    int ret;
++
++    if (*errp) {
++        goto out;
 +    }
 +
-     ms->fdt = fdt;
- 
-     /* Header */
-@@ -440,13 +451,13 @@ static void create_fdt(VirtMachineState *vms)
- 
-     /* /chosen must exist for load_dtb to fill in necessary properties later */
-     qemu_fdt_add_subnode(fdt, "/chosen");
--    if (vms->dtb_randomness) {
-+    if (dtb_randomness) {
-         create_randomness(ms, "/chosen");
++    ret = kvm_set_memory_attributes_private(aligned_start, aligned_size);
++    if (ret) {
++        error_setg_errno(errp, -ret, "RME: failed to configure initial"
++                         "private guest memory");
++        goto out;
++    }
++
++    /* Allocate page-aligned memory */
++    buffer = qemu_memalign(page_size, aligned_size);
++    if (!buffer) {
++        goto out;
++    }
++
++    memset(buffer, 0, aligned_size);
++
++    for (GList *elem = g_list_first(list); elem; elem = g_list_next(elem)) {
++        RomLoaderNotifyData *region = elem->data;
++        hwaddr offset = region->addr - aligned_start;
++        memcpy(buffer + offset, region->data, region->len);
++    }
++
++    populate_args = (struct kvm_arm_rmi_populate) {
++        .base = aligned_start,
++        .size = aligned_size,
++        .source_uaddr = (uintptr_t)buffer,
++        .flags = KVM_ARM_RMI_POPULATE_FLAGS_MEASURE,
++    };
++
++    while (populate_args.size > 0) {
++        ret = kvm_vm_ioctl(kvm_state, KVM_ARM_RMI_POPULATE, &populate_args, 0);
++        if (ret) {
++            error_setg_errno(errp, -ret,
++                "failed to populate realm [0x%"HWADDR_PRIx", 0x%"HWADDR_PRIx")",
++                aligned_start, aligned_end);
++            break;
++        }
++    }
++
++    qemu_vfree(buffer);
++out:
++    g_list_free_full(g_steal_pointer(&slab->region_list), g_free);
++}
++
++static RmeAlignedSlab *
++rme_init_aligned_slab(RomLoaderNotifyData *region)
++{
++    RmeAlignedSlab *slab = g_malloc0(sizeof(RmeAlignedSlab));
++    unsigned long page_size = qemu_real_host_page_size();
++    hwaddr base = region->addr;
++    hwaddr size = region->len;
++
++    slab->aligned_start = QEMU_ALIGN_DOWN(base, page_size);
++    slab->aligned_end = QEMU_ALIGN_UP(base + size, page_size);
++    slab->end = base + size;
++
++    slab->region_list = g_list_append(slab->region_list, region);
++
++    return slab;
++}
++
++static void rme_insert_in_aligned_slab(RmeAlignedSlab *slab,
++                                       RomLoaderNotifyData *region)
++{
++    slab->end = region->addr + region->len;
++    slab->region_list = g_list_append(slab->region_list, region);
++}
++
++static GList *rme_swizzle_memory_regions(void)
++{
++    GSList *tmp, *node = g_steal_pointer(&rme_guest->ram_regions);
++    GList *slab_list = NULL;
++    RomLoaderNotifyData *region;
++    RmeAlignedSlab *slab;
++
++    /* Memory regions, i.e @node, appear in ascending order */
++    while (node) {
++        region = (RomLoaderNotifyData *)node->data;
++        tmp = node;
++        node = g_slist_remove_link(node, tmp);
++        g_slist_free(tmp);
++
++        /*
++         * The slab list is empty, so simply create a slab based on the first
++         * entry we got from @rme_guest->ram_regions.  Since ->ram_regions are
++         * sorted, we are guaranteed to start with the lowest region.
++         */
++        if (!slab_list) {
++            slab = rme_init_aligned_slab(region);
++            slab_list = g_list_append(slab_list, slab);
++            continue;
++        }
++
++        /*
++         * Slabs and ->ram_regions are sorted, so we know the last slab in the
++         * list is always the current one.
++         */
++        slab = g_list_last(slab_list)->data;
++
++        /*
++         * TODO: Add support for memory region that straddle two pages if we
++         * think it is important.  Doing so may lead to large memory areas that
++         * may not be accommodated easily by qemu_memalign() in
++         * rme_populate_slab().
++         */
++        if (region->addr < slab->aligned_end &&
++            region->addr + region->len > slab->aligned_end) {
++            error_report("Memory region [0x%"HWADDR_PRIx", 0x%lx]"
++                         "straddles two pages",
++                         region->addr, region->len);
++            g_free(region);
++            continue;
++        }
++
++        /* Add the memory region in the current slab if it fits */
++        if (region->addr >= slab->end &&
++            region->addr + region->len <= slab->aligned_end) {
++            rme_insert_in_aligned_slab(slab, region);
++            continue;
++        }
++
++        /*
++         * Allocate a new page aligned slab if the region can't be fitted
++         * in the current slab.
++         */
++        slab = rme_init_aligned_slab(region);
++        slab_list = g_list_append(slab_list, slab);
++    }
++
++    return slab_list;
++}
++
+ static void rme_vm_state_change(void *opaque, bool running, RunState state)
+ {
++    Error *errp = NULL;
++    GList *slab_list;
++
+     if (!running) {
+         return;
      }
  
-     if (vms->secure) {
-         qemu_fdt_add_subnode(fdt, "/secure-chosen");
--        if (vms->dtb_randomness) {
-+        if (dtb_randomness) {
-             create_randomness(ms, "/secure-chosen");
-         }
-     }
-@@ -3523,18 +3534,21 @@ static void virt_set_virtio_transports(Object *obj, Visitor *v,
-     vms->virtio_transports = transports;
++    slab_list = rme_swizzle_memory_regions();
++    g_list_foreach(slab_list, rme_populate_slab, &errp);
++    g_list_free_full(slab_list, g_free);
++    if (errp) {
++        return;
++    }
++
+     kvm_mark_guest_state_protected();
  }
  
--static bool virt_get_dtb_randomness(Object *obj, Error **errp)
-+static void virt_get_dtb_randomness(Object *obj, Visitor *v, const char *name,
-+                                    void *opaque, Error **errp)
+@@ -55,6 +220,7 @@ static gint rme_compare_ram_regions(gconstpointer a, gconstpointer b)
+ 
+ static void rme_rom_load_notify(Notifier *notifier, void *data)
  {
-     VirtMachineState *vms = VIRT_MACHINE(obj);
-+    OnOffAuto dtb_randomness = vms->dtb_randomness;
++    /* Each memory region is free'ed in rme_populate_slab() */
+     RomLoaderNotifyData *region = g_memdup2(data,
+                                             sizeof(struct RomLoaderNotifyData));
  
--    return vms->dtb_randomness;
-+    visit_type_OnOffAuto(v, name, &dtb_randomness, errp);
- }
- 
--static void virt_set_dtb_randomness(Object *obj, bool value, Error **errp)
-+static void virt_set_dtb_randomness(Object *obj, Visitor *v, const char *name,
-+                                    void *opaque, Error **errp)
- {
-     VirtMachineState *vms = VIRT_MACHINE(obj);
- 
--    vms->dtb_randomness = value;
-+    visit_type_OnOffAuto(v, name, &vms->dtb_randomness, errp);
- }
- 
- static char *virt_get_oem_id(Object *obj, Error **errp)
-@@ -4352,16 +4366,18 @@ static void virt_machine_class_init(ObjectClass *oc, const void *data)
-                                           "Set MSI settings. "
-                                           "Valid values are auto, gicv2m, its and off");
- 
--    object_class_property_add_bool(oc, "dtb-randomness",
--                                   virt_get_dtb_randomness,
--                                   virt_set_dtb_randomness);
-+    object_class_property_add(oc, "dtb-randomness", "OnOffAuto",
-+                              &OnOffAuto_type_info,
-+                              virt_get_dtb_randomness, virt_set_dtb_randomness,
-+                              NULL, NULL);
-     object_class_property_set_description(oc, "dtb-randomness",
-                                           "Set off to disable passing random or "
-                                           "non-deterministic dtb nodes to guest");
- 
--    object_class_property_add_bool(oc, "dtb-kaslr-seed",
--                                   virt_get_dtb_randomness,
--                                   virt_set_dtb_randomness);
-+    object_class_property_add(oc, "dtb-kaslr-seed", "OnOffAuto",
-+                              &OnOffAuto_type_info,
-+                              virt_get_dtb_randomness, virt_set_dtb_randomness,
-+                              NULL, NULL);
-     object_class_property_set_description(oc, "dtb-kaslr-seed",
-                                           "Deprecated synonym of dtb-randomness");
- 
-@@ -4424,9 +4440,6 @@ static void virt_instance_init(Object *obj)
-     /* MTE is disabled by default.  */
-     vms->mte = false;
- 
--    /* Supply kaslr-seed and rng-seed by default */
--    vms->dtb_randomness = true;
--
-     vms->irqmap = a15irqmap;
- 
-     vms->virtio_transports = NUM_VIRTIO_TRANSPORTS;
-diff --git a/include/hw/arm/virt.h b/include/hw/arm/virt.h
-index 22e66d1a113c..d4c1aa04f664 100644
---- a/include/hw/arm/virt.h
-+++ b/include/hw/arm/virt.h
-@@ -176,7 +176,7 @@ struct VirtMachineState {
-     bool virt;
-     bool ras;
-     bool mte;
--    bool dtb_randomness;
-+    OnOffAuto dtb_randomness;
-     bool second_ns_uart_present;
-     OnOffAuto acpi;
-     VirtGICType gic_version;
 -- 
 2.53.0
 

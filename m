@@ -1,116 +1,128 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 903BC606A31D
-	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 14:46:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A105606A684
+	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 16:22:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=huS0ic46
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qUPHNqaq
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xbItv-0003Wk-E5; Wed, 09 Dec 2026 09:44:11 -0500
+	id 1xbKR3-0003XF-Pc; Wed, 09 Dec 2026 11:22:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xbIsJ-0001I1-Q8
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 09:42:32 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <nnmlinux@linux.ibm.com>)
+ id 1xbJTF-000455-7K; Wed, 09 Dec 2026 10:20:41 -0500
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xbIsH-0002CI-Lo
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 09:42:31 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796827349;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=836IZgtMia4U20ab8SUznyBpShnfAMq3wvHNPc4t9SA=;
- b=huS0ic46qsysizH/HONC1BFopwbZtgHfc+9wpEY1rJ7JTwDwbHpZJESojqubog2p485VxE
- GwzpHnGFIkovaSnLz5o9UdnfIGCzpp6rRxEp/1AIA8g48ZhdFLOqM79UuBG6khU9UdD4FE
- 6wYrI9ejuuiydu8Bo48/w5xLJB8rtw8=
-X-MC-Rep: binary re single
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-447-42egKWtvN6mY0tOX7nzoyA-1; Wed,
- 9 Dec 2026 14:42:18 +0000
-X-MC-Unique: 42egKWtvN6mY0tOX7nzoyA-1
-X-Mimecast-MFC-AGG-ID: 42egKWtvN6mY0tOX7nzoyA_1796827335
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 5597B1850FF5; Wed,  9 Dec 2026 14:42:15 +0000 (UTC)
-Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
- [10.4.224.30])
- by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 63AE419560B8; Wed,  9 Dec 2026 14:42:14 +0000 (UTC)
-From: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-Date: Wed, 09 Dec 2026 17:58:05 +0400
-Subject: [PATCH v4 12/17] target/sparc64: expose system registers to
- monitors via gdbstub
+ (Exim 4.90_1) (envelope-from <nnmlinux@linux.ibm.com>)
+ id 1xbJTB-0005CI-P8; Wed, 09 Dec 2026 10:20:40 -0500
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B9AUGeD3502988; Wed, 9 Dec 2026 15:18:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+ :content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=pp1; bh=obe2K7
+ uIeT5EdR51C9UpLyhT5vQ18+ARTGWPrLuS7tk=; b=qUPHNqaq+FJ60zk8sUzZJj
+ 2vzWN4PyjXey0B0qq8znCwSfkWnL975LtGj1U5SrzggXi8DLZqFRkoyGr0ujIo8h
+ i/yZXC4fvvuU5vjR+ELBGMaH161IF+qT0I4LRV0F5pujpyyTaSBA+t8eU0nmShTl
+ G6XTM9ArqpLQuHs6VOFxxv8v0Sm4EXD6YjtUiLzRfZZijIxExYLmmsJIm2TJiURw
+ DvKagoZJwofnMEKh0YKrHwqmhCKhUIBHtfVmHXzCr+su19e6s7n7ly0V9T/zhBrT
+ Hyn9Lw94T65j2oFfigcIDjT1Hus6duc/iY//U+WE0R445vUIQdkzFqZcy/ykGomA
+ ==
+Received: from ppma23.wdc07v.mail.ibm.com
+ (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab449xb-1
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+ Wed, 09 Dec 2026 15:18:55 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+ by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B9AYEsT2500344; Wed, 9 Dec 2026 15:18:54 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+ by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxehf9gt-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Wed, 09 Dec 2026 15:18:54 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com
+ [10.241.53.101])
+ by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 6B9FIqkm32899612
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Wed, 9 Dec 2026 15:18:53 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 8E16F58069;
+ Wed,  9 Dec 2026 15:18:52 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 00DE758051;
+ Wed,  9 Dec 2026 15:18:47 +0000 (GMT)
+Received: from [9.39.26.237] (unknown [9.39.26.237])
+ by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+ Wed,  9 Dec 2026 15:18:46 +0000 (GMT)
+Message-ID: <948426f1-0630-412f-8b0e-74220919df82@linux.ibm.com>
+Date: Wed, 9 Dec 2026 20:48:45 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261209-query-reg-v4-12-ede1d5c5856c@redhat.com>
-References: <20261209-query-reg-v4-0-ede1d5c5856c@redhat.com>
-In-Reply-To: <20261209-query-reg-v4-0-ede1d5c5856c@redhat.com>
-To: qemu-devel@nongnu.org
-Cc: "Dr. David Alan Gilbert" <dave@treblig.org>, 
- =?utf-8?q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>, 
- =?utf-8?q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>, 
- Zhao Liu <zhao1.liu@intel.com>, Peter Maydell <peter.maydell@linaro.org>, 
- Chinmay Rath <rathc@linux.ibm.com>, Nicholas Piggin <npiggin@gmail.com>, 
- Glenn Miles <milesg@linux.ibm.com>, 
- Harsh Prateek Bora <harshpb@linux.ibm.com>, 
- Palmer Dabbelt <palmer@dabbelt.com>, 
- Alistair Francis <alistair.francis@wdc.com>, 
- Weiwei Li <liwei1518@gmail.com>, 
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
- Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
- Chao Liu <chao.liu@processmission.com>, Max Filippov <jcmvbkbc@gmail.com>, 
- qemu-arm@nongnu.org, qemu-ppc@nongnu.org, qemu-riscv@nongnu.org, 
- Paolo Bonzini <pbonzini@redhat.com>, Laurent Vivier <laurent@vivier.eu>, 
- Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>, 
- Artyom Tarasenko <atar4qemu@gmail.com>, Helge Deller <deller@gmx.de>, 
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
- Warner Losh <imp@bsdimp.com>, Kyle Evans <kevans@freebsd.org>, 
- =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5423;
- i=marcandre.lureau@redhat.com; h=from:subject:message-id;
- bh=YkLkiQaSB5irlAsqYL1C0EMtE1RnbBZ5qVpr5VcL5VE=;
- b=kA0DAAoB2ujhCXWWnOUByyZiAGsZaJigcN/zFz5Q4f6ccNfS4E4dFhwIRHGFRcuid+Ur7KvAn
- IkCMwQAAQoAHRYhBIepvZM/h8YG0nb2Ldro4Ql1lpzlBQJrGWiYAAoJENro4Ql1lpzlSEkP/2fE
- dyfH8+CjlTHB9+iJqcd7YSJEqSAvNByvpICU/f/aOL9AJQ3NttvNNpVU9Q76ELtMq+mOz9Ogd/U
- Is5i9goXe1/uOXOe020PabvlH6vjEy5iGFBHCccECpyH03WAKc6PQFYKtBu+gbPjXQEb5SQitep
- jQI2qkB8MLkqDOgWFMeQkXrBr4wxAt1eAwF5ycJnhl/1mVxmqtfYPoyKk306Q34BUxUbWX+wKO7
- kExZ6nPMcy/ADWTUVAfINAqBz8d+39MaxuugWKcTJ+igSUoeTpz8K8oisg9gaba7ZP/ZQi0IQEQ
- +1dS8Y++Khl5TXRsUdprMKilUJ58De+mrGIfnK5HHDlAgHuZvKVt4Ss7+eYZd3kvARRAhxX+C0/
- 1i7hWyenJ0VwoZSaaOioG838G/UuUFGfcWiQmub1kKZINkhbEBo1WJMCWHRQRXC/VvB4AbrP6SH
- YmKQsqGiXaeD58ytZQkQjjKuAiHGAAE9cGKGGQ+3RK5yPudVhZJJL5r2ilZs8dKUriUbcVzcuW7
- 1UaDtk4MfrHTIB9c7XciA7m/DGABdnJutpX+rUTaRmTBEy2EbzYOIdsORnJmvX+X7KHQ/NfgP8Z
- GiJzipP+XiEPXHTCSZFh7t2jN1bcz4RgPDewSNx0mayJnTmLhFfOos3+UkEkdRg39v4KA1eTlUW
- bTjUC
-X-Developer-Key: i=marcandre.lureau@redhat.com; a=openpgp;
- fpr=87A9BD933F87C606D276F62DDAE8E10975969CE5
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-X-Mimecast-MFC-PROC-ID: 4C_uCBUPtfyRUsWbqRvhJhPm7rn5o-luPagSnenZK4U_1796827335
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=170.10.129.124;
- envelope-from=marcandre.lureau@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -35
-X-Spam_score: -3.6
-X-Spam_bar: ---
-X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 07/13] runstate: Start/stop interrupt controllers
+ before/after ordinary devices
+To: Peter Xu <peterx@redhat.com>,
+ "Maciej S. Szmigiero" <mail@maciej.szmigiero.name>
+Cc: Alex Williamson <alex@shazbot.org>, =?UTF-8?Q?C=C3=A9dric_Le_Goater?=
+ <clg@redhat.com>,
+ Fabiano Rosas <farosas@suse.de>, Paolo Bonzini <pbonzini@redhat.com>,
+ Avihai Horon <avihaih@nvidia.com>,
+ Peter Maydell <peter.maydell@linaro.org>, Glenn Miles
+ <milesg@linux.ibm.com>, Gautam Menghani <gautam@linux.ibm.com>,
+ Nicholas Piggin <npiggin@gmail.com>,
+ Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ Amit Machhiwal <amachhiw@linux.ibm.com>, qemu-arm@nongnu.org,
+ qemu-ppc@nongnu.org, qemu-devel@nongnu.org
+References: <cover.1792758435.git.maciej.szmigiero@oracle.com>
+ <eeedb2ec3c595fb060884d24733a0a4379322178.1792758436.git.maciej.szmigiero@oracle.com>
+ <axh11OnR5RiLjPky@zhexu-thinkpadt14gen5.rmtcaon.csb>
+Content-Language: en-US
+From: Narayana Murty N <nnmlinux@linux.ibm.com>
+In-Reply-To: <axh11OnR5RiLjPky@zhexu-thinkpadt14gen5.rmtcaon.csb>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1NiBTYWx0ZWRfX5KC1uXGNGp62
+ X6eK7B3RgEpSFvxDjCBgQ5/fFeUDbeE79MFwdjkBZH+7O4znLi4KYJfONtrqY/OqygcXEJ3C3m0
+ Ro6jAJ0w3XEDr9+suXryMBMs0uP3SjmNra2d+DDwKTSvhAfczDI3qxTX/wb9QZEZKrwoDMIugYY
+ UN/uq0Gdh6tK4C+45sexbDnUkiKBPsSieU5Y5L2nq0UyQ62ZGkX4D7RhOwdCKtQa0o2lmy3oSPK
+ S8jqSAZzFS4JGUA0WklxER0NambaXLl33wt/z9F/66x6EyITGfnr4+SkBld85qFOwTPf2IotBrQ
+ 7JKAmOR5jYGwylZcSBSEpSY5l/45J85V9zs2W/WIlkYDPKPm9TxUgrrRsTAhucIjrtmehFDQZE8
+ jQVfEIz7H2XuTRAzSUS5fHRBX3r6SNPOrgGFLEvGcw9+G+CrS7PKoYf9ufxANCFcT1KC2qBJHyB
+ qLQf991x7wWYS1YgM2g==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1NiBTYWx0ZWRfX0fMYaOkNX1WE
+ wF4k69ueiHZAnpFXB6mWDBQBv5ASHhjK6lyOnNnPg+NvgSAbGxMuzHUcNxPrBeP0iNSobiPsmAK
+ FQpbyQynW10zyb+IVVX7Y7GHY93kbrI=
+X-Proofpoint-GUID: fEr2eQSKwgHRgtP0OsBRW67ytLufzrNj
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b19715f cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
+ a=ZYuS2ID6FUn3g8b7834A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: MQdPMq3_kjpoIIMst2t2Wecfpa-KfTKU
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1011 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090056
+Received-SPF: pass client-ip=148.163.156.1;
+ envelope-from=nnmlinux@linux.ibm.com; helo=mx0a-001b2d01.pphosted.com
+X-Spam_score_int: -26
+X-Spam_score: -2.7
+X-Spam_bar: --
+X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Wed, 09 Dec 2026 11:22:28 -0500
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -121,160 +133,123 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the HMP-specific MonitorDef with a GDB feature that exposes
-asi, pstate, cansave, canrestore, otherwin, wstate, and cleanwin as
-read-only system registers through the internal GDB coprocessor
-interface.
+Hi Maciej S. Szmigiero,
 
-Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
----
- configs/targets/sparc64-softmmu.mak |  2 +-
- gdbstub/gdb-xml/sparc64-system.xml  | 22 +++++++++++++++++++++
- target/sparc/cpu.c                  | 19 -------------------
- target/sparc/gdbstub.c              | 38 +++++++++++++++++++++++++++++++++++++
- 4 files changed, 61 insertions(+), 20 deletions(-)
+On 09/12/26 2:55 AM, Peter Xu wrote:
+> On Fri, Oct 23, 2026 at 09:16:18PM +0200, Maciej S. Szmigiero wrote:
+>> @@ -813,8 +803,12 @@ int kvmppc_xive_connect(SpaprInterruptController *intc, uint32_t nr_servers,
+>>       memory_region_add_subregion_overlap(&xive->tm_mmio, 0,
+>>                                           &xive->tm_mmio_kvm, 1);
+>>   
+>> -    xive->change = qemu_add_vm_change_state_handler(
+>> -        kvmppc_xive_change_state_handler, xive);
+>> +    xive->change_start = qemu_add_vm_change_state_handler_prio_full(
+>> +        kvmppc_xive_change_state_start, NULL, xive,
+>> +        VM_CHANGE_STATE_PRI_HIGH, VM_CHANGE_STATE_DEPTH_XIVE);
+>> +    xive->change_stop = qemu_add_vm_change_state_handler_prio_full(
+>> +        kvmppc_xive_change_state_stop, NULL, xive,
+>> +        VM_CHANGE_STATE_PRI_NORMAL, VM_CHANGE_STATE_DEPTH_XIVE);
+> 
+> So this is one example I start to question myself, on why we needed this if
+> we have the depth info.  I meant, why we still need to specify two
+> different priorities for a same type of device.  We shouldn't.
+> 
+Agreed. From the pSeries XIVE perspective, the depth-first approach 
+looks simpler.
 
-diff --git a/configs/targets/sparc64-softmmu.mak b/configs/targets/sparc64-softmmu.mak
-index 4e621fb8e39e..7f2789136653 100644
---- a/configs/targets/sparc64-softmmu.mak
-+++ b/configs/targets/sparc64-softmmu.mak
-@@ -1,7 +1,7 @@
- TARGET_ARCH=sparc64
- TARGET_BASE_ARCH=sparc
- TARGET_BIG_ENDIAN=y
--TARGET_XML_FILES=sparc64-cpu.xml sparc64-fpu.xml sparc64-cp0.xml
-+TARGET_XML_FILES=sparc64-cpu.xml sparc64-fpu.xml sparc64-cp0.xml sparc64-system.xml
- TARGET_LONG_BITS=64
- TARGET_NOT_USING_LEGACY_LDST_PHYS_API=y
- TARGET_NOT_USING_LEGACY_NATIVE_ENDIAN_API=y
-diff --git a/gdbstub/gdb-xml/sparc64-system.xml b/gdbstub/gdb-xml/sparc64-system.xml
-new file mode 100644
-index 000000000000..e00baedb467e
---- /dev/null
-+++ b/gdbstub/gdb-xml/sparc64-system.xml
-@@ -0,0 +1,22 @@
-+<?xml version="1.0"?>
-+<!--
-+  SPDX-License-Identifier: GPL-2.0-or-later
-+-->
-+<!DOCTYPE feature SYSTEM "gdb-target.dtd">
-+<!-- System-register values are read-only; writes are ignored. -->
-+<feature name="org.qemu.gdb.sparc.system">
-+  <reg name="asi" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="pstate" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="cansave" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="canrestore" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="otherwin" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="wstate" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="cleanwin" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+</feature>
-diff --git a/target/sparc/cpu.c b/target/sparc/cpu.c
-index 77294136988b..b59ba886b277 100644
---- a/target/sparc/cpu.c
-+++ b/target/sparc/cpu.c
-@@ -1000,31 +1000,12 @@ static const Property sparc_cpu_properties[] = {
- 
- #ifndef CONFIG_USER_ONLY
- 
--#ifdef TARGET_SPARC64
--#include "monitor/hmp.h"
--#ifdef CONFIG_HMP
--static const MonitorDef sparc64_monitor_defs[] = {
--    { "asi", offsetof(CPUSPARCState, asi) },
--    { "pstate", offsetof(CPUSPARCState, pstate) },
--    { "cansave", offsetof(CPUSPARCState, cansave) },
--    { "canrestore", offsetof(CPUSPARCState, canrestore) },
--    { "otherwin", offsetof(CPUSPARCState, otherwin) },
--    { "wstate", offsetof(CPUSPARCState, wstate) },
--    { "cleanwin", offsetof(CPUSPARCState, cleanwin) },
--    { NULL },
--};
--#endif
--#endif
--
- #include "hw/core/sysemu-cpu-ops.h"
- 
- static const struct SysemuCPUOps sparc_sysemu_ops = {
-     .has_work = sparc_cpu_has_work,
-     .get_phys_addr_debug = sparc_cpu_get_phys_addr_debug,
-     .legacy_vmsd = &vmstate_sparc_cpu,
--#if defined(TARGET_SPARC64) && defined(CONFIG_HMP)
--    .monitor_defs = sparc64_monitor_defs,
--#endif
- };
- #endif
- 
-diff --git a/target/sparc/gdbstub.c b/target/sparc/gdbstub.c
-index d3ccf533839c..56367507ec8a 100644
---- a/target/sparc/gdbstub.c
-+++ b/target/sparc/gdbstub.c
-@@ -267,6 +267,39 @@ static int sparc_cp0_gdb_write_register(CPUState *cs, uint8_t *mem_buf, int n)
- #endif
- }
- 
-+#if defined(TARGET_SPARC64) && !defined(CONFIG_USER_ONLY)
-+static int sparc64_gdb_read_system_register(CPUState *cs, GByteArray *buf,
-+                                            int n)
-+{
-+    CPUSPARCState *env = cpu_env(cs);
-+
-+    switch (n) {
-+    case 0:
-+        return gdb_get_reg32(buf, env->asi);
-+    case 1:
-+        return gdb_get_reg32(buf, env->pstate);
-+    case 2:
-+        return gdb_get_reg32(buf, env->cansave);
-+    case 3:
-+        return gdb_get_reg32(buf, env->canrestore);
-+    case 4:
-+        return gdb_get_reg32(buf, env->otherwin);
-+    case 5:
-+        return gdb_get_reg32(buf, env->wstate);
-+    case 6:
-+        return gdb_get_reg32(buf, env->cleanwin);
-+    default:
-+        return 0;
-+    }
-+}
-+
-+static int sparc64_gdb_write_system_register(CPUState *cs, uint8_t *buf, int n)
-+{
-+    /* These registers are exposed for inspection only. Ignore writes. */
-+    return 4;
-+}
-+#endif
-+
- void sparc_cpu_register_gdb_regs(CPUState *cs)
- {
- #if defined(TARGET_ABI32) || !defined(TARGET_SPARC64)
-@@ -283,5 +316,10 @@ void sparc_cpu_register_gdb_regs(CPUState *cs)
-     gdb_register_coprocessor(cs, sparc_cp0_gdb_read_register,
-                              sparc_cp0_gdb_write_register,
-                              gdb_find_static_feature("sparc64-cp0.xml"));
-+#ifndef CONFIG_USER_ONLY
-+    gdb_register_internal_coprocessor(cs, sparc64_gdb_read_system_register,
-+                                      sparc64_gdb_write_system_register,
-+                                      gdb_find_static_feature("sparc64-system.xml"));
-+#endif
- #endif
- }
+As long as the XIVE sources are restored before the VFIO workers are 
+started, and all VFIO state transitions complete before the XIVE state 
+is synchronized on the stop path, we should be able to retain the 
+existing combined kvmppc_xive_change_state_handler(). This would also 
+avoid the changes in patch 6.
 
--- 
-2.56.1.663.g77904e546de3
+> The depth is exactly the info needed to solve this ordering problem.
+> 
+> I believe it is because we do priority-first approach, which makes sense
+> when we only think about VFIO and its trick on threadify the state
+> transition.  But then it stops making a lot of sense here.. and then it
+> also makes these changes very weird, requiring different PRIORITY passed
+> into vmstate handlers, and split start/stop.
+> 
+> So I'm exploring if we can still make it depth-first, then such issue
+> should go away.  At least, avoid specifying different priorities.
+> 
+> If we go back and think about the VFIO problem, it's fundamentally not
+> about priority, it's about asynchronous.
+> 
+> So I have another thought.  I apologize if I'm asking different things
+> during review, but essentailly I'm thinking with you together to figure out
+> the right approach, and it looks like the problem isn't that trivial to
+> notice what is right upfront..
+> 
+> So... How about we don't introduce priority at all, but instead this?
+> 
+>    (1) Provide async support for vmstate notifiers
+> 
+>    It means, when an notifier->async is set, vm_state_notify() will create a
+>    thread, let it run, and move on running all the rest notifiers with the
+>    same depth, then before moving to the next depth, join() all the async
+>    notifier threads.  We should likely declare that no BQL is allowed or it
+>    doesn't make sense doing async at all (and vm_state_notify holds it).
+> 
+>    (2) Merge VFIO's prepare_cb() and cb() into one async notifier
+> 
+>    In the notifier, it needs to do the trick I mentioned while discussing
+>    with you on v1, roughly:
+> 
+>    [1] https://lore.kernel.org/qemu-devel/ah86Z0r5sMnxwgo-@x1.local/
+> 
+>    There, sem can't work because we don't have the main thread doing SYNC,
+>    so we need N vfio threads sync itself, start with moving to P2P, all wait
+>    on vfio_p2p_done_event, then moving to PRECOPY_STOP together.
+> 
+>    With this, we can also drop the prepare_cb() completely from the notifier
+>    core when doing this, similarly like what this series do, but without
+>    introducing a new priority concept: just do it in the same notifier with
+>    the sync trick above [1].
+> 
+>    (3) We need to enable special depth variables similarly as what you
+>    proposed
+> 
+>    Perhaps starting with throttling qdev_get_dev_tree_depth() to only allow
+>    returning 1<=depth<1000, then we can reuse anything <=0 and >=1000.  Then
+>    we should define:
+> 
+>    - IRQ chips, etc. to use -1/-2/... as you suggested
+> 
+>    - VFIO may need to stick with some constant depth to make sure when
+>      different vfio devices exist at different pci depth they got properly
+>      ordered, say, all with depth 0 enforced (or -1,-2,... but needs to be
+>      lower than irq chips)
+> 
+A common depth for VFIO devices makes sense on pSeries as well, where 
+passthrough devices can reside at different PCI hierarchy depths across 
+multiple PHBs.
+
+With the proposed per-depth joining, keeping all VFIO workers 
+participating in the P2P barrier at the same depth would ensure that 
+they are all launched before we start waiting for their completion.
+
+I think the key ordering requirement here is that the interrupt 
+controller handler runs before the VFIO handlers on start and after 
+their completion on stop.
+
+Once the ordering is settled, it would be good to exercise the KVM XIVE 
+stop/resume path on pSeries with VFIO MSI/MSI-X devices under active 
+I/O, including migration and cancellation where supported.
+
+Thanks,
+Narayana
+>    - backends (net, audio, etc.) to be 1000
+> 
+> Thanks,
+> 
 
 

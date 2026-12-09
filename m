@@ -1,68 +1,114 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC69A606A32F
-	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 09:51:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66155606A688
+	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 10:20:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=pond.sub.org header.i=@pond.sub.org header.a=rsa-sha256 header.s=mail header.b=RdA4B5mS
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BhCE2WQB
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xbEJR-0000Ws-UE; Wed, 09 Dec 2026 04:50:14 -0500
+	id 1xbEmP-0005Um-DS; Wed, 09 Dec 2026 05:20:10 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
- id 1xbEJP-0000W6-O5; Wed, 09 Dec 2026 04:50:11 -0500
-Received: from oxygen.pond.sub.org ([94.130.129.15])
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xbEmO-0005Ub-7d
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 05:20:08 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
- id 1xbEJM-0007Jt-OY; Wed, 09 Dec 2026 04:50:11 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=pond.sub.org; s=mail;
- t=1796809790; bh=R9eU35gLdvPrkMPKWvAwTaOXFmFgHDSWyRP2BgtgAek=;
- h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
- b=RdA4B5mS6Zxg3XQp2JAJxwYClv5JHCvyJbc/k47NB2nXtbacuOvFJfAO4yoKl22Az
- SjqKBZF/vk56zE4ruToowAnD1CVWSHOnOTU42Bj8odqqKPjqP4C0wRQw9aY4Z3FyRj
- blrsKm/6EdYGgDp/IigSecvbP+BN6txJTF72hoZk=
-Received: from blackfin.pond.sub.org
- (p200300d36f05b900e5f885c0cd39d8e9.dip0.t-ipconnect.de
- [IPv6:2003:d3:6f05:b900:e5f8:85c0:cd39:d8e9])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (Client did not present a certificate)
- by oxygen.pond.sub.org (Postfix) with ESMTPSA id 8083620DB0;
- Wed, 09 Dec 2026 10:49:50 +0100 (CET)
-Received: by blackfin.pond.sub.org (Postfix, from userid 1000)
- id 575BC21E6A04; Wed, 09 Dec 2026 10:50:04 +0100 (CET)
-From: Markus Armbruster <armbru@pond.sub.org>
-To: Khushit Shah <khushit.shah@nutanix.com>
-Cc: qemu-devel@nongnu.org,  qemu-arm@nongnu.org,  peter.maydell@linaro.org,
- eric.auger@redhat.com,  eric.auger.pro@gmail.com,
- richard.henderson@linaro.org,  pbonzini@redhat.com,
- philmd@oss.qualcomm.com,  armbru@redhat.com,  eblake@redhat.com,
- zhao1.liu@intel.com,  cohuck@redhat.com,  skolothumtho@nvidia.com,
- mbawa@redhat.com,  shaju.abraham@nutanix.com,  jsnow@redhat.com,
- crosa@redhat.com,  kvm@vger.kernel.org
-Subject: Re: [RFC PATCH v5 15/21] target/arm: fail named CPU models on
- unknown non-zero feature ID regs
-In-Reply-To: <20261208153936.1773531-16-khushit.shah@nutanix.com> (Khushit
- Shah's message of "Tue, 8 Dec 2026 15:39:30 +0000")
-References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
- <20261208153936.1773531-16-khushit.shah@nutanix.com>
-Date: Wed, 09 Dec 2026 10:50:04 +0100
-Message-ID: <878q1yokab.fsf@pond.sub.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xbEmM-0007O7-0r
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 05:20:07 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796811596;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=1ouTYSvZVnO7IKNJMx4b0JsX/VitaB2AQHSe4XvWqQM=;
+ b=BhCE2WQB8N6Z+RCHyca5kKnSTApWSs9RnRk9nsKs5ulHpTvV6kejHFmghTsB9ZZEh5OJWw
+ Bzblwgp3PA5c9s6mKXZC9EGnaCZhachPWT5MckcADkP2+fb3Lxq+HmLiD2drSTwxANS5K0
+ ZUDw8xGAwOYY0/D1hqhO99xudJtEj4U=
+X-MC-Rep: binary re single
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-141-Mtd7lHl1P8uGMN6O-5OuKA-1; Wed, 9 Dec 2026 10:19:52 +0000
+X-MC-Unique: Mtd7lHl1P8uGMN6O-5OuKA-1
+X-Mimecast-MFC-AGG-ID: Mtd7lHl1P8uGMN6O-5OuKA_1796811591
+Received: by mail-wr1-f71.google.com with SMTP id
+ ffacd0b85a97d-4a68703d177so451765f8f.2
+ for <qemu-arm@nongnu.org>; Wed, 09 Dec 2026 02:19:52 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796811591; x=1797416391;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=1ouTYSvZVnO7IKNJMx4b0JsX/VitaB2AQHSe4XvWqQM=;
+ b=umKL//itTJQc2JDC6ikUueQUVm0fH+x4ubFEGim2MNazgD7HvdjjDn5M4PbmcbFsYH
+ c/qe5wF3nAtfrLT8Xr4dk6cD50hpQrBXVoUJzHDq+x7cze+64OEIKHzOqJ7JfhNCsw3W
+ BNzQJqb5M01bbCejAyXNgq6YwNP7GIpYakqhoD7eEn8LOn4MrNMeP3KK2tgcZvmsuo41
+ GhZNtrwKur35bLY5MYaYhAp1hn/G0vcz+GQEFCNBvbNOGsaKf752o2CghD9QlJIUPQS+
+ +bRroTMwvds/DwMHEnDqnOeXEFgYIqeDUgjeHX/rBZ4Sldm1gMWTB8/2Nn8E/5Ap3Qmu
+ tGkw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFSRUgw8Tj1zRf5QK2bsUf9LtxHM5fpEMnIO+iy5bna5EcFdnQ0o+F2iHzQiVQIhbtc0aY4s7byTw==@nongnu.org
+X-Gm-Message-State: AB4q+uEon2KF+Yx9gt9M275k48LA+cA5c45ccVQQe0jcQUWMX/VYolHz
+ DDeTdUaj3qUyYIzAnagYpHUs7S+/bTRRazvWVhYevQ/0Dn6UgVDVmoaExV6GPodQMOyGutZ7dTZ
+ eQ2MHAxNY9RVyNV63nDdcyBi3fj0W58w67x54DgxGpOI/+4sNaW/PvQ==
+X-Gm-Gg: AZFdTZeZPlltH87mzX6Ybn2InM4BwG2fdu8bEA+KZ/fUz1hGCBp4TJcszSDdEHHnuUI
+ ctCtlqL1M6Hf2Yv8GSEoNEWuRgQNh9xmWKyg3czzlza7z6It8uFbLVitqTgbDf+BfVwJlk+PdjR
+ NuzqptkNXlEtQvIgsipUtagI5eXDHIcyME77b9VpyrvAQIpwUIHJxQfQBQ/mk8dq4XZgtTb6c+z
+ Jbv0YXA0jtz2RVXkatu8JRGOMeQECXDQVEBE9LraYPRs3vaGXUibUQHLu+cOZLw1fpLa4Mtv4vE
+ 4mWXaxBvL434dxrDZ+RYOqkGJlAN2wcqHlG3n32P++EoI78XQtilcjBpEIP0v5ht9YEt0G+qRDq
+ 8XgF+iNCokQpSIhk8r3KCHAerQfMwwhOn+HoQCQS5iwbx9tNx7W/hdzexF/vI9dFQRNmnDArLk5
+ VrIgQ++DvGglE7nX8=
+X-Received: by 2002:adf:fe4e:0:b0:4a8:5a5b:3b7d with SMTP id
+ ffacd0b85a97d-4e04b4a3284mr3252748f8f.56.1796811591107; 
+ Wed, 09 Dec 2026 02:19:51 -0800 (PST)
+X-Received: by 2002:adf:fe4e:0:b0:4a8:5a5b:3b7d with SMTP id
+ ffacd0b85a97d-4e04b4a3284mr3252694f8f.56.1796811590349; 
+ Wed, 09 Dec 2026 02:19:50 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
+ ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e0290061b6sm5128140f8f.34.2026.12.09.02.19.49
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 09 Dec 2026 02:19:49 -0800 (PST)
+Message-ID: <7a769585-8e03-4272-8806-a9f6eb1a875c@redhat.com>
+Date: Wed, 9 Dec 2026 11:19:48 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=94.130.129.15; envelope-from=armbru@pond.sub.org;
- helo=oxygen.pond.sub.org
-X-Spam_score_int: -19
-X-Spam_score: -2.0
-X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 29/35] hw/arm/smmuv3: Harden security checks in MMIO
+ handlers
+To: Mostafa Saleh <smostafa@google.com>, Tao Tang <tangtao1634@phytium.com.cn>
+Cc: Peter Maydell <peter.maydell@linaro.org>,
+ Eric Auger <eric.auger@redhat.com>,
+ =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ qemu-devel@nongnu.org, qemu-arm@nongnu.org,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Chao Liu <chao.liu@processmission.com>, Chen Baozi
+ <chenbaozi@phytium.com.cn>, Jim MacArthur <jim.macarthur@linaro.org>
+References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
+ <20261114161949.3648535-1-tangtao1634@phytium.com.cn>
+ <axHaVAPfh_Mo94ol@google.com>
+From: Eric Auger <eauger@redhat.com>
+In-Reply-To: <axHaVAPfh_Mo94ol@google.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: -y1_7O5-VkmsCuBZiNn42TyFtN3u8ML6PQ6NTjZ-zDg_1796811591
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=eauger@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -35
+X-Spam_score: -3.6
+X-Spam_bar: ---
+X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.838,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -74,152 +120,141 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Khushit Shah <khushit.shah@nutanix.com> writes:
-
-> Named CPU models zero the ID registers QEMU knows about and then apply
-> SYSREG_ properties. However, the host and KVM might expose ID registers
-> that QEMU does not know about yet. In this scenario, named CPU models
-> might leak host features to the guest.
->
-> Part of the problem can be addressed because the Arm Architecture
-> Reference Manual specifies that unused encodings in the space (op1=3D=3D0,
-> CRn=3D=3D0, CRm=3D=3D{2-7}) may be treated as RES0. This range includes a=
-ll
-> ID_AA64* registers.
->
-> Error out if KVM returns a non-zero value for a register in the above
-> space which QEMU does not know about yet.
->
-> get_sysreg_idx() now returns -1 for encodings that are not known ID
-> registers, and kvm_arm_read_sys_reg64() exposes a KVM GET_ONE_REG
-> read for this probe.
->
-> Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
-> ------------------------
-> If we keep these `UNKNOWN` ID registers in sysreg desc, we can zero them
-> out in these scenario as KVM's ABI must allow it.
-> ---
->  target/arm/cpu-models.c  | 71 ++++++++++++++++++++++++++++++++++++++++
->  target/arm/cpu-sysregs.h |  2 +-
->  target/arm/cpu64.c       |  3 +-
->  target/arm/kvm-stub.c    |  7 ++++
->  target/arm/kvm.c         | 10 ++++++
->  target/arm/kvm_arm.h     | 12 +++++++
->  6 files changed, 103 insertions(+), 2 deletions(-)
->
-> diff --git a/target/arm/cpu-models.c b/target/arm/cpu-models.c
-> index 7657d3b2c6..59b29cb8e1 100644
-> --- a/target/arm/cpu-models.c
-> +++ b/target/arm/cpu-models.c
-> @@ -389,6 +389,73 @@ static void reset_idregs_props(ARMCPU *cpu)
->      }
->  }
->=20=20
-> +/*
-> + * From ARM ARM:
-> + *
-> + *     For unused encodings in the part of the space that has op1=3D=3D0=
- and
-> + *     CRm=3D=3D{2-7}, direct reads that are not trapped behave as Reser=
-ved,
-> + *     RES0 to ensure correct behavior if the encodings are used for ID
-> + *     registers in the future.
-> + *
-> + * It includes every ID_AA64* register.
-> + *
-> + * For named CPU models, we can check if any of the unknown ID registers
-> + * that fall into this space is non-zero on the host. If so, fail the na=
-med
-> + * model initialization as we cannot hide it yet.
-> + *
-> + * We cannot do the same for the remaining Feature ID space (op1=3D=3D0 =
-and
-> + * CRm=3D=3D0, or op1=3D=3D{1,3}). Unused encodings there are UNDEFINED.=
- The
-> + * implemented registers in that space (MIDR_EL1, CTR_EL0, DCZID_EL0,
-> + * CCSIDR_EL1, ...) are identification or cache geometry.
-> + */
-> +static void arm_named_cpu_zero_unknown_feature_ids(ARMCPU *cpu, Error **=
-errp)
-> +{
-> +    struct kvm_vcpu_init init =3D { .target =3D -1 };
-
-[431/505] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_cpu-mod=
-els.c.o
-FAILED: [code=3D1] libqemu-aarch64-softmmu.a.p/target_arm_cpu-models.c.o=20
-cc -m64 -Ilibqemu-aarch64-softmmu.a.p -I. -I.. -Itarget/arm -I../target/arm=
- -Isubprojects/libvduse -I../subprojects/libvduse -Iqapi -Itrace -Iui -Iui/=
-shader -I/usr/include/capstone -I/usr/include/p11-kit-1 -I/usr/include/libp=
-ng16 -I/usr/include/pixman-1 -I/usr/include/spice-1 -I/usr/include/glib-2.0=
- -I/usr/lib64/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid=
- -I/usr/include/sysprof-6 -I/usr/include/gio-unix-2.0 -I/usr/include/spice-=
-server -I/usr/include/opus -I/usr/include/cacard -I/usr/include/nss3 -I/usr=
-/include/nspr4 -I/usr/include/PCSC -I/usr/include/gstreamer-1.0 -I/usr/incl=
-ude/libdrm -I/usr/include/orc-0.4 -I/usr/include/slirp -I/usr/local/include=
- -I/usr/include/SDL2 -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr=
-/include/cloudproviders -I/usr/include/cairo -I/usr/include/gdk-pixbuf-2.0 =
--I/usr/include/glycin-2 -I/usr/include/at-spi2-atk/2.0 -I/usr/include/at-sp=
-i-2.0 -I/usr/include/atk-1.0 -I/usr/lib64/pkgconfig/../../include/dbus-1.0 =
--I/usr/lib64/pkgconfig/../../lib64/dbus-1.0/include -I/usr/include/fribidi =
--I/usr/include/libxml2 -I/usr/include/harfbuzz -I/usr/include/freetype2 -I/=
-usr/include/vte-2.91 -I/usr/include/rav1e -I/usr/include/svt-av1 -I/usr/inc=
-lude/libvmaf -I/usr/include/webp -I/usr/include/virgl -I/usr/include/libusb=
--1.0 -I/usr/include/fuse3 -I/usr/include/pipewire-0.3 -I/usr/include/spa-0.=
-2 -fdiagnostics-color=3Dauto -Wall -Winvalid-pch -Werror -std=3Dgnu11 -O2 -=
-g -mcx16 -msse2 -D_GNU_SOURCE -D_FILE_OFFSET_BITS=3D64 -D_LARGEFILE_SOURCE =
--fno-strict-aliasing -fno-common -fwrapv -ftrivial-auto-var-init=3Dzero -fz=
-ero-init-padding-bits=3Dall -fzero-call-used-regs=3Dused-gpr -fstack-protec=
-tor-strong -Wempty-body -Wendif-labels -Wexpansion-to-defined -Wformat-over=
-flow=3D2 -Wformat-security -Wformat-y2k -Wignored-qualifiers -Wimplicit-fal=
-lthrough=3D2 -Winit-self -Wmissing-format-attribute -Wmissing-prototypes -W=
-nested-externs -Wold-style-declaration -Wold-style-definition -Wredundant-d=
-ecls -Wshadow=3Dlocal -Wstrict-prototypes -Wtype-limits -Wundef -Wvla -Wwri=
-te-strings -Wno-missing-include-dirs -Wno-psabi -Wno-shift-negative-value -=
-isystem /work/armbru/qemu/linux-headers -isystem linux-headers -iquote . -i=
-quote /work/armbru/qemu -iquote /work/armbru/qemu/include -iquote /work/arm=
-bru/qemu/host/include/x86_64 -iquote /work/armbru/qemu/host/include/generic=
- -iquote /work/armbru/qemu/tcg/x86_64 -pthread -DSTAP_SDT_V2 -fPIE -DHWY_SH=
-ARED_DEFINE -DAVIF_DLL -DEB_DLL -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=3D600 -DN=
-CURSES_WIDECHAR=3D1 -D_GNU_SOURCE=3D1 -D_REENTRANT -DSTRUCT_IOVEC_DEFINED -=
-DWITH_GZFILEOP -isystem../linux-headers -isystemlinux-headers -DCOMPILING_P=
-ER_TARGET '-DCONFIG_TARGET=3D"aarch64-softmmu-config-target.h"' -DTARGET_AR=
-CH_PREFIX=3Dtarget_arm '-DCONFIG_DEVICES=3D"aarch64-softmmu-config-devices.=
-h"' -MD -MQ libqemu-aarch64-softmmu.a.p/target_arm_cpu-models.c.o -MF libqe=
-mu-aarch64-softmmu.a.p/target_arm_cpu-models.c.o.d -o libqemu-aarch64-softm=
-mu.a.p/target_arm_cpu-models.c.o -c ../target/arm/cpu-models.c
-../target/arm/cpu-models.c: In function =E2=80=98arm_named_cpu_zero_unknown=
-_feature_ids=E2=80=99:
-../target/arm/cpu-models.c:413:12: error: variable =E2=80=98init=E2=80=99 h=
-as initializer but incomplete type
-  413 |     struct kvm_vcpu_init init =3D { .target =3D -1 };
-      |            ^~~~~~~~~~~~~
-../target/arm/cpu-models.c:413:36: error: =E2=80=98struct kvm_vcpu_init=E2=
-=80=99 has no member named =E2=80=98target=E2=80=99
-  413 |     struct kvm_vcpu_init init =3D { .target =3D -1 };
-      |                                    ^~~~~~
-../target/arm/cpu-models.c:413:45: error: excess elements in struct initial=
-izer [-Werror]
-  413 |     struct kvm_vcpu_init init =3D { .target =3D -1 };
-      |                                             ^
-../target/arm/cpu-models.c:413:45: note: (near initialization for =E2=80=98=
-init=E2=80=99)
-../target/arm/cpu-models.c:413:26: error: storage size of =E2=80=98init=E2=
-=80=99 isn=E2=80=99t known
-  413 |     struct kvm_vcpu_init init =3D { .target =3D -1 };
-      |                          ^~~~
-../target/arm/cpu-models.c:413:26: error: unused variable =E2=80=98init=E2=
-=80=99 [-Werror=3Dunused-variable]
 
 
-Missing linux/kvm.h?
+On 12/3/26 10:08 PM, Mostafa Saleh wrote:
+> On Sun, Nov 15, 2026 at 12:19:49AM +0800, Tao Tang wrote:
+>> This patch hardens the security validation within the main MMIO
+>> dispatcher functions (smmu_read_mmio and smmu_write_mmio).
+>>
+>> First, accesses to the Secure register space are gated by whether
+>> SECURE_IMPL is enabled. When it is disabled, all SMMU_S_* registers are
+>> read-as-zero and write-ignored.
+>>
+>> Second, the check for the input stream's security is made more robust.
+>> It now validates not only the legacy MemTxAttrs.secure bit, but also
+>> the .space field. This improves compatibility with Arm security space
+>> handling.
+>>
+> 
+> I feel like this should be squashed with patch 26, but no strong
+> opinion.
+> 
+>> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
+>> Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
+>> Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
+>> ---
+>>  hw/arm/smmuv3.c | 48 ++++++++++++++++++++++++++++++++++++++++++++++++
+>>  1 file changed, 48 insertions(+)
+>>
+>> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
+>> index 5c3d8b4bd98..0c367dc5221 100644
+>> --- a/hw/arm/smmuv3.c
+>> +++ b/hw/arm/smmuv3.c
+>> @@ -1455,6 +1455,12 @@ static bool smmu_strtab_base_writable(SMMUv3State *s, SMMUSecSID sec_sid)
+>>      return !smmu_enabled(s, sec_sid);
+>>  }
+>>  
+>> +/* Check if the SMMU hardware itself implements Secure state features */
+>> +static inline bool smmu_hw_secure_implemented(SMMUv3State *s)
+>> +{
+>> +    return FIELD_EX32(s->bank[SMMU_SEC_SID_S].idr[1], S_IDR1, SECURE_IMPL);
+>> +}
+>> +
+>>  static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+>>  {
+>>      SMMUState *bs = ARM_SMMU(s);
+>> @@ -1771,6 +1777,37 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+>>      return 0;
+>>  }
+>>  
+>> +/*
+>> + * Helper function for Secure register access validation.
+>> + *
+>> + * Follow S_IDR1.SECURE_IMPL accessibility rules for SMMU_S_*:
+>> + *  - SECURE_IMPL == 0: Secure state is not implemented; SMMU_S_* are RAZ/WI to
+>> + *    all accesses.
+>> + *  - SECURE_IMPL == 1: Non-secure accesses to SMMU_S_* are RAZ/WI.
+>> + */
+>> +static bool smmu_check_secure_access(SMMUv3State *s, MemTxAttrs attrs,
+>> +  
+                                   hwaddr offset, bool is_read)
 
-[...]
+I would renamed to something is smmu_is_secure_reg_res0()
+
+>> +{
+>> +    /* Check if the access is Secure */
+>> +    if (!(attrs.space == ARMSS_Secure ||
+> ARMSS_Secure is 0 and MEMTXATTRS_UNSPECIFIED has all fields zero except
+> "unspecified", can we check for "unspecified" also or drop the
+> ARMSS_Secure check?
+
+isn't it weird to have MEMTXATTRS_UNSPECIFIED with space ==  ARMSS_Secure by the way?
+
+> 
+> Thanks,
+> Mostafa
+> 
+>> +          attrs.secure == 1)) {
+>> +        qemu_log_mask(LOG_GUEST_ERROR,
+>> +            "%s: Non-secure %s at offset 0x%" PRIx64 "\n",
+>> +            __func__, is_read ? "read" : "write", offset);
+>> +        return false;
+>> +    }
+>> +
+>> +    /* Check if the Secure state is implemented. */
+>> +    if (!smmu_hw_secure_implemented(s)) {
+>> +        qemu_log_mask(LOG_GUEST_ERROR,
+>> +            "%s: Secure %s at offset 0x%" PRIx64
+>> +            ": Secure state is not implemented\n",
+>> +            __func__, is_read ? "read" : "write", offset);
+>> +        return false;
+>> +    }
+>> +    return true;
+>> +}
+>> +
+>>  static bool smmuv3_reg_is_raz_wi(hwaddr offset, SMMUSecSID reg_sec_sid)
+>>  {
+>>      switch (offset) {
+>> @@ -2065,6 +2102,11 @@ static MemTxResult smmu_write_mmio(void *opaque, hwaddr offset, uint64_t data,
+>>       * translate the Secure window to its bank-local register offsets.
+>>       */
+>>      if (offset >= SMMU_SECURE_REG_START) {
+>> +        if (!smmu_check_secure_access(s, attrs, offset, false)) {
+>> +            trace_smmuv3_write_mmio(offset, data, size, MEMTX_OK);
+>> +            /* WI */
+>> +            return MEMTX_OK;
+>> +        }
+>>          reg_sec_sid = SMMU_SEC_SID_S;
+>>          offset -= SMMU_SECURE_REG_START;
+>>      }
+>> @@ -2244,6 +2286,12 @@ static MemTxResult smmu_read_mmio(void *opaque, hwaddr offset, uint64_t *data,
+>>      /* CONSTRAINED UNPREDICTABLE choice to have page0/1 be exact aliases */
+>>      offset &= ~0x10000;
+>>      if (offset >= SMMU_SECURE_REG_START) {
+>> +        if (!smmu_check_secure_access(s, attrs, offset, true)) {
+>> +            /* RAZ */
+>> +            *data = 0;
+>> +            trace_smmuv3_read_mmio(offset, *data, size, MEMTX_OK);
+>> +            return MEMTX_OK;
+>> +        }
+>>          reg_sec_sid = SMMU_SEC_SID_S;
+>>          offset -= SMMU_SECURE_REG_START;
+>>      }
+>> -- 
+>> 2.34.1
+>>
+> 
+
+Thanks
+
+Eric
 

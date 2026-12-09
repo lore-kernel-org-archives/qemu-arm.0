@@ -1,74 +1,73 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EEC4606A325
-	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 20:16:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB624606A32E
+	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 20:17:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=u+vgrkI0
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vroYThOf
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xbO5q-0005Ib-EC; Wed, 09 Dec 2026 15:16:51 -0500
+	id 1xbO5s-0005In-3M; Wed, 09 Dec 2026 15:16:52 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xbO5e-0005ER-Hh
+ id 1xbO5e-0005ET-IP
  for qemu-arm@nongnu.org; Wed, 09 Dec 2026 15:16:39 -0500
-Received: from mail-pl1-x632.google.com ([2607:f8b0:4864:20::632])
+Received: from mail-pl1-x635.google.com ([2607:f8b0:4864:20::635])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xbO5a-0001eq-J8
+ id 1xbO5c-0001f3-7a
  for qemu-arm@nongnu.org; Wed, 09 Dec 2026 15:16:37 -0500
-Received: by mail-pl1-x632.google.com with SMTP id
- d9443c01a7336-2f01f296937so12378965ad.3
- for <qemu-arm@nongnu.org>; Wed, 09 Dec 2026 12:16:34 -0800 (PST)
+Received: by mail-pl1-x635.google.com with SMTP id
+ d9443c01a7336-2f04ad2c46dso9442915ad.2
+ for <qemu-arm@nongnu.org>; Wed, 09 Dec 2026 12:16:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796847393; x=1797452193; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796847394; x=1797452194; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=yapDCwWaYL/ifQ/Kzw3oTS0oi9kFrUFgO9QVSEe2wOg=;
- b=u+vgrkI09k54bmqrkw90rb3ODZ+/82tUb2yysNGrBgXpRqG6l8QdfjcDBIBmSdgCjx
- RmCgMaXYFTJpVT37i9qo6qI7weat/LLtsIf1m6L5LBNearKYDSsmgq0Ml5HoxDytetWz
- C3QTFno9meiNVyfuRQfPFbA6oQERWYvDGH2b5OpaPReHchXdkssxWgJLVtYIZ5Iwk/YR
- Kl3Zl0nXhLmy+vlvHs7InSX48jlxbxLCGhObxY23yZQ0otm4UTQRbk4/JelqrhsPwAME
- cCHnJLBt+qHBwdDQ2a2oeHTlsHZjHxXuaKW4FUPvUM+OvQEJvm4Z4x0NbArZLCJ7J0+P
- pvwQ==
+ bh=APq0rgpfgD0cfK5j1kfRyGHVlYdjJtePZaGLkcs8ieg=;
+ b=vroYThOf4TyETOYt2nzBTKLf7ZtImu87VbJPeSKqdXS6MM2MWAKky9JNWvVcSN3Meq
+ mRE1egaEAMw/fmsgN70Jvj9zJ/aV3yRPEq2SnT8NffA9XXXYyh+orL5jWIHRo0v6EdAE
+ rItYuEfJaDB62k88Zqhqe0d76z+siosjOQRq24LpsGItrAY5nO/ULM6on+29VbOG28Wd
+ OeWHOXuxA/+aY9OwhvGNXIRZtW+xkCetgA/DqAZiK31EQlBSXXhUZi9qbW1mNsgt/U7G
+ 1T+KOGfWW6wm+RNJq3VhB7BU4Th8Mc0Kiio+3pXIhUu1UOGhONYYTnjCbtT2tRZOZqcy
+ vQwg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796847393; x=1797452193;
+ d=1e100.net; s=20260707; t=1796847394; x=1797452194;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=yapDCwWaYL/ifQ/Kzw3oTS0oi9kFrUFgO9QVSEe2wOg=;
- b=K8HKBZZxKqlw6nHju3Te/6/ZOSqGgeDuMCYcjvCv2i+ROz2jRpmniUxV1pijTOIS93
- dAL3NGiHY0lCjCoroXHhdcFxkt4bYvP0S3tHuI0moNqIaknI3tpdnb87wbfkdT9V11lS
- r8DQdwkRDCzOUbq7Mofh/e8tKJfAPFwJ+YMZ+cuHuOQ7KA6bqfbf5PzLGXpGskmITgwy
- IXwUB3FpZFd+RwIqKkf47x1HeFsTgxnqaIt9RjxF4ywhW5ImBIr9FvdUpDl2C7yRP1OC
- KFNcSW75PTN4iZYCAOTgkQrN9Cty8Hb34GIlIkDtyOfMyxhUvd7pK372R3beTs7OBoQs
- lF6w==
+ bh=APq0rgpfgD0cfK5j1kfRyGHVlYdjJtePZaGLkcs8ieg=;
+ b=Yiaqy8xnzuXMamWWJhI6YJ10hRKhDxks1uB9KeqAR2a3t4Y/yyiHpS495pXh7nqQnK
+ zb2I5FfQrME5+Fh3lFxVOi0Kl51G5IxKtH/mxU82UJLHbAwRdI/ow8CASZnOV/buIDsj
+ qvFRawlMu6HFPZ7UzFNmN3t2X6CtdAZ/RCYodcI8e5rp//G5i4/dHXzi+rMNQ5piN98Q
+ 7dfe/LIeqOU7uxB9V+mSQq3dxT95HlKgpYyehNlOtIenCoZOLPnR6yFkre95Gm9WBvC3
+ 3Qp1g6qBgtdcgbhWaFzrqKYg/YQgPxFZvepQgv0u1F6c/uouRvcFJ2IwVuljBANiKnCG
+ PO/g==
 X-Forwarded-Encrypted: i=1;
- AL+hErGkO0Q8pegMrnozyzONvFQCdkW8u/BIa01qTcHDb30+UtfnvAdCv4yMg9rMPpDkRzxxjzxV+5RKkA==@nongnu.org
-X-Gm-Message-State: AB4q+uG7RutLrtscpRy/A1zQqASJJx48oTkjv7d40YZe6ch3uq98V+J+
- uIeD9uuJ2tF7AxgjabNcRcorAm/qvXvWvXx4ctgMSOk4X9E0TsMWsU3GjtO0JK5tKPY=
-X-Gm-Gg: AZFdTZf1wfmtN4aoZ1zP7ZbLzMHCEmm8/YzIzLc0LFu6Ya8x8l1wzL3yk1AqO/R4R8A
- I5NxvWeKPfZQGsxFp8mqR9wDVWg2sKTrKFVBFtfH0aL1oNSJxxbv91OVtyS0xDJjQk/wmvuWnOJ
- jsOzcsXqnMfYiALSmIZtFlk8k5pKjYjK2f+lZUpOUAuogdyVwymmhGhHxUUSZtdghQlKlAip7/1
- i7p3Pc95HOrICddhLi7Iu+GF2df/7MXBtK3XZHMLn/3qxC3KXBtPtyuqlQlHiILGo80TafZyJn2
- JmUbqsf3M/v3WbcfS44qtC5Mq8pelCe6s/AV/INL+TX5aR5ZRd2kN5Qc0WCiFj17BXXz1DEAyht
- 8whmzrVzki3H09Il5hlbmE3781129OBXnZd0DyeLNG6PRy8XYkj+4D9hCoj1rkTEvF6djT94ykF
- 2m8G0FZ7Si7DrEORhsohfwQvLUwSi3BhWE0dxQ+wAx5gzhsmf82Igj+Tak4Xsdnbrl+8V6Qk5np
- kf/kxFnMt3Fcw15pyZuxGC12IRDi/SY7DookHkhJpWLbiqD0WvgqX4jBMA4Hg3IAJTE/keRsuA7
- 3VyvOrn1DLDROMtivRS4RXEqNQy+gg0YrbTpGtbHUQ0um5jDHJdytEArtVka4ubjaoBU4MZkd5T
- v
-X-Received: by 2002:a17:903:1d1:b0:2ef:effd:4606 with SMTP id
- d9443c01a7336-2f42c34a4a7mr45311585ad.2.1796847392798; 
- Wed, 09 Dec 2026 12:16:32 -0800 (PST)
+ AL+hErGuPjIHGlpKZm29gvHvmBazq7pLTj5Qv0ITgfkPB3hRaylDtN0It8ezGj5wP8oSXE7ejKdWh3x5Cg==@nongnu.org
+X-Gm-Message-State: AB4q+uG6rvDaBjXfmYnH7OfC/o0/D0sjcL0KE9gFPRceTSt2oPr9MVwi
+ fXx90VPKGUmWy38l4KaDWb6sRoULkGMuJVUtM4r8g7wSHfvF3DYvvaDiz79IJbYkUPg=
+X-Gm-Gg: AZFdTZd03nyvBMh66/zDuPV81Hu+OwMHF5Qe5RLI51qXV70AvHpVzW0BDXibYsYZSrW
+ 0nW3X7tvk0LW00DuyGFmUhHfIYIoxRmwY6FBzmQtP14/npMod3Nb/7GPYIXuT4bFGz9qBOEpzfB
+ mLsPP01ZY/czzJo3Jg+Pe0S2zLTq1r84cC250+rV+fKJxZB21EC3yB9OhMrQQTMeilVJdsND/ma
+ jab8jVKn2PI5VYCSWN7oWNbjqGrn2v2wOxHTXmq0Cf8jfcWe9nk7Plva8Otu/Me/jdF6cXU4475
+ 0Nz6c/u8y9wFUme6wW3yC84AO01TzwooSqAwCHVdrBVKPBv92p1UD1IDgKHi4eQc0+2xbQJWzpX
+ Bv55IbxlUQRs7guNS4fImyrmX7FYCY2nhQ4F0M/7HsllsrXrQFka7CxZhXUC/alsl9KfcRLbbnY
+ yRTHk7SNbJ5JG7+sJ98EjqxTdmd8B67JyGg7wUl9H9tYvi3gMkRn0iBialiW2k5ZAPNBGlF9NGr
+ fgTuBeB/BDaiz7EMoZlNr2unsUsxnrX3p4dOmti2Xn05+WqXmaaq33FFbyZmEoqMtkDxQVX4Aqe
+ IM/pb47uNzvLJBg+k5Ujw0viTaJIdmxAWQXcO+fwlwoNBtNSYvjTodU=
+X-Received: by 2002:a17:903:144b:b0:2ed:948:b68 with SMTP id
+ d9443c01a7336-2f42c421e84mr38528135ad.9.1796847394274; 
+ Wed, 09 Dec 2026 12:16:34 -0800 (PST)
 Received: from p14s.cg.shawcable.net
  ([2604:3d09:148c:c800:e9f1:78b2:5f84:ec43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.31
+ d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.32
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 12:16:32 -0800 (PST)
+ Wed, 09 Dec 2026 12:16:33 -0800 (PST)
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
 To: berrange@redhat.com, kchamart@redhat.com,
  pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
@@ -78,24 +77,24 @@ To: berrange@redhat.com, kchamart@redhat.com,
 Cc: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org,
 	kvm@vger.kernel.org
-Subject: [PATCH v7 02/24] target/arm: Add confidential guest support
-Date: Wed,  9 Dec 2026 14:16:05 -0600
-Message-ID: <20261209201627.358877-3-mathieu.poirier@linaro.org>
+Subject: [PATCH v7 03/24] target/arm/kvm-rme: Add mechanic to initialize realms
+Date: Wed,  9 Dec 2026 14:16:06 -0600
+Message-ID: <20261209201627.358877-4-mathieu.poirier@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::632;
- envelope-from=mathieu.poirier@linaro.org; helo=mail-pl1-x632.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::635;
+ envelope-from=mathieu.poirier@linaro.org; helo=mail-pl1-x635.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -114,114 +113,140 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jean-Philippe Brucker <jean-philippe@linaro.org>
-
-Add a new RmeGuest object, inheriting from ConfidentialGuestSupport, to
-support the Arm Realm Management Extension (RME). It is instantiated by
-passing on the command-line:
-
-  -M virt,confidential-guest-support=<id>
-  -object rme-guest,id=<id>
-
-This is only the skeleton. Support will be added in following patches.
+Initialise an @rme_guest object and install a handler to get notified
+when the Realm is ready to start.  That way we can finish readying the
+Realm once we know everything is in place.
 
 Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
+Signed-off-by: Lorenzo Pieralisi <lorenzo.pieralisi@linaro.org>
 Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 ---
- docs/system/confidential-guest-support.rst |  1 +
- qapi/qom.json                              |  1 +
- target/arm/kvm-rme.c                       | 42 ++++++++++++++++++++++
- target/arm/meson.build                     |  5 ++-
- 4 files changed, 48 insertions(+), 1 deletion(-)
- create mode 100644 target/arm/kvm-rme.c
+ target/arm/kvm-rme.c | 51 ++++++++++++++++++++++++++++++++++++++++++++
+ target/arm/kvm.c     | 15 +++++++++++--
+ 2 files changed, 64 insertions(+), 2 deletions(-)
 
-diff --git a/docs/system/confidential-guest-support.rst b/docs/system/confidential-guest-support.rst
-index 58732d658f95..2d0b5c1b2654 100644
---- a/docs/system/confidential-guest-support.rst
-+++ b/docs/system/confidential-guest-support.rst
-@@ -44,5 +44,6 @@ Currently supported confidential guest mechanisms are:
- * POWER Protected Execution Facility (PEF) (see :ref:`power-papr-protected-execution-facility-pef`)
- * s390x Protected Virtualization (PV) (see :doc:`s390x/protvirt`)
- * AWS Nitro Enclaves (see :doc:`nitro`)
-+* Arm Realm Management Extension (RME)
- 
- Other mechanisms may be supported in future.
-diff --git a/qapi/qom.json b/qapi/qom.json
-index 47fb6306a427..491fa2d98bbe 100644
---- a/qapi/qom.json
-+++ b/qapi/qom.json
-@@ -1304,6 +1304,7 @@
-     { 'name': 'pr-manager-helper',
-       'if': 'CONFIG_LINUX' },
-     'qtest',
-+    'rme-guest',
-     'rng-builtin',
-     'rng-egd',
-     { 'name': 'rng-random',
 diff --git a/target/arm/kvm-rme.c b/target/arm/kvm-rme.c
-new file mode 100644
-index 000000000000..42e1d1e7b859
---- /dev/null
+index 42e1d1e7b859..b3edfa8e0a95 100644
+--- a/target/arm/kvm-rme.c
 +++ b/target/arm/kvm-rme.c
-@@ -0,0 +1,42 @@
-+/*
-+ * QEMU Arm RME support
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ *
-+ * Copyright Linaro 2026
-+ */
-+
-+#include "qemu/osdep.h"
-+
-+#include "hw/core/boards.h"
-+#include "hw/core/cpu.h"
-+#include "kvm_arm.h"
-+#include "migration/blocker.h"
-+#include "qapi/error.h"
-+#include "qom/object_interfaces.h"
-+#include "system/confidential-guest-support.h"
-+#include "system/kvm.h"
-+#include "system/runstate.h"
-+
-+#define TYPE_RME_GUEST "rme-guest"
-+OBJECT_DECLARE_SIMPLE_TYPE(RmeGuest, RME_GUEST)
-+
-+struct RmeGuest {
-+    ConfidentialGuestSupport parent_obj;
-+};
-+
-+OBJECT_DEFINE_SIMPLE_TYPE_WITH_INTERFACES(RmeGuest, rme_guest, RME_GUEST,
-+                                          CONFIDENTIAL_GUEST_SUPPORT,
-+                                          { TYPE_USER_CREATABLE }, { })
-+
-+static void rme_guest_class_init(ObjectClass *oc, const void *data)
-+{
-+}
-+
-+static void rme_guest_init(Object *obj)
-+{
-+}
-+
-+static void rme_guest_finalize(Object *obj)
-+{
-+}
-diff --git a/target/arm/meson.build b/target/arm/meson.build
-index 0369f96b4cc6..9d322a7aad28 100644
---- a/target/arm/meson.build
-+++ b/target/arm/meson.build
-@@ -31,7 +31,10 @@ arm_common_user_system_ss.add(when: 'TARGET_AARCH64', if_true: files(
- arm_common_system_ss.add(files(
-   'arm-qmp-cmds.c',
- ))
--arm_system_ss.add(when: 'CONFIG_KVM', if_true: files('hyp_gdbstub.c', 'kvm.c'))
-+arm_system_ss.add(when: 'CONFIG_KVM', if_true: files(
-+  'hyp_gdbstub.c',
-+  'kvm.c',
-+  'kvm-rme.c'))
- arm_system_ss.add(when: 'CONFIG_HVF', if_true: files('hyp_gdbstub.c'))
+@@ -13,6 +13,7 @@
+ #include "kvm_arm.h"
+ #include "migration/blocker.h"
+ #include "qapi/error.h"
++#include "qemu/error-report.h"
+ #include "qom/object_interfaces.h"
+ #include "system/confidential-guest-support.h"
+ #include "system/kvm.h"
+@@ -29,12 +30,62 @@ OBJECT_DEFINE_SIMPLE_TYPE_WITH_INTERFACES(RmeGuest, rme_guest, RME_GUEST,
+                                           CONFIDENTIAL_GUEST_SUPPORT,
+                                           { TYPE_USER_CREATABLE }, { })
  
- arm_user_ss.add(files('cpu.c'))
++static RmeGuest *rme_guest;
++
++static void rme_vm_state_change(void *opaque, bool running, RunState state)
++{
++    if (!running) {
++        return;
++    }
++
++    kvm_mark_guest_state_protected();
++}
++
++static int kvm_arm_rme_init(ConfidentialGuestSupport *cgs, Error **errp)
++{
++    KVMState *s = KVM_STATE(current_accel());
++    static Error *rme_mig_blocker;
++
++    if (!rme_guest) {
++        return 0;
++    }
++
++    if (!kvm_vm_check_extension(s, KVM_CAP_ARM_RMI)) {
++        error_setg(errp, "VM doesn't support Realms");
++        return -ENODEV;
++    }
++
++    error_setg(&rme_mig_blocker, "RME: migration is not implemented");
++    migrate_add_blocker(&rme_mig_blocker, &error_fatal);
++
++    /*
++     * The realm activation is done last, when the VM starts, after all images
++     * have been loaded and all vcpus finalized.
++     */
++    qemu_add_vm_change_state_handler(rme_vm_state_change, NULL);
++
++    cgs->require_guest_memfd = true;
++    cgs->ready = true;
++    return 0;
++}
++
+ static void rme_guest_class_init(ObjectClass *oc, const void *data)
+ {
++    ConfidentialGuestSupportClass *klass = CONFIDENTIAL_GUEST_SUPPORT_CLASS(oc);
++
++    klass->kvm_init = kvm_arm_rme_init;
+ }
+ 
+ static void rme_guest_init(Object *obj)
+ {
++    ConfidentialGuestSupport *cgs = CONFIDENTIAL_GUEST_SUPPORT(obj);
++
++    if (rme_guest) {
++        error_report("a single instance of RmeGuest is supported");
++        exit(1);
++    }
++    rme_guest = RME_GUEST(obj);
++    cgs->convert_in_place = true;
+ }
+ 
+ static void rme_guest_finalize(Object *obj)
+diff --git a/target/arm/kvm.c b/target/arm/kvm.c
+index df86ad387c56..04dd85ee2776 100644
+--- a/target/arm/kvm.c
++++ b/target/arm/kvm.c
+@@ -34,6 +34,7 @@
+ #include "hw/pci/pci.h"
+ #include "exec/memattrs.h"
+ #include "system/address-spaces.h"
++#include "system/confidential-guest-support.h"
+ #include "gdbstub/enums.h"
+ #include "hw/core/boards.h"
+ #include "hw/core/irq.h"
+@@ -657,7 +658,8 @@ int kvm_arch_get_default_type(MachineState *ms)
+ 
+ int kvm_arch_init(MachineState *ms, KVMState *s)
+ {
+-    int ret;
++    Error *local_err = NULL;
++    int ret = 0;
+     /* For ARM interrupt delivery is always asynchronous,
+      * whether we are using an in-kernel VGIC or not.
+      */
+@@ -671,6 +673,15 @@ int kvm_arch_init(MachineState *ms, KVMState *s)
+ 
+     cap_has_mp_state = kvm_check_extension(s, KVM_CAP_MP_STATE);
+ 
++    /* Initialize confidential guest (Realm) if needed */
++    if (ms->cgs) {
++        ret = confidential_guest_kvm_init(ms->cgs, &local_err);
++        if (ret < 0) {
++            error_report_err(local_err);
++            return ret;
++        }
++    }
++
+     /* Check whether user space can specify guest syndrome value */
+     cap_has_inject_serror_esr =
+         kvm_check_extension(s, KVM_CAP_ARM_INJECT_SERROR_ESR);
+@@ -721,7 +732,7 @@ int kvm_arch_init(MachineState *ms, KVMState *s)
+     hw_breakpoints = g_array_sized_new(true, true,
+                                        sizeof(HWBreakpoint), max_hw_bps);
+ 
+-    return 0;
++    return ret;
+ }
+ 
+ unsigned long kvm_arch_vcpu_id(CPUState *cpu)
 -- 
 2.53.0
 

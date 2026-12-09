@@ -1,60 +1,59 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9572F606A31D
-	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 14:46:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10580606A31D
+	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 14:46:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fl6rJu9v
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GfW9iAM+
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xbIsi-0001pm-An; Wed, 09 Dec 2026 09:42:56 -0500
+	id 1xbIsP-0001Nj-Tf; Wed, 09 Dec 2026 09:42:37 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xbIsH-0001GR-Ux
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 09:42:31 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ id 1xbIrn-00015K-Ar
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 09:41:59 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xbIsF-0002Ay-T2
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 09:42:29 -0500
+ id 1xbIrl-0008GL-FQ
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 09:41:59 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796827347;
+ s=mimecast20190719; t=1796827317;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=ujwfxtEpTlz5M0SurVydgaow4rsIBw4U8Hql5/T//MM=;
- b=fl6rJu9vhh4sCtRCbAFwDySKI1IWkpyOAf3PQ+U84atp+NWJs5yFA/9iONsU7AoJ23nL1T
- TMV/AYgTcT91io9Z2jxFRUmbXluKA1TScNxzmhPIAsyJ0vSyMi59Oa2gepiClZ1iOqN16I
- WVgEADcQVhidrDhyjsL5U2Y7SJeAh0E=
+ bh=PhfHD01bsQZYavt+yVQsDj1c51nMHHPiFeUTHZdSxCw=;
+ b=GfW9iAM+9mSIAnETAZxvj6Y6yGz50z4mdYlSup6twgllWWBaNUZKyCOfxYss0w8hkdrDSA
+ kgKSHNqyOZtxTR399KnyOcmwvi1Qzn8eTYkvUYey0gl4WN1MQP0Bsyf0Vt0huTSTdQKXoL
+ Sc6/sd+x0toohb0lxniUvuvYoIa88s8=
 X-MC-Rep: binary re single
 Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-654-zAuJuPVPNeq6Hc1klGJrWQ-1; Wed,
- 9 Dec 2026 14:42:17 +0000
-X-MC-Unique: zAuJuPVPNeq6Hc1klGJrWQ-1
-X-Mimecast-MFC-AGG-ID: zAuJuPVPNeq6Hc1klGJrWQ_1796827332
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-653-VhUvFXlyMeCzUKbdRGLvhQ-1; Wed,
+ 9 Dec 2026 14:41:51 +0000
+X-MC-Unique: VhUvFXlyMeCzUKbdRGLvhQ-1
+X-Mimecast-MFC-AGG-ID: VhUvFXlyMeCzUKbdRGLvhQ_1796827305
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
  by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 59F4A1920C30; Wed,  9 Dec 2026 14:42:12 +0000 (UTC)
+ id 91A3118FC15A; Wed,  9 Dec 2026 14:41:45 +0000 (UTC)
 Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
- by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 554221803A7F; Wed,  9 Dec 2026 14:42:11 +0000 (UTC)
+ by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id 6B3DB19560B1; Wed,  9 Dec 2026 14:41:44 +0000 (UTC)
 From: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-Date: Wed, 09 Dec 2026 17:58:04 +0400
-Subject: [PATCH v4 11/17] target/m68k: expose system registers to monitors
- via gdbstub
+Date: Wed, 09 Dec 2026 17:57:56 +0400
+Subject: [PATCH v4 03/17] gdbstub: set feature->base_reg for dynamic features
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261209-query-reg-v4-11-ede1d5c5856c@redhat.com>
+Message-Id: <20261209-query-reg-v4-3-ede1d5c5856c@redhat.com>
 References: <20261209-query-reg-v4-0-ede1d5c5856c@redhat.com>
 In-Reply-To: <20261209-query-reg-v4-0-ede1d5c5856c@redhat.com>
 To: qemu-devel@nongnu.org
@@ -78,29 +77,29 @@ Cc: "Dr. David Alan Gilbert" <dave@treblig.org>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
  Warner Losh <imp@bsdimp.com>, Kyle Evans <kevans@freebsd.org>, 
  =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6355;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1091;
  i=marcandre.lureau@redhat.com; h=from:subject:message-id;
- bh=2SSzAWwf5cFiaRG+MDF5jkzD9e78aIeYtBiAp/7oI4s=;
- b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrGWiYFsjlPZ5XI2/H494D4Iqfi6hxqUoLxpFGw
- 0Ia4C+BugKJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCaxlomAAKCRDa6OEJdZac
- 5S+DD/0SISCnyiLDDGbdpJfxTFiDiiNZW3S0nCe2TV+46Ow9EuwijsjYvDg1qLgX2qXSJElKpUE
- DKnGgATqfWV/GRiJREw5uyXkpifKIdTHfsXEVOCms4KdE/FerX/62ryW6MAHTFFZK6FnQrACyuZ
- 34ZKW4gHkN/G18lRhamlRHSw6Ofa67tJM+uYnCpK9m8ylhG5WXQ4nnD5GRgjeIMuPYSSYt9KMi/
- lVJSCmQEOYCiUdkQK/l1sb8F64B+IvGNLzPlD2naton6ekWDmgVOr5TCyqrwAb3eybCoXQZ9Gxm
- 3WlqwGaBgRZC9iamcfErFdDdlkni9eGhmoRpz5vigNwbNK/P45QA8/3NfHWa0/0zoVpFW/dmNNa
- KQNwKzpK/tjfAjndXgz+wrysqGnP56lmCTBI7q68yJEIE6dsOw3yoKIUl0I/pURjJ2JXoZo1f9v
- PNK0Ja5zXj5R7scevoT0oeqwo3xoy29XUtc/FLcghiwc0TbVUFbmQlHUMrFUbhhGDiwN0V4YGtm
- Nn0o5mmGzo1/Aje2PT9XdF/EdarqR5Z+MUd+W5uNyk8yyCBc2JDfQaaY1/EujcxtS8MOY5wYkNT
- XEow0zQypYdeo/glFtM7q5+FtJPi+9GBvMWG9OfMkdjifI7FfydNeoWUSVvU7SyIozML3AP8qSo
- fH4oI7ItYS0uMbw==
+ bh=2Ge0YQbp20DERcEbOJOMyVUWpi8Z83BdcVxzeaceNHw=;
+ b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrGWiYs8NPrSeDW5cYDqqXmujsNyFf2PwNVOeVl
+ hKT7xVEQdWJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCaxlomAAKCRDa6OEJdZac
+ 5TZTD/9Ci85lXkdupQVPnECeOs8D/Nc4/+K5HAC1d/m1/ceuIaIpaqLcioBarvbLLn32u8zmBed
+ Mu1m0ql9dDp7sSz/ictj8h0kawEjgDf5xjzDQJpBXAlx0T5mi9shZtmPOZ5umO4cxysSTL1Bfbm
+ A8VTvAuLgC+VEc+eltvpm0fJu6OOGqma7+mb7FJlk4yYqF9EKXS+GkIsFQO670d62M/CMgSExry
+ 3hYRzQPq2B+Nlz036l2P1OtHEy8kHrnr9e718P6knUP+7/pRI/cMsGHk24z4aXM2e9ykj/aUtpo
+ A2CCUt37b4qEfQK+TohwjXTR+G5JzG28rwJbvfpuFEV0bo1veRGHasgW8OLRO7g4MX70N7d69W1
+ PQSRP+qrSuC7nBVGDy3jTKHrjheh2V0RUCYncLT3FL3fJt18eOIlz4TiUWrVDRZw2H2w1ONOu7M
+ jgcL8+NR7IPYT1cUQDWfeJ1M9L0+gNeLAdsaaizWoX8XK8RL3T+VAbAUAIRRSwW6zAMxaJVwN0m
+ 49GQS6z1LWWMGCsy7Aswh3J+Uk1C4olmvt9qDMa5219ydpglUjzpcnKGNDNuCFt81CbCLEvOHwp
+ pxTlvRyjZ94VYonyJV1R+T9Bxj+zRCxTCBiQpc6nUyW5hJ6/Q4Y1p70otE1mbKe2AadtLzB42C0
+ TJdlK68E/s+qvgQ==
 X-Developer-Key: i=marcandre.lureau@redhat.com; a=openpgp;
  fpr=87A9BD933F87C606D276F62DDAE8E10975969CE5
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
-X-Mimecast-MFC-PROC-ID: WTCZelnPmaXnufErCT6wLACOh7KijdEmE7gJ_77I0M0_1796827332
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+X-Mimecast-MFC-PROC-ID: b7eBbaSU7kjAw_-aFDURjnKwukrhRomfK0LA5fhPZYo_1796827305
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=170.10.133.124;
+Received-SPF: pass client-ip=170.10.129.124;
  envelope-from=marcandre.lureau@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -2
@@ -108,7 +107,7 @@ X-Spam_score: -0.3
 X-Spam_bar: /
 X-Spam_report: (-0.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
  RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
@@ -125,181 +124,36 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the HMP-specific MonitorDef with a GDB feature that exposes
-supervisor stack pointers (ssp, usp, isp), function code registers (sfc,
-dfc), MMU registers (urp, srp, dttr0/1, ittr0/1, mmusr) as read-only
-system registers through the internal GDB coprocessor interface.
+gdb_feature_builder_end() never propagated builder->base_reg into
+feature->base_reg, leaving it at 0 for all dynamically-built features.
+This made the trace log at gdb_get_register_list() report an incorrect
+base_reg for dynamic features.
 
+GDBRegisterState::base_reg was correctly set, so this doesn't fix
+an actual issue.
+
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 ---
- configs/targets/m68k-softmmu.mak |  2 +-
- gdbstub/gdb-xml/m68k-system.xml  | 32 +++++++++++++++++++++++++++
- target/m68k/cpu.c                | 22 -------------------
- target/m68k/helper.c             | 47 +++++++++++++++++++++++++++++++++++++++-
- 4 files changed, 79 insertions(+), 24 deletions(-)
+ gdbstub/gdbstub.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/configs/targets/m68k-softmmu.mak b/configs/targets/m68k-softmmu.mak
-index 0bc889f326e3..f3ac9b74c862 100644
---- a/configs/targets/m68k-softmmu.mak
-+++ b/configs/targets/m68k-softmmu.mak
-@@ -1,4 +1,4 @@
- TARGET_ARCH=m68k
- TARGET_BIG_ENDIAN=y
--TARGET_XML_FILES= cf-core.xml cf-fp.xml m68k-core.xml m68k-fp.xml
-+TARGET_XML_FILES= cf-core.xml cf-fp.xml m68k-core.xml m68k-fp.xml m68k-system.xml
- TARGET_LONG_BITS=32
-diff --git a/gdbstub/gdb-xml/m68k-system.xml b/gdbstub/gdb-xml/m68k-system.xml
-new file mode 100644
-index 000000000000..9c39493dd3cd
---- /dev/null
-+++ b/gdbstub/gdb-xml/m68k-system.xml
-@@ -0,0 +1,32 @@
-+<?xml version="1.0"?>
-+<!--
-+  SPDX-License-Identifier: GPL-2.0-or-later
-+-->
-+<!DOCTYPE feature SYSTEM "gdb-target.dtd">
-+<!-- System-register values are read-only; writes are ignored. -->
-+<feature name="org.qemu.gdb.m68k.system">
-+  <reg name="ssp" bitsize="32" type="data_ptr"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="usp" bitsize="32" type="data_ptr"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="isp" bitsize="32" type="data_ptr"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="sfc" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="dfc" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="urp" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="srp" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="dttr0" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="dttr1" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="ittr0" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="ittr1" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="mmusr" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+</feature>
-diff --git a/target/m68k/cpu.c b/target/m68k/cpu.c
-index f7d289e591a2..46cd9a89ad1a 100644
---- a/target/m68k/cpu.c
-+++ b/target/m68k/cpu.c
-@@ -25,7 +25,6 @@
- #include "disas/capstone.h"
- #ifndef CONFIG_USER_ONLY
- #include "migration/vmstate.h"
--#include "monitor/hmp.h"
- #endif
+diff --git a/gdbstub/gdbstub.c b/gdbstub/gdbstub.c
+index ce8466857328..afe75fd71c9b 100644
+--- a/gdbstub/gdbstub.c
++++ b/gdbstub/gdbstub.c
+@@ -476,6 +476,7 @@ void gdb_feature_builder_end(const GDBFeatureBuilder *builder)
  
- #include "cpu.h"
-@@ -666,32 +665,11 @@ static const VMStateDescription vmstate_m68k_cpu = {
-     },
- };
+     g_ptr_array_free(builder->xml, TRUE);
  
--#ifdef CONFIG_HMP
--static const MonitorDef m68k_monitor_defs[] = {
--    { "ssp", offsetof(CPUM68KState, sp[0]) },
--    { "usp", offsetof(CPUM68KState, sp[1]) },
--    { "isp", offsetof(CPUM68KState, sp[2]) },
--    { "sfc", offsetof(CPUM68KState, sfc) },
--    { "dfc", offsetof(CPUM68KState, dfc) },
--    { "urp", offsetof(CPUM68KState, mmu.urp) },
--    { "srp", offsetof(CPUM68KState, mmu.srp) },
--    { "dttr0", offsetof(CPUM68KState, mmu.ttr[M68K_DTTR0]) },
--    { "dttr1", offsetof(CPUM68KState, mmu.ttr[M68K_DTTR1]) },
--    { "ittr0", offsetof(CPUM68KState, mmu.ttr[M68K_ITTR0]) },
--    { "ittr1", offsetof(CPUM68KState, mmu.ttr[M68K_ITTR1]) },
--    { "mmusr", offsetof(CPUM68KState, mmu.mmusr) },
--    { NULL },
--};
--#endif
--
- #include "hw/core/sysemu-cpu-ops.h"
- 
- static const struct SysemuCPUOps m68k_sysemu_ops = {
-     .has_work = m68k_cpu_has_work,
-     .translate_for_debug = m68k_cpu_translate_for_debug,
--#ifdef CONFIG_HMP
--    .monitor_defs = m68k_monitor_defs,
--#endif
- };
- #endif /* !CONFIG_USER_ONLY */
- 
-diff --git a/target/m68k/helper.c b/target/m68k/helper.c
-index c30854a67460..456b375b0d56 100644
---- a/target/m68k/helper.c
-+++ b/target/m68k/helper.c
-@@ -123,6 +123,46 @@ static int m68k_fpu_gdb_set_reg(CPUState *cs, uint8_t *mem_buf, int n)
-     return 0;
- }
- 
-+#ifndef CONFIG_USER_ONLY
-+static int m68k_gdb_read_system_register(CPUState *cs, GByteArray *buf, int n)
-+{
-+    CPUM68KState *env = cpu_env(cs);
-+
-+    switch (n) {
-+    case M68K_SSP:
-+    case M68K_USP:
-+    case M68K_ISP:
-+        return gdb_get_reg32(buf, env->sp[n]);
-+    case 3:
-+        return gdb_get_reg32(buf, env->sfc);
-+    case 4:
-+        return gdb_get_reg32(buf, env->dfc);
-+    case 5:
-+        return gdb_get_reg32(buf, env->mmu.urp);
-+    case 6:
-+        return gdb_get_reg32(buf, env->mmu.srp);
-+    case 7:
-+        return gdb_get_reg32(buf, env->mmu.ttr[M68K_DTTR0]);
-+    case 8:
-+        return gdb_get_reg32(buf, env->mmu.ttr[M68K_DTTR1]);
-+    case 9:
-+        return gdb_get_reg32(buf, env->mmu.ttr[M68K_ITTR0]);
-+    case 10:
-+        return gdb_get_reg32(buf, env->mmu.ttr[M68K_ITTR1]);
-+    case 11:
-+        return gdb_get_reg32(buf, env->mmu.mmusr);
-+    default:
-+        return 0;
-+    }
-+}
-+
-+static int m68k_gdb_write_system_register(CPUState *cs, uint8_t *buf, int n)
-+{
-+    /* These registers are exposed for inspection only. Ignore writes. */
-+    return 4;
-+}
-+#endif
-+
- void m68k_cpu_init_gdb(M68kCPU *cpu)
- {
-     CPUState *cs = CPU(cpu);
-@@ -135,7 +175,12 @@ void m68k_cpu_init_gdb(M68kCPU *cpu)
-         gdb_register_coprocessor(cs, m68k_fpu_gdb_get_reg, m68k_fpu_gdb_set_reg,
-                                  gdb_find_static_feature("m68k-fp.xml"));
-     }
--    /* TODO: Add [E]MAC registers.  */
-+    /* TODO: Add [E]MAC registers. */
-+#ifndef CONFIG_USER_ONLY
-+    gdb_register_internal_coprocessor(cs, m68k_gdb_read_system_register,
-+                                      m68k_gdb_write_system_register,
-+                                      gdb_find_static_feature("m68k-system.xml"));
-+#endif
- }
- 
- void HELPER(cf_movec_to)(CPUM68KState *env, uint32_t reg, uint32_t val)
++    builder->feature->base_reg = builder->base_reg;
+     builder->feature->num_regs = builder->regs->len;
+     builder->feature->regs = (void *)g_ptr_array_free(builder->regs, FALSE);
+     trace_gdbxml_feature_builder_header(builder->feature->name,
 
 -- 
 2.56.1.663.g77904e546de3

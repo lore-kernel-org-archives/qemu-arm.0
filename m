@@ -1,88 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C246F606A31A
-	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 18:24:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94442606A31A
+	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 18:24:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=du63dqI+
+	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=lp+KpKfv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
 	 s=lists1p-gnu-org; h=From:MIME-Version:References:In-Reply-To:Date:Subject:
-	To; bh=s8T7lNqNm6SE9wj+q2jM2d8O/nRS74462GnhVqtpYAg=; b=du63dqI+2ljPdhmex6Z0ah
-	IOaQ8OndVY3Cufx1i6IIqj510I3TkpHRd9QVpfbFHmfj5d6hmIBKecmTIS4rMCtXlM8aQDkRC4Mff
-	SLFS4AJqizArZEuhgXIooIwLtbcMvKwf47MP4wFBUtXXcI/oNe1TbthKgvBbnxliQeN2dGAnIOGLL
-	EvXuL/MlIZY5YtamG5tq7Tgou3n6vm2dyiYXV76kZFwsnGvxGRZKlnrrSkkFM0mDxcpVNREumGaar
-	0lK+wTLX2zV7bhhV17ABNWVKewMab5JdCG19Hl9AkbICi5DZWFyaA/eQVS8ZusjgxPODzblSfOml6
-	EFY/3shUqQbQ==;
+	To; bh=l5/YlqyVC2EppLtI5s0JcER4zpBCA/Q3rUTyBKvzVZA=; b=lp+KpKfv0wRvo/ISIYTDeO
+	Ck/32KOej8SOfZ8kcPH7ai8vpjBTaycnBVkgnZI1B9Z4CvbcDcJnAQwQXz+gNcp6OuFJ7el3lKlzh
+	IFNGRP19cmtcV95vtbMHPn9w84XPDzGf0rc2bNlBnajcB4BIbBavizOVO9bPazsBHEc4RHat5+U1w
+	SqumX0MVo8rOfCz4mhcOhpXxAnIm+8PugkZGpDZjn9yyZO2QyhUvSQN6EI8w+2rkpG7J4KKTmfry8
+	j0+M/2AAGc2m8V6UO8ji33g8i479D0Fc7MMC+BXuKzEHzG19DN3QaOsssp730pSGOUEJe1rEvHMOg
+	jJJfuVud5vzQ==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xbMJD-0004ux-Te; Wed, 09 Dec 2026 13:22:32 -0500
+	id 1xbMHr-0003aW-26; Wed, 09 Dec 2026 13:21:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <eblot.ml@gmail.com>)
- id 1xbMI7-0003ne-JQ
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 13:21:34 -0500
-Received: from mail-wm1-f46.google.com ([209.85.128.46])
+ id 1xbMHp-0003a2-Lr
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 13:21:05 -0500
+Received: from mail-wm1-f49.google.com ([209.85.128.49])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <eblot.ml@gmail.com>)
- id 1xbMI3-0004Du-6Q
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 13:21:21 -0500
-Received: by mail-wm1-f46.google.com with SMTP id
- 5b1f17b1804b1-4a2000d5fb1so6426135e9.1
- for <qemu-arm@nongnu.org>; Wed, 09 Dec 2026 10:21:18 -0800 (PST)
+ id 1xbMHn-0003B7-P8
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 13:21:05 -0500
+Received: by mail-wm1-f49.google.com with SMTP id
+ 5b1f17b1804b1-4bb61185057so8358895e9.1
+ for <qemu-arm@nongnu.org>; Wed, 09 Dec 2026 10:21:03 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796840477; x=1797445277;
+ d=1e100.net; s=20260707; t=1796840462; x=1797445262;
  h=user-agent:content-transfer-encoding:content-type:mime-version
  :references:in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=s8T7lNqNm6SE9wj+q2jM2d8O/nRS74462GnhVqtpYAg=;
- b=PkUzIF4Pxpru4l88JaNmEx8PIizO8/JVIYe4iTj48Rfd/UdPWicqnZ7LEzLYU4AotB
- FhVERaqzQfxQDg2Qzg9StEAWgO+JI3tabhti5neJHcBP1mzScmiLOi8OEH+V3DRDp1dX
- ObWMpq1NnOeehnIowuBRx8ACHFurj+ZM8nm9e86s5TezzHo10S9GBoejX1KlEZdUGp8t
- YRS5/QO/UTrqvwjjyx8Lm25wO27o+AolfdABVU/zsK21o2kLB+UmDoVAY1WSfPb/3juz
- 1wW3X01tgQS+SE2etiMgk3tbGAnOd4a0+d/sXrP4BYf/P/nqXtNwB/B1gy6BVewLt7vp
- wK1Q==
+ bh=l5/YlqyVC2EppLtI5s0JcER4zpBCA/Q3rUTyBKvzVZA=;
+ b=pJA/HzXHogjxyUbBXoNSXJsDsXSlpgMephdA8PWprNRdIhLSSv178YoLuL/mNAKwTS
+ sjpA/m7dSqiSdm/0g2V+tAYIIqeqUjwEsQNV1e7v5pJBlgt4yYPyvgU2wKn6ZgwIQn3t
+ 7RgGVj5dXKsV1X/TQW1JiBMTnWg42X1hYi5/qPvqElTZ/Yuiz6YSCHIuOvSdb+rS12m6
+ 1K8IkOlNeiSYjKPsT/fFhEEnPivST+4FWMtsC3spkmaQ24jq4VgE1Kh/kioOnr3H0xPI
+ uGtoHZnn5iTc8IoSeBRM1FnKJ414B6mWo0zsqQOJC+rbyYqoMqfdWPjHH3GWmxwEJ+Xg
+ wvjw==
 X-Forwarded-Encrypted: i=1;
- AL+hErH+rGi526xRwDTqxxVF7cViml13al41stZcsDHGmUZWw4YSJ60x59LwLdPP9Ovl9jdcBxAEGCcqwg==@nongnu.org
-X-Gm-Message-State: APuU4Z8/uoRoIGe3Mg/h9c3LTx/ElDm7Yu5xM39Dd5AQN45eEoxxex0P
- rWGv3HC40XURfw3jVMGibyC7pLZWWgimVAJChjN7SFMT8HQ+NxOGW+f6
-X-Gm-Gg: AZFdTZfghJvN20bmLuqCglYW0acTwcTTWJM2LtxPXmVYPlELjkm8Tw4oFzqVNJ7m9YV
- EIFeINT0Nw/NKB2hohCoe1KZ4DQOprvmqUrAknZMrHbdOuE4IJ72B0ILSvxlOpzgRPmb2aRd5KX
- Rr5HRTGvi8TSpyz7yDMEHMRe+5Yjo+Q1gr9xBGoTOq38QfXlvZUAIageqf7EAaR6PEkjA5AgwPC
- UMyslzEseYSAhDuh+0HgU0LOj8ufl5KddxEhYijoJSLD2ybEgJOGJc0VfCgcXAN5C/Ho9+7k6xl
- y/SPDXwkveQzMkBcHQb1vNKAncm+xSHHebGbDfInpWekiTG7hjmqnISNAIcU8ZDxgs6ShFcvT2y
- a0B98behtZqkG3pzpgZpLMLRynGnSQUXx9CFE4Wdtl9QniKe5icdAoQ0nulBof3fdv+0xoLpcyK
- kmPZD59jAL5oRuXyWN1XbO35YBt04lL9bSBLhn3S4GdrB9KMgv7WWUAQ+6jq9+EuiHE1+igMCi4
- Kc8Dzti7dyrv/8keFbX6kXxLz+tGcVAlYkIVb8nWOzKv1ykHjU+r6m+hnnTQ7u4oOcAwmn79rbV
- yP1gA/TDGLpR05pHN5B7oN8+rK046nH6wHtmP1gciej1xid9ErKW6pbosoebTbo=
-X-Received: by 2002:a05:600c:4f4e:b0:4a2:a9:ed5a with SMTP id
- 5b1f17b1804b1-4bc0ed12526mr77008055e9.8.1796840477272; 
- Wed, 09 Dec 2026 10:21:17 -0800 (PST)
+ AL+hErFM4aJUNXDbiE0ducGvoeZcd1J+9QHIVWeSRo7uhKq1+p8wUduwx8aF6KJujST0tLxMrRNZxd888Q==@nongnu.org
+X-Gm-Message-State: APuU4Z/msi0ipk7LGTKzultXYcPTSvVJczvl8mvBrcRgp4W4yHBHt6Ds
+ nQV0xpH1gcHJYc4EC6MR+ZzIvCZzdrdePZ2XJzNzUqRGY2nOmzUQudNT
+X-Gm-Gg: AZFdTZegRFiDUH523tl5HxHfnvNxaLnDe0dfWKWR3SHM9uUzmLb/AksRm/ZM9Y/thCi
+ zXhvHUpOgGvjHXOCxcSQ4oze3K3TjSrqWdeRMyuiXGuxIrYKi+6FOeWaFAiMHP3kGVf/Ed0RQgr
+ kiiD+IjKFABGJMzqRFBIo5LjclYmgu066L7a2mCzJwVeaGu/Bns3z1jIkOxFUNbS00haiSFlRIu
+ npnLUtFdo6uzevg6WeXPs5oIlfS+TTWDRmdzY6xGWdAXMxEQhhfZihCRhdmQFP6+/ugtc/fcePL
+ Vo45ueYll6IRMlRWzJ21KFqnf8LWBcJhZAJNuMAkbXMFG7Qx2LThxhgtIwORF18A1menVdapCGT
+ IcrCr0l9RQHvGhwuu1C+NP5KwggAyfXhtUUjKf4cc9K5Iyp73n8ZaG5d7a/VdoHGRtHhd9+roYo
+ WE377qaAaHgdjkEGoVLiVJQ452sSN+Oup2MtOPB0BKHK04oFQw+tPrYFnN4178B2LnO4adXfSJN
+ z6bEdw9A2sVpYlH2KUTkcSnzpA4cqYTNHcVipEXGv/1GYD7kaVqo3Eex4UEWgOko1p32LGemtdv
+ rBV9bzKK+qlNaViQiNZ4RxVqVhVlFNy7yl2gjmyc7ks9/2B5d7lgJ+u5JW6fOI0=
+X-Received: by 2002:a05:600c:524f:b0:4bb:741d:ea0 with SMTP id
+ 5b1f17b1804b1-4bc0ed3522fmr72874405e9.17.1796840461476; 
+ Wed, 09 Dec 2026 10:21:01 -0800 (PST)
 Received: from localhost (31-38-191-99.abo.bbox.fr. [31.38.191.99])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc1a02e38bsm3947065e9.12.2026.12.09.10.21.16
+ ffacd0b85a97d-4e027be5b8bsm8001927f8f.9.2026.12.09.10.21.00
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 10:21:16 -0800 (PST)
+ Wed, 09 Dec 2026 10:21:00 -0800 (PST)
 To: Mark Cave-Ayland <mark.caveayland@nutanix.com>
 Cc: armbru@redhat.com, clg@kaod.org, jamin_lin@aspeedtech.com,
  kane_chen@aspeedtech.com, milesg@linux.ibm.com, npiggin@gmail.com,
  adityag@linux.ibm.com, harshpb@linux.ibm.com, qemu-devel@nongnu.org,
  qemu-arm@nongnu.org, qemu-ppc@nongnu.org
-Subject: Re: [PATCH 25/27] hw/gpio/pca9552.c: merge PCA9554 and PCA9536 GPIO
- devices
+Subject: Re: [PATCH 00/27] pca95xx: merge PCA9554/PCA9536 devices
 Date: Wed, 9 Dec 2026 18:17:35 +0000
-Message-ID: <reevu.1796840255.535904000.40792.28@free.fr>
-In-Reply-To: <20261208170322.2021845-26-mark.caveayland@nutanix.com>
+Message-ID: <reevu.1796840255.533636000.40792.15@free.fr>
+In-Reply-To: <20261208170322.2021845-1-mark.caveayland@nutanix.com>
 References: <20261208170322.2021845-1-mark.caveayland@nutanix.com>
- <20261208170322.2021845-26-mark.caveayland@nutanix.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 User-Agent: reevu/0.1.0
-Received-SPF: pass client-ip=209.85.128.46; envelope-from=eblot.ml@gmail.com;
- helo=mail-wm1-f46.google.com
+Received-SPF: pass client-ip=209.85.128.49; envelope-from=eblot.ml@gmail.com;
+ helo=mail-wm1-f49.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -104,82 +102,41 @@ List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
 Reply-to:  Emmanuel Blot <emmanuel.blot@free.fr>
 From:  Emmanuel Blot via <qemu-arm@nongnu.org>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 8 Dec 2026 17:00:22 +0000, Mark Cave-Ayland wrote:
-> Merge the PCA9554 and PCA9536 devices from pca9554.c into pca9552.c so that
-> there is a single implementation for all of the GPIO/LED devices. Combine the
-> separate Kconfig PCA9552 and PCA9554 definitions into a single PCA955X
+On Tue, 8 Dec 2026 16:59:57 +0000, Mark Cave-Ayland wrote:
+> This series updates the implementation in hw/gpio/pca9552.c to allow support
+> for PCA9554/PCA9536 devices with lower pin counts, and then trivially merges
 
-I believe it is PCA95XX, not PCA955X.
+I think there is an issue with VmState naming, where the generic version
+takes the name of PCA9552. Why not reusing the actual device name in
+VmState?
 
-> definition to reflect the updated nomenclature.
->
-> Signed-off-by: Mark Cave-Ayland <mark.caveayland@nutanix.com>
-> diff --git a/include/hw/gpio/pca9552_regs.h b/include/hw/gpio/pca9552_regs.h
-> index 01636937ab..5cf3c90d2d 100644
-> --- a/include/hw/gpio/pca9552_regs.h
-> +++ b/include/hw/gpio/pca9552_regs.h
-> @@ -46,4 +46,12 @@ typedef enum {
->  #define PCA9535_CONFIG0     6 /* read/write configuration register 0 */
->  #define PCA9535_CONFIG1     7 /* read/write configuration register 1 */
->  
-> +/*
-> + * Bits [0:1] are used to address a specific register.
-> + */
-> +#define PCA9554_INPUT       0 /* read only input register */
-> +#define PCA9554_OUTPUT      1 /* read/write pin output state */
-> +#define PCA9554_POLARITY    2 /* Set polarity of input register */
-> +#define PCA9554_CONFIG      3 /* Set pins as inputs our ouputs */
+> these devices into hw/gpio/pca95xx.c. Finally the state, class and filenames
+> are updated to use a pca95xx prefix indicating wider device support within
 
-nit: typos
+The pca95xx prefix also covers the PCA954x I2C muxes, which live
+elsewhere (hw/i2c/i2c_mux_pca954x.c). Worth a word in the cover letter
+or the file header saying the name only means the GPIO/LED expanders.
 
-> diff --git a/hw/gpio/pca9552.c b/hw/gpio/pca9552.c
-> index 67d8a9ea8d..45aea7b87e 100644
-> --- a/hw/gpio/pca9552.c
-> +++ b/hw/gpio/pca9552.c
-> @@ -789,6 +828,24 @@ static void pca9552_class_init(ObjectClass *oc, const void *data)
->      pc->pin_count = 16;
->  }
->  
-> +static void pca9554_class_init(ObjectClass *oc, const void *data)
-> +{
-> +    DeviceClass *dc = DEVICE_CLASS(oc);
-> +    ResettableClass *rc = RESETTABLE_CLASS(oc);
-> +    PCA95xxClass *pc = PCA95XX_CLASS(oc);
-> +
-> +    rc->phases.hold = pca9554_reset_hold;
-> +    dc->vmsd = &pca9554_vmstate;
-> +
-> +    pca95xx_gpio_class_init(oc);
-> +    pc->autoinc = NULL; /* PCA9554 has no auto-inc */
-> +    pc->pin_count = PCA9554_PIN_COUNT;
+>     pca955x_autoinc()
+>   hw/gpio/pca9552.c: add autoinc function pointer to PCA95xxClass
+>   hw/gpio/pca9552.c: rename pca955x_pin_get_config() to
+>     pca95xx_led_pin_get_config()
+>   hw/gpio/pca9552.c: add read_reg function pointer to PCA95xxClass
+>   hw/gpio/pca9552.c: add write_reg function pointer to PCA95xxClass
+>   hw/gpio/pca9552.c: add update_pin_input function pointer to
+>     PCA95xxClass
+>   hw/gpio/pca9552.c: remove dependence of pca955x_cmd_reg() on
+>     has_led_support
+>   hw/gpio/pca9552.c: split pca954x_initfn() into gpio and led
 
-The old pca9554 model masked the command byte with 0x3, so register
-addresses 4-7 wrapped onto INPUT/OUTPUT/POLARITY/CONFIG.
-
-This class_init doesn't set max_reg. It seems to default to
-PCA9535_CONFIG1 when a guest access to registers 4-7 hits regs[4..7].
-Those registers don't exist on PCA9554 and are not migrated by
-pca9554_vmstate, instead of wrapping as before.
-
-Can you confirm the decode for the 8-pin and 4-pin variants still limits
-addresses to 0-3, or set max_reg = PCA9554_CONFIG here?
-
-> +
-> +    object_class_property_add_bool_ptr(oc, "hw-dir",
-
-Maybe document why "hw-dir", which used to be a qdev property, is
-replaced with a QOM bool_ptr property with OBJ_PROP_FLAG_READWRITE.
-
-BTW, some *_class_init use a hardcoded 16 pincount, whereas other
-devices use a #define, and PCA9536_PIN_COUNT could be defined closer to
-the other constants.
+pca954x is the prefix used by the I2C mux model in
+hw/i2c/i2c_mux_pca954x.c
 
 Emmanuel.
 

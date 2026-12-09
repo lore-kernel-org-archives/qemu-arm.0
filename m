@@ -1,148 +1,101 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 899C6606A31A
-	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 19:47:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2562606A32A
+	for <qemu-arm@archiver.kernel.org>; Wed,  9 Dec 2026 20:16:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UEgzGNeU;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=knNgWqQk
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=njvZmu0i
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xbNdS-00081z-Ax; Wed, 09 Dec 2026 14:47:30 -0500
+	id 1xbO5h-0005Fm-77; Wed, 09 Dec 2026 15:16:42 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jonathan.cameron@oss.qualcomm.com>)
- id 1xbNcu-0007wD-TD
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 14:46:57 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jonathan.cameron@oss.qualcomm.com>)
- id 1xbNct-00089t-9I
- for qemu-arm@nongnu.org; Wed, 09 Dec 2026 14:46:56 -0500
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B9InBrc1658280
- for <qemu-arm@nongnu.org>; Wed, 9 Dec 2026 19:46:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 8m0UdKFZmUzqCV/qgf7LoKHLfEpQCeOmBZBGb/oCY+c=; b=UEgzGNeUTr66EQhx
- t/4IBFQffkfeIwi6TKaS4IUTsj64zJhb3ZuBtgIPBw4l40GmI4aturxIFeOT7OOW
- MJhOMAED7qWep7SvhIGigzXwST4JL8r7ixmewOgCcHZLFhJmq97CmfTBhQVkOmhE
- OBX1jUdZnpmKyk9WlhVO1ZJnSnjeQSvOBSAM/BHlxEecYmPSlhA2c8PMwhNuLTL0
- 6LxYExV8fEYQpprRx5xqMPszvjCnEuY2j6dE04d2SKnrC45purfliOGzgE1sufnY
- fPmHHkumHY4i0Dp+Ak79GBZYLaVMBZC5fzJzWWCZ84c+dUjHTC1OPRefAN6yRT6f
- V1lrZw==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
- [74.125.82.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf8xv9k98-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-arm@nongnu.org>; Wed, 09 Dec 2026 19:46:53 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id
- 5a478bee46e88-38751f8cc15so1988893eec.1
- for <qemu-arm@nongnu.org>; Wed, 09 Dec 2026 11:46:53 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
+ id 1xbO5c-0005EI-Mw
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 15:16:38 -0500
+Received: from mail-pl1-x636.google.com ([2607:f8b0:4864:20::636])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
+ id 1xbO5Z-0001eh-GD
+ for qemu-arm@nongnu.org; Wed, 09 Dec 2026 15:16:36 -0500
+Received: by mail-pl1-x636.google.com with SMTP id
+ d9443c01a7336-2f0464dd6b6so8739085ad.1
+ for <qemu-arm@nongnu.org>; Wed, 09 Dec 2026 12:16:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796845612; x=1797450412; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:organization
- :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=8m0UdKFZmUzqCV/qgf7LoKHLfEpQCeOmBZBGb/oCY+c=;
- b=knNgWqQkSR11tw0rvKUh3iN0bzQ2+7zvyqxq+f/7K+Wj97SWtekvHKY+M8uL10lPo0
- 0A8a2deSwIqJYbknIye1guFKnCuwuNDBETv+Mzjt1ghT/lYSvG9Ndb1+tOLcRifaAUSK
- bT1kSsg1P35XmMHOIXlPggGkNXXHWIBY86NtJVVzWrAPkA9P1HMrdo8eXDDpq6bPbD5P
- 69JyiCrVxk5xVAyxdtqvTh4gCmxlL6WkUN5hDY9LvBwDrLjmmIUOJzQtGsVwZd9Yp3+8
- Ce47xlc0t/hyEo/LWVozt6cW3LidllqE/oRHJdwh1rmQixv45AKKSZ3zC1lXbRH841OH
- lFzw==
+ d=linaro.org; s=google; t=1796847391; x=1797452191; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=+xgS/5jGpPMPPTrDvm4re8WWZpblsiEqi8yKxKF/m60=;
+ b=njvZmu0ilWwuOYvO/Aiga/JQ1nyw2upO0UMBfc+Z3W+NSP3oQIDvoERDSvA3gezBKl
+ ztk7wclgY6XJKRGc+fUy8C3XGaRzV4025E79Ik6C0CExeWplGaf+A8VEm2p68R3zZ0+a
+ 7AK99ukQ3ToyrMO0eW84X1526u4hyXPzjH+8FoLHKVl7zGeF7I/T1hMDfmAi0Esaxeq+
+ KrOAOGJVGeiLxJe9jeA7+blmuYQTcQd1wFig4N+g2MBiS/sNnDCXitSu1tvPktcirV0u
+ D08Dm0jBr1Zt80KIHHpoSPIbBl0IhWAxPVrAd3FnLu0RbTowVh7+QkcxPB+dOejXmk8H
+ 4geQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796845612; x=1797450412;
- h=content-transfer-encoding:content-type:mime-version:organization
- :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=8m0UdKFZmUzqCV/qgf7LoKHLfEpQCeOmBZBGb/oCY+c=;
- b=YDvRzUpm1Pr0W6sXPe9d/mXIkJpJOAzBzYtQzW14e4GYAcF3VASEkKNzfQkVqek8Tu
- 6Dfcvhvws6Tovu5ILFBl3HafJBWRN0v6AmmXbW1lf6NcgL1XX5TNhhZ1bIAeCset/nxz
- oerAVv1yvICldUOBw4lFUkI95bXz2zFHCHepmfGltqdQwzVMePsk3SbOvd+DNcdguW8H
- JPaZcmnm3/JJG0Y/72bCBlWczbKZMvcphb8Q86sOrFQEc07dFM4A1khk6vbxxfdcprcq
- MigRKs2RePB06R3WGcf7AhKMuhJIteeGRdLsH9t4uxBgyBVRvs+VRBRBbR0N5ponYXAg
- amnw==
+ d=1e100.net; s=20260707; t=1796847391; x=1797452191;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=+xgS/5jGpPMPPTrDvm4re8WWZpblsiEqi8yKxKF/m60=;
+ b=NNhAtNPwye76AD+7IGMkIlUB7CVbX+fJ6JhQ6tW/j7oh+NuC64nNZnBSNuhOD6MBiT
+ kKfmNK2CZF3PNIwCm9Ibu/uHyvdkt9TqPYDu2t2FGXxaA8vMQuEFENL5xXLtm0ZzLIqJ
+ vDFpgiXfQ1uch6+odzP9QKb0xmhdSAbaCnMLe06d2wo0jOBczIi8We6cuhE7PoJFgMEv
+ QfmO9WkrZav3Z/7A+gzC+b38HBS7Rsm4gsospzVDTtDSwlt4ln09+V1F8+3exCNJczad
+ l6efaLql1K5k/LDjby4q4kFvr/83nxo5JxG1e+Ulf5ksGxPjou4g/2SyvlPVCeELV487
+ ftBw==
 X-Forwarded-Encrypted: i=1;
- AL+hErEPNhPm/3xIp9rvlvgn3AKuAO5/ChFRGikR5TMEzE4TODTOl+DSdtxjhgTKweI45k3zqOJejUIMTg==@nongnu.org
-X-Gm-Message-State: AB4q+uHkCzS+/cgJppQh+b8CQ6w6S04HtVp3LbuiZ1yy2kaHbhvz9G40
- /l7xcsesvQtxpHt4yzDZnY8CG6o83bng06QkIv7T5hCoLqHCsq1wlGiWw960ri+0MNfkB1WhpQx
- yyAcbi/aHkAs6LUGKEzg62p6S/+fe3V/iPeZk06vVntIKjcAnVys3zKI=
-X-Gm-Gg: AZFdTZeWi0ct41qWk6V2HSc+2xEDSDJpWcdG9Q5L5W7HwDhpG6SkbjVRZC7Z7a8iAGy
- Rk5iK+Dce1t2pOfJDNm+pSZ4NEaf2OJgISolh4ozMZ5GCKk+bFuscnMY9IdPlRFNAk2YFqJFneI
- +MMy2KoUOqfnbdpU3n/pjxC+tKg7DzO4C+shQWpx0YQwqvb/6Hyllwkn+ZHd7UjQmYeBDL5MN7/
- 0KQhkTzcnEhjpykjO9vNpQOsEhaknhdvhGEKS9t8BWIk3Obbwb0YTnIcaXqzZVPmNecQM2eZAuR
- VsS8jILNm+gGCOjWiaA+zqN0P370B5AmcsB5CdXsPpJgH82/6uyUxaOm1JD7WjYJDiYqfLykz9L
- P6oh9BFub4MNpBEGbyWwagUK65VG7sNq7TH3wHq90+cFAMTTUO+nELnrP7z5/GfRdOpAgIPUt
-X-Received: by 2002:a05:7300:3b15:b0:389:c26b:7cd2 with SMTP id
- 5a478bee46e88-389c26bb601mr3310080eec.28.1796845612018; 
- Wed, 09 Dec 2026 11:46:52 -0800 (PST)
-X-Received: by 2002:a05:7300:3b15:b0:389:c26b:7cd2 with SMTP id
- 5a478bee46e88-389c26bb601mr3310028eec.28.1796845611521; 
- Wed, 09 Dec 2026 11:46:51 -0800 (PST)
-Received: from localhost ([50.35.35.18]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-389befc33a0sm10069321eec.23.2026.12.09.11.46.50
+ AL+hErFiz6NeqfgirTvAungkjgtIfWcVk/WRc/eevcqCZfCxZjNTNBVs4a3cUtyBea6xDMewQkwnJPXPiQ==@nongnu.org
+X-Gm-Message-State: AB4q+uHekhlL29nsTd6+HQOdLLoDh0HTnFATG0ngl+URp0B69yT+5put
+ umFQyddLrJFH7ERJxvQkmQoj98at+CAS+iWpILmRFRObaJjhlt8HMGzQXTETh7QMGkI=
+X-Gm-Gg: AZFdTZc36jSx9XGlRuXch7L1CNUbSz0R666HyuI2d4hZjdjBKnPbK7yLFred9JdLcek
+ iF/oSGYDVanWeVGhWdafCbNCzMgSBR1AuaY0wyN8u6uFQMMN3B1zP6F8GWow8Bv6KfXbcuod+b3
+ 6cSF5zLAiLOCK1tewnbaPlC/h6JfAoXE9Ry0bG5akQYWRhDHHfMC7IGDvCJwEVGENZbj6TKiO13
+ kUOG5oUCZPehMQC4M38y1gyMwJ0FoTvFMLvPBJbe0UskM+ioMRRbno1Q4/1X/4YoBDTjvCkl2hT
+ GoPDop1eu/F2foRUadTJClq5lLjoAXgnN4gc/KetrSP/z0/MsreqVXUdsD89nqdQ1HaVmDLR7+1
+ wLP/WqCddVV6HH8CXYSIHSFA9/5hwd3gVUKfwexeo80MM6AbGpDT26ExgvPjQmi4GdDQ+jrcqL3
+ 6ZxitcMCwWfbJ3t6F+cgOpyfIITVkNdDcZg5i9NN1ohrrArPshVRKXYZ8RhqPCFl+980qh1IqUt
+ cTiiIHQ5MUg76TBYtKTwkMhGP1bTOo/kLXpG0R6/+Qdwf9EYc32XMjORXRvxAhRzLqf86hvQ0ES
+ 8+aePKb3V5DvfN5ke4fknTgR+bBlTwRTMG+q7eJZN+ttqAbF8QeBDRHla6zG41XranzcYJN/+06
+ r
+X-Received: by 2002:a17:902:d58d:b0:2ef:f312:b842 with SMTP id
+ d9443c01a7336-2f42c58788emr37492375ad.46.1796847391473; 
+ Wed, 09 Dec 2026 12:16:31 -0800 (PST)
+Received: from p14s.cg.shawcable.net
+ ([2604:3d09:148c:c800:e9f1:78b2:5f84:ec43])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 11:46:51 -0800 (PST)
-Date: Wed, 9 Dec 2026 11:46:47 -0800
-From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
- <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
- <pbonzini@redhat.com>, <armbru@redhat.com>, <michael.roth@amd.com>,
- <eblake@redhat.com>, <farosas@suse.de>, <lvivier@redhat.com>,
- <qemu-arm@nongnu.org>, <qemu-devel@nongnu.org>, <fustini@kernel.org>,
- <jic23@kernel.org>
-Subject: Re: [PATCH v2 00/29] hw/arm/mpam: Add Arm MPAM emulation
-Message-ID: <20261209114647.00000b78@oss.qualcomm.com>
-In-Reply-To: <20261208035813.3983305-1-ruanjinjie@huawei.com>
-References: <20261208035813.3983305-1-ruanjinjie@huawei.com>
-Organization: Qualcomm
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+ Wed, 09 Dec 2026 12:16:31 -0800 (PST)
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: berrange@redhat.com, kchamart@redhat.com,
+ pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
+ mst@redhat.com, cohuck@redhat.com, pbonzini@redhat.com, eblake@redhat.com,
+ armbru@redhat.com, enju.kohei@fujitsu.com, lorenzo.pieralisi@linaro.org,
+ gshan@redhat.com, michael.roth@amd.com
+Cc: qemu-devel@nongnu.org,
+	qemu-arm@nongnu.org,
+	kvm@vger.kernel.org
+Subject: [PATCH v7 01/24] [NOT-FOR-MERGE] linux-headers: Add RME related
+ definitions
+Date: Wed,  9 Dec 2026 14:16:04 -0600
+Message-ID: <20261209201627.358877-2-mathieu.poirier@linaro.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261209201627.358877-1-mathieu.poirier@linaro.org>
+References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3NCBTYWx0ZWRfXzASUSSV7rhto
- HZpI9UtYHXLHtsWlkB0Dgebzdz/4OKC6QvXoxrCFtXkbKw8SrKA5boCRo/kTUrtgHB0PS9ISii+
- nPnHEfcMCmQFt69NagECO00s3OjBz8c=
-X-Proofpoint-ORIG-GUID: ew47xzlGs1j9T6kmFO7z6d9RINS7UEi0
-X-Authority-Analysis: v=2.4 cv=Is6L47/g c=1 sm=1 tr=0 ts=6b19b02d cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=i0EeH86SAAAA:8 a=EUspDBNiAAAA:8 a=bMgZ5tjhbCUJrB6B8ZEA:9 a=CjuIK1q_8ugA:10
- a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-GUID: ew47xzlGs1j9T6kmFO7z6d9RINS7UEi0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3NCBTYWx0ZWRfX1Zg9htOsPErw
- n+ja77tDVcxiO0+jULArFttO10/6Vs/oGYRnAEA77QQqFlHcxU0HdPVXKhrcalvCn+qgO5Pj9hL
- cSinWD4VWCVraA3oO3W4BQvoR0qr5NkHKUaThmC2iu/TrjPl/OyGxIXfpHMFoNUBETbjfIh699Y
- E+UbCPOe6LumZDgUxs6jQ8AqyeVpjGvovVZbHcz18QAT3FVrz5JJaRCmK4s5MzfhM/9rjq52Bqj
- nlz8bFxKSmDY95Kb8UwOvy+cpDVaPknFDg+nEjEMozxYViuKCsI2D+zXgTICV/hR0+J/E8Ry1yM
- 9vcSAxm3wNXYxvNgE71gQcZ+dxj/QqE4ICUNFCHczXwkL23TL04TKFV7FdZBl1W7BqYx1Rwc+Xe
- /hJFk/DN2EWNC+IByPPu6hA647vf4UDHILXwLjL/wy1xxWLZ7IbF/WHx4cX9lgyP0lPqf0PwvBA
- Or7kBq/PhGA0+QLbg6g==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 priorityscore=1501 malwarescore=0 clxscore=1015 impostorscore=0
- lowpriorityscore=0 spamscore=0 suspectscore=0 phishscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090074
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=jonathan.cameron@oss.qualcomm.com;
- helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::636;
+ envelope-from=mathieu.poirier@linaro.org; helo=mail-pl1-x636.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -155,39 +108,73 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_2 autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 8 Dec 2026 11:57:44 +0800
-Jinjie Ruan <ruanjinjie@huawei.com> wrote:
+From: Jean-Philippe Brucker <jean-philippe@linaro.org>
 
-> Arm MPAM (Memory System Resource Partitioning and Monitoring) allows
-> partitioning and monitoring of memory-system resources.
-> 
-> This series adds the model for the TCG virt machine, which models
-> MPAM v1.1 without the MPAM virtualization option.
+This is a temporary patch intended for testing purposes only. It provides
+definitions related to supporting Realms by the QEMU-VMM.
 
-Other than the few tiny things I've called out on individual patches
-this is looking very nice. 
+Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
+Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
+---
+ linux-headers/linux/kvm.h | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-Whilst it has mostly been an LLM doing the poking for me the test suite
-is passing nicely.  + when I add full parameter configuration on top
-(that's a fair bit of LLM code, so not suitable for upstream)
-other than the couple of tiny things I called out it looks good.
-
-Hence for whole series (I ran the tables test as well for completeness)
-Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-
-This is very useful to us and I've privately heard of one other company
-who find it useful who for 'reasons' aren't going to say so on the
-mailing list.
-
-Thanks!
-
-Jonathan
+diff --git a/linux-headers/linux/kvm.h b/linux-headers/linux/kvm.h
+index 7850bd464222..686c199e2558 100644
+--- a/linux-headers/linux/kvm.h
++++ b/linux-headers/linux/kvm.h
+@@ -689,14 +689,19 @@ struct kvm_enable_cap {
+  * address size for the VM. Bits[7-0] are reserved for the guest
+  * PA size shift (i.e, log2(PA_Size)). For backward compatibility,
+  * value 0 implies the default IPA size, 40bits.
++ *
++ * Bits[30-31] are reserved for the VM type
+  */
+ #define KVM_VM_TYPE_ARM_IPA_SIZE_MASK	0xffULL
+ #define KVM_VM_TYPE_ARM_IPA_SIZE(x)		\
+ 	((x) & KVM_VM_TYPE_ARM_IPA_SIZE_MASK)
+ 
++#define KVM_VM_TYPE_ARM_NORMAL		0
++#define KVM_VM_TYPE_ARM_REALM		(1UL << 30)
+ #define KVM_VM_TYPE_ARM_PROTECTED	(1UL << 31)
+ #define KVM_VM_TYPE_ARM_MASK		(KVM_VM_TYPE_ARM_IPA_SIZE_MASK | \
+-					 KVM_VM_TYPE_ARM_PROTECTED)
++					 KVM_VM_TYPE_ARM_PROTECTED | \
++					 KVM_VM_TYPE_ARM_REALM)
+ 
+ /*
+  * ioctls for /dev/kvm fds:
+@@ -988,6 +993,7 @@ struct kvm_enable_cap {
+ #define KVM_CAP_S390_HPAGE_2G 249
+ #define KVM_CAP_PPC_COMPAT_CAPS 250
+ #define KVM_CAP_GUEST_MEMFD_MEMORY_ATTRIBUTES 252
++#define KVM_CAP_ARM_RMI 253
+ 
+ struct kvm_irq_routing_irqchip {
+ 	__u32 irqchip;
+@@ -1674,4 +1680,14 @@ struct kvm_pre_fault_memory {
+ 	__u64 padding[5];
+ };
+ 
++#define KVM_ARM_RMI_POPULATE	  _IOWR(KVMIO, 0xd7, struct kvm_arm_rmi_populate)
++#define KVM_ARM_RMI_POPULATE_FLAGS_MEASURE     (1 << 0)
++struct kvm_arm_rmi_populate {
++	__u64 base;
++	__u64 size;
++	__u64 source_uaddr;
++	__u32 flags;
++	__u32 reserved;
++};
++
+ #endif /* __LINUX_KVM_H */
+-- 
+2.53.0
 
 

@@ -1,87 +1,89 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD1E9606A31D
-	for <qemu-arm@archiver.kernel.org>; Thu, 10 Dec 2026 12:49:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A9A606A32E
+	for <qemu-arm@archiver.kernel.org>; Thu, 10 Dec 2026 12:49:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jdvWg3nl
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bjtKI5ef
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xbdYg-00012K-G7; Thu, 10 Dec 2026 07:47:38 -0500
+	id 1xbdY6-0000fP-2B; Thu, 10 Dec 2026 07:47:02 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xbdXD-0000Wj-5k
- for qemu-arm@nongnu.org; Thu, 10 Dec 2026 07:46:19 -0500
-Received: from mail-ed1-x52b.google.com ([2a00:1450:4864:20::52b])
+ id 1xbdX3-0000Tp-Qq
+ for qemu-arm@nongnu.org; Thu, 10 Dec 2026 07:46:01 -0500
+Received: from mail-ed1-x536.google.com ([2a00:1450:4864:20::536])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xbdX7-0001mg-D7
- for qemu-arm@nongnu.org; Thu, 10 Dec 2026 07:46:06 -0500
-Received: by mail-ed1-x52b.google.com with SMTP id
- 4fb4d7f45d1cf-6ae305e3bd9so3360149a12.0
- for <qemu-arm@nongnu.org>; Thu, 10 Dec 2026 04:46:00 -0800 (PST)
+ id 1xbdWz-0000AH-On
+ for qemu-arm@nongnu.org; Thu, 10 Dec 2026 07:45:57 -0500
+Received: by mail-ed1-x536.google.com with SMTP id
+ 4fb4d7f45d1cf-6b47c1a3c74so2946458a12.3
+ for <qemu-arm@nongnu.org>; Thu, 10 Dec 2026 04:45:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796906760; x=1797511560; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=HxVMozUb7r8QdzyVyg9MJqCZ/6xKG04lb00DHjo65oM=;
- b=jdvWg3nll9XjpMc+EMBIk3qv+zXgJsZ56rDYLC5oTJ7dONoZTpxQzDDs24kVMjuKHm
- uAtm9GVRxFXwYHgnMKAfxlyADbDZ36R4EHfDejfSPQbBEGbF8hz1Yiiol82aDHTiIOTj
- 9wGOnGuFTVg1oM0hMDzFO1uPIBKg8Ij23m8S+MFW2w9T4GUBCwUR6KyXh1KApjz+qKPQ
- bR9Recu3Likv6cdRnrLbi5dIs4DjmEEGCMg4t/Km8TVT5xPWeTFYtpH50eYj7zoDNJ3H
- 7yG1Jt/6fEgJUH7ouSfxZlwDyxcCVOgtjt+pm6KjknY6Oc6gl5LeofB3dU8M6Yi+9RDV
- gS4A==
+ d=linaro.org; s=google; t=1796906750; x=1797511550; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=fHq9E+ESh8mLhWpFBfhhZuLeF1MUaVaTiJEzESFQOdk=;
+ b=bjtKI5efpm1maP+UMtMTm/NGJlebTyil5KlkTS/NMiT6YCWYYF8qs8hCuBNpFqLtWP
+ Xy2XRlbEEdq1FFvygr6EFQqgDzGEslhu5SuHicff6YdPoGsN8qzNnfLLlFFp0Z0r9xbE
+ idRb1UWlJbwxIvpJQLOyyqJZtZ1E05yjwpHZcJWyzcVEldnfHS6P+CqnvPp7m5/RW+Rg
+ zKWcoP33Turga6Son8aHyPLniQzZB1klT9v1Lysn2QAyUJ+2c06+9BcCdVbJIzJuvsuw
+ Z+CGQAf99WmRWwsWGoZNzZ2ZgC9sW3V5y/QFMODa3VB3V6FlhWWynTPHd62VRwwBWk3d
+ 04Dg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796906760; x=1797511560;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=HxVMozUb7r8QdzyVyg9MJqCZ/6xKG04lb00DHjo65oM=;
- b=M9H9cQKsffMey7LRa+GIvqwDsfR70oZacywepclqAeQixwIfoi6x7pGzm9VFHis1a/
- 0G5C2lzZ/Hj2Mt2/ArhXTDI4BLiMk/+vikhpJEVPKe++hZW+CtkuYkkN1JCqn3Prx3H+
- hM5p4Uj/hze7wd7a8REx68dCFnzEuVv+Qo3uwA/8j+c8U5yk87/AL9fh+vwQCBbVRCWp
- ngcoR2RFdZenIndvEjic2sQo/z+b8dAQijNZaj5WsFOVYuVXv8MSgcSW717QiKDmJHUn
- edvPrBrP3eExkXNukRvhS2alc6JTbe0ghf/MMvrXDaJTsolTYAS7n9ZIW4LeYFPHltpq
- U71w==
-X-Gm-Message-State: AB4q+uEvFECVFrct+CF6G/M8WvuAXCopDJ31b2iJv3UANbnYEJmp0lAr
- 2jOOubNgVk40cMIi8vKczsM5qtzKfKS6FXgUkLYG34DphlnX5Ot6+8dJbS/SajnSZsW9G5zrUFw
- ROZMxJ+I=
-X-Gm-Gg: AZFdTZei8auR188uwjzfPsOixBSwAbCUe+fViwlGh/s2GrBZ8flcvZciL6JTijzCkTz
- PKnz0YcP1LOw2lBrPOZJDdY7dfXOGewK8TL1iUZ/VcYvS8usqvek1O0vmtQcsCkXrMif4a0Jhf3
- YSL9L8wF42J0RKGVZ7X3QCDQXA3If35TW/rPpRCDlsunZEELZNRx1GpgCrVFWGF0AbIWVtF/ncO
- 3cOS8Pt9Ruqm923YJoajvzub1tdZGhxkuBsHh0xa8IlHNGAqzRgktWOFRnrcMXfj5r8K4iKqxGH
- tGXhz2w4aSOk23lp7VTqLyRhzAOwezP4QqoWPU9+640JKW7xK9jtli1QNHiHy9Ll1WwuiYzsdB8
- 837VIpt6sNNWDYn3GMias47yDE5c/KtPSqt4qUKRzFD+lzNCr2jt70tS5R8q9joi7Q1AqI9Hp0o
- Lwqa9sl50F2r7kltlX/la30xWBg5bt5plNqRyJsSXCVvWGwTGpXWGCJhcXtgpUFLMhcIhuVq6LN
- eeS49qARyPEVNaKmlytIb9FJKGSzBuX5vCzCoFehNzmyLl5nC5mLiZrKWZRQf6rzXyrEiD2vf+/
- l1KL0GRqzkqd5J07K0YI/C66tLAp+C5KoX0jrWSKHY+PD+J4x2u2BuG9E85biCqV228qMAs5qla
- kS+thREBE1QaqHyknmCPSWi6mPdcpHFlqEm3G9SxaNeAb
-X-Received: by 2002:a05:6402:c9e3:b0:6bc:a8dc:54f2 with SMTP id
- 4fb4d7f45d1cf-6be65e2f9cemr3994742a12.31.1796906759721; 
- Thu, 10 Dec 2026 04:45:59 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796906750; x=1797511550;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=fHq9E+ESh8mLhWpFBfhhZuLeF1MUaVaTiJEzESFQOdk=;
+ b=LfLYxfgy1wHBPQ7Ob2LNF6pAGXfb4JU8aRJ4IL/Os601Dp85i2AcuqQCLc/R5cAh8T
+ jOhO+qp8PASeCBtBpMuBeaShgpKFE6ER023oPfyvsM5uK+FeGrOay6s9TGbO49VvIvC2
+ W5/k19W23hekSjCmZyOyyThZhk7034Hcy7ZTQoCqJMCx2a5xuXBlIMeVx1dprNcjCKVo
+ 8EpHs7i4pobZ+icNV6MJvxf876eQKrvUs8kzvYe3+yWRUnmQa9CJDJn6PibvRbgrp+CB
+ c97u6Rd7W+OwhyFWzblRpgitelLtJB8xw7Szj5oLKH4XlVLle9LC5pvke7rK12jiYDhy
+ 11sA==
+X-Gm-Message-State: AB4q+uHpHqzBcCIKdWB01FVNC1bGB4ztXTSDNP18cKDrMzf4Ubu46iHL
+ MZKm34Mns3gfq7VOeOQniCKwkGve3/2SqMpPE2vRezl4tCAK881P4nUhnJK6xsai1o4=
+X-Gm-Gg: AZFdTZeP3mjADpKJbzx/5bo51Tr+EYkhLB3gUhU+b0WCG9HSXqY7lIdto1e0uryRB+6
+ WPNgBaV4fKA+v5f5fmL8gHnndVUmT42anaklbPc58CCBFFqQ0tRZeEDqIQLsKvWmFvXy+tqTed+
+ CAuqVpBQVMQdfm3d2NK2LmFrwbadhV/DF21Om8AGaRN3Y8RAZws+FaCBVu4YUEcBzg6akO/4yeg
+ zwZNav97rMsJlLA1hwoscDjcZuTKWj7kR/4Qp3VwOUcYTIB9/Ny+mnIWWdL1ZS+StqjNdJMNIYY
+ umkYuZ0CSdDwyai1bCXLz9kTuDOiOZzpXEYkKaPl2oOxdCTVr1kndDBR8XzhpPl8JtvPevixb4D
+ fWYtBPCCCyJEvPLKW8Ucv0jRD21C9H5Mh6j2Lw3eACkZAyfkdHFL744NKyHOmZMsnYpDE260Hzg
+ W7dGutmYVT1mqOSoStaknb5dWcmjrrWg7hUBJjs3bz5taQxqhOPHsZp/7aEZn67+E7kOUu4jYq7
+ sWb1cpC7/IO93SYAK6mhzrzHZvINCyY+dIUkcXpFuVoOepF/aiTPhGgXHk1lbTtrflsLpwCp4LK
+ r5ojug0xVeqZD/BgM2KYm0fL0V15/UJ+xROm2Xj/X1+SFKiSO4E/NflUAKfIuiF0+WNuDC9mL06
+ nykRX9Rs6SO046+KK8xdHPMJE68RsPzWkj+RIvb2iOFvw4ohf8F2IRE4hgGDMajVnWg==
+X-Received: by 2002:a05:6402:1f45:b0:6bb:d63d:e313 with SMTP id
+ 4fb4d7f45d1cf-6be65dd878fmr3940183a12.13.1796906750453; 
+ Thu, 10 Dec 2026 04:45:50 -0800 (PST)
 Received: from localhost.localdomain ([46.189.47.18])
  by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6be666408e2sm1702551a12.15.2026.12.10.04.45.59
+ 4fb4d7f45d1cf-6be666408e2sm1702551a12.15.2026.12.10.04.45.48
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Thu, 10 Dec 2026 04:45:59 -0800 (PST)
+ Thu, 10 Dec 2026 04:45:50 -0800 (PST)
 From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
+ =?UTF-8?q?Torbj=C3=B6rn=20SVENSSON?= <torbjorn.svensson@foss.st.com>,
  Mohamed Mediouni <mohamed.mediouni@linaro.org>
-Subject: [PATCH 09/10] target/arm: cpu-v7m: expose PACBTI on Cortex-M85
-Date: Thu, 10 Dec 2026 13:45:44 +0100
-Message-ID: <20261210124545.79727-10-mohamed.mediouni@linaro.org>
+Subject: [PATCH 01/10] target/arm/tcg: add PAC related instructions
+Date: Thu, 10 Dec 2026 13:45:36 +0100
+Message-ID: <20261210124545.79727-2-mohamed.mediouni@linaro.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261210124545.79727-1-mohamed.mediouni@linaro.org>
 References: <20261210124545.79727-1-mohamed.mediouni@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::52b;
- envelope-from=mohamed.mediouni@linaro.org; helo=mail-ed1-x52b.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::536;
+ envelope-from=mohamed.mediouni@linaro.org; helo=mail-ed1-x536.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -103,35 +105,160 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Torbjörn SVENSSON <torbjorn.svensson@foss.st.com>
+
+This commit adds the pointer authentication instructions from the Arm
+v8.1-m PACBTI extension.
+While the instructions are properly recognized, they are all NOPs.
+
+Signed-off-by: Torbjörn SVENSSON <torbjorn.svensson@foss.st.com>
+Co-authored-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+
 Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 ---
- target/arm/tcg/cpu-v7m.c | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+ target/arm/cpu-features.h  |  6 +++++
+ target/arm/tcg/t32.decode  | 21 ++++++++++++---
+ target/arm/tcg/translate.c | 52 ++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 76 insertions(+), 3 deletions(-)
 
-diff --git a/target/arm/tcg/cpu-v7m.c b/target/arm/tcg/cpu-v7m.c
-index 3da2a2a5f7..c00db3d663 100644
---- a/target/arm/tcg/cpu-v7m.c
-+++ b/target/arm/tcg/cpu-v7m.c
-@@ -269,14 +269,7 @@ static void cortex_m85_initfn(Object *obj)
-     SET_IDREG(isar, ID_ISAR2, 0x20232232);
-     SET_IDREG(isar, ID_ISAR3, 0x01111131);
-     SET_IDREG(isar, ID_ISAR4, 0x01310132);
--    /*
--     * Real Cortex-M85 CPUs can be configured with or without PACBTI.
--     * If PACBTI is present then ID_ISAR5[23:20] read as 0b0100,
--     * indicating that QARMA3 is used. QEMU does not yet implement
--     * PACBTI emulation for M-profile, so we report as a "no-PACBTI"
--     * CPU for now.
--     */
--    SET_IDREG(isar, ID_ISAR5, 0x00000000);
-+    SET_IDREG(isar, ID_ISAR5, 0x00400000);
-     SET_IDREG(isar, ID_ISAR6, 0x00000000);
-     SET_IDREG(isar, CLIDR, 0x00000000); /* caches not implemented */
-     cpu->ctr = 0x8303c003;
+diff --git a/target/arm/cpu-features.h b/target/arm/cpu-features.h
+index b0edec2837..9c534b3e86 100644
+--- a/target/arm/cpu-features.h
++++ b/target/arm/cpu-features.h
+@@ -114,6 +114,7 @@ FIELD(ID_ISAR5, AES, 4, 4)
+ FIELD(ID_ISAR5, SHA1, 8, 4)
+ FIELD(ID_ISAR5, SHA2, 12, 4)
+ FIELD(ID_ISAR5, CRC32, 16, 4)
++FIELD(ID_ISAR5, PACBTI, 20, 4)
+ FIELD(ID_ISAR5, RDM, 24, 4)
+ FIELD(ID_ISAR5, VCMA, 28, 4)
+ 
+@@ -613,6 +614,11 @@ static inline bool isar_feature_aa32_m_sec_state(const ARMISARegisters *id)
+     return FIELD_EX32_IDREG(id, ID_PFR1, SECURITY) >= 3;
+ }
+ 
++static inline bool isar_feature_aa32_m_pacbti(const ARMISARegisters *id)
++{
++    return FIELD_EX32_IDREG(id, ID_ISAR5, PACBTI) != 0;
++}
++
+ static inline bool isar_feature_aa32_fp16_arith(const ARMISARegisters *id)
+ {
+     /* Sadly this is encoded differently for A-profile and M-profile */
+diff --git a/target/arm/tcg/t32.decode b/target/arm/tcg/t32.decode
+index 8ae277fe11..3c1dd9b0fd 100644
+--- a/target/arm/tcg/t32.decode
++++ b/target/arm/tcg/t32.decode
+@@ -263,6 +263,7 @@ BFCI             1111 0011 011 0 .... 0 ... .... ..0.....     @bfi
+ @s0_rnadm        .... .... .... rn:4 ra:4 rd:4 .... rm:4      &s_rrrr s=0
+ @s0_rn0dm        .... .... .... rn:4 .... rd:4 .... rm:4      &s_rrrr ra=0 s=0
+ @rnadm           .... .... .... rn:4 ra:4 rd:4 .... rm:4      &rrrr
++@rna0m           .... .... .... rn:4 ra:4 .... .... rm:4      &rrrr rd=0
+ @rn0dm           .... .... .... rn:4 .... rd:4 .... rm:4      &rrrr ra=0
+ @rndm            .... .... .... rn:4 .... rd:4 .... rm:4      &rrr
+ @rdm             .... .... .... .... .... rd:4 .... rm:4      &rr
+@@ -319,9 +320,18 @@ SMLALDX          1111 1011 1100 .... .... .... 1101 ....      @rnadm
+ SMLSLD           1111 1011 1101 .... .... .... 1100 ....      @rnadm
+ SMLSLDX          1111 1011 1101 .... .... .... 1101 ....      @rnadm
+ 
+-SMMLA            1111 1011 0101 .... .... .... 0000 ....      @rnadm
+-SMMLAR           1111 1011 0101 .... .... .... 0001 ....      @rnadm
+-SMMLS            1111 1011 0110 .... .... .... 0000 ....      @rnadm
++{
++  AUTG           1111 1011 0101 .... .... 1111 0000 ....      @rna0m
++  SMMLA          1111 1011 0101 .... .... .... 0000 ....      @rnadm
++}
++{
++  BXAUT          1111 1011 0101 .... .... 1111 0001 ....      @rna0m
++  SMMLAR         1111 1011 0101 .... .... .... 0001 ....      @rnadm
++}
++{
++  PACG           1111 1011 0110 .... 1111 .... 0000 ....      @rndm
++  SMMLS          1111 1011 0110 .... .... .... 0000 ....      @rnadm
++}
+ SMMLSR           1111 1011 0110 .... .... .... 0001 ....      @rnadm
+ 
+ SDIV             1111 1011 1001 .... 1111 .... 1111 ....      @rndm
+@@ -373,6 +383,11 @@ CLZ              1111 1010 1011 ---- 1111 .... 1000 ....      @rdm
+         SEVL     1111 0011 1010 1111 1000 0000 0000 0101
+ 
+         ESB      1111 0011 1010 1111 1000 0000 0001 0000
++
++        # v8.1-m PACBTI extention
++        AUT      1111 0011 1010 1111 1000 0000 0010 1101
++        PAC      1111 0011 1010 1111 1000 0000 0001 1101
++        PACBTI   1111 0011 1010 1111 1000 0000 0000 1101
+       ]
+ 
+       # The canonical nop ends in 0000 0000, but the whole rest
+diff --git a/target/arm/tcg/translate.c b/target/arm/tcg/translate.c
+index 19a53abede..e495b9c4cb 100644
+--- a/target/arm/tcg/translate.c
++++ b/target/arm/tcg/translate.c
+@@ -5083,6 +5083,58 @@ static bool trans_SMMLSR(DisasContext *s, arg_rrrr *a)
+     return op_smmla(s, a, true, true);
+ }
+ 
++static bool trans_PAC(DisasContext *s, arg_empty *a)
++{
++    /* Handle as if PACBTI is disabled. */
++    return true;
++}
++
++static bool trans_PACBTI(DisasContext *s, arg_empty *a)
++{
++    /* Handle as if PACBTI is disabled. */
++    return true;
++}
++
++static bool trans_PACG(DisasContext *s, arg_rrr *a)
++{
++    if (dc_isar_feature(aa32_m_pacbti, s)) {
++        return false;
++    }
++
++    /* Handle as if PACBTI is disabled. */
++    return true;
++}
++
++static bool trans_BXAUT(DisasContext *s, arg_rrrr *a)
++{
++    if (dc_isar_feature(aa32_m_pacbti, s)) {
++        return false;
++    }
++
++    /* Handle as if PACBTI is disabled. */
++    return true;
++}
++
++static bool trans_AUT(DisasContext *s, arg_empty *a)
++{
++    if (dc_isar_feature(aa32_m_pacbti, s)) {
++        return false;
++    }
++
++    /* Handle as if PACBTI is disabled. */
++    return true;
++}
++
++static bool trans_AUTG(DisasContext *s, arg_rrrr *a)
++{
++    if (dc_isar_feature(aa32_m_pacbti, s)) {
++        return false;
++    }
++
++    /* Handle as if PACBTI is disabled. */
++    return true;
++}
++
+ static bool op_div(DisasContext *s, arg_rrr *a, bool u)
+ {
+     TCGv_i32 t1, t2;
 -- 
 2.54.0 (Apple Git-157)
 

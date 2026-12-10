@@ -1,82 +1,82 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F40DF606A327
-	for <qemu-arm@archiver.kernel.org>; Thu, 10 Dec 2026 13:18:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF46606A32F
+	for <qemu-arm@archiver.kernel.org>; Thu, 10 Dec 2026 13:18:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t/8Nc4Yu
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=giT/Gng9
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xbe2Q-0007QE-Vv; Thu, 10 Dec 2026 08:18:23 -0500
+	id 1xbe2R-0007Qi-UI; Thu, 10 Dec 2026 08:18:23 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <q1969730106@gmail.com>)
- id 1xbakR-0007aD-Gw
- for qemu-arm@nongnu.org; Thu, 10 Dec 2026 04:47:35 -0500
-Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
+ id 1xbal7-0007f4-W0
+ for qemu-arm@nongnu.org; Thu, 10 Dec 2026 04:48:18 -0500
+Received: from mail-dl1-x122c.google.com ([2607:f8b0:4864:20::122c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <q1969730106@gmail.com>)
- id 1xbakP-0000pf-LY
- for qemu-arm@nongnu.org; Thu, 10 Dec 2026 04:47:35 -0500
-Received: by mail-dy1-x132f.google.com with SMTP id
- 5a478bee46e88-38699cf08dfso578117eec.1
- for <qemu-arm@nongnu.org>; Thu, 10 Dec 2026 01:47:32 -0800 (PST)
+ id 1xbal5-0003h4-Rf
+ for qemu-arm@nongnu.org; Thu, 10 Dec 2026 04:48:17 -0500
+Received: by mail-dl1-x122c.google.com with SMTP id
+ a92af1059eb24-18818daa3e7so424839c88.0
+ for <qemu-arm@nongnu.org>; Thu, 10 Dec 2026 01:48:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796896051; x=1797500851; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796896094; x=1797500894; darn=nongnu.org;
  h=mime-version:content-transfer-encoding:content-type:message-id:date
  :subject:cc:to:from:sender:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=d9aPCt1ELwmGQERoxk2P/sc+tbSv0V8SsV7ZBrIvjQk=;
- b=t/8Nc4YuHoCpuUBdYcyj6BBwPMsSZsTBQUY5GU2y9iZNji8Gdh/cJENwd72ymJ36QS
- IwX9mWO9fQxh7GavNq+xZ0oGWNHBf3+NmHLhtNEvHFyfX0FJyi4o4hV9fcwAFa/K0eqc
- HBHjiNykoyYsji2EG0+Dtb4kb3t+zj2j4w3Fw8CEammSiIEI4JQRbkYEkE5LrpKo5cUp
- ya0LWiYQMx056KKL2bpkjAfm94FymsvLlCvPBf3Jnu/BNbzrt/R7ZpzjA6vDI36m/4fL
- EiCvfmFhh92GXyuR1E7W5EMG8sforsxOD1t6xxCcFVSz7Wq+/qr/xNFJMB6UhYy/bB+F
- rR4Q==
+ bh=k6wL6lXwP0SytUkhJ9JquS7FqtPyHSC6HimeYKXeZzc=;
+ b=giT/Gng91vRfvaQqQ74HBMK1kBkY9bp7suPSuwsuWvI3kfl4ZRsXGXcctc4C3+k/g5
+ +cJbnmVMtb+3tXaZmBovIuXBOF9Ji1VDKn/zw+87G7AXmeifL8taIZtNppvRP5FbfnHz
+ nuZ6CFe9jbHGVsc86w/r2XDa+4mcDsHrDNHpT8zdYREB79ODwd48XqaCmeeP8K00jlqR
+ rJFLYdK0VhewXP74fs6E1b1CvLER03+JmCXeyDXV0c5jtNQ/Ksg10mr7PAXuDlS20jGK
+ 3PiW9awBtK9f2reScydOZjaaBg+exNlMt1U7p7mO6G8PG/3L0nBLaRZRujNBIbhJxCVu
+ O4pA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796896051; x=1797500851;
+ d=1e100.net; s=20260707; t=1796896094; x=1797500894;
  h=mime-version:content-transfer-encoding:content-type:message-id:date
  :subject:cc:to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=d9aPCt1ELwmGQERoxk2P/sc+tbSv0V8SsV7ZBrIvjQk=;
- b=XOarHSCAd3CTBHHj8Tb3ugir+xlIcgsOlcmrEioDXlW9YgVHaOt1MbNNLaE89F5i+u
- 6mLkGJ5lgnWV0H3RNNi7/I0OHatX+0EEaEAvXVx/haju6QH+68RHkLOG53ui0MNb39iA
- rcrZ7e5Gw4TlAMC5ktcXP4QCVitF2GAtbhU/YSqEHxYmeRYkzsKz9HuYjfCtZg+EQ+Z5
- 8q65q6L0cCunJuGebTn4m0MpyojD7K3gJ3edkK7UX1nyNGy7/NP6sdp03RAXRQIMlGg1
- /9OYadaMa8ep7ZC3sj/vxxLQmFTgEj6mvQtnFcpW2fVqRx6nJPM49GFn7UOa9IGYHy9u
- oZJQ==
-X-Gm-Message-State: APuU4Z+3vB37qjnP0rVAJhPhLHXqZd0cbuKWxoyHrsl5ozElYhmIJx6r
- ZmFbTxUlZ2UpSM8RMiz7SC8lIV9HCd3P2EKQi997vn1yFp7tVYAk5KpKk0S43oq9
-X-Gm-Gg: AZFdTZejHMr7UaieD8DRtB8LddvHJPCKiYbunluBeI2s3m4ghmnYFiEgg6j31iV66Ey
- C6f5YxPihOBtJ4QnsWZlBrMsv/Kd2pqPPG2B+XCDHvElyfDlz1spRkKsobd/dWRhFsgGGMgxrZd
- g5YpcoLlh4LO4eAWSh2z7hZUFkzlQHLVlGI25TOfVJTcxoQGevaH+2Lt7oEUIaFhNF/PaEp0pUN
- GP7EX7cMVmB+/WLNRx8KX8lASuVAxNH07Qxj4dd6nlsbQo2NNpBrURK433e4fivvMpH5w8wIQF2
- 0BZhmUNmx0jRyb5ij/sBVDRR/32wNkInJaUqKWqD1IRECZ4chjBGifHt3cv4C0/rXLpokF5EGBP
- LzASJtT5aXN6F3Rn1DPgpSnfVsBaq1G4qpw9y+KKpIBytlzzlDoyagAq25khA/CcNQvbhpLsWAr
- gx04SqZnFCWRKdvKDlArvj+2yZrn4Ye+5C6PlnryOIoHqwPUQIjuRpp3S47qRReMm/UQVHOmqiC
- ybKtO+oAyD59YoJkR6DmcPciqSPiUeDVm2q3QOwep1l0qgt08ImSAOEwyUIexNOGPn2NrnaDVNN
- 2kHZYyolYYPM+dJ9u/3L6TEm/Nw1w/w=
-X-Received: by 2002:a05:7023:e61:10b0:1b5:c353:7efc with SMTP id
- a92af1059eb24-1b5fe80a9famr4429121c88.12.1796896051006; 
- Thu, 10 Dec 2026 01:47:31 -0800 (PST)
+ bh=k6wL6lXwP0SytUkhJ9JquS7FqtPyHSC6HimeYKXeZzc=;
+ b=boWrCo3g6PwVfIY0K5Zmrp/hZhL28yhVB1+/nscNd8wJZr7xvPSKNutsp5gAOs+iE4
+ DrCcUZADFKPJeobs8NzEYh8C8O+TRnVQVWctuhqWuNFZQPSp7CCfmpplKdTfpfHs7Mcl
+ V5kypzGyo5OzE1HSHVsBbfLXWZuad1+kI3FVmUf07vG8/085qu1o7KYD0KC3BgvhKOQY
+ TFf+4rZvA7Fxw8vpW4d6MmIJOEamjq30BIBDJDuiJ+ykHn2CPthRbGZN0Q0VTUgj7i0x
+ 4tmqS/WlIcDwzwLpCgh2Kn/BkQ6OxdS6yrN0rXI44gm43l2ws4vOvnJ1dxr1RpNFmdmj
+ srFA==
+X-Gm-Message-State: APuU4Z80jbv4oAEX3TpsnaqIy0qOPYDWZ6SKBTf+L9ptPjle7HbfkwdI
+ m4AohcfA0c+UY9XqT+BqD27/JCdRpuMzfAxG43bR8IC+HaoGQbhPaG6UnN2SfGgY
+X-Gm-Gg: AZFdTZdmugMTT85EiipSl+X8G7vqtR21oDHNVuFYucH/iYBoP6qtnQVqBCHe7QTB7n/
+ fcCVcG4j34tyZSwtG1ErXKBg3FTFtCTKADsozFv7UkjZoe2t8ezhs9nWzkKk+O/Y6dK62jiFopC
+ QvzkghtjE6WVao+q6w/TeD2l4rts6uMqWAHkOnzmQG73YJ5zqB4HlM3afagBJAN368gkrmvdcu6
+ 8eLHpg5OD7t+DGei1XJbQqcjbRfcD34t7+ZOkv+261s+qX/Ym95+Y6SAscsGnNW1Q5gqIowcAFX
+ VFsengy9eF1Aegu3nn1mqbmrjhuQT21pfP3TNhLYbun60CA2Cpxg0F0FwPWu0X8vaXRK/38tawT
+ Dtuv16dvFZwzlrD64/hSCZFektMP2M9atygV/DvCkOKhHdzKTSaveUAHxYva5DUWV/57PbcwVH4
+ Yjdg539dwGMBAfZr263PbIIWsRJJDwfnlbi914a2C4o4G3BGRQXUt6SpBuJ9k0G2msE8ZVbk7QC
+ uIuM9YOyTUyzHumiiE4qc48C6vZixSbHB+gtABs3W35uL9I/+UUHJJItaLdWK4XW1/ZdP0STWY1
+ yGXGozPM/jKKRIHvxfiZtR76eIUuMHs=
+X-Received: by 2002:a05:701b:4588:10b0:1b5:b7c8:2607 with SMTP id
+ a92af1059eb24-1b606e51f3cmr1811454c88.15.1796896093976; 
+ Thu, 10 Dec 2026 01:48:13 -0800 (PST)
 Received: from [127.0.1.1] ([144.225.124.35]) by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b5fe65774csm20941330c88.3.2026.12.10.01.47.30
+ a92af1059eb24-1b5fe65774csm20951906c88.3.2026.12.10.01.48.12
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Dec 2026 01:47:30 -0800 (PST)
+ Thu, 10 Dec 2026 01:48:13 -0800 (PST)
 From: Wei Zhang <q1969730106@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org
-Subject: [PATCH RESEND] target/arm: Cancel PMU timer and deassert
- pmu_interrupt on CPU reset
-Date: Thu, 10 Dec 2026 09:47:28 +0000
-Message-ID: <20261210094728.5123-1-q1969730106@gmail.com>
+Subject: [PATCH RESEND] target/arm: Aggregate PE power states in PSCI
+ AFFINITY_INFO above level 0
+Date: Thu, 10 Dec 2026 09:48:11 +0000
+Message-ID: <20261210094811.5124-1-q1969730106@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::132f;
- envelope-from=q1969730106@gmail.com; helo=mail-dy1-x132f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::122c;
+ envelope-from=q1969730106@gmail.com; helo=mail-dl1-x122c.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -106,86 +106,213 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-During a per-CPU warm reset (such as PSCI CPU_OFF followed by CPU_ON),
-arm_cpu_reset_hold() zeroes c9_pmcr, c9_pminten, and c9_pmovsr, but
-leaves cpu->pmu_timer armed and cpu->pmu_interrupt asserted if a PMU
-counter overflow was active prior to reset. Because the GIC
-Redistributor is not reset across a single-PE warm reset, the
-level-sensitive PMU PPI (INTID 23) stays pending after reset with
-PMCR_EL0.E == 0 and PMOVSSET_EL0 == 0.
+Both arm_handle_psci_call() (TCG) and hvf_handle_psci_call() (HVF)
+return target_cpu->power_state only when lowest_affinity_level == 0 and
+unconditionally return 0 (PSCI_ON) for all higher affinity levels, even
+when every PE in the queried affinity instance has powered down via
+PSCI CPU_OFF.
 
-Introduce arm_pmu_reset() to delete cpu->pmu_timer and update the PMU
-IRQ output under tcg_enabled(), and invoke it from arm_cpu_reset_hold().
+Add arm_get_affinity_info() in arm-powerctl.c to validate the target
+affinity mask and lowest_affinity_level (0..3, restricting level 3 to
+64-bit calls per Arm DEN 0022F.b section 5.7.1) and aggregate power
+states across all matching ARM CPUs (ON if any PE is ON, else
+ON_PENDING if any PE is ON_PENDING, else OFF, or INVALID_PARAMS if no
+PE matches).
 
-Fixes: ae2086426d37 ("target/arm: Split out performance monitor regs to cpregs-pmu.c")
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5123
+Fixes: 98128601ac8f ("target-arm: add emulation of PSCI calls for system emulation")
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5124
 Signed-off-by: Wei Zhang <q1969730106@gmail.com>
 ---
 Note: Resending from Gmail because earlier attempts from 126.com timed
 out against nongnu.org and never reached qemu-devel/qemu-arm.
 Omitting direct maintainer Cc to avoid duplicate noise.
 
- target/arm/cpregs-pmu.c |   13 +++++++++++++
- target/arm/cpu.c        |    3 +++
- target/arm/internals.h  |    4 ++++
- 3 files changed, 20 insertions(+)
+ target/arm/arm-powerctl.c |   63 +++++++++++++++++++++++++++++++++++++++++++++
+ target/arm/arm-powerctl.h |   14 ++++++++++
+ target/arm/hvf/hvf.c      |   22 ++--------------
+ target/arm/tcg/psci.c     |   25 +++---------------
+ 4 files changed, 84 insertions(+), 40 deletions(-)
 
-diff --git a/target/arm/cpregs-pmu.c b/target/arm/cpregs-pmu.c
-index 46df6597..69f41503 100644
---- a/target/arm/cpregs-pmu.c
-+++ b/target/arm/cpregs-pmu.c
-@@ -11,6 +11,7 @@
- #include "cpu-features.h"
- #include "cpregs.h"
- #include "internals.h"
-+#include "system/tcg.h"
- 
- 
- #define ARM_CPU_FREQ 1000000000 /* FIXME: 1 GHz, should be configurable */
-@@ -438,6 +439,18 @@ static void pmu_update_irq(CPUARMState *env)
- #endif
+diff --git a/target/arm/arm-powerctl.c b/target/arm/arm-powerctl.c
+index ef14a1f8a9..f4ceeff3c5 100644
+--- a/target/arm/arm-powerctl.c
++++ b/target/arm/arm-powerctl.c
+@@ -38,6 +38,69 @@ CPUState *arm_get_cpu_by_id(uint64_t id)
+     return NULL;
  }
  
-+#ifndef CONFIG_USER_ONLY
-+void arm_pmu_reset(ARMCPU *cpu)
++int32_t arm_get_affinity_info(bool is_64bit, uint64_t mpidr,
++                              uint32_t lowest_affinity_level)
 +{
-+    if (cpu->pmu_timer) {
-+        timer_del(cpu->pmu_timer);
++    uint64_t mask;
++    CPUState *cs;
++    bool found = false;
++    bool any_on_pending = false;
++
++    assert(bql_locked());
++
++    if (!is_64bit) {
++        mpidr &= UINT32_MAX;
 +    }
-+    if (tcg_enabled()) {
-+        pmu_update_irq(&cpu->env);
++
++    switch (lowest_affinity_level) {
++    case 0:
++        mask = ARM64_AFFINITY_MASK;
++        break;
++    case 1:
++        mask = ARM_AFF1_MASK | ARM_AFF2_MASK | ARM_AFF3_MASK;
++        break;
++    case 2:
++        mask = ARM_AFF2_MASK | ARM_AFF3_MASK;
++        break;
++    case 3:
++        if (!is_64bit) {
++            return QEMU_PSCI_RET_INVALID_PARAMS;
++        }
++        mask = ARM_AFF3_MASK;
++        break;
++    default:
++        return QEMU_PSCI_RET_INVALID_PARAMS;
 +    }
++
++    if (mpidr & ~ARM64_AFFINITY_MASK) {
++        return QEMU_PSCI_RET_INVALID_PARAMS;
++    }
++
++    CPU_FOREACH(cs) {
++        ARMCPU *target_cpu = ARM_CPU(object_dynamic_cast(OBJECT(cs),
++                                                         TYPE_ARM_CPU));
++        if (!target_cpu) {
++            continue;
++        }
++        if ((arm_cpu_mp_affinity(target_cpu) & mask) == (mpidr & mask)) {
++            ARMPSCIState state = qatomic_read(&target_cpu->power_state);
++
++            found = true;
++            if (state == PSCI_ON) {
++                return PSCI_ON;
++            }
++            if (state == PSCI_ON_PENDING) {
++                any_on_pending = true;
++            }
++        }
++    }
++
++    if (!found) {
++        return QEMU_PSCI_RET_INVALID_PARAMS;
++    }
++    return any_on_pending ? PSCI_ON_PENDING : PSCI_OFF;
 +}
-+#endif
 +
- static bool pmccntr_clockdiv_enabled(CPUARMState *env)
- {
-     /*
-diff --git a/target/arm/cpu.c b/target/arm/cpu.c
-index 81ec1ce2..bca86149 100644
---- a/target/arm/cpu.c
-+++ b/target/arm/cpu.c
-@@ -670,6 +670,9 @@ static void arm_cpu_reset_hold(Object *obj, ResetType type)
-     arm_set_ah_fp_behaviours(&env->vfp.fp_status[FPST_AH_F16]);
- 
- #ifndef CONFIG_USER_ONLY
-+    if (arm_feature(env, ARM_FEATURE_PMU)) {
-+        arm_pmu_reset(cpu);
-+    }
-     arm_set_cpu_power_state(cpu, cs->start_powered_off ? PSCI_OFF : PSCI_ON);
- 
-     if (kvm_enabled()) {
-diff --git a/target/arm/internals.h b/target/arm/internals.h
-index e849e357..4767a7a1 100644
---- a/target/arm/internals.h
-+++ b/target/arm/internals.h
-@@ -2089,4 +2089,8 @@ bool arm_cpu_match_cpreg_mig_tolerance(ARMCPU *cpu, uint64_t kvmidx,
+ struct CpuOnInfo {
+     uint64_t entry;
+     uint64_t context_id;
+diff --git a/target/arm/arm-powerctl.h b/target/arm/arm-powerctl.h
+index 37c8a04f0a..652264d59a 100644
+--- a/target/arm/arm-powerctl.h
++++ b/target/arm/arm-powerctl.h
+@@ -29,6 +29,20 @@
   */
- void arm_set_cpu_power_state(ARMCPU *cpu, ARMPSCIState state);
+ CPUState *arm_get_cpu_by_id(uint64_t cpuid);
  
-+#ifndef CONFIG_USER_ONLY
-+void arm_pmu_reset(ARMCPU *cpu);
-+#endif
++/*
++ * arm_get_affinity_info:
++ * @is_64bit: true for 64-bit AFFINITY_INFO, false for 32-bit AFFINITY_INFO
++ * @mpidr: target affinity MPIDR value
++ * @lowest_affinity_level: lowest affinity level to match (0..3)
++ *
++ * Aggregate power states of all ARM CPUs matching @mpidr at or above
++ * @lowest_affinity_level per Arm DEN0022 PSCI AFFINITY_INFO.
++ *
++ * Returns: PSCI_ON, PSCI_ON_PENDING, PSCI_OFF, or QEMU_PSCI_RET_INVALID_PARAMS.
++ */
++int32_t arm_get_affinity_info(bool is_64bit, uint64_t mpidr,
++                              uint32_t lowest_affinity_level);
 +
- #endif
+ /*
+  * arm_set_cpu_on:
+  * @cpuid: the id of the CPU we want to start/wake up.
+diff --git a/target/arm/hvf/hvf.c b/target/arm/hvf/hvf.c
+index b00a7e1a84..58789efc78 100644
+--- a/target/arm/hvf/hvf.c
++++ b/target/arm/hvf/hvf.c
+@@ -1569,8 +1569,6 @@ static bool hvf_handle_psci_call(CPUState *cpu, int *excp_ret)
+     };
+     uint64_t context_id, mpidr;
+     bool target_aarch64 = true;
+-    CPUState *target_cpu_state;
+-    ARMCPU *target_cpu;
+     uint64_t entry;
+     int32_t ret = 0;
+ 
+@@ -1586,23 +1584,9 @@ static bool hvf_handle_psci_call(CPUState *cpu, int *excp_ret)
+         break;
+     case QEMU_PSCI_0_2_FN_AFFINITY_INFO:
+     case QEMU_PSCI_0_2_FN64_AFFINITY_INFO:
+-        mpidr = param[1];
+-
+-        switch (param[2]) {
+-        case 0:
+-            target_cpu_state = arm_get_cpu_by_id(mpidr);
+-            if (!target_cpu_state) {
+-                ret = QEMU_PSCI_RET_INVALID_PARAMS;
+-                break;
+-            }
+-            target_cpu = ARM_CPU(target_cpu_state);
+-
+-            ret = target_cpu->power_state;
+-            break;
+-        default:
+-            /* Everything above affinity level 0 is always on. */
+-            ret = 0;
+-        }
++        ret = arm_get_affinity_info(
++            param[0] == QEMU_PSCI_0_2_FN64_AFFINITY_INFO,
++            param[1], (uint32_t)param[2]);
+         break;
+     case QEMU_PSCI_0_2_FN_SYSTEM_RESET:
+         qemu_system_reset_request(SHUTDOWN_CAUSE_GUEST_RESET);
+diff --git a/target/arm/tcg/psci.c b/target/arm/tcg/psci.c
+index 56754bde95..f95ed6d89e 100644
+--- a/target/arm/tcg/psci.c
++++ b/target/arm/tcg/psci.c
+@@ -89,9 +89,6 @@ void arm_handle_psci_call(ARMCPU *cpu)
+     }
+ 
+     switch (param[0]) {
+-        CPUState *target_cpu_state;
+-        ARMCPU *target_cpu;
+-
+     case QEMU_PSCI_0_2_FN_PSCI_VERSION:
+         ret = QEMU_PSCI_VERSION_1_1;
+         break;
+@@ -100,24 +97,10 @@ void arm_handle_psci_call(ARMCPU *cpu)
+         break;
+     case QEMU_PSCI_0_2_FN_AFFINITY_INFO:
+     case QEMU_PSCI_0_2_FN64_AFFINITY_INFO:
+-        mpidr = param[1];
+-
+-        switch (param[2]) {
+-        case 0:
+-            target_cpu_state = arm_get_cpu_by_id(mpidr);
+-            if (!target_cpu_state) {
+-                ret = QEMU_PSCI_RET_INVALID_PARAMS;
+-                break;
+-            }
+-            target_cpu = ARM_CPU(target_cpu_state);
+-
+-            g_assert(bql_locked());
+-            ret = target_cpu->power_state;
+-            break;
+-        default:
+-            /* Everything above affinity level 0 is always on. */
+-            ret = 0;
+-        }
++        g_assert(bql_locked());
++        ret = arm_get_affinity_info(
++            param[0] == QEMU_PSCI_0_2_FN64_AFFINITY_INFO,
++            param[1], (uint32_t)param[2]);
+         break;
+     case QEMU_PSCI_0_2_FN_SYSTEM_RESET:
+         qemu_system_reset_request(SHUTDOWN_CAUSE_GUEST_RESET);
 

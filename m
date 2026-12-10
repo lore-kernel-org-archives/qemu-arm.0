@@ -1,181 +1,92 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46A12606A68E
-	for <qemu-arm@archiver.kernel.org>; Thu, 10 Dec 2026 13:19:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A735606A32E
+	for <qemu-arm@archiver.kernel.org>; Thu, 10 Dec 2026 13:19:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmx.com header.i=wei_zhang@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=il9E5HsN
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FY8zpI/k
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xbe2P-0007PY-0Y; Thu, 10 Dec 2026 08:18:21 -0500
+	id 1xbe2N-0007P0-V7; Thu, 10 Dec 2026 08:18:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <wei_zhang@gmx.com>) id 1xbaIg-0002bj-IT
- for qemu-arm@nongnu.org; Thu, 10 Dec 2026 04:18:54 -0500
-Received: from mout.gmx.net ([212.227.15.15])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <wei_zhang@gmx.com>) id 1xbaIe-0003Es-5o
- for qemu-arm@nongnu.org; Thu, 10 Dec 2026 04:18:53 -0500
-DKIM2-Signature: i=1; m=1; t=1796894328; mf=PHdlaV96aGFuZ0BnbXguY29tPg==;
- rt=PHFlbXUtYXJtQG5vbmdudS5vcmc+; d=gmx.com;
- s=s31663417:rsa-sha256:cuDL7zonz9TxdBWJaTHq+DNCX3wX
- fGCGczdNaeFmQqCTehE0EhwzbdBih5/tdyW9peMxACC/pay4yN7MyIlCTKWMIknibYvO3vy6wnE
- 66QZ2ufghoIo0BzLiryFC3IcqlDOVK7PdJWt2mJk5yC4zBtUVnfmLYjIt5FrWqkFKjohWgzwZMP
- uHhoSG5LKp4C4foAnlKf0kMpc8tCP6A3iT6dgLarYHgf715Jw5kxPjuiEESgjMopKLD/Ivhsm6h
- hZViPIfz9ufgbgbN5MEjWz2fz3/8csITibcfqszC0iIxXzKXG0bCfkjnSp8NTdmUxrukydJ63To
- OxqPuB5xDehBfQ==;
-Message-Instance: m=1; h=sha256: Gi3azBa1wU394t1q/86Ng9MAuSzwI0pAg1o1UKAlFW8=:
- tEYYy9L64zbUeeX5T8tjqfITqs1LCjpJhvWUer7f7k4=, sha512:
- JKV8PAZM72X1UZq44tM3PY+dPb0VtP5uzCDwGP8v1UZS/FONp5kRtpe4McxzAIchIwSukMDgAh+945+ORnyO0A==:
- GAY7NnNeGwgVHqViPoJeo/JmrSrKsWE2YJdGC7yhEpM5izkCzKxQWI75o/Cj1YeLMCgCen/Ns1RIodOPWmXMng==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.com;
- s=s31663417; t=1796894328; x=1797499128; i=wei_zhang@gmx.com;
- bh=UNWFfjgENR/P6174s0VO83prVYwV1HD+PrBt14KcL6k=;
- h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:
- Content-Type:Content-Transfer-Encoding:MIME-Version:cc:
- content-transfer-encoding:content-type:date:from:message-id:
- mime-version:reply-to:subject:to;
- b=il9E5HsNyBnNi4uao3vM9RQmo8yMTfBTQJR+mVl0MpOq52ZKxdYuzxxalRLx6xsx
- R+t0d7q2KwyO8MfPdSLh8DZea6x9qQH+8H+1qNp2oEA0xQ8UmPIh5TwOWulRmS7So
- LEVS/KlvHQyA753ZmAhM/yGityifF4fiFe2I/m396VfGsJG3caK5KSSf8+IIRPbYd
- 7e6vKXuM2bzIMWopJMRSfwj3rkU72fQFNI/bXIId2C8w2J8bbQRGdRcsDl5994ifM
- vfpcx1LQLfdoRcYAcCaODeWqdnjeahps/bdFajBsSYg12eqrSH3oOs5Mpbl+1lgmp
- 2tr5wwIHjqiVj6Y97w==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
- [212.227.17.184]) with ESMTPSA (Nemesis) id 1MMXUD-1xtvxh2SrH-00TXAa; Thu, 10
- Dec 2026 10:18:48 +0100
-From: Wei Zhang <wei_zhang@gmx.com>
+ (Exim 4.90_1) (envelope-from <q1969730106@gmail.com>)
+ id 1xbalN-0007nY-Nm
+ for qemu-arm@nongnu.org; Thu, 10 Dec 2026 04:48:33 -0500
+Received: from mail-dy1-x1330.google.com ([2607:f8b0:4864:20::1330])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <q1969730106@gmail.com>)
+ id 1xbalK-0003i1-E5
+ for qemu-arm@nongnu.org; Thu, 10 Dec 2026 04:48:32 -0500
+Received: by mail-dy1-x1330.google.com with SMTP id
+ 5a478bee46e88-3282db206d3so1055515eec.0
+ for <qemu-arm@nongnu.org>; Thu, 10 Dec 2026 01:48:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796896109; x=1797500909; darn=nongnu.org;
+ h=mime-version:content-transfer-encoding:content-type:message-id:date
+ :subject:cc:to:from:sender:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=VxNzy6Z8XBTeDfjAQulbX3P+beygp5mOWU9shCrEPro=;
+ b=FY8zpI/kZNMlgn7x5gLWVIaPLP2wEL/z7hzGZsKpTR+rD4jWwxBSdQLZR2HA4AjkVs
+ ZrU4+B6gT0LTsNFMgRQiFpmlHV+8tvcfN5EjpbMzE3S6cl+LqHZT2wLg3wJNTujCWiaG
+ PiHT4GW1XPAoDpb+DzoPQzFUFWOugqvniJ4p2oxeiiHbu1gu81tD9CntIGkmkKGw8Yng
+ vSAJmMIjenbCkfZHObWg918IJ9JoRxEMEQO7uqrRhQ0cLGdy4WcMBAg/Ho9ltRoUlTP4
+ uXyR69tJcamoSllyDl/1oxHyGaL0/RYwj/oXPa9TSrFsGzpcdEUWhthLhw+WKvqSsqJ4
+ 2gJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796896109; x=1797500909;
+ h=mime-version:content-transfer-encoding:content-type:message-id:date
+ :subject:cc:to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=VxNzy6Z8XBTeDfjAQulbX3P+beygp5mOWU9shCrEPro=;
+ b=C0XlWWr49Q1Z+if4gnEvmqLAFrlb1BPijG26nCqlEEgaayH9DHmTdOZI52l5QGk6Lq
+ X8fXNNiw63S217KTCxXlewvD98GL+DnLZWcj/XuZsZTaSdiuXrdGG8oay/BXicjBqD2l
+ kIFBxVecxPRs2iYmtpyLZqauQbAGFGYWVeN0DaI3Vcce0RQcd019iQY0qW0JzSi9u91a
+ BcJmIhghZi8IOsaB+BK7+hRWLFcSrx3F6o8xhixciFKwou83UxUshPhMFE9IQSZheb8C
+ o0H6W+H18424iZNXVlgqLR3aVHPh4vUh1mhlDlpGR9fQl/kFLUK2kqEd7FiCvhb9YeXh
+ hILg==
+X-Gm-Message-State: AB4q+uEBorUNuJ9CVQzOANVTB4pJJTUCCKPzr/izlV8oTVJYo1G6dLuI
+ rXSfcqjRXegeYyBRcDtzjLGdyy+zzR0SiO26X8qZ7Yn7h96KyWl7hTHZbw5Yb9mm
+X-Gm-Gg: AZFdTZeybJ7GtNv911rrZ8FujTaYBsWMEoLgg6oUodnC2rqsMdDlerAnLVonP/BKuu3
+ 62G2iOl2aKCpSp4iBuz82c5zWgi31cX1Q8RM3tVrYIAqytwgwGeO04auU/GbssX269P2IFKw7EP
+ 9ajzI3FZN79SVvXxTKqTp7/kgminO8tzoi6yWZ46DN7NtBmfPzKR2FZ3S4WO3sYYpl5SdlDDCuq
+ d+yxzYy1bLQMchxDyJ+zEU4AIbI4bCOzd92sTlUJGbkekr66j9txjcbRQSIglWtSkSuZ4TB5JJT
+ 5RjLHmkEtg+KWRaNQjk8BWzr36PmN9GnEKbKWEepkhqfO++ShZxyMFMlvR7o//pMXEPMPVMKdYP
+ ttw+D7UHrFYpentL8EvyoJtwaRGccT4EU8qe49Dy9e4Yzo9V21kgu2EVzreoTrKkndsI25l4eXh
+ r83OqAfy4w/mdfBWTeCGYtkNzRtSX5p+Z2uTc0SSZDYeV4IFEgjfUliHBCeY5O9sL+WB4jJKXBN
+ SUiFeEnsKKSdHJHkF7c1MKArBPQ4bgFl4R9Ab/N7Q+fKprUJ7kUVVSJidwxcT4foImyc63EvC+j
+ TFcDgzaEzOmOxaC1DX93P2VYR5pwykE=
+X-Received: by 2002:a05:693c:20d0:20b0:387:6822:49c with SMTP id
+ 5a478bee46e88-389bc391053mr5379118eec.31.1796896108588; 
+ Thu, 10 Dec 2026 01:48:28 -0800 (PST)
+Received: from [127.0.1.1] ([144.225.124.35]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-389becad15fsm18273891eec.2.2026.12.10.01.48.27
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 10 Dec 2026 01:48:28 -0800 (PST)
+From: Wei Zhang <q1969730106@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org
-Subject: [PATCH RESEND] hw/intc/arm_gicv3_redist: Fix LPI bounds check in
- gicv3_redist_mov_lpi()
-Date: Thu, 10 Dec 2026 09:18:40 +0000
-Message-ID: <20261210091840.5121-1-wei_zhang@gmx.com>
+Subject: [PATCH RESEND] hw/intc/arm_gic: Bank GICD_ICFGR1 PPI trigger
+ configuration per CPU
+Date: Thu, 10 Dec 2026 09:48:25 +0000
+Message-ID: <20261210094825.5125-1-q1969730106@gmail.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Provags-ID: V03:K1:XVkLA/P7ex5apdZ2bIGSvSOUkbPkNkEu/GYwems9Y6+jEgg0rkL
- ugZN6zoB99TfGZIjWNjiQFhjZ8aqQr4WcFHFcCl/chlSB3hLQd83+DSAE/oM/aBKf7B/o6/
- WlF8sigrgI3Z7xVOzR9xFiB9MHz3Uirdz56Mnu1rPGnfI3OMnlLEpBMpmS5caYasylVh9+4
- c72LaLWE9udrEt7h6sTRg==
-UI-OutboundReport: notjunk:1;M01:P0:/pIeiKNyFvc=;hIuwAYoBJk8AOk0W3Pn9ecKdYBA
- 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
- FdDvNTDm0YHpM8DvwGHRYuwj8ZsjzPBeHmQVw==
-Received-SPF: pass client-ip=212.227.15.15; envelope-from=wei_zhang@gmx.com;
- helo=mout.gmx.net
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1330;
+ envelope-from=q1969730106@gmail.com; helo=mail-dy1-x1330.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Thu, 10 Dec 2026 08:18:15 -0500
+X-Mailman-Approved-At: Thu, 10 Dec 2026 08:18:16 -0500
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -186,47 +97,318 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pendt_size in gicv3_redist_mov_lpi() is computed as 1ULL << (idbits + 1),
-which is already the upper bound on supported LPI INTIDs rather than a
-byte count. Dividing irq by 8 before comparing against pendt_size
-accepts out-of-range LPI IDs up to 8 * pendt_size - 1, causing ITS MOVI
-to read and modify guest memory past the source and destination LPI
-pending tables and signal out-of-range LPIs.
+GICv2 requires GICD_ICFGR1 (PPIs 16..31) to be banked per connected
+processor whenever PPI trigger sensitivity is programmable (Arm IHI
+0048B.b section 4.3.13). QEMU currently stores edge_trigger as a single
+shared boolean per INTID in gic_irq_state, so one CPU writing
+GICD_ICFGR1 overwrites the PPI trigger mode and GICD_ICFGR1 readback of
+all other CPUs.
 
-Reject INTIDs below GICV3_LPI_INTID_START or >=3D pendt_size, matching
-gicv3_redist_lpi_pending().
+Track internal-interrupt trigger configuration per CPU in
+GICState::ppi_edge_trigger[], update KVM's translate_trigger() helper,
+and add an on-demand arm_gic/ppi_edge_trigger VMState subsection that
+is emitted only when per-CPU PPI trigger bits diverge across CPUs so
+uniform configurations remain wire-compatible with older QEMU releases.
 
-Fixes: 961b4912c133 ("hw/intc/arm_gicv3_its: Implement MOVI")
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5121
-Signed-off-by: Wei Zhang <wei_zhang@gmx.com>
-=2D--
-Note: Resending from GMX because earlier attempts from 126.com timed
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5125
+Signed-off-by: Wei Zhang <q1969730106@gmail.com>
+---
+Note: Resending from Gmail because earlier attempts from 126.com timed
 out against nongnu.org and never reached qemu-devel/qemu-arm.
 Omitting direct maintainer Cc to avoid duplicate noise.
 
- hw/intc/arm_gicv3_redist.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ hw/intc/arm_gic.c                |   18 ++++++----
+ hw/intc/arm_gic_common.c         |   71 +++++++++++++++++++++++++++++++++++++-
+ hw/intc/arm_gic_kvm.c            |    8 +++-
+ hw/intc/gic_internal.h           |   25 +++++++++++--
+ include/hw/intc/arm_gic_common.h |    3 ++
+ 5 files changed, 110 insertions(+), 15 deletions(-)
 
-diff --git a/hw/intc/arm_gicv3_redist.c b/hw/intc/arm_gicv3_redist.c
-index 90b238f..0ec5a1f 100644
-=2D-- a/hw/intc/arm_gicv3_redist.c
-+++ b/hw/intc/arm_gicv3_redist.c
-@@ -946,7 +946,7 @@ void gicv3_redist_mov_lpi(GICv3CPUState *src, GICv3CPU=
-State *dest, int irq)
-                  idbits);
-=20
-     pendt_size =3D 1ULL << (idbits + 1);
--    if ((irq / 8) >=3D pendt_size) {
-+    if (irq < GICV3_LPI_INTID_START || (uint32_t)irq >=3D pendt_size) {
-         return;
+diff --git a/hw/intc/arm_gic.c b/hw/intc/arm_gic.c
+index 4d4b79e6f3..9dfd73a3e5 100644
+--- a/hw/intc/arm_gic.c
++++ b/hw/intc/arm_gic.c
+@@ -355,7 +355,8 @@ static void gic_set_irq_11mpcore(GICState *s, int irq, int level,
+ {
+     if (level) {
+         GIC_DIST_SET_LEVEL(irq, cm);
+-        if (GIC_DIST_TEST_EDGE_TRIGGER(irq) || GIC_DIST_TEST_ENABLED(irq, cm)) {
++        if (GIC_DIST_TEST_EDGE_TRIGGER(irq, cm) ||
++            GIC_DIST_TEST_ENABLED(irq, cm)) {
+             DPRINTF("Set %d pending mask %x\n", irq, target);
+             GIC_DIST_SET_PENDING(irq, target);
+         }
+@@ -370,7 +371,7 @@ static void gic_set_irq_generic(GICState *s, int irq, int level,
+     if (level) {
+         GIC_DIST_SET_LEVEL(irq, cm);
+         DPRINTF("Set %d pending mask %x\n", irq, target);
+-        if (GIC_DIST_TEST_EDGE_TRIGGER(irq)) {
++        if (GIC_DIST_TEST_EDGE_TRIGGER(irq, cm)) {
+             GIC_DIST_SET_PENDING(irq, target);
+         }
+     } else {
+@@ -912,7 +913,8 @@ static void gic_complete_irq(GICState *s, int cpu, int irq, MemTxAttrs attrs)
+     if (s->revision == REV_11MPCORE) {
+         /* Mark level triggered interrupts as pending if they are still
+            raised.  */
+-        if (!GIC_DIST_TEST_EDGE_TRIGGER(irq) && GIC_DIST_TEST_ENABLED(irq, cm)
++        if (!GIC_DIST_TEST_EDGE_TRIGGER(irq, cm)
++            && GIC_DIST_TEST_ENABLED(irq, cm)
+             && GIC_DIST_TEST_LEVEL(irq, cm)
+             && (GIC_DIST_TARGET(irq) & cm) != 0) {
+             DPRINTF("Set %d pending mask %x\n", irq, cm);
+@@ -1108,7 +1110,7 @@ static uint8_t gic_dist_readb(void *opaque, hwaddr offset, MemTxAttrs attrs)
+             if (GIC_DIST_TEST_MODEL(irq + i)) {
+                 res |= (1 << (i * 2));
+             }
+-            if (GIC_DIST_TEST_EDGE_TRIGGER(irq + i)) {
++            if (GIC_DIST_TEST_EDGE_TRIGGER(irq + i, cm)) {
+                 res |= (2 << (i * 2));
+             }
+         }
+@@ -1271,7 +1273,7 @@ static void gic_dist_writeb(void *opaque, hwaddr offset,
+                  */
+                 if (s->revision == REV_11MPCORE
+                         && GIC_DIST_TEST_LEVEL(irq + i, mask)
+-                        && !GIC_DIST_TEST_EDGE_TRIGGER(irq + i)) {
++                        && !GIC_DIST_TEST_EDGE_TRIGGER(irq + i, cm)) {
+                     DPRINTF("Set %d pending mask %x\n", irq + i, mask);
+                     GIC_DIST_SET_PENDING(irq + i, mask);
+                 }
+@@ -1443,10 +1445,12 @@ static void gic_dist_writeb(void *opaque, hwaddr offset,
+                     GIC_DIST_CLEAR_MODEL(irq + i);
+                 }
+             }
++            int mask = (irq < GIC_INTERNAL) ? (1 << cpu) : ALL_CPU_MASK;
++
+             if (value & (2 << (i * 2))) {
+-                GIC_DIST_SET_EDGE_TRIGGER(irq + i);
++                GIC_DIST_SET_EDGE_TRIGGER(irq + i, mask);
+             } else {
+-                GIC_DIST_CLEAR_EDGE_TRIGGER(irq + i);
++                GIC_DIST_CLEAR_EDGE_TRIGGER(irq + i, mask);
+             }
+         }
+     } else if (offset < 0xf10) {
+diff --git a/hw/intc/arm_gic_common.c b/hw/intc/arm_gic_common.c
+index 304d89cf56..4ffbd5bcef 100644
+--- a/hw/intc/arm_gic_common.c
++++ b/hw/intc/arm_gic_common.c
+@@ -32,11 +32,29 @@ static int gic_pre_save(void *opaque)
+ {
+     GICState *s = (GICState *)opaque;
+     ARMGICCommonClass *c = ARM_GIC_COMMON_GET_CLASS(s);
++    int i;
+ 
+     if (c->pre_save) {
+         c->pre_save(s);
      }
-=20
+ 
++    /*
++     * Mirror CPU0's internal-interrupt trigger configuration into the legacy
++     * boolean wire field so migration streams without differing per-CPU PPI
++     * trigger modes stay 100% compatible with older QEMU versions.
++     */
++    for (i = 0; i < GIC_INTERNAL; i++) {
++        s->irq_state[i].edge_trigger = (s->ppi_edge_trigger[i] & 1) != 0;
++    }
++
++    return 0;
++}
++
++static int gic_pre_load(void *opaque)
++{
++    GICState *s = (GICState *)opaque;
++
++    s->ppi_edge_trigger_migrated = false;
+     return 0;
+ }
+ 
+@@ -44,6 +62,18 @@ static int gic_post_load(void *opaque, int version_id)
+ {
+     GICState *s = (GICState *)opaque;
+     ARMGICCommonClass *c = ARM_GIC_COMMON_GET_CLASS(s);
++    int i;
++
++    /*
++     * If migrating from an older QEMU that did not emit the per-CPU PPI
++     * edge_trigger subsection, expand the legacy boolean across all CPUs.
++     */
++    if (!s->ppi_edge_trigger_migrated) {
++        for (i = 0; i < GIC_INTERNAL; i++) {
++            s->ppi_edge_trigger[i] =
++                s->irq_state[i].edge_trigger ? ALL_CPU_MASK : 0;
++        }
++    }
+ 
+     if (c->post_load) {
+         c->post_load(s);
+@@ -51,6 +81,30 @@ static int gic_post_load(void *opaque, int version_id)
+     return 0;
+ }
+ 
++static bool gic_ppi_edge_trigger_needed(void *opaque)
++{
++    GICState *s = (GICState *)opaque;
++    uint8_t cpu_mask = (1U << s->num_cpu) - 1;
++    int i;
++
++    for (i = 0; i < GIC_INTERNAL; i++) {
++        uint8_t expected = s->irq_state[i].edge_trigger ? cpu_mask : 0;
++
++        if ((s->ppi_edge_trigger[i] & cpu_mask) != expected) {
++            return true;
++        }
++    }
++    return false;
++}
++
++static int gic_ppi_edge_trigger_post_load(void *opaque, int version_id)
++{
++    GICState *s = (GICState *)opaque;
++
++    s->ppi_edge_trigger_migrated = true;
++    return 0;
++}
++
+ static bool gic_virt_state_needed(void *opaque)
+ {
+     GICState *s = (GICState *)opaque;
+@@ -98,10 +152,23 @@ static const VMStateDescription vmstate_gic_virt_state = {
+     }
+ };
+ 
++static const VMStateDescription vmstate_gic_ppi_edge_trigger = {
++    .name = "arm_gic/ppi_edge_trigger",
++    .version_id = 1,
++    .minimum_version_id = 1,
++    .needed = gic_ppi_edge_trigger_needed,
++    .post_load = gic_ppi_edge_trigger_post_load,
++    .fields = (const VMStateField[]) {
++        VMSTATE_UINT8_ARRAY(ppi_edge_trigger, GICState, GIC_INTERNAL),
++        VMSTATE_END_OF_LIST()
++    }
++};
++
+ static const VMStateDescription vmstate_gic = {
+     .name = "arm_gic",
+     .version_id = 12,
+     .minimum_version_id = 12,
++    .pre_load = gic_pre_load,
+     .pre_save = gic_pre_save,
+     .post_load = gic_post_load,
+     .fields = (const VMStateField[]) {
+@@ -124,6 +191,7 @@ static const VMStateDescription vmstate_gic = {
+     },
+     .subsections = (const VMStateDescription * const []) {
+         &vmstate_gic_virt_state,
++        &vmstate_gic_ppi_edge_trigger,
+         NULL
+     }
+ };
+@@ -283,6 +351,7 @@ static void arm_gic_common_reset_hold(Object *obj, ResetType type)
+     }
+ 
+     memset(s->irq_state, 0, GIC_MAXIRQ * sizeof(gic_irq_state));
++    memset(s->ppi_edge_trigger, 0, sizeof(s->ppi_edge_trigger));
+     arm_gic_common_reset_irq_state(s, 0, resetprio);
+ 
+     if (s->virt_extn) {
+@@ -294,7 +363,7 @@ static void arm_gic_common_reset_hold(Object *obj, ResetType type)
+ 
+     for (i = 0; i < GIC_NR_SGIS; i++) {
+         GIC_DIST_SET_ENABLED(i, ALL_CPU_MASK);
+-        GIC_DIST_SET_EDGE_TRIGGER(i);
++        GIC_DIST_SET_EDGE_TRIGGER(i, ALL_CPU_MASK);
+     }
+ 
+     for (i = 0; i < ARRAY_SIZE(s->priority2); i++) {
+diff --git a/hw/intc/arm_gic_kvm.c b/hw/intc/arm_gic_kvm.c
+index 1e9232f47c..321de9a999 100644
+--- a/hw/intc/arm_gic_kvm.c
++++ b/hw/intc/arm_gic_kvm.c
+@@ -188,11 +188,15 @@ static void translate_active(GICState *s, int irq, int cpu,
+ static void translate_trigger(GICState *s, int irq, int cpu,
+                               uint32_t *field, bool to_kernel)
+ {
++    int cm = (irq < GIC_INTERNAL) ? (1 << cpu) : ALL_CPU_MASK;
++
+     if (to_kernel) {
+-        *field = (GIC_DIST_TEST_EDGE_TRIGGER(irq)) ? 0x2 : 0x0;
++        *field = GIC_DIST_TEST_EDGE_TRIGGER(irq, cm) ? 0x2 : 0x0;
+     } else {
+         if (*field & 0x2) {
+-            GIC_DIST_SET_EDGE_TRIGGER(irq);
++            GIC_DIST_SET_EDGE_TRIGGER(irq, cm);
++        } else {
++            GIC_DIST_CLEAR_EDGE_TRIGGER(irq, cm);
+         }
+     }
+ }
+diff --git a/hw/intc/gic_internal.h b/hw/intc/gic_internal.h
+index b821f1feb3..beb751a793 100644
+--- a/hw/intc/gic_internal.h
++++ b/hw/intc/gic_internal.h
+@@ -40,10 +40,24 @@
+ #define GIC_DIST_SET_LEVEL(irq, cm) (s->irq_state[irq].level |= (cm))
+ #define GIC_DIST_CLEAR_LEVEL(irq, cm) (s->irq_state[irq].level &= ~(cm))
+ #define GIC_DIST_TEST_LEVEL(irq, cm) ((s->irq_state[irq].level & (cm)) != 0)
+-#define GIC_DIST_SET_EDGE_TRIGGER(irq) (s->irq_state[irq].edge_trigger = true)
+-#define GIC_DIST_CLEAR_EDGE_TRIGGER(irq) \
+-    (s->irq_state[irq].edge_trigger = false)
+-#define GIC_DIST_TEST_EDGE_TRIGGER(irq) (s->irq_state[irq].edge_trigger)
++#define GIC_DIST_SET_EDGE_TRIGGER(irq, cm) do { \
++    if ((irq) < GIC_INTERNAL) { \
++        s->ppi_edge_trigger[irq] |= (cm); \
++    } else { \
++        s->irq_state[irq].edge_trigger = true; \
++    } \
++} while (0)
++#define GIC_DIST_CLEAR_EDGE_TRIGGER(irq, cm) do { \
++    if ((irq) < GIC_INTERNAL) { \
++        s->ppi_edge_trigger[irq] &= ~(cm); \
++    } else { \
++        s->irq_state[irq].edge_trigger = false; \
++    } \
++} while (0)
++#define GIC_DIST_TEST_EDGE_TRIGGER(irq, cm) \
++    (((irq) < GIC_INTERNAL) ? \
++     ((s->ppi_edge_trigger[irq] & (cm)) != 0) : \
++     s->irq_state[irq].edge_trigger)
+ #define GIC_DIST_GET_PRIORITY(irq, cpu) (((irq) < GIC_INTERNAL) ?            \
+                                     s->priority1[irq][cpu] :            \
+                                     s->priority2[(irq) - GIC_INTERNAL])
+@@ -174,7 +188,8 @@ static inline bool gic_test_pending(GICState *s, int irq, int cm)
+          * GICD_ISPENDR to set the state pending.
+          */
+         return (s->irq_state[irq].pending & cm) ||
+-            (!GIC_DIST_TEST_EDGE_TRIGGER(irq) && GIC_DIST_TEST_LEVEL(irq, cm));
++            (!GIC_DIST_TEST_EDGE_TRIGGER(irq, cm) &&
++             GIC_DIST_TEST_LEVEL(irq, cm));
+     }
+ }
+ 
+diff --git a/include/hw/intc/arm_gic_common.h b/include/hw/intc/arm_gic_common.h
+index b169394e6c..1abdba91c2 100644
+--- a/include/hw/intc/arm_gic_common.h
++++ b/include/hw/intc/arm_gic_common.h
+@@ -85,6 +85,9 @@ struct GICState {
+     uint32_t cpu_ctlr[GIC_NCPU_VCPU];
+ 
+     gic_irq_state irq_state[GIC_MAXIRQ];
++    /* Per-CPU edge-trigger bitmask for internal interrupts (SGIs/PPIs). */
++    uint8_t ppi_edge_trigger[GIC_INTERNAL];
++    bool ppi_edge_trigger_migrated;
+     uint8_t irq_target[GIC_MAXIRQ];
+     uint8_t priority1[GIC_INTERNAL][GIC_NCPU];
+     uint8_t priority2[GIC_MAXIRQ - GIC_INTERNAL];
 

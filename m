@@ -1,87 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ABF1606A31A
-	for <qemu-arm@archiver.kernel.org>; Thu, 10 Dec 2026 12:48:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3BAB606A32E
+	for <qemu-arm@archiver.kernel.org>; Thu, 10 Dec 2026 12:48:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xicbIUw+
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ez+/c24o
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xbdYq-0001I9-Kx; Thu, 10 Dec 2026 07:47:50 -0500
+	id 1xbdYh-00013P-4z; Thu, 10 Dec 2026 07:47:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xbdXF-0000Ww-IN
- for qemu-arm@nongnu.org; Thu, 10 Dec 2026 07:46:18 -0500
-Received: from mail-ed1-x535.google.com ([2a00:1450:4864:20::535])
+ id 1xbdXD-0000Wm-6V
+ for qemu-arm@nongnu.org; Thu, 10 Dec 2026 07:46:19 -0500
+Received: from mail-ed1-x529.google.com ([2a00:1450:4864:20::529])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xbdX9-0001rL-G4
- for qemu-arm@nongnu.org; Thu, 10 Dec 2026 07:46:08 -0500
-Received: by mail-ed1-x535.google.com with SMTP id
- 4fb4d7f45d1cf-6a642495d81so3338669a12.2
- for <qemu-arm@nongnu.org>; Thu, 10 Dec 2026 04:46:01 -0800 (PST)
+ id 1xbdX7-0001e8-FP
+ for qemu-arm@nongnu.org; Thu, 10 Dec 2026 07:46:06 -0500
+Received: by mail-ed1-x529.google.com with SMTP id
+ 4fb4d7f45d1cf-6b8627e0eb2so2799358a12.2
+ for <qemu-arm@nongnu.org>; Thu, 10 Dec 2026 04:46:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796906761; x=1797511561; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796906759; x=1797511559; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=KxnK3hyFa0SOYahf2sp4xxCmHQwi5C1VjtE9oNQ7s0A=;
- b=xicbIUw+veI78PaUyys5XcyeBvAJoCZ3FqLqYPRTpJDuC9koxNyVpkCcV1okwL52NC
- FSFj4hTBnb806iz8RcFExpPkEfRcEEBUS3aAMd6U6y3yNwG9cmeQn/qYZbBI+wTpOkbx
- eLI3Tt6FMv2GBQQkKlEoyZg54y+qTHL9ILxyJGZvlvHLGy2DzLBPTyOMZrciuXIdy9AP
- JekZRZakP3xkG7ARVakqOHbMqo8ikoS5ibzb2zl65irqcesgonJHq0Tf5ou2mDI1dPqw
- 7j5NJAN1KbI4ftjcPlbxeOcKzWlBub3/h6Ygz4TfVoTX/v4qgWoYbCHQ31GR+L0Yil2s
- Oe3Q==
+ bh=ERxGPE0tAsUkS/l0SAJi/nKxfcSm1/J8Uxag6D71ER0=;
+ b=Ez+/c24o7ZzKBJDjgmd5TYFKJflAlIrBQcpz1u6U2K4B72Chvf6HZEwj73S8BdC1Kx
+ HVCen2n2tWpZ8p6Mw+mRYDGTXOqz5gAAueDU5WDdqV1Hyr+xXgGLZDwALqHQDQSjvZcA
+ fhqL1/1fDByfTHQq1TDS3SHnGrKzuE389uiT2smu2MxmJkZNuXbgF8gD3M+4y5EjoDr9
+ rwR/6Khp9Mk1YweisOHrlNUU4kuUng4wIV4qPqr4oBZMnJgS6NlAi0st1hZCZwrKetTM
+ cfJekvgiaOcJC83VheUWEjrhdaV3Kpydw9arX+igY9bme+cFZcHwGI0XkDoxmhXZUpgg
+ mJ6w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796906761; x=1797511561;
+ d=1e100.net; s=20260707; t=1796906759; x=1797511559;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=KxnK3hyFa0SOYahf2sp4xxCmHQwi5C1VjtE9oNQ7s0A=;
- b=ywCTzKUSck2LoPlyASaYHYTFM/BN6kIA+XQBdu8ZDbozr/Vlfp0WEtUtnpwTOYxMhH
- NWlWUA/hLvboHLf6K3PhM1lGR0fhbYZAwo7Qb8Gs98TNrTEvzaPo/PrU0N6MKlhR0DwV
- XWr3t5nr1msSX+Vsq0mnSYo+o0dCb37ebHjGiVf/b5uxmJV/dSEql9C1xHnrGlwDDCRL
- Xso+7F81pLDVwAA2a1KTbiK5hNji5/AVLUHX0k5yXOUUc3anAiMUtPfAscuD9idclSoZ
- eKW8ivow5sXB2f0WukHatfmO8INjDiIXzWJkOKWegGKGNcCs69sxz5lTMbPdeuWLTCMl
- qEoA==
-X-Gm-Message-State: AB4q+uGZitzbG5BdWjZR56LgGHFx38HlduUjJaij3ZYYjFRxYWxYFwcd
- vzRpvbqIskJ5DgbkTTSPqefiL4sPglUp7lPXatul7iFxKV2E5DjsYufIdpqxyJ5S/T/Y65X/QTM
- ZgdheFfM=
-X-Gm-Gg: AZFdTZfpJwsCL9T/99oHKR8J0MVFS1+eefxATvxFQqY3zDAQDyyVgGTpV5UMHPPhetQ
- WJbvJJUMQzh2JbPuVvZnZ8CyBKauGFgBfVR0EmZ9cCQUOrWiIGlbKg5Jg5w8gSZ6UO782ONdUo+
- SWixP5MyBEoH4sk/NJq7Hv4B8O5AXhzZuMMvhtfrItjrCbRHmFsxNtaAPmuIO8se97q8UPlauG0
- e9LI1ybeCv0j2XmAXnkdvHNQmgixQzCb3Jv/oB7Rsxh2pnuKMVqo1ddBFUwu8shymvpcXXPcHmO
- 781N1JGNQMGxtxZobMVbHww7xk7wbXR1Xo4/NlB1aEgL6DdzsswqO0fMZrDXtGdln0fqJiONKrp
- RW3RYDasna6wUaXrfxRGESEKwe8RyOq5Tq+O6dez/scIxXJ1brUf7KLltKXR60uHRZvEQXhNbsC
- 45YNdRbSz2jcFrQXrRY3yDUPNkN7m00iWOE30gWz+JQYPTUWKCuz47tJAw4cR6fPkg/u6C8PseS
- ixpnmTXADsUptXrau+ee/KTuRuv5ehd+cI6jhdFEon/WmtUHFbCBWIOnBvs2NxzVTR6cTPCL+84
- K+8ex46mtE3oNI/gtTCuPR2CgV2mnEWvx5iSTZL/SCYh7UkLTZC+L/7eKWu1uT5PUtv9+/BTHIv
- akSQwyvcHnZ++YCUNiIYXM3zppcW6QIUXPNurvNBwmlBQOGQZGyjfY9yhLoJD1gr9/w==
-X-Received: by 2002:a05:6402:1f0d:b0:6bc:d93f:b587 with SMTP id
- 4fb4d7f45d1cf-6be65e1a464mr3557994a12.26.1796906760533; 
- Thu, 10 Dec 2026 04:46:00 -0800 (PST)
+ bh=ERxGPE0tAsUkS/l0SAJi/nKxfcSm1/J8Uxag6D71ER0=;
+ b=LD0U5LcAjAgKnmfUalIR0hfbCVGb5Zg5gQX5xheQXVnPit35ecmc1VCRk3LZe00LHk
+ suk0UWmPNFhKCQzlsQMsqEiXlMg+giWces0Ha1WJt5aI258nvKD/6hIY2u5+DPbP3sHo
+ +gORnRwQwzCEl9pDWgNMNa4+Qn6ec6CqXz9GIcQ87bFEBd+l2cfla93QIdeiFjwwYAt/
+ DCuZrEJC2nctDrXHD6hTEGvSkRKClXVjRNFzxt3qaQR7gsh+2Qx5h1XSYxF9Ss35Cpkl
+ NtqR1o7kf5qKAYfPTs+ojAPUPC9sZFdfpDdOtObCKobvQVhmj4qwivBXsMnMP1NzsAW1
+ yahg==
+X-Gm-Message-State: AB4q+uF2+Pwm8PDiQi/Q3SSoPwqP5rWzGo4FDNlAFVHlUjygSfPdpz26
+ IkVJgtUTfLIDImLxxtJw77+nwNDkl4qAeird7cmW5PleCvCI8T0Ho+XNL5fYaVjgf3Yl6MxHGVc
+ 6Lw3/Qhc=
+X-Gm-Gg: AZFdTZd5u6jilNkPY67rfPQJMV3KBsNETC+i4fCMqcOXwXfO2WvLqHDv0r0iKT3f2nx
+ Ax2IR7NTg7gcbcCmnhKD8VTg7uGlv8iAs8H9a1TfiqjNNqgRQ+qOkPIrUzhfCNcrsllLE7efiC4
+ 3PQ5BT0jZBwsVInSySEtxAHTEK+CLEGE2vTOJNLECQzWZsYoQJohLb3s6uPOaaDCtTFv6659FGA
+ lpjxcAt9IJqcw93A77MxGBAINvx1BPeV2pN9g+43p1iCX9ovj2Wp6YSS8MNJbQHcMKzv2g9KqFZ
+ mDf0NLCcpe9wxpLYr0tUxTutx/Qu1DWzUe/Mg+QmgHJ1SQjcTIfCdyJ1PDTZF7u471et8aoQsTp
+ 7ihtJCz2fTSh/7Q5TTc/11WmumXLcDwJBiAzCGZPiJwb2BI7jqjL9IA5q6ufCt4NY2yOKULscZx
+ IH62n7V1eV3hU0kDZz1i6xYM8rdmPyks5NmrdVFmnUTG8P9Hu99WSuKB0OwPdR+muEGCu+iHnCT
+ W8/bnE2LKMpv5K3kZ8goHKa7oQBrrTuEHgwy77694iPy7wt4JsNnTzLdoOK5sT8QV6FlHy/orXh
+ A2iqfxsGZlZClw07t4qGWoe3uKDGYJzJYURAfj6nDZI4gWaWSCU59mTHldm4D0OdUcFCnqXgO/5
+ DTnxjlSQXIjl3xt9qGrHsFHxuMpjJecEPFdFusozNj6jl
+X-Received: by 2002:a05:6402:1d4b:b0:6bc:df72:a4c3 with SMTP id
+ 4fb4d7f45d1cf-6be65fcee44mr3436708a12.43.1796906758946; 
+ Thu, 10 Dec 2026 04:45:58 -0800 (PST)
 Received: from localhost.localdomain ([46.189.47.18])
  by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6be666408e2sm1702551a12.15.2026.12.10.04.45.59
+ 4fb4d7f45d1cf-6be666408e2sm1702551a12.15.2026.12.10.04.45.58
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Thu, 10 Dec 2026 04:46:00 -0800 (PST)
+ Thu, 10 Dec 2026 04:45:58 -0800 (PST)
 From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
  Mohamed Mediouni <mohamed.mediouni@linaro.org>
-Subject: [PATCH 10/10] [do not merge]: hack for testing
-Date: Thu, 10 Dec 2026 13:45:45 +0100
-Message-ID: <20261210124545.79727-11-mohamed.mediouni@linaro.org>
+Subject: [PATCH 08/10] target/arm: translate: BTI implementation
+Date: Thu, 10 Dec 2026 13:45:43 +0100
+Message-ID: <20261210124545.79727-9-mohamed.mediouni@linaro.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261210124545.79727-1-mohamed.mediouni@linaro.org>
 References: <20261210124545.79727-1-mohamed.mediouni@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::535;
- envelope-from=mohamed.mediouni@linaro.org; helo=mail-ed1-x535.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::529;
+ envelope-from=mohamed.mediouni@linaro.org; helo=mail-ed1-x529.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -103,54 +103,254 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-My test environment for BTI so far has been NuttX with the MPS3 AN555 target.
+Following the btype design for Armv8-A here, with the nuance that
+we don't have to track per page.
 
 Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 ---
- hw/arm/armsse.c  | 2 +-
- hw/arm/mps2-tz.c | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ target/arm/tcg/translate.c | 120 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 120 insertions(+)
 
-diff --git a/hw/arm/armsse.c b/hw/arm/armsse.c
-index 8ea4caaef2..8717892bc1 100644
---- a/hw/arm/armsse.c
-+++ b/hw/arm/armsse.c
-@@ -721,7 +721,7 @@ static const ARMSSEInfo armsse_variants[] = {
-     {
-         .name = TYPE_SSE300,
-         .sse_version = ARMSSE_SSE300,
--        .cpu_type = ARM_CPU_TYPE_NAME("cortex-m55"),
-+        .cpu_type = ARM_CPU_TYPE_NAME("cortex-m85"),
-         .sram_banks = 2,
-         .sram_bank_base = 0x21000000,
-         .num_cpus = 1,
-diff --git a/hw/arm/mps2-tz.c b/hw/arm/mps2-tz.c
-index 7f41a74df1..35be9bb9a2 100644
---- a/hw/arm/mps2-tz.c
-+++ b/hw/arm/mps2-tz.c
-@@ -1537,7 +1537,7 @@ static void mps3tz_an547_class_init(ObjectClass *oc, const void *data)
-     MachineClass *mc = MACHINE_CLASS(oc);
-     MPS2TZMachineClass *mmc = MPS2TZ_MACHINE_CLASS(oc);
-     static const char * const valid_cpu_types[] = {
--        ARM_CPU_TYPE_NAME("cortex-m55"),
-+        ARM_CPU_TYPE_NAME("cortex-m85"),
-         NULL
-     };
+diff --git a/target/arm/tcg/translate.c b/target/arm/tcg/translate.c
+index aa1723d350..a945a46a84 100644
+--- a/target/arm/tcg/translate.c
++++ b/target/arm/tcg/translate.c
+@@ -261,6 +261,45 @@ static int64_t jmp_diff(DisasContext *s, int64_t diff)
+     return diff + (s->thumb ? 4 : 8);
+ }
  
-@@ -1546,7 +1546,7 @@ static void mps3tz_an547_class_init(ObjectClass *oc, const void *data)
-     mc->min_cpus = mc->default_cpus;
-     mc->max_cpus = mc->default_cpus;
-     mmc->fpga_type = FPGA_AN547;
--    mc->default_cpu_type = ARM_CPU_TYPE_NAME("cortex-m55");
-+    mc->default_cpu_type = ARM_CPU_TYPE_NAME("cortex-m85");
-     mc->valid_cpu_types = valid_cpu_types;
-     mmc->scc_id = 0x41055470;
-     mmc->sysclk_frq = 32 * 1000 * 1000; /* 32MHz */
++static void set_btype_raw(int val)
++{
++    tcg_gen_st_i32(tcg_constant_i32(val), tcg_env,
++                   offsetof(CPUARMState, btype));
++}
++
++static void set_btype(DisasContext *s)
++{
++    if (!arm_dc_feature(s, ARM_FEATURE_M)) {
++        return;
++    }
++
++    if (dc_isar_feature(aa32_m_pacbti, s)) {
++        set_btype_raw(1);
++        DP_TBFLAG_M32(s->tbflags, B, 1);
++        s->btype_set = true;
++        if (s->condexec_mask) {
++            s->tbflags_invalid = 1;
++        }
++    }
++}
++
++static void reset_btype(DisasContext *s)
++{
++    if (!arm_dc_feature(s, ARM_FEATURE_M)) {
++        return;
++    }
++
++    if (dc_isar_feature(aa32_m_pacbti, s)) {
++        if (EX_TBFLAG_M32(s->tbflags, B) != 0) {
++            set_btype_raw(0);
++            DP_TBFLAG_M32(s->tbflags, B, 0);
++            if (s->condexec_mask) {
++                s->tbflags_invalid = 1;
++            }
++        }
++    }
++}
++
+ static void gen_pc_plus_diff(DisasContext *s, TCGv_i32 var, int64_t diff)
+ {
+     assert(s->pc_save != -1);
+@@ -3564,6 +3603,8 @@ static bool trans_BLX_r(DisasContext *s, arg_BLX_r *a)
+     if (!ENABLE_ARCH_5) {
+         return false;
+     }
++
++    set_btype(s);
+     tmp = load_reg(s, a->rm);
+     gen_pc_plus_diff(s, cpu_R[14], curr_insn_len(s) | s->thumb);
+     gen_bx(s, tmp);
+@@ -3581,6 +3622,7 @@ static bool trans_BXNS(DisasContext *s, arg_BXNS *a)
+     if (!s->v8m_secure || IS_USER_ONLY) {
+         unallocated_encoding(s);
+     } else {
++        set_btype(s);
+         gen_bxns(s, a->rm);
+     }
+     return true;
+@@ -3591,6 +3633,7 @@ static bool trans_BLXNS(DisasContext *s, arg_BLXNS *a)
+     if (!s->v8m_secure || IS_USER_ONLY) {
+         unallocated_encoding(s);
+     } else {
++        set_btype(s);
+         gen_blxns(s, a->rm);
+     }
+     return true;
+@@ -3650,6 +3693,8 @@ static bool trans_BKPT(DisasContext *s, arg_BKPT *a)
+     } else {
+         gen_exception_bkpt_insn(s, syn_aa32_bkpt(a->imm, curr_insn_len(s) == 2));
+     }
++    /* BKPT doesn't clear BTI */
++    s->btype_set = 1;
+     return true;
+ }
+ 
+@@ -3699,6 +3744,7 @@ static bool trans_SG(DisasContext *s, arg_SG *a)
+      * in must match the current CPU state, because otherwise
+      * get_phys_addr_pmsav8 would have generated an exception.
+      */
++    reset_btype(s);
+     if (s->v8m_secure) {
+         /* Like the IT insn, we don't need to generate any code */
+         s->condexec_cond = 0;
+@@ -3808,6 +3854,10 @@ static bool op_load_rr(DisasContext *s, arg_ldst_rr *a,
+      */
+     op_addr_rr_post(s, a, addr);
+     store_reg_from_load(s, a->rt, tmp);
++    if (dc_isar_feature(aa32_m_pacbti, s) && a->rt == 15) {
++        /* setting PC when the base != SP entails setting xPSR.B */
++        set_btype(s);
++    }
+     return true;
+ }
+ 
+@@ -4013,6 +4063,10 @@ static bool op_load_ri(DisasContext *s, arg_ldst_ri *a,
+      */
+     op_addr_ri_post(s, a, addr);
+     store_reg_from_load(s, a->rt, tmp);
++    if (dc_isar_feature(aa32_m_pacbti, s) && a->rn != 13 && a->rt == 15) {
++        /* setting PC when the base != SP entails setting xPSR.B */
++        set_btype(s);
++    }
+     return true;
+ }
+ 
+@@ -5376,6 +5430,8 @@ static bool do_ldm(DisasContext *s, arg_ldst_block *a)
+     bool loaded_base;
+     bool user = a->u;
+     bool exc_return = false;
++    bool pc_written = false;
++
+     TCGv_i32 addr, tmp, loaded_var;
+ 
+     if (user) {
+@@ -5436,6 +5492,10 @@ static bool do_ldm(DisasContext *s, arg_ldst_block *a)
+             store_reg_from_load(s, i, tmp);
+         }
+ 
++        if (i == 15) {
++            pc_written = true;
++        }
++
+         /* No need to add after the last transfer.  */
+         if (++j != n) {
+             tcg_gen_addi_i32(addr, addr, 4);
+@@ -5449,6 +5509,15 @@ static bool do_ldm(DisasContext *s, arg_ldst_block *a)
+         store_reg(s, a->rn, loaded_var);
+     }
+ 
++    if (pc_written) {
++        if (a->rn != 13) {
++            set_btype(s);
++        } else if (a->rn == 13 && !a->w) {
++            /* no write-back, also set B */
++            set_btype(s);
++        }
++    }
++
+     if (exc_return) {
+         /* Restore CPSR from SPSR.  */
+         tmp = load_cpu_field(spsr);
+@@ -5576,6 +5645,8 @@ static bool trans_BLX_i(DisasContext *s, arg_BLX_i *a)
+     if (s->thumb && (a->imm & 2)) {
+         return false;
+     }
++
++    set_btype(s);
+     gen_pc_plus_diff(s, cpu_R[14], curr_insn_len(s) | s->thumb);
+     store_cpu_field_constant(!s->thumb, thumb);
+     /* This jump is computed from an aligned PC: subtract off the low bits. */
+@@ -5609,6 +5680,7 @@ static bool trans_BLX_suffix(DisasContext *s, arg_BLX_suffix *a)
+     if (!ENABLE_ARCH_5) {
+         return false;
+     }
++    set_btype(s);
+     tmp = tcg_temp_new_i32();
+     tcg_gen_addi_i32(tmp, cpu_R[14], a->imm << 1);
+     tcg_gen_andi_i32(tmp, tmp, 0xfffffffc);
+@@ -6751,6 +6823,31 @@ static uint32_t arm_ldl_code(CPUARMState *env, DisasContextBase *s,
+     return translator_ldl_end(env, s, addr, sctlr_b ? MO_BE : MO_LE);
+ }
+ 
++static bool bti_destination_ok(uint32_t insn, int btype)
++{
++    if ((insn & 0x000000ffu) == 0b10111110) {
++        /* bkpt */
++        return true;
++    } else if (insn == 0xf3af800f) {
++        /* bti */
++        return true;
++    } else if (insn == 0xf3af800d) {
++        /* pacbti */
++        return true;
++    } else {
++        return false;
++    }
++}
++
++static bool is_bti_enabled(CPUARMState *env, bool secure, bool is_priv)
++{
++    if (is_priv) {
++        return (env->v7m.control[secure] & R_V7M_CONTROL_BTI_EN_MASK) != 0;
++    } else {
++        return (env->v7m.control[secure] & R_V7M_CONTROL_UBTI_EN_MASK) != 0;
++    }
++}
++
+ static void arm_tr_translate_insn(DisasContextBase *dcbase, CPUState *cpu)
+ {
+     DisasContext *dc = container_of(dcbase, DisasContext, base);
+@@ -6923,6 +7020,25 @@ static void thumb_tr_translate_insn(DisasContextBase *dcbase, CPUState *cpu)
+         }
+     }
+ 
++    if (dc_isar_feature(aa32_m_pacbti, dc)) {
++        bool b = EX_TBFLAG_M32(dc->tbflags, B);
++        bool secure = EX_TBFLAG_M32(dc->tbflags, SECURE);
++        bool is_priv = IS_USER(dc);
++
++        tcg_debug_assert(!dc->btype_set);
++        if (dc->base.num_insns == 1) {
++            if (b && !bti_destination_ok(insn, b)) {
++                if (is_bti_enabled(env, secure, is_priv)) {
++                    gen_exception_insn(dc, 0, EXCP_INVSTATE,
++                        syn_uncategorized());
++                }
++            }
++        } else {
++            /* Not the first insn: B must be 0.  */
++            tcg_debug_assert(b == 0);
++        }
++    }
++
+     if (is_16bit) {
+         disas_thumb_insn(dc, insn);
+     } else {
+@@ -6952,6 +7068,10 @@ static void thumb_tr_translate_insn(DisasContextBase *dcbase, CPUState *cpu)
+ 
+     arm_post_translate_insn(dc);
+ 
++    if (!dc->btype_set && dc->base.is_jmp != DISAS_NORETURN) {
++        reset_btype(dc);
++    }
++
+     /* Thumb is a variable-length ISA.  Stop translation when the next insn
+      * will touch a new page.  This ensures that prefetch aborts occur at
+      * the right place.
 -- 
 2.54.0 (Apple Git-157)
 

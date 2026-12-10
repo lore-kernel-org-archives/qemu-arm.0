@@ -1,149 +1,74 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26244606A33B
-	for <qemu-arm@archiver.kernel.org>; Thu, 10 Dec 2026 10:11:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 269F3606A325
+	for <qemu-arm@archiver.kernel.org>; Thu, 10 Dec 2026 11:04:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=G7yOgJNM
+	dkim=pass (1024-bit key) header.d=pond.sub.org header.i=@pond.sub.org header.a=rsa-sha256 header.s=mail header.b=kbNo1QPx
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xbb7K-0003NG-ML; Thu, 10 Dec 2026 05:11:14 -0500
+	id 1xbbwJ-0004TV-Iw; Thu, 10 Dec 2026 06:03:56 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <skolothumtho@nvidia.com>)
- id 1xbb7I-0003Mc-Jy; Thu, 10 Dec 2026 05:11:12 -0500
-Received: from mail-westus3azlp170110003.outbound.protection.outlook.com
- ([2a01:111:f403:c107::3] helo=PH0PR06CU001.outbound.protection.outlook.com)
+ (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
+ id 1xbbwF-0004T7-7F; Thu, 10 Dec 2026 06:03:51 -0500
+Received: from oxygen.pond.sub.org ([2a01:4f8:13b:3ad0:1::3])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <skolothumtho@nvidia.com>)
- id 1xbb7G-00010B-Oj; Thu, 10 Dec 2026 05:11:12 -0500
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Tnhd7v4PJT6Eshj9eFnICT0sTt67wqT3gD9u8/to1dzddgR7BTUTFJXhwHF1Hv3KdN//2j+8/+ciQNAcQ1tTexF8XGJTjsSNth/VDj24oP5G1yXEtwIRyjZIEKRCh4VCEsmC3RjYydFpBBlU7EzWEsKt1l+icieSJ4KfEvH9jj44RDh+dgbpLRQ2JOolhIs999nMrakogrijE/LNgzjJMxDHK7toOVNu5Iv4tDPsPcmjp5lqzlSHRgy7J4HPs32J88gkkUWElNp0r1edF6qB62Wzxiw144pWPdlaGtVdsTLUzo8mb0hp/ruxL7vLsYJ+u3eN/kjIRyOjwRqpKcyaMw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ABR6Xxv1Mtt34Y1lRqQp4CuvHPGqov/5k8BTm3HV2s4=;
- b=daANfY+TBXzjtNHuhQ4Fiv89BS8wzeFUPH41iKY4cckAZqd5Bi/EoFsRxZLHobG5j50Vovmaix8dqEhFqc9kudrjCRuT/e0I4ul5+A38iWfgyivTQZFgQZSDEPYUoVDqomtB8p9FVb7Xa1Qiw+Pjve2tGtffDodhkQUE9NSwpYYX6TCZiTQb9uC3ufp2RrezWLHX4WSZjFOAQTRuNKRgUixzD2sl0iGtbUOQoAho5wE6G18dnYq4SKkQBgo1zepS+CiIb/4W4Rm5iM8yphNLanF/9kIrJUQkOZuJ09P36lZEqvcSrYJuSC4d21sjp4Xq8UzFieWgggNwSQwd5uGt9Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ABR6Xxv1Mtt34Y1lRqQp4CuvHPGqov/5k8BTm3HV2s4=;
- b=G7yOgJNM/Yrs7gl4Z4tCktHrGU2vi4TNjnT7fUwuPDeo2gKskCzB6GhIhWgaYZBBcFQvZMhH02BHcOcSXUsfx1UI2yMYqREeGq6AffQn346zlsdGxX+0/x12UOkTfuoQbjxmr+i3m2CQn1W+hSKCeSGoosjQWCWdmCObLdSVpKzSSHRqlVgEweGmd2wcKJUPEgqirLqTHTR0/1cT32kZxYbHtc3a0lfFOpgyyRFYU8ppi+cuZHWXr8R2+0I3BVxPgzGg8w/GY6CJruY/wjb1latUHomnOVLUjwxomNQmiGGoAB+S7ed60gLofBbeXFAndgfQyftNM7H/W4RaR5AaPA==
-Received: from LV2PR12MB541025.namprd12.prod.outlook.com
- (2603:10b6:408:3a5::15) by DS0PR12MB7510.namprd12.prod.outlook.com
- (2603:10b6:8:132::20) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
- 2026 10:11:01 +0000
-Received: from LV2PR12MB541025.namprd12.prod.outlook.com
- ([fe80::d43c:d088:bd97:43ff]) by LV2PR12MB541025.namprd12.prod.outlook.com
- ([fe80::d43c:d088:bd97:43ff%4]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 10:11:01 +0000
-From: Shameer Kolothum Thodi <skolothumtho@nvidia.com>
-To: Eric Auger <eauger@redhat.com>, Tao Tang <tangtao1634@phytium.com.cn>,
- Peter Maydell <peter.maydell@linaro.org>, Eric Auger <eric.auger@redhat.com>, 
- =?utf-8?B?UGhpbGlwcGUgTWF0aGlldS1EYXVkw6k=?= <philmd@oss.qualcomm.com>,
- "Michael S . Tsirkin" <mst@redhat.com>
-CC: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>, "qemu-arm@nongnu.org"
- <qemu-arm@nongnu.org>, Mostafa Saleh <smostafa@google.com>, Chao Liu
- <chao.liu@processmission.com>, Chen Baozi <chenbaozi@phytium.com.cn>, Jim
- MacArthur <jim.macarthur@linaro.org>
-Subject: RE: [PATCH v6 31/35] hw/arm/smmuv3: Select sec-sid from PCI property
- and validate SECURE_IMPL
-Thread-Topic: [PATCH v6 31/35] hw/arm/smmuv3: Select sec-sid from PCI property
- and validate SECURE_IMPL
-Thread-Index: AQHddFJyAdHxjJkVj0SSxoymBufVvrdVF6gAgAEa9VA=
-Date: Thu, 10 Dec 2026 10:11:01 +0000
-Message-ID: <LV2PR12MB5410252E8A65C54076056C51CCAB542@LV2PR12MB541025.namprd12.prod.outlook.com>
-References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
- <20261114160722.3629356-1-tangtao1634@phytium.com.cn>
- <78c4a37d-f7c9-46c2-8406-bd7b1b0f33bf@redhat.com>
-In-Reply-To: <78c4a37d-f7c9-46c2-8406-bd7b1b0f33bf@redhat.com>
-Accept-Language: en-US, en-GB
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: LV2PR12MB541025:EE_|DS0PR12MB7510:EE_
-x-ms-office365-filtering-correlation-id: 9a0aed0f-b0ea-4864-f00a-08df56a5e491
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|7416014|376014|22082099003|38070700021|10067099003|261021123027099003|261026140227099003|261022105027099003|261028144727099003|18002099003|56012099006|11063799006|4143699003;
-x-microsoft-antispam-message-info: SlVW1B8/T6EihpPINqRFAdtE/aZf/WS5qdWnGRPHwfpOEBk2AKjsb5JKcW1wEyRDOBnDVx6bypnUJY+eIv4jr2C+2I8HYId4DOpuNHrIXFpe+G61zL9BlpMTvBbOXW+UtBZe2G5bpzCUyaQT1oNGNZDkVqg3ruAvnKDzS3pxjLgkuQsKVP9mQp6O2DkyQ2V8+mqJ7klNxhv67Vk7qBSOapy87bkoqlatxNrq8MYtWiwr62jrJ/8e/n6VtDJEYlt6bUpi6eGSDs+E0fEDiB0gIkLnY1MhaOQquKJFw7w6DrIIEGrDdBNai1l4Wif1dG5bcrCykB4JcLTEOvpnnvySU4AHKgtEQTBIrDV7k/TupHRsdcgAmv+z16fq7hqqsSU4PSLprQJgPHccirAaF2vIkyCRzOoCLIOsGkrrd9jG7IQU7dyo69MHGhp6m0d4TGxuesDAN4m5uYR3eKAal0bOsIgEDgzw1sBIm93WxqdCLjteE9jK3pQfxUgiT/+GHq6QYTNaznU7oQteevrGFhbSgMfoOlYyjFS3Tl1qbUdowjwkhDo9v/BHRyyfcLwKWJSekpGxtppy6X50ewKI3ijLJDsi8sw7MsdBa3riZ97TYlTl6/uuhqDrW4E6ss/4bEEpEuCyK7hvEdXyW6MxXGVPWd/BbVZberkUicVKeC3Pfqa6po03KVywJBIlGQvTkN9JTwk8sBO8B4/zwRVcWE1320GclarqkdIVSLGjupRwCBg=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:LV2PR12MB541025.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(22082099003)(38070700021)(10067099003)(261021123027099003)(261026140227099003)(261022105027099003)(261028144727099003)(18002099003)(56012099006)(11063799006)(4143699003);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?N1FIenBUNEJ6VGg0N3NRUDdhTmMwVE5hT2dsZjNqbXZzSzJGUXRiNmlKZG5M?=
- =?utf-8?B?STVMdGkyWXpMdkdlbkRKWkNNak1ONllieUY2cGc4cTh4RnpYV1VIbEVSeDB5?=
- =?utf-8?B?bUtGUWovdzkwZUxuMnJzL1VqTGtySlhMOTE4MWlxUjFxckN1SjJmMWNIS3Jw?=
- =?utf-8?B?SFcvL1FGVmdoc05scGJPWDZwQWdGd09VeXNpdmlWd2k4Z056b2tMeS9nSEYy?=
- =?utf-8?B?YVo2R3cyNnZZYVhBa09RN3o1eC9Jakk5eXBXNDVLVk9tVkdZSXdMV216QjhE?=
- =?utf-8?B?OUtkajBaOHZCbWpyRzE5MFpVRlFuT09KbWJ6dUFKMmJsaVBGTmcvUUFQcTgr?=
- =?utf-8?B?NXBhWHNMaWY4UVozMWJqbWd6TXh6YThnWWZFNHd1alNGcnhkTFQ2NCs2Snp6?=
- =?utf-8?B?aDdQekFCT1lkS21CY29DYUJwaUlMZ1huWHAreDFLV1pCYTBWSCtFME0xSE5Z?=
- =?utf-8?B?NitjcmtIMlVwN3lYZ0JKbFBhUXhDNVI4WEJsRk1Mc0tXN2FtMU56ekJZak5Q?=
- =?utf-8?B?UjB2c1o1MEJaTDA3bkVxT3dadCtvdThpMDhlNkErRjZ6QU5BeXN4SEFNWmVp?=
- =?utf-8?B?bE9FdiszSjhaV0ZLejJSc2wyUjJxTVNwM0VwS1Mza1hibzFrb0ljWm96TEJZ?=
- =?utf-8?B?UWVCRHB5dnNGUHlOSUhHY1luMklOT1haUjFMYU9FbWR5ZmlkN0FHanBwZEcv?=
- =?utf-8?B?S3VYMmpkd0tVNGZYS3VESm5RTTd1b25MT1cybWo0QTFJbjdJWGFOYmxEY0ZG?=
- =?utf-8?B?dTZyVWpnQWVEUWpyUGlBOTJjK3k1aGdqNmM0eEtoZ1VMZjIvTTBRRjh5R2hX?=
- =?utf-8?B?UlczZ3ZaRlJET2gzSzJjUWZDUXpCRE5Ua0g2TzN5QUpTb1VaQmRGK0duRHNC?=
- =?utf-8?B?M3VRQ3dHTHhGSmlSZXMrYUVDMEIrdG8wR1pGL1BnZWJDK2VSdHRxcEszK1F5?=
- =?utf-8?B?b21iUG5wQ1pJeHlFd0FuTExHbjNFTmF1OG03K2F1QloxU2hHY2VHaWE3UXpw?=
- =?utf-8?B?TUN1UktmdlNub1RHMzhBZGhaS0hVajk2ajZVL2IxcXVoVitGaGk3cTBFTms2?=
- =?utf-8?B?ekduS29zY292V3V6dFhmeCs0d1BRa3o4M2Y2UERLMkRjNUZ1dkV3NkNpRjVi?=
- =?utf-8?B?NW1nMTZHak1xSkM4eXA0dDdXRmltK2FHb1RBakdkbUhQd0dYTEdXT2c1MDBw?=
- =?utf-8?B?aHJ3MjhwWi83UzhZcFlJdGlIOFRaMXp2OEhNMXNLZXNRYjdaYk1xVU9pTzVa?=
- =?utf-8?B?bEh4b3Exb21HSnBMZkpXVUhHeEVuZmc3Sm9SMkppMGVLbUlIY3ZyRUxhQjlh?=
- =?utf-8?B?a0JxbitYYkNkOUtuZGtBT0dldjVWMElIZE1sbVVSMDlaYXh6R0VpcjZ3UnQv?=
- =?utf-8?B?M1dGMk14dmpKbUhwOWFscytIbGQ0R2FTRE1YY1FpY2NuZnNyLzJsUFFVM1Rs?=
- =?utf-8?B?SlFOemxPa0V0SE9mVUllcGFJNm5nQWxpZjg1cEx4Z25NTmIrSFlZZjRRRkZk?=
- =?utf-8?B?M0JFZkU5U0V4V2JkYlpja0tJMENmZ1pTNlRPUndyWksvREp3K2N5Y0pnc0tm?=
- =?utf-8?B?MndKSWgwRmZhQS8xamE0WlU2OElHdzVQOXhmcDFCbjBIcnlyV3ZRYXRJeEpn?=
- =?utf-8?B?VStzOHBtUS94RzJzRFFNVXJYemlnVVNHZzdMLytDQkY1dGgvT1dPRmhYcjY2?=
- =?utf-8?B?bTNza29GM3VheWIrQ0p0elBXRmJVUzdaVVc2dWRheHNKRGJEWkRHVDBIbC9r?=
- =?utf-8?B?SmRiQ1dwV1VpUUxBMTZrMXFJakxlMzRhYkRUL2huU0Y5dG9BYVZpRjVNZ1hI?=
- =?utf-8?B?Y3ZmdlBSZVdicDcvRmpZZndyTHJHZ2JLM1VJaWs1UGUvaGhmU2dGY0VyTEhY?=
- =?utf-8?B?ckxTcUozREcreEVxUHlqSnRVVU1SS0dJeGRBcFhvcGNrSmZYeWhLTWxtcEQ4?=
- =?utf-8?B?TS9PZElnN1ZScTF4SEFNUFJ1S0Erc21JNTJoM2tRN2lsN01HSzRMNFluK0pv?=
- =?utf-8?B?QkRaYndjTTR4Q2VSN0gzSlNLdHNQaHkza0lQaGIvc2tMcEVLbGQvL0Z0K3VE?=
- =?utf-8?B?Q1FDdk5qbWxyaFJDVTZlK3lPVkQzOXpqbkYrVGJoNlBUMDJLYmFlQWRkRmJB?=
- =?utf-8?B?WG1xNXZHMGdPbWRTdmlNaFNpUFhhb2ZmTTNLWW9nQnlsZlFNaUY5UHpIZDlu?=
- =?utf-8?B?MGlLMEZiZXZjSjQ3QmhnVzA3U0ZKcGI3YVFzSkEzVGhyS0dVQzk1K1dkYW96?=
- =?utf-8?B?Ny9uUGhrWVp1MFRDMW9XbVF1aHA2a2ZONTBoUVdBMXBuNEpYOUZEVjVwSjJ2?=
- =?utf-8?B?NC9jWkZxMGhhNXIzczBvTFZPbCtXaTExNXhTekFGV2FtcUhFTDM1dz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+ (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
+ id 1xbbwC-0006GI-EA; Thu, 10 Dec 2026 06:03:50 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=pond.sub.org; s=mail;
+ t=1796900609; bh=D3lbF72nJugQm4oT6H7ZXNCHIKwiJ6sosvdGya/JTUI=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+ b=kbNo1QPxzsjZI5fcb9cgv5a70/FiP4csOEGUxmJEzzrUz886APT1xtQwt33s8aWbL
+ uT2VijhbEUS4DRISo/g4XnCkYCZ3Ozc6hg7Up65AJ1mgsoZguw7GEnmSUZwQAY3plA
+ Lax7Gn7dInhkQ3q0UzU3E1HMXsI6qMywtlZTPGRg=
+Received: from blackfin.pond.sub.org (p4fd045cf.dip0.t-ipconnect.de
+ [79.208.69.207])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (Client did not present a certificate)
+ by oxygen.pond.sub.org (Postfix) with ESMTPSA id 0865620191;
+ Thu, 10 Dec 2026 12:03:29 +0100 (CET)
+Received: by blackfin.pond.sub.org (Postfix, from userid 1000)
+ id 3773821E6A04; Thu, 10 Dec 2026 12:03:38 +0100 (CET)
+From: Markus Armbruster <armbru@pond.sub.org>
+To: Khushit Shah <khushit.shah@nutanix.com>
+Cc: "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>,  "qemu-arm@nongnu.org"
+ <qemu-arm@nongnu.org>,  "peter.maydell@linaro.org"
+ <peter.maydell@linaro.org>,  "eric.auger@redhat.com"
+ <eric.auger@redhat.com>,  "eric.auger.pro@gmail.com"
+ <eric.auger.pro@gmail.com>,  "richard.henderson@linaro.org"
+ <richard.henderson@linaro.org>,  "pbonzini@redhat.com"
+ <pbonzini@redhat.com>,  "philmd@oss.qualcomm.com"
+ <philmd@oss.qualcomm.com>,  "eblake@redhat.com" <eblake@redhat.com>,
+ "zhao1.liu@intel.com" <zhao1.liu@intel.com>,  "cohuck@redhat.com"
+ <cohuck@redhat.com>,  "skolothumtho@nvidia.com" <skolothumtho@nvidia.com>,
+ "mbawa@redhat.com" <mbawa@redhat.com>,  Shaju Abraham
+ <shaju.abraham@nutanix.com>,  "jsnow@redhat.com" <jsnow@redhat.com>,
+ "crosa@redhat.com" <crosa@redhat.com>,  "kvm@vger.kernel.org"
+ <kvm@vger.kernel.org>
+Subject: Re: [RFC PATCH v5 00/21] named CPU models on Arm64/KVM
+In-Reply-To: <E88C69BC-EC1A-4567-876E-A4E865541FF4@nutanix.com> (Khushit
+ Shah's message of "Thu, 10 Dec 2026 07:47:54 +0000")
+References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
+ <87ld5xh9my.fsf@pond.sub.org>
+ <E88C69BC-EC1A-4567-876E-A4E865541FF4@nutanix.com>
+Date: Thu, 10 Dec 2026 12:03:38 +0100
+Message-ID: <874iclgzxx.fsf@pond.sub.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: LV2PR12MB541025.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9a0aed0f-b0ea-4864-f00a-08df56a5e491
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 10:11:01.4113 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: pLHuq1OgzVDntR0qR20dPC7Bv3j6tuk2pWljnTosleyEFG2JxA6jFk4VnwsJgq7mgkmJj5VVoqS249EU+581xA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7510
-Received-SPF: pass client-ip=2a01:111:f403:c107::3;
- envelope-from=skolothumtho@nvidia.com;
- helo=PH0PR06CU001.outbound.protection.outlook.com
-X-Spam_score_int: -28
-X-Spam_score: -2.9
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a01:4f8:13b:3ad0:1::3;
+ envelope-from=armbru@pond.sub.org; helo=oxygen.pond.sub.org
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- SPF_HELO_NONE=0.001, SPF_NONE=0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -155,43 +80,96 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogRXJpYyBBdWdlciA8ZWF1
-Z2VyQHJlZGhhdC5jb20+DQo+IFNlbnQ6IDA5IERlY2VtYmVyIDIwMjYgMTc6MTANCj4gVG86IFRh
-byBUYW5nIDx0YW5ndGFvMTYzNEBwaHl0aXVtLmNvbS5jbj47IFBldGVyIE1heWRlbGwNCj4gPHBl
-dGVyLm1heWRlbGxAbGluYXJvLm9yZz47IEVyaWMgQXVnZXIgPGVyaWMuYXVnZXJAcmVkaGF0LmNv
-bT47IFBoaWxpcHBlDQo+IE1hdGhpZXUtRGF1ZMOpIDxwaGlsbWRAb3NzLnF1YWxjb21tLmNvbT47
-IE1pY2hhZWwgUyAuIFRzaXJraW4NCj4gPG1zdEByZWRoYXQuY29tPjsgU2hhbWVlciBLb2xvdGh1
-bSBUaG9kaSA8c2tvbG90aHVtdGhvQG52aWRpYS5jb20+DQo+IENjOiBQaWVycmljayBCb3V2aWVy
-IDxwaWVycmljay5ib3V2aWVyQG9zcy5xdWFsY29tbS5jb20+OyBxZW11LQ0KPiBkZXZlbEBub25n
-bnUub3JnOyBxZW11LWFybUBub25nbnUub3JnOyBNb3N0YWZhIFNhbGVoDQo+IDxzbW9zdGFmYUBn
-b29nbGUuY29tPjsgQ2hhbyBMaXUgPGNoYW8ubGl1QHByb2Nlc3NtaXNzaW9uLmNvbT47IENoZW4N
-Cj4gQmFvemkgPGNoZW5iYW96aUBwaHl0aXVtLmNvbS5jbj47IEppbSBNYWNBcnRodXINCj4gPGpp
-bS5tYWNhcnRodXJAbGluYXJvLm9yZz4NCj4gU3ViamVjdDogUmU6IFtQQVRDSCB2NiAzMS8zNV0g
-aHcvYXJtL3NtbXV2MzogU2VsZWN0IHNlYy1zaWQgZnJvbSBQQ0kNCj4gcHJvcGVydHkgYW5kIHZh
-bGlkYXRlIFNFQ1VSRV9JTVBMDQo+IA0KPiBFeHRlcm5hbCBlbWFpbDogVXNlIGNhdXRpb24gb3Bl
-bmluZyBsaW5rcyBvciBhdHRhY2htZW50cw0KDQpbLi4uXQ0KDQo+ID4gKw0KPiA+ICsgICAgc2Rl
-di0+c2VjX3NpZCA9IHNtbXVfcGFyc2VfcGNpX3NlY19zaWQocGRldik7DQo+ID4gKyAgICAvKiBB
-bHNvIGNoZWNrIGRldmljZXMgcmVhbGl6ZWQgYmVmb3JlIHRoZSBTTU1VIHdhcyBhdHRhY2hlZC4g
-Ki8NCj4gDQo+IElmIEkgdW5kZXJzdGFuZCBjb3JyZWN0bHkgdGhpcyBjaGVjayBpcyBpbiBjYXNl
-IGRldmljZXMgYXJlIHJlZ2lzdGVyZWQgQkVGT1JFDQo+IHRoZSBzbW11IGlzIGF0dGFjaGVkLCB3
-aGljaCBjYW4gaGFwcGVuIHdpdGggdXNlciBjcmVhdGFibGUgc21tdXYzLWRldmljZS4NCj4gc291
-bmRzIHRvIG1lIHRoYXQgdGhlIHBjaSBzdWJzeXN0ZW0gc2hvdWxkIHJhdGhlciBjYWxsDQo+IHN1
-cHBvcnRzX2FkZHJlc3Nfc3BhY2UoKSBpbiB0aGF0IHNpdHVhdGlvbiB0b28gaW5zdGVhZCBvZiBo
-YWNraW5nIHRoZSBjaGVjayBpbg0KPiB0aGUgU01NVSBkaXJlY3RpbHkuDQo+IEFkZGluZyBTaGFt
-ZWVyIGluIFRPLg0KDQpZZXMsIHRoYXQgbG9va3MgbGlrZSBhIHBvc3NpYmlsaXR5LiBBIFBDSSBk
-ZXZpY2UgY2FuIHJlZ2lzdGVyIGJlZm9yZSBhIHVzZXINCmNyZWF0ZWQgU01NVXYzIGlzIGF0dGFj
-aGVkIHRvIGl0cyBidXMsIHNvIFBDSSBza2lwcyBzdXBwb3J0c19hZGRyZXNzX3NwYWNlKCkNCmZv
-ciB0aGF0IGRldmljZS4NCg0KRnJvbSBhIHF1aWNrIGxvb2ssIHBjaV9zZXR1cF9pb21tdV9wZXJf
-YnVzKCkgbWlnaHQgYmUgYSBnb29kIHBsYWNlIHRvDQpoYW5kbGUgdGhpcy4gT25jZSB0aGUgSU9N
-TVUgb3BzIGFyZSBpbnN0YWxsZWQsIFBDSSBjb3VsZCB3YWxrIHRoZSBidXMNCmFuZCBpdHMgY2hp
-bGRyZW4sIGNhbGwgc3VwcG9ydHNfYWRkcmVzc19zcGFjZSgpIGZvciBkZXZpY2VzIHJvdXRlZA0K
-dGhyb3VnaCB0aGF0IElPTU1VLCBhbmQgZmFpbCB0aGUgYXR0YWNoIGlmIGFueSBhcmUgaW5jb21w
-YXRpYmxlLg0KDQpUaGFua3MsDQpTaGFtZWVyDQo=
+Khushit Shah <khushit.shah@nutanix.com> writes:
+
+>> On 10 Dec 2026, at 1:04=E2=80=AFPM, Markus Armbruster <armbru@pond.sub.o=
+rg> wrote:
+>>=20
+>> !-------------------------------------------------------------------|
+>>  CAUTION: External Email
+>>=20
+>> |-------------------------------------------------------------------!
+>>=20
+>> Khushit Shah <khushit.shah@nutanix.com> writes:
+>>=20
+>>> Hi All,
+>>>=20
+>>> Here is v5 of the RFC for named CPU models on Arm64/KVM.
+>>>=20
+>>> Based on Eric Auger's customizable host-model series:
+>>> v11: https://urldefense.proofpoint.com/v2/url?u=3Dhttps-3A__lore.kernel=
+.org_qemu-2Ddevel_20261203171020.2594683-2D1-2Deric.auger-40redhat.com_&d=
+=3DDwIBAg&c=3Ds883GpUCOChKOHiocYtGcg&r=3DPGWMyignA0NiDmTlyP7vOTHozBws_VN86y=
+rVmSMkBp0&m=3D0npE2Ck72J6yMfKV0qh9tHbTkLiz7y-69ETCIdiMr3EYUZvUf7r6Q_k7EOAna=
+P1x&s=3DrKo9XDbWwM9o5n0KZmymSm3L8TpBFGUwTrZDhOYkEUg&e=3D=20
+>>>=20
+>>> Previous v4: https://urldefense.proofpoint.com/v2/url?u=3Dhttps-3A__lor=
+e.kernel.org_qemu-2Ddevel_20260921123249.1708067-2D1-2Dkhushit.shah-40nutan=
+ix.com_&d=3DDwIBAg&c=3Ds883GpUCOChKOHiocYtGcg&r=3DPGWMyignA0NiDmTlyP7vOTHoz=
+Bws_VN86yrVmSMkBp0&m=3D0npE2Ck72J6yMfKV0qh9tHbTkLiz7y-69ETCIdiMr3EYUZvUf7r6=
+Q_k7EOAnaP1x&s=3DXVvueMB3ccL5olW9Sp3R51RVm1g_FJUcI3sKAZ7PUGw&e=3D=20
+>>>=20
+>>> branch: https://urldefense.proofpoint.com/v2/url?u=3Dhttps-3A__github.c=
+om_khushit-2Dshah-2Dnx_qemu_tree_rfc-2Dv5&d=3DDwIBAg&c=3Ds883GpUCOChKOHiocY=
+tGcg&r=3DPGWMyignA0NiDmTlyP7vOTHozBws_VN86yrVmSMkBp0&m=3D0npE2Ck72J6yMfKV0q=
+h9tHbTkLiz7y-69ETCIdiMr3EYUZvUf7r6Q_k7EOAnaP1x&s=3DLYdIN4heKepK6a4nrS2iL53Z=
+s3ervOrJ2wDJb19bqd8&e=3D=20
+>>>=20
+>>> Background:
+>>> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>>> Currently QEMU only supports -cpu host/max for KVM on Arm64. This blocks
+>>> live migration of VMs between hosts that differ in CPU features.
+>>>=20
+>>> This RFC proposes hierarchical named models for Arm64 under KVM. A named
+>>> model is a strict contract of the CPU features exposed to the guest, so
+>>> the same model resolves to the same guest-visible ID registers on any
+>>> capable host. Models can be customized further by overriding individual
+>>> ID-register fields (e.g. SYSREG_ID_AA64ISAR0_EL1_SHA1=3D0).
+>>>=20
+>>> On top of the models, this series adds the QMP introspection support on
+>>> Arm that the management layer already depends on for x86:
+>>> `query-cpu-definitions` lists the models a host can run and reports
+>>> blockers for the ones it cannot, `query-cpu-model-expansion` resolves a
+>>> model to its full set of properties, and the new `query-cpu-props-info`
+>>> reports the values the host supports for each property. The aim is feat=
+ure
+>>> parity with x86 so existing tooling can consume Arm named models with
+>>> little change.
+>>>=20
+>>> TL;DR examples:
+>>> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>>>  # Boot a named model
+>>>  qemu-system-aarch64 -cpu grace-v1 -machine virt,accel=3Dkvm ...
+>>=20
+>> qemu-system-aarch64: unable to find CPU model 'grace-v1'
+>>=20
+>> Do I need an ARM box for this?  Or am I doing something wrong?
+>>=20
+>> [...]
+>
+> Hi,
+>
+> As named CPU models are KVM only for now, you need an ARM64 + KVM box
+> to test named CPU models/qmp calls. And Neoverse-v2 / v3 (or Arm-v9.0
+> compatible if you are happy playing with some ID regs) hardware to test
+> happy paths.
+
+Please state that clearly in future cover letters.  Thanks!
+
+> I have only been able to test the series on Neoverse-v2/v3 hardware, it
+> will be nice to test it on other hardware.
+>
+> Thanks,
+> Khushit
 

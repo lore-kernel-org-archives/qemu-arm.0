@@ -1,102 +1,113 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF701606A31A
-	for <qemu-arm@archiver.kernel.org>; Fri, 11 Dec 2026 00:12:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 120A5606A31D
+	for <qemu-arm@archiver.kernel.org>; Fri, 11 Dec 2026 00:20:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VDuN3gEg
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=a59iMo4I
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xboFW-0003FG-Rj; Thu, 10 Dec 2026 19:12:34 -0500
+	id 1xboNE-0006dt-Us; Thu, 10 Dec 2026 19:20:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xboFV-0003EY-AU
- for qemu-arm@nongnu.org; Thu, 10 Dec 2026 19:12:33 -0500
-Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
+ (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
+ id 1xboN9-0006U0-Oi
+ for qemu-arm@nongnu.org; Thu, 10 Dec 2026 19:20:28 -0500
+Received: from mail-oo1-xc2d.google.com ([2607:f8b0:4864:20::c2d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xboFT-0004NB-9Z
- for qemu-arm@nongnu.org; Thu, 10 Dec 2026 19:12:33 -0500
-Received: by mail-pl1-x629.google.com with SMTP id
- d9443c01a7336-2f0414c1062so500075ad.2
- for <qemu-arm@nongnu.org>; Thu, 10 Dec 2026 16:12:30 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
+ id 1xboN7-0000Lx-LG
+ for qemu-arm@nongnu.org; Thu, 10 Dec 2026 19:20:27 -0500
+Received: by mail-oo1-xc2d.google.com with SMTP id
+ 006d021491bc7-70b875f6f1fso514309eaf.2
+ for <qemu-arm@nongnu.org>; Thu, 10 Dec 2026 16:20:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796948424; cv=none;
+ d=google.com; s=arc-20260327;
+ b=T3kuSX1GbaHGMQPUYy2eHY0ECWqqESrWAff5fGxTHGElXLQqiZHObZdKqhf2d/lbd3
+ Aes0i+nSjAraRNE8F+Wcf+cZ6FOx52nI0aW17NwgbIvzQK+RwpoRbwNijQA93KmlBGMK
+ XwieskifwO86jmCXVoFFD6J4G0L1kzqkoQXsqov6yo9vGN++k36TlgxcpjSc5pJAj1KA
+ S/DLxpnddi23Lzvtl9tc0wBMxYS7zV8Y3x4pQGUbsFcZsNnD3+fXAjnb1VtBRDZKmv1V
+ DXoRVMcpWOnK+g2PPadJh68htH8FtylaNE0xoN70BGGHEIL8KejBedo++pJSTogT/6+L
+ Md0g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=X4tulbJQ551zPBsabhljMs+ihBXmh4/mDjHTPmowRR4=;
+ fh=yidaxKfffm4nnUAyzyrfFBBLXWrqhI1qSY6/u1Um8Sk=;
+ b=sey7UBbAneq4ZfF8dECIqWc8LTXtVDMRHwbNFMRclQre4rKcssrww1yEJVCsDvTT/e
+ ISwidmOASP8LXTdA0e4MGi82IyuuH9pcXl3gKxni1y69A7tBSeV9nL1zxaRyKdU4wDy6
+ Ne4zqXf22gqGWGgyjjMQ3cRWT1NwHBczrjXciR54DERzibTZdloovBhXepoKrjJmQG13
+ vSwgywJhWfmlGzRAG5rC7/h0CAAGnS75fgK78tWBMh5TEuvfOBfTaVy29YyAoOQA41OO
+ Qguw1xMBRS1BHaRpPrkdrca5CZ2+teLuILwpwZAkgp4mL5Osn/PGa2m4y94Gc0tNKsuD
+ ISuQ==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796947949; x=1797552749; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=DbsphOdJVDxnwwOSiGNFGrP/5S5zzr1ySByzt6KWiR0=;
- b=VDuN3gEgxZ+SzTbj8wgWbi4yuLMFBuKhzVCUK2k1bHyM50Aj4gmdxnMRy65IZJmYPN
- KSFS0dtu0zvjg3p1WS6FfGBo2ijwFcACsqLAaKp2XNiIYDXwB2lIqwRGfL5gAUYJxf+/
- tcvVYSX8hAZT/dty07fY30m6zaamwxosZeaJaEt7Gf0aEKuIBnveCrBlKRMuWRJDatuj
- 1OV489CdDuJBEyVv3a/v9v4ukVI3PDPHbFTUEJDqaTZ5lHLatmMebf4iBZANri4tOowv
- Nbskr4VLXl/IthY+zJwPkkS0cjy0MNW5VNaRQjWjDIuuMdAe3a5iZpRe0khXbnZboKnz
- PQ+g==
+ d=linaro.org; s=google; t=1796948424; x=1797553224; darn=nongnu.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=X4tulbJQ551zPBsabhljMs+ihBXmh4/mDjHTPmowRR4=;
+ b=a59iMo4ImlUcKbcCXE2TOywJGnN8WpJKPMT/MwE+R5UgIqIVQP8a1WOEPaA7BGP9p/
+ jaiRcGAeKa1AXJyafIOk7OL7JpMq/01Lk01dpxJzUNdjV8IVgi6RXX49xlu1pvJANrHF
+ /GDkeErvGizvKCyg9ov554Uwcrmeg5CAxc+Kxo+3sDholEEqLIEXFCW5NpB0CNVJvihC
+ rZC1c9CDb/+C3j2wrqjLm+bf6aLkV2P9glDoW/5k/MZ0XoN7d6rfIjO0dnUWZebQEMHE
+ 2ar9k+q/D/im8VFRe/y2lDbQ6uAqqc39FsxDeNHB6R24y/0ZbBq6YowXUTLttFem6CoF
+ f8hg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796947949; x=1797552749;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=DbsphOdJVDxnwwOSiGNFGrP/5S5zzr1ySByzt6KWiR0=;
- b=ENaHuTtd1bpATytJw8pAxiwnrk1BffliABrkUXQoModT/VDjpM5Bx1PwG27Ipb/8p5
- BLEWW1rQBWRQ8iJa/IyAjFON/YGwzeGdgF9qHBKE7APZQeW66i6FSOCEWTekBK/kap8D
- kFPJKHH7lwDOd4PcFSxAuMDBJj49wpk9mqkZnnrESBITZ7kMFwzYekgf2eCyIXkWvwiM
- nfHMPvvCNxVaJ1px8VFscTqJY9TlX3c7ymAOuFldyBLEa19INEfp1MVKEQr1GDnxFuKu
- 4fUtL5imcyGtej4jz4eC3xCYsouXAORAQDbc2vVdXkA6+k7m7UZClSRRPaavHO+bSR6n
- IIRw==
+ d=1e100.net; s=20260707; t=1796948424; x=1797553224;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=X4tulbJQ551zPBsabhljMs+ihBXmh4/mDjHTPmowRR4=;
+ b=1PLTA++1W745n5vk/O/LllYqe79a2gvJPIT70WyPuAcbP8kppelboU4N/iw//O9p2Y
+ Wr6z8LGjzHAy4JFzlL1fwwtqfjG7IPzM27J0tfpdO27Vl6C5kGWqlw8QSRzl8pDb9qvq
+ 9enHkw97XBNIiTQKxH9VmoPnwF0iuC6bWf6W4nHNcczITAbcYWTdcYSg5Xu2IXr/izUm
+ WR+bv9wx/fUHZ8jlGZXNMr8QL7Qt9jtopNHMceo2UO5r8bcA/WKAgF+gBJlDGH7h6ymG
+ c4RGtYKY+KxKjas5uhTmahmJES4yj2jqtC2w5yzrMLIuUA02oaB2P1cI7rMj7L8LUCbs
+ qXaw==
 X-Forwarded-Encrypted: i=1;
- AL+hErHiN7Gs0BWx+UzQf8jpCxNjSDO9ehl7Kgm8XmhliP2VzJxtp5B1rsAz+KJtdp3lZ19YnuJ+Yvot3w==@nongnu.org
-X-Gm-Message-State: AB4q+uEljXvvMkFWuvLD4TWQHVpMNu6jMNb2OxpRie5X5uIT3bOFs2Sp
- Z30JE7rMYr5BBnfzylheF3lhlqqYL3JLRz20pfOLeZnrcss5vg89719sVYIZw/RSS4Y=
-X-Gm-Gg: AZFdTZc/b1jjpyimFRkyWroCSU1BLf+/sHq+heSrpzwygSprof8r+3XQLqbshpRHLWL
- TwiD8WA+aGWx3lAGS49aNJ9Sp1OIS4kOIAHO1SCFcc5ZJ4b9uZhpqcahZGU1klVWWp1gIzV3iga
- 4kmZZ/NLrRn+oq8cmyaJwA+mNGpMZFx1jDCL86M4TU+cpnkhQUuCO8luXRHlYgLJ6zteClTXYeV
- Z3nbDjZ1Wlvyl2cBU9fgvtTStZI+6WPF6yCyoEjjNj0goEVr38B4qGGE0H/4UeLgo7gVlF2TF7Z
- s1tZTxImkmz5GJU9QcQS6t7lWw3+gB+qCGV/szLNmzmbsd4khbU5eCeydhtqgddHRJVbksP2Raq
- gYQRgckGBT2BqQzOd2WZL5mLt/GuzJGWN6BeeIpJrF2OVgY0N+4puy5DemgRC79VxNHlaaeGOOP
- iTWwFod/XHHwuC+KcrKol/PcWZULoYo3PtAI4I5a5ZKtdvSINgaARGqb/f986l5mq/8iIp8Hri2
- D9UizMasArViKXpm4iEGi+QhUETvBOGzQeSEOrMoDZrskEMqqzMtuia0A4LjQDj6vozhQiD31hK
- 8lyhuWIFZQsA91RdaGWcbH/P8UcOepC4hKB9Kb/aLiZN86++uW6pm3xg9suE2VpAWi3lsub3W1d
- TVhyJh8bf9w==
-X-Received: by 2002:a17:903:468e:b0:2e9:7ff5:5462 with SMTP id
- d9443c01a7336-2f47bb2043cmr7980985ad.22.1796947949315; 
- Thu, 10 Dec 2026 16:12:29 -0800 (PST)
-Received: from [192.168.0.15] (n114-77-82-54.mas2.nsw.optusnet.com.au.
- [114.77.82.54]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f47d8d61bfsm3435725ad.11.2026.12.10.16.12.25
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 10 Dec 2026 16:12:28 -0800 (PST)
-Message-ID: <43ea940f-8ddf-4b14-9850-7ad6c5f31cec@linaro.org>
-Date: Fri, 11 Dec 2026 11:12:22 +1100
+ AL+hErGLUpHFTkTypzfyGbebMCWbKF33iLs1zBtZoyoR0dy0fgcV6sC4h7t5rLgM8cTfk27KFEe4SzQpeg==@nongnu.org
+X-Gm-Message-State: APuU4Z/n9yVhfJej0SKUPf3C3qt4VHvn8QTDXyjvxGQtT0dSGYhUq8FW
+ YEqc4Ocv2Pislooq3AqOakTuyaLwzpEvDcgNOi5mw62ZjL8RFSJp55DIFxezR1d3iNi+NeDTeOX
+ Ry71Jotu4I9Frzo7IaPikFwQubj/yiH+l6b6Zjx6GHQ==
+X-Gm-Gg: AZFdTZeDils/As1pXDe3j2IvAtiPksRUOYiiTfK4Eh/377Dl4cGAl3IanGE1BmKO5z6
+ FEDE/9+sf2kSELrplEIOLfBagpQH27UCKl4XvQwwfcYymbBbBsCnTppzSLZMe0MeOtF+/kdxP04
+ YgE3rwVjVOjbJSE0siSZ7P1xJpLolLCuECEspQsVVzRx8yFx/4OrMPARJ6mC/4jo7lhYBuSizp1
+ UqKIUQ/+E3hSY+whn6TyuYrGBdRM2gcVHIym7N8uzF+2y3aTymHhTYakWNm4cdEP3CHWodjnKeN
+ Vrcg9lgDXjvKB0wADRW4tSoUxY0mKHR0GfwoscoZ3TJf1HE0O7GCe0tXDD7TMXwj/3x3eiD3bkp
+ bCCk/AEEBEmtw2JXBVnFxMgLu7g9S7fSIHf3p9PqITs17E2FS2pZYNzqajM8SsXoq3nNPAM70qI
+ qxhn+lvH1YWQj2itU/Og+ZY4T41mIlX7r0
+X-Received: by 2002:a05:6820:3090:b0:71b:7bb3:9443 with SMTP id
+ 006d021491bc7-71c4cf1c0c0mr606692eaf.19.1796948424024; Thu, 10 Dec 2026
+ 16:20:24 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 06/10] target/arm: translate-a64: set BTYPE for b/bl
-To: Mohamed Mediouni <mohamed.mediouni@linaro.org>
-Cc: qemu-devel@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
- qemu-arm@nongnu.org, Zhao Liu <zhao1.liu@intel.com>,
- =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
 References: <20261207154607.18329-1-mohamed.mediouni@linaro.org>
  <20261207154607.18329-7-mohamed.mediouni@linaro.org>
  <9026f4d1-246d-4b3b-a211-a07d1271584f@linaro.org>
  <CANB4M1i8t4d3_fj7KTkuFqUfVzyqRSDmu1VpQSV8n-n=vO=RLA@mail.gmail.com>
-From: Richard Henderson <richard.henderson@linaro.org>
-Content-Language: en-US
-In-Reply-To: <CANB4M1i8t4d3_fj7KTkuFqUfVzyqRSDmu1VpQSV8n-n=vO=RLA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::629;
- envelope-from=richard.henderson@linaro.org; helo=mail-pl1-x629.google.com
+ <43ea940f-8ddf-4b14-9850-7ad6c5f31cec@linaro.org>
+In-Reply-To: <43ea940f-8ddf-4b14-9850-7ad6c5f31cec@linaro.org>
+From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+Date: Fri, 11 Dec 2026 01:20:12 +0100
+X-Gm-Features: Aa3M54rfFTF7dlKqz32SBudXUOGdo6gjs9RAyVAXxxnHMVOThUXcD8UgVLX_XIA
+Message-ID: <CANB4M1h45ijGXbA6e5qFeQMcTL8dD7dhoama3YvcJR7OhW7fTA@mail.gmail.com>
+Subject: Re: [PATCH v3 06/10] target/arm: translate-a64: set BTYPE for b/bl
+To: Richard Henderson <richard.henderson@linaro.org>
+Cc: qemu-devel@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
+ qemu-arm@nongnu.org, Zhao Liu <zhao1.liu@intel.com>,
+ =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::c2d;
+ envelope-from=mohamed.mediouni@linaro.org; helo=mail-oo1-xc2d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -108,119 +119,158 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/11/26 11:04, Mohamed Mediouni wrote:
-> On Fri, 11 Dec 2026 at 01:00, Richard Henderson
-> <richard.henderson@linaro.org> wrote:
->>
->> On 12/8/26 02:46, Mohamed Mediouni wrote:
->>> FEAT_BTIE has BTI on PC-rel branches, add support.
->>>
->>> Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
->>> ---
->>>    target/arm/tcg/helper-a64-defs.h |  2 ++
->>>    target/arm/tcg/helper-a64.c      | 31 +++++++++++++++++++++++++
->>>    target/arm/tcg/translate-a64.c   | 40 ++++++++++++++++++++++++++++++--
->>>    3 files changed, 71 insertions(+), 2 deletions(-)
->>>
->>> diff --git a/target/arm/tcg/helper-a64-defs.h b/target/arm/tcg/helper-a64-defs.h
->>> index a64bb67d00..c3e793927f 100644
->>> --- a/target/arm/tcg/helper-a64-defs.h
->>> +++ b/target/arm/tcg/helper-a64-defs.h
->>> @@ -131,6 +131,8 @@ DEF_HELPER_4(cpyfe, void, env, i32, i32, i32)
->>>
->>>    DEF_HELPER_FLAGS_3(guarded_page_check, TCG_CALL_NO_WG, void, env, i32, i32)
->>>    DEF_HELPER_FLAGS_2(guarded_page_br, TCG_CALL_NO_RWG, void, env, vaddr)
->>> +DEF_HELPER_FLAGS_3(guarded_page_b, TCG_CALL_NO_RWG, void, env, vaddr, i32)
->>> +DEF_HELPER_FLAGS_3(guarded_page_bl, TCG_CALL_NO_RWG, void, env, vaddr, i32)
->>>
->>>    DEF_HELPER_FLAGS_5(gvec_fdiv_h, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, fpst, i32)
->>>    DEF_HELPER_FLAGS_5(gvec_fdiv_s, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, fpst, i32)
->>> diff --git a/target/arm/tcg/helper-a64.c b/target/arm/tcg/helper-a64.c
->>> index 7e96f25033..2d60f6efee 100644
->>> --- a/target/arm/tcg/helper-a64.c
->>> +++ b/target/arm/tcg/helper-a64.c
->>> @@ -1796,3 +1796,34 @@ void HELPER(guarded_page_br)(CPUARMState *env, vaddr pc)
->>>         */
->>>        env->btype = is_guarded_page(env, pc, GETPC()) ? 3 : 1;
->>>    }
->>> +
->>> +/* These are only reached when FEAT_BTIE is enabled */
->>> +void HELPER(guarded_page_b)(CPUARMState *env, vaddr pc, uint32_t small_disp)
->>> +{
->>> +    bool is_egp = is_enhanced_guarded_page(env, pc, GETPC());
->>> +
->>> +    if (is_egp) {
->>> +        env->btype = 0;
->>> +    } else if (small_disp) {
->>> +        /* Small displacement */
->>> +        env->btype = 0;
->>> +    } else {
->>> +        env->btype = 5;
->>> +    }
->>> +}
->>
->> Is this correct, that btype is always 0 with egp?
->> I'd have thought !egp would always be 0.
->> But again, where are the docs?
-> 
-> Hi,
-> 
-> Quoting from the Arm XML (in the earlier email):
-> 
-> BL:
-> 
-> if IsFeatureImplemented(FEAT_GCS) && GCSPCREnabled(PSTATE.EL) then
->      AddGCSRecord(PC64() + 4);
-> end;
-> if IsFeatureImplemented(FEAT_BTIE) then
->      // Value in BTypeNext will be used to set PSTATE.BTYPE
->      BTypeNext = if InEnhancedGuardedPage && IsOffsetShort(offset) then '000'
->                  else '110';
-> end;
+On Fri, 11 Dec 2026 at 01:12, Richard Henderson
+<richard.henderson@linaro.org> wrote:
+>
+> On 12/11/26 11:04, Mohamed Mediouni wrote:
+> > On Fri, 11 Dec 2026 at 01:00, Richard Henderson
+> > <richard.henderson@linaro.org> wrote:
+> >>
+> >> On 12/8/26 02:46, Mohamed Mediouni wrote:
+> >>> FEAT_BTIE has BTI on PC-rel branches, add support.
+> >>>
+> >>> Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+> >>> ---
+> >>>    target/arm/tcg/helper-a64-defs.h |  2 ++
+> >>>    target/arm/tcg/helper-a64.c      | 31 +++++++++++++++++++++++++
+> >>>    target/arm/tcg/translate-a64.c   | 40 ++++++++++++++++++++++++++++++--
+> >>>    3 files changed, 71 insertions(+), 2 deletions(-)
+> >>>
+> >>> diff --git a/target/arm/tcg/helper-a64-defs.h b/target/arm/tcg/helper-a64-defs.h
+> >>> index a64bb67d00..c3e793927f 100644
+> >>> --- a/target/arm/tcg/helper-a64-defs.h
+> >>> +++ b/target/arm/tcg/helper-a64-defs.h
+> >>> @@ -131,6 +131,8 @@ DEF_HELPER_4(cpyfe, void, env, i32, i32, i32)
+> >>>
+> >>>    DEF_HELPER_FLAGS_3(guarded_page_check, TCG_CALL_NO_WG, void, env, i32, i32)
+> >>>    DEF_HELPER_FLAGS_2(guarded_page_br, TCG_CALL_NO_RWG, void, env, vaddr)
+> >>> +DEF_HELPER_FLAGS_3(guarded_page_b, TCG_CALL_NO_RWG, void, env, vaddr, i32)
+> >>> +DEF_HELPER_FLAGS_3(guarded_page_bl, TCG_CALL_NO_RWG, void, env, vaddr, i32)
+> >>>
+> >>>    DEF_HELPER_FLAGS_5(gvec_fdiv_h, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, fpst, i32)
+> >>>    DEF_HELPER_FLAGS_5(gvec_fdiv_s, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, fpst, i32)
+> >>> diff --git a/target/arm/tcg/helper-a64.c b/target/arm/tcg/helper-a64.c
+> >>> index 7e96f25033..2d60f6efee 100644
+> >>> --- a/target/arm/tcg/helper-a64.c
+> >>> +++ b/target/arm/tcg/helper-a64.c
+> >>> @@ -1796,3 +1796,34 @@ void HELPER(guarded_page_br)(CPUARMState *env, vaddr pc)
+> >>>         */
+> >>>        env->btype = is_guarded_page(env, pc, GETPC()) ? 3 : 1;
+> >>>    }
+> >>> +
+> >>> +/* These are only reached when FEAT_BTIE is enabled */
+> >>> +void HELPER(guarded_page_b)(CPUARMState *env, vaddr pc, uint32_t small_disp)
+> >>> +{
+> >>> +    bool is_egp = is_enhanced_guarded_page(env, pc, GETPC());
+> >>> +
+> >>> +    if (is_egp) {
+> >>> +        env->btype = 0;
+> >>> +    } else if (small_disp) {
+> >>> +        /* Small displacement */
+> >>> +        env->btype = 0;
+> >>> +    } else {
+> >>> +        env->btype = 5;
+> >>> +    }
+> >>> +}
+> >>
+> >> Is this correct, that btype is always 0 with egp?
+> >> I'd have thought !egp would always be 0.
+> >> But again, where are the docs?
+> >
+> > Hi,
+> >
+> > Quoting from the Arm XML (in the earlier email):
+> >
+> > BL:
+> >
+> > if IsFeatureImplemented(FEAT_GCS) && GCSPCREnabled(PSTATE.EL) then
+> >      AddGCSRecord(PC64() + 4);
+> > end;
+> > if IsFeatureImplemented(FEAT_BTIE) then
+> >      // Value in BTypeNext will be used to set PSTATE.BTYPE
+> >      BTypeNext = if InEnhancedGuardedPage && IsOffsetShort(offset) then '000'
+> >                  else '110';
+> > end;
+>
+> That's more or less what I expected, and not what you've coded in
+> HELPER(guarded_page_bl).
+>
+>
 
-That's more or less what I expected, and not what you've coded in 
-HELPER(guarded_page_bl).
+Checking my local branch, I have this, but I didn't sync oops.
 
+void HELPER(guarded_page_bl)(CPUARMState *env, vaddr pc, uint32_t small_disp)
+{
+    bool is_egp = is_enhanced_guarded_page(env, pc, GETPC());
 
-r~
+    if (is_egp) {
+        if (small_disp) {
+            /* Small displacement */
+            env->btype = 0;
+        } else {
+            env->btype = 6;
+        }
+    } else {
+        env->btype = 6;
+    }
+}
 
-> X{64}(d) = PC64() + 4;
-> 
-> let branch_conditional : boolean = FALSE;
-> BranchTo{64}(PC64() + offset, BranchType_DIRCALL, branch_conditional);
-> 
-> in ISA_A64_xml_A_profile_FAT-2026-09/ISA_A64_xml_A_profile_FAT-2026-09/xhtml/bl.html
-> 
->>
->>> +
->>> +void HELPER(guarded_page_bl)(CPUARMState *env, vaddr pc, uint32_t small_disp)
->>> +{
->>> +    bool is_egp = is_enhanced_guarded_page(env, pc, GETPC());
->>> +
->>> +    if (is_egp) {
->>> +        if (small_disp) {
->>> +            /* Small displacement */
->>> +            env->btype = 0;
->>> +        } else {
->>> +            env->btype = 6;
->>> +        }
->>> +    } else {
->>> +        env->btype = 6;
->>> +    }
->>> +}
->>
->> Long displacement is always 6, which is detected at translation.
->> But again, seems wrong.
->>
->>
->> r~
+void HELPER(guarded_page_cond)(CPUARMState *env, vaddr pc, uint32_t small_disp)
+{
+    bool is_gp = is_guarded_page(env, pc, GETPC());
 
+    if (is_gp) {
+        if (small_disp) {
+            /* Small displacement */
+            env->btype = 0;
+        } else {
+            env->btype = 5;
+        }
+    } else {
+        env->btype = 7;
+    }
+}
+
+That said as pointed out earlier it's becoming quite a lot of helper calls...
+
+> r~
+>
+> > X{64}(d) = PC64() + 4;
+> >
+> > let branch_conditional : boolean = FALSE;
+> > BranchTo{64}(PC64() + offset, BranchType_DIRCALL, branch_conditional);
+> >
+> > in ISA_A64_xml_A_profile_FAT-2026-09/ISA_A64_xml_A_profile_FAT-2026-09/xhtml/bl.html
+> >
+> >>
+> >>> +
+> >>> +void HELPER(guarded_page_bl)(CPUARMState *env, vaddr pc, uint32_t small_disp)
+> >>> +{
+> >>> +    bool is_egp = is_enhanced_guarded_page(env, pc, GETPC());
+> >>> +
+> >>> +    if (is_egp) {
+> >>> +        if (small_disp) {
+> >>> +            /* Small displacement */
+> >>> +            env->btype = 0;
+> >>> +        } else {
+> >>> +            env->btype = 6;
+> >>> +        }
+> >>> +    } else {
+> >>> +        env->btype = 6;
+> >>> +    }
+> >>> +}
+> >>
+> >> Long displacement is always 6, which is detected at translation.
+> >> But again, seems wrong.
+> >>
+> >>
+> >> r~
+>
 

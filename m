@@ -1,114 +1,167 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C5C6606A325
-	for <qemu-arm@archiver.kernel.org>; Fri, 11 Dec 2026 13:18:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5199606A31A
+	for <qemu-arm@archiver.kernel.org>; Fri, 11 Dec 2026 13:55:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q+PR5MSu
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=cnEz7sZC;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=cnEz7sZC
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xc0Vz-0002eP-Dx; Fri, 11 Dec 2026 08:18:23 -0500
+	id 1xc15j-0004TG-Bx; Fri, 11 Dec 2026 08:55:23 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xc0Vx-0002dV-4S
- for qemu-arm@nongnu.org; Fri, 11 Dec 2026 08:18:22 -0500
-Received: from mail-ej1-x633.google.com ([2a00:1450:4864:20::633])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xc0Vr-00045W-QD
- for qemu-arm@nongnu.org; Fri, 11 Dec 2026 08:18:20 -0500
-Received: by mail-ej1-x633.google.com with SMTP id
- a640c23a62f3a-c55410acdb0so139990966b.1
- for <qemu-arm@nongnu.org>; Fri, 11 Dec 2026 05:18:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796995094; cv=none;
- d=google.com; s=arc-20260327;
- b=qxE1zI4F4IOvWwoWN23RGAcWfCqsOVPc/2Aykd7L5i++6RY3ciGUZYaBRTSeS2dLQY
- mktzDRK2rqP76bCSCktL+LXzf/CKwZcISDRBnkgdN77DzoAtv7momruXRf6BYm0/p4W+
- /Y8JrYmYBE8cP5n4mIefUIy1fxaGfqRBC1MuqJt1wApcI8mUEZv2WBhl/wFnHgfEAuj0
- S4x/nv2JXmNt0hlCf34niQVC7YS40ucin4MrURs6UwVNoc+ZpG6LAIVSgtxxDLKFj7zl
- YrF3jUgXLAPvVKpzz/IbgQbF9CXS2ezoWRZ5UWC73wtl9MrBJ0i0iNhUpGKKAtO1dmW3
- xzgg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=XJqNggdB5HoSYhfDrQLMvRMgqmDfu/oGL9MzgXbjQOU=;
- fh=P77d+JwfI/+F0MpEezNYhnqRmPsOGHCTdFO31QVMg3I=;
- b=Q2T1EJgjKH8bseUPCRjvLut1DDPXGGQykTZkhhYX5xwsstgW8EoOXdbK1/T4MJjdXQ
- Ey5mgjbDB+PYo1MQbPYV1xPYg2qFL5nc843VxG33ysMHbMSFZNq7FPGuioImaXSSAbDN
- AUWKVd089+0ucIkDf273/STUGJ7PnaU3G8NZHsMXGTaZTPUhNv/FcPRGSlxxDLjopBEt
- DV7i6Ca8q6mT+sWe4CwzfwckKdBQ6f/0Cv9HyJHlmlx9s4+HPzFhtHMt357fSihid/cg
- 78e0lZWsJnvI4Yq3BnsqzOiyPZbIbVpDUivhIkfy2jKn1PK1/XLT02xrPBT86vE8QF0A
- jiyw==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796995094; x=1797599894; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=XJqNggdB5HoSYhfDrQLMvRMgqmDfu/oGL9MzgXbjQOU=;
- b=q+PR5MSuWUY+RjNXwQSNlyOeF5udOclMCziCM0A+HSLIodJ1j0ie+tG82Av2pXQzd/
- 7MN99ND0LoqVMHeij4eUxn8jKoli9QrrzEMab4Tkc/b+UGoWQaUcJNuOYp3tKueYXKjN
- aKj7U/pNIsQVOmf4NVr60w4gvEsBn2DVwsMh0pfqd5Pc57dJKXQBV4StOlYzDyXKKQLz
- rm6fRnjR6euJ5xehokcaA41tTuef1wZ0/JMl9v3844p+Tnxq63xGsO71WZSN6+lVBHrZ
- gZtGeXNxoislSZbZHwyM/Qe19rBf2RIoQslom21IboD76SsmwnIZFnM/KPbaiTsphOp0
- vQTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796995094; x=1797599894;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=XJqNggdB5HoSYhfDrQLMvRMgqmDfu/oGL9MzgXbjQOU=;
- b=GVDqnHj/eExQJ6ey14XsBYL0lAYgm5/Z9vt7KsUG9ZaF19iz4fTyNk/YgHKyfHdu9L
- XUB1awIQChCfM+8ngnHOaNUrc40FftSAiGFGm/b3cI/qsQMdRKK7CA54N5rz4/+EQewI
- LlQ3rQ5ZhxJkivylJrpsuVS4jOt+Ka2n+OZ5qOdvBFEa4iqK3GfH6Zcr991SdX5i489z
- 5hrXYz7sctsx6zbTI8s6GxkKDHyOoHB3BRXe9/ChEiOme5vcvMkBmc9efMIf2fuAmuBo
- 9qu+SHPl4fM4EPmILroMNhd7H19CYMrCY0tHSpuIjMOTIWrCKC+37a+KTOb7OYYZ4bi3
- xMGg==
-X-Forwarded-Encrypted: i=1;
- AL+hErFWktwFvLav3sb8Z3aePSz99zJk3wuTrBRTgpMP+6qbTxIhL2kEn+m57tQQ/q28B4XJ7zqvJEDEmw==@nongnu.org
-X-Gm-Message-State: AB4q+uEkYs32iqbhIaQ3CilZ4L8ezlxlM53gZGcoSgSiZuyqQznOq5t1
- GWDkqCUHYVNp/FRz/GvmDeQzWTSkWht+OvL/MiI95ie0P91DezqVgBA/OpNsT+7h5nkFV9e1Bo2
- FznMVdIyUoYSIafyqR6Bp4clWPPktCXM=
-X-Gm-Gg: AZFdTZeJpb5l5GgPx+AVQ/2UEFlu/Z8pYONwXXi6EP/4GIm7mBUmL+fkflH+dzEtySx
- Si32ABWWV5O1wivqPsG30QYqejLy8JouoGBKw2nDcMWC6FlKWaiPrKeCQ9rfXR/S4gEbxZmH3bG
- GgBx92i3ohN8h3FSJPDnYrtn1pRqb2A07TibjiNa4RM3zE2wTrYzrpztnJC2ZadZn9OX4P76yNq
- 5kv3QqCQl8mSAl40sY6EnNQJ/uDcCmi41of9ix039WtkEOqgr9D3n5lHV1TtVX+cnhneCYS6qMz
- +YxuayDmQ87+u/Hz2UrcCZkjqYvGCimv+j2pE5m9wwPTtwk1ujMbgiZ7o0ML9eMMsnNnxILhihb
- Sz0Ze3CcKZ1Kb37MOZqw+sISsIqlkjPWzZDCPkGPaackKDUfwman/wf19o0Us5iJ4zKDQCWqtkP
- S8NJXFlv55s5Ca4eKF+1oRPPFn8jPlsJM=
-X-Received: by 2002:a17:907:2d87:b0:c55:8652:d133 with SMTP id
- a640c23a62f3a-c55d1171e55mr192066666b.28.1796995093802; Fri, 11 Dec 2026
- 05:18:13 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <Varshit.Pandya@arm.com>)
+ id 1xbyIu-0004jM-PV; Fri, 11 Dec 2026 05:56:44 -0500
+Received: from mail-swedencentralazlp170130007.outbound.protection.outlook.com
+ ([2a01:111:f403:c202::7] helo=GVXPR05CU001.outbound.protection.outlook.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <Varshit.Pandya@arm.com>)
+ id 1xbyIs-0003Ro-J8; Fri, 11 Dec 2026 05:56:44 -0500
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
+ b=peFz9LN5IVdKn+mr6GtC2WryqD4qALUiilHImCO9L7rNPGy/91aYXGtE6wGNer86mcg6cTXgME1P3wWuWKKWpuHFvqImfU+WMnIuN0VtVqV6hFMb187crFmnahnKSJDAX2CiK339MxVCIJW5kc9goyhNm38iuZYb3Htfxh/JMDel08PZtXqdhcg07TWaMwLLJ/MwgQMolg7dPeVCikGVUyBAzAwzoW4Qsy0OXWIVhfhaQV5YwcTpbBHgSz0sMpxwQYke8ftZiZCgS8NgyYiiAko8IR65oHeayxXpz6Yo5DCsHiudfbBoUjbdp18afVPfzfl9Gvd6sTIvbFZZrjO9Og==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ovTYhwR+dLC4sVanNYyMXzRqvHWUqFHfNkckGVsWxkk=;
+ b=MQrYoXLe70IKtMHoFJIDK921yJtaRU3X3C9c3XTmdFVT/f4BZjgb1VRZa2B6stxxJ0AVjK+lTvXgpR6R/JYHhs79Q22bKTgT92zMgXG7SfiF9WLNwddVP2zWHwu6/8jzhe9hrdsTRit6Rd2vBMRrBzB+gawBfAANEg09ei6dxrwRrvzWeq5v62mFXnA7v/SqfLf0PAWX3DSzsgHa0uYiq12Cx/SoN4UbZARBw3JS81NXxWs0kCEvnEKO1zhMaGYcfq55aW2zzofx96ekBbBGhUufRM/f5gcnKr1AMajzOAgAiQWK+GQcIoVAi1kfZJHCQitJZbmo2ALUjS/au6Mtxw==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
+ 4.158.2.129) smtp.rcpttodomain=edk2.groups.io smtp.mailfrom=arm.com;
+ dmarc=pass (p=none sp=none pct=100) action=none header.from=arm.com;
+ dkim=pass (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
+ spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
+ dmarc=[1,1,header.from=arm.com])
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ovTYhwR+dLC4sVanNYyMXzRqvHWUqFHfNkckGVsWxkk=;
+ b=cnEz7sZCcN7iSPSM3ZRo4aU3s5kg8i/xNRAOcQaqTCypUmj6w+KamaCEa9KoqlW+5Hyjt497aI7hE/sBogorz2YxbABJfCZTkEMscWdOQNF3v56InX1S0BDGxaNtEc03pTG2+CzV33EEPuKxLLIs800yEeZdO4IM0SgKeqYuNmw=
+Received: from ZR0P278CA0197.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:44::8) by
+ BESPR08MB576727.eurprd08.prod.outlook.com (2603:10a6:b10:10f::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
+ 2026 10:56:33 +0000
+Received: from ZR1PEPF0000E460.eurprd04.prod.outlook.com
+ (2603:10a6:910:44:cafe::63) by ZR0P278CA0197.outlook.office365.com
+ (2603:10a6:910:44::8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 11 Dec 2026 10:56:33 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 4.158.2.129) smtp.mailfrom=arm.com;
+ dkim=pass (signature was verified)
+ header.d=arm.com;dmarc=pass action=none header.from=arm.com;
+Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
+ 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
+ client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
+Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
+ ZR1PEPF0000E460.mail.protection.outlook.com (10.167.241.58) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Fri, 11 Dec 2026 10:56:32 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=k75AX7S9kiV5T1ngczwoyrniCkQVd+80H8KXOwwJaXa/wo6AbADKAzy9OzLG3g/7HEPPNsThcim2tLn4s970NtJkIpLELBAxnGpC7xyIpBBfwtSSK1SivbVXliMZdx3KPl58ZWVTzMnryQELWV+DJF20h1S8vJy55VQAQWxEpSJj7wFy08HLCq0tEKpwCpYKftN4pET4j+Fs1QD8PtB5aQoFvZknNtS4xMJHGgDrp8wqFNljxnz1vhQlpiHIupWQSvwVR8Sh7mCD9fu3mDevH8UhEFL3UwXr3FR8FIEK+uaH51h+bIYF6BgAbb8+Iq+koCUr4awOkL2IqPf0mZCABQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ovTYhwR+dLC4sVanNYyMXzRqvHWUqFHfNkckGVsWxkk=;
+ b=s4dyUYqCfQbr11yGE0FWZQ/svGQXm5uwOEQ7cV5ZPRV/O86APnJDL0TwGOfvxSGmcW3WK6aQ7BOxnZ7Khz2Pxw3Gkosx0FTpB2oip/q2z0+Dh2h8hZotioLhuZ+JsI3REHzciNQXYQvAYemX/j4VXEGLsDzlecXB9g4YrlV4jZ/lNPbDIJtgwkkZC9EwIDW0ybMbJpiUisyPL8izvgsRvVfufZIjW3bVpqHMov9lNT4ILg9AG3/eQC5ITjGABp4vmFCvH4xJCulSHVDCFMEd8s1RDsoF3Jg1zsQ+vxgG/aNQVeVv1pMKBBrTS9XGJmCwoJWG/lkOZhM/Ku5SBksg+g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
+ header.d=arm.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ovTYhwR+dLC4sVanNYyMXzRqvHWUqFHfNkckGVsWxkk=;
+ b=cnEz7sZCcN7iSPSM3ZRo4aU3s5kg8i/xNRAOcQaqTCypUmj6w+KamaCEa9KoqlW+5Hyjt497aI7hE/sBogorz2YxbABJfCZTkEMscWdOQNF3v56InX1S0BDGxaNtEc03pTG2+CzV33EEPuKxLLIs800yEeZdO4IM0SgKeqYuNmw=
+Received: from AS4PR08MB7806.eurprd08.prod.outlook.com (2603:10a6:20b:519::7)
+ by AM8PR08MB6515.eurprd08.prod.outlook.com with HTTP via P2P;
+ Fri, 11 Dec 2026 10:55:57 +0000
+Received: from AS4PR08MB7806.eurprd08.prod.outlook.com
+ ([fe80::18f0:81:ab40:9f70]) by AS4PR08MB7806.eurprd08.prod.outlook.com
+ ([fe80::18f0:81:ab40:9f70%6]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
+ 10:55:57 +0000
+From: Varshit Pandya <Varshit.Pandya@arm.com>
+To: "devel@edk2.groups.io" <devel@edk2.groups.io>, "tdave@nvidia.com"
+ <tdave@nvidia.com>, "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>
+CC: "qemu-arm@nongnu.org" <qemu-arm@nongnu.org>, "peter.maydell@linaro.org"
+ <peter.maydell@linaro.org>, "mst@redhat.com" <mst@redhat.com>,
+ "marcel@redhat.com" <marcel@redhat.com>, "devel@edk2.groups.io"
+ <devel@edk2.groups.io>, "alwilliamson@nvidia.com" <alwilliamson@nvidia.com>,
+ "jgg@nvidia.com" <jgg@nvidia.com>, "skolothumtho@nvidia.com"
+ <skolothumtho@nvidia.com>, "ardb@kernel.org" <ardb@kernel.org>,
+ "kraxel@redhat.com" <kraxel@redhat.com>, "clg@redhat.com" <clg@redhat.com>
+Subject: Re: [edk2-devel] [PATCH v3 0/5] hw/pci, hw/arm/virt: fixed PCI BAR
+ placement
+Thread-Topic: [edk2-devel] [PATCH v3 0/5] hw/pci, hw/arm/virt: fixed PCI BAR
+ placement
+Thread-Index: AQHde+B8mceTlsGlTU6dbs1q1BAN0bdTTEkAgAR3rXo=
+Date: Fri, 11 Dec 2026 10:55:57 +0000
+Message-ID: <AS4PR08MB780660251F37FC1D7C4B697485532@AS4PR08MB7806.eurprd08.prod.outlook.com>
+References: <20261123221105.37029-1-tdave@nvidia.com>
+ <001f2abe-0f47-4631-bd6e-ba9c5e652cdc@nvidia.com>
+In-Reply-To: <001f2abe-0f47-4631-bd6e-ba9c5e652cdc@nvidia.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-GB
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-ms-reactions: allow
+Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
+ signed) header.d=none;dmarc=none action=none header.from=arm.com;
+x-ms-traffictypediagnostic: AS4PR08MB7806:EE_|AM8PR08MB6515:EE_|ZR1PEPF0000E460:EE_|BESPR08MB576727:EE_
+client-request-id: e7883150-fa2c-4aa4-9138-479e89a75e21
+request-id: 0da6bd62-4ac2-471d-b91c-08df57755600
+X-MS-Office365-Filtering-Correlation-Id: 2d35a4eb-1f7c-4113-7d32-08df57756af3
+x-checkrecipientrouted: true
+nodisclaimer: true
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam-Untrusted: BCL:0;
+ ARA:13230040|4022899009|23010399003|366016|1800799024|7416014|376014|4143699003|11063799006|6133799003|261009223027099003|13003099007|8096899003|18002099003|22082099003|261022105027099003|56012099006|261028144727099003|10067099003|261026121527099003|261026140227099003|261022075727099003|261021121427099003|261021123027099003|38070700021|261102123227099003;
+X-Microsoft-Antispam-Message-Info-Original: LF0pSf/dnq8MEF27whr8zpGLSMCO830VhLrp+H/3YF0zKaLcOzMo1RB2qLR1u3Z3fo5uf1GESl5Ir7z0fpvwRUSnSxXl4cTDd47LyqZsIaILf1VvPFLkmEd+H1nAByCFWFH5K6XdFlZxr9P2/NenuFe8qrtuhfOK3qj1hDMgOFxL7d0Buxk2F+a5o7OJMMoGpk3Y9yokE9fi0Vnt1gPEM0iaxM0zh9yQqxHSG25fq3T0IgRI4khFjXHZ8nK6BrATrrGc0r9FYEbqcO79q1Cu553jI7hDL/bn0hMw2a5BZhGQOf6PDRAb+jYgRF7VY7sgoLbPeptdmyHdl3+AkJl8870vtM5zZs6/Bpu1v32tjS9cZxqS0CZ5koqRpzdjEFSTrrscIlQZTYJL6GVntec+6JpA4CbxY3/QAvDn81DTKmupFwnLeETPLkii0ZmkV/43stRHBabdCccQAjKAUJTU5lVbFlQKkHPFlW0WXlED/YHM6uNGimnYCfLD4NUSAcexXWH4sAFpv7sELApYYRddjvcfuiuHx6IRvmcDGaS5J/IVCFpe3QJRWSmHwSfzfU/Tsv0OURZEq6xu5s49FGsBukvctMqA7XNiVtq+TcMsxYy5rNlatMgRZUiQvBGcFsrL8VhDrE9yUm+c9Z//v6AuIXH3SZiS06vcBQytDtcn8UiB6PYJpTdATuDz4w1hXdWf
+X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255; CTRY:; LANG:en;
+ SCL:1; SRV:; IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(4022899009)(23010399003)(366016)(1800799024)(7416014)(376014)(4143699003)(11063799006)(6133799003)(261009223027099003)(13003099007)(8096899003)(18002099003)(22082099003)(261022105027099003)(56012099006)(261028144727099003)(10067099003)(261026121527099003)(261026140227099003)(261022075727099003)(261021121427099003)(261021123027099003)(38070700021)(261102123227099003);
+ DIR:OUT; SFP:1101; 
+Content-Type: multipart/alternative;
+ boundary="_000_AS4PR08MB780660251F37FC1D7C4B697485532AS4PR08MB7806eurp_"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261211074640.1458998-1-radu.pascale@nxp.com>
- <20261211074640.1458998-3-radu.pascale@nxp.com>
- <CAHDi9tqp=0i2wODz27okMi5URE1vBGJO7YQ8ax2GHpUtEGTjyg@mail.gmail.com>
-In-Reply-To: <CAHDi9tqp=0i2wODz27okMi5URE1vBGJO7YQ8ax2GHpUtEGTjyg@mail.gmail.com>
-From: Alejandro Lucero <aleszlucero@gmail.com>
-Date: Fri, 11 Dec 2026 07:18:01 -0600
-X-Gm-Features: Aa3M54rpEPeNuruhzQj232cfR783hTPJvhoUBZn9Ux55LuxYuU2BOKCrY3QThFY
-Message-ID: <CAHDi9tq3EQkPaFfx9SsG-qNbEpYSF7NzTFVKYBv+pLBKqNs2Ag@mail.gmail.com>
-Subject: Re: [PATCH 2/9] hw/misc: Add i.MX95 CCM implementation
-To: Radu Pascale <radu.pascale@nxp.com>
-Cc: qemu-devel@nongnu.org, Simona Toaca <simona.toaca@nxp.com>, 
- Paolo Bonzini <pbonzini@redhat.com>, qemu-arm@nongnu.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::633;
- envelope-from=aleszlucero@gmail.com; helo=mail-ej1-x633.google.com
+X-Exchange-RoutingPolicyChecked: D1WwjLXOeUOymoa8jB2V/Rg4faLRF8xw6fYr1UiYLOt79s0IInZ4Pf0Zs4xDn5iVhqjUGbgkWnnZLXXwfSaZyUtmEGcO8L5ejp6adMaWRQ30cKBQOqGpEh/c+KAKDa7YQRxKzljd/0haMaZdaoaXDb9v1Oo3j6OrbY1a+dWrYj4dUe9EL0loVs5BJ+6vLv5iUmU0CimSQhwJ25YYaxyz82IheS6KbQ1VBhPsaNdQrhblbXaQiZn/sQUzVOAF9ufklsrni8qiifqRUxrjbUy/Qx2uWslFUR7c4ZPNyJw9Iq0uyTDKzebWbjf3o5EuqAk39He/MinOxGQ5iL58shZk1g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR08MB6515
+X-EOPAttributedMessage: 0
+X-MS-Exchange-Transport-CrossTenantHeadersStripped: ZR1PEPF0000E460.eurprd04.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs: 0da6bd62-4ac2-471d-b91c-08df57755600
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|36860700016|376014|1800799024|23010399003|14060799003|35042699022|7416014|4022899009|82310400026|18002099003|22082099003|261026121527099003|56012099006|261021123027099003|10067099003|261022105027099003|261028144727099003|261022075727099003|261021121427099003|261102123227099003|261026140227099003|11063799006|4143699003|6133799003|13003099007|261009223027099003|8096899003;
+X-Microsoft-Antispam-Message-Info: WzGj2Mz+BNbXeVOdfyPGPuzzAk/m18Qb/AfrSHSx5qQWqIcAltpJKqMbnSzflintfd9n3FlsKfV5V0tKEiv0uMAWwoOUovyjQ6IFjWi+GQHMXLaTw5tQQTomWBGUwSdLZmEPpWz4WQMGkqUtgFsbTdJwle9zqSb/XVIwCPRcniQsp53gkQnz63Y/nDgGoQR41wlaI0q761bjiWMZ3lM8kWoJwIcvTQo9k+/JY2bUZ2KVwD9EXbzihVfxnywV7bXGDbbLlEPwA6boIrYhR8ugvv84N25HZSFQUYYZg8tTW9tOuag+/RoCCz6MmpjqsFgOO0ztyb3Bni+m9gACygt64lNvJQAn/ZJgTt63nshXzTPxJ0YXRb+d+p9zrTskqOBhA0d72PpggLjZTSPzK1RkEdq0xWAPxAA89LQ5WXm9djdK2DK9skIo/igPWfqyxrcT6kMTE1O1pj2hY6hT7hEZ83tFR5usms+Y0PMXec9OBJcBc6JIyhkMoOOVfblT3WFSDMY4qPIFT+znvMpp1iqusfSqC+AKF5TioovWHS0xAs6qmXW+9rRfjIdxJOJM7+0mr9ZKRpfYT9oyBElaoVkICFE05MEc1KNc1qB9FDj22kmmjdi6EI4CvH7IKkdTEKgBsNE9SNnoa7av0+mXA9LxDX3t6GCVdg2eDSsLS6tV+Wo=
+X-Forefront-Antispam-Report: CIP:4.158.2.129; CTRY:GB; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:outbound-uk1.az.dlp.m.darktrace.com;
+ PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(36860700016)(376014)(1800799024)(23010399003)(14060799003)(35042699022)(7416014)(4022899009)(82310400026)(18002099003)(22082099003)(261026121527099003)(56012099006)(261021123027099003)(10067099003)(261022105027099003)(261028144727099003)(261022075727099003)(261021121427099003)(261102123227099003)(261026140227099003)(11063799006)(4143699003)(6133799003)(13003099007)(261009223027099003)(8096899003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: +KyiLJSLsKjIWuhrY1ra8jf5+OWZj7yuKCSh+zXz8NLmuBJ8wqv82T7a3p9g2cFN0ilUz4zAliJpsmfKJ2nOMNwKYSiRTmFsxAZYM8HnL2MRtWAFCstF8gONYA93HHyLXJ9PwJJNRKlk7j9ujwQo/P5kJXa/zNQBPUzGwdgWCyrXfhCCrZQHLM1KAoUObVuOzjCttYRUCgPbSJislRCvMghVpeEKwNp/dKCPtbPFHP2lXgz3Nm3AJgpNoXY2ss+HnIcvTvgSQoZLRxhJfFxNmdKVLmkqGW5UguHkkQPoLXf+UowMW0h0vLRdvT8UnmK3S0+yzL6pep6r7JUXeLvFPvHCZp6OjjGc1KXZG03d2bmJhTX7QUI4xnHKDGi3sZS1z453PY0VhQu+EUNEhfASBf8IqJxENlpUOGVZb8YL0R2/F36Rbye8x09aj9zygw9A
+X-OriginatorOrg: arm.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 10:56:32.5324 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2d35a4eb-1f7c-4113-7d32-08df57756af3
+X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d; Ip=[4.158.2.129];
+ Helo=[outbound-uk1.az.dlp.m.darktrace.com]
+X-MS-Exchange-CrossTenant-AuthSource: ZR1PEPF0000E460.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BESPR08MB576727
+Received-SPF: pass client-ip=2a01:111:f403:c202::7;
+ envelope-from=Varshit.Pandya@arm.com;
+ helo=GVXPR05CU001.outbound.protection.outlook.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Fri, 11 Dec 2026 08:55:10 -0500
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -119,698 +172,182 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Sorry, the test-hmp / a55-platform leak note above was pasted here by
-mistake, it belongs to patch 3/9 (SRC) :(
+--_000_AS4PR08MB780660251F37FC1D7C4B697485532AS4PR08MB7806eurp_
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 
-For this patch (hw/misc/imx95_ccm.c), I found a few issues:
+Hello Tushar,
 
-In imx95_gpr_read()/write(), gpr_mem is registered with size 0x500 while
-IMX95_CCM_GPR_MAX is 16 (0x100 bytes per row). Accessing offset >=3D 0x100
-(e.g. readl 0x44454900 via qtest) triggers UBSan:
+Please raise a GitHub PR for the changes since we use that workflow now.
+The corresponding reviewers and maintainers for your changes would be autom=
+atically added.
+This link should help https://www.tianocore.org/tianocore-wiki.github.io/de=
+velopment/contribution-guides/github_pr_tips.html
 
-../hw/misc/imx95_ccm.c:185:24: runtime error: index 16 out of bounds
-for type 'uint32_t'
+Thanks,
+Varshit.
 
-In imx95_oscpll_read() and imx95_lpcg_read(), accessing offsets 0x34 or
-0x38 within a 0x40 block (e.g. readl 0x44455034 or readl 0x44458034)
-evaluates reg =3D 13, indexing both s->oscpll / s->lpcg and the global
-oscpll_lpcg_regs array out of bounds, crashing QEMU under ASan:
+From: Tushar Dave via devel <tdave=3Dnvidia.com@groups.io>
+Date: Tuesday, 8 December 2026 at 21:13
+To: qemu-devel@nongnu.org <qemu-devel@nongnu.org>
+Cc: qemu-arm@nongnu.org <qemu-arm@nongnu.org>; peter.maydell@linaro.org <pe=
+ter.maydell@linaro.org>; mst@redhat.com <mst@redhat.com>; marcel@redhat.com=
+ <marcel@redhat.com>; devel@edk2.groups.io <devel@edk2.groups.io>; alwillia=
+mson@nvidia.com <alwilliamson@nvidia.com>; jgg@nvidia.com <jgg@nvidia.com>;=
+ skolothumtho@nvidia.com <skolothumtho@nvidia.com>; ardb@kernel.org <ardb@k=
+ernel.org>; kraxel@redhat.com <kraxel@redhat.com>; clg@redhat.com <clg@redh=
+at.com>
+Subject: Re: [edk2-devel] [PATCH v3 0/5] hw/pci, hw/arm/virt: fixed PCI BAR=
+ placement
 
-../hw/misc/imx95_ccm.c:228:22: runtime error: index 13 out of bounds
-for type 'uint32_t'
-../hw/misc/imx95_ccm.c:230:56: runtime error: index 13 out of bounds
-for type 'char *'
-ERROR: AddressSanitizer: global-buffer-overflow ... in imx95_oscpll_read
 
-Adding bounds checks on the computed indices (and logging
-LOG_GUEST_ERROR) along with .valid constraints on imx95_ccm_ops would
-prevent this.
 
-Also, vmstate_imx95_ccm serializes clk_root, gpr, and oscpll, but omits
-lpcg, and you can switch from device_class_set_legacy_reset() to
-ResettableClass (rc->phases.hold).
+On 11/23/2026 4:11 PM, Tushar Dave wrote:
+> This patch series introduces a mechanism to specify Guest Physical Addres=
+ses
+> (GPAs) for PCI BARs, allowing explicit placement of guest MMIO BAR addres=
+ses
+> to match host physical addresses for assigned devices.
 
-El vie, 11 dic 2026 a la(s) 4:11=E2=80=AFa.m., Alejandro Lucero
-(aleszlucero@gmail.com) escribi=C3=B3:
+Gentle ping on v3. I would appreciate your review. Thank you.
+
+-Tushar
+
+
+-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+Groups.io Links: You receive all messages sent to this group.
+View/Reply Online (#122302): https://edk2.groups.io/g/devel/message/122302
+Mute This Topic: https://groups.io/mt/122425453/8778942
+Group Owner: devel+owner@edk2.groups.io
+Unsubscribe: https://edk2.groups.io/g/devel/unsub [varshit.pandya@arm.com]
+-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+
+
+IMPORTANT NOTICE: The contents of this email and any attachments are confid=
+ential and may also be privileged. If you are not the intended recipient, p=
+lease notify the sender immediately and do not disclose the contents to any=
+ other person, use it for any purpose, or store or copy the information in =
+any medium. Thank you.
+
+--_000_AS4PR08MB780660251F37FC1D7C4B697485532AS4PR08MB7806eurp_
+Content-Type: text/html; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
 >
-> Running test-hmp (/aarch64/hmp/imx95-evk) with LeakSanitizer enabled
-> fails with a 106-byte direct leak in print_type_str()
-> (qapi/string-output-visitor.c):
->
-> Direct leak of 106 byte(s) in 5 object(s) allocated from:
-> #0 in malloc
-> ...
-> #5 in print_type_str ../qapi/string-output-visitor.c:282
-> #6 in visit_type_str ../qapi/qapi-visit-core.c:349
-> #7 in get_link ../hw/core/qdev-properties.c:1108
-> #8 in get_prop_array ../hw/core/qdev-properties.c:835
->
-> This happens when info qtree prints the 6-element
-> DEFINE_PROP_LINK_ARRAY("a55-platform", ...) property, hitting an
-> existing leak in StringOutputVisitor when visiting lists of strings.
-> Since ASan/LSan CI jobs run test-hmp, merging this before
-> StringOutputVisitor is fixed will break CI.
-> Also, can switch from device_class_set_legacy_reset() to
-> ResettableClass (rc->phases.hold).
->
-> El vie, 11 dic 2026 a la(s) 1:47=E2=80=AFa.m., Radu Pascale
-> (radu.pascale@nxp.com) escribi=C3=B3:
-> >
-> > From: Simona Toaca <simona.toaca@nxp.com>
-> >
-> > The Clock Control Module implementation provides the needed register
-> > interface for the software to set/read clock frequencies and other
-> > settings with which this module is concerned. Internally, no clock
-> > frequencies are computed yet, since there is no need.
-> >
-> > Signed-off-by: Simona Toaca <simona.toaca@nxp.com>
-> > Signed-off-by: Radu Pascale <radu.pascale@nxp.com>
-> > ---
-> >  hw/misc/Kconfig             |   4 +
-> >  hw/misc/imx95_ccm.c         | 424 ++++++++++++++++++++++++++++++++++++
-> >  hw/misc/meson.build         |   1 +
-> >  hw/misc/trace-events        |  10 +
-> >  include/hw/misc/imx95_ccm.h |  87 ++++++++
-> >  5 files changed, 526 insertions(+)
-> >  create mode 100644 hw/misc/imx95_ccm.c
-> >  create mode 100644 include/hw/misc/imx95_ccm.h
-> >
-> > diff --git a/hw/misc/Kconfig b/hw/misc/Kconfig
-> > index b9f95bc5ba..cadfcac789 100644
-> > --- a/hw/misc/Kconfig
-> > +++ b/hw/misc/Kconfig
-> > @@ -137,6 +137,10 @@ config FSL_IMX8MP_CCM
-> >  config FSL_IMX95_ANALOG
-> >      bool
-> >
-> > +config FSL_IMX95_CCM
-> > +    bool
-> > +    select IMX_CCM
-> > +
-> >  config STM32_RCC
-> >      bool
-> >
-> > diff --git a/hw/misc/imx95_ccm.c b/hw/misc/imx95_ccm.c
-> > new file mode 100644
-> > index 0000000000..4ff9ee909e
-> > --- /dev/null
-> > +++ b/hw/misc/imx95_ccm.c
-> > @@ -0,0 +1,424 @@
-> > +/*
-> > + * i.MX 95 CCM IP block emulation code
-> > + *
-> > + * Copyright 2025 NXP
-> > + *
-> > + * Author: Simona Toaca, <simona.toaca@nxp.com>
-> > + *
-> > + * Based on hw/misc/imx8mp_ccm.c
-> > + *
-> > + * SPDX-License-Identifier: GPL-2.0-or-later
-> > + */
-> > +
-> > +#include "qemu/osdep.h"
-> > +#include "qemu/log.h"
-> > +
-> > +#include "hw/misc/imx95_ccm.h"
-> > +#include "migration/vmstate.h"
-> > +#include "qapi/error.h"
-> > +#include "trace.h"
-> > +
-> > +#define CLOCK_ROOT_INDEX(offset)   ((offset) / 0x80)
-> > +#define CLOCK_ROOT_BITOP(offset)   ((offset) % 0x80)
-> > +
-> > +#define GPR_INDEX(offset)   ((offset) >> 4)
-> > +#define GPR_BITOP(offset)   ((offset) & (hwaddr)0xF)
-> > +
-> > +#define OSCPLL_LPCG_INDEX(offset)   ((offset) / 0x40)
-> > +#define OSCPLL_LPCG_REG(offset)     (((offset) % 0x40) >> 2)
-> > +
-> > +#define CCM_AUTHEN_RESET        (0xFFFF0000)
-> > +#define CCM_STATUS1_RESET       (0x0000FFFF)
-> > +#define OSCPLL_DIRECT_RESET     (0x00000001)
-> > +#define LPCG_DIRECT_RESET       (0x000F0001)
-> > +#define CCM_DIRECT_ON           BIT(0)
-> > +#define CCM_STATUS0_ON          BIT(0)
-> > +
-> > +static void imx95_ccm_reset(DeviceState *dev)
-> > +{
-> > +    IMX95CCMState *s =3D IMX95_CCM(dev);
-> > +    int i;
-> > +
-> > +    memset(s->clk_root, 0, sizeof(s->clk_root));
-> > +    memset(s->gpr, 0, sizeof(s->gpr));
-> > +    memset(s->oscpll, 0, sizeof(s->oscpll));
-> > +    memset(s->lpcg, 0, sizeof(s->lpcg));
-> > +
-> > +    for (i =3D 0; i < IMX95_CCM_CLK_ROOTS_MAX; i++) {
-> > +        s->clk_root[IMX95_CLOCK_ROOT_AUTHEN][i] =3D CCM_AUTHEN_RESET;
-> > +    }
-> > +
-> > +    /* Odd columns hold the GPR AUTHEN registers */
-> > +    for (i =3D 1; i < IMX95_CCM_GPR_MAX; i +=3D 2) {
-> > +        s->gpr[IMX95_GPR_SHARED][i] =3D CCM_AUTHEN_RESET;
-> > +        s->gpr[IMX95_GPR_PRIVATE][i] =3D CCM_AUTHEN_RESET;
-> > +    }
-> > +
-> > +    for (i =3D 0; i < IMX95_CCM_OSCPLL_MAX; i++) {
-> > +        s->oscpll[IMX95_OSCPLL_DIRECT][i] =3D OSCPLL_DIRECT_RESET;
-> > +        s->oscpll[IMX95_OSCPLL_STATUS0][i] =3D CCM_STATUS0_ON;
-> > +        s->oscpll[IMX95_OSCPLL_STATUS1][i] =3D CCM_STATUS1_RESET;
-> > +        s->oscpll[IMX95_OSCPLL_AUTHEN][i] =3D CCM_AUTHEN_RESET;
-> > +    }
-> > +
-> > +    for (i =3D 0; i < IMX95_CCM_LPCG_MAX; i++) {
-> > +        s->lpcg[IMX95_LPCG_DIRECT][i] =3D LPCG_DIRECT_RESET;
-> > +        s->lpcg[IMX95_LPCG_STATUS0][i] =3D CCM_STATUS0_ON;
-> > +        s->lpcg[IMX95_LPCG_STATUS1][i] =3D CCM_STATUS1_RESET;
-> > +        s->lpcg[IMX95_LPCG_AUTHEN][i] =3D CCM_AUTHEN_RESET;
-> > +    }
-> > +}
-> > +
-> > +enum {
-> > +    CLOCK_ROOT_BITOP_NONE   =3D 0x00,
-> > +    CLOCK_ROOT_BITOP_SET    =3D 0x04,
-> > +    CLOCK_ROOT_BITOP_CLR    =3D 0x08,
-> > +    CLOCK_ROOT_BITOP_TOG    =3D 0x0C,
-> > +    CLOCK_ROOT_BITOP_STATUS =3D 0x20,
-> > +    CLOCK_ROOT_BITOP_AUTHEN =3D 0x30
-> > +};
-> > +
-> > +enum {
-> > +    GPR_BITOP_NONE   =3D 0x00,
-> > +    GPR_BITOP_SET    =3D 0x04,
-> > +    GPR_BITOP_CLR    =3D 0x08,
-> > +    GPR_BITOP_TOG    =3D 0x0C,
-> > +};
-> > +
-> > +static const char *clk_root_regs[] =3D {
-> > +    [CLOCK_ROOT_BITOP_NONE]    =3D "CTRL",
-> > +    [CLOCK_ROOT_BITOP_SET]     =3D "CTRL SET",
-> > +    [CLOCK_ROOT_BITOP_CLR]     =3D "CTRL CLR",
-> > +    [CLOCK_ROOT_BITOP_TOG]     =3D "CTRL TOG",
-> > +    [CLOCK_ROOT_BITOP_STATUS]  =3D "STATUS",
-> > +    [CLOCK_ROOT_BITOP_AUTHEN]  =3D "AUTHEN",
-> > +};
-> > +
-> > +static const char *oscpll_lpcg_regs[IMX95_OSCPLL_MAX_REGS] =3D {
-> > +    [IMX95_OSCPLL_DIRECT]      =3D "DIRECT",
-> > +    [IMX95_OSCPLL_LPM_STATUS0] =3D "LPM_STATUS0",
-> > +    [IMX95_OSCPLL_LPM_STATUS1] =3D "LPM_STATUS1",
-> > +    [IMX95_OSCPLL_LPM0]        =3D "LPM0",
-> > +    [IMX95_OSCPLL_LPM1]        =3D "LPM1",
-> > +    [IMX95_OSCPLL_LPM_CUR]     =3D "LPM_CUR",
-> > +    [IMX95_OSCPLL_STATUS0]     =3D "STATUS0",
-> > +    [IMX95_OSCPLL_STATUS1]     =3D "STATUS1",
-> > +    [IMX95_OSCPLL_AUTHEN]      =3D "AUTHEN",
-> > +};
-> > +
-> > +static uint64_t imx95_clk_root_read(void *opaque, hwaddr offset,
-> > +                                    unsigned size)
-> > +{
-> > +    IMX95CCMState *s =3D IMX95_CCM(opaque);
-> > +    const uint32_t bitop =3D CLOCK_ROOT_BITOP(offset);
-> > +    const uint32_t index =3D CLOCK_ROOT_INDEX(offset);
-> > +    uint64_t value =3D 0;
-> > +
-> > +    switch (bitop) {
-> > +    case CLOCK_ROOT_BITOP_NONE:
-> > +    case CLOCK_ROOT_BITOP_SET:
-> > +    case CLOCK_ROOT_BITOP_CLR:
-> > +    case CLOCK_ROOT_BITOP_TOG:
-> > +        value =3D s->clk_root[IMX95_CLOCK_ROOT_CONTROL][index];
-> > +        break;
-> > +    case CLOCK_ROOT_BITOP_STATUS:
-> > +        value =3D s->clk_root[IMX95_CLOCK_ROOT_STATUS][index];
-> > +        break;
-> > +    case CLOCK_ROOT_BITOP_AUTHEN:
-> > +        value =3D s->clk_root[IMX95_CLOCK_ROOT_AUTHEN][index];
-> > +        break;
-> > +    default:
-> > +        qemu_log_mask(LOG_GUEST_ERROR, "%s: Bad offset 0x%" HWADDR_PRI=
-x "\n",
-> > +                      __func__, offset);
-> > +        return 0;
-> > +    }
-> > +
-> > +    trace_imx95_ccm_clk_root_read(index, clk_root_regs[bitop], value);
-> > +
-> > +    return value;
-> > +}
-> > +
-> > +static void imx95_clk_root_write(void *opaque, hwaddr offset,
-> > +                                 uint64_t value, unsigned size)
-> > +{
-> > +    IMX95CCMState *s =3D IMX95_CCM(opaque);
-> > +    const uint32_t bitop =3D CLOCK_ROOT_BITOP(offset);
-> > +    const uint32_t index =3D CLOCK_ROOT_INDEX(offset);
-> > +
-> > +    switch (bitop) {
-> > +    case CLOCK_ROOT_BITOP_NONE:
-> > +        s->clk_root[IMX95_CLOCK_ROOT_CONTROL][index] =3D value;
-> > +        break;
-> > +    case CLOCK_ROOT_BITOP_SET:
-> > +        s->clk_root[IMX95_CLOCK_ROOT_CONTROL][index] |=3D value;
-> > +        break;
-> > +    case CLOCK_ROOT_BITOP_CLR:
-> > +        s->clk_root[IMX95_CLOCK_ROOT_CONTROL][index] &=3D ~value;
-> > +        break;
-> > +    case CLOCK_ROOT_BITOP_TOG:
-> > +        s->clk_root[IMX95_CLOCK_ROOT_CONTROL][index] ^=3D value;
-> > +        break;
-> > +    case CLOCK_ROOT_BITOP_STATUS:
-> > +        qemu_log_mask(LOG_GUEST_ERROR,
-> > +                      "%s: write to read-only offset 0x%" HWADDR_PRIx =
-"\n",
-> > +                      __func__, offset);
-> > +        return;
-> > +    case CLOCK_ROOT_BITOP_AUTHEN:
-> > +        s->clk_root[IMX95_CLOCK_ROOT_AUTHEN][index] =3D value;
-> > +        break;
-> > +    default:
-> > +        qemu_log_mask(LOG_GUEST_ERROR, "%s: Bad offset 0x%" HWADDR_PRI=
-x "\n",
-> > +                      __func__, offset);
-> > +        return;
-> > +    }
-> > +
-> > +    trace_imx95_ccm_clk_root_write(index, clk_root_regs[bitop], value)=
-;
-> > +}
-> > +
-> > +static uint64_t imx95_gpr_read(void *opaque, hwaddr offset, unsigned s=
-ize)
-> > +{
-> > +    IMX95CCMState *s =3D IMX95_CCM(opaque);
-> > +    const uint32_t row =3D offset / GPR_PRIVATE_BASE_OFFSET;
-> > +    const uint32_t col =3D GPR_INDEX(offset % GPR_PRIVATE_BASE_OFFSET)=
-;
-> > +    uint64_t value;
-> > +
-> > +    value =3D s->gpr[row][col];
-> > +
-> > +    trace_imx95_ccm_gpr_read(row =3D=3D IMX95_GPR_PRIVATE ? "PRIVATE" =
-: "SHARED",
-> > +                             col / 2, col % 2 ? "_AUTHEN" : "", value)=
-;
-> > +
-> > +    return value;
-> > +}
-> > +
-> > +static void imx95_gpr_write(void *opaque, hwaddr offset,
-> > +                            uint64_t value, unsigned size)
-> > +{
-> > +    IMX95CCMState *s =3D IMX95_CCM(opaque);
-> > +    const uint32_t row =3D offset / GPR_PRIVATE_BASE_OFFSET;
-> > +    const uint32_t col =3D GPR_INDEX(offset % GPR_PRIVATE_BASE_OFFSET)=
-;
-> > +    const uint32_t bitop =3D GPR_BITOP(offset);
-> > +
-> > +    switch (bitop) {
-> > +    case GPR_BITOP_NONE:
-> > +        s->gpr[row][col] =3D value;
-> > +        break;
-> > +    case GPR_BITOP_SET:
-> > +        s->gpr[row][col] |=3D value;
-> > +        break;
-> > +    case GPR_BITOP_CLR:
-> > +        s->gpr[row][col] &=3D ~value;
-> > +        break;
-> > +    case GPR_BITOP_TOG:
-> > +        s->gpr[row][col] ^=3D value;
-> > +        break;
-> > +    }
-> > +
-> > +    trace_imx95_ccm_gpr_write(row =3D=3D IMX95_GPR_PRIVATE ? "PRIVATE"=
- : "SHARED",
-> > +                              col / 2, col % 2 ? "_AUTHEN" : "", value=
-);
-> > +}
-> > +
-> > +static uint64_t imx95_oscpll_read(void *opaque, hwaddr offset,
-> > +                                  unsigned size)
-> > +{
-> > +    IMX95CCMState *s =3D IMX95_CCM(opaque);
-> > +    const uint32_t reg =3D OSCPLL_LPCG_REG(offset);
-> > +    const uint32_t index =3D OSCPLL_LPCG_INDEX(offset);
-> > +    uint64_t value;
-> > +
-> > +    value =3D s->oscpll[reg][index];
-> > +
-> > +    trace_imx95_ccm_oscpll_read(index, oscpll_lpcg_regs[reg], value);
-> > +
-> > +    return value;
-> > +}
-> > +
-> > +static void imx95_oscpll_write(void *opaque, hwaddr offset,
-> > +                               uint64_t value, unsigned size)
-> > +{
-> > +    IMX95CCMState *s =3D IMX95_CCM(opaque);
-> > +    const uint32_t reg =3D OSCPLL_LPCG_REG(offset);
-> > +    const uint32_t index =3D OSCPLL_LPCG_INDEX(offset);
-> > +
-> > +    switch (reg) {
-> > +    case IMX95_OSCPLL_DIRECT:
-> > +    case IMX95_OSCPLL_LPM0:
-> > +    case IMX95_OSCPLL_LPM1:
-> > +    case IMX95_OSCPLL_AUTHEN:
-> > +        s->oscpll[reg][index] =3D value;
-> > +        break;
-> > +    default:
-> > +        qemu_log_mask(LOG_GUEST_ERROR,
-> > +                      "%s: Write to read-only %s at 0x%" HWADDR_PRIx "=
-\n",
-> > +                      __func__, oscpll_lpcg_regs[reg], offset);
-> > +        break;
-> > +    }
-> > +
-> > +    trace_imx95_ccm_oscpll_write(index, oscpll_lpcg_regs[reg], value);
-> > +}
-> > +
-> > +static uint64_t imx95_lpcg_read(void *opaque, hwaddr offset,
-> > +                                unsigned size)
-> > +{
-> > +    IMX95CCMState *s =3D IMX95_CCM(opaque);
-> > +    const uint32_t reg =3D OSCPLL_LPCG_REG(offset);
-> > +    const uint32_t index =3D OSCPLL_LPCG_INDEX(offset);
-> > +    uint64_t value;
-> > +
-> > +    value =3D s->lpcg[reg][index];
-> > +
-> > +    trace_imx95_ccm_lpcg_read(index, oscpll_lpcg_regs[reg], value);
-> > +
-> > +    return value;
-> > +}
-> > +
-> > +static void imx95_lpcg_write(void *opaque, hwaddr offset,
-> > +                             uint64_t value, unsigned size)
-> > +{
-> > +    IMX95CCMState *s =3D IMX95_CCM(opaque);
-> > +    const uint32_t reg =3D OSCPLL_LPCG_REG(offset);
-> > +    const uint32_t index =3D OSCPLL_LPCG_INDEX(offset);
-> > +
-> > +    trace_imx95_ccm_lpcg_write(index, oscpll_lpcg_regs[reg], value);
-> > +
-> > +    switch (reg) {
-> > +    case IMX95_LPCG_DIRECT:
-> > +        s->lpcg[reg][index] =3D value;
-> > +        if (value & CCM_DIRECT_ON) {
-> > +            s->lpcg[IMX95_LPCG_STATUS0][index] |=3D CCM_STATUS0_ON;
-> > +        } else {
-> > +            s->lpcg[IMX95_LPCG_STATUS0][index] &=3D ~CCM_STATUS0_ON;
-> > +        }
-> > +        break;
-> > +    case IMX95_LPCG_LPM0:
-> > +    case IMX95_LPCG_LPM1:
-> > +    case IMX95_LPCG_LPM_CUR:
-> > +    case IMX95_LPCG_AUTHEN:
-> > +        s->lpcg[reg][index] =3D value;
-> > +        break;
-> > +    default:
-> > +        qemu_log_mask(LOG_GUEST_ERROR,
-> > +                      "%s: write to read-only %s at 0x%" HWADDR_PRIx "=
-\n",
-> > +                      __func__, oscpll_lpcg_regs[reg], offset);
-> > +        break;
-> > +    }
-> > +}
-> > +
-> > +static const struct MemoryRegionOps imx95_ccm_ops[] =3D {
-> > +    {
-> > +        .read =3D imx95_clk_root_read,
-> > +        .write =3D imx95_clk_root_write,
-> > +        .endianness =3D DEVICE_LITTLE_ENDIAN,
-> > +        .impl =3D {
-> > +            .min_access_size =3D 4,
-> > +            .max_access_size =3D 4,
-> > +            .unaligned =3D false,
-> > +        },
-> > +    },
-> > +    {
-> > +        .read =3D imx95_gpr_read,
-> > +        .write =3D imx95_gpr_write,
-> > +        .endianness =3D DEVICE_LITTLE_ENDIAN,
-> > +        .impl =3D {
-> > +            .min_access_size =3D 4,
-> > +            .max_access_size =3D 4,
-> > +            .unaligned =3D false,
-> > +        },
-> > +    },
-> > +    {
-> > +        .read =3D imx95_oscpll_read,
-> > +        .write =3D imx95_oscpll_write,
-> > +        .endianness =3D DEVICE_LITTLE_ENDIAN,
-> > +        .impl =3D {
-> > +            .min_access_size =3D 4,
-> > +            .max_access_size =3D 4,
-> > +            .unaligned =3D false,
-> > +        },
-> > +    },
-> > +    {
-> > +        .read =3D imx95_lpcg_read,
-> > +        .write =3D imx95_lpcg_write,
-> > +        .endianness =3D DEVICE_LITTLE_ENDIAN,
-> > +        .impl =3D {
-> > +            .min_access_size =3D 4,
-> > +            .max_access_size =3D 4,
-> > +            .unaligned =3D false,
-> > +        },
-> > +    },
-> > +};
-> > +
-> > +static void imx95_ccm_init(Object *obj)
-> > +{
-> > +    SysBusDevice *sd =3D SYS_BUS_DEVICE(obj);
-> > +    IMX95CCMState *s =3D IMX95_CCM(obj);
-> > +    int i;
-> > +
-> > +    struct {
-> > +        MemoryRegion *region;
-> > +        hwaddr offset;
-> > +        uint64_t size;
-> > +        const char *name;
-> > +    } imx95_ccm_mem_regs[] =3D {
-> > +        { &s->clk_root_mem, 0x0,
-> > +          IMX95_CCM_CLK_ROOTS_MEM_SIZE, TYPE_IMX95_CCM ".clkroot" },
-> > +        { &s->gpr_mem, 0x4800,
-> > +          IMX95_CCM_GPR_MEM_SIZE, TYPE_IMX95_CCM ".gpr" },
-> > +        { &s->oscpll_mem, 0x5000,
-> > +          IMX95_CCM_OSCPLL_MEM_SIZE, TYPE_IMX95_CCM ".oscpll" },
-> > +        { &s->lpcg_mem, 0x8000,
-> > +          IMX95_CCM_LPCG_MEM_SIZE, TYPE_IMX95_CCM ".lpcg" },
-> > +    };
-> > +
-> > +    memory_region_init(&s->iomem, obj, TYPE_IMX95_CCM, IMX95_CCM_MEM_S=
-IZE);
-> > +
-> > +    for (i =3D 0; i < ARRAY_SIZE(imx95_ccm_mem_regs); i++) {
-> > +        memory_region_init_io(imx95_ccm_mem_regs[i].region,
-> > +                              obj,
-> > +                              &imx95_ccm_ops[i],
-> > +                              s,
-> > +                              imx95_ccm_mem_regs[i].name,
-> > +                              imx95_ccm_mem_regs[i].size);
-> > +        memory_region_add_subregion(&s->iomem, imx95_ccm_mem_regs[i].o=
-ffset,
-> > +                                    imx95_ccm_mem_regs[i].region);
-> > +    }
-> > +
-> > +    sysbus_init_mmio(sd, &s->iomem);
-> > +}
-> > +
-> > +static const VMStateDescription imx95_ccm_vmstate =3D {
-> > +    .name =3D TYPE_IMX95_CCM,
-> > +    .version_id =3D 1,
-> > +    .minimum_version_id =3D 1,
-> > +    .fields =3D (const VMStateField[]) {
-> > +        VMSTATE_UINT32_2DARRAY(clk_root, IMX95CCMState,
-> > +                               IMX95_CLOCK_ROOT_MAX_REGS,
-> > +                               IMX95_CCM_CLK_ROOTS_MAX),
-> > +        VMSTATE_UINT32_2DARRAY(gpr, IMX95CCMState,
-> > +                               IMX95_GPR_MAX_REGS,
-> > +                               IMX95_CCM_GPR_MAX),
-> > +        VMSTATE_UINT32_2DARRAY(oscpll, IMX95CCMState,
-> > +                               IMX95_OSCPLL_MAX_REGS,
-> > +                               IMX95_CCM_OSCPLL_MAX),
-> > +        VMSTATE_END_OF_LIST()
-> > +    },
-> > +};
-> > +
-> > +static void imx95_ccm_class_init(ObjectClass *klass, const void *data)
-> > +{
-> > +    DeviceClass *dc =3D DEVICE_CLASS(klass);
-> > +
-> > +    device_class_set_legacy_reset(dc, imx95_ccm_reset);
-> > +    dc->vmsd  =3D &imx95_ccm_vmstate;
-> > +    dc->desc  =3D "i.MX 95 Clock Control Module";
-> > +}
-> > +
-> > +static const TypeInfo imx95_ccm_types[] =3D {
-> > +    {
-> > +        .name          =3D TYPE_IMX95_CCM,
-> > +        .parent        =3D TYPE_IMX_CCM,
-> > +        .instance_size =3D sizeof(IMX95CCMState),
-> > +        .instance_init =3D imx95_ccm_init,
-> > +        .class_init    =3D imx95_ccm_class_init,
-> > +    },
-> > +};
-> > +
-> > +DEFINE_TYPES(imx95_ccm_types);
-> > diff --git a/hw/misc/meson.build b/hw/misc/meson.build
-> > index 5b3cf8ae4a..e5b8735f22 100644
-> > --- a/hw/misc/meson.build
-> > +++ b/hw/misc/meson.build
-> > @@ -74,6 +74,7 @@ system_ss.add(when: 'CONFIG_FSL_IMX7_SRC', if_true: f=
-iles('imx7_src.c'))
-> >  system_ss.add(when: 'CONFIG_FSL_IMX8MP_ANALOG', if_true: files('imx8mp=
-_analog.c'))
-> >  system_ss.add(when: 'CONFIG_FSL_IMX8MP_CCM', if_true: files('imx8mp_cc=
-m.c'))
-> >  system_ss.add(when: 'CONFIG_FSL_IMX95_ANALOG', if_true: files('imx95_a=
-nalog.c'))
-> > +system_ss.add(when: 'CONFIG_FSL_IMX95_CCM', if_true: files('imx95_ccm.=
-c'))
-> >  system_ss.add(when: 'CONFIG_IMX_CCM', if_true: files('imx_ccm.c'))
-> >  system_ss.add(when: 'CONFIG_IMX_RNG', if_true: files('imx_rngc.c'))
-> >  system_ss.add(when: 'CONFIG_MAX78000_AES', if_true: files('max78000_ae=
-s.c'))
-> > diff --git a/hw/misc/trace-events b/hw/misc/trace-events
-> > index 962997a05d..cb1e72da55 100644
-> > --- a/hw/misc/trace-events
-> > +++ b/hw/misc/trace-events
-> > @@ -300,6 +300,16 @@ imx31_ccm_write(const char *reg, uint32_t value) "=
-reg[%s] <=3D 0x%" PRIx32
-> >  imx95_analog_pll_read(int pll, uint64_t reg, uint32_t value)   "pll %d=
- reg 0x%"PRIx64" value 0x%"PRIx32
-> >  imx95_analog_pll_write(int pll, uint64_t reg, uint32_t value)  "pll %d=
- reg 0x%"PRIx64" value 0x%"PRIx32
-> >
-> > +# imx95_ccm.c
-> > +imx95_ccm_clk_root_read(uint32_t idx, const char *reg, uint64_t value)=
- "clk_root[%u][%s] =3D 0x%"PRIx64
-> > +imx95_ccm_clk_root_write(uint32_t idx, const char *reg, uint64_t value=
-) "clk_root[%u][%s] <- 0x%"PRIx64
-> > +imx95_ccm_gpr_read(const char *type, uint32_t idx, const char *reg, ui=
-nt64_t value) "GPR_%s%u%s =3D 0x%"PRIx64
-> > +imx95_ccm_gpr_write(const char *type, uint32_t idx, const char *reg, u=
-int64_t value) "GPR_%s%u%s <- 0x%"PRIx64
-> > +imx95_ccm_oscpll_read(uint32_t idx, const char *reg, uint64_t value) "=
-oscpll[%u][%s] =3D 0x%"PRIx64
-> > +imx95_ccm_oscpll_write(uint32_t idx, const char *reg, uint64_t value) =
-"oscpll[%u][%s] <- 0x%"PRIx64
-> > +imx95_ccm_lpcg_read(uint32_t idx, const char *reg, uint64_t value) "lp=
-cg[%u][%s] =3D 0x%"PRIx64
-> > +imx95_ccm_lpcg_write(uint32_t idx, const char *reg, uint64_t value) "l=
-pcg[%u][%s] <- 0x%"PRIx64
-> > +
-> >  # iotkit-sysinfo.c
-> >  iotkit_sysinfo_read(uint64_t offset, uint64_t data, unsigned size) "Io=
-TKit SysInfo read: offset 0x%" PRIx64 " data 0x%" PRIx64 " size %u"
-> >  iotkit_sysinfo_write(uint64_t offset, uint64_t data, unsigned size) "I=
-oTKit SysInfo write: offset 0x%" PRIx64 " data 0x%" PRIx64 " size %u"
-> > diff --git a/include/hw/misc/imx95_ccm.h b/include/hw/misc/imx95_ccm.h
-> > new file mode 100644
-> > index 0000000000..c0db4f8e64
-> > --- /dev/null
-> > +++ b/include/hw/misc/imx95_ccm.h
-> > @@ -0,0 +1,87 @@
-> > +/*
-> > + * i.MX 95 CCM IP block emulation code
-> > + *
-> > + * Copyright 2025 NXP
-> > + *
-> > + * Author: Simona Toaca, <simona.toaca@nxp.com>
-> > + *
-> > + * SPDX-License-Identifier: GPL-2.0-or-later
-> > + */
-> > +
-> > +#ifndef IMX95_CCM_H
-> > +#define IMX95_CCM_H
-> > +
-> > +#include "hw/misc/imx_ccm.h"
-> > +#include "qom/object.h"
-> > +
-> > +#define IMX95_CCM_MEM_SIZE (0xbff4)
-> > +#define IMX95_CCM_CLK_ROOTS_MEM_SIZE (0x3d30 + 0x4)
-> > +#define IMX95_CCM_GPR_MEM_SIZE       (0x4cfc - 0x4800 + 0x4)
-> > +#define IMX95_CCM_OSCPLL_MEM_SIZE    (0x59b0 - 0x5000 + 0x4)
-> > +#define IMX95_CCM_LPCG_MEM_SIZE      (0xbff0 - 0x8000 + 0x4)
-> > +
-> > +#define IMX95_CCM_CLK_ROOTS_MAX (123)
-> > +#define IMX95_CCM_GPR_MAX (16)
-> > +#define IMX95_CCM_OSCPLL_MAX (39)
-> > +#define IMX95_CCM_LPCG_MAX (256)
-> > +
-> > +#define GPR_PRIVATE_BASE_OFFSET (0x400)
-> > +
-> > +#define TYPE_IMX95_CCM "imx95.ccm"
-> > +OBJECT_DECLARE_SIMPLE_TYPE(IMX95CCMState, IMX95_CCM)
-> > +
-> > +enum IMX95ClockRootRegisters {
-> > +    IMX95_CLOCK_ROOT_CONTROL =3D 0,
-> > +    IMX95_CLOCK_ROOT_STATUS  =3D 1,
-> > +    IMX95_CLOCK_ROOT_AUTHEN  =3D 2,
-> > +    IMX95_CLOCK_ROOT_MAX_REGS
-> > +};
-> > +
-> > +enum IMX95GPRRegisters {
-> > +    IMX95_GPR_SHARED  =3D 0,
-> > +    IMX95_GPR_PRIVATE =3D 1,
-> > +    IMX95_GPR_MAX_REGS
-> > +};
-> > +
-> > +enum IMX95OscPllRegisters {
-> > +    IMX95_OSCPLL_DIRECT      =3D 0,
-> > +    IMX95_OSCPLL_LPM_STATUS0 =3D 1,
-> > +    IMX95_OSCPLL_LPM_STATUS1 =3D 2,
-> > +    IMX95_OSCPLL_LPM0        =3D 4,
-> > +    IMX95_OSCPLL_LPM1        =3D 5,
-> > +    IMX95_OSCPLL_LPM_CUR     =3D 7,
-> > +    IMX95_OSCPLL_STATUS0     =3D 8,
-> > +    IMX95_OSCPLL_STATUS1     =3D 9,
-> > +    IMX95_OSCPLL_AUTHEN      =3D 12,
-> > +    IMX95_OSCPLL_MAX_REGS
-> > +};
-> > +
-> > +enum IMX95LPCGRegisters {
-> > +    IMX95_LPCG_DIRECT      =3D 0,
-> > +    IMX95_LPCG_LPM_STATUS0 =3D 1,
-> > +    IMX95_LPCG_LPM_STATUS1 =3D 2,
-> > +    IMX95_LPCG_LPM0        =3D 4,
-> > +    IMX95_LPCG_LPM1        =3D 5,
-> > +    IMX95_LPCG_LPM_CUR     =3D 7,
-> > +    IMX95_LPCG_STATUS0     =3D 8,
-> > +    IMX95_LPCG_STATUS1     =3D 9,
-> > +    IMX95_LPCG_AUTHEN      =3D 12,
-> > +    IMX95_LPCG_MAX_REGS
-> > +};
-> > +
-> > +struct IMX95CCMState {
-> > +    IMXCCMState parent_obj;
-> > +
-> > +    MemoryRegion iomem;
-> > +    MemoryRegion clk_root_mem;
-> > +    MemoryRegion gpr_mem;
-> > +    MemoryRegion oscpll_mem;
-> > +    MemoryRegion lpcg_mem;
-> > +
-> > +    uint32_t clk_root[IMX95_CLOCK_ROOT_MAX_REGS][IMX95_CCM_CLK_ROOTS_M=
-AX];
-> > +    uint32_t gpr[IMX95_GPR_MAX_REGS][IMX95_CCM_GPR_MAX];
-> > +    uint32_t oscpll[IMX95_OSCPLL_MAX_REGS][IMX95_CCM_OSCPLL_MAX];
-> > +    uint32_t lpcg[IMX95_LPCG_MAX_REGS][IMX95_CCM_LPCG_MAX];
-> > +};
-> > +
-> > +#endif /* IMX95_CCM_H */
-> > --
-> > 2.53.0
-> >
-> >
+</head>
+<body>
+<div style=3D"direction: ltr; font-family: Aptos, Arial, Helvetica, sans-se=
+rif; font-size: 12pt; color: rgb(0, 0, 0);">
+Hello Tushar,</div>
+<div style=3D"direction: ltr; font-family: Aptos, Arial, Helvetica, sans-se=
+rif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div style=3D"direction: ltr; font-family: Aptos, Arial, Helvetica, sans-se=
+rif; font-size: 12pt; color: rgb(0, 0, 0);">
+Please raise a GitHub PR for the changes since we use that workflow now.</d=
+iv>
+<div style=3D"direction: ltr; font-family: Aptos, Arial, Helvetica, sans-se=
+rif; font-size: 12pt; color: rgb(0, 0, 0);">
+The corresponding reviewers and maintainers for your changes would be autom=
+atically added.</div>
+<div style=3D"direction: ltr; font-family: Aptos, Arial, Helvetica, sans-se=
+rif; font-size: 12pt;">
+<span style=3D"color: rgb(0, 0, 0);">This link should help <a href=3D"https=
+://www.tianocore.org/tianocore-wiki.github.io/development/contribution-guid=
+es/github_pr_tips.html" data-outlook-id=3D"84cde387-0a66-4ab0-9ec6-d7bf2372=
+2a6b">
+https://www.tianocore.org/tianocore-wiki.github.io/development/contribution=
+-guides/github_pr_tips.html</a></span></div>
+<div style=3D"direction: ltr; font-family: Aptos, Arial, Helvetica, sans-se=
+rif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div style=3D"direction: ltr; font-family: Aptos, Arial, Helvetica, sans-se=
+rif; font-size: 12pt; color: rgb(0, 0, 0);">
+Thanks,</div>
+<div style=3D"direction: ltr; font-family: Aptos, Arial, Helvetica, sans-se=
+rif; font-size: 12pt; color: rgb(0, 0, 0);">
+Varshit.</div>
+<div style=3D"direction: ltr; font-family: Aptos, Arial, Helvetica, sans-se=
+rif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div id=3D"mail-editor-reference-message-container">
+<div style=3D"padding: 3pt 0in 0in; border-width: 1pt medium medium; border=
+-style: solid none none; border-color: rgb(181, 196, 223) currentcolor curr=
+entcolor;">
+<div style=3D"text-align: left; font-family: Aptos; font-size: 12pt; color:=
+ black;">
+<b>From: </b>Tushar Dave via devel &lt;tdave=3Dnvidia.com@groups.io&gt;<br>
+<b>Date: </b>Tuesday, 8 December 2026 at 21:13<br>
+<b>To: </b>qemu-devel@nongnu.org &lt;qemu-devel@nongnu.org&gt;<br>
+<b>Cc: </b>qemu-arm@nongnu.org &lt;qemu-arm@nongnu.org&gt;; peter.maydell@l=
+inaro.org &lt;peter.maydell@linaro.org&gt;; mst@redhat.com &lt;mst@redhat.c=
+om&gt;; marcel@redhat.com &lt;marcel@redhat.com&gt;; devel@edk2.groups.io &=
+lt;devel@edk2.groups.io&gt;; alwilliamson@nvidia.com &lt;alwilliamson@nvidi=
+a.com&gt;;
+ jgg@nvidia.com &lt;jgg@nvidia.com&gt;; skolothumtho@nvidia.com &lt;skoloth=
+umtho@nvidia.com&gt;; ardb@kernel.org &lt;ardb@kernel.org&gt;; kraxel@redha=
+t.com &lt;kraxel@redhat.com&gt;; clg@redhat.com &lt;clg@redhat.com&gt;<br>
+<b>Subject: </b>Re: [edk2-devel] [PATCH v3 0/5] hw/pci, hw/arm/virt: fixed =
+PCI BAR placement<br>
+<br>
+</div>
+</div>
+<div id=3D"mail-editor-reference-message-body">
+<div class=3D"ms-outlook-mobile-reference-message skipProofing">
+<meta name=3D"Generator" content=3D"Microsoft Exchange Server">
+</div>
+<div class=3D"PlainText" style=3D"font-size: 11pt;"><br>
+<br>
+On 11/23/2026 4:11 PM, Tushar Dave wrote:<br>
+&gt; This patch series introduces a mechanism to specify Guest Physical Add=
+resses<br>
+&gt; (GPAs) for PCI BARs, allowing explicit placement of guest MMIO BAR add=
+resses<br>
+&gt; to match host physical addresses for assigned devices.<br>
+<br>
+Gentle ping on v3. I would appreciate your review. Thank you.<br>
+<br>
+-Tushar<br>
+<br>
+<br>
+-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
+Groups.io Links: You receive all messages sent to this group.<br>
+View/Reply Online (#122302): <a href=3D"https://edk2.groups.io/g/devel/mess=
+age/122302" data-outlook-id=3D"c3498b6f-2d69-4bce-8a8d-a428c38c5646">
+https://edk2.groups.io/g/devel/message/122302</a><br>
+Mute This Topic: <a href=3D"https://groups.io/mt/122425453/8778942" data-ou=
+tlook-id=3D"db25edf1-a38e-448c-b80b-fcde8b9d5720">
+https://groups.io/mt/122425453/8778942</a><br>
+Group Owner: devel+owner@edk2.groups.io<br>
+Unsubscribe: <a href=3D"https://edk2.groups.io/g/devel/unsub" data-outlook-=
+id=3D"b3c83f9e-6f43-4321-aa65-366893780868">
+https://edk2.groups.io/g/devel/unsub</a> [varshit.pandya@arm.com]<br>
+-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
+<br>
+<br>
+</div>
+</div>
+</div>
+IMPORTANT NOTICE: The contents of this email and any attachments are confid=
+ential and may also be privileged. If you are not the intended recipient, p=
+lease notify the sender immediately and do not disclose the contents to any=
+ other person, use it for any purpose,
+ or store or copy the information in any medium. Thank you.
+</body>
+</html>
+
+--_000_AS4PR08MB780660251F37FC1D7C4B697485532AS4PR08MB7806eurp_--
 

@@ -1,56 +1,55 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE6B3606A32F
-	for <qemu-arm@archiver.kernel.org>; Fri, 11 Dec 2026 06:16:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7710606A6A0
+	for <qemu-arm@archiver.kernel.org>; Fri, 11 Dec 2026 07:31:38 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xbtvW-0001XF-AF; Fri, 11 Dec 2026 01:16:20 -0500
+	id 1xbv5r-0000yD-92; Fri, 11 Dec 2026 02:31:03 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xbtvO-0001Vh-UN; Fri, 11 Dec 2026 01:16:12 -0500
+ id 1xbv5Z-0000wh-Gq; Fri, 11 Dec 2026 02:30:45 -0500
 Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xbtvM-0006Lh-Mj; Fri, 11 Dec 2026 01:16:10 -0500
+ id 1xbv5R-0007n8-GA; Fri, 11 Dec 2026 02:30:45 -0500
 Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
- by hzbj-icmmx-6 (Coremail) with UTF8SMTP id AQAAfwCnr1selRtrKr5bAg--.21522S2; 
- Fri, 11 Dec 2026 14:15:58 +0800 (CST)
+ by hzbj-icmmx-7 (Coremail) with UTF8SMTP id AQAAfwCnr5+Rphtr7pP5Bw--.55246S2; 
+ Fri, 11 Dec 2026 15:30:25 +0800 (CST)
 Received: from [10.31.91.158] (unknown [218.76.62.144])
- by mail (Coremail) with SMTP id AQAAf8Dwv3UblRtryI8HAQ--.60759S2;
- Fri, 11 Dec 2026 14:15:56 +0800 (CST)
-Message-ID: <73312002-890b-4a7a-8ac5-8429ca497b3d@phytium.com.cn>
-Date: Fri, 11 Dec 2026 14:15:55 +0800
+ by mail (Coremail) with SMTP id AQAAf8DwwXOQphtrBpQHAQ--.53596S2;
+ Fri, 11 Dec 2026 15:30:24 +0800 (CST)
+Message-ID: <2b96a16c-8747-4474-a8a4-24f67aff5882@phytium.com.cn>
+Date: Fri, 11 Dec 2026 15:30:23 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 00/35] hw/arm/smmuv3: Support Secure state for SMMUv3
-To: Eric Auger <eauger@redhat.com>, Peter Maydell <peter.maydell@linaro.org>, 
- Leif Lindholm <leif.lindholm@oss.qualcomm.com>,
- Eric Auger <eric.auger@redhat.com>, "Michael S . Tsirkin" <mst@redhat.com>,
- Igor Mammedov <imammedo@redhat.com>, Ani Sinha <anisinha@redhat.com>,
+Subject: Re: [PATCH v6 13/35] hw/arm/smmuv3: Pass sec_sid into cmdq consume
+ path
+To: Mostafa Saleh <smostafa@google.com>
+Cc: Peter Maydell <peter.maydell@linaro.org>,
+ Eric Auger <eric.auger@redhat.com>,
  =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Zhao Liu <zhao1.liu@intel.com>
-Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  qemu-devel@nongnu.org, qemu-arm@nongnu.org,
- Mostafa Saleh <smostafa@google.com>, Chao Liu <chao.liu@processmission.com>,
- Chen Baozi <chenbaozi@phytium.com.cn>,
- Jim MacArthur <jim.macarthur@linaro.org>
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Chao Liu <chao.liu@processmission.com>, Chen Baozi
+ <chenbaozi@phytium.com.cn>, Jim MacArthur <jim.macarthur@linaro.org>
 References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
- <079ac72f-8a2e-4174-9ffe-47b8bdde12ad@redhat.com>
+ <20261114161753.3645568-4-tangtao1634@phytium.com.cn>
+ <axGQAgs37K1ktzda@google.com>
 From: Tao Tang <tangtao1634@phytium.com.cn>
-In-Reply-To: <079ac72f-8a2e-4174-9ffe-47b8bdde12ad@redhat.com>
+In-Reply-To: <axGQAgs37K1ktzda@google.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID: AQAAf8Dwv3UblRtryI8HAQ--.60759S2
-X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAFBWsZrE4HBwATsC
-Authentication-Results: hzbj-icmmx-6; spf=neutral smtp.mail=tangtao163
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: AQAAf8DwwXOQphtrBpQHAQ--.53596S2
+X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAFBWsZrE4HBwAVsE
+Authentication-Results: hzbj-icmmx-7; spf=neutral smtp.mail=tangtao163
  4@phytium.com.cn;
-X-Coremail-Antispam: 1Uk129KBjvJXoW7KFWkGF4xCw43KF47trW3Awb_yoW8Zw1xpF
- WfKa4fKws5Gr1I9w10va1UAay0grZ3Jw4UXF18WryxWr98Cr93ZrWxKryUuF9ruFy8Aa1a
- qayjqFykZw1Y9aDanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+X-Coremail-Antispam: 1Uk129KBjvJXoWxXFyxXFW8urWxXF1ftFW7CFg_yoW7Jr48pr
+ W8G3ZxWw4rtF93CFyagw48uFySqwsFkrn8JrWjg3Wruw1vyrnxXrWqkr1ru34Dury0qw4x
+ Zay8uan8u3WYy3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
  DUYxn0WfASr-VFAU7a7-sFnT9fnUUIcSsGvfJ3UbIYCTnIWIevJa73UjIFyTuYvj4RJUUU
  UUUUU
 Received-SPF: pass client-ip=162.243.164.118;
@@ -73,63 +72,163 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Mostafa,
 
-On 2026/12/10 01:21, Eric Auger wrote:
-> Hi Tao,
+On 2026/12/3 23:51, Mostafa Saleh wrote:
+> On Sun, Nov 15, 2026 at 12:17:47AM +0800, Tao Tang wrote:
+>> Make smmuv3_cmdq_consume() security-state aware by passing sec_sid
+>> from smmu_writel() call sites (CR0/GERRORN/CMDQ_PROD paths), instead
+>> of hardcoding Non-secure state. The related AddressSpace and MemTxAttrs
+>> are also obtained based on sec_sid.
+>>
+>> Also move CMD_SSEC legality checking to a single early check before
+>> command dispatch: Secure commands are rejected on Non-secure queues
+>> (including future Realm queue) with CERROR_ILL. This removes duplicated
+>> per-command checks in CFGI handlers.
+>>
+>> Finally, extend cmdq trace output with sec_sid so command processing
+>> can be correlated with the correct security bank.
+>>
+>> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
+>> Reviewed-by: Eric Auger <eric.auger@redhat.com>
+>> Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
+>> Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
+>> Reviewed-by: Mostafa Saleh <smostafa@google.com>
+>> ---
+>>   hw/arm/smmuv3.c     | 47 +++++++++++++++++++++------------------------
+>>   hw/arm/trace-events |  2 +-
+>>   2 files changed, 23 insertions(+), 26 deletions(-)
+>>
+>> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
+>> index 63a77368035..55b3970bbf2 100644
+>> --- a/hw/arm/smmuv3.c
+>> +++ b/hw/arm/smmuv3.c
+>> @@ -112,14 +112,14 @@ static void smmuv3_write_gerrorn(SMMUv3State *s, uint32_t new_gerrorn)
+>>       trace_smmuv3_write_gerrorn(toggled & pending, bank->gerrorn);
+>>   }
+>>   
+>> -static inline MemTxResult queue_read(SMMUQueue *q, Cmd *cmd)
+>> +static inline MemTxResult queue_read(SMMUQueue *q, Cmd *cmd,
+>> +                                     AddressSpace *as, MemTxAttrs attrs)
+>>   {
+>>       dma_addr_t addr = Q_CONS_ENTRY(q);
+>>       MemTxResult ret;
+>>       int i;
+>>   
+>> -    ret = dma_memory_read(&address_space_memory, addr, cmd, sizeof(Cmd),
+>> -                          MEMTXATTRS_UNSPECIFIED);
+>> +    ret = dma_memory_read(as, addr, cmd, sizeof(Cmd), attrs);
+>>       if (ret != MEMTX_OK) {
+>>           return ret;
+>>       }
+>> @@ -1384,14 +1384,15 @@ static void smmuv3_range_inval(SMMUState *s, Cmd *cmd, SMMUStage stage,
+>>       }
+>>   }
+>>   
+>> -static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp)
+>> +static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+>>   {
+>>       SMMUState *bs = ARM_SMMU(s);
+>>       SMMUCmdError cmd_error = SMMU_CERROR_NONE;
+>> -    SMMUSecSID sec_sid = SMMU_SEC_SID_NS;
+>>       SMMUv3RegBank *bank = smmuv3_bank(s, sec_sid);
+>>       SMMUQueue *q = &bank->cmdq;
+>>       SMMUCommandType type = 0;
+>> +    MemTxAttrs attrs = smmu_get_txattrs(sec_sid);
+>> +    AddressSpace *as = smmu_get_address_space(bs, sec_sid);
+>>   
+>>       if (!smmuv3_cmdq_enabled(s, sec_sid)) {
+>>           return 0;
+>> @@ -1406,19 +1407,30 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp)
+>>       while (!smmuv3_q_empty(q)) {
+>>           uint32_t pending = bank->gerror ^ bank->gerrorn;
+>>           Cmd cmd;
+>> +        SMMUSecSID ssec = SMMU_SEC_SID_NS;
+> ssec is overridden below, so no need to init it here.
 >
-> On 11/14/26 4:46 PM, Tao Tang wrote:
->> Hi all,
->>
->> This is v6 of the Secure SMMUv3 series.
->>
->> Many thanks to everyone who reviewed the earlier versions. This version contains
->> 35 commits in total. Most of them are confined to the Arm SMMU model. But a few
->> commits also touch the PCI device model, and the virt machine model.
->>
->> Secure Stage 2 is not implemented. Secure STEs which enable Stage 2 are
->> rejected with C_BAD_STE. Realm and Root programming interfaces are outside the
->> scope of this series.
->>
->>
->> Commits layout:
->> ---------------
->> The commits are roughly grouped as follows:
->>
->> 1. (#30, hw/pci only) Add a PCIDevice "sec-sid" property so boards can mark a
->>     device's SEC_SID (system integration knob).
->> 2. (#1-2, #31-35) Core data-structure and plumbing refactors.
->> 3. (#3-8) Introduce SEC_SID through caches, notifiers, and helpers.
->> 4. (#9-12) Page table walk related updates (e.g. NSCFG/PTE helpers).
->> 5. (#13-20) EVTQ/CMDQ handling and invalidation paths.
->> 6. (#21-29) MMIO/register access checks and architectural corner cases.
-> For the follow-up, Mostafa and I strongly suggest you to send a separate series for fixes of existing code:
-> I think this matches those 21 - 29. Or if you prefer put those at the beginning of the series so that can be pulled first by Peter.
->
-> Most of the comments are non controversial I think and this looks already in a pretty good shape. Though I have some questions/comments on "[PATCH v6 31/35] hw/arm/smmuv3: Select sec-sid from PCI property and validate SECURE_IMPL" and you need to get approval from Michael on "[PATCH v6 30/35] hw/pci: Add sec-sid property to PCIDevice"
->
-> Please try to respin quickly so that we keep the momentum and we don't forget everything about the series between 2 respins ;-)
+>>   
+>> -        trace_smmuv3_cmdq_consume(Q_PROD(q), Q_CONS(q),
+>> +        trace_smmuv3_cmdq_consume(sec_sid, Q_PROD(q), Q_CONS(q),
+>>                                     Q_PROD_WRAP(q), Q_CONS_WRAP(q));
+>>   
+>>           if (FIELD_EX32(pending, GERROR, CMDQ_ERR)) {
+>>               break;
+>>           }
+>>   
+>> -        if (queue_read(q, &cmd) != MEMTX_OK) {
+>> +        if (queue_read(q, &cmd, as, attrs) != MEMTX_OK) {
+>>               cmd_error = SMMU_CERROR_ABT;
+>>               break;
+>>           }
+>>   
+>> +        ssec = CMD_SSEC(&cmd) ? SMMU_SEC_SID_S : SMMU_SEC_SID_NS;
+>> +        /*
+>> +         * A command with SSec == 1 is illegal on Non-secure and Realm Command
+>> +         * queues and raises CERROR_ILL, as specified by (IHI 0070G.b) 4.1.6.
+>> +         */
+>> +        if (ssec && sec_sid != SMMU_SEC_SID_S) {
+>> +            cmd_error = SMMU_CERROR_ILL;
+>> +            break;
+>> +        }
+> Not all commands have this bit, AFAICT, the other possible value is
+> RES0, so that check won't hurt but it can be more consistent.
 
-Thanks for reviewing the series. Sorry for the delay. I was away from 
-the office for a few days.
 
-I'll go through the review comments and follow up shortly.
+Thanks for the advice. I’ll drop the redundant initialization and decode 
+SSec only for opcodes that define it. Here’s what the code would look like:
 
-Thanks,
+```C
+
+SMMUSecSID ssec;
+....
+
+
+type = CMD_TYPE(&cmd);
+switch (type) {
+case SMMU_CMD_PREFETCH_CONFIG:
+case SMMU_CMD_PREFETCH_ADDR:
+case SMMU_CMD_CFGI_STE:
+case SMMU_CMD_CFGI_STE_RANGE:
+case SMMU_CMD_CFGI_CD:
+case SMMU_CMD_CFGI_CD_ALL:
+case SMMU_CMD_RESUME:
+case SMMU_CMD_STALL_TERM:
+     ssec = CMD_SSEC(&cmd) ? SMMU_SEC_SID_S : SMMU_SEC_SID_NS;
+     break;
+default:
+     ssec = SMMU_SEC_SID_NS;
+     break;
+}
+
+if (smmu_sec_sid_is_secure(ssec) &&
+     !smmu_sec_sid_is_secure(sec_sid)) {
+     cmd_error = SMMU_CERROR_ILL;
+     break;
+}
+
+```
+
+
+Best regard,
+
 Tao
 
 >
-> Thanks
+> Thanks,
+> Mostafa
 >
-> Eric
->
->
->
+>> +
+>>           type = CMD_TYPE(&cmd);
+>>   
+>>           trace_smmuv3_cmdq_opcode(smmu_cmd_string(type));
+>> @@ -1438,11 +1450,6 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp)
+>>
 
 

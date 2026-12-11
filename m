@@ -1,114 +1,113 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14ABE606A31A
-	for <qemu-arm@archiver.kernel.org>; Fri, 11 Dec 2026 10:59:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 264CE606A31A
+	for <qemu-arm@archiver.kernel.org>; Fri, 11 Dec 2026 11:22:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UNT7sMra
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u8/VLy6L
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xbyL2-0004sp-F4; Fri, 11 Dec 2026 05:58:58 -0500
+	id 1xbyhu-0002RJ-Hm; Fri, 11 Dec 2026 06:22:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xbyKq-0004pu-Nv
- for qemu-arm@nongnu.org; Fri, 11 Dec 2026 05:58:44 -0500
-Received: from mail-ej1-x630.google.com ([2a00:1450:4864:20::630])
+ id 1xbyhs-0002QN-JG
+ for qemu-arm@nongnu.org; Fri, 11 Dec 2026 06:22:32 -0500
+Received: from mail-ej1-x633.google.com ([2a00:1450:4864:20::633])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xbyKm-00062H-Oj
- for qemu-arm@nongnu.org; Fri, 11 Dec 2026 05:58:44 -0500
-Received: by mail-ej1-x630.google.com with SMTP id
- a640c23a62f3a-c505b2e1cb9so123979666b.2
- for <qemu-arm@nongnu.org>; Fri, 11 Dec 2026 02:58:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796986719; cv=none;
+ id 1xbyhp-0001Af-UG
+ for qemu-arm@nongnu.org; Fri, 11 Dec 2026 06:22:32 -0500
+Received: by mail-ej1-x633.google.com with SMTP id
+ a640c23a62f3a-c50aaad19fbso64240166b.0
+ for <qemu-arm@nongnu.org>; Fri, 11 Dec 2026 03:22:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796988148; cv=none;
  d=google.com; s=arc-20260327;
- b=aPwyfobmryPoDnHJnoOli23fLPV+/5rlxeK01ecxC6VO5AW2rvkWna6cqjS0V4Wg0C
- FE9MVKC4nTZEhTZc0Eek2seSR/z3mtiD/qA+eTcSeZ3CpanPJgpDk/phBJNsGQWXzkla
- S/IhBLGpSvvRs0GkONIqNF1DhcK1RP9/X7XK8jFL/NBAxddQUPCF0iuMr94Ur/MlZ+yd
- sJ//fO0YGBcaFTnRpKpv/Io4940rn99HlTIl4uIPoazL/tDaSm2OvxoaC6pPNuk1rEdZ
- KfdX2glLlC8n5on/dHoqRN4zt+evCWO7GDIkb+GiRT4OUw20h8FqDoeoQ74XMn8WF9Om
- QwGQ==
+ b=fT835gfGATkq+H1V/O77Qcz1Ickl53uSMSAWMVhvyrAbyjCjmefOGcicnzbNAKZIIA
+ +oBEOAlsfedUFdMFZzoLvUD7Q4KHFt6VlSXK1ogN5AyRtZSXECiTmOrcFa0yS3VmiBSA
+ ZVqgK5wR8almu1c9EC83OR7XHYKmZRFRHEzAA+Du8KurR5/pRfRFZRB18HoRdkx6piFf
+ aLVPGSnVW3LFPjlC3YZ6kTA9f8Tc4U3z1E7bPu8xclLRvKTt93u9jeMyR06rrj0lW3bI
+ uK/F/rh+MkQ46rZwn8fSLAJTWzPrAiR4qd7sK1DCh3WAtG9iVv0813nfN4RSpp1D2sgn
+ +x1w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=mwZ9aTobHOsICC9EgXWikixW1xSMNws1g8ZiEZ4rp88=;
- fh=82e76KiodXN/5YIAj+ivtbcZDy1o5leo8dUHtrMscus=;
- b=Sv/ix7G/MhWlbEuFwqOlnkbbzwEmvdT0nBFR+jIcDt8uoa7g8yPBCvq5YbMcCmq5Pl
- /UdhT+kKu0FTPwe0WyS65A/JvWiQQlVoaV1r1ml7oTqwraw7hHTxc4YxVeS4uAK4GcIk
- gU5PysqZjW4LX0TfryFYxBN+O7XBvxoQzjwSVRBcu0+NUlwACgqAEY6YcfhRZJCOtyim
- r9yvwV2XiH5DAxc/ZhIFa+7OauHWE17GopQR8FVNGpO5x2A3P8PdrX+gbBCIRSGDz+1G
- 4ZKII4BZDsF6ZzKcFCLgi4pZxKZS8n8sMSdklVA//Nm5EtfNZqhTq8EltyPekQUIu5WE
- PTgw==; darn=nongnu.org
+ bh=1IxzaHbot5Tv3Q4GgvrEFC9yRHLI5XEw3kTO8BKufcU=;
+ fh=mGjhanzaBrNQFzjxL2URKGd6eviwzIxV6qiPfzpGBbE=;
+ b=F6yLay0FZtRbJS66cIqwK6mXVskjJTVHnOSN1VimETBVk0Ha+ppdzxaCHM1nLzrLii
+ gWl6WybneiDZ3MXFrChBEzshcJvM6FEYBfhfncDzNs7EoIqePTs3yWlhuLx3wqMLpkKp
+ U5VZoYQh/+cvyU/UDLgmJT5TPW5QpQhMr3MQVcCSK4BRp+FOW8AQQt+57MIlEYNMRaA6
+ mPu5Xs3y3XL7BICtfO0pK5BIPLryoHFp0L1mqdD2cnYZAcBNMuhGQnvCL5KKVeN6cQE/
+ VGYX59V50CaPATcRtAQL7NFOlCN7tQodnEbpNDO5jW7J50xC7T7GuY4Iv1Ic8Ai1C5kx
+ 1i6w==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796986719; x=1797591519; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796988148; x=1797592948; darn=nongnu.org;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=mwZ9aTobHOsICC9EgXWikixW1xSMNws1g8ZiEZ4rp88=;
- b=UNT7sMra/zcMu+QtmtZQo2dSlfmbgCHXYYcHlu0XG/oqJsTuiP0kbTKloS5yRJMOgG
- 5ZRIUNYoCc/6lCa5yU34wfEGoGfogouhyZ/hwQTJFERH6YaJnI+o4BYSFjT1jJnqDMCm
- zfMoDvGEv5cxtfBQsie+r+q4CgazDX5n8femozoNaXjAD4UKgDmUK+JIyfaW8n/fWxKT
- mytr/Y+pZe2uBl1QYT+OkreY1mjwJvCPPv1UcaXSpr8W2zaB3xGVd/9F+axZj+wMMzo4
- OLCII5+h27HEyMN1aJr9QSiwslmb/uexqmygL5STVQi/Ru7Gom4Rj30CP5ujgzNdgXuz
- t8yQ==
+ bh=1IxzaHbot5Tv3Q4GgvrEFC9yRHLI5XEw3kTO8BKufcU=;
+ b=u8/VLy6LroMmi/9g5JahulwKelG03fgyOtC9nMYlxlJSsprFYCcHAAezuLzsIRSDlk
+ nM6QfLzArOB8HuxhX5k3LiI8bYmUYtHefXLOZgQAQ282jkYoEeLaGLRUxRmyjimTjFH5
+ y+RAjKQfdOOMV0QRHMQOC9N0qJIR7e7V6AenqU2fwsXB9BV4p9xxFNH+Ls+EW9y4rFF+
+ RezHCbBdf5atR6fRupXNB/GU1hQS+DArElCM23056AJAU/phkQ6RXtzSFYfoYCW0THw5
+ DgZwZG5kK5YnCnl+rD0GYoNsvKedkS4ChYsajiw2F+0CxwqGT9mQ0ehx4ketlD2MdQYT
+ +Isg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796986719; x=1797591519;
+ d=1e100.net; s=20260707; t=1796988148; x=1797592948;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=mwZ9aTobHOsICC9EgXWikixW1xSMNws1g8ZiEZ4rp88=;
- b=ASXsg2ft8l0tSqWY7adfQhyv5Yy5Xq+AkCmr31ghLco9M/K045Qg4MpQulQ4Huc5P3
- ae2bQzg4/kHi3a6Tz5MnQkDCxXH2HnoJbn4/sCc9xrwf3GQVPCdL8oJkho/8c4nssfi2
- 7vQe4/72xke/5R05yEbJTtZHxQLjfZCJZMKuOz+W6v6OpYaNSoPeDwBTPOlKDH2yh7qr
- AOXPGTwS47ikIzccyUhs+6LOXgrVIn/50HBaws0yiDkOAbI8pNZvAkYDNppWVHrsjfX2
- MUPEoXoikHlpGZWkFaO9M/uRo6HoavNDzk57WA2I020XqLAx4O/30NMlM3rOUdfxDbcD
- DX7g==
+ bh=1IxzaHbot5Tv3Q4GgvrEFC9yRHLI5XEw3kTO8BKufcU=;
+ b=b3sOiC+XqQcpBtBpYQ62F/5nt26DBs1GCK6LPcIrwIs4JH8MWGA2cDybEwfsxgdIZT
+ SXjPxqTvmpqz4og8NJWwH6TLG1+2TVrqSq085yOiXc1L4xInRbG47UYYgqd3GCqoggKP
+ pDBSOS7C4Gcht+Lo3V5VGSKnqtVlpQOpNxGWOSwTNowjOURsI/7LOyUjG89diypjUgHG
+ 6+DHKWqlgdVSwfb1ugZJT8YvH3NxnR657MH6AMF6aiysSKz0U7DLe5vCnpqUEt6Q5Ajz
+ c2r7z6821MKzGnsevprDiXiahZPlR66T/DemE5RWsRu6tLqFNwfLGj0GZO1kpLipKnCL
+ zLsA==
 X-Forwarded-Encrypted: i=1;
- AL+hErG5yAjomSUD8jmKzLNcsCv1s8+QRn27r4JVcDhp7+kQBRgyPcWP0bdDfN3MsAyLl239HnJ15+jqVQ==@nongnu.org
-X-Gm-Message-State: APuU4Z/eLLD1pbnWLLBpJ3HIgTqMA+yEn6bXRIWdw3wzrjAzuVnYS5oZ
- qEGtxW6b2hO3vuIzcWdItKkWpgBqbPbEjHTgnqZnRn62J1VwJW7bHzhCkDf3jsnJECnSOddVdPT
- vTeSw4vP4jx/GKdsRKFkg39/N00L42zI=
-X-Gm-Gg: AZFdTZfJX7j8E/bk3KFFg0+gOrt2yYwOgV+2OFQXFqLi8Cg2olhBveHHMo4ayDB2q0T
- boYUo49EadmEF8AsUPCB8Ssy1G1yFpNKz2RdJVKEQNCE2IGfi1sOj6KYmRwCZ+Ts7nC/yMhFFLL
- ilgPQ+OQkcpB3YiZ5lqWInLziMFuTb5AnGZH3oZddbQLokiFW5roXEsU5cYxRZqY8kU/n6ylu3o
- rhJUulkSaCZxl9rojibgvPlH241FhvmOv32rze9/dRYW56yMvS7l4xOeVTJCc05NKMbI7pMAh9s
- AvS93W/1tjmvucr5imtF5LNw0W2y7jowBMqn2NJXe8xbMGz3yQNgCCcG3Q3Ybe6a3d/DuifnP0O
- rWVwi+ueXFeYvfyulievr7lQihOiJ47JOdMz/SdDJUQsJ8Tn8CNmwQk/s9m1Xe0I8YDC1yn3oB/
- h9FwjRX9M4gtXQg1IUUAXyXYnhXnzWYyE=
-X-Received: by 2002:a17:906:d54e:b0:c55:8e5d:8d98 with SMTP id
- a640c23a62f3a-c55d10b144dmr152737766b.8.1796986718866; Fri, 11 Dec 2026
- 02:58:38 -0800 (PST)
+ AL+hErH1hmD4ev5ApzJvCiLuOeZaNuK1PRgfarfkEwGZ1I1ZFcKGtAddPB55G9u4vle1H32H0Af54bRskw==@nongnu.org
+X-Gm-Message-State: AB4q+uGtOSdFmcxpaHtOgcblO2BDbhMbHHmdIWmh2DfmH9fswuOrCeRk
+ CIK1yDtU2sJp77DokMpkz5/hK6+m/B6YcNdb26p8XvfEHJEIC8LOQQqZO4eLVwxze13Ty3arfPw
+ wD6UQLe34Orhxs9BgW2E7yOfsI5zBPskgNbrhSpe1AbGB
+X-Gm-Gg: AZFdTZcj2fh5ak0gy9NkEqRwgavQt2aGEi6aEpLTK9QxHhV4FFpLAywfijFFK8koD1u
+ +fA0AbTZVJnH81S2f7pIY01lZksot2HFNKbVbEJcMn1o8xSKQoMSiZe0kDoyyFpXz3IJp+yg/Jj
+ LIgZwR/h78xW3XLEyqyrpUT+jZxE4ZqSMmDkemqgjyCQjTtq2neROC4Y/l3au4x1FroL/n1CXY7
+ 6ri4NMGB9mznL6AQLq8w1q+J3BQrew2Gr6XR6XTVEkNPfCtWbvzDYJOTCnG8ce1v955dWpV6nS5
+ LE7z24Q52ua6e24w+iAxrh9+0gNSPEuqwzeMmW1eI1ofVnx0ia4sBY9JoD8jloTYranP3SMi7Uo
+ iVx8S+DsU0ko2Xv6E4fYkGkSGrgjxT3QKcKjrU25xXM74HA+L81QLIQU2JFUphiMrR3af6+IEF0
+ qdWOLvZk41D24K6zB3p0bL2GXFoVlojViuXFzsfunF4dN2949/CBieHw==
+X-Received: by 2002:a17:907:961c:b0:c51:24eb:e5ed with SMTP id
+ a640c23a62f3a-c55d14126c6mr141697966b.42.1796988148060; Fri, 11 Dec 2026
+ 03:22:28 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261211074640.1458998-1-radu.pascale@nxp.com>
- <20261211074640.1458998-6-radu.pascale@nxp.com>
-In-Reply-To: <20261211074640.1458998-6-radu.pascale@nxp.com>
+ <20261211074640.1458998-7-radu.pascale@nxp.com>
+In-Reply-To: <20261211074640.1458998-7-radu.pascale@nxp.com>
 From: Alejandro Lucero <aleszlucero@gmail.com>
-Date: Fri, 11 Dec 2026 04:58:25 -0600
-X-Gm-Features: Aa3M54riKB74lVE5JofOgvQKb-uT1nAj1e80eHYuosQ5wBAApmsyPoPLkLodC5M
-Message-ID: <CAHDi9tq2mjhLUZFU18z7noSQ95n0Xb1kJoYskQDc7y6-GGUX1Q@mail.gmail.com>
-Subject: Re: [PATCH 5/9] hw/char: Add i.MX LPUART implementation
+Date: Fri, 11 Dec 2026 05:22:14 -0600
+X-Gm-Features: Aa3M54p8WbOCVcKq6SaEzZyvTSGKZO0Y_5tcP9EpYTcA6zKb-Sf3kDL6z565CuI
+Message-ID: <CAHDi9topUoahKgDOk=PrFhR63C7=4m5XvQU8gu5xKZ7JtGd8+Q@mail.gmail.com>
+Subject: Re: [PATCH 6/9] hw/watchdog: Add i.MX LP WDOG implementation
 To: Radu Pascale <radu.pascale@nxp.com>
 Cc: qemu-devel@nongnu.org, Simona Toaca <simona.toaca@nxp.com>, 
- Paolo Bonzini <pbonzini@redhat.com>,
- =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>, 
- Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org
+ Paolo Bonzini <pbonzini@redhat.com>, Peter Maydell <peter.maydell@linaro.org>,
+ qemu-arm@nongnu.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::630;
- envelope-from=aleszlucero@gmail.com; helo=mail-ej1-x630.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::633;
+ envelope-from=aleszlucero@gmail.com; helo=mail-ej1-x633.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -128,847 +127,486 @@ X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In hw/char/imx_lpuart.c, the MMIO region is registered with a size of
-0x10000 bytes without .impl or .valid constraints, while MAX_LPUART_REGS
-only covers 0x800 bytes (512 uint32_t registers).
-Neither imx_lpuart_read() nor imx_lpuart_write() checks offset <
-MAX_LPUART_REGS after shifting (offset >>=3D 2), so any guest access at
-offset >=3D 0x800 goes out of bounds on s->regs[offset] (e.g readl
-0x42570800 via qtest triggers UBSan, and a write causes a
-heap-buffer-overflow):
+In imx_lpwdt_shadow_write() (lines 82-86), shadow_regs is declared as a
+local static struct. Since the SoC instantiates multiple LPWDT
+controllers, concurrent reconfiguration across instances will clobber
+each other's pending shadow values. These fields should live in
+IMXLpWdtState instead.
 
-../hw/char/imx_lpuart.c:348:36: runtime error: index 512 out of bounds
-for type 'uint32_t'
+vmstate_imx_lpwdt serializes cs, cnt, toval, win, and timer, but omits
+s->writable (as well as the shadow registers once moved into
+IMXLpWdtState), losing configuration state across migration.
 
-I think we could add a bounds check for offset >=3D MAX_LPUART_REGS (and
-log LOG_GUEST_ERROR), as well as .impl/.valid access size constraints on
-imx_lpuart_ops
+imx_lpwdt_interrupt() asserts qemu_set_irq(s->irq, 1), but neither
+clearing IMX_LPWDT_CS_FLG nor resetting the device ever calls
+qemu_set_irq(s->irq, 0), leaving the IRQ line stuck asserted.
 
-And can switch from device_class_set_legacy_reset() to
-ResettableClass (rc->phases.hold).
+And can switch from device_class_set_legacy_reset() to ResettableClass
+(rc->phases.hold).
 
-
-El vie, 11 dic 2026 a la(s) 1:47=E2=80=AFa.m., Radu Pascale
+El vie, 11 dic 2026 a la(s) 1:48=E2=80=AFa.m., Radu Pascale
 (radu.pascale@nxp.com) escribi=C3=B3:
 >
 > From: Simona Toaca <simona.toaca@nxp.com>
 >
-> This LPUART module is used on some i.MX platforms, including
-> 91, 93 and 95. It works with or without interrupts enabled.
->
-> Writing to the DATA register enqueues the next chr into the TX fifo,
-> which is shown on the screen according to the baud rate. Reading the
-> DATA/DATARO registers pops the RX fifo. Writing to the console
-> enqueues the characters into the RX fifo.
->
-> Irqs are dispatched on TC, TDRE and RDRF (if enabled). The irq on RDRF
-> signals to the kernel that it should read the DATA register.  Without
-> interrupts, the DATA register is polled.
+> The lpwdt module is used in some i.MX platforms, such as the 91,
+> 93 and 95. This implementation supports setting up the watchdog
+> and the possibility of reconfiguration. Reconfiguration is done
+> by unlocking it and writing all the needed registers. The watchdog
+> automatically locks after reconfiguration. For now, the WINDOW
+> option is not supported.
 >
 > Signed-off-by: Simona Toaca <simona.toaca@nxp.com>
 > Signed-off-by: Radu Pascale <radu.pascale@nxp.com>
 > ---
->  hw/char/Kconfig              |   3 +
->  hw/char/imx_lpuart.c         | 540 +++++++++++++++++++++++++++++++++++
->  hw/char/meson.build          |   1 +
->  hw/char/trace-events         |   7 +
->  include/hw/char/imx_lpuart.h | 174 +++++++++++
->  5 files changed, 725 insertions(+)
->  create mode 100644 hw/char/imx_lpuart.c
->  create mode 100644 include/hw/char/imx_lpuart.h
+>  hw/watchdog/Kconfig              |   4 +
+>  hw/watchdog/imx_lpwdog.c         | 292 +++++++++++++++++++++++++++++++
+>  hw/watchdog/meson.build          |   1 +
+>  hw/watchdog/trace-events         |   5 +
+>  include/hw/watchdog/imx_lpwdog.h |  74 ++++++++
+>  5 files changed, 376 insertions(+)
+>  create mode 100644 hw/watchdog/imx_lpwdog.c
+>  create mode 100644 include/hw/watchdog/imx_lpwdog.h
 >
-> diff --git a/hw/char/Kconfig b/hw/char/Kconfig
-> index d77f851668..b3ba2321ec 100644
-> --- a/hw/char/Kconfig
-> +++ b/hw/char/Kconfig
-> @@ -51,6 +51,9 @@ config VIRTIO_SERIAL
->  config IMX_SERIAL
+> diff --git a/hw/watchdog/Kconfig b/hw/watchdog/Kconfig
+> index 55f77c5c84..30a17c4e6b 100644
+> --- a/hw/watchdog/Kconfig
+> +++ b/hw/watchdog/Kconfig
+> @@ -22,6 +22,10 @@ config K230_WDT
 >      bool
+>      select PTIMER
 >
-> +config IMX_LPUART
+> +config IMX_LPWDT
 > +    bool
+> +    select PTIMER
 > +
->  config MAX78000_UART
+>  config WDT_SBSA
 >      bool
 >
-> diff --git a/hw/char/imx_lpuart.c b/hw/char/imx_lpuart.c
+> diff --git a/hw/watchdog/imx_lpwdog.c b/hw/watchdog/imx_lpwdog.c
 > new file mode 100644
-> index 0000000000..15e93f0435
+> index 0000000000..7c9dbcc7c8
 > --- /dev/null
-> +++ b/hw/char/imx_lpuart.c
-> @@ -0,0 +1,540 @@
+> +++ b/hw/watchdog/imx_lpwdog.c
+> @@ -0,0 +1,292 @@
 > +/*
-> + * i.MX LPUART
+> + * i.MX LPWatchdog block emulation code
 > + *
-> + * Copyright 2025-2026 NXP
+> + * Copyright 2025 NXP
 > + *
 > + * Author: Simona Toaca, <simona.toaca@nxp.com>
+> + *
+> + * Based on hw/watchdog/wdt_imx2.c
 > + *
 > + * SPDX-License-Identifier: GPL-2.0-or-later
 > + */
 > +
 > +#include "qemu/osdep.h"
-> +#include "hw/char/imx_lpuart.h"
-> +#include "hw/core/irq.h"
-> +#include "hw/core/qdev-properties.h"
-> +#include "hw/core/qdev-properties-system.h"
-> +#include "migration/vmstate.h"
-> +#include "qemu/log.h"
+> +#include "qemu/bitops.h"
 > +#include "qemu/module.h"
-> +#include "qemu/fifo32.h"
+> +#include "system/watchdog.h"
+> +#include "system/reset.h"
+> +#include "migration/vmstate.h"
+> +#include "hw/core/qdev-properties.h"
+> +
+> +#include "hw/watchdog/imx_lpwdog.h"
 > +#include "trace.h"
 > +
-> +#define MHz     (1000000ULL)
-> +#define MAX_CTRL_CHAR   (31)
-> +
-> +static const VMStateDescription vmstate_imx_lpuart =3D {
-> +    .name =3D TYPE_IMX_LPUART,
-> +    .version_id =3D 3,
-> +    .minimum_version_id =3D 3,
-> +    .fields =3D (const VMStateField[]) {
-> +        VMSTATE_FIFO32(rx_fifo, IMXLpuartState),
-> +        VMSTATE_FIFO32(tx_fifo, IMXLpuartState),
-> +        VMSTATE_TIMER(timer, IMXLpuartState),
-> +        VMSTATE_UINT32_ARRAY(regs, IMXLpuartState, MAX_LPUART_REGS),
-> +        VMSTATE_END_OF_LIST()
-> +    },
-> +};
-> +
-> +static void imx_lpuart_send_brk(IMXLpuartState *s)
+> +static bool imx_lpwdt_is_configured(void *opaque)
 > +{
-> +    int brk =3D 1;
+> +    IMXLpWdtState *s =3D IMX_LPWDT(opaque);
 > +
-> +    qemu_chr_fe_ioctl(&s->chr, CHR_IOCTL_SERIAL_SET_BREAK, &brk);
-> +    timer_del(&s->timer);
-> +}
-> +
-> +static uint64_t imx_lpuart_compute_baudrate(IMXLpuartState *s)
-> +{
-> +    uint32_t sbr =3D s->regs[LPUART_BAUD] & LPUART_BAUD_SBR;
-> +    uint32_t osr =3D (s->regs[LPUART_BAUD] & LPUART_BAUD_OSR) >> 24;
-> +
-> +    osr =3D osr ? osr + 1 : 16;
-> +
-> +    if (!sbr) {
-> +        return 0;
+> +    if (!(s->cs & IMX_LPWDT_CS_WIN)) {
+> +        /* Clear WIN bit because WIN is not enabled anyway */
+> +        s->writable &=3D ~BIT(3);
 > +    }
 > +
-> +    return clock_get_hz(s->clk) / (osr * sbr);
+> +    return (s->writable =3D=3D IMX_LPWDT_CONFIGURED);
 > +}
 > +
-> +static void imx_lpuart_update_params(IMXLpuartState *s)
+> +static void imx_lpwdt_update_timer(IMXLpWdtState *s, bool start)
 > +{
-> +    s->ssp.stop_bits =3D s->regs[LPUART_BAUD] & LPUART_BAUD_SBNS ? 2 : 1=
-;
-> +    s->ssp.data_bits =3D s->regs[LPUART_CTRL] & LPUART_CTRL_M7 ? 7 : 8;
-> +    s->ssp.speed =3D imx_lpuart_compute_baudrate(s);
-> +    s->ssp.parity =3D 'N';
+> +    ptimer_transaction_begin(s->timer);
+> +    ptimer_stop(s->timer);
 > +
-> +    s->frame_size =3D s->ssp.data_bits + s->ssp.stop_bits + 1;
-> +
-> +    if (s->regs[LPUART_CTRL] & LPUART_CTRL_PE) {
-> +        s->frame_size++;
-> +        s->ssp.parity =3D s->regs[LPUART_CTRL] & LPUART_CTRL_PT ? 'O' : =
-'E';
+> +    if (start) {
+> +        ptimer_set_limit(s->timer, s->toval, 1);
+> +        ptimer_run(s->timer, 1);
 > +    }
 > +
-> +    if (s->ssp.speed) {
-> +        qemu_chr_fe_ioctl(&s->chr, CHR_IOCTL_SERIAL_SET_PARAMS, &s->ssp)=
-;
+> +    ptimer_transaction_commit(s->timer);
+> +}
+> +
+> +static void imx_lpwdt_lock(void *opaque)
+> +{
+> +    trace_imx_lpwdt_msg("LOCK");
+> +    IMXLpWdtState *s =3D IMX_LPWDT(opaque);
+> +    s->cs &=3D ~IMX_LPWDT_CS_UL;
+> +}
+> +
+> +static void imx_lpwdt_unlock(void *opaque)
+> +{
+> +    trace_imx_lpwdt_msg("UNLOCK");
+> +    IMXLpWdtState *s =3D IMX_LPWDT(opaque);
+> +    s->cs |=3D IMX_LPWDT_CS_UL;
+> +    s->cs &=3D ~IMX_LPWDT_CS_RCS;
+> +
+> +    if (s->cs & IMX_LPWDT_CS_UPDATE) {
+> +        s->writable =3D IMX_LPWDT_WRITABLE;
 > +    }
 > +}
 > +
-> +static void imx_lpuart_irq(IMXLpuartState *s, int level, uint8_t mask)
+> +static void imx_lpwdt_refresh(void *opaque)
 > +{
-> +    if (level) {
-> +        s->irq_mask |=3D mask;
-> +    } else {
-> +        s->irq_mask &=3D ~mask;
-> +    }
+> +    trace_imx_lpwdt_msg("REFRESH");
+> +    IMXLpWdtState *s =3D IMX_LPWDT(opaque);
+> +    s->cnt =3D 0;
 > +
-> +    qemu_set_irq(s->irq, s->irq_mask ? 1 : 0);
+> +    imx_lpwdt_update_timer(s, s->cs & IMX_LPWDT_CS_EN);
 > +}
 > +
-> +static void imx_lpuart_tx_fifo_timer_restart(void *opaque)
+> +static void imx_lpwdt_shadow_write(void *opaque, hwaddr addr,
+> +                                   uint32_t value)
 > +{
-> +    /*
-> +     * Timer starts ticking when
-> +     * TX LPUART_FIFO is non empty and below trigger level.
-> +     * Timer is reset if new character is received or
-> +     * a LPUART_FIFO read occurs.
-> +     * Timer triggers an interrupt when duration of
-> +     * 8 characters has passed.
-> +     */
-> +    IMXLpuartState *s =3D (IMXLpuartState *) opaque;
+> +    IMXLpWdtState *s =3D IMX_LPWDT(opaque);
 > +
-> +    if (s->ssp.speed &&
-> +        !(s->regs[LPUART_FIFO] & LPUART_FIFO_TXOF) &&
-> +        !(s->regs[LPUART_FIFO] & LPUART_FIFO_TXEMPT)) {
-> +        timer_mod_ns(&s->timer,
-> +                     qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) +
-> +                     AGE_DURATION_NS(s->frame_size, s->ssp.speed));
-> +    } else {
-> +        timer_del(&s->timer);
-> +    }
-> +}
+> +    static struct {
+> +        uint32_t cs;
+> +        uint32_t toval;
+> +        uint32_t win;
+> +    } shadow_regs;
 > +
-> +static void imx_lpuart_rx_fifo_push(IMXLpuartState *s, uint32_t value)
-> +{
-> +    uint8_t rx_water =3D GET_LPUART_RXWATER(s->regs[LPUART_WATER]);
-> +    uint8_t rx_count =3D GET_LPUART_RXCOUNT(s->regs[LPUART_WATER]);
-> +    s->regs[LPUART_FIFO] &=3D ~LPUART_FIFO_RXEMPT;
-> +
-> +    if (fifo32_is_full(&s->rx_fifo)) {
+> +    /* The WDOG is not writable */
+> +    if (imx_lpwdt_is_configured(opaque)) {
 > +        return;
 > +    }
 > +
-> +    SET_LPUART_RXCOUNT(s->regs[LPUART_WATER], ++rx_count);
-> +    fifo32_push(&s->rx_fifo, value);
-> +
-> +    /**
-> +     * Poke receiver:
-> +     * - on any ctrl character, such as an Enter
-> +     * - on any character if FIFO is not enabled
-> +     * - if FIFO is enabled and rx_count > rx_water
-> +     */
-> +    if (!(s->regs[LPUART_FIFO] & LPUART_FIFO_RXFE) ||
-> +        (rx_count > rx_water) || value <=3D MAX_CTRL_CHAR) {
-> +        s->regs[LPUART_STAT] |=3D LPUART_STAT_RDRF;
-> +
-> +        if (s->regs[LPUART_CTRL] & LPUART_CTRL_RIE) {
-> +            imx_lpuart_irq(s, 1, LPUART_RDRF_IRQ);
-> +        }
-> +    }
-> +}
-> +
-> +static void imx_lpuart_tx_fifo_push(IMXLpuartState *s, uint32_t value)
-> +{
-> +    uint8_t tx_water =3D GET_LPUART_TXWATER(s->regs[LPUART_WATER]);
-> +    uint8_t tx_count =3D GET_LPUART_TXCOUNT(s->regs[LPUART_WATER]);
-> +    bool fifo_empty =3D fifo32_is_empty(&s->tx_fifo);
-> +
-> +    if (fifo32_is_full(&s->tx_fifo)) {
-> +        s->regs[LPUART_FIFO] |=3D LPUART_FIFO_TXOF;
-> +        return;
-> +    }
-> +
-> +    SET_LPUART_TXCOUNT(s->regs[LPUART_WATER], ++tx_count);
-> +    fifo32_push(&s->tx_fifo, value);
-> +
-> +    if (!(s->regs[LPUART_FIFO] & LPUART_FIFO_TXFE) ||
-> +        (tx_count > tx_water)) {
-> +        s->regs[LPUART_STAT] &=3D ~LPUART_STAT_TDRE;
-> +    }
-> +
-> +    if (fifo_empty) {
-> +        s->regs[LPUART_FIFO] &=3D ~LPUART_FIFO_TXEMPT;
-> +        s->regs[LPUART_STAT] &=3D ~LPUART_STAT_TC;
-> +
-> +        imx_lpuart_tx_fifo_timer_restart(s);
-> +    }
-> +}
-> +
-> +static uint32_t imx_lpuart_rx_fifo_pop(IMXLpuartState *s)
-> +{
-> +    uint8_t rx_water =3D GET_LPUART_RXWATER(s->regs[LPUART_WATER]);
-> +    uint8_t rx_count =3D GET_LPUART_RXCOUNT(s->regs[LPUART_WATER]);
-> +    uint32_t ch =3D 0;
-> +
-> +    if (fifo32_is_empty(&s->rx_fifo)) {
-> +        return 0;
-> +    }
-> +
-> +    SET_LPUART_RXCOUNT(s->regs[LPUART_WATER], --rx_count);
-> +
-> +    ch =3D fifo32_pop(&s->rx_fifo);
-> +    s->regs[LPUART_DATA] |=3D (ch & LPUART_DATA_MASK);
-> +
-> +    if (!(s->regs[LPUART_FIFO] & LPUART_FIFO_RXFE) ||
-> +        (rx_count <=3D rx_water) || ch <=3D MAX_CTRL_CHAR) {
-> +        s->regs[LPUART_STAT] &=3D ~LPUART_STAT_RDRF;
-> +
-> +        if (s->regs[LPUART_CTRL] & LPUART_CTRL_RIE) {
-> +            imx_lpuart_irq(s, 0, LPUART_RDRF_IRQ);
-> +        }
-> +    }
-> +
-> +    if (!rx_count) {
-> +        s->regs[LPUART_FIFO] |=3D LPUART_FIFO_RXEMPT;
-> +    }
-> +
-> +    return ch;
-> +}
-> +
-> +static uint32_t imx_lpuart_tx_fifo_pop(IMXLpuartState *s)
-> +{
-> +    uint8_t tx_water =3D GET_LPUART_TXWATER(s->regs[LPUART_WATER]);
-> +    uint8_t tx_count =3D GET_LPUART_TXCOUNT(s->regs[LPUART_WATER]);
-> +    uint32_t ch =3D 0;
-> +
-> +    if (fifo32_is_empty(&s->tx_fifo)) {
-> +        return 0;
-> +    }
-> +
-> +    SET_LPUART_TXCOUNT(s->regs[LPUART_WATER], --tx_count);
-> +
-> +    ch =3D fifo32_pop(&s->tx_fifo);
-> +    s->regs[LPUART_DATA] |=3D (ch & LPUART_DATA_MASK);
-> +
-> +    if (!(s->regs[LPUART_FIFO] & LPUART_FIFO_TXFE) ||
-> +        (tx_count <=3D tx_water)) {
-> +        s->regs[LPUART_STAT] |=3D LPUART_STAT_TDRE;
-> +
-> +        if (s->regs[LPUART_CTRL] & LPUART_CTRL_TIE) {
-> +            imx_lpuart_irq(s, 1, LPUART_TDRE_IRQ);
-> +        }
-> +    }
-> +
-> +    if (!tx_count) {
-> +        s->regs[LPUART_FIFO] |=3D LPUART_FIFO_TXEMPT;
-> +        s->regs[LPUART_STAT] |=3D LPUART_STAT_TC;
-> +
-> +        if (s->regs[LPUART_CTRL] & LPUART_CTRL_TCIE) {
-> +            imx_lpuart_irq(s, 1, LPUART_TC_IRQ);
-> +        }
-> +    }
-> +
-> +    return ch;
-> +}
-> +
-> +static gboolean imx_lpuart_tx_fifo_update(void *do_not_use, GIOCondition=
- cond,
-> +                                          void *opaque)
-> +{
-> +    IMXLpuartState *s =3D (IMXLpuartState *) opaque;
-> +    uint8_t ch;
-> +
-> +    /* instant drain the fifo when there's no back-end */
-> +    if (!qemu_chr_fe_backend_connected(&s->chr)) {
-> +        fifo32_reset(&s->tx_fifo);
-> +        return G_SOURCE_REMOVE;
-> +    }
-> +
-> +    if (fifo32_is_empty(&s->tx_fifo)) {
-> +        return G_SOURCE_REMOVE;
-> +    }
-> +
-> +    ch =3D imx_lpuart_tx_fifo_pop(s) & UINT8_MAX;
-> +    if (!qemu_chr_fe_write(&s->chr, &ch, 1)) {
-> +        return G_SOURCE_REMOVE;
-> +    }
-> +
-> +    if (!fifo32_is_empty(&s->tx_fifo)) {
-> +        /* Continue consuming characters from the TX fifo */
-> +        imx_lpuart_tx_fifo_timer_restart(s);
-> +    } else {
-> +        timer_del(&s->timer);
-> +    }
-> +
-> +    return G_SOURCE_CONTINUE;
-> +}
-> +
-> +static void imx_lpuart_rx_fifo_flush(IMXLpuartState *s)
-> +{
-> +    fifo32_reset(&s->rx_fifo);
-> +    s->regs[LPUART_FIFO] |=3D LPUART_FIFO_RXEMPT;
-> +    s->regs[LPUART_STAT] &=3D ~LPUART_STAT_RDRF;
-> +    SET_LPUART_RXCOUNT(s->regs[LPUART_WATER], 0);
-> +}
-> +
-> +static void imx_lpuart_tx_fifo_flush(IMXLpuartState *s)
-> +{
-> +    fifo32_reset(&s->tx_fifo);
-> +    s->regs[LPUART_FIFO] |=3D LPUART_FIFO_TXEMPT;
-> +    s->regs[LPUART_STAT] |=3D LPUART_STAT_TDRE | LPUART_STAT_TC;
-> +    SET_LPUART_TXCOUNT(s->regs[LPUART_WATER], 0);
-> +}
-> +
-> +static void imx_lpuart_fifo_timer_int(void *opaque)
-> +{
-> +    IMXLpuartState *s =3D (IMXLpuartState *) opaque;
-> +
-> +    imx_lpuart_tx_fifo_update(NULL, G_IO_OUT, s);
-> +}
-> +
-> +static void imx_lpuart_reset(IMXLpuartState *s)
-> +{
-> +    memset(s->regs, 0, sizeof(s->regs));
-> +
-> +    s->regs[LPUART_VERID] =3D 0x04040007;
-> +    s->regs[LPUART_PARAM] =3D 0x00000404;
-> +    s->regs[LPUART_BAUD] =3D 0x0F000004;
-> +    s->regs[LPUART_STAT] =3D 0x00C00000;
-> +    s->regs[LPUART_DATA] =3D 0x00001000;
-> +    s->regs[LPUART_FIFO] =3D 0x00C00033;
-> +    s->regs[LPUART_DATARO] =3D s->regs[LPUART_DATA];
-> +    s->regs[LPUART_TOSR] =3D 0x0000000F;
-> +
-> +    s->irq_mask =3D 0;
-> +    fifo32_reset(&s->rx_fifo);
-> +    fifo32_reset(&s->tx_fifo);
-> +    timer_del(&s->timer);
-> +
-> +    if (s->clk) {
-> +        imx_lpuart_update_params(s);
-> +    }
-> +}
-> +
-> +static void imx_lpuart_reset_at_boot(DeviceState *dev)
-> +{
-> +    IMXLpuartState *s =3D IMX_LPUART(dev);
-> +
-> +    imx_lpuart_reset(s);
-> +}
-> +
-> +static uint64_t imx_lpuart_read(void *opaque, hwaddr offset,
-> +                                unsigned size)
-> +{
-> +    IMXLpuartState *s =3D (IMXLpuartState *)opaque;
-> +    Chardev *chr =3D qemu_chr_fe_get_driver(&s->chr);
-> +    uint64_t value =3D 0;
-> +    offset >>=3D 2;
-> +
-> +    switch (offset) {
-> +    case LPUART_DATA:
-> +    case LPUART_DATARO:
-> +        if (!(s->regs[LPUART_FIFO] & LPUART_FIFO_RXEMPT)) {
-> +            value =3D imx_lpuart_rx_fifo_pop(s) & LPUART_DATA_MASK;
-> +
-> +            if (!value) {
-> +                s->regs[LPUART_FIFO] |=3D LPUART_FIFO_RXUF;
-> +            }
-> +
-> +            /* Clear flags */
-> +            s->regs[LPUART_STAT] &=3D ~(LPUART_STAT_CLR_FLAGS);
-> +        } else {
-> +            s->regs[LPUART_FIFO] |=3D LPUART_FIFO_RXUF;
-> +        }
+> +    switch (addr) {
+> +    case IMX_LPWDT_CS:
+> +        shadow_regs.cs =3D value;
+> +        break;
+> +    case IMX_LPWDT_TOVAL:
+> +        shadow_regs.toval =3D value;
+> +        break;
+> +    case IMX_LPWDT_WIN:
+> +        shadow_regs.win =3D value;
 > +        break;
 > +    default:
+> +        return;
+> +    }
+> +
+> +    /* Clear bit corresponding to the written register */
+> +    s->writable &=3D ~BIT(addr >> 2);
+> +
+> +    /* Write final configuration */
+> +    if (imx_lpwdt_is_configured(opaque)) {
+> +        s->cs =3D shadow_regs.cs;
+> +        s->toval =3D shadow_regs.toval;
+> +        s->win =3D (s->cs & IMX_LPWDT_CS_WIN) ? shadow_regs.win : s->win=
+;
+> +
+> +        imx_lpwdt_lock(opaque);
+> +
+> +        /* Indicate that the watchdog reconfiguration was successful */
+> +        s->cs |=3D IMX_LPWDT_CS_RCS;
+> +
+> +        trace_imx_lpwdt_msg("CONFIG SUCCESS");
+> +
+> +        imx_lpwdt_update_timer(s, s->cs & IMX_LPWDT_CS_EN);
+> +    }
+> +}
+> +
+> +static void imx_lpwdt_legacy_reset(DeviceState *dev)
+> +{
+> +    IMXLpWdtState *s =3D IMX_LPWDT(dev);
+> +    trace_imx_lpwdt_msg("RESET");
+> +
+> +    ptimer_transaction_begin(s->timer);
+> +    ptimer_stop(s->timer);
+> +    ptimer_transaction_commit(s->timer);
+> +
+> +    s->writable =3D IMX_LPWDT_WRITABLE;
+> +    s->cs =3D 0x00002900;
+> +    s->cnt =3D 0;
+> +    s->toval =3D BIT(10);
+> +    s->win =3D 0;
+> +}
+> +
+> +static void imx_lpwdt_interrupt(void *opaque)
+> +{
+> +    IMXLpWdtState *s =3D IMX_LPWDT(opaque);
+> +
+> +    if (s->cs & IMX_LPWDT_CS_INT) {
+> +        s->cs |=3D IMX_LPWDT_CS_FLG;
+> +        trace_imx_lpwdt_msg("INTERRUPT");
+> +        qemu_set_irq(s->irq, 1);
+> +    }
+> +}
+> +
+> +static void imx_lpwdt_expired(void *opaque)
+> +{
+> +    IMXLpWdtState *s =3D IMX_LPWDT(opaque);
+> +
+> +    if (s->cs & IMX_LPWDT_CS_EN) {
+> +        imx_lpwdt_interrupt(opaque);
+> +    }
+> +}
+> +
+> +static uint64_t imx_lpwdt_read(void *opaque, hwaddr addr, unsigned int s=
+ize)
+> +{
+> +    IMXLpWdtState *s =3D IMX_LPWDT(opaque);
+> +    uint32_t value =3D 0;
+> +
+> +    switch (addr) {
+> +    case IMX_LPWDT_CS:
+> +        value =3D s->cs;
+> +        break;
+> +    case IMX_LPWDT_CNT:
+> +        value =3D s->cnt =3D ptimer_get_count(s->timer);
+> +        break;
+> +    case IMX_LPWDT_TOVAL:
+> +        value =3D s->toval;
+> +        break;
+> +    case IMX_LPWDT_WIN:
+> +        value =3D s->win;
 > +        break;
 > +    }
 > +
-> +    value =3D value ? value : s->regs[offset];
-> +
-> +    trace_imx_lpuart_read(chr ? chr->label : "NODEV", offset << 2, value=
-);
-> +
+> +    trace_imx_lpwdt_read(addr, value);
 > +    return value;
 > +}
 > +
-> +static void imx_lpuart_write(void *opaque, hwaddr offset,
-> +                             uint64_t value, unsigned size)
+> +static void imx_lpwdt_write(void *opaque, hwaddr addr,
+> +                            uint64_t value, unsigned int size)
 > +{
-> +    IMXLpuartState *s =3D (IMXLpuartState *)opaque;
-> +    Chardev *chr =3D qemu_chr_fe_get_driver(&s->chr);
-> +    uint32_t clr_bits =3D 0;
-> +    offset >>=3D 2;
-> +    value &=3D UINT32_MAX;
+> +    IMXLpWdtState *s =3D IMX_LPWDT(opaque);
+> +    trace_imx_lpwdt_write(addr, value);
 > +
-> +    trace_imx_lpuart_write(chr ? chr->label : "NODEV", offset << 2, valu=
-e);
+> +    if (addr =3D=3D IMX_LPWDT_CNT) {
+> +        s->cnt =3D value;
 > +
-> +    switch (offset) {
-> +    case LPUART_VERID ... LPUART_PARAM: /* Read-only */
-> +    case LPUART_DATARO:
+> +        if (s->cnt =3D=3D IMX_LPWDT_REFRESH_KEY) {
+> +            imx_lpwdt_refresh(opaque);
+> +        }
+> +
+> +        if (s->cnt =3D=3D IMX_LPWDT_UNLOCK_KEY) {
+> +            imx_lpwdt_unlock(opaque);
+> +        }
+> +
 > +        return;
-> +    case LPUART_GLOBAL:
-> +        if (value & LPUART_GLOBAL_RST) {
-> +            imx_lpuart_reset(s);
-> +        }
-> +        break;
-> +    case LPUART_STAT:
-> +        clr_bits =3D value & LPUART_STAT_CLR_BITS;
-> +
-> +        /* Clear these bits */
-> +        value =3D s->regs[LPUART_STAT] & (~clr_bits);
-> +        break;
-> +    case LPUART_CTRL:
-> +        if (value & LPUART_CTRL_RE & ~(s->regs[LPUART_CTRL])) {
-> +            /* Enabled Receiver -> can accept input */
-> +            qemu_chr_fe_accept_input(&s->chr);
-> +        }
-> +
-> +        if ((~(value & LPUART_CTRL_TIE)) & s->regs[LPUART_CTRL]) {
-> +            /* Clearing the bit clears the irq */
-> +            imx_lpuart_irq(s, 0, LPUART_TDRE_IRQ);
-> +        }
-> +
-> +        if ((~(value & LPUART_CTRL_TCIE)) & s->regs[LPUART_CTRL]) {
-> +            /* Clearing the bit clears the irq */
-> +            imx_lpuart_irq(s, 0, LPUART_TC_IRQ);
-> +        }
-> +
-> +        if (value & LPUART_CTRL_SBK) {
-> +            imx_lpuart_send_brk(s);
-> +        }
-> +
-> +        break;
-> +    case LPUART_DATA:
-> +        if (s->regs[LPUART_CTRL] & LPUART_CTRL_TE) {
-> +            /* This will write to the screen according to the BAUD rate =
-*/
-> +            imx_lpuart_tx_fifo_push(s, value & LPUART_DATA_MASK);
-> +        }
-> +        break;
-> +    case LPUART_WATER:
-> +        if (s->regs[LPUART_CTRL] & LPUART_CTRL_TE) {
-> +            return;
-> +        }
-> +
-> +        value &=3D LPUART_WATER_WRITABLE;
-> +        break;
-> +    case LPUART_FIFO:
-> +        value &=3D (LPUART_FIFO_WRITABLE & (~LPUART_FIFO_CLR_BITS));
-> +        value |=3D (s->regs[LPUART_FIFO] & (~LPUART_FIFO_WRITABLE));
-> +
-> +        if (value & LPUART_FIFO_RXFLUSH) {
-> +            imx_lpuart_rx_fifo_flush(s);
-> +        }
-> +
-> +        if (value & LPUART_FIFO_TXFLUSH) {
-> +            imx_lpuart_tx_fifo_flush(s);
-> +        }
-> +        break;
-> +    default:
-> +        break;
 > +    }
 > +
-> +    s->regs[offset] =3D value;
-> +
-> +    if (offset =3D=3D LPUART_CTRL || offset =3D=3D LPUART_BAUD) {
-> +        imx_lpuart_update_params(s);
-> +    }
-> +}
-> +
-> +static int imx_lpuart_can_receive(void *opaque)
-> +{
-> +    IMXLpuartState *s =3D (IMXLpuartState *)opaque;
-> +
-> +    /* Is Receiver enabled? */
-> +    if (!(s->regs[LPUART_CTRL] & LPUART_CTRL_RE)) {
-> +        return 0;
+> +    if (!(s->cs & IMX_LPWDT_CS_UL)) {
+> +        return;
 > +    }
 > +
-> +    return fifo32_num_free(&s->rx_fifo) ? 1 : 0;
+> +    imx_lpwdt_shadow_write(opaque, addr, value);
 > +}
 > +
-> +static void imx_put_data(void *opaque, uint32_t value)
-> +{
-> +    IMXLpuartState *s =3D (IMXLpuartState *)opaque;
-> +    Chardev *chr =3D qemu_chr_fe_get_driver(&s->chr);
-> +
-> +    trace_imx_lpuart_put_data(chr ? chr->label : "NODEV", value);
-> +
-> +    imx_lpuart_rx_fifo_push(s, value);
-> +}
-> +
-> +static void imx_lpuart_receive(void *opaque, const uint8_t *buf, int siz=
-e)
-> +{
-> +    for (int i =3D 0; i < size; i++) {
-> +        imx_put_data(opaque, buf[i]);
-> +    }
-> +}
-> +
-> +static void imx_lpuart_event(void *opaque, QEMUChrEvent event)
-> +{
-> +    if (event =3D=3D CHR_EVENT_BREAK) {
-> +        imx_put_data(opaque, LPUART_DATA_LINBRK);
-> +    }
-> +}
-> +
-> +static const struct MemoryRegionOps imx_lpuart_ops =3D {
-> +    .read =3D imx_lpuart_read,
-> +    .write =3D imx_lpuart_write,
+> +static const MemoryRegionOps imx_lpwdt_ops =3D {
+> +    .read  =3D imx_lpwdt_read,
+> +    .write =3D imx_lpwdt_write,
 > +    .endianness =3D DEVICE_LITTLE_ENDIAN,
+> +    .impl =3D {
+> +        /*
+> +         * Our device would not work correctly if the guest was doing
+> +         * unaligned access. This might not be a limitation on the
+> +         * real device but in practice there is no reason for a guest
+> +         * to access this device unaligned.
+> +         */
+> +        .min_access_size =3D 4,
+> +        .max_access_size =3D 4,
+> +        .unaligned =3D false,
+> +    },
 > +};
 > +
-> +static void imx_lpuart_realize(DeviceState *dev, Error **errp)
+> +static const VMStateDescription vmstate_imx_lpwdt =3D {
+> +    .name =3D TYPE_IMX_LPWDT,
+> +    .fields =3D (const VMStateField[]) {
+> +        VMSTATE_UINT32(cs, IMXLpWdtState),
+> +        VMSTATE_UINT32(cnt, IMXLpWdtState),
+> +        VMSTATE_UINT32(toval, IMXLpWdtState),
+> +        VMSTATE_UINT32(win, IMXLpWdtState),
+> +
+> +        VMSTATE_PTIMER(timer, IMXLpWdtState),
+> +        VMSTATE_END_OF_LIST()
+> +    }
+> +};
+> +
+> +static void imx_lpwdt_realize(DeviceState *dev, Error **errp)
 > +{
-> +    IMXLpuartState *s =3D IMX_LPUART(dev);
+> +    IMXLpWdtState *s =3D IMX_LPWDT(dev);
+> +    SysBusDevice *sbd =3D SYS_BUS_DEVICE(dev);
 > +
-> +    s->clk =3D qdev_init_clock_in(dev, "clk", NULL, NULL, 0);
-> +    clock_set_hz(s->clk, 24 * MHz);
-> +
-> +    fifo32_create(&s->rx_fifo, LPUART_FIFO_SIZE);
-> +    fifo32_create(&s->tx_fifo, LPUART_FIFO_SIZE);
-> +    timer_init_ns(&s->timer, QEMU_CLOCK_VIRTUAL,
-> +                  imx_lpuart_fifo_timer_int, s);
-> +
-> +    qemu_chr_fe_set_handlers(&s->chr, imx_lpuart_can_receive,
-> +                             imx_lpuart_receive, imx_lpuart_event,
-> +                             NULL, s, NULL, true);
-> +}
-> +
-> +static void imx_lpuart_init(Object *obj)
-> +{
-> +    SysBusDevice *sbd =3D SYS_BUS_DEVICE(obj);
-> +    IMXLpuartState *s =3D IMX_LPUART(obj);
-> +
-> +    imx_lpuart_reset(s);
-> +
-> +    memory_region_init_io(&s->iomem, obj, &imx_lpuart_ops, s,
-> +                          TYPE_IMX_LPUART, 0x10000);
-> +
-> +    sysbus_init_mmio(sbd, &s->iomem);
+> +    memory_region_init_io(&s->mmio, OBJECT(dev),
+> +                          &imx_lpwdt_ops, s,
+> +                          TYPE_IMX_LPWDT,
+> +                          IMX_LPWDT_MMIO_SIZE);
+> +    sysbus_init_mmio(sbd, &s->mmio);
 > +    sysbus_init_irq(sbd, &s->irq);
+> +
+> +    s->timer =3D ptimer_init(imx_lpwdt_expired, s,
+> +                           PTIMER_POLICY_TRIGGER_ONLY_ON_DECREMENT |
+> +                           PTIMER_POLICY_NO_COUNTER_ROUND_DOWN);
+> +    ptimer_transaction_begin(s->timer);
+> +    ptimer_set_freq(s->timer,  s->freq_khz * 1000);
+> +    ptimer_set_limit(s->timer, UINT16_MAX, 1);
+> +    ptimer_transaction_commit(s->timer);
 > +}
 > +
-> +static const Property imx_lpuart_properties[] =3D {
-> +    DEFINE_PROP_CHR("chardev", IMXLpuartState, chr),
+> +static const Property imx_lpwdt_properties[] =3D {
+> +    DEFINE_PROP_UINT8("freq-khz", IMXLpWdtState, freq_khz, 32),
 > +};
 > +
-> +static void imx_lpuart_class_init(ObjectClass *klass, const void *data)
+> +static void imx_lpwdt_class_init(ObjectClass *klass, const void *data)
 > +{
 > +    DeviceClass *dc =3D DEVICE_CLASS(klass);
 > +
-> +    dc->realize =3D imx_lpuart_realize;
-> +    dc->vmsd =3D &vmstate_imx_lpuart;
-> +    device_class_set_legacy_reset(dc, imx_lpuart_reset_at_boot);
-> +    set_bit(DEVICE_CATEGORY_INPUT, dc->categories);
-> +    dc->desc =3D "i.MX series LPUART";
-> +    device_class_set_props(dc, imx_lpuart_properties);
+> +    dc->realize =3D imx_lpwdt_realize;
+> +    device_class_set_legacy_reset(dc, imx_lpwdt_legacy_reset);
+> +    device_class_set_props(dc, imx_lpwdt_properties);
+> +    dc->vmsd =3D &vmstate_imx_lpwdt;
+> +    dc->desc =3D "i.MX LP Watchdog timer";
+> +    set_bit(DEVICE_CATEGORY_WATCHDOG, dc->categories);
 > +}
 > +
-> +static const TypeInfo imx_lpuart_info =3D {
-> +    .name           =3D TYPE_IMX_LPUART,
-> +    .parent         =3D TYPE_SYS_BUS_DEVICE,
-> +    .instance_size  =3D sizeof(IMXLpuartState),
-> +    .instance_init  =3D imx_lpuart_init,
-> +    .class_init     =3D imx_lpuart_class_init,
+> +static const TypeInfo imx_lpwdt_info =3D {
+> +    .name          =3D TYPE_IMX_LPWDT,
+> +    .parent        =3D TYPE_SYS_BUS_DEVICE,
+> +    .instance_size =3D sizeof(IMXLpWdtState),
+> +    .class_init    =3D imx_lpwdt_class_init,
 > +};
 > +
-> +static void imx_lpuart_register_types(void)
+> +static void imx_lpwdt_register_type(void)
 > +{
-> +    type_register_static(&imx_lpuart_info);
+> +    type_register_static(&imx_lpwdt_info);
 > +}
-> +
-> +type_init(imx_lpuart_register_types)
-> diff --git a/hw/char/meson.build b/hw/char/meson.build
-> index 111bc1da64..ff3482945f 100644
-> --- a/hw/char/meson.build
-> +++ b/hw/char/meson.build
-> @@ -4,6 +4,7 @@ system_ss.add(when: 'CONFIG_ESCC', if_true: files('escc.c=
+> +type_init(imx_lpwdt_register_type)
+> diff --git a/hw/watchdog/meson.build b/hw/watchdog/meson.build
+> index 5edae65a36..a71dd4b455 100644
+> --- a/hw/watchdog/meson.build
+> +++ b/hw/watchdog/meson.build
+> @@ -7,5 +7,6 @@ system_ss.add(when: 'CONFIG_WDT_DIAG288', if_true: files(=
+'wdt_diag288.c'))
+>  system_ss.add(when: 'CONFIG_ASPEED_SOC', if_true: files('wdt_aspeed.c'))
+>  system_ss.add(when: 'CONFIG_WDT_IMX2', if_true: files('wdt_imx2.c'))
+>  system_ss.add(when: 'CONFIG_K230_WDT', if_true: files('k230_wdt.c'))
+> +system_ss.add(when: 'CONFIG_IMX_LPWDT', if_true: files('imx_lpwdog.c'))
+>  system_ss.add(when: 'CONFIG_WDT_SBSA', if_true: files('sbsa_gwdt.c'))
+>  specific_ss.add(when: 'CONFIG_PSERIES', if_true: files('spapr_watchdog.c=
 '))
->  system_ss.add(when: 'CONFIG_GRLIB', if_true: files('grlib_apbuart.c'))
->  system_ss.add(when: 'CONFIG_IBEX', if_true: files('ibex_uart.c'))
->  system_ss.add(when: 'CONFIG_IMX_SERIAL', if_true: files('imx_serial.c'))
-> +system_ss.add(when: 'CONFIG_IMX_LPUART', if_true: files('imx_lpuart.c'))
->  system_ss.add(when: 'CONFIG_IP_OCTAL_232', if_true: files('ipoctal232.c'=
-))
->  system_ss.add(when: 'CONFIG_ISA_BUS', if_true: files('parallel-isa.c'))
->  system_ss.add(when: 'CONFIG_ISA_DEBUG', if_true: files('debugcon.c'))
-> diff --git a/hw/char/trace-events b/hw/char/trace-events
-> index e387c8853f..9df19bd244 100644
-> --- a/hw/char/trace-events
-> +++ b/hw/char/trace-events
-> @@ -58,6 +58,13 @@ imx_serial_read(const char *chrname, uint64_t addr, ui=
-nt64_t value) "%s:[0x%03"
->  imx_serial_write(const char *chrname, uint64_t addr, uint64_t value) "%s=
-:[0x%03" PRIu64 "] <- 0x%08" PRIx64
->  imx_serial_put_data(const char *chrname, uint32_t value) "%s: 0x%" PRIx3=
-2
+> diff --git a/hw/watchdog/trace-events b/hw/watchdog/trace-events
+> index 5963943d5d..f6b332c921 100644
+> --- a/hw/watchdog/trace-events
+> +++ b/hw/watchdog/trace-events
+> @@ -23,6 +23,11 @@ imx2_wdt_write(const char *qom_path, uint32_t addr, ui=
+nt16_t data) "%s: [0x%" PR
+>  imx2_wdt_interrupt(const char *qom_path) "%s"
+>  imx2_wdt_expired(const char *qom_path) "%s"
 >
-> +# imx_lpuart.c
-> +imx_lpuart_read(const char *chrname, uint64_t addr, uint64_t value) "%s:=
-[0x%03" PRIx64 "] -> 0x%08" PRIx64
-> +imx_lpuart_write(const char *chrname, uint64_t addr, uint64_t value) "%s=
-:[0x%03" PRIx64 "] <- 0x%08" PRIx64
-> +imx_lpuart_put_data(const char *chrname, uint32_t value) "%s: 0x%" PRIx3=
-2
+> +# imx_lpwdog.c
+> +imx_lpwdt_msg(const char *func)    "%s"
+> +imx_lpwdt_read(uint64_t addr, uint32_t value) "addr 0x%"PRIx64" value 0x=
+%"PRIx32
+> +imx_lpwdt_write(uint64_t addr, uint64_t value) "addr 0x%"PRIx64" value 0=
+x%"PRIx64
 > +
-> +
-> +
->  # pl011.c
->  pl011_irq_state(bool level) "irq state %d"
->  pl011_read(uint64_t addr, uint32_t value, const char *regname) "addr 0x%=
-03" PRIx64 " value 0x%08x reg %s"
-> diff --git a/include/hw/char/imx_lpuart.h b/include/hw/char/imx_lpuart.h
+>  # spapr_watchdog.c
+>  spapr_watchdog_start(uint64_t flags, uint64_t num, uint64_t timeout) "Fl=
+ags 0x%" PRIx64 " num=3D%" PRId64 " %" PRIu64 "ms"
+>  spapr_watchdog_stop(uint64_t num, uint64_t ret) "num=3D%" PRIu64 " ret=
+=3D%" PRId64
+> diff --git a/include/hw/watchdog/imx_lpwdog.h b/include/hw/watchdog/imx_l=
+pwdog.h
 > new file mode 100644
-> index 0000000000..fa0c1d335f
+> index 0000000000..5852f1b609
 > --- /dev/null
-> +++ b/include/hw/char/imx_lpuart.h
-> @@ -0,0 +1,174 @@
+> +++ b/include/hw/watchdog/imx_lpwdog.h
+> @@ -0,0 +1,74 @@
 > +/*
-> + * i.MX LPUART
+> + * i.MX LPWatchdog block emulation code
 > + *
-> + * Copyright 2025-2026 NXP
+> + * Copyright 2025 NXP
 > + *
 > + * Author: Simona Toaca, <simona.toaca@nxp.com>
+> + *
+> + * Based on hw/watchdog/wdt_imx2.c
 > + *
 > + * SPDX-License-Identifier: GPL-2.0-or-later
 > + */
 > +
-> +#ifndef IMX_LPUART_H
-> +#define IMX_LPUART_H
+> +#ifndef IMX_LPWDT_H
+> +#define IMX_LPWDT_H
 > +
+> +#include "qemu/bitops.h"
 > +#include "hw/core/sysbus.h"
-> +#include "chardev/char-fe.h"
-> +#include "chardev/char-serial.h"
-> +#include "hw/core/qdev-clock.h"
+> +#include "hw/core/irq.h"
+> +#include "hw/core/ptimer.h"
 > +#include "qom/object.h"
-> +#include "qemu/fifo32.h"
 > +
-> +#define TYPE_IMX_LPUART "imx.lpuart"
-> +OBJECT_DECLARE_SIMPLE_TYPE(IMXLpuartState, IMX_LPUART)
+> +#define TYPE_IMX_LPWDT "imx.lpwdt"
+> +OBJECT_DECLARE_SIMPLE_TYPE(IMXLpWdtState, IMX_LPWDT)
 > +
-> +#define LPUART_FIFO_SIZE      (16) /* Max FIFO size */
-> +
-> +/* Bit time in nanoseconds for the given baud rate */
-> +#define BIT_TIME_NS(baud_rate)     (INT64_C(1000000000) / (baud_rate))
-> +
-> +#define AGE_DURATION_NS(num_bits, baud_rate) \
-> +    ((num_bits) * BIT_TIME_NS(baud_rate))
-> +
-> +enum IMXLpuartRegs {
-> +   LPUART_VERID,
-> +   LPUART_PARAM,
-> +   LPUART_GLOBAL,
-> +   LPUART_PINCFG,
-> +   LPUART_BAUD,
-> +   LPUART_STAT,
-> +   LPUART_CTRL,
-> +   LPUART_DATA,
-> +   LPUART_MATCH,
-> +   LPUART_MODIR,
-> +   LPUART_FIFO,
-> +   LPUART_WATER,
-> +   LPUART_DATARO =3D 0x30 / 4,
-> +   LPUART_MCR =3D 0x40 / 4,
-> +   LPUART_MSR,
-> +   LPUART_REIR,
-> +   LPUART_TEIR,
-> +   LPUART_HDCR,
-> +   LPUART_TOCR,
-> +   LPUART_TOSR,
-> +   LPUART_TIMEOUT_0 =3D 0x60 / 4,
-> +   LPUART_TIMEOUT_3 =3D LPUART_TIMEOUT_0 + 3,
-> +   LPUART_TCBR_0 =3D 0x200 / 4,
-> +   LPUART_TCBR_128 =3D LPUART_TCBR_0 + 127,
-> +   LPUART_TDBR_0 =3D 0x400 / 4,
-> +   LPUART_TDBR_255 =3D LPUART_TDBR_0 + 255,
-> +   MAX_LPUART_REGS
+> +enum IMXLpWdtRegisters {
+> +    IMX_LPWDT_CS  =3D 0x0,   /* Control and Status */
+> +    IMX_LPWDT_CNT  =3D 0x4,  /* Counter */
+> +    IMX_LPWDT_TOVAL =3D 0x8, /* Timeout Value */
+> +    IMX_LPWDT_WIN =3D 0xC,   /* Watchdog Window */
 > +};
 > +
-> +/* Register fields */
-> +#define LPUART_GLOBAL_RST      BIT(1)
+> +#define IMX_LPWDT_MMIO_SIZE 0x10
 > +
-> +#define LPUART_BAUD_SBR        (0x1FFF)
-> +#define LPUART_BAUD_LBKDIE     BIT(15)
-> +#define LPUART_BAUD_SBNS       BIT(13)
-> +#define LPUART_BAUD_OSR        (0x1FU << 24)
+> +/* Control Register definitions */
+> +#define IMX_LPWDT_CS_STOP        BIT(0)                 /* STOP Enable *=
+/
+> +#define IMX_LPWDT_CS_WAIT        BIT(1)                 /* WAIT Enable *=
+/
+> +#define IMX_LPWDT_CS_DEBUG       BIT(2)                 /* Debug Enable =
+*/
+> +#define IMX_LPWDT_CS_TEST        (BIT(3) | BIT(4))      /* Test */
+> +#define IMX_LPWDT_CS_UPDATE      BIT(5)                 /* Updates Allow=
+ed */
+> +#define IMX_LPWDT_CS_INT         BIT(6)                 /* Interrupt */
+> +#define IMX_LPWDT_CS_EN          BIT(7)                 /* WDOG Enable *=
+/
+> +#define IMX_LPWDT_CS_CLK         (BIT(8) | BIT(9))      /* Clock */
+> +#define IMX_LPWDT_CS_RCS         BIT(10)                /* Reconfig Succ=
+ess */
+> +#define IMX_LPWDT_CS_UL          BIT(11)                /* Unlock Status=
+ */
+> +#define IMX_LPWDT_CS_PRES        BIT(12)                /* Prescaler */
+> +#define IMX_LPWDT_CS_32EN        BIT(13)                /* 32-bit */
+> +#define IMX_LPWDT_CS_FLG         BIT(14)                /* Interrupt occ=
+urred */
+> +#define IMX_LPWDT_CS_WIN         BIT(15)                /* Window mode e=
+nable */
 > +
-> +#define LPUART_STAT_LBKDIF     BIT(31)
-> +#define LPUART_STAT_TDRE       BIT(23)
-> +#define LPUART_STAT_TC         BIT(22)
-> +#define LPUART_STAT_RDRF       BIT(21)
-> +#define LPUART_STAT_PF         BIT(16)
-> +#define LPUART_STAT_FE         BIT(17)
-> +#define LPUART_STAT_NF         BIT(18)
-> +#define LPUART_STAT_OR         BIT(19)
+> +#define IMX_LPWDT_REFRESH_KEY    (0xB480A602)
+> +#define IMX_LPWDT_UNLOCK_KEY     (0xD928C520)
 > +
-> +#define LPUART_STAT_CLR_FLAGS  (LPUART_STAT_FE | LPUART_STAT_OR | \
-> +                                LPUART_STAT_NF | LPUART_STAT_PF)
+> +#define IMX_LPWDT_WRITABLE      (BIT(0) | BIT(2) | BIT(3))
+> +#define IMX_LPWDT_CONFIGURED    (0x0)
 > +
-> +#define LPUART_CTRL_PT         BIT(0)
-> +#define LPUART_CTRL_PE         BIT(1)
-> +#define LPUART_CTRL_ILT        BIT(2)
-> +#define LPUART_CTRL_WAKE       BIT(3)
-> +#define LPUART_CTRL_M          BIT(4)
-> +#define LPUART_CTRL_RSRC       BIT(5)
-> +#define LPUART_CTRL_DOZEEN     BIT(6)
-> +#define LPUART_CTRL_LOOPS      BIT(7)
-> +#define LPUART_CTRL_IDLECFG    (BIT(8) | BIT(9) | BIT(10))
-> +#define LPUART_CTRL_M7         BIT(11)
-> +#define LPUART_CTRL_MA2IE      BIT(14)
-> +#define LPUART_CTRL_MA1IE      BIT(15)
-> +#define LPUART_CTRL_SBK        BIT(16)
-> +#define LPUART_CTRL_RWU        BIT(17)
-> +#define LPUART_CTRL_RE         BIT(18)
-> +#define LPUART_CTRL_TE         BIT(19)
-> +#define LPUART_CTRL_ILIE       BIT(20)
-> +#define LPUART_CTRL_RIE        BIT(21)
-> +#define LPUART_CTRL_TCIE       BIT(22)
-> +#define LPUART_CTRL_TIE        BIT(23)
-> +#define LPUART_CTRL_PEIE       BIT(24)
-> +#define LPUART_CTRL_FEIE       BIT(25)
-> +#define LPUART_CTRL_NEIE       BIT(26)
-> +#define LPUART_CTRL_ORIE       BIT(27)
-> +#define LPUART_CTRL_TXINV      BIT(28)
-> +#define LPUART_CTRL_TXDIR      BIT(29)
-> +#define LPUART_CTRL_R9T8       BIT(30)
-> +#define LPUART_CTRL_R8T9       BIT(31)
-> +
-> +#define LPUART_FIFO_RXFIFOSIZE (BIT(0) | BIT(1) | BIT(2))
-> +#define LPUART_FIFO_RXFE       BIT(3)
-> +#define LPUART_FIFO_TXFIFOSIZE (BIT(4) | BIT(5) | BIT(6))
-> +#define LPUART_FIFO_TXFE       BIT(7)
-> +#define LPUART_FIFO_RXUFE      BIT(8)
-> +#define LPUART_FIFO_TXOFE      BIT(9)
-> +#define LPUART_FIFO_RXFLUSH    BIT(14)
-> +#define LPUART_FIFO_TXFLUSH    BIT(15)
-> +#define LPUART_FIFO_RXUF       BIT(16)
-> +#define LPUART_FIFO_TXOF       BIT(17)
-> +#define LPUART_FIFO_RXEMPT     BIT(22)
-> +#define LPUART_FIFO_TXEMPT     BIT(23)
-> +#define LPUART_FIFO_CLR_BITS   (LPUART_FIFO_TXOF | LPUART_FIFO_RXUF)
-> +#define LPUART_FIFO_WRITABLE   (LPUART_FIFO_TXFLUSH | LPUART_FIFO_RXFLUS=
-H | \
-> +                                LPUART_FIFO_TXOFE | LPUART_FIFO_RXUFE | =
-\
-> +                                LPUART_FIFO_TXFE | LPUART_FIFO_RXFE)
-> +
-> +#define LPUART_DATA_LINBRK     BIT(10)
-> +#define LPUART_DATA_MASK       (0x3ff)
-> +
-> +#define LPUART_WATER_TXWATER    (0xF)
-> +#define LPUART_WATER_RXWATER    (0xF << 16)
-> +#define LPUART_WATER_WRITABLE   (LPUART_WATER_TXWATER | LPUART_WATER_RXW=
-ATER)
-> +
-> +#define LPUART_RXCOUNT_MASK     (0x1F << 24)
-> +#define LPUART_TXCOUNT_MASK     (0x1F << 8)
-> +#define GET_LPUART_RXWATER(value) ((value >> 16) & 0xF)
-> +#define GET_LPUART_TXWATER(value) (value & 0xF)
-> +#define GET_LPUART_RXCOUNT(value) ((value >> 24) & 0x1F)
-> +#define GET_LPUART_TXCOUNT(value) ((value >> 8) & 0x1F)
-> +#define SET_LPUART_RXCOUNT(reg, value) \
-> +        (reg =3D (reg & ~LPUART_RXCOUNT_MASK) | ((value & 0x1F) << 24))
-> +#define SET_LPUART_TXCOUNT(reg, value) \
-> +        (reg =3D (reg & ~LPUART_TXCOUNT_MASK) | ((value & 0x1F) << 8))
-> +
-> +/* Bits that when written actually clear the associated flags */
-> +#define LPUART_STAT_CLR_BITS    (BIT(31) | BIT(30) | BIT(20) | BIT(19) |=
- \
-> +                                 BIT(18) | BIT(17) | BIT(16) | BIT(15) |=
- \
-> +                                 BIT(14))
-> +
-> +struct IMXLpuartState {
-> +    /*< private >*/
+> +struct IMXLpWdtState {
+> +    /* <private> */
 > +    SysBusDevice parent_obj;
 > +
 > +    /*< public >*/
-> +    MemoryRegion iomem;
-> +    QEMUTimer timer;
-> +    QEMUSerialSetParams ssp;
-> +    Fifo32 rx_fifo;
-> +    Fifo32 tx_fifo;
-> +    Clock *clk;
-> +    uint8_t frame_size;
-> +
-> +    uint32_t regs[MAX_LPUART_REGS];
-> +
-> +#define LPUART_RDRF_IRQ BIT(0)
-> +#define LPUART_TDRE_IRQ BIT(1)
-> +#define LPUART_TC_IRQ   BIT(2)
-> +    uint8_t irq_mask;
+> +    MemoryRegion mmio;
 > +    qemu_irq irq;
-> +    CharFrontend chr;
+> +
+> +    struct ptimer_state *timer;
+> +    uint8_t freq_khz;
+> +
+> +    uint8_t writable;
+> +    uint32_t cs;
+> +    uint32_t cnt;
+> +    uint32_t toval;
+> +    uint32_t win;
 > +};
 > +
-> +#endif
+> +#endif /* IMX_LPWDT_H */
 > --
 > 2.53.0
 >

@@ -1,149 +1,66 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 237E5606A31D
-	for <qemu-arm@archiver.kernel.org>; Sat, 12 Dec 2026 17:32:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FkPQFDER;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DtLwJ42o
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2AFD606A31D
+	for <qemu-arm@archiver.kernel.org>; Sun, 13 Dec 2026 16:35:36 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xcQwa-0000TW-0Z; Sat, 12 Dec 2026 12:31:36 -0500
+	id 1xcmXX-0007KJ-1z; Sun, 13 Dec 2026 11:35:12 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xcQwU-0000Pt-P9
- for qemu-arm@nongnu.org; Sat, 12 Dec 2026 12:31:31 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xcQwS-0007pN-O0
- for qemu-arm@nongnu.org; Sat, 12 Dec 2026 12:31:30 -0500
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BC58Zvx190667
- for <qemu-arm@nongnu.org>; Sat, 12 Dec 2026 17:31:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- UGs+7LJNx6bPmYUINu5+fBQ6RldXSmSoJ/GiXJhDsJ8=; b=FkPQFDERdi1H9S4o
- i8MickhOKVsrgGAhlULZUdWAIBLFPRUt/7V+Q+USyMkd3Mf1P6CLZFQnRPgqlaEV
- W5iKjtntpJAYg7F+dM0LDp9FeN4Ui0wbCYPFgKRBiGUW3SLp336pIYfcbSaemCNs
- AhtTHbmHz2ys0dS6xe5/de5IXiPrPIX81XvEmosOjs6/23GwgyJAHj2o4eqv6Ikp
- y3quTJ02569YiNJMbVoTLIYvxPY2PvzwNc+57BhViuGJWJpb/m3ZQgEj3/h9qcCY
- 82xD9Y5woRHiQiwDnCnkzIt4z4/3oefLQqo0shyRf3QqrFhFpeP58ZhBAKiiKGtC
- /R0MXw==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
- [209.85.160.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfrh5mq-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-arm@nongnu.org>; Sat, 12 Dec 2026 17:31:27 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id
- d75a77b69052e-54af6c38092so26116021cf.0
- for <qemu-arm@nongnu.org>; Sat, 12 Dec 2026 09:31:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797096687; x=1797701487; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=UGs+7LJNx6bPmYUINu5+fBQ6RldXSmSoJ/GiXJhDsJ8=;
- b=DtLwJ42op4+9B4rl+3xvPgAlq2j7HuXN1XSnyFytKTCdhmOfLk+o+zkjG/l3HehmqK
- 5/Di1mXOglrcksF3OUNnANOxn1Kdfs0cdurQC3IosyxCYMFzimmj3wr/NN7pO85q9tWP
- 9tImsAAhLWrmW+zA3tdf5lzNuNI2C3D+X7SDw/RVUwmh7OSOAtAPghSca3m1d+dmgqd7
- VvNkWCmCrciAZBuKoB4n91QfRA8Z6w3LdJzZc3Sx9hBTgMXlVwVUJJTA3rneehYQhOig
- AvzdQcdfbOcfpf2X90x5QzsEb7J0TAW+L3OqOpuIxKQI3dHm8pgMjxnTKnoSQmHi+CnL
- +G2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797096687; x=1797701487;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=UGs+7LJNx6bPmYUINu5+fBQ6RldXSmSoJ/GiXJhDsJ8=;
- b=HcLBVfguNaHtK0deIqaY5rNUIslP0BXel65TFNh6mObKCWyrDWcIaew5ZUOrl1Gr2o
- PbXEE5Li6USn6a/QVq9S5/mDlkEmx2KHnp5pnKGFO1yc/viZM9IpWUPaDbZF++odxaKg
- fvJjduj/5oPKDbbdX84RrGUku4Q6jZcXaZWp7n5bIQH007mGAXzOmPx1YKuTuKSpZQyP
- 3bNRXsKV3Flq1PfoKX7vM/2GN8hbB0w28vUP+TtGziGeP49E6nGjAfPkMfCBzEmUaXfb
- aSGEaBkkWF7opsfo6TsZCaherAp7RrS53bfF301s1bP2kjreQqEluMRWyD00BIQWXGgd
- gqXA==
-X-Forwarded-Encrypted: i=1;
- AL+hErGRPW8Su7qtcviXfer9hceREEwJWHQQ54CDH13ARGV9WIMhS+UF+dNS0/7hTHp7OEyNOHEW4MeJmQ==@nongnu.org
-X-Gm-Message-State: APuU4Z/0m4lrs1FZqI936972ynS3THucjAFi+gtKl72aBqByCawVTqKL
- /pDXScRSM3FuueWZgXH4YI7h05Xy7SMwp/z9XX3Ic3rx92KQ5Fytdxf7iQwlySsO8or7Fm6q/97
- NCR7cbm0I2EEJHkP5sSugcRrJripNaoBhta7v/Fzj8lq+HLqyVRDj3vR5VWTTy2I=
-X-Gm-Gg: AZFdTZcUyQ0jcxOZCc/pNI0QuCrONiN3qLr3dS/ggIbAt79/pmNuY6cc0rJPbDqENnv
- uR8pmIJPc09Ak0PTUenG85yeQF6O+VD5rcd1T8IBRf9nKOq9M+UBpsRyoLRbAbnyTicCJi7XZC2
- LRiHo+LHyMyRseb6UNKh2d9/eCUTlEX+uzeabI5YXR77SqqKOFHnoI/KLSdqN4qdHA9MrYAd8JT
- UsD16+UK5DuGirvNpDljR/PPKP5oRKmC7TdCR3ZTeKj9xNBnH7lzQOKHtg7l3VJSP5rF6ONT1XO
- jxZW18naQujCzaFPJh2dL9ug6Qsm4IAko1tx4fWDXQDRn05FQojlGezFpo8Ba2SXzAn26VmHSan
- K/6Bj9W9bX2lt85vpPzLSFS2Fc/zHQlZ1gJn9hq2iTsoKfgA7IkRxmR5uKOUAOWXTOO4CfuKMTa
- SknWMV1nlixHAzIK4RmInd5Afy
-X-Received: by 2002:a05:622a:343:b0:533:438a:2aa9 with SMTP id
- d75a77b69052e-55eab5db7a1mr25527841cf.61.1797096686926; 
- Sat, 12 Dec 2026 09:31:26 -0800 (PST)
-X-Received: by 2002:a05:622a:343:b0:533:438a:2aa9 with SMTP id
- d75a77b69052e-55eab5db7a1mr25527351cf.61.1797096686447; 
- Sat, 12 Dec 2026 09:31:26 -0800 (PST)
-Received: from localhost.localdomain (pmd666.hd.free.fr. [82.67.153.177])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc2a774a88sm150183035e9.5.2026.12.12.09.31.25
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Sat, 12 Dec 2026 09:31:25 -0800 (PST)
-From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-To: qemu-devel@nongnu.org
-Cc: Paolo Bonzini <pbonzini@redhat.com>,
- Peter Maydell <peter.maydell@linaro.org>,
- Fabiano Rosas <farosas@suse.de>, qemu-arm@nongnu.org,
- Subbaraya Sundeep <sundeep.lkml@gmail.com>,
- Laurent Vivier <lvivier@redhat.com>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Subject: [PATCH v2 3/3] hw/arm/msf2: Give the UARTs and the SPI flash a QOM
- parent
-Date: Sat, 12 Dec 2026 18:31:00 +0100
-Message-ID: <20261212173101.92523-4-philmd@oss.qualcomm.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261212173101.92523-1-philmd@oss.qualcomm.com>
-References: <20261212173101.92523-1-philmd@oss.qualcomm.com>
+ (Exim 4.90_1) (envelope-from <tangtao1634@phytium.com.cn>)
+ id 1xcmXV-0007Je-7d; Sun, 13 Dec 2026 11:35:09 -0500
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <tangtao1634@phytium.com.cn>)
+ id 1xcmXR-0007Rj-2b; Sun, 13 Dec 2026 11:35:08 -0500
+Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
+ by hzbj-icmmx-6 (Coremail) with UTF8SMTP id AQAAfwBXzN0qyR5ryhZjAg--.36920S2; 
+ Mon, 14 Dec 2026 00:34:50 +0800 (CST)
+Received: from [192.168.31.177] (unknown [113.246.118.177])
+ by mail (Coremail) with SMTP id AQAAf8DwfXMoyR5rWj0IAQ--.44S2;
+ Mon, 14 Dec 2026 00:34:49 +0800 (CST)
+Message-ID: <e3ee6d55-fc38-4bfa-a032-c471a51a7b2b@phytium.com.cn>
+Date: Mon, 14 Dec 2026 00:34:48 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA2OSBTYWx0ZWRfX8DFpRYf+V5g0
- xqrqX1ZIVelY3jS46juc4mTQE16beP/UXl6XahuuXPBQsPcbDdGL/tv84NT+VGUpV6mIAJD/G9O
- oruOW9JCD1mxbdutS16A/TbnTnD4YJRJhoO06uPon7BgriTbh0uncArC6IsAOt3yiiuOlJ88UNe
- O8B5LJKOxWBVC/J0yJCLOWrrzydQGY6vSsEv+kj6GrxRIrRWibBIBOg/3EtM1Zw+/FGyDpcBGC4
- mAoevRZwqV/FTfRHbI3E2Ca7aI1j6kBGxcPhbhpYY+n8hCTt795/Q4UJWL7w30p9WR9dfLYaI5S
- 87pYczY8m1QfJ48UWYQvugjUEHnpDWfSKmKBnqxbvbs6DmdxyOIO9c0ah59Tcid+9errOtbsN3Z
- 1tcq/SaViALAKXK0XVE5zVFjaX/7zbpPIkk3+nhP7UM5TcoGl5mlAwMk9ZSvpetVpyhkRtyTCUR
- 89R4hRdygS/boWQcqug==
-X-Authority-Analysis: v=2.4 cv=AMzCycPh c=1 sm=1 tr=0 ts=6b1d84ef cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=BgTHhWdXoxLgqyGgbGMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-GUID: AwnirRfPeb3nr8lY6zKHUfEVh44M02ok
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA2OSBTYWx0ZWRfX+VjW09A4oqUJ
- 7OIM7FgmKPq7CtlfKlW5mUdswt9FqPht1kJKy/epPS8O6Wy3Yr4HlIupxFyst5MMRgbz2fe5qyT
- 4ieAepQmew4N20PjZiNsqxp7imr8JKA=
-X-Proofpoint-ORIG-GUID: AwnirRfPeb3nr8lY6zKHUfEVh44M02ok
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 priorityscore=1501 impostorscore=0 bulkscore=0
- lowpriorityscore=0 spamscore=0 clxscore=1015 phishscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120069
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 31/35] hw/arm/smmuv3: Select sec-sid from PCI property
+ and validate SECURE_IMPL
+To: Eric Auger <eauger@redhat.com>, Peter Maydell <peter.maydell@linaro.org>, 
+ Eric Auger <eric.auger@redhat.com>,
+ =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ "Michael S . Tsirkin" <mst@redhat.com>, skolothumtho@nvidia.com
+Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ qemu-devel@nongnu.org, qemu-arm@nongnu.org,
+ Mostafa Saleh <smostafa@google.com>, Chao Liu <chao.liu@processmission.com>,
+ Chen Baozi <chenbaozi@phytium.com.cn>,
+ Jim MacArthur <jim.macarthur@linaro.org>
+References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
+ <20261114160722.3629356-1-tangtao1634@phytium.com.cn>
+ <78c4a37d-f7c9-46c2-8406-bd7b1b0f33bf@redhat.com>
+From: Tao Tang <tangtao1634@phytium.com.cn>
+In-Reply-To: <78c4a37d-f7c9-46c2-8406-bd7b1b0f33bf@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID: AQAAf8DwfXMoyR5rWj0IAQ--.44S2
+X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAGBWsa-c4HhwANsN
+Authentication-Results: hzbj-icmmx-6; spf=neutral smtp.mail=tangtao163
+ 4@phytium.com.cn;
+X-Coremail-Antispam: 1Uk129KBjvAXoW3ury8urWrGr4DAF1rWw4kZwb_yoW8Xr4fAo
+ Wftrn2vw1xJr15uF42v34vya97X34kKr47Xry5Zw42gFs8tw1j9r15Ja1DXayYyF48GFyk
+ AasrCrWFvFW8X3Z5n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXasCq-sGcSsGvf
+ J3UbIjqfuFe4nvWSU8nxnvy29KBjDU0xBIdaVrnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UU
+ UUUUUUU==
+Received-SPF: pass client-ip=162.243.164.118;
+ envelope-from=tangtao1634@phytium.com.cn;
+ helo=zg8tmtyylji0my4xnjqumte4.icoremail.net
+X-Spam_score_int: -25
+X-Spam_score: -2.6
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H3=-0.01, RCVD_IN_MSPIKE_WL=-0.01, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -156,57 +73,387 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Create the UARTs with serial_mm_create() as children of the SoC,
-and parent the SPI flash to the machine, instead of leaving them
-under /machine/unattached.
+Hi Eric, Shameer,
+> On 12/10/2026 1:10 AM, Eric Auger wrote:
+>> Hi Tao,
+>>
+>> On 11/14/26 5:07 PM, Tao Tang wrote:
+>>> Read each PCI device's sec-sid property in smmu-common and cache the
+>>> corresponding SEC_SID in SMMUDevice::sec_sid, defaulting to Non-secure
+>>> when the property is unset. The PCI property setter validates explicit
+>>> values. Use sdev->sec_sid in smmuv3_translate() to select the register
+>>> bank instead of hardcoding the Non-secure context.
+>>>
+>>> Add a SMMUv3-specific compatibility check through
+>>> PCIIOMMUOps.supports_address_space(). Reject sec-sid=secure when
+>>> SMMU_S_IDR1.SECURE_IMPL is 0 or SMMUv3 acceleration is enabled.
+>>> Propagate errors through errp so incompatible PCI hotplug requests
+>>> fail without terminating QEMU.
+>>>
+>>> Typically, SEC_SID is a system-defined attribute (e.g. sideband or tied-off)
+>>> rather than something a PCIe endpoint can freely toggle in pre-RME scenario.
+>>> So this PCI sec-sid property is used as a static platform/testing knob to
+>>> drive the SMMU bank selection.
+>>>
+>>> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
+>>> Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
+>>> ---
+>>>   include/hw/arm/smmu-common.h |  8 +++++
+>>>   hw/arm/smmu-common.c         | 65 ++++++++++++++++++++++++++++++++++++
+>>>   hw/arm/smmuv3-accel.c        |  2 +-
+>>>   hw/arm/smmuv3.c              | 48 +++++++++++++++++++++++++-
+>>>   4 files changed, 121 insertions(+), 2 deletions(-)
+>>>
+>>> diff --git a/include/hw/arm/smmu-common.h b/include/hw/arm/smmu-common.h
+>>> index a21c6061808..c94bce0e04f 100644
+>>> --- a/include/hw/arm/smmu-common.h
+>>> +++ b/include/hw/arm/smmu-common.h
+>>> @@ -50,6 +50,8 @@ typedef enum SMMUSecSID {
+>>>   
+>>>   MemTxAttrs smmu_get_txattrs(SMMUSecSID sec_sid);
+>>>   ARMSecuritySpace smmu_get_security_space(SMMUSecSID sec_sid);
+>>> +int smmu_attrs_to_index(IOMMUMemoryRegion *iommu, MemTxAttrs attrs);
+>>> +int smmu_num_indexes(IOMMUMemoryRegion *iommu);
+>>>   
+>>>   /*
+>>>    * Page table walk error types
+>>> @@ -134,6 +136,7 @@ typedef struct SMMUDevice {
+>>>       void               *smmu;
+>>>       PCIBus             *bus;
+>>>       int                devfn;
+>>> +    SMMUSecSID         sec_sid;
+>>>       IOMMUMemoryRegion  iommu;
+>>>       AddressSpace       as;
+>>>       uint32_t           cfg_cache_hits;
+>>> @@ -204,6 +207,8 @@ struct SMMUBaseClass {
+>>>       /*< public >*/
+>>>   
+>>>       DeviceRealize parent_realize;
+>>> +    bool (*validate_sec_sid)(struct SMMUState *s, SMMUSecSID sec_sid,
+>>> +                            int bus_num, int devfn, Error **errp);
+>>>   
+>>>   };
+>>>   
+>>> @@ -221,6 +226,9 @@ SMMUPciBus *smmu_get_sbus(SMMUState *s, PCIBus *bus);
+>>>   /* Initialize SMMUDevice handle associated to a SMMUPciBus */
+>>>   void smmu_init_sdev(SMMUState *s, SMMUDevice *sdev, PCIBus *bus, int devfn);
+>>>   
+>>> +bool smmu_supports_address_space(PCIBus *bus, void *opaque, int devfn,
+>>> +                                Error **errp);
+>>> +
+>>>   
+>>>   static inline bool smmu_sec_sid_is_secure(SMMUSecSID sec_sid)
+>>>   {
+>>> diff --git a/hw/arm/smmu-common.c b/hw/arm/smmu-common.c
+>>> index 0408fd25b3a..eec270dac1d 100644
+>>> --- a/hw/arm/smmu-common.c
+>>> +++ b/hw/arm/smmu-common.c
+>>> @@ -21,6 +21,7 @@
+>>>   #include "exec/target_page.h"
+>>>   #include "hw/core/cpu.h"
+>>>   #include "hw/pci/pci_bridge.h"
+>>> +#include "hw/pci/pci_device.h"
+>>>   #include "hw/core/qdev-properties.h"
+>>>   #include "qapi/error.h"
+>>>   #include "qemu/jhash.h"
+>>> @@ -91,6 +92,19 @@ AddressSpace *smmu_get_address_space(SMMUState *s, SMMUSecSID sec_sid)
+>>>       g_assert_not_reached();
+>>>   }
+>>>   
+>>> +int smmu_attrs_to_index(IOMMUMemoryRegion *iommu, MemTxAttrs attrs)
+>>> +{
+>>> +    if (attrs.unspecified) {
+>>> +        return SMMU_SEC_SID_NS;
+>>> +    }
+>>> +    return attrs.secure ? SMMU_SEC_SID_S : SMMU_SEC_SID_NS;
+>>> +}
+>> maybe you could have used that earlier in 29/35?
+Sure.
+>>> +
+>>> +int smmu_num_indexes(IOMMUMemoryRegion *iommu)
+>>> +{
+>>> +    return SMMU_SEC_SID_NUM;
+>>> +}
+>> I don't see much value having that that kind of indirection. Also the semantic of the helper is not really understandable from its name
+Peter introduced the IOMMU index concept in commit 21f402093c5 ("iommu: 
+Add IOMMU index concept to IOMMU API").
 
-No functional change, besides the QOM paths.
+With Secure transaction support, attrs_to_index() can now return either 
+0 (Non-secure) or 1 (Secure). Maybe we need to keep num_indexes() 
+returning 2 for consistency with attrs_to_index(), as it defaults to 1. 
+See also tz_mpc_num_indexes() in hw/misc/tz-mpc.c, which follows the 
+same pattern.
 
-Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
----
- hw/arm/msf2-soc.c | 8 +++++---
- hw/arm/msf2-som.c | 1 +
- 2 files changed, 6 insertions(+), 3 deletions(-)
+I'll add a comment to clarify this especially iommu_idx uses the 
+SMMUSecSID encoding rather than the ARMSecuritySpace encoding for the 
+incoming transaction's security state.
+>>> +
+>>>   /* IOTLB Management */
+>>>   
+>>>   static guint smmu_iotlb_key_hash(gconstpointer v)
+>>> @@ -1096,15 +1110,52 @@ SMMUPciBus *smmu_find_smmu_pcibus(SMMUState *s, uint8_t bus_num)
+>>>       return NULL;
+>>>   }
+>>>   
+>>> +static SMMUSecSID smmu_parse_pci_sec_sid(PCIDevice *pdev)
+>>> +{
+>>> +    if (!pdev || !pdev->sec_sid ||
+>>> +        !strcmp(pdev->sec_sid, "non-secure")) {
+>>> +        return SMMU_SEC_SID_NS;
+>>> +    }
+>>> +
+>>> +    assert(!strcmp(pdev->sec_sid, "secure"));
+>>> +    return SMMU_SEC_SID_S;
+>>> +}
+>>> +
+>>> +bool smmu_supports_address_space(PCIBus *bus, void *opaque, int devfn,
+>>> +                                Error **errp)
+>>> +{
+>>> +    SMMUState *s = opaque;
+>>> +    SMMUBaseClass *sbc = ARM_SMMU_GET_CLASS(s);
+>>> +    int bus_num = pci_bus_num(bus);
+>>> +    PCIDevice *pdev = pci_find_device(bus, bus_num, devfn);
+>>> +    SMMUSecSID sec_sid = smmu_parse_pci_sec_sid(pdev);
+>>> +
+>>> +    return !sbc->validate_sec_sid ||
+>>> +           sbc->validate_sec_sid(s, sec_sid, bus_num, devfn, errp);
+>>> +}
+>>> +
+>>>   void smmu_init_sdev(SMMUState *s, SMMUDevice *sdev, PCIBus *bus, int devfn)
+>>>   {
+>>>       static unsigned int index;
+>>>       g_autofree char *name = g_strdup_printf("%s-%d-%d", s->mrtypename, devfn,
+>>>                                               index++);
+>>> +    SMMUBaseClass *sbc = ARM_SMMU_GET_CLASS(s);
+>>> +    PCIDevice *pdev;
+>>> +    int bus_num;
+>>> +
+>>>       sdev->smmu = s;
+>>>       sdev->bus = bus;
+>>>       sdev->devfn = devfn;
+>>>   
+>>> +    bus_num = pci_bus_num(bus);
+>>> +    pdev = pci_find_device(bus, bus_num, devfn);
+>>> +
+>>> +    sdev->sec_sid = smmu_parse_pci_sec_sid(pdev);
+>>> +    /* Also check devices realized before the SMMU was attached. */
+>> If I understand correctly this check is in case devices are registered BEFORE the smmu is attached, which can happen with user creatable smmuv3-device.
+>> sounds to me that the pci subsystem should rather call supports_address_space() in that situation too instead of hacking the check in the SMMU directily.
+>> Adding Shameer in TO.
+> Yes, that looks like a possibility. A PCI device can register before a user
+> created SMMUv3 is attached to its bus, so PCI skips supports_address_space()
+> for that device.
+>
+>  From a quick look, pci_setup_iommu_per_bus() might be a good place to
+> handle this. Once the IOMMU ops are installed, PCI could walk the bus
+> and its children, call supports_address_space() for devices routed
+> through that IOMMU, and fail the attach if any are incompatible.
+Yes, this check was intended to cover PCI devices registered before a 
+user-created SMMUv3 is attached.
 
-diff --git a/hw/arm/msf2-soc.c b/hw/arm/msf2-soc.c
-index 0fac5eb8108d..a4a2a1b211c7 100644
---- a/hw/arm/msf2-soc.c
-+++ b/hw/arm/msf2-soc.c
-@@ -160,9 +160,11 @@ static void m2sxxx_soc_realize(DeviceState *dev_soc, Error **errp)
- 
-     for (i = 0; i < MSF2_NUM_UARTS; i++) {
-         if (serial_hd(i)) {
--            serial_mm_init(get_system_memory(), uart_addr[i], 2,
--                           qdev_get_gpio_in(armv7m, uart_irq[i]),
--                           115200, serial_hd(i), DEVICE_NATIVE_ENDIAN);
-+            g_autofree char *name = g_strdup_printf("uart%d", i);
-+
-+            serial_mm_create(OBJECT(s), name, uart_addr[i], 2,
-+                             qdev_get_gpio_in(armv7m, uart_irq[i]),
-+                             115200, serial_hd(i), DEVICE_NATIVE_ENDIAN);
-         }
-     }
- 
-diff --git a/hw/arm/msf2-som.c b/hw/arm/msf2-som.c
-index 1372d7f628ae..067dc33975e7 100644
---- a/hw/arm/msf2-som.c
-+++ b/hw/arm/msf2-som.c
-@@ -83,6 +83,7 @@ static void emcraft_sf2_s2s010_init(MachineState *machine)
-     /* Attach SPI flash to SPI0 controller */
-     spi_bus = qdev_get_child_bus(dev, "spi0");
-     spi_flash = qdev_new("s25sl12801"); /* Spansion S25FL128SDPBHICO */
-+    object_property_add_child(OBJECT(machine), "flash", OBJECT(spi_flash));
-     qdev_prop_set_uint8(spi_flash, "spansion-cr2nv", 0x8);
-     if (dinfo) {
-         qdev_prop_set_drive_err(spi_flash, "drive",
--- 
-2.55.0
+As suggested, I'll have PCI walk the bus and its children after 
+installing the IOMMU ops and call supports_address_space() for devices 
+routed through that IOMMU. If any device is incompatible, PCI will roll 
+back the attachment. Devices registered afterwards are already covered 
+by the existing PCI registration path. I'll introduce a common helper 
+and use it in both pci_setup_iommu_per_bus() and the legacy SMMUv3 setup 
+path.
+
+I'll also move smmuv3_init_id_regs() before parent_realize(), since the 
+latter attaches the SMMU and can now trigger the S_IDR1.SECURE_IMPL check.
+
+> Thanks,
+> Shameer
+
+>>> +    if (sbc->validate_sec_sid) {
+>>> +        sbc->validate_sec_sid(s, sdev->sec_sid, bus_num, devfn, &error_fatal);
+>>> +    }
+>>> +
+>>>       memory_region_init_iommu(&sdev->iommu, sizeof(sdev->iommu),
+>>>                                s->mrtypename, OBJECT(s), name, UINT64_MAX);
+>>>       address_space_init(&sdev->as, MEMORY_REGION(&sdev->iommu), name);
+>>> @@ -1129,18 +1180,32 @@ static AddressSpace *smmu_find_add_as(PCIBus *bus, void *opaque, int devfn)
+>>>   {
+>>>       SMMUState *s = opaque;
+>>>       SMMUPciBus *sbus = smmu_get_sbus(s, bus);
+>>> +    SMMUBaseClass *sbc = ARM_SMMU_GET_CLASS(s);
+>>>       SMMUDevice *sdev;
+>>> +    PCIDevice *pdev;
+>>> +    SMMUSecSID sec_sid;
+>>> +    int bus_num;
+>>>   
+>>>       sdev = sbus->pbdev[devfn];
+>>>       if (!sdev) {
+>>>           sdev = sbus->pbdev[devfn] = g_new0(SMMUDevice, 1);
+>>>           smmu_init_sdev(s, sdev, bus, devfn);
+>>> +    } else {
+>>> +        bus_num = pci_bus_num(bus);
+>>> +        pdev = pci_find_device(bus, bus_num, devfn);
+>>> +        sec_sid = smmu_parse_pci_sec_sid(pdev);
+>>> +
+>>> +        if (sbc->validate_sec_sid) {
+>>> +            sbc->validate_sec_sid(s, sec_sid, bus_num, devfn, &error_fatal);
+>> do we need to check again given we implemented it already on supports_address_space path and smmu_init_sdev path? sec_sid is not going to change, right?
+
+I'll remove them from both smmu_init_sdev() and smmu_find_add_as().
+
+sec-sid is fixed for a given device.Unless I'm missing something, 
+wouldn't we still need to refresh the cached value in smmu_find_add_as() 
+if a replacement device at the same BDF has a different sec-sid?
+>>
+>>> +        }
+>>> +        sdev->sec_sid = sec_sid;
+>>>       }
+>>>   
+>>>       return &sdev->as;
+>>>   }
+>>>   
+>>>   static const PCIIOMMUOps smmu_ops = {
+>>> +    .supports_address_space = smmu_supports_address_space,
+>>>       .get_address_space = smmu_find_add_as,
+>>>   };
+>>>   
+>>> diff --git a/hw/arm/smmuv3-accel.c b/hw/arm/smmuv3-accel.c
+>>> index 6fac9420cdf..5a0a689ebc9 100644
+>>> --- a/hw/arm/smmuv3-accel.c
+>>> +++ b/hw/arm/smmuv3-accel.c
+>>> @@ -899,7 +899,7 @@ static bool smmuv3_accel_supports_as(PCIBus *bus, void *opaque, int devfn,
+>>>           }
+>>>           return false;
+>>>       }
+>>> -    return true;
+>>> +    return smmu_supports_address_space(bus, opaque, devfn, errp);
+>>>   }
+>>>   /*
+>>>    * Find or add an address space for the given PCI device.
+>>> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
+>>> index 0c367dc5221..04955d0691b 100644
+>>> --- a/hw/arm/smmuv3.c
+>>> +++ b/hw/arm/smmuv3.c
+>>> @@ -1162,6 +1162,20 @@ static void smmuv3_fixup_event(SMMUEventInfo *event, hwaddr iova)
+>>>       }
+>>>   }
+>> I think you should split that patch. First patch dedicated to sec_sid settings and validation, second related to the changes below.>
+I'll split it in V7.
+>>> +static AddressSpace *smmuv3_bypass_target_as(SMMUv3State *s,
+>>> +                                             SMMUSecSID sec_sid,
+>>> +                                             int iommu_idx)
+>> why is it called "bypass"> +{
+
+The helper determines the target address space for both global bypass 
+and STE bypass, as described in sections 13.2 and 13.3 of IHI 0070G.b, 
+respectively.
+
+Since SMMU_IDR1.ATTR_PERMS_OVR is 0 in our implementation, both 
+SMMU_S_GBPA.NSCFG(section 6.3.63) and STE.NSCFG(section 5.2) effectively 
+use the incoming NS attribute for Secure streams.
+
+So I define the name as smmuv3_bypass_target_as. Maybe some comments is 
+necessary here.
+
+
+Thanks,
+
+Tao
+
+>>> +    g_assert(iommu_idx >= SMMU_SEC_SID_NS &&
+>>> +             iommu_idx < SMMU_SEC_SID_NUM);
+>>> +
+>>> +    if (smmu_sec_sid_is_secure(sec_sid) &&
+>>> +        iommu_idx == SMMU_SEC_SID_S) {
+>>> +        return smmu_get_address_space(&s->smmu_state, SMMU_SEC_SID_S);
+>>> +    }
+>>> +    return smmu_get_address_space(&s->smmu_state, SMMU_SEC_SID_NS);
+>>> +}
+>>> +
+>>>   /* Entry point to SMMU, does everything. */
+>>>   static IOMMUTLBEntry smmuv3_translate(IOMMUMemoryRegion *mr, hwaddr addr,
+>>>                                         IOMMUAccessFlags flag, int iommu_idx)
+>>> @@ -1169,7 +1183,7 @@ static IOMMUTLBEntry smmuv3_translate(IOMMUMemoryRegion *mr, hwaddr addr,
+>>>       SMMUDevice *sdev = container_of(mr, SMMUDevice, iommu);
+>>>       SMMUv3State *s = sdev->smmu;
+>>>       uint32_t sid = smmu_get_sid(sdev);
+>>> -    SMMUSecSID sec_sid = SMMU_SEC_SID_NS;
+>>> +    SMMUSecSID sec_sid = sdev->sec_sid;
+>>>       SMMUv3RegBank *bank = smmuv3_bank(s, sec_sid);
+>>>       SMMUEventInfo event = {.type = SMMU_EVT_NONE,
+>>>                              .sid = sid,
+>>> @@ -1186,6 +1200,8 @@ static IOMMUTLBEntry smmuv3_translate(IOMMUMemoryRegion *mr, hwaddr addr,
+>>>       };
+>>>       SMMUTLBEntry *cached_entry = NULL;
+>>>   
+>>> +    entry.target_as = smmuv3_bypass_target_as(s, sec_sid, iommu_idx);
+>>> +
+>>>       qemu_mutex_lock(&s->mutex);
+>>>   
+>>>       if (!smmu_enabled(s, sec_sid)) {
+>>> @@ -1461,6 +1477,32 @@ static inline bool smmu_hw_secure_implemented(SMMUv3State *s)
+>>>       return FIELD_EX32(s->bank[SMMU_SEC_SID_S].idr[1], S_IDR1, SECURE_IMPL);
+>>>   }
+>>>   
+>>> +static bool smmuv3_validate_sec_sid(SMMUState *bs, SMMUSecSID sec_sid,
+>>> +                                    int bus_num, int devfn, Error **errp)
+>>> +{
+>>> +    SMMUv3State *s = ARM_SMMUV3(bs);
+>>> +
+>>> +    if (sec_sid != SMMU_SEC_SID_S) {
+>>> +        return true;
+>>> +    }
+>>> +
+>>> +    if (s->accel) {
+>>> +        error_setg(errp, "PCI device %02x:%02x.%x: sec-sid=secure "
+>>> +                   "is not supported with SMMUv3 acceleration",
+>>> +                   bus_num, PCI_SLOT(devfn), PCI_FUNC(devfn));
+>>> +        return false;
+>>> +    }
+>>> +
+>>> +    if (!smmu_hw_secure_implemented(s)) {
+>>> +        error_setg(errp, "PCI device %02x:%02x.%x: sec-sid=secure "
+>>> +                   "requires S_IDR1.SECURE_IMPL=1",
+>>> +                   bus_num, PCI_SLOT(devfn), PCI_FUNC(devfn));
+>>> +        return false;
+>>> +    }
+>>> +
+>>> +    return true;
+>>> +}
+>>> +
+>>>   static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+>>>   {
+>>>       SMMUState *bs = ARM_SMMU(s);
+>>> @@ -2567,6 +2609,7 @@ static void smmuv3_class_init(ObjectClass *klass, const void *data)
+>>>       DeviceClass *dc = DEVICE_CLASS(klass);
+>>>       ResettableClass *rc = RESETTABLE_CLASS(klass);
+>>>       SMMUv3Class *c = ARM_SMMUV3_CLASS(klass);
+>>> +    SMMUBaseClass *sbc = ARM_SMMU_CLASS(klass);
+>>>   
+>>>       dc->vmsd = &vmstate_smmuv3;
+>>>       resettable_class_set_parent_phases(rc, NULL, NULL, smmu_reset_exit,
+>>> @@ -2576,6 +2619,7 @@ static void smmuv3_class_init(ObjectClass *klass, const void *data)
+>>>       device_class_set_props(dc, smmuv3_properties);
+>>>       dc->hotpluggable = false;
+>>>       dc->user_creatable = true;
+>>> +    sbc->validate_sec_sid = smmuv3_validate_sec_sid;
+>>>   
+>>>       object_class_property_set_description(klass, "accel",
+>>>           "Enable SMMUv3 accelerator support. Allows host SMMUv3 to be "
+>>> @@ -2649,6 +2693,8 @@ static void smmuv3_iommu_memory_region_class_init(ObjectClass *klass,
+>>>   
+>>>       imrc->translate = smmuv3_translate;
+>>>       imrc->notify_flag_changed = smmuv3_notify_flag_changed;
+>>> +    imrc->attrs_to_index = smmu_attrs_to_index;
+>>> +    imrc->num_indexes = smmu_num_indexes;
+>>>   }
+>>>   
+>>>   static const TypeInfo smmuv3_type_info = {
+>> Thanks
+>>
+>> Eric
 
 

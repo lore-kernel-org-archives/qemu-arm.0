@@ -1,195 +1,111 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC757606A331
-	for <qemu-arm@archiver.kernel.org>; Mon, 14 Dec 2026 14:51:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23087606A336
+	for <qemu-arm@archiver.kernel.org>; Mon, 14 Dec 2026 17:22:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=RlnFgEOE;
-	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b=YBDX20ap
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bStH/2yT
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xd7Oy-0003qn-Go; Mon, 14 Dec 2026 09:51:44 -0500
+	id 1xd9kr-0003sd-3e; Mon, 14 Dec 2026 12:22:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <khushit.shah@nutanix.com>)
- id 1xd7Ow-0003q5-IS; Mon, 14 Dec 2026 09:51:42 -0500
-Received: from mx0b-002c1b01.pphosted.com ([148.163.155.12])
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xd9kp-0003s5-Cy
+ for qemu-arm@nongnu.org; Mon, 14 Dec 2026 12:22:27 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <khushit.shah@nutanix.com>)
- id 1xd7Ot-0002JY-Vw; Mon, 14 Dec 2026 09:51:42 -0500
-Received: from pps.filterd (m0127844.ppops.net [127.0.0.1])
- by mx0b-002c1b01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BEDl1Du1984949; Mon, 14 Dec 2026 06:51:37 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com; h=
- cc:content-id:content-transfer-encoding:content-type:date:from
- :in-reply-to:message-id:mime-version:references:subject:to; s=
- proofpoint20171006; bh=NqGje1Uiyy79+Z3vs13qmgvwA2+cPrc+aarhtiJHg
- JE=; b=RlnFgEOE/1BVTOUcYFf3gCZnjugzkJVbLLylly6aWkZYXiqYMyu1EnRJ3
- KN1jmEK3FUuS9OPcaAfyod7oXPhk9Ee1IugMgB64Ig4ih6lYBk/9+sRt1Rx19XOJ
- xO5BnrALsR8YVDTTyHljb2WMckFiWfHVSDlibHh7CGCteCbDIvupaaNl2ow1PjqB
- XEqKjKpm9VpwBe/IzB7FHs2FyeZj62DPsqobFqWKtSbcWj0hTVw4n5STBCCSST0n
- MrEuBOe6NJbgLlbawU2/xthTyW+CJjH8Wh0I5u/o7qBcsWlex08bOL25vdp5Ky3p
- 0IytTj/2JiqJba+ZFsPj87toWltlA==
-Received: from cy7pr03cu001.outbound.protection.outlook.com
- (mail-westcentralusazon11020103.outbound.protection.outlook.com
- [40.93.198.103])
- by mx0b-002c1b01.pphosted.com (PPS) with ESMTPS id 4jh6p03hpg-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Mon, 14 Dec 2026 06:51:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EPAB/aOP1iRbuVKe6T+18Y50DozdGBOIMbrR4PftU2c1gD3sfpXARIlbmplsUSyLnuMplIE57Cp77i6Mr2Etnq47cEwtUR2NNixciFcC/taWWgr7c2vEGLbuo0ZyLM6kWd8sUr9gzWp/SA78SQtoxOI0ly+nLoclw4KtIyVrOdNdVDBPH3ILIo5CFUVQ+mPiIRIkrA+G3X+eIZPfD0U+IZKw3GpmIL3J/dlWhsmVSy59EZbPrGY0rfGX9ZAECdTBFWQz97PENiy+eMukpceQNH4BNpuO1VT3IMssBRU490Z4pEgViJvIgEY/V15oSKznblan1kE+76PGUsKzO2bXOA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NqGje1Uiyy79+Z3vs13qmgvwA2+cPrc+aarhtiJHgJE=;
- b=dtbteZMZqLFubd4+QCJpAu4SfUrNLEdVzRf+Sev84XS/b/eYBMb89ZOkRWHxD36Uti86ATedcFLl5BlKUi3c4e3RVcIq0i/V4099l1fqXjSEfugNhKSWXfb1AE5y7SBwePeTYVrEKehOATJRCvrdvGDYLcwSixrULeAxPZl1grE7FaZJ5pIDxh+keb4Pm8htLIY7bKOVONEEDq8eUG7cisbRVYJmKedju4RxQKl5CY8dN4ePGGo6UPuzsnMXpklulaAbVEETlaKkxrVQSHR5q1znWXSjJMrVnlYL3++VTzRYV3fnJYiuiocXf1YUmNeFOgXUXHRb/YAClGdSyy+CQg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nutanix.com; dmarc=pass action=none header.from=nutanix.com;
- dkim=pass header.d=nutanix.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NqGje1Uiyy79+Z3vs13qmgvwA2+cPrc+aarhtiJHgJE=;
- b=YBDX20apAyY7CTMbVJrQ6nLJItm0u5BsGKnQ9TUteX9kgG2hmpy3TgSMIIHE87sPLyYZKYA75hbVNLlDVc3NoGZllaFgZd7Oy44veG4IxypS712iQT88UXjo9u3QskGIUcLRI7Ww9qGFrH4NwifPucWQn5KHxb5UHAk0R1pf3e46gJmRkZ6Jug7J0f7BfrijypwjxQhfz0kJKNXTk0FBjsImtP6tmhthdaE+BxfuszpfDdzaXzEyr2XpXOwq2eFlkN6+IvmbRLFGQNAi4vmaiCAcEoUGp+tm2MWB1iIFlO3sX9pAFJ2LlP1LnsF/+KpZ/43wC5aETal11VFmzk9M+w==
-Received: from SA2PR02MB7564.namprd02.prod.outlook.com (2603:10b6:806:146::23)
- by SA3PR02MB10927.namprd02.prod.outlook.com (2603:10b6:806:464::15)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
- 2026 14:51:31 +0000
-Received: from SA2PR02MB7564.namprd02.prod.outlook.com
- ([fe80::1ea5:acb6:ebe1:e1c4]) by SA2PR02MB7564.namprd02.prod.outlook.com
- ([fe80::1ea5:acb6:ebe1:e1c4%4]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
- 14:51:31 +0000
-From: Khushit Shah <khushit.shah@nutanix.com>
-To: Eric Auger <eric.auger@redhat.com>
-CC: "eric.auger.pro@gmail.com" <eric.auger.pro@gmail.com>,
- "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>, "qemu-arm@nongnu.org"
- <qemu-arm@nongnu.org>,
- "peter.maydell@linaro.org" <peter.maydell@linaro.org>,
- Shaju Abraham <shaju.abraham@nutanix.com>, "richard.henderson@linaro.org"
- <richard.henderson@linaro.org>,
- "pbonzini@redhat.com" <pbonzini@redhat.com>,
- "skolothumtho@nvidia.com" <skolothumtho@nvidia.com>,
- "philmd@oss.qualcomm.com" <philmd@oss.qualcomm.com>, "armbru@redhat.com"
- <armbru@redhat.com>, "mbawa@redhat.com" <mbawa@redhat.com>,
- "cohuck@redhat.com" <cohuck@redhat.com>
-Subject: Re: [PATCH v11 06/20] target/arm/cpu-features.h: Remove SEBEP and TME
-Thread-Topic: [PATCH v11 06/20] target/arm/cpu-features.h: Remove SEBEP and TME
-Thread-Index: AQHdg0lUGjLljV/jgE2KHjA8w7/qLrdcrpeA
-Date: Mon, 14 Dec 2026 14:51:31 +0000
-Message-ID: <475F05A3-23B8-4525-8F77-07ABF3849777@nutanix.com>
-References: <20261203171020.2594683-1-eric.auger@redhat.com>
- <20261203171020.2594683-7-eric.auger@redhat.com>
-In-Reply-To: <20261203171020.2594683-7-eric.auger@redhat.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nutanix.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SA2PR02MB7564:EE_|SA3PR02MB10927:EE_
-x-ms-office365-filtering-correlation-id: 9467d9cc-df1a-445d-ec14-08df59f1bde9
-x-proofpoint-crosstenant: true
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|7416014|376014|56012099006|4143699003|261009223027099003|38070700021|22082099003|18002099003|261026135527099003|261026121527099003|261026140227099003|261102123227099003|261022105027099003|261021135927099003|261026130827099003|261022115727099003|261028144727099003|261021133027099003|261021123027099003|261022113327099003|261021121427099003|261022075727099003|261021130227099003|10067099003;
-x-microsoft-antispam-message-info: 3hW0Clfd75XU2m64+Wsx1oOPddJzkfKq2w6fYJGUvobS4Gq2Ch5ZZWyisZlIi9OkEPhDUGtSPIeuOfBFJORpOhYeCZN9+ZnQ+ijQlzSZUR6zb6MPMryj9MlTvEa10sPMJj94AIbFkrHcZ/xYHAVJUhgrIYIXq16sRSPRfNE3hbfvWOvmfOEomsAKDpeIN4s7n5B5XMMiKotquOKcxh41f5n184EuMY9liA4XeMhYalnTUOUXY2A8U9OihLoEcMDpQ99iBtrBlaH7A4UoIlY9aXuBW4vmVO2HFryw7w/3uXJqBdkPiN4GK+It36oOuW8XZiMy6Z9twkApFDNrWol853AsOkR/dJhafnyXr2p3T7Qq1EggYlLtLp/1Z1KhKmJxMP7h+0eOi29kJ87vvqsyZhEzza2jT7gWnRUso8LjcQfGIyDgNrUhJt+NdPnT9PiMybPssNR1KjovFo7LX2ppla4+gMzARnJY0HhYhlrvM0xfaJyxA8JYBt4uO8UgIc9aNZgHlu75D0bs6IDT/t7qeQaVeor5bqTHMoENoc1lDXxee0IQhVJkICQ1uMjzsma4rP11HPCRzYifoW6B4ULExu7v3y1qCEur5B3obLmknL7RThgW7rB6Gg0CCkQ9oyqZnuFckup4YZFaR2b3OUWPfU1cfWvsTLiWr/CCfcjRECYBfDGzM12L0twCWCSDy1htlVFST30WQHZ2wzLERuxMc8guN1HH5GsaYzB5yB+HZWs=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:SA2PR02MB7564.namprd02.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(56012099006)(4143699003)(261009223027099003)(38070700021)(22082099003)(18002099003)(261026135527099003)(261026121527099003)(261026140227099003)(261102123227099003)(261022105027099003)(261021135927099003)(261026130827099003)(261022115727099003)(261028144727099003)(261021133027099003)(261021123027099003)(261022113327099003)(261021121427099003)(261022075727099003)(261021130227099003)(10067099003);
- DIR:OUT; SFP:1102; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?bU1sd01vSDVRNkZwTUZYajcyOHRvdGE1SC9teldZcXk5NWVHejRqQTNKYmxz?=
- =?utf-8?B?cUYvUWRRL21kVERFOFpsckczVDhObUk5UDVuKy81dnc4RTRJVFk0bzlNS3hz?=
- =?utf-8?B?TjhId0tlTmFVL2dMMVp0ZWZTcGc2SDJpRTJYeWM1QXNQRVh1ckp5V1NKWHQz?=
- =?utf-8?B?cy9pYlhVQ3BUc3hQZE8wS0l0M1dQYTBFcUFWa2NnTTV6RHI4UEdkY1RUUk11?=
- =?utf-8?B?OFNwVWRFSHNmYzhwS2hyMXVLQTJGajdwK3lKSy9IaTJPeDkycnYwb2tZeFF3?=
- =?utf-8?B?MXhSekVqU09zTDNXaGlIN3NXTWd2N3ZVWEFHVjYvcm5Za3dRMy9SMkpYc3Vn?=
- =?utf-8?B?V1JMaDlzS3hKNWpDckYwSk9sMFZ3b3Y3OXFMUDBJTXdlQzlvMlREdnRYbXZY?=
- =?utf-8?B?cEJab2R5VnZJcisreERtWnpLQ25ObzBOKzNmTkRHeUdJSVdELzhDRElPbVdM?=
- =?utf-8?B?OVhoeHlNR0RKbnB6U21wQy9YU29LTS9BSWg0NWZ2NG5iTXRVQ0toOUZUQ3Vs?=
- =?utf-8?B?NVl2eGdGNmk5Zkg4UENXRXBmSS9QVytEU0Y1VVJVM2ltOFdLaCt3MkNJSHQr?=
- =?utf-8?B?SzAvVE81T0tDOVJqcS9yZHI5R0lRL1kzVWlzOUROdmJPRkdUaGxGVnJIcE9Z?=
- =?utf-8?B?OEdSSzhVeHpadEZVbFNYLy9UTFl3QmMwUUdrczRmRWd1ZzBsTHRSMjVNV1NL?=
- =?utf-8?B?N1BtVHlYNjFWdThTb1R6c2dZdmEwbm5nYVBlRHc3T2tvSHVPQ2U0a0cvYnE3?=
- =?utf-8?B?bDNXaWFnZGhmSGdJem1jZjg3WWU1S2VGbTJNQjAwRmFqNEw5LzB4QjIrTFVw?=
- =?utf-8?B?OUdmWkVRRUxxWnFQNXo4S215Q0VnVkR3bS92UEo4YUhFYk1URVJJb3FsREhn?=
- =?utf-8?B?OExkalFocS85QSttNGh2Z2EwR2VJb1YzazNWUVdETkRqUmk0NWt3R0RHWlpR?=
- =?utf-8?B?OE80VU5Ybk9ZRG1hNXc5U0IvYmRlMHhLbzhsZkZyTFFzUS9NcFFOVGJnVjh5?=
- =?utf-8?B?VURBQ05TOW9UcElOWS9FU2I4cVRqWnd0clYwdUxBdGY4cFZYQ1hpaTNwUUhs?=
- =?utf-8?B?V0xhTG82K0pDWWp2UXl1endhS1JScmorKzd5UVp6UDN1SitCaTNuZGsrSU11?=
- =?utf-8?B?K1MxeUJ1TGhZWkxpQ21OVU1VZlAvVmRsY1cxTWZDdU1SV2JGZW5NeVMrVWVY?=
- =?utf-8?B?RmRYampjV0lmdmg5ZjBXMGFRQnAyNUtuQjVFNjJ3OVJJMXlFVHJGeUlpNmlZ?=
- =?utf-8?B?WXQ0bkxpb1RLRko0NnRYNWJYTEdCQ3lmY3l4dUxEUVU0amdzWnlLSEFPdU5E?=
- =?utf-8?B?MXdpdHUzc1hkS2JQYlJXcTZiWkZ4RDdPMmVlT3lLWkZMWmtNNGRTODh5ZVU5?=
- =?utf-8?B?NXpLQks5RWZoL1I5Q1JEQ0R0S3NuVStsUXdIYmthVmRvZE9WekpCRTIvb0ti?=
- =?utf-8?B?b212aVBIMWY0OUdQUnhXWVF6ZXExSCtBTUR6bU5JK2xqeXdDR0tQSWZ5c0pU?=
- =?utf-8?B?TWorSkFJUlA0dHh2R3E2NDZNUVVoY01aajVzeVhtdncvenRNMHllY2hLQmhz?=
- =?utf-8?B?VzBqN2loYUJwcXQ4a0szdDkrUjMwek9YZXlJaUZkdTZvWnFOOU0wdG0zaFFD?=
- =?utf-8?B?Q2hELzlIVlFqSzFMOFA4NlhpWmk2WDN2b2lJRXpTNERiSzMzR2VRdHpDNTAr?=
- =?utf-8?B?ZDc4bzZhNDVlV3czSk1lZkxPUm81YmF5c1l4dWloRC9FelhPbml3dzJCVVlY?=
- =?utf-8?B?OERWY3lsV0NoaHptYjJCZDlaSENycldOWnBvdUIyVzJxcCtIZjMzcDBhTmJB?=
- =?utf-8?B?TkV2MWdOQ3pOMm0yRHk0ajRzWnQ3MUJMUU1BQWV1RTh5UzhZVWNkUUxJTks5?=
- =?utf-8?B?Qldmd1hWSXFnamQ3eWVGTEZkVU5MTWpNOHZuOHRqR3hrOFNDWFNFVWRPOUtX?=
- =?utf-8?B?OC9YSEkvZURzWEpxZjYxdEw0VEQrTURmWElyaHlmQ05VTzRDa24xZEsvZ0pD?=
- =?utf-8?B?bEV2b0piV3JKS2dja1FYMndQeXRBMTVkWlJwakREdm1WWWU1THFZcnZ0MXl4?=
- =?utf-8?B?VHBCODVDMk82L01jeU15aVZjcis4TVcyV0JtZUNON1lOUU1ndUQ0aHFqdVBJ?=
- =?utf-8?B?SkN5SGFSRjN5YllkNU95dWNnYkVObUtUdjB6N0dYZnBzeUFzODZqeFlLSFpn?=
- =?utf-8?B?Z1I4aWYwUmRDZFYyUkZXemJCTlpzUnVJZWJwQnFLaHlxU29OcWltQ0ZXa2hi?=
- =?utf-8?B?dEdrSHhvb1VCSTFRTmI1YVdGUWdYSnFyZGQyMnZ1Wmh0Y2FUSTVnR3J0Mmc0?=
- =?utf-8?B?MUFROWZBK1lvYlNHZ1Zha3IxOXVZaS9IekN1Smhzend2c2paeVlhZTFJNXk1?=
- =?utf-8?Q?9jfCD413VZ9Q/tCE=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <124EDC9AD93F7A49810AB6E4770E3857@namprd02.prod.outlook.com>
-Content-Transfer-Encoding: base64
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xd9km-0008LZ-44
+ for qemu-arm@nongnu.org; Mon, 14 Dec 2026 12:22:27 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1797268942;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=IXsBihRILZail9ThNdI8bWN8fIkbRB4f+KBn7T0qtZY=;
+ b=bStH/2yT8ZtuO5R8/uEhpgWh2KyUgMABo5TFzPANsWS8eP7V1DqJ75MpSwNo2yLedVw1Xa
+ POKx8WxN9BLpshmpeVusaNH6j7K2Bvkn4knX3mBaYB0bG0gGJU+yVHewi39dvoJUFJZZV2
+ 7HmK9s6pMnt/p6khLnKbkVGqJXQGLYA=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-7-HLQG5bFUOZuDmMMEFWDrrA-1; Mon, 14 Dec 2026 17:22:21 +0000
+X-MC-Unique: HLQG5bFUOZuDmMMEFWDrrA-1
+X-Mimecast-MFC-AGG-ID: HLQG5bFUOZuDmMMEFWDrrA_1797268940
+Received: by mail-wr1-f70.google.com with SMTP id
+ ffacd0b85a97d-48e011829easo2148326f8f.3
+ for <qemu-arm@nongnu.org>; Mon, 14 Dec 2026 09:22:20 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797268940; x=1797873740;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=IXsBihRILZail9ThNdI8bWN8fIkbRB4f+KBn7T0qtZY=;
+ b=Szoz0Tk3DXi1zD7omRRGxdW9MmaHxVZNIaQ8NYavH8a2lXf55vXV2x4fIvdF3g+rE7
+ 1v77QqwOptnlXUpk+lFutiMpLAfCQDgMG6w4+ALuoP5x7eJbCuRthyoLDGMelk/DtHIw
+ 9Y4FC1bNOAQ0fK0ls68SKJy63GPhMk2UJvZqt9QIHgRZYqDICt6dSB/symeEdy3jEPpE
+ UFqvDVrn7N5xcYUyusLxUPVfugEanvmJmaU56RBnUyHU27oQ/L/w7bweoqXGate/4YY8
+ Ldr0GNUc7iApVDBF4oLrcTtDpvs3kw6G9eyAkmQmc1+b25XHDi9cktZ/hNavpbeRA/+b
+ OzAQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErE0WNfNV9xRITL1fHR4o5HA8j6Qd552lYa2gJ6NLfIcEcFwORFQRcC1/fUMAR1Ru0MAlvG0AI4vxw==@nongnu.org
+X-Gm-Message-State: AB4q+uEj5JLxDAC7refSqrUSXp+xc57SDUW41cjvAWrlkvbgO5xa498j
+ nOdGIK+5bYGxURByJYfT6VvSjIl/LCYKVisBYdXlwe0ecFwmYbKRz9trS3keq8I4aRwObZxdNzZ
+ YIM+KYm/Fp7NOLYMww6XsH3xkCVLJc0OmMMQ/Xj1LKFcwp5yulPz+KA==
+X-Gm-Gg: AZFdTZe2Ci/qVhf4xoFirO8MLf1SzL7JhJcX9oWm4R+Xmk9xdgCaICF/taKOpQilGBZ
+ wiCp3d4ar8MrPey8nU6xtXPV3XW04VGSPWFa/1dd8O5rXdSNuSs+hZbh5U9zXRK3io4tc865nH/
+ M/dPREdQNgqFGy54ERvXFiAAXNXqjUSpCiEPy4cVr/aT+DXVT90EHUDlF9JpVFGix1Gs8b2Vn7o
+ 31gRGk5yx/2BFvZBcC6FHsK9T+09LD2zDW2iBO/OJ0OSZYhFzlE/Yg+ho20EaA3oH5378DQ6Sl2
+ j4qNSsxpopDLrLhpD0Bs4sFp2kNSvWF4gyxoLOSr6g86rztFvLzF/UluInCRJ+Ol/epSmX5WRtB
+ auZuhQvx6/o8CuBjUFFSSCXKjiGgcBta39A/SA+TsGuFpQuSJZr9rWNjEDLEfFaiMyljxEqvYQY
+ IqKBtacPr+0nLQh0IZ
+X-Received: by 2002:a05:6000:2907:b0:4a3:d1d0:a38a with SMTP id
+ ffacd0b85a97d-4e55a8ce702mr12434638f8f.14.1797268939411; 
+ Mon, 14 Dec 2026 09:22:19 -0800 (PST)
+X-Received: by 2002:a05:6000:2907:b0:4a3:d1d0:a38a with SMTP id
+ ffacd0b85a97d-4e55a8ce702mr12434546f8f.14.1797268938846; 
+ Mon, 14 Dec 2026 09:22:18 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
+ ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e64c209b4asm11515970f8f.16.2026.12.14.09.22.17
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 14 Dec 2026 09:22:18 -0800 (PST)
+Message-ID: <cadc15bb-a1fe-4e13-9782-c89faa6b1452@redhat.com>
+Date: Mon, 14 Dec 2026 18:22:16 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: MsowZajTIVLp9jVunYXPVgGeglBTMrFP87lqnOWLZnW1Rf5WYVkAKYn3Ikj2UEn4YSeVSJVyPsBdZmT85jZbfs2G6rNCt9MTeQ+wWzaI8QAMphVTBTczyHqPgROZeLf5ZWWHW0EEUdbcxelL1UjHKYkQe+/MEObBfwkncVNuP0i2GmTZz4Yh7z+bTJ3FOsHDSFhrPBEtsJjYn13XWxjKz37EgEbDtQSimRdQvnqi3SrJ0VW5kj6UkB1veNjdoemOM09V3GsdINrNvRePEoO3F6gtw530FJmKjP3ZOF9ZdEd1uWcDEHvLdJKuc0WMuRwq3BD2emHqUzaFqWYJ33ayDQ==
-X-OriginatorOrg: nutanix.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SA2PR02MB7564.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9467d9cc-df1a-445d-ec14-08df59f1bde9
-X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 14:51:31.8072 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: bb047546-786f-4de1-bd75-24e5b6f79043
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: rJ6NYUw0i6vMxnXyQpXtZfhym+jeoQKCUulmd28pH91S7Z7VJL8IanWaK0+Dl5+xMQ3NxI3npDMi9tAFnMe62/3Zm/diu0uYyOnaqI265ms=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR02MB10927
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1OSBTYWx0ZWRfX17tqKXSkHy7G
- fEOk0wuZy2F/HXHdBFDfPEoNBzKm+yOBi1wa3TASxQCgNl1JSHYR+tAi/WJgQHTIPToRbAgaLj1
- r8UNVumQAfi9StgBWHcbVTU6F6tCaL9lJ9/FIPF3PeaDPocS9Giaj9bN+p4U9rdYNMcb/fImr1s
- ecXcYzgr01LWzu5sCsey3eJsjCtA3kdz/+oDfbBYWeCve5rfVVhkutYxAYxsatFXnNLRQkz8YD8
- bjF7Us0+zGrOKlVER/4FAVnPGVrAb9OYUvnyUE7d8otz/ATNOLUCvzJoc6Aam7t8mXo22JJjXcn
- +4WPgQGW5TcS4g8/0m/UOSD7haf+8gY45EkZWcEqU77MBkEEdx9saq4A0UtP8D77d20IJ3ZzGpX
- kUHeJGoWPxi50/LeODBQ6oHtvAYmuaPQXPbOcpawO78YwG+1Z98j2nMXD7ab8Kqo26yR64q1feE
- lWt+Fqr1MQcVU8JiyrA==
-X-Authority-Analysis: v=2.4 cv=UPhIjyfy c=1 sm=1 tr=0 ts=6b200278 cx=c_pps
- a=4nRh7bImp0HScQD0nwvrcQ==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=0kUYKlekyDsA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=VofLwUrZ8Iiv6rRUPXIb:22 a=0LlEyIVc8U2lsR7dKhuH:22 a=20KFwNOVAAAA:8
- a=64Cc0HZtAAAA:8 a=ejFI1t9_o7JPy1T91xUA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: ipvu5k1mY841bO1YSP7uJtr5-61LcCJw
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1OSBTYWx0ZWRfX/eMkQcYZYwt9
- aSByj5zbCYqu6ktv45I+TGOsG5Hvqu9KIzxSFAwdTbWTZb9oJOmgagq6P1Mu4Qudw4jn0ngYaGQ
- 7qtnNQe0eJqzZ07PxxdbLkijSBlIXYw=
-X-Proofpoint-GUID: ipvu5k1mY841bO1YSP7uJtr5-61LcCJw
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Reason: safe
-Received-SPF: pass client-ip=148.163.155.12;
- envelope-from=khushit.shah@nutanix.com; helo=mx0b-002c1b01.pphosted.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v5 05/21] target/arm: let SYSREG_ props drive KVM vCPU
+ init features
+To: Khushit Shah <khushit.shah@nutanix.com>, qemu-devel@nongnu.org,
+ qemu-arm@nongnu.org, peter.maydell@linaro.org, eric.auger@redhat.com
+Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
+ pbonzini@redhat.com, philmd@oss.qualcomm.com, armbru@redhat.com,
+ eblake@redhat.com, zhao1.liu@intel.com, cohuck@redhat.com,
+ skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
+ jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org
+References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
+ <20261208153936.1773531-6-khushit.shah@nutanix.com>
+From: Eric Auger <eauger@redhat.com>
+In-Reply-To: <20261208153936.1773531-6-khushit.shah@nutanix.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: rczXnyW0qpPEdiSKWGbINnAbEpX4tFRo_giExzGjK8U_1797268940
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=eauger@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
 X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.583,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -201,79 +117,327 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DQoNCj4gT24gMyBEZWMgMjAyNiwgYXQgMTA6MzjigK9QTSwgRXJpYyBBdWdlciA8ZXJpYy5hdWdl
-ckByZWRoYXQuY29tPiB3cm90ZToNCj4gDQo+ICEtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tfA0KPiAgQ0FVVElPTjogRXh0
-ZXJuYWwgRW1haWwNCj4gDQo+IHwtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tIQ0KPiANCj4gRkVBVF9UTUUgKFRyYW5zYWN0
-aW9uYWwgTWVtb3J5IEV4dGVuc2lvbikgYW5kIEZFQVRfU0VCRVAgKFN5bmNocm9ub3VzDQo+IEV4
-Y2VwdGlvbi1iYXNlZCBFdmVudCBQcm9maWxpbmcpIGFyZSBib3RoIHdpdGhkcmF3IGFyY2hpdGVj
-dHVyZSBmZWF0dXJlcy4NCj4gDQo+IFRoZXkgYXJlIG5vdCBwZXJtaXR0ZWQgdG8gYmUgaW5jbHVk
-ZWQgaW4gYW55IHZlcnNpb24gb2YgdGhlDQo+IGFyY2hpdGVjdHVyZS4gU28gbGV0J3MgcmVtb3Zl
-IHRoZW0uIFRob3NlIGZpZWxkcyBhcmUgbm93IFJFUzAuDQo+IA0KPiBTaWduZWQtb2ZmLWJ5OiBF
-cmljIEF1Z2VyIDxlcmljLmF1Z2VyQHJlZGhhdC5jb20+DQpQbGVhc2UgYWxzbyByZW1vdmUgY3B1
-Lmg6MTc3NiAjZGVmaW5lIEhDUl9UTUUgKDFVTEwgPDwgMzkpLg0KDQpSZXZpZXdlZC1ieTogS2h1
-c2hpdCBTaGFoIDxraHVzaGl0LnNoYWhAbnV0YW5peC5jb20+DQoNClRoYW5rcywNCktodXNoaXQN
-Cj4gLS0tDQo+IA0KPiBUaGlzIHdhcyBmb3VuZCBieSBpbnNwZWN0aW5nIHRoZSBkaWZmZXJlbmNl
-cyBiZXR3ZWVuIHRoZSBmaWVsZA0KPiBkZXNjcmlwdGlvbnMgaW4gdGFyZ2V0L2FybS9jcHUtZmVh
-dHVyZXMuaCB2ZXJzdXMgdGhvc2UgaW4NCj4gZ2VuZXJhdGVkIHRhcmdldC9hcm0vY3B1LWlkcmVn
-cy5oLmluYy4NCj4gDQo+IE90aGVyIGRpZmZlcmVuY2VzIGFyZToNCj4gLSBDQ1NJRFJfRUwxOiBj
-cHUtZmVhdHVyZXMuaCBkZXNjcmliZXMgYm90aCBsYXlvdXRzLCB3aXRoIGFuZCB3aXRob3V0DQo+
-ICBGRUFUX0NDSURYIHdoaWxlIGNwdS1pZHJlZ3MuaC5pbmMgb25seSBkZXNjcmliZXMgdGhlIGxh
-eW91dCB3aXRoDQo+ICBGRUFUX0NDSURYLCBpZS4gIHRoZSA2NGIgdmVyc2lvbiBvZiBDQ1NJRFJf
-RUwxDQo+IA0KPiAtIG9ubHkgaW4gY3B1LWZlYXR1cmVzLmg6IGRlYnVnIEFBcmNoMzINCj4gIERC
-R0RFVklELCBEQkdERVZJRDEsIERCR0RJRFINCj4gDQo+IC0gb25seSBpbiBjcHUtaWRyZWdzLmgu
-aW5jOg0KPiAgQ0NTSURSMiwgRENaSUQsIEdNSUQsIE1QSURSLCBJRF9BQTY0REZSMS8yLCAuLi4N
-Cj4gDQo+IC0gU29tZSBmaWVsZCBuYW1lcyBkaWZmZXI6IGNhcGl0YWwgbGV0dGVyIGFuZCBhbHNv
-IHNwZWNpZmljYWxseSAzDQo+ICBmaWVsZHMgaGF2ZSBkaWZmZXJlbnQgbmFtZXM6DQo+ICAtIElE
-X0FBNjRaRlIwKF9FTDEpOiBCRkxPQVQxNiAoY3B1LWZlYXR1cmVzLmgpIHZzIEJGMTYgaW4gY3B1
-LWlkcmVncy5oLmluYw0KPiAgLSBNVkZSMShfRUwxKTogTVZFIChNLXByb2ZpbGUgb25seSkgdnMg
-U0lNRExTIGluIGNwdS1pZHJlZ3MuaC5pbmMNCj4gIC0gTVZGUjEoX0VMMSk6IEZQMTYgKE0tcHJv
-ZmlsZSBvbmx5KSB2cyBTSU1ESFANCj4gIEZvciB0aG9zZSBjcHUtaWRyZWdzLmguaW5jIG5hbWlu
-ZyBzZWVtIHRvIGJlIHRoZSBnb29kIG9uZXMgbGlzdGVkIGluDQo+ICAyMDI2LTA5IHNwZWMNCj4g
-LS0tDQo+IHRhcmdldC9hcm0vY3B1LWZlYXR1cmVzLmggfCAyIC0tDQo+IHRhcmdldC9hcm0vY3B1
-LmggICAgICAgICAgfCA1IC0tLS0tDQo+IDIgZmlsZXMgY2hhbmdlZCwgNyBkZWxldGlvbnMoLSkN
-Cj4gDQo+IGRpZmYgLS1naXQgYS90YXJnZXQvYXJtL2NwdS1mZWF0dXJlcy5oIGIvdGFyZ2V0L2Fy
-bS9jcHUtZmVhdHVyZXMuaA0KPiBpbmRleCBiMGVkZWMyODM3Li42ZjNjOTcyZDk4IDEwMDY0NA0K
-PiAtLS0gYS90YXJnZXQvYXJtL2NwdS1mZWF0dXJlcy5oDQo+ICsrKyBiL3RhcmdldC9hcm0vY3B1
-LWZlYXR1cmVzLmgNCj4gQEAgLTIwMCw3ICsyMDAsNiBAQCBGSUVMRChJRF9BQTY0SVNBUjAsIFNI
-QTEsIDgsIDQpDQo+IEZJRUxEKElEX0FBNjRJU0FSMCwgU0hBMiwgMTIsIDQpDQo+IEZJRUxEKElE
-X0FBNjRJU0FSMCwgQ1JDMzIsIDE2LCA0KQ0KPiBGSUVMRChJRF9BQTY0SVNBUjAsIEFUT01JQywg
-MjAsIDQpDQo+IC1GSUVMRChJRF9BQTY0SVNBUjAsIFRNRSwgMjQsIDQpDQo+IEZJRUxEKElEX0FB
-NjRJU0FSMCwgUkRNLCAyOCwgNCkNCj4gRklFTEQoSURfQUE2NElTQVIwLCBTSEEzLCAzMiwgNCkN
-Cj4gRklFTEQoSURfQUE2NElTQVIwLCBTTTMsIDM2LCA0KQ0KPiBAQCAtMzc0LDcgKzM3Myw2IEBA
-IEZJRUxEKElEX0FBNjRERlIwLCBQTVVWRVIsIDgsIDQpDQo+IEZJRUxEKElEX0FBNjRERlIwLCBC
-UlBTLCAxMiwgNCkNCj4gRklFTEQoSURfQUE2NERGUjAsIFBNU1MsIDE2LCA0KQ0KPiBGSUVMRChJ
-RF9BQTY0REZSMCwgV1JQUywgMjAsIDQpDQo+IC1GSUVMRChJRF9BQTY0REZSMCwgU0VCRVAsIDI0
-LCA0KQ0KPiBGSUVMRChJRF9BQTY0REZSMCwgQ1RYX0NNUFMsIDI4LCA0KQ0KPiBGSUVMRChJRF9B
-QTY0REZSMCwgUE1TVkVSLCAzMiwgNCkNCj4gRklFTEQoSURfQUE2NERGUjAsIERPVUJMRUxPQ0ss
-IDM2LCA0KQ0KPiBkaWZmIC0tZ2l0IGEvdGFyZ2V0L2FybS9jcHUuaCBiL3RhcmdldC9hcm0vY3B1
-LmgNCj4gaW5kZXggYjJmMzkzZjUwMS4uOWRjMDlmNTYzNyAxMDA2NDQNCj4gLS0tIGEvdGFyZ2V0
-L2FybS9jcHUuaA0KPiArKysgYi90YXJnZXQvYXJtL2NwdS5oDQo+IEBAIC0xNTExLDEwICsxNTEx
-LDYgQEAgdm9pZCBwbXVfaW5pdChBUk1DUFUgKmNwdSk7DQo+ICNkZWZpbmUgU0NUTFJfRFNTQlNf
-NjQgKDFVTEwgPDwgNDQpIC8qIHY4LjUsIEFBcmNoNjQgb25seSAqLw0KPiAjZGVmaW5lIFNDVExS
-X1RXRURFbiAgKDFVTEwgPDwgNDUpICAvKiBGRUFUX1RXRUQgKi8NCj4gI2RlZmluZSBTQ1RMUl9U
-V0VERUwgIE1BS0VfNjRfTUFTSyg0NiwgNCkgIC8qIEZFQVRfVFdFRCAqLw0KPiAtI2RlZmluZSBT
-Q1RMUl9UTVQwICAgICgxVUxMIDw8IDUwKSAvKiBGRUFUX1RNRSAqLw0KPiAtI2RlZmluZSBTQ1RM
-Ul9UTVQgICAgICgxVUxMIDw8IDUxKSAvKiBGRUFUX1RNRSAqLw0KPiAtI2RlZmluZSBTQ1RMUl9U
-TUUwICAgICgxVUxMIDw8IDUyKSAvKiBGRUFUX1RNRSAqLw0KPiAtI2RlZmluZSBTQ1RMUl9UTUUg
-ICAgICgxVUxMIDw8IDUzKSAvKiBGRUFUX1RNRSAqLw0KPiAjZGVmaW5lIFNDVExSX0VuQVNSICAg
-KDFVTEwgPDwgNTQpIC8qIEZFQVRfTFM2NF9WICovDQo+ICNkZWZpbmUgU0NUTFJfRW5BUzAgICAo
-MVVMTCA8PCA1NSkgLyogRkVBVF9MUzY0X0FDQ0RBVEEgKi8NCj4gI2RlZmluZSBTQ1RMUl9FbkFM
-UyAgICgxVUxMIDw8IDU2KSAvKiBGRUFUX0xTNjQgKi8NCj4gQEAgLTE4MjgsNyArMTgyNCw2IEBA
-IHN0YXRpYyBpbmxpbmUgdm9pZCB4cHNyX3dyaXRlKENQVUFSTVN0YXRlICplbnYsIHVpbnQzMl90
-IHZhbCwgdWludDMyX3QgbWFzaykNCj4gI2RlZmluZSBTQ1JfRUNWRU4gICAgICAgICAgICAgKDFV
-TEwgPDwgMjgpDQo+ICNkZWZpbmUgU0NSX1RXRURFTiAgICAgICAgICAgICgxVUxMIDw8IDI5KQ0K
-PiAjZGVmaW5lIFNDUl9UV0VERUwgICAgICAgICAgICBNQUtFXzY0QklUX01BU0soMzAsIDQpDQo+
-IC0jZGVmaW5lIFNDUl9UTUUgICAgICAgICAgICAgICAoMVVMTCA8PCAzNCkNCj4gI2RlZmluZSBT
-Q1JfQU1WT0ZGRU4gICAgICAgICAgKDFVTEwgPDwgMzUpDQo+ICNkZWZpbmUgU0NSX0VOQVMwICAg
-ICAgICAgICAgICgxVUxMIDw8IDM2KQ0KPiAjZGVmaW5lIFNDUl9BREVOICAgICAgICAgICAgICAo
-MVVMTCA8PCAzNykNCj4gLS0gDQo+IDIuNTYuMQ0KPiANCg0K
+Hi Khushit,
+
+On 12/8/26 4:39 PM, Khushit Shah wrote:
+> Legacy CPU properties such as pmu, pauth and sve determine which
+> feature flags QEMU passes to KVM_ARM_VCPU_INIT. These features are
+> enabled in KVM through those init flags, and currently SYSREG_ props
+> are only applied to KVM after the vCPU has been created, so they cannot
+> affect these flags.
+> 
+> This is an effort in generalizing SYSREG_ infra as that seems to be the
+you can reference "arm/kvm: select an nVHE-only EL2 with SYSREG_ID_AA64MMFR1_EL1_VH"
+thread
+> future while also helping named CPU models as they struggle with these
+> kinds of fields as they really do need to provide a field value and not
+> coarse-grained legacy property state.
+> 
+> To achieve this, before the aarch64 CPU features are finalized, peek
+> into the set SYSREG_ props and sync legacy property state to them.
+> Hence, if set, SYSREG_ props will take precedence over the legacy props.
+> 
+> Note, that this is only for -cpu properties and not -machine properties
+> (mte, virtualization). Legacy machine properties are still
+> authoritative and conflicting SYSREG_ values are rejected in that case.
+> 
+> Examples with KVM and -cpu host:
+>   pmu=on/off,pauth=on/off,sve=on/off
+>     -> works same as before
+> 
+>   pmu=off,SYSREG_ID_AA64DFR0_EL1_PMUVer=1
+>     -> PMU is enabled
+I don't like much this scenario where we would silently accept antagonist explicitly set settings> 
+>   SYSREG_ID_AA64ISAR1_EL1_APA=0,SYSREG_ID_AA64ISAR1_EL1_GPA=0
+>     -> pauth is disabled, on a host implementing QARMA5
+in that case this looks more acceptable to me as pauth was not explictly set but 'on' by default.
+> 
+>   SYSREG_ID_AA64PFR0_EL1_SVE=0
+>     -> SVE is disabled
+> 
+> query-cpu-model-expansion now also sets SYSREG_ props before finalize
+> for these SYSREG_ props to take effect.
+
+It is important to get a consensus on this design because once we introduce SYSREG props we cannot change their behavior. Peter, what is your preference here?
+In case this design is adopted we need to backport it to the prereq series I think.> 
+> Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
+> ---
+>  target/arm/arm-qmp-cmds.c |  14 ++++
+>  target/arm/cpu.c          |   8 +++
+>  target/arm/cpu32-stubs.c  |   5 ++
+>  target/arm/cpu64.c        | 139 ++++++++++++++++++++++++++++----------
+>  target/arm/internals.h    |   1 +
+>  5 files changed, 130 insertions(+), 37 deletions(-)
+> 
+> diff --git a/target/arm/arm-qmp-cmds.c b/target/arm/arm-qmp-cmds.c
+> index 313167d7a4..d5b7e9b9f2 100644
+> --- a/target/arm/arm-qmp-cmds.c
+> +++ b/target/arm/arm-qmp-cmds.c
+> @@ -198,6 +198,20 @@ qmp_query_arm_cpu_model_expansion(CpuModelExpansionType type,
+>              }
+>          }
+>  
+> +        /* some SYSREG_ props might also afffect vCPU init flags */
+> +        for (const QDictEntry *entry = qdict_first(qdict_in);
+> +             entry != NULL; entry = qdict_next(qdict_in, entry)) {
+> +            const char *key = qdict_entry_key(entry);
+> +
+> +            if (!g_str_has_prefix(key, "SYSREG_")) {
+> +                continue;
+> +            }
+> +            if (!object_property_set_qobject(obj, key,
+> +                                            qdict_entry_value(entry), &err)) {
+> +                break;
+> +            }
+> +        }
+> +
+>          if (err) {
+>              goto bail_out;
+>          }
+> diff --git a/target/arm/cpu.c b/target/arm/cpu.c
+> index cc1891f945..c5bb8cdb4f 100644
+> --- a/target/arm/cpu.c
+> +++ b/target/arm/cpu.c
+> @@ -1787,6 +1787,14 @@ void arm_cpu_finalize_features(ARMCPU *cpu, Error **errp)
+>      Error *local_err = NULL;
+>  
+>      if (arm_feature(&cpu->env, ARM_FEATURE_AARCH64)) {
+> +        if (kvm_enabled()) {
+> +            aarch64_preapply_vcpu_init_sysreg_props(cpu, &local_err);
+> +            if (local_err != NULL) {
+> +                error_propagate(errp, local_err);
+> +                return;
+> +            }
+> +        }
+> +
+>          aarch64_cpu_sve_finalize(cpu, &local_err);
+>          if (local_err != NULL) {
+>              error_propagate(errp, local_err);
+> diff --git a/target/arm/cpu32-stubs.c b/target/arm/cpu32-stubs.c
+> index d42b1a5d6a..ee5abd34f9 100644
+> --- a/target/arm/cpu32-stubs.c
+> +++ b/target/arm/cpu32-stubs.c
+> @@ -44,3 +44,8 @@ void aarch64_cpu_register_gdb_regs_for_features(ARMCPU *cpu)
+>  {
+>      g_assert_not_reached();
+>  }
+> +
+> +void aarch64_preapply_vcpu_init_sysreg_props(ARMCPU *cpu, Error **errp)
+> +{
+> +    g_assert_not_reached();
+> +}
+> diff --git a/target/arm/cpu64.c b/target/arm/cpu64.c
+> index 245a313e18..f09ad6308c 100644
+> --- a/target/arm/cpu64.c
+> +++ b/target/arm/cpu64.c
+> @@ -836,13 +836,10 @@ static ARM64SysRegField *arm_sysreg_get_field(ARM64SysReg *reg, int bit)
+>  }
+>  
+>  /*
+> - * SYSREG properties that are not exposed yet because the fields
+> - * are not yet writable and which are known to conflict with legacy
+> - * composite options (EL3, MTE, SVE, pauth, ...). In case they get
+> - * exposed by the kernel we will mention qemu is not ready to support
+> - * them
+> + * SYSREG properties that are known to map to vCPU init flags and should be
+> + * pre-applied or checked for consistency before vCPU is created.
+>   */
+> -static const char * const aarch64_sysreg_prop_not_fully_handled[] = {
+> +static const char * const aarch64_vcpu_init_sysreg_props[] = {
+>      "SYSREG_ID_AA64PFR1_EL1_MTE",
+>      "SYSREG_ID_AA64PFR0_EL1_SVE",
+>      "SYSREG_ID_AA64ISAR1_EL1_APA",
+> @@ -851,19 +848,114 @@ static const char * const aarch64_sysreg_prop_not_fully_handled[] = {
+>      "SYSREG_ID_AA64ISAR1_EL1_GPI",
+>      "SYSREG_ID_AA64ISAR2_EL1_APA3",
+>      "SYSREG_ID_AA64ISAR2_EL1_GPA3",
+> +    "SYSREG_ID_AA64DFR0_EL1_PMUVer",
+> +    "SYSREG_ID_AA64PFR0_EL1_EL2"
+>  };
+>  
+>  static bool
+> -aarch64_sysreg_prop_is_not_fully_handled(const char *prop_name)
+> +aarch64_is_vcpu_init_sysreg_prop(const char *prop_name)
+>  {
+> -    for (int i = 0; i < ARRAY_SIZE(aarch64_sysreg_prop_not_fully_handled); i++) {
+> -        if (g_str_equal(prop_name, aarch64_sysreg_prop_not_fully_handled[i])) {
+> +    for (int i = 0; i < ARRAY_SIZE(aarch64_vcpu_init_sysreg_props); i++) {
+> +        if (g_str_equal(prop_name, aarch64_vcpu_init_sysreg_props[i])) {
+>              return true;
+>          }
+>      }
+>      return false;
+>  }
+>  
+> +/**
+> + * aarch64_preapply_vcpu_init_sysreg_props:
+> + *
+> + * Apply and sync SYSREG_* properties which maps to vCPU init flags. With
+> + * this, SYSREG_ prop if provided is the authoratative state of cpu
+> + * properties (not the machine properties) related to vCPU init flags.
+> + * properties that are controlled by the machine are verified for
+> + * consistency.
+> + *
+> + * NOTE: 'aarch64' is not handled here as there is no SYSREG_ prop that
+> + * describes the same thing.
+> + */
+> +void aarch64_preapply_vcpu_init_sysreg_props(ARMCPU *cpu, Error **errp)
+Couldn't you reuse the arm_cpu_apply_sysreg_props() function byusing a new accel_set_idreg_field_fn implementation? The code looks quite similar.> +{
+> +    gpointer key_ptr, value_ptr;
+> +    GHashTableIter iter;
+> +
+> +    bool pauth_found = false;
+> +
+> +    g_hash_table_iter_init(&iter, cpu->sysreg_props);
+> +
+> +    while (g_hash_table_iter_next(&iter, &key_ptr, &value_ptr)) {
+> +        uint64_t key = (uint64_t)key_ptr;
+> +        uint64_t newfv = (uint64_t)value_ptr;
+> +        uint32_t reg_idx = IDREG_FIELD_KEY_TO_REG_IDX(key);
+> +        uint8_t lower = IDREG_FIELD_KEY_TO_SHIFT(key);
+> +        ARM64SysReg *reg = &arm64_id_regs[reg_idx];
+> +        ARM64SysRegField *field = arm_sysreg_get_field(reg, lower);
+> +
+> +        if (!field) {
+> +            error_setg(errp, "SYSREG property key 0x%" PRIx64
+> +                       " does not match any field of %s", key, reg->name);
+> +            return;
+> +        }
+> +
+> +        g_autofree char *propname =
+> +            g_strdup_printf("SYSREG_%s_%s", reg->name, field->name);
+> +
+> +        if (!aarch64_is_vcpu_init_sysreg_prop(propname)) {
+> +            continue;
+> +        }
+> +
+> +        /* no handling for SVE is needed as isar is the referenced state */
+This comment is misleading as it gives the impression it applies to next block while I don't think so. It should rather be in the doc comment introducing
+the function. Also you can precise that SVE is fully controller by isar.regs settings and not by separate cpu field. 
+> +
+> +        if (reg_idx == ID_AA64ISAR1_EL1_IDX || reg_idx == ID_AA64ISAR2_EL1_IDX) {
+> +            pauth_found = true;
+why is the handling postponed until the end. Would be worth a comment.> +        }
+> +
+> +        if (!strcmp(propname, "SYSREG_ID_AA64DFR0_EL1_PMUVer")) {
+> +            cpu->has_pmu = newfv > 0;
+> +            if (cpu->has_pmu) {
+> +                set_feature(&cpu->env, ARM_FEATURE_PMU);
+> +            } else {
+> +                unset_feature(&cpu->env, ARM_FEATURE_PMU);
+> +            }
+again if the prop was explicitly set by the end user it should rather be rejected.> +        }
+> +
+> +        /* machine controlled, just verify consistency */
+> +        if (!strcmp(propname, "SYSREG_ID_AA64PFR1_EL1_MTE")) {
+> +            if (!cpu->kvm_mte && newfv > 0) {
+> +                error_setg(errp, "%s is non-0 whereas mte is unset", propname);
+> +                return;
+> +            } else if (cpu->kvm_mte && newfv == 0) {
+> +                error_setg(errp, "%s is 0 whereas mte is set", propname);
+> +                return;
+> +            }
+> +        }
+> +
+> +        /* machine controlled, just verify consistency */
+> +        if (!strcmp(propname, "SYSREG_ID_AA64PFR0_EL1_EL2")) {
+> +            if (cpu->has_el2 && newfv == 0) {
+> +                error_setg(errp,
+> +                           "Inconsistent -machine virtualization=on and %s=0",
+> +                           propname);
+> +                return;
+> +            } else if (!cpu->has_el2 && newfv > 0) {
+> +                error_setg(errp,
+> +                           "Inconsistent -machine virtualization=off and %s > 0",
+> +                           propname);
+> +                return;
+> +            }
+> +        }
+> +
+> +        cpu->isar.idregs[field->index] =
+> +            deposit64(cpu->isar.idregs[field->index],
+> +                      field->shift, field->length, newfv);
+> +    }
+> +
+> +    if (pauth_found) {
+> +        cpu->prop_pauth = cpu_isar_feature(aa64_pauth, cpu);
+> +    }
+> +}
+> +
+>  /**
+>   * arm_cpu_validate_sysreg_prop:
+>   *
+> @@ -877,20 +969,7 @@ bool arm_cpu_validate_sysreg_prop(ARMCPU *cpu, ARM64SysRegField *field,
+>      g_autofree char *propname =
+>          g_strdup_printf("SYSREG_%s_%s", sysregdesc->name, field->name);
+>  
+> -    /* virtualization */
+> -    if (!strcmp(propname, "SYSREG_ID_AA64PFR0_EL1_EL2")) {
+> -        if (cpu->has_el2 && value == 0) {
+> -            error_setg(errp,
+> -                       "Inconsistent -machine virtualization=on and %s=0",
+> -                       propname);
+> -            return false;
+> -        } else if (!cpu->has_el2 && value > 0) {
+> -            error_setg(errp,
+> -                       "Inconsistent -machine virtualization=off and %s > 0",
+> -                       propname);
+> -            return false;
+> -        }
+> -    } else if (!strcmp(propname, "SYSREG_ID_AA64PFR0_EL1_EL3")) {
+> +    if (!strcmp(propname, "SYSREG_ID_AA64PFR0_EL1_EL3")) {
+>          if (!cpu->has_el3 && value) {
+>              error_setg(errp,
+>                         "Inconsistent -machine secure=off and %s > 0",
+> @@ -903,15 +982,6 @@ bool arm_cpu_validate_sysreg_prop(ARMCPU *cpu, ARM64SysRegField *field,
+>                         propname);
+>              return false;
+>          }
+> -    /* PMU */
+> -    } else if (!strcmp(propname, "SYSREG_ID_AA64DFR0_EL1_PMUVer")) {
+> -        if (cpu->has_pmu && value == 0) {
+> -            error_setg(errp, "%s is 0 whereas pmu is set", propname);
+> -            return false;
+> -        } else if (!cpu->has_pmu && value) {
+> -            error_setg(errp, "%s is non null whereas pmu is unset", propname);
+> -            return false;
+> -        }
+>      /* aarch64=off */
+>      } else if (!arm_feature(&cpu->env, ARM_FEATURE_AARCH64)) {
+>          if ((!strcmp(propname, "SYSREG_ID_AA64PFR0_EL1_EL0") ||
+> @@ -922,11 +992,6 @@ bool arm_cpu_validate_sysreg_prop(ARMCPU *cpu, ARM64SysRegField *field,
+>              return false;
+>          }
+>      }
+> -    if (aarch64_sysreg_prop_is_not_fully_handled(propname)) {
+> -        error_setg(errp, "%s is now exposed but qemu is not ready to support it",
+> -                   propname);
+> -        return false;
+> -    }
+>      return true;
+>  }
+>  
+> diff --git a/target/arm/internals.h b/target/arm/internals.h
+> index 033d6d66da..6551e5b6d7 100644
+> --- a/target/arm/internals.h
+> +++ b/target/arm/internals.h
+> @@ -1811,6 +1811,7 @@ int aarch64_gdb_get_tag_ctl_reg(CPUState *cs, GByteArray *buf, int reg);
+>  int aarch64_gdb_set_tag_ctl_reg(CPUState *cs, uint8_t *buf, int reg);
+>  int aarch64_gdb_get_tls_reg(CPUState *cs, GByteArray *buf, int reg);
+>  int aarch64_gdb_set_tls_reg(CPUState *cs, uint8_t *buf, int reg);
+> +void aarch64_preapply_vcpu_init_sysreg_props(ARMCPU *cpu, Error **errp);
+>  void aarch64_cpu_sve_finalize(ARMCPU *cpu, Error **errp);
+>  void aarch64_cpu_sme_finalize(ARMCPU *cpu, Error **errp);
+>  void aarch64_cpu_pauth_finalize(ARMCPU *cpu, Error **errp);
+Thanks
+
+Eric
 

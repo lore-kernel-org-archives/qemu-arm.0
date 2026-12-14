@@ -1,109 +1,113 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8744E606A31D
-	for <qemu-arm@archiver.kernel.org>; Mon, 14 Dec 2026 20:00:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 886E1606A31D
+	for <qemu-arm@archiver.kernel.org>; Mon, 14 Dec 2026 20:41:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=aucegypt.edu header.i=@aucegypt.edu header.a=rsa-sha256 header.s=google header.b=BMwmgoL1
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=N4quJQTf
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdCDf-0001pW-41; Mon, 14 Dec 2026 15:00:25 -0500
+	id 1xdCq2-0007Cs-B7; Mon, 14 Dec 2026 15:40:02 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <abdallahfathi@aucegypt.edu>)
- id 1xdCDU-0001nW-V3
- for qemu-arm@nongnu.org; Mon, 14 Dec 2026 15:00:13 -0500
-Received: from mail-lj1-x22b.google.com ([2a00:1450:4864:20::22b])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <abdallahfathi@aucegypt.edu>)
- id 1xdCDP-0003Qs-9D
- for qemu-arm@nongnu.org; Mon, 14 Dec 2026 15:00:09 -0500
-Received: by mail-lj1-x22b.google.com with SMTP id
- 38308e7fff4ca-3b03815c0f9so439911fa.2
- for <qemu-arm@nongnu.org>; Mon, 14 Dec 2026 12:00:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797278403; cv=none;
- d=google.com; s=arc-20260327;
- b=EFH1Og6+t8miUBVmjGs3TIQjtbJeWfzKDBhL7svHxp1sbr5MvwHCRyObs4v3P4IQAr
- 6FcPBAovAc1GYZGFh0F9y4RzyEFL5n4Bac0ESHUVCKnMOEQOaYew8UUp5w2z4LqWCKnj
- n6baylVS9wrbnZ6P0914GUSUq5aEKO8d2tVcQOSfH64ctzhX3yadAIkFwfC6vNwvDLy4
- GMefBf8vdT/71OEe0OhRMJeG7ueBBPyHbXw3+oW4UUSoG6G1unJau0w7dZkdUT2TF07V
- IR/XmQAtePdLQjYSUcbkCDaIWsf6JVC+J3pAXRSsXwpNKtRJC5ZNkKOD1sX0hodOZ8Tb
- PK5w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=2DstuTytxmee50Z9G3MlttONlCaNLebQ4S91Yic2Byg=;
- fh=L+QDlqYSM6JraOpRKdEIBXh4qcN/iEkbMjanRbKZFpo=;
- b=PMnJJGY7Obox8reS1xY5L+jeCUYXi1YcBov5cnXkV5AXGgiV3Rc6Z0X68dLjII0zIi
- HWBm+Qqn9+sXrLkMtnhn5la2irVu8KGpOgCK5FX7pYDrd6jBYbvOhjiGGgYdQOp80brM
- Dy65lxFgf5/qd/imaBq58tYOi64FZ0uCDxzcMBXkMk4W3yHAr3bCZxiNzvfFbJeqILeu
- wlkEkaEBSEv4XetugbtHhPnExrZ9XjU5WiLgSN7dKJQ03oUrosK/77WJ51prRX7UZi2l
- gUBSNjxSWgBIlUFl1sq6I1U5pBoja+384+iarmStLSU+PtZo7H+ObJ/mSJanmtBWtpU5
- ogqQ==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=aucegypt.edu; s=google; t=1797278403; x=1797883203; darn=nongnu.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=2DstuTytxmee50Z9G3MlttONlCaNLebQ4S91Yic2Byg=;
- b=BMwmgoL1qiTxL3nhtlIs3F8aE+6TJQ2pwVF/iNYptqLvAPhm1fHjpv5xBzYOZzPGLs
- XqHFs0EXg/JJnB7fhi9B4SM19+UCDzE9iAVwiceackbkP7Z2RFU6MDl1JtHQ5944ytt2
- KnmgL1R/GqAe4DS8eIjqKG48rDTg4BZNJFfSI=
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xdCq1-0007C9-Dy
+ for qemu-arm@nongnu.org; Mon, 14 Dec 2026 15:40:01 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xdCpy-0006pK-75
+ for qemu-arm@nongnu.org; Mon, 14 Dec 2026 15:40:01 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1797280796;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=bqVsB2yjslzWX4olDf1GiCr5L0sc6PEQPKhMAQkkFSg=;
+ b=N4quJQTfoQvur6l/eYkIrq8ey80AbsNNV2JlsG4TwM6I6XP2DfeE3FFOd1/nD7wd96fPwO
+ AxPtv4kyk9OXPJXQaA2TYEeSYcoG+x+RWyiYTziGN54FRCC5Yef5HafAjQxlEOnsDpS0/S
+ pjO2KGRs+s4OoCaxolB80pgfS/VOIzk=
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com
+ [74.125.82.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-2-UuycvMGYMRuGmX7fhIm0Tw-1; Mon, 14 Dec 2026 20:39:54 +0000
+X-MC-Unique: UuycvMGYMRuGmX7fhIm0Tw-1
+X-Mimecast-MFC-AGG-ID: UuycvMGYMRuGmX7fhIm0Tw_1797280793
+Received: by mail-dl1-f69.google.com with SMTP id
+ a92af1059eb24-1b5d5e0a8cdso24721c88.0
+ for <qemu-arm@nongnu.org>; Mon, 14 Dec 2026 12:39:54 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797278403; x=1797883203;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=2DstuTytxmee50Z9G3MlttONlCaNLebQ4S91Yic2Byg=;
- b=PgK7UkuYfqwlItrhPLPAsj7HYgmewTUpCPTcExSQayja4/cVLWChExiYXzj/1ZxO/D
- R0s/4l4gZ1PumIWKSDRQ2CDsbwvSWPcl/q2xEnGfiCgXiQwqPUovmUL3yNebXKBTD70y
- GjM28Bipvehx/Et7O7HdjOuj9HwrIu3PJORnXbaSeurwMhU/13mjBMBKJJUvr2DJCyms
- l/yKxCirQrfRKcHpN1KaiJwHiNv5LJwvn/nB0d+JX1eIktdW4gVCyS3KDqHPZA+IKy7w
- Z2hqfxxgLVHmEnQ49cgq7KYfOLjy1otQTHdPMSBa+boK/O/gKUyWYDmvOsjmsVxVsLin
- 5DwQ==
+ d=1e100.net; s=20260707; t=1797280793; x=1797885593;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=bqVsB2yjslzWX4olDf1GiCr5L0sc6PEQPKhMAQkkFSg=;
+ b=tj8WlZZp7YUFpKS7XNZ090PfY7muRUw+2CiWWuSAIx3fWd+0l2cBNb0faxAqY0PvVQ
+ R+/dUI+cWDnYgLumWGrpUX7gyebJwjLQ8qN5CZMemtkG/H++kwPTm1EgDpFheeOInc7G
+ V1nciicsrWR7bdg6MDY4HxTIesv8Tc9PTBBf8vRUgdYLPd2gi1vRSWrM+OZ4YiGEZWnU
+ +plWTpJ7zZMIJSp1FxuOqxN/lIORTi4qop7V8Zz6rN5fcgBDlFY1AwuDffTQHSu1GO+4
+ v5M47dYBtgwfLbXlW+uvU9oINVnjfADqhpcF+ad05K6HU+sov3wbteWgsyvYhRIB3B0l
+ 4KQQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGvOLZRepnOjtaIgY+fD42cQGS9B+6EEubZpoHSpVyyzuAfzSjCo1FFEv7P8jT4JM+o3Iqw6h2Z7Q==@nongnu.org
-X-Gm-Message-State: AB4q+uEXvvTNyYHBu13rIECOuSwX6xaI38M+aJrYXudyaLd7pz/7r2qe
- TucUqoITSj0tufEDZ5MefsfVmW116jsRGqcAXzljUq4K113N3JUn/D+v4wNrLkxLhIzzt+ZMS1/
- CRFe+f61Rr9uW0JQ9bcPP00zGm+KRMhbc5UZbCerqwOApBRmoYgZWePaMso7KS2g0UFf8LuX75g
- qcX47YzXpZNv6qHZ6Feg==
-X-Gm-Gg: AZFdTZcW0+I1A8uuSGcFklEkW316ah4dl+6dkOGxtfl0mQFAU57v1Mom/nxutMt7kp5
- 1MgfL9HnHi/t5rWy7DocbboUcaUzTxzew5foJ4O+tMcpG1qYX7YbosRPMm/nSFnLmNhUqPiJGhr
- rQKK9mJeSJzfZPYV1NEuAf9y9RbIm5zAh0+yI+AD2gZFWs3SnlN9nckKg/xfNzIiipVaaWG+hWN
- TWYQzQLLtDLcuO+726ookC3ojs4CDprB7AtBJ2YnLiDsRWiE3E20ecdpC0qFTqT7kTJ/otSuN9M
- Zd7fUvY6THNhIRmOtucLq1tiKw/ECiXdVxFLY5MtZF8lTO4iqBEIZ+uCVsSDOnYwRVNyjHW2ntj
- kh39Yg8y6fiEVIW5EqEjz3bBakCdwfoDMad1ZDrAWhlIO3Ct0igq/t+tRjo/47yXABQaTy+1PDz
- G4zETJE+YFn8WY18yaETtAH1t86jsoHprQUcUzrne9gxhA/Y63Io2DqIoKjt796p4+dVUSahlwG
- 8M=
-X-Received: by 2002:ac2:5681:0:b0:5c1:4974:c15e with SMTP id
- 2adb3069b0e04-5c53f097ba0mr12501e87.52.1797278403243; Mon, 14 Dec 2026
- 12:00:03 -0800 (PST)
+ AL+hErHW7gO5URQgyFrdl+z8Et2nJUc0HvN+NCKIrc64Xsx31yWsD2UPnOOXcACUoTHfSP/L6I2dBxpY0A==@nongnu.org
+X-Gm-Message-State: AB4q+uEm6VPlfd9WG4Rx9s7e4EmOLKoU8g8DvupYzwA/PzabyKNLSSyB
+ 8dJp8f92wequuo07Q0h10Fqr9b+MJceSScI2rrWz7PJtMr5aLyuCiJkpeRUXy/xwQVZXJ/6OO/H
+ HeiWfOAM5+I9pZIsFtAd08S7Xe0DCytdDKhEzp03KG4S5C7QpZao0ww==
+X-Gm-Gg: AZFdTZcipQ+BEEgfTArMRLro+l7pcVdc1ZQseyJmDOa+dzCIqh0cwmdupQ58EK2g1gB
+ JFj2UFj5UQPcej5Ro+sXjvjW7FUez5NsKAdxtOsbXP44Nuk+LSxiqdEnN/ZIx4gO1/TGKi6zn+k
+ 467p4HItcsYu9n7AjfejjYeXBK8zKdt1/e29wX1kYpYP8VfMM8PTmc4jPFTVmKvt40Q8bDBA9HJ
+ k4LnhQOQSLJ2l1R2AtMpYvqzGgBq9TO0VUwn+aLrCgFageg/J+WnTZlt8wt4ynsiixg39/etn4v
+ FIEghi6VULi/r1wXBjET90ks3MEhIbt5TGzwnFNR0mlM/vxX/E55AHXFMZNP861SuzgD5j3R2Gr
+ QgUSJR5k6CFWev5Rv+N2M5fY1cMhebC7OvnBpQsYE3QwM
+X-Received: by 2002:a05:7301:1f01:b0:389:ab49:60cf with SMTP id
+ 5a478bee46e88-389fc98a332mr8063741eec.30.1797280792964; 
+ Mon, 14 Dec 2026 12:39:52 -0800 (PST)
+X-Received: by 2002:a05:7301:1f01:b0:389:ab49:60cf with SMTP id
+ 5a478bee46e88-389fc98a332mr8063690eec.30.1797280792073; 
+ Mon, 14 Dec 2026 12:39:52 -0800 (PST)
+Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-389f772f97asm30622854eec.28.2026.12.14.12.39.51
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 14 Dec 2026 12:39:51 -0800 (PST)
+Date: Mon, 14 Dec 2026 15:39:49 -0500
+From: Peter Xu <peterx@redhat.com>
+To: "Maciej S. Szmigiero" <mail@maciej.szmigiero.name>
+Cc: Alex Williamson <alex@shazbot.org>,
+ =?utf-8?Q?C=C3=A9dric?= Le Goater <clg@redhat.com>,
+ Fabiano Rosas <farosas@suse.de>, Paolo Bonzini <pbonzini@redhat.com>,
+ Avihai Horon <avihaih@nvidia.com>,
+ Peter Maydell <peter.maydell@linaro.org>,
+ Glenn Miles <milesg@linux.ibm.com>, Gautam Menghani <gautam@linux.ibm.com>,
+ Nicholas Piggin <npiggin@gmail.com>,
+ Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ Amit Machhiwal <amachhiw@linux.ibm.com>, qemu-arm@nongnu.org,
+ qemu-ppc@nongnu.org, qemu-devel@nongnu.org,
+ Narayana Murty N <nnmlinux@linux.ibm.com>,
+ Stefan Hajnoczi <stefanha@redhat.com>
+Subject: Re: [PATCH v2 07/13] runstate: Start/stop interrupt controllers
+ before/after ordinary devices
+Message-ID: <ayBUFcXusABEyP6X@zhexu-thinkpadt14gen5.rmtcaon.csb>
+References: <cover.1792758435.git.maciej.szmigiero@oracle.com>
+ <eeedb2ec3c595fb060884d24733a0a4379322178.1792758436.git.maciej.szmigiero@oracle.com>
+ <axh11OnR5RiLjPky@zhexu-thinkpadt14gen5.rmtcaon.csb>
+ <6c2fbd20-7631-4780-92ba-f34b1fc37b49@maciej.szmigiero.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <CAKBg-E3ygKb0MjcN7zj69Lrvpf9jH01rF23PKwbdfPxXz5ZhvQ@mail.gmail.com>
- <1a6a968e-6b8e-4fa5-86e6-137132ee41ab@tls.msk.ru>
-In-Reply-To: <1a6a968e-6b8e-4fa5-86e6-137132ee41ab@tls.msk.ru>
-From: Abdallah Mohamed Fathi Saber Afifi <abdallahfathi@aucegypt.edu>
-Date: Mon, 14 Dec 2026 21:59:52 +0200
-X-Gm-Features: Aa3M54pU99fsSwD1QyCibVIrG3co2P7KAkRramn2ocKjibJLENpPUJEmRD--CRU
-Message-ID: <CAKBg-E08vxYWxPB4effY9MVmbK6GHxoDGObc1vgvzzEqTEQhrw@mail.gmail.com>
-Subject: Re: stable-10.0: please pick 88b73373110b + 63b2c8de7139 (SVE2
- UQXTNB/UQXTNT wrong for 64-bit inputs >= 2^63)
-To: Michael Tokarev <mjt@tls.msk.ru>
-Cc: qemu-stable@nongnu.org, qemu-devel@nongnu.org, qemu-arm@nongnu.org, 
- richard.henderson@linaro.org, peter.maydell@linaro.org
-Content-Type: multipart/alternative; boundary="000000000000c9c9a506629d7c95"
-Received-SPF: pass client-ip=2a00:1450:4864:20::22b;
- envelope-from=abdallahfathi@aucegypt.edu; helo=mail-lj1-x22b.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+In-Reply-To: <6c2fbd20-7631-4780-92ba-f34b1fc37b49@maciej.szmigiero.name>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: NDvomxRDH0s_rnxGz6QGEUCzdvax-ernkNZtn2RvpR8_1797280793
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=peterx@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.583,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -115,222 +119,192 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000c9c9a506629d7c95
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On Wed, Dec 09, 2026 at 10:19:45PM +0100, Maciej S. Szmigiero wrote:
+> On 8.12.2026 22:25, Peter Xu wrote:
+> > On Fri, Oct 23, 2026 at 09:16:18PM +0200, Maciej S. Szmigiero wrote:
+> > > @@ -813,8 +803,12 @@ int kvmppc_xive_connect(SpaprInterruptController *intc, uint32_t nr_servers,
+> > >       memory_region_add_subregion_overlap(&xive->tm_mmio, 0,
+> > >                                           &xive->tm_mmio_kvm, 1);
+> > > -    xive->change = qemu_add_vm_change_state_handler(
+> > > -        kvmppc_xive_change_state_handler, xive);
+> > > +    xive->change_start = qemu_add_vm_change_state_handler_prio_full(
+> > > +        kvmppc_xive_change_state_start, NULL, xive,
+> > > +        VM_CHANGE_STATE_PRI_HIGH, VM_CHANGE_STATE_DEPTH_XIVE);
+> > > +    xive->change_stop = qemu_add_vm_change_state_handler_prio_full(
+> > > +        kvmppc_xive_change_state_stop, NULL, xive,
+> > > +        VM_CHANGE_STATE_PRI_NORMAL, VM_CHANGE_STATE_DEPTH_XIVE);
+> > 
+> > So this is one example I start to question myself, on why we needed this if
+> > we have the depth info.  I meant, why we still need to specify two
+> > different priorities for a same type of device.  We shouldn't.
+> > 
+> > The depth is exactly the info needed to solve this ordering problem.
+> > 
+> > I believe it is because we do priority-first approach, which makes sense
+> > when we only think about VFIO and its trick on threadify the state
+> > transition.  But then it stops making a lot of sense here.. and then it
+> > also makes these changes very weird, requiring different PRIORITY passed
+> > into vmstate handlers, and split start/stop.
+> > 
+> > So I'm exploring if we can still make it depth-first, then such issue
+> > should go away.  At least, avoid specifying different priorities.
+> > 
+> > If we go back and think about the VFIO problem, it's fundamentally not
+> > about priority, it's about asynchronous.
+> > 
+> > So I have another thought.  I apologize if I'm asking different things
+> > during review, but essentailly I'm thinking with you together to figure out
+> > the right approach, and it looks like the problem isn't that trivial to
+> > notice what is right upfront..
+> 
+> Figuring out all possible ordering dependencies between various VM state
+> change handlers for this v2 took quite a bit of work...
 
-On 12/14/26, Michael Tokarev wrote:
-> This feels like a somewhat niche thing, no?
+Thanks for looking into all these.  I hope most of the hard works were not
+really wasted, because the next version needs to be done on top of the same
+understanding, which was the most important findings.
 
-It is niche. It only shows when the vector is too long for TCG to expand
-the instruction inline, which on an arm64 host means 1024 and 2048 bits.
-So it affects people who use QEMU to run SVE2 code at vector lengths
-their hardware doesn't have, usually to test it. That's how I found it.
-The failure is a silent wrong result, not a crash, and that's the main
-reason I asked.
+> 
+> Hopefully this new overall design will turn out to be the final one.
 
-> The result builds but I haven't tested it either.
+Let's try to discuss more thoroughly before doing anything.
 
-I've tested it now, with qemu-aarch64 (linux-user, static) built from the
-10.0.16 tarball, with and without the two commits, on an arm64 host, at
-128, 256, 512, 1024 and 2048 bits:
+> 
+> > 
+> > So... How about we don't introduce priority at all, but instead this?
+> > 
+> >    (1) Provide async support for vmstate notifiers
+> > 
+> >    It means, when an notifier->async is set, vm_state_notify() will create a
+> >    thread, let it run, and move on running all the rest notifiers with the
+> >    same depth, then before moving to the next depth, join() all the async
+> >    notifier threads.  We should likely declare that no BQL is allowed or it
+> >    doesn't make sense doing async at all (and vm_state_notify holds it).
+> > 
+> >    (2) Merge VFIO's prepare_cb() and cb() into one async notifier
+> > 
+> >    In the notifier, it needs to do the trick I mentioned while discussing
+> >    with you on v1, roughly:
+> > 
+> >    [1] https://lore.kernel.org/qemu-devel/ah86Z0r5sMnxwgo-@x1.local/
+> > 
+> >    There, sem can't work because we don't have the main thread doing SYNC,
+> >    so we need N vfio threads sync itself, start with moving to P2P, all wait
+> >    on vfio_p2p_done_event, then moving to PRECOPY_STOP together.
+> > 
+> >    With this, we can also drop the prepare_cb() completely from the notifier
+> >    core when doing this, similarly like what this series do, but without
+> >    introducing a new priority concept: just do it in the same notifier with
+> >    the sync trick above [1].
+> 
+> Unless I missed something we still need prepare_cb() (or its equivalent of
+> HIGH priority) for implementing the old non-parallelized
+> (x-migration-parallel-states=off) mode for benchmarking/debugging/working
+> around bugs here and there.
 
-- 10.0.16 as released has the bug: UQXTNB and UQXTNT on 64-bit elements
-  return 0 for inputs >=3D 2^63 at 1024 and 2048 bits, the same as 10.0.13.
+Can we drop it directly and compare between branches?  It would be good to
+hear from Avihai on this if he can comment.  It was a nice debug feature if
+trivial, but not justified to keep the notifier API only for that if the
+concurrent approach is always better.
 
-- 10.0.16 with 88b73373110b and 63b2c8de7139 gives the right result at
-  every length.
+> 
+> > 
+> >    (3) We need to enable special depth variables similarly as what you
+> >    proposed
+> > 
+> >    Perhaps starting with throttling qdev_get_dev_tree_depth() to only allow
+> >    returning 1<=depth<1000, then we can reuse anything <=0 and >=1000.  Then
+> >    we should define:
+> > 
+> >    - IRQ chips, etc. to use -1/-2/... as you suggested
+> > 
+> >    - VFIO may need to stick with some constant depth to make sure when
+> >      different vfio devices exist at different pci depth they got properly
+> >      ordered, say, all with depth 0 enforced (or -1,-2,... but needs to be
+> >      lower than irq chips)
+> 
+> This assumes that there won't ever be need to strictly order VFIO devices
+> against VFIO devices at different qdev depths (besides making sure that for any
+> two VFIO devices in the system their second state transitions will only start
+> after their first state transitions finish) - since their qdev depth will now
+> be effectively ignored.
+> 
+> Or thet we won't need to strictly order in the qdev tree depth VFIO devices
+> against non-VFIO devices that have VM state change handlers.
+> 
+> To be fair, these two observations should not cause problems in the current
+> QEMU code AFAIK - just making sure that the trade-offs with respect to future
+> enhancements are noted.
+> 
+> Also, there are still handlers registered without explicit depth (so
+> effectively at depth 0) - I presume these should still be ordered with
+> respect to VFIO so VFIO should really be at depth 1.
 
-- To check that the backport changes nothing else, I tested every helper
-  whose code 63b2c8de7139 changes against a scalar reference, on edge and
-  random inputs, at every length. That covers SQADD, UQADD, SQSUB, UQSUB
-  and their reversed forms, SUQADD, USQADD, SQXTN, UQXTN, SQXTUN, SQSHRN,
-  SQRSHRN, SQSHRUN and SQRSHRUN, in B and T forms, at every element size.
-  Without the backport, UQXTNB/UQXTNT on 64-bit elements are the only
-  wrong results. With it, everything is right, and the output matches
-  11.1.4.
+The question is whether those depth=0 notifiers need to be ordered at all.
 
-- Highway's SVE/SVE2 test suite gives the same results under the patched
-  10.0.16 as under 11.1.4. Under unpatched 10.0.16, demote_test fails at
-  1024 and 2048 bits.
+I had this impression that they're depth=0 only because they never cared.
+But it's a good question asked now.  So IMO one way is we ignore them until
+needed.
 
-I haven't run system mode, make check-tcg, or an x86 host.
+Now thinking again, if the initial problem was only about iothread and so
+only that scsi bus & device depth matters:
 
-> FWIW, unfortunately debian does not have 10.0.16 still
+https://lore.kernel.org/qemu-devel/20190620173709.14753-4-stefanha@redhat.com/
 
-Thanks, that's good to know.
+Then I wonder if we can assume that most of the rest do not care, and then
+we can also explicitly define the depth always, even including the iothread
+problem, where we can define depth for the scsi bus and scsi device.
+
+The point is to avoid a mixture of definition of depth to be either one of
+(1) qom depth, (2) custom.
+
+We could break things if some silent dependency introduced after Stefan's
+depth work, but then we trying to maintain old behavior forever will also
+be a burden to QEMU.  I actually now slightly prefer doing it the right way
+we think.
+
+If so, it'll be clearer IMO, comparing to hard-coding depth for VFIO, which
+I'd confess is another way of hack that I proposed before..
+
+> 
+> > 
+> >    - backends (net, audio, etc.) to be 1000
+> 
+> For the net backend, this will reverse the ordering versus the virtio(-net)
+> handler.
+> Looks risky, so net handler may need to go between the VFIO depth and qdev
+> base depth - so if VFIO will be at depth 1, net will be at depth 2 and qdev
+> depths will then start at depth 3.
+
+This sounds more like the depth isn't the best solution, and I wonder if we
+can just define the depth completely and avoid using QOM depth.
+
+Let me loop in Stefan in case he would like to comment.
 
 Thanks,
-Abdallah
 
-On Mon, Dec 14, 2026 at 9:31=E2=80=AFPM Michael Tokarev <mjt@tls.msk.ru> wr=
-ote:
-
-> On 12/14/26 21:46, Abdallah Mohamed Fathi Saber Afifi wrote:
-> ...
-> > Besides the clean-up, 63b2c8de7139 also fixes a wrong-result bug whose
-> code is
-> > still in 10.0.16. In 10.0.x, the out-of-line helpers for SVE2 UQXTNB an=
-d
-> UQXTNT
-> > on 64-bit source elements use
-> >
-> >      #define DO_UQXTN_D(n)  do_sat_bhs(n, 0, UINT32_MAX)
-> >
-> > do_sat_bhs() takes int64_t, so a uint64_t input >=3D 2^63 becomes negat=
-ive
-> and
-> > saturates to 0 instead of 0xffffffff. The inline expansion
-> (gen_uqxtnb_vec,
-> > unsigned umin) is correct, so the bug only shows when TCG calls the
-> helper. On
-> > my arm64 host that happens above 512 bits, so the instructions are wron=
-g
-> at
-> > 1024 and 2048 bits and right at 128 to 512. 10.1.0 and later are correc=
-t.
->
-> This feels like a somewhat niche thing, no?
-> I don't know what all these instructions does really.  And at the first
-> sight,
-> the change looks completely innocent and not a candidate for stable at
-> all...
-> until one reads your comment above.
->
-> > I found this through Highway's demote_test (DemoteTo u64 -> u32/u16 on
-> its SVE2
-> > target). With Debian trixie's qemu-user 1:10.0.13+ds-0+deb13u1, it fail=
-s
-> at
-> > 1024 and 2048 bits; with 11.1.4 it passes. With 10.0.13 at 1024 bits,
-> UQXTNB
-> > and UQXTNT of 0x8000000000000000 and 0xffffffffffffffff both give
-> 0x00000000,
-> > where they should give 0xffffffff. 0x7fffffffffffffff is correct.
-> > target/arm/tcg/sve_helper.c is byte-identical in v10.0.13 and v10.0.16,
-> so
-> > 10.0.16 should behave the same. I haven't run 10.0.16 itself.
-> >
-> > On v10.0.16, the two commits apply cleanly in order; only the line
-> offsets
-> > change. I haven't built or tested the result.
->
-> The result builds but I haven't tested it either.
->
-> So, Richard, Peter, what do you think about this 63b2c8de7139 commit?
->
-> FWIW, unfortunately debian does not have 10.0.16 still, - a queue with 3
-> releases are
-> pending review from the debian release team.  Debian bugs #1149847
-> #1152521 #1156799.
->
+> 
+> There are also some handlers that currently use 0 but will probably need
+> moving to 1000 too as they may do DMA: USB EHCI, virtio-rng...
+> 
+> But this all can be done.
+> 
+> > 
+> > Thanks,
+> > 
+> 
 > Thanks,
->
-> /mjt
->
+> Maciej
+> 
+> 
 
---000000000000c9c9a506629d7c95
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">On 12/14/26, Michael Tokarev wrote:<br>&gt; This feels lik=
-e a somewhat niche thing, no?<br><br>It is niche. It only shows when the ve=
-ctor is too long for TCG to expand<br>the instruction inline, which on an a=
-rm64 host means 1024 and 2048 bits.<br>So it affects people who use QEMU to=
- run SVE2 code at vector lengths<br>their hardware doesn&#39;t have, usuall=
-y to test it. That&#39;s how I found it.<br>The failure is a silent wrong r=
-esult, not a crash, and that&#39;s the main<br>reason I asked.<br><br>&gt; =
-The result builds but I haven&#39;t tested it either.<br><br>I&#39;ve teste=
-d it now, with qemu-aarch64 (linux-user, static) built from the<br>10.0.16 =
-tarball, with and without the two commits, on an arm64 host, at<br>128, 256=
-, 512, 1024 and 2048 bits:<br><br>- 10.0.16 as released has the bug: UQXTNB=
- and UQXTNT on 64-bit elements<br>=C2=A0 return 0 for inputs &gt;=3D 2^63 a=
-t 1024 and 2048 bits, the same as 10.0.13.<br><br>- 10.0.16 with 88b7337311=
-0b and 63b2c8de7139 gives the right result at<br>=C2=A0 every length.<br><b=
-r>- To check that the backport changes nothing else, I tested every helper<=
-br>=C2=A0 whose code 63b2c8de7139 changes against a scalar reference, on ed=
-ge and<br>=C2=A0 random inputs, at every length. That covers SQADD, UQADD, =
-SQSUB, UQSUB<br>=C2=A0 and their reversed forms, SUQADD, USQADD, SQXTN, UQX=
-TN, SQXTUN, SQSHRN,<br>=C2=A0 SQRSHRN, SQSHRUN and SQRSHRUN, in B and T for=
-ms, at every element size.<br>=C2=A0 Without the backport, UQXTNB/UQXTNT on=
- 64-bit elements are the only<br>=C2=A0 wrong results. With it, everything =
-is right, and the output matches<br>=C2=A0 11.1.4.<br><br>- Highway&#39;s S=
-VE/SVE2 test suite gives the same results under the patched<br>=C2=A0 10.0.=
-16 as under 11.1.4. Under unpatched 10.0.16, demote_test fails at<br>=C2=A0=
- 1024 and 2048 bits.<br><br>I haven&#39;t run system mode, make check-tcg, =
-or an x86 host.<br><br>&gt; FWIW, unfortunately debian does not have 10.0.1=
-6 still<br><br>Thanks, that&#39;s good to know.<br><br>Thanks,<br>Abdallah<=
-br></div><br><div class=3D"gmail_quote gmail_quote_container"><div dir=3D"l=
-tr" class=3D"gmail_attr">On Mon, Dec 14, 2026 at 9:31=E2=80=AFPM Michael To=
-karev &lt;<a href=3D"mailto:mjt@tls.msk.ru">mjt@tls.msk.ru</a>&gt; wrote:<b=
-r></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex=
-;border-left:1px solid rgb(204,204,204);padding-left:1ex">On 12/14/26 21:46=
-, Abdallah Mohamed Fathi Saber Afifi wrote:<br>
-...<br>
-&gt; Besides the clean-up, 63b2c8de7139 also fixes a wrong-result bug whose=
- code is<br>
-&gt; still in 10.0.16. In 10.0.x, the out-of-line helpers for SVE2 UQXTNB a=
-nd UQXTNT<br>
-&gt; on 64-bit source elements use<br>
-&gt; <br>
-&gt;=C2=A0 =C2=A0 =C2=A0 #define DO_UQXTN_D(n) =C2=A0do_sat_bhs(n, 0, UINT3=
-2_MAX)<br>
-&gt; <br>
-&gt; do_sat_bhs() takes int64_t, so a uint64_t input &gt;=3D 2^63 becomes n=
-egative and<br>
-&gt; saturates to 0 instead of 0xffffffff. The inline expansion (gen_uqxtnb=
-_vec,<br>
-&gt; unsigned umin) is correct, so the bug only shows when TCG calls the he=
-lper. On<br>
-&gt; my arm64 host that happens above 512 bits, so the instructions are wro=
-ng at<br>
-&gt; 1024 and 2048 bits and right at 128 to 512. 10.1.0 and later are corre=
-ct.<br>
-<br>
-This feels like a somewhat niche thing, no?<br>
-I don&#39;t know what all these instructions does really.=C2=A0 And at the =
-first sight,<br>
-the change looks completely innocent and not a candidate for stable at all.=
-..<br>
-until one reads your comment above.<br>
-<br>
-&gt; I found this through Highway&#39;s demote_test (DemoteTo u64 -&gt; u32=
-/u16 on its SVE2<br>
-&gt; target). With Debian trixie&#39;s qemu-user 1:10.0.13+ds-0+deb13u1, it=
- fails at<br>
-&gt; 1024 and 2048 bits; with 11.1.4 it passes. With 10.0.13 at 1024 bits, =
-UQXTNB<br>
-&gt; and UQXTNT of 0x8000000000000000 and 0xffffffffffffffff both give 0x00=
-000000,<br>
-&gt; where they should give 0xffffffff. 0x7fffffffffffffff is correct.<br>
-&gt; target/arm/tcg/sve_helper.c is byte-identical in v10.0.13 and v10.0.16=
-, so<br>
-&gt; 10.0.16 should behave the same. I haven&#39;t run 10.0.16 itself.<br>
-&gt; <br>
-&gt; On v10.0.16, the two commits apply cleanly in order; only the line off=
-sets<br>
-&gt; change. I haven&#39;t built or tested the result.<br>
-<br>
-The result builds but I haven&#39;t tested it either.<br>
-<br>
-So, Richard, Peter, what do you think about this 63b2c8de7139 commit?<br>
-<br>
-FWIW, unfortunately debian does not have 10.0.16 still, - a queue with 3 re=
-leases are<br>
-pending review from the debian release team.=C2=A0 Debian bugs #1149847 #11=
-52521 #1156799.<br>
-<br>
-Thanks,<br>
-<br>
-/mjt<br>
-</blockquote></div>
-
---000000000000c9c9a506629d7c95--
+-- 
+Peter Xu
 

@@ -1,75 +1,76 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E21CA606A327
-	for <qemu-arm@archiver.kernel.org>; Mon, 14 Dec 2026 06:26:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 085C9606A31D
+	for <qemu-arm@archiver.kernel.org>; Mon, 14 Dec 2026 06:27:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rM4Rn50E
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xSg5HSjc
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xczVs-00066k-7P; Mon, 14 Dec 2026 01:26:20 -0500
+	id 1xczWM-0006OW-8h; Mon, 14 Dec 2026 01:26:52 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <q1969730106@gmail.com>)
- id 1xczVk-00062T-8y
- for qemu-arm@nongnu.org; Mon, 14 Dec 2026 01:26:14 -0500
+ id 1xczW1-0006Iq-Oo
+ for qemu-arm@nongnu.org; Mon, 14 Dec 2026 01:26:32 -0500
 Received: from mail-dl1-x122d.google.com ([2607:f8b0:4864:20::122d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <q1969730106@gmail.com>)
- id 1xczVi-0000Tn-Hv
- for qemu-arm@nongnu.org; Mon, 14 Dec 2026 01:26:12 -0500
+ id 1xczW0-0000V5-1j
+ for qemu-arm@nongnu.org; Mon, 14 Dec 2026 01:26:29 -0500
 Received: by mail-dl1-x122d.google.com with SMTP id
- a92af1059eb24-1b5ade5e0c1so5108698c88.1
- for <qemu-arm@nongnu.org>; Sun, 13 Dec 2026 22:26:08 -0800 (PST)
+ a92af1059eb24-1b5d5f9938cso1967217c88.1
+ for <qemu-arm@nongnu.org>; Sun, 13 Dec 2026 22:26:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797229567; x=1797834367; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797229586; x=1797834386; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:message-id:date
  :subject:cc:to:from:sender:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=13QzywOKDUt5pQfdH8VUyclvSXdwfUqkkQQX+zrkf5E=;
- b=rM4Rn50EOdJ3usqQ6hTjq4dVu8nP2+gfSbc/K25CzbWZuEcbuJE+2CleEsDbg+VRKG
- Mdk4yQrCqZ9c9nRYpMwKxEDrMwIA9KB0ZYB79waVuwd+6Cmh0+8paOe+oncs+6V5XUIC
- tn0t6g+xwM9fP+8zDvUidQB5XPP6h1hl2KC/b86dJqB/q4mgW/LX8OmRub9lAOuB6DFh
- 3MdqUIfSth8zLXP72f3BbF7Ldhv0C3jQcqbAoTxCvclBYeUlGgSedabxKxNqa/LBYUj+
- Ol4PDQLV7mJEn1F/5YaWahOj/PFvhP1NjYTSUmjPCnpM3KDieV/GLxmqHYFCInhoMkkH
- 1nTA==
+ bh=xtp3fmg+D4lyG+Zv/n60n3QB83wgkmBbKzoC2JigGOE=;
+ b=xSg5HSjcBmDcCcwSU5AouYgADsWV9khngO9aH2DG8BkDeQTy23FmuMaXhnJcsZEInU
+ e6atQMVWxEgR8/EDhMlw9Gb6sTecx4sa977YQ6t1PdMCoIlAbQdU0TuL6+WDYSvcfFVr
+ CE2F7cXK4xD3TdWC0Iq03gp3EMBRA1aiWNd96XvgS5sPv70q0/BH62OUhXu6wHzWEMZA
+ Xy25bCzRnxNJBQZDJ8IFvwPUvJBVgiEIqqJt/Ymap11D/OfXQ90PslnDhbiFO4cJi0IF
+ Gk/nNhFl+h6GKYB0SY0ZE0hJfCdYaEm/XWR3v5aKcaBH1UOw1vzGH8osb0m3tr0IYQ9k
+ 807A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797229567; x=1797834367;
+ d=1e100.net; s=20260707; t=1797229586; x=1797834386;
  h=content-transfer-encoding:content-type:mime-version:message-id:date
  :subject:cc:to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=13QzywOKDUt5pQfdH8VUyclvSXdwfUqkkQQX+zrkf5E=;
- b=0mhWWjNnZjS2NFPnnqc7mhUI6kaNJrtLSZeydRumKe5zraSjGJ13n8j68sEohq2TjJ
- oiiCND0/wJ8spLB6JTrs7dDZnxZJfiz8Xfyy1LoIjGrRwXhpA7kCO4AtibGMWgs7SyIz
- CruUMI+9nRcEJXBmC+55b/9Lyk7+X790Dvc+hR7EIUCRznFi+2SN1CtfMcCre3owhwFc
- 7vkE556yK+gZWGdsr8HffeR92kJhkiAyhfCeZIevjsM0RsUQmiKnnOCtcaI3LgsHTo1c
- QyRpAVLr4e4mu5nu98qKqc/L9DX916eJj0L3x9VXDfC3WQpqCyM/5FWxO3qD3bsFHVil
- W1ag==
-X-Gm-Message-State: APuU4Z+71vMnIfk0EIKrWbYXeKgEZhJkXYKinikBJaHYOsaojaqAFaRi
- XpMymg8VoZhgimCjGkfTyj+rcTB7bDoxpVwIHJMY4KZZKF6C3qqJDOqn
-X-Gm-Gg: AZFdTZcQKvQ3qMSfQ/+XuzheuaviH+e6JDiLJ0sNkX4qjmoDBhhO/H5j12Sih6iNDcP
- gEYkR1tV1wfMVK5J547F7cb22Q+woLfjB+ohXz8RXKZ5o6ZI6PZ+3m8h0MexTwBBGYpYyGKi88b
- ZxO3qGQSl1O9xw+D1dlx7Qqv3jpllcVIDjur8mqPO9pFMTzkAf1q8cYe0rEHdDbk7i/2oPMs7Np
- CYfGvuw1kYgu9jiK8Vqr79m8wAuTp/iD6ExisaeUQse+UaZxCj5j0iL/YN6hhfFUEjtgzHNCeN8
- j7M64loJE9rTk0YtJTDSmJnPkcP4tEma0B/34ilg6w/CXvr1DUNVDZLleX0rZvqE6u0NzbcKZiv
- wT9KgyReuTe4siIZU9/50JXNA5NG0UGaN2jrsCPps1yOZHvC9ZOVn9uNYJHo9HwpMQgYn47fAAL
- tcLiztHT5SEPuIoSRVeX/slVG7EpK6+fhb82ej0b8bwhgSf7Dkh3XHubZeaJRqNOrUl3G+e+Ovl
- dXcW17edvaZIaUPnqf3bTi3Ty4HPGa+8uQJE7WDyNa4OcroUphJirp3vEAIFgBk772J3eFubVGB
- /AsgYMM3DV96AKjOawcmBJY5M6rZB4es83uwnDuO/2LLvIy3Qrz9
-X-Received: by 2002:a05:7022:f684:b0:1b5:b9a4:803a with SMTP id
- a92af1059eb24-1b6252bb8efmr6319179c88.26.1797229567383; 
- Sun, 13 Dec 2026 22:26:07 -0800 (PST)
+ bh=xtp3fmg+D4lyG+Zv/n60n3QB83wgkmBbKzoC2JigGOE=;
+ b=khUP/2V2EDgEWDUeKsQN7Q3y6JVnSNVRZIGGwUm4u65pFvvOgNDHwYXGSMAfAEsDx9
+ gIPNdcZYfDbenzs/hwCe3HWqbd8MjbN7tAq7tIP5N49qMujxAdAfHo35j6gG7x6PJP0X
+ j3nhH/EHrRbzL4ZJ0cTT6+511zpqb/Jv0vdhl9KmJQ5hDmcVVfsBC0uJwii9sDZa0ddp
+ WqzaoRmQ7WFfCIIm/JhJugGdVqrHThbu35IVDXYN51sXTL8+YiZFCo0SxtZVbitWthaP
+ /Rjyzh9bib2GamobAHUOZdTgkPT06AiOpVuzWBXYKY9qcg5m30o1DAEfFWQqAKLFhSpk
+ Bmww==
+X-Gm-Message-State: AB4q+uHNpOZbEp2cOBAnARLxqvSpLS3TDsIPobUyoPdf8vH9+tT1fssx
+ dS/JXyRcMc4MWtUSdAlcfbsRuQ5UmoDfYO/O2awT+KZlHo7zDNyXBRol
+X-Gm-Gg: AZFdTZeCd4YUAO2fuXsArRWkV7tvZKE/lhgBIoj4UFhvzKfsr0gA9EYi2WwuVSYwQGp
+ Ky4f78Zs1tbRrfqilNF6iNpyvUUmehgXyyrgkxnfffN6Pi60bGicMZWvboT6nVD5t7+fytmMgKg
+ t9mXZnxCoHpL16oFpInZdpQRiaE2btPJ55avfbfPcD8mrn5sfBlS+Ll5bAWIWfpw7zaPK5URvHL
+ WNHQNFIVNdRDrO07FOKzU0ZXj5ShegbXyCJzsSP7/3SuFRofVklsZiJUaO0OMtPqjWe4O6U37yj
+ 1TOHvkxLBrfl8MheNXQxGWE8V5oSfmjB3hcgDNdFrI6aJhQn5/GAH6iDfY3zqZALJ6j2BgHArYR
+ kmEW6d5yZ/b1YOO2hjdLjyFJ8JvXv/JAvNsIk6brXkbBx6ZGj5zSd7fmYX8ZKCWf9PMA9jT0KgL
+ rPgiIfpkhL0xy38LJcvLQI+ywEHOHKGOTtTg49smFoehjMeAxpyBB7bnZFdozs4DwZLSoohvTJC
+ 5vYp9ooAXEBhyKRJCQvSO2Jdns3cCKuzwL8sfK99CxZanXDxEpIq2Kuh9O35/ORRut1UsoadDbf
+ uUC8droluHqYj69zaBw+Kz9y37MT4PjU
+X-Received: by 2002:a05:7300:2386:b0:386:b5ce:4627 with SMTP id
+ 5a478bee46e88-389f6416dd9mr7980473eec.30.1797229585794; 
+ Sun, 13 Dec 2026 22:26:25 -0800 (PST)
 Received: from [127.0.1.1] ([144.225.124.35]) by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b622149410sm19813620c88.10.2026.12.13.22.26.06
+ 5a478bee46e88-389f7702c4asm23356403eec.22.2026.12.13.22.26.24
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 13 Dec 2026 22:26:07 -0800 (PST)
+ Sun, 13 Dec 2026 22:26:25 -0800 (PST)
 From: Wei Zhang <q1969730106@gmail.com>
 To: qemu-devel@nongnu.org
-Cc: qemu-arm@nongnu.org, Peter Maydell <peter.maydell@linaro.org>
-Subject: [PATCH] hw/intc/arm_gic: Pass physical CPU id in gic_do_hyp_write()
-Date: Mon, 14 Dec 2026 06:26:04 +0000
-Message-ID: <20261214062604.5171-1-q1969730106@gmail.com>
+Cc: qemu-arm@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
+ Richard Henderson <richard.henderson@linaro.org>
+Subject: [PATCH] target/arm: Fix GCSPR_EL3 fieldoffset in gcs_reginfo
+Date: Mon, 14 Dec 2026 06:26:22 +0000
+Message-ID: <20261214062622.5172-1-q1969730106@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -83,7 +84,7 @@ X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -104,36 +105,35 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-gic_do_hyp_write() passes id + GIC_NCPU to gic_hyp_write(), even though
-gic_hyp_write() expects a physical CPU index (0 .. GIC_NCPU - 1),
-indexes s->h_hcr[cpu], s->h_apr[cpu], and s->h_lr[lr_idx][cpu] directly,
-and computes vcpu = cpu + GIC_NCPU internally.
+The GCSPR_EL3 entry in gcs_reginfo[] sets .fieldoffset to
+cp15.gcspr_el[2] instead of cp15.gcspr_el[3].
 
-As a result, writes through processor-specific GICH windows offset into
-the next list register (GICH_LR<n> lands in GICH_LR<n+1>) and access
-other per-CPU GICH arrays out of bounds.
+Because a64_translate_init() maps cpu_gcspr[3] to cp15.gcspr_el[3],
+writing GCSPR_EL3 overwrites GCSPR_EL2 while leaving cpu_gcspr[3] at 0,
+causing EL3 GCS instructions such as GCSPUSHM/GCSPOPM to fault at
+0xfffffffffffffff8.
 
-Pass id directly, matching gic_do_hyp_read().
+Point GCSPR_EL3 at cp15.gcspr_el[3].
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5171
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5172
 Signed-off-by: Wei Zhang <q1969730106@gmail.com>
 ---
- hw/intc/arm_gic.c | 2 +-
+ target/arm/cpregs-gcs.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/hw/intc/arm_gic.c b/hw/intc/arm_gic.c
-index 0236f45..e15a48c 100644
---- a/hw/intc/arm_gic.c
-+++ b/hw/intc/arm_gic.c
-@@ -2054,7 +2054,7 @@ static MemTxResult gic_do_hyp_write(void *opaque, hwaddr addr,
-     GICState *s = *backref;
-     int id = (backref - s->backref);
+diff --git a/target/arm/cpregs-gcs.c b/target/arm/cpregs-gcs.c
+index 9c9ae9c..ccf7c7c 100644
+--- a/target/arm/cpregs-gcs.c
++++ b/target/arm/cpregs-gcs.c
+@@ -121,7 +121,7 @@ static const ARMCPRegInfo gcs_reginfo[] = {
+       .opc0 = 3, .opc1 = 6, .crn = 2, .crm = 5, .opc2 = 1,
+       .access = PL3_RW, .fgt = FGT_GCSPR_EL3,
+       .writefn = gcspr_write,
+-      .fieldoffset = offsetof(CPUARMState, cp15.gcspr_el[2]) },
++      .fieldoffset = offsetof(CPUARMState, cp15.gcspr_el[3]) },
  
--    return gic_hyp_write(s, id + GIC_NCPU, addr, value, attrs);
-+    return gic_hyp_write(s, id, addr, value, attrs);
- 
- }
- 
+     { .name = "GCSPUSHM", .state = ARM_CP_STATE_AA64,
+       .opc0 = 1, .opc1 = 3, .crn = 7, .crm = 7, .opc2 = 0,
 -- 
 2.43.0
 

@@ -1,95 +1,95 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D70A4606A32E
-	for <qemu-arm@archiver.kernel.org>; Mon, 14 Dec 2026 22:52:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B24606A31D
+	for <qemu-arm@archiver.kernel.org>; Mon, 14 Dec 2026 23:03:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=u37+OGiy
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Cl143sYZ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdEuZ-0004QE-82; Mon, 14 Dec 2026 17:52:51 -0500
+	id 1xdF3u-00075Z-9k; Mon, 14 Dec 2026 18:02:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xdEuX-0004Pw-V0
- for qemu-arm@nongnu.org; Mon, 14 Dec 2026 17:52:50 -0500
-Received: from mail-pj1-x1029.google.com ([2607:f8b0:4864:20::1029])
+ id 1xdF3r-00074E-GT
+ for qemu-arm@nongnu.org; Mon, 14 Dec 2026 18:02:28 -0500
+Received: from mail-lf1-x12c.google.com ([2a00:1450:4864:20::12c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xdEuW-00061L-C3
- for qemu-arm@nongnu.org; Mon, 14 Dec 2026 17:52:49 -0500
-Received: by mail-pj1-x1029.google.com with SMTP id
- 98e67ed59e1d1-3b53db3d0a5so39454a91.0
- for <qemu-arm@nongnu.org>; Mon, 14 Dec 2026 14:52:47 -0800 (PST)
+ id 1xdF3p-0002SM-Bp
+ for qemu-arm@nongnu.org; Mon, 14 Dec 2026 18:02:27 -0500
+Received: by mail-lf1-x12c.google.com with SMTP id
+ 2adb3069b0e04-5be3cff0f6cso16778e87.0
+ for <qemu-arm@nongnu.org>; Mon, 14 Dec 2026 15:02:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797288766; x=1797893566; darn=nongnu.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=kygFu0D0dd8un+aEaYxgKzeOSQD9/htHIUF2XTuzp6c=;
- b=u37+OGiyLy4IHhjJpQg4MsAusaCZJK3lEyJEN9MI7hBORlEuEgCknbcGN4eA6i/i/P
- 4NYfnqArazs5UuGLPFVTtSGOZJwO/Ul329pRbNG3dXtCiRY1APOySoOncPlxL81+ObTb
- dt5XxcqP0ITCsLO7K6/HvyqOvDMwswFVnHJ5rx0Iz3CDqRwbeNjgrSG8ZVfDe5/W2N2Y
- 9gNgKhQEwLkZRh2rITY6C3SQkUjncUaI92/KbyywFiOHUirE24U7fRf2FgDZ6Z1x6+ms
- ClMzaKUBd5v4tN3pMa8dGb4IaZ0Jz735bMiYpBz/yJc9OfpIwRLm7rkWOqrdg2f4D7AV
- OeOA==
+ d=linaro.org; s=google; t=1797289343; x=1797894143; darn=nongnu.org;
+ h=in-reply-to:content-transfer-encoding:content-disposition
+ :content-type:mime-version:references:message-id:subject:cc:to:from
+ :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=T55zU0a5ZQsYanpHUpLPFSNLRkrW4/il8lNog47qxUw=;
+ b=Cl143sYZ8qNLhUTrClQbySdfl1UpZWOamA4EBdiOViMyfR5Wx4pQGcZ6xBwwQuAU7C
+ MYnRNYAAvuZU1ed4QOGdi5wPhcUixHPi4T1/YyDVD8gwE2nCkHyhhfaNPd2qct7JRE4p
+ axdFUnDgdGh+oXELgsKFdaWU6NWCFlyR2kFZz3CcItI9CzuHgeHgrpRNicCd8rnFa4nX
+ XKKxWjXzKdXDtD74iXp0gvCbvk3Da2DBM8Zgpe7X/5tK0DC7IElAHahh4qRTV6+srPwZ
+ ik4SWx7wfZpZfP9zYhGeUAPNNJ0NENb4hQoOgYLdWa3CLWvAc165V1N27uqGdqaxVe4u
+ LCzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797288766; x=1797893566;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=kygFu0D0dd8un+aEaYxgKzeOSQD9/htHIUF2XTuzp6c=;
- b=zIMGEva+JK9UX+kcMfo7Mw57ssbMkIix1R0uYKIJNwDJef6WAAKcyW1qW76JceZ127
- ubICBbq8XP2GpoyYBdpAzUhD6YW1HCEkFXtgENoeHieHFgl1MYJpej5n/Ks9l1V6ujGE
- qu3EtBVKIvVWrDQbkLiw6wEmxzik0p/ikpnly6UAkRj1TbwHbXuPJdThhsUCqUXQJuH0
- lRNqe4k7dYeP+wXd0Bh9khGnv9Fw4Egry0WfE7haPJVqmD1iMOqPYraopn282mf/PXOz
- LH/+F820Tp8THHtwX3IzgH5QUK2z2WIBG/CE4cHjTpVVK7awkkhTZwn9mnb0T8j5d1Nv
- b7kg==
+ d=1e100.net; s=20260707; t=1797289343; x=1797894143;
+ h=in-reply-to:content-transfer-encoding:content-disposition
+ :content-type:mime-version:references:message-id:subject:cc:to:from
+ :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=T55zU0a5ZQsYanpHUpLPFSNLRkrW4/il8lNog47qxUw=;
+ b=nyR2/tOpd2qDpWpmrG8DrqUoBrRLjeTmB8JOYa9zZQUiz/42t9Xt5QRilh0dqfDvtA
+ QyWJ+yeaVNYollHEFVqnZ9IflMVVKmPlt9s2MibQP2mJbhRP6s21etFQumoZfwUklN0Y
+ 6YQLgiACKtIDPijFJUT7hXt8ttuuob94P7Jcl6RBexhanIwCIShr0634AR7zTw00m3sR
+ 3MieNwZ9+gurKNlS6DJw4HniBXveHbXbTlrjyegWx2JmbqkM39ym/42ydm7AfqRo3Q8j
+ fZbJA93iVCz+nuqPRmIkWcExHOqSJN5hyH9re4LOIlhha/nczVVmdlq/xebLjYuPn443
+ +/5A==
 X-Forwarded-Encrypted: i=1;
- AL+hErHKRL/L4o/OyVzehQ/IEl3qL3IEHXz/EAlrBGf5eEEt2RXIYwHF+cAwAyA0pa752CIy6suhBKao/Q==@nongnu.org
-X-Gm-Message-State: AB4q+uHIgS6XC59x/N94iw9KEXO913Nr2SlU4alrEPvtp7JRyY/2UF8W
- hHXFgsHVAytq7zEg8hNQH4jKEkrskdJ52QFHw1Ty07azY72Svehjm0nrqrCY3Ku3sv4=
-X-Gm-Gg: AZFdTZf95Ku7y7EjIhY+sgrJzCHzKIC2PsXlF9hkLU3hsauF3BwfYZYNFYHkG/fweHb
- Q5uWPKNEG5fyJz2EEXsjzLZJ2p0e/Np2jp86xBNCqkkNNbmrh4QjVDqK95/ibi/NeFV7H2qk4Th
- AVx8RK7jfgFVsdBNJvgdxl9PclroOaoSA7Od/+BNFo5VVUhV6A1QnNEqOv0hHtT2bHI7Z9Kk/+w
- Y1mJQBYgpN5jKsmhaAnN+fKfP82jBKVeUEkOVnp0Uk30GCgsIKg3IouVlRB4iugnWiOIhyyg2Wa
- vcjsnyLPii3/il7dfSRS4+HdXZix6wIM8lzxY77IR/MwUGQMY1hIkjeApK04Q/yOghk7bFBZvrL
- ObkZ5P0MU5Ge3SRw1f27sZTzBTzZBSzbqnYryyCCcCGA7+gS+OZAO7JjHCusPYNOFV6JrH7zdNJ
- 220ud6+HTCPPO2soCxcyWoE9dTJfBgp4YUppDdgGUaCsAgbI3/XysZAnsHasmQayrVyy0OX2n1t
- URj0r94ATrFmPdpFaoHJ5DOhYgsl520rR2Bk/r/za3NG9UGrQzuN2zSvKAe2CExnLDlO6e/ivuH
- PEEr4paUp8UE9VyJ/EZYSmOIa4XJbqPp
-X-Received: by 2002:a17:90b:4d02:b0:3ac:bfa7:b079 with SMTP id
- 98e67ed59e1d1-3b8e9d2cc31mr6057744a91.7.1797288766298; 
- Mon, 14 Dec 2026 14:52:46 -0800 (PST)
+ AL+hErGC4x+0bsXHFBEJqDoJVLLuljxhkQYrfiun2gcFVtHMZDxwEoZTh3e6x1VSekRe/W8IH4288vnP3Q==@nongnu.org
+X-Gm-Message-State: AB4q+uELQqIFMkzTvoqpx4uEVVGoedFPa89Ee5Du0j7YYzSeO/KPscm7
+ F+twI6G5ZPEwn+JJohcDugFGUP20GVJW0WsKQH4RZdXP5l3Z15nNI7vrtfahwrCVvtE=
+X-Gm-Gg: AZFdTZed4pPzv5uGrLcjgh3gDDbLeXCwh1l6fDA9dCsaFwo36GFj36E2C8XQ3KYaZCt
+ gdXV6YkvmydopkBK7WvVw2d997rEe5Ao1aVOdqz03UvaApISgmMgnnF5xqpGX2FkTSS8md46tmv
+ L05lQxcEbTx8SmV6Fz38nBgSfWxtZw12uTZwYpUc34GkORhXGnqgJIzHZKgfgA0HkY22DlRL7F0
+ WTOfCbWBndAd3xKULWvTteJ31O4JwFs2Z2NAgh+G++1+3oms9LyiG8iNOmQk1u+tYSr09f2em9o
+ 7XBksKnMk7iianD5e1sdcBVbklJqm3JsLcrO1Hh7q7x3B1qPO7HwytGDXl/AsejY6f0EfW9OOY1
+ PLv+kRT7/NmclKoWSNHuF63fAhf9Xrcul2hwm/L5A3+kWfmS06Gm68q4B2qdXDJTnwTiBHAiqFc
+ 21hAp6yaNVsD0R5yCLrFPBT5ziN0g7tzV+MIFb5VSTlEB0TF/iomIO5r6hcsVQjzh/9e49UAYB+
+ NsF8/SSwITq4Hu3VDKTR9dPWGGJeYS8P1qWLVFnj9SQcEb/13dp0IboaDWb/mlxB7LEypcMtg/F
+ OgyAaB2VrpU9xEyMuiEJOnK0SUyyTWKM
+X-Received: by 2002:a05:6512:2c90:b0:5c3:a802:405e with SMTP id
+ 2adb3069b0e04-5c518815a1bmr2154294e87.15.1797289343014; 
+ Mon, 14 Dec 2026 15:02:23 -0800 (PST)
 Received: from p14s ([2604:3d09:148c:c800:6523:4b9e:279c:9993])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ef61c20871sm34508b3a.44.2026.12.14.14.52.45
+ 2adb3069b0e04-5c54043d503sm7813e87.74.2026.12.14.15.02.15
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 14:52:45 -0800 (PST)
-Date: Mon, 14 Dec 2026 16:52:43 -0600
+ Mon, 14 Dec 2026 15:02:22 -0800 (PST)
+Date: Mon, 14 Dec 2026 17:02:13 -0600
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
-To: Kohei Enju <enju.kohei@fujitsu.com>
+To: Markus Armbruster <armbru@pond.sub.org>
 Cc: berrange@redhat.com, kchamart@redhat.com,
  pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
  mst@redhat.com, cohuck@redhat.com, pbonzini@redhat.com,
- eblake@redhat.com, armbru@redhat.com, lorenzo.pieralisi@linaro.org,
- gshan@redhat.com, michael.roth@amd.com, qemu-devel@nongnu.org,
- qemu-arm@nongnu.org, kvm@vger.kernel.org
-Subject: Re: [PATCH v7 14/24] target/arm/cpu: Don't adjust virtual counter
- for Realms
-Message-ID: <ayBzO9oCSva6HRfY@p14s>
+ eblake@redhat.com, enju.kohei@fujitsu.com,
+ lorenzo.pieralisi@linaro.org, gshan@redhat.com,
+ michael.roth@amd.com, qemu-devel@nongnu.org, qemu-arm@nongnu.org,
+ kvm@vger.kernel.org
+Subject: Re: [PATCH v7 00/24] Add Realm support to QEMU-VMM
+Message-ID: <ayB1dZzjzHnjHdNu@p14s>
 References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
- <20261209201627.358877-15-mathieu.poirier@linaro.org>
- <axouo0DNujlCJTQ5@FCCLS0092175.localdomain>
+ <87wlphhd7a.fsf@pond.sub.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <axouo0DNujlCJTQ5@FCCLS0092175.localdomain>
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1029;
- envelope-from=mathieu.poirier@linaro.org; helo=mail-pj1-x1029.google.com
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <87wlphhd7a.fsf@pond.sub.org>
+Received-SPF: pass client-ip=2a00:1450:4864:20::12c;
+ envelope-from=mathieu.poirier@linaro.org; helo=mail-lf1-x12c.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -109,54 +109,98 @@ List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+On Thu, Dec 10, 2026 at 07:17:13AM +0100, Markus Armbruster wrote:
+> Mathieu Poirier <mathieu.poirier@linaro.org> writes:
+>=20
+> > This patchset provides minimal functionality to start a Realm VM
+> > from an Arm RME capable host using the following command line:
+> >
+> > qemu-system-aarch64 \
+> >  -M confidential-guest-support=3Drme0,memory-backend=3Dram0 \
+> >  -object rme-guest,id=3Drme0 \
+> >  -object memory-backend-memfd,id=3Dram0,size=3D1G,share=3Don \
+> >  -cpu host -M virt -enable-kvm -M gic-version=3D3,its=3Don -nodefaults =
+=2E.
+> >
+> > It is a refactoring of Jean-Philippe Brucker's initial work dating from=
+ a while
+> > back.  It is based on Steven Price's latest work [1] and the integratio=
+n branch
+> > that comes with it.  It is also compatible with Michael Roth's third re=
+vision of
+> > his work on guest-memfd convert-in-place [2], rebased to QEMU master.
+> >
+> > It was tested on the QEMU SBSA machine.
+> >
+> > For convenience a repository is hosted here [3], along with the TF-A [4=
+],
+> > RMM [5] and kernel [6].  Instructions to compile and run the entire sta=
+ck are
+> > here [7].
+> >
+> > Of all the issues raised by Gavin in this post [8], only the last one, =
+i.e (5),
+> > has yet to be addressed.  The other ones have either been fixed or comm=
+ented on.
+> >
+> > [1]. https://lore.kernel.org/kvm/axLnQQFSSNMOM03U@FCCLS0092175.localdom=
+ain/T/#m5d3adf264c838d59a8a90750be171ffda90635db =20
+> > [2]. https://lore.kernel.org/kvm/20261007134323.1606088-1-michael.roth@=
+amd.com/
+> > [3]. https://gitlab.com/Linaro/cca-public/qemu/-/tree/upstream-v7?ref_t=
+ype=3Dheads=20
+>=20
+> I fetched this.  Doesn't compile on my machine:
 
-On Thu, Dec 10, 2026 at 01:50:51PM +0900, Kohei Enju wrote:
-> Hi Mathieu,
-> 
-> On 12/09 14:16, Mathieu Poirier wrote:
-> > [...]
-> > diff --git a/target/arm/kvm.c b/target/arm/kvm.c
-> > index 572d0e294b1c..a292e6e96f87 100644
-> > --- a/target/arm/kvm.c
-> > +++ b/target/arm/kvm.c
-> > @@ -584,7 +584,22 @@ static bool kvm_no_adjvtime_get(Object *obj, Error **errp)
-> >  
-> >  static void kvm_no_adjvtime_set(Object *obj, bool value, Error **errp)
-> >  {
-> > -    ARM_CPU(obj)->kvm_adjvtime = !value;
-> > +    MachineState *ms = MACHINE(qdev_get_machine());
-> > +
-> > +    if (!ms->cgs) {
-> > +        ARM_CPU(obj)->kvm_adjvtime = !value;
-> > +    }
-> > +
-> > +    /*
-> > +     * Management of KVM_REG_ARM_TIMER_CNT is done by the RMM, no need
-> > +     * to take care of it.
-> > +     */
-> > +    if (!value) {
-> 
-> Should this be else if (!value)? As written, setting kvm-no-adjvtime=off
-> without CGS enables the adjustment but still reports that it is being
-> disabled.
+Do you mean that you fetched `upstream-v7`?  This is very odd.=20
 
-You are correct, I am missing a `return` statement in the first if() statement.
-
-> 
-> Thanks,
-> Kohei
-> 
-> > +        error_report("Adjustement of the virtual counter is "
-> > +                     "incompatible with '--object rme-guest', disabling.");
-> > +    }
-> > +
-> > +    return;
-> >  }
+>=20
+> [4175/7590] Compiling C object libqemu-aarch64-linux-user.a.p/target_arm_=
+cpu.c.o
+> FAILED: [code=3D1] libqemu-aarch64-linux-user.a.p/target_arm_cpu.c.o=20
+> cc -m64 -Ilibqemu-aarch64-linux-user.a.p -I. -I.. -Itarget/arm -I../targe=
+t/arm -I../common-user/host/x86_64 -I../linux-user/include/host/x86_64 -I..=
+/linux-user/include -Ilinux-user -I../linux-user -Ilinux-user/aarch64 -I../=
+linux-user/aarch64 -Iqapi -Itrace -Iui -Iui/shader -I/usr/include/capstone =
+-I/usr/include/glib-2.0 -I/usr/lib64/glib-2.0/include -I/usr/include/syspro=
+f-6 -fdiagnostics-color=3Dauto -Wall -Winvalid-pch -Werror -std=3Dgnu11 -O2=
+ -g -mcx16 -msse2 -D_GNU_SOURCE -D_FILE_OFFSET_BITS=3D64 -D_LARGEFILE_SOURC=
+E -fno-strict-aliasing -fno-common -fwrapv -ftrivial-auto-var-init=3Dzero -=
+fzero-init-padding-bits=3Dall -fzero-call-used-regs=3Dused-gpr -fstack-prot=
+ector-strong -Wempty-body -Wendif-labels -Wexpansion-to-defined -Wformat-ov=
+erflow=3D2 -Wformat-security -Wformat-y2k -Wignored-qualifiers -Wimplicit-f=
+allthrough=3D2 -Winit-self -Wmissing-format-attribute -Wmissing-prototypes =
+-Wnested-externs -Wold-style-declaration -Wold-style-definition -Wredundant=
+-decls -Wshadow=3Dlocal -Wstrict-prototypes -Wtype-limits -Wundef -Wvla -Ww=
+rite-strings -Wno-missing-include-dirs -Wno-psabi -Wno-shift-negative-value=
+ -isystem /work/armbru/qemu/linux-headers -isystem linux-headers -iquote . =
+-iquote /work/armbru/qemu -iquote /work/armbru/qemu/include -iquote /work/a=
+rmbru/qemu/host/include/x86_64 -iquote /work/armbru/qemu/host/include/gener=
+ic -iquote /work/armbru/qemu/tcg/x86_64 -pthread -DSTAP_SDT_V2 -fPIE -DWITH=
+_GZFILEOP -isystem../linux-headers -isystemlinux-headers -DCOMPILING_PER_TA=
+RGET '-DCONFIG_TARGET=3D"aarch64-linux-user-config-target.h"' -DTARGET_ARCH=
+_PREFIX=3Dtarget_arm -MD -MQ libqemu-aarch64-linux-user.a.p/target_arm_cpu.=
+c.o -MF libqemu-aarch64-linux-user.a.p/target_arm_cpu.c.o.d -o libqemu-aarc=
+h64-linux-user.a.p/target_arm_cpu.c.o -c ../target/arm/cpu.c
+> ../target/arm/cpu.c: In function =E2=80=98aarch64_cpu_dump_state=E2=80=99:
+> ../target/arm/cpu.c:978:9: error: implicit declaration of function =E2=80=
+=98MACHINE=E2=80=99 [-Wimplicit-function-declaration]
+>   978 |     if (MACHINE(qdev_get_machine())->cgs) {
+>       |         ^~~~~~~
+> ../target/arm/cpu.c:978:9: error: nested extern declaration of =E2=80=98M=
+ACHINE=E2=80=99 [-Werror=3Dnested-externs]
+> ../target/arm/cpu.c:978:36: error: invalid type argument of =E2=80=98->=
+=E2=80=99 (have =E2=80=98int=E2=80=99)
+>   978 |     if (MACHINE(qdev_get_machine())->cgs) {
+>       |                                    ^~
+> cc1: all warnings being treated as errors
+>=20
+>=20
+> [...]
 

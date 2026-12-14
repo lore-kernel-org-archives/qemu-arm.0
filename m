@@ -1,102 +1,100 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC84606A31D
-	for <qemu-arm@archiver.kernel.org>; Mon, 14 Dec 2026 21:17:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8636A606A31D
+	for <qemu-arm@archiver.kernel.org>; Mon, 14 Dec 2026 22:01:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ia7aIxoi
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XhQOlDvH
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdDQ1-00023N-QG; Mon, 14 Dec 2026 16:17:14 -0500
+	id 1xdE6U-0005Kb-Jv; Mon, 14 Dec 2026 17:01:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xdDPq-0001yQ-Ve
- for qemu-arm@nongnu.org; Mon, 14 Dec 2026 16:17:05 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xdDPp-0003sY-1z
- for qemu-arm@nongnu.org; Mon, 14 Dec 2026 16:17:02 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797283019;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=FiNPyEpsKOYb5pRu5Ob3cDKgF1wSeOrWMvzEnTbb7GI=;
- b=Ia7aIxoiu7AiIh5IiGAJw+GnqR2P0yhEwo4BwQ+R981HnpvIGrOef/uyaRNVSyyA22KtRr
- pr89TEZoazf/9kkXi50B2oe7ZLNKbBa8c1yJ7APvx0ahfkJ8AlFXhnd/jNsHZ66zsidvk/
- b1mxtWuGBzmOHFkPZopCwe3N3FJobxY=
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com
- [74.125.82.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-635-G2rHGi7fNxGAIL2XEpF87g-1; Mon, 14 Dec 2026 21:16:58 +0000
-X-MC-Unique: G2rHGi7fNxGAIL2XEpF87g-1
-X-Mimecast-MFC-AGG-ID: G2rHGi7fNxGAIL2XEpF87g_1797283017
-Received: by mail-dl1-f71.google.com with SMTP id
- a92af1059eb24-1b5fdc87a7eso54941c88.1
- for <qemu-arm@nongnu.org>; Mon, 14 Dec 2026 13:16:57 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <shentey@gmail.com>) id 1xdE6Q-0005Ij-E5
+ for qemu-arm@nongnu.org; Mon, 14 Dec 2026 17:01:04 -0500
+Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <shentey@gmail.com>) id 1xdE6O-0007l9-VA
+ for qemu-arm@nongnu.org; Mon, 14 Dec 2026 17:01:02 -0500
+Received: by mail-wm1-x32b.google.com with SMTP id
+ 5b1f17b1804b1-4bd8494ac86so1171695e9.1
+ for <qemu-arm@nongnu.org>; Mon, 14 Dec 2026 14:01:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797285658; x=1797890458; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id
+ :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=6WWMVfPTWuoMh7JiiqNLj6UMjKP6jqyD9TiFynkmXlQ=;
+ b=XhQOlDvH2a0uE9v3cTnKQMZxjq3cTxJZmNsSji0j5gbyClj9+GwFeHAEoAQ7PSHlCi
+ mqiBwCWTb377Mkz4FK/2SsP/YOmOn56uTJ4mMfG/VsKLCxavS6teX5pr4lR2awbys0iS
+ KgrxI9khen4BV7baFdOE4m47l8A81YlkvL3A/wNgUpP949g0e6zJxjvP7xsvaDcJP1f9
+ gbv6B1gdex20fXQA3wA68u7irjnOthDom+Wknf+8ufcKydQVCxwUflbab3PGo15MauWT
+ cgPUjvg/WB2svAgsX3IvU39acI7agWJRgq8YmbjjLAcRra8YP2h/vRJENSY8l3jCaMU2
+ XJXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797283017; x=1797887817;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=FiNPyEpsKOYb5pRu5Ob3cDKgF1wSeOrWMvzEnTbb7GI=;
- b=s35mVCo7fIkvw8Ucbi/Z/y5NTQiD+H7rqXGJ98OCLjf4gcxSB0a5hnK9vspUTKXAaI
- mHN4ARwq+4GQAZjLHqpRs8AMWQPBA3CPPAlxvRZ71fDcGeuDU2inrmrUW8URz8q/y8lw
- R+d/gb48HXigbU9WWPFyhMuGb8u9GIm2Juu7BB4j4iQ4b0+PAYA/bqfhIol3PyBndnv/
- dZIm37A6b+FQJtcgI2bFw4rxm1aTxMwtWYipX+FVDU4msV2w0o3/lTIjfGBDKfb7pxuY
- csyJgsHKNtuRDNTP3PScy2N2kmzYNHl39c2awDADX1nfssJKpodDCJm8k2GwuKXITzfi
- ZVaQ==
+ d=1e100.net; s=20260707; t=1797285658; x=1797890458;
+ h=content-transfer-encoding:content-type:mime-version:message-id
+ :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=6WWMVfPTWuoMh7JiiqNLj6UMjKP6jqyD9TiFynkmXlQ=;
+ b=l62+mCwRvW34wfpnbqRqPF8yFTpY6Mok9kM5O+E0ROqtveQbthIk5+n5WI3CnKTTVk
+ oyQnNsgqxubAun2TJOXcAvmBarq2u54gxgPp9GPprGd8HsRVpArJWEPSP9YVLdhy8Ze6
+ 6+Nm6kQU48ntbzq96VKTpJ0lKMTjC4QnhL++BnDIo1d8Zu9ZUa0VOJm9prqYQQNRXoHL
+ Fqoh+OUNNAWC3ovHfltDBR7Ht3Zp7zQhZ8wkvvtYC8n6G+1+TgmBxNQTfvDdJx4M5Ty0
+ 6davULxrrkLQLHeOGWTzCErC04S64558t1yJfIMIc8we+Yx3Wh402dY22w7MLGuYcjD3
+ OE8Q==
 X-Forwarded-Encrypted: i=1;
- AL+hErFGqbGHkPuYH2ZffNT5xmIJAt3IemoAEpFgbyvLRTar1PjoS6eBz7QUKtbcz4VhitdQcMjyWEkI8g==@nongnu.org
-X-Gm-Message-State: APuU4Z/0kNnWiWVJbNUGr6cxsOvZEq38pwj1kxNnntw7uM35DTZSz6X0
- hUjlwP89ovjWqgcH2o26zBkdseU4TrEiukJNlAqb2K2WpZ2qBJgwBAiZC/iBSlczoBuENA6OU3R
- SNqHM0UhiFb5QAxVubUgxGjO4PXxICTfozYx28SqJEvKn0K5B2tWTjQ==
-X-Gm-Gg: AZFdTZcsKcfxIpeLmDF4+e/Ctv1sfZHy0JePDlgVpz/cZKLkKanisqX2mdDYEDrNe7R
- mzXoAs0JRBipgpIpN1BO2f7k/2CpLhhzLq2lpiaL7s0K75kLzJurneKMH5fjqf1O1wyK1AGbsj0
- evvYCgz/YU+iSsYZDIFi8PGIdAGAAFaQAcJjhjboMksjjlBlIu8Z+cpakCG+/4SlT21zp0hg3M+
- TDGZUCr+wX/iO9Gbv/onQsyYx2CNzzHP4zfm5WBven9NunQkQegX5oGCb951S3knlwljOQwQnjX
- pQ2Ll6Ix5h6b9RDFaJj+L7UZmyWu+CDsY+XyjczdQ5HE/8d11f19WHn1/rDCa97wwyZUHz+quYp
- qle3BUz8+djrBkCYNFfCvanWikxxhWKkBKomZLkJxFtdW
-X-Received: by 2002:a05:7022:286:10b0:1b5:4401:9d69 with SMTP id
- a92af1059eb24-1b6252bb8famr5028156c88.25.1797283016646; 
- Mon, 14 Dec 2026 13:16:56 -0800 (PST)
-X-Received: by 2002:a05:7022:286:10b0:1b5:4401:9d69 with SMTP id
- a92af1059eb24-1b6252bb8famr5028136c88.25.1797283016121; 
- Mon, 14 Dec 2026 13:16:56 -0800 (PST)
-Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b6221374e9sm26603866c88.8.2026.12.14.13.16.55
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 13:16:55 -0800 (PST)
-Date: Mon, 14 Dec 2026 16:16:53 -0500
-From: Peter Xu <peterx@redhat.com>
-To: Philippe =?utf-8?Q?Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Cc: qemu-devel@nongnu.org,
- =?utf-8?Q?Marc-Andr=C3=A9?= Lureau <marcandre.lureau@redhat.com>,
- qemu-ppc@nongnu.org, qemu-arm@nongnu.org, Fabiano Rosas <farosas@suse.de>
-Subject: Re: [PATCH] migration: Ensure VMStateField compound literals are const
-Message-ID: <ayBcxXxBxrZv2mF2@zhexu-thinkpadt14gen5.rmtcaon.csb>
-References: <20261120172902.63398-1-philmd@oss.qualcomm.com>
+ AL+hErHUx50Es1hxJFxdGRh1qqXrEU5QaCz4nMZK155MexBKvjTK+Vwl1n2xYt6YoSBxcEl3GZ1jykpJzw==@nongnu.org
+X-Gm-Message-State: APuU4Z/dEijq5VeyTH0114ew1tDD/ydRR/kda28gfiN/+prZYj+T5pCT
+ IW2IXOHnbSHHabLF8rImvvsBpE2+6W8Xui+RCGHlKZN/cCKJUy70kh/q
+X-Gm-Gg: AZFdTZeJCcJzQ+vtRUnskm1yMluKvweXTiiDONAwOzZVBVY5+2kyZGQ54Ll5MSMlGWq
+ grENG+zBKPj+mT/Q5NocwJtzQ/uT4bDGFHGoeLa3UlsvnIInPH/gy7O+TzaFqoWXIJkF3TckxlX
+ 3Dc+VdbVop3EkJ91VsannzmGY+Hq6Cretyfdby+4N66V2ENpAdg6gPQoR/bypB7ApRybWc9QqrI
+ XPiD3F+OP+nG1PscuzoOyDsFUhTVTGr2RYeGa7wXhW3KPWcXvlVa+9Qb1QZG1PaOvhwYGZWQV0A
+ PZZje9Nb1ZVKOaeKu67u15j7haDXuPcck2VY8KeLES7FfCACjZnTDT2Us2yZC8XjmiHWrCYbAdd
+ TISNOAWA+Fa8rq7rMrPl78GgPw8WSaDTucT8RY/MWDJXsq4+L3RA1w4Qm2UAPQoFFzHrqO8kyRF
+ jofizfBfOanPQvAlUuzCibmWQgH6C31sYuDEKpbIM2KZLUGJjkkQURm+3yIGBHyc5W8kzj69aSZ
+ pGhomjOd2JXZ/EHPwZGlmgSm5ETNOQTtAPGxWqP+C+udjnrD9aG1S9d40pE6AdbmfeX7pT4giuU
+ s9Ymb4sAkaafr5iK0D6xJhLgItlYhOkOW9m5yCrZKTYwAWBnuMl3BBMY/86tN8VjBJQjJK5zPaC
+ y/4l7+Gg5TkKr9JiI0HFCgxLzyK9iyYVBfR67iTBGBjRB47z2TKwjO3I5G5fSb+x0XsBwQao=
+X-Received: by 2002:a05:600c:4687:b0:4bb:9457:3c93 with SMTP id
+ 5b1f17b1804b1-4bd8b7fda4fmr6009355e9.2.1797285658274; 
+ Mon, 14 Dec 2026 14:00:58 -0800 (PST)
+Received: from ehlo.thunderbird.net
+ (dynamic-2a02-3100-24d2-4700-b589-7a95-5b01-6b4b.310.pool.telefonica.de.
+ [2a02:3100:24d2:4700:b589:7a95:5b01:6b4b])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd8bfb8a17sm2304245e9.5.2026.12.14.14.00.56
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 14 Dec 2026 14:00:57 -0800 (PST)
+Date: Mon, 14 Dec 2026 22:00:54 +0000
+From: Bernhard Beschow <shentey@gmail.com>
+To: qemu-devel@nongnu.org, Bin Meng <bin.meng@processmission.com>,
+ QEMU <qemu-devel@nongnu.org>
+CC: Jean-Christophe Dubois <jcd@tribudubois.net>,
+ Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v5_03/10=5D_hw/arm=3A_fsl-imx6ul=3A?=
+ =?US-ASCII?Q?_Map_early_firmware_register_placeholders?=
+In-Reply-To: <20261104165927.678833-4-bin.meng@processmission.com>
+References: <20261104165927.678833-1-bin.meng@processmission.com>
+ <20261104165927.678833-4-bin.meng@processmission.com>
+Message-ID: <6F87C579-83E8-4EBE-B478-7212FFFA32E9@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20261120172902.63398-1-philmd@oss.qualcomm.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: TQZFnAZKTjXFqyX-kpRvRTXit04g81dWMfuM7lhAiKA_1797283017
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=peterx@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.583,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::32b;
+ envelope-from=shentey@gmail.com; helo=mail-wm1-x32b.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -108,42 +106,65 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 20, 2026 at 06:29:02PM +0100, Philippe Mathieu-Daudé wrote:
-> diff --git a/scripts/checkpatch.pl b/scripts/checkpatch.pl
-> index e7514a4a9f51..d7503357c861 100755
-> --- a/scripts/checkpatch.pl
-> +++ b/scripts/checkpatch.pl
-> @@ -3409,6 +3409,12 @@ sub process {
->  				$herecurr);
->  		}
 
-Just noticed this doesn't apply anymore, needs a repost.
 
->  
-> +# check for non-const VMStateField[] compound literals in .fields initializers
-> +		if ($line =~ /\bfields\s*=\s*\((?!const\b)VMStateField\[\]\)/) {
+Am 4=2E November 2026 16:59:15 UTC schrieb Bin Meng <bin=2Emeng@processmis=
+sion=2Ecom>:
+>U-Boot configures the AIPS bus access controls and the i=2EMX6UL SNVS
+>low-power registers before its console is available=2E Its timer setup
+>also enables the system counter through the control window on AIPS2=2E
+>
+>These blocks are not modeled yet=2E Map unimplemented regions at their
+>documented addresses so early firmware accesses complete without
+>falling through to unmapped memory=2E
+>
+>Signed-off-by: Bin Meng <bin=2Emeng@processmission=2Ecom>
+>---
+>
+>(no changes since v1)
+>
+> hw/arm/fsl-imx6ul=2Ec | 15 +++++++++++++++
+> 1 file changed, 15 insertions(+)
+>
+>diff --git a/hw/arm/fsl-imx6ul=2Ec b/hw/arm/fsl-imx6ul=2Ec
+>index f72121e23d=2E=2Ec7f7e12341 100644
+>--- a/hw/arm/fsl-imx6ul=2Ec
+>+++ b/hw/arm/fsl-imx6ul=2Ec
+>@@ -201,6 +201,21 @@ static void fsl_imx6ul_realize(DeviceState *dev, Err=
+or **errp)
+>     create_unimplemented_device("a7mpcore-dap", FSL_IMX6UL_A7MPCORE_DAP_=
+ADDR,
+>                                 FSL_IMX6UL_A7MPCORE_DAP_SIZE);
+>=20
+>+    /* AIPS bus configuration */
+>+    create_unimplemented_device("aips1-config", FSL_IMX6UL_AIPS1_CFG_ADD=
+R,
+>+                                FSL_IMX6UL_AIPS1_CFG_SIZE);
+>+    create_unimplemented_device("aips2-config", FSL_IMX6UL_AIPS2_CFG_ADD=
+R,
+>+                                FSL_IMX6UL_AIPS2_CFG_SIZE);
+>+
+>+    /* SNVS low-power general-purpose registers */
+>+    create_unimplemented_device("snvs-lp", FSL_IMX6UL_SNVS_LP_ADDR,
+>+                                FSL_IMX6UL_SNVS_LP_SIZE);
+>+
+>+    /* System counter control */
+>+    create_unimplemented_device("sys-counter-control",
+>+                                FSL_IMX6UL_SYS_CNT_CTRL_ADDR,
+>+                                FSL_IMX6UL_SYS_CNT_CTRL_SIZE);
+>+
+>     /*
+>      * MMDC
+>      */
 
-                                               ^
-                                               could add \s*?
+Reviewed-by: Bernhard Beschow <shentey@gmail=2Ecom>
 
-> +			ERROR("VMStateField[] compound literal should be const\n" .
-> +				$herecurr);
-> +		}
-> +
->  # format strings checks
->  		my $string;
->  		while ($line =~ /(?:^|")([X\t]*)(?:"|$)/g) {
-> -- 
-> 2.55.0
-> 
-
--- 
-Peter Xu
 

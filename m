@@ -1,83 +1,82 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94BFC606A336
-	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 19:40:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E4F3606A322
+	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 19:41:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=HVid46fR
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=WKFz5fAV
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdYNK-0006Gy-Eu; Tue, 15 Dec 2026 14:39:50 -0500
+	id 1xdYNG-0006CN-9V; Tue, 15 Dec 2026 14:39:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xdYNE-0006Aq-Bw
+ id 1xdYNE-0006Aw-Ij
  for qemu-arm@nongnu.org; Tue, 15 Dec 2026 14:39:44 -0500
-Received: from mail-oi1-x22d.google.com ([2607:f8b0:4864:20::22d])
+Received: from mail-oi1-x229.google.com ([2607:f8b0:4864:20::229])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xdYNB-0007ph-NP
+ id 1xdYNB-0007pU-1e
  for qemu-arm@nongnu.org; Tue, 15 Dec 2026 14:39:44 -0500
-Received: by mail-oi1-x22d.google.com with SMTP id
- 5614622812f47-5722bc8ddc5so422079b6e.2
- for <qemu-arm@nongnu.org>; Tue, 15 Dec 2026 11:39:41 -0800 (PST)
+Received: by mail-oi1-x229.google.com with SMTP id
+ 5614622812f47-580417d2c44so718351b6e.1
+ for <qemu-arm@nongnu.org>; Tue, 15 Dec 2026 11:39:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=tenstorrent.com; s=google; t=1797363580; x=1797968380; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=XlJJU34co6izrl/WcwU/zG3MMZHLMMimy8nlXMIIv/0=;
- b=HVid46fR81ZhhIbEQh6SVX9fGFiS/lqQNhhmA3VpqRGH0mJ2FXgf56KSFJRLa7/OgQ
- 9ChyDuO6mNmkgNLxV1aA/Geqhz2Qr8lp+av5qFdlmsn2Cyu0iXXgEmK9rjT4w2eJzLRj
- 5gNSBN0pY1yk/gTPKHrKCWZGv5ovKeMpvFCj6veCdJ9AuC/GRXN9TFodNOS1xXTKzbSW
- E3y2+nQM/0iFvV2XIAsRq9sRDXoe1CQR2VArbLTbzp1TU9dRAkgxuPLCAzlsPRAXxeVx
- Iuf/XhWBJhZTJfXHZGZEqPVM6Sj38jROBIDlp9w+EaZ4KtnK8E0mrK9aw3I3yrRuN+C+
- GhUw==
+ bh=0uQO7MdsRMPizMb9oOtGUve+USEIm+Gu5AbDWaXvI6c=;
+ b=WKFz5fAVfEQQSYJJCclGdhlltW4CDAB17azg4MKCNg6OrCyk0RWTlhKO8lOZi3beQo
+ hXF0wwPpZ4ng3eZ+ZHNMV6dBJ0z/Zae2UWcDZZbJfkv9JYGgZUFMRZis/Mu0PNXFH1y/
+ jksCMMYJeS6FvHwY/4pWlxE7g5NdzVvtfAK5Cu9MYbs6sP2hDMpPxD7jLBC5RnEXrkLN
+ 3gRxQLS5Voe9K7zCjdS9HGxZO851limHt9f8hzmCC+g4HJcw8cQEylEjIRFIPN0qObnf
+ E6ojHk5fUCp3oQgDin8iQJGCS9XBRgQ30JMDGnDcJ8Y9f/tVNvuTtdUkIwj0UZKzSgYL
+ kweg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1797363580; x=1797968380;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=XlJJU34co6izrl/WcwU/zG3MMZHLMMimy8nlXMIIv/0=;
- b=m8x8vstkSzASoJSPdqP/MW3zL2L9rNmlTyjPuGMf8BsAOJFO71z1uO2O9KZx76vP/f
- pMJHMDP60k5GDwY0TaXv/WQe0nHAwLcglnLm9Aek9dHcOQEHhACimYvx5zcdrd1+xpAD
- 7Q4GjwarKsZWiMmFoqdqhQmoQyma9tfcr4reO522N9eRQk9VykZ1NvxBP8OwsmgecxYK
- s0MdevLfWELdrbOK8AvG5QxSQZHBl8K42zCp3vRtB0ZHwvD3ZhzjruG/Zxh+sSyDIr2+
- x7CY707DeeVWkohnibN+qg20x6iPnjiImjMorEY8yGkzRZoJ0kFpONC4MMvaGoSSg3jC
- +9Zw==
+ bh=0uQO7MdsRMPizMb9oOtGUve+USEIm+Gu5AbDWaXvI6c=;
+ b=EZjrB8D03Lumc77ABFJVAsW0wIOCl1TBoanpOHYsWVx8nATwD/j/J6c9ea+QHIuLUk
+ 9e/q4bXLIOr1FFIkbxTyAqntlkkkPdZ2h1EOFnVP6Fv2wDsvZwwMMWigkICjSYAEODdd
+ gDW6jpPsc5llRPW5cq2gZqIs7u8NRHhAtE38Jv68CuuLK5bYF2DJxkEiAsbw+aDYE4wR
+ gZUkAcCnDKaB+xReTNJ2pXBIS60eVOcdg2SYefwloR8z9RdFYUc8su0KIKtmsPK8H8uz
+ 0FLJtlMG3WEnzSdLBik2GgSrsyRb8jkWBKfBcoVl4xk6gPijccJLNPO4ffxdQw582TXP
+ +1mw==
 X-Forwarded-Encrypted: i=1;
- AL+hErGdhziJufzbHYIlzGIra4uO8F8GOacOU8LOSlIaH/fg5jJg5x17c+/FRhmEL+U9ECzuBVdVE9DcYw==@nongnu.org
-X-Gm-Message-State: AB4q+uG6ymTJVF/sfm9ePVaab6tJwSvBMIQc4xFlKMkoOUeZTWzHzKhi
- o9naR4OVDSfcij7XHEv42HD3Cbfjedfazga88qRZgwjp5ZmU7C2UX0DxgdiSuNfNEyQ=
-X-Gm-Gg: AZFdTZdmuXWc9c510zbREL0Hbe2x1N2yk0U1wNxp7QKBrEcUuqRfwlZdfjUaaEp+aYk
- wcne+BnZmqKRVyt8OaRzGmiWl7ZumlDEovZ3wUEY2yCuIL1lsCvr9T/PKZ4cAtqWr0SJ1J3jEqp
- NuOXWQn5JbFeBugOl8x37byn2ltpakUZvE3PK42Tl2cdCkmvklalUtdsoL5reJ+OIlkDLhl7gW8
- jIzJkmNJxTQXdGaonNNIeI31agZu6a5P/vntZzCBSOzzqyRWal1II27Y5Hf0R6bT/v95uR1i9aD
- Ap2sHr6tayJ42+aMyY28bsp9UYJHNo4wpTV00aO3uVlhxMtUqwPnTpAKDPOSiBLmdLt1ZAJUd71
- rf3TwOElmfcEuDwoNH4EoLrsQ5Qd/J1DRa7LFzfTrq92ikfxN3cfywR728PkznK6Pm3U1Wei2K3
- KGg0Pl88W3GAW3zpS9PYuRFsSd9nXmlG78PflSYzB9VJITWyWu4Y0uehBb6Yf1HzezJiZMFht9T
- PerCXB5gMgTaJc033J9vl3GGCHUJYwIrIm1q6E9N6ilAhmbMDnGZ3actzpxgXFDVpEd00h6SWjU
- Czv73FYSur6L7Vde/FzgUfWJRfjs5HDnsmXBskOwVnmG68YRz6LNh9gScNZS/h3wxp2IDxUjiCd
- WARY=
-X-Received: by 2002:a05:6808:1387:b0:574:54c:4e08 with SMTP id
- 5614622812f47-581f1dee023mr642909b6e.64.1797363580443; 
- Tue, 15 Dec 2026 11:39:40 -0800 (PST)
+ AL+hErFERfOiShAEduyVA/fywRqCIIkZDmj0hOWFU0ZZZgdoZ4zaaol1XDrWO/CT1UMKZZ915MRS6HLdOw==@nongnu.org
+X-Gm-Message-State: AB4q+uGX70v0c8RD5h9KoEYWBusznFJAqVgH+VK8hwNcRPCjCMmaOLoL
+ hSipyjlrP6G3vC2ns6uDNUJeST/hOdY14CiyeRg0ln9DYvKsBpVNlBKNwWR/ui33b3Q=
+X-Gm-Gg: AZFdTZcd0HinN4OqUJ25OMOO54Ysp4e5tnXEiXXOlMFvvydng3IXIs/b9SH3madO1pI
+ FzHKYiG2BuDUF3K4Y4U5S9DqXfZtG8yY2bn9V3qj5LUu1Lva1SGQXc+O6RsQ5oRwH9weoVenTR7
+ AKRpgQTQkOJKwSdplgrIhwA3XI27IeGEqnpzquoMG06O0fizRA8VGE1LD/asatyd7LngO9j59dC
+ QJFaS68+K+U9ExhwB7BU7T+wwueSoAilf+uePxHkoPuva48kff2OUlUdmkJk9yoA5iSSLZQ9eJ7
+ WPqe7XsGWaMxvGo+1KhQYSBZkG6DcrilWRMfd8q/2lT4j49Uva/jbPKwrtk7IbbW/KFiSi5Q0PM
+ PmPWSygdGXskj02mVlXYaVjTI5PDLLpApJJDcRBwcPVz8YdpkLNg2BHlpVLKsJ5DnlUhXJfeh7i
+ 0p0ANrke4A3v3NNPDi97MW0nmgPe2fQnL8RnbLdMV7xjM9otlrtNKSjasGpZt/NjbYD/QgEzzGz
+ XzTn/2LjFNUw8VPrHBN+FjDJwglXuq640M7flpONKNVnlL65waodu1zV0RYMu/USZoRzF/XteNP
+ J4LrwWJaYkjftc5ti872VQdFfeYLfob0zFh17PEFFBqoUIWg4qhk69NiZvsgG9oEc+JJ9R2L1VJ
+ 8QWI=
+X-Received: by 2002:a05:6808:4f07:b0:579:f58e:bf8d with SMTP id
+ 5614622812f47-581e57f0557mr719758b6e.20.1797363579761; 
+ Tue, 15 Dec 2026 11:39:39 -0800 (PST)
 Received: from [10.200.24.109] ([12.55.13.134])
  by smtp.gmail.com with ESMTPSA id
  5614622812f47-58043a11495sm2006273b6e.1.2026.12.15.11.39.39
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 11:39:40 -0800 (PST)
+ Tue, 15 Dec 2026 11:39:39 -0800 (PST)
 From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Date: Tue, 15 Dec 2026 13:39:28 -0600
-Subject: [PATCH 07/17] hw/arm/fsl-imx8mp: Do not map PCI window as
- unimplemented
+Date: Tue, 15 Dec 2026 13:39:27 -0600
+Subject: [PATCH 06/17] hw/pci-host/designware: Implement device reset
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-asrinivasan-designware_pcie_fixes-v1-7-835d3802030d@oss.tenstorrent.com>
+Message-Id: <20261215-asrinivasan-designware_pcie_fixes-v1-6-835d3802030d@oss.tenstorrent.com>
 References: <20261215-asrinivasan-designware_pcie_fixes-v1-0-835d3802030d@oss.tenstorrent.com>
 In-Reply-To: <20261215-asrinivasan-designware_pcie_fixes-v1-0-835d3802030d@oss.tenstorrent.com>
 To: qemu-devel@nongnu.org
@@ -86,8 +85,8 @@ Cc: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
  "Michael S. Tsirkin" <mst@redhat.com>, 
  Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 X-Mailer: b4 0.15.1
-Received-SPF: pass client-ip=2607:f8b0:4864:20::22d;
- envelope-from=asrinivasan@tenstorrent.com; helo=mail-oi1-x22d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::229;
+ envelope-from=asrinivasan@tenstorrent.com; helo=mail-oi1-x229.google.com
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
@@ -114,30 +113,109 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Bernhard Beschow <shentey@gmail.com>
 
-Now that populating the PCI window via iATUs is functional, it's no longer
-necessary to cover the PCI window with an unimplemented memory region.
-Previously, this workaround was required because the device model failed to map
-all configured memory regions, which caused Linux to emit backtraces during
-access attempts.
+Fixes the memory mapping to be cleared during reset, like real hardware would
+do.
 
 Signed-off-by: Bernhard Beschow <shentey@gmail.com>
+Co-authored-by: Joel Stanley <joel@jms.id.au>
+Signed-off-by: Joel Stanley <joel@jms.id.au>
+Co-authored-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 ---
- hw/arm/fsl-imx8mp.c | 1 +
- 1 file changed, 1 insertion(+)
+ hw/pci-host/designware.c | 44 ++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 34 insertions(+), 10 deletions(-)
 
-diff --git a/hw/arm/fsl-imx8mp.c b/hw/arm/fsl-imx8mp.c
-index fbc094b7db..7d3be59d88 100644
---- a/hw/arm/fsl-imx8mp.c
-+++ b/hw/arm/fsl-imx8mp.c
-@@ -728,6 +728,7 @@ static void fsl_imx8mp_realize(DeviceState *dev, Error **errp)
-         case FSL_IMX8MP_I2C1 ... FSL_IMX8MP_I2C6:
-         case FSL_IMX8MP_OCRAM:
-         case FSL_IMX8MP_PCIE1:
-+        case FSL_IMX8MP_PCIE1_MEM:
-         case FSL_IMX8MP_PCIE_PHY1:
-         case FSL_IMX8MP_RAM:
-         case FSL_IMX8MP_SNVS_HP:
+diff --git a/hw/pci-host/designware.c b/hw/pci-host/designware.c
+index 054cb48ce9..06feec2e8e 100644
+--- a/hw/pci-host/designware.c
++++ b/hw/pci-host/designware.c
+@@ -454,10 +454,6 @@ static void designware_pcie_root_realize(PCIDevice *dev, Error **errp)
+ 
+         viewport = &root->viewports[DESIGNWARE_PCIE_VIEWPORT_INBOUND][i];
+         viewport->inbound = true;
+-        viewport->base    = 0x0000000000000000ULL;
+-        viewport->target  = 0x0000000000000000ULL;
+-        viewport->limit   = UINT32_MAX;
+-        viewport->cr[0]   = DESIGNWARE_PCIE_ATU_TYPE_MEM;
+ 
+         source      = &host->pci.address_space_root;
+         destination = host_mem;
+@@ -478,10 +474,6 @@ static void designware_pcie_root_realize(PCIDevice *dev, Error **errp)
+         viewport = &root->viewports[DESIGNWARE_PCIE_VIEWPORT_OUTBOUND][i];
+         viewport->root    = root;
+         viewport->inbound = false;
+-        viewport->base    = 0x0000000000000000ULL;
+-        viewport->target  = 0x0000000000000000ULL;
+-        viewport->limit   = UINT32_MAX;
+-        viewport->cr[0]   = DESIGNWARE_PCIE_ATU_TYPE_MEM;
+ 
+         destination = &host->pci.memory;
+         direction   = "Outbound";
+@@ -528,14 +520,45 @@ static void designware_pcie_root_realize(PCIDevice *dev, Error **errp)
+     memory_region_init_io(&root->msi.iomem, OBJECT(root),
+                           &designware_pci_host_msi_ops,
+                           root, "pcie-msi", 0x4);
++    memory_region_add_subregion(address_space, dummy_offset, &root->msi.iomem);
++}
++
++static void designware_pcie_root_reset_hold(Object *obj, ResetType type)
++{
++    DeviceState *dev = DEVICE(obj);
++    DesignwarePCIERoot *root = DESIGNWARE_PCIE_ROOT(dev);
++    DesignwarePCIEHost *host = designware_pcie_root_to_host(root);
++    DesignwarePCIEViewport *viewport;
++
++    pci_bridge_reset(dev);
++
++    for (int i = 0; i < ARRAY_SIZE(root->viewports); i++) {
++        for (int j = 0; j < DESIGNWARE_PCIE_NUM_VIEWPORTS; j++) {
++            viewport = &root->viewports[i][j];
++
++            viewport->base    = 0x0000000000000000ULL;
++            viewport->target  = 0x0000000000000000ULL;
++            viewport->limit   = UINT32_MAX;
++            viewport->cr[0]   = DESIGNWARE_PCIE_ATU_TYPE_MEM;
++            viewport->cr[1]   = 0;
++
++            designware_pcie_update_viewport(root, viewport);
++        }
++    }
++
+     /*
+      * We initially place MSI interrupt I/O region at address 0 and
+      * disable it. It'll be later moved to correct offset and enabled
+      * in designware_pcie_root_update_msi_mapping() as a part of
+      * initialization done by guest OS
+      */
+-    memory_region_add_subregion(address_space, dummy_offset, &root->msi.iomem);
++    memory_region_set_address(&root->msi.iomem, 0);
+     memory_region_set_enabled(&root->msi.iomem, false);
++    root->msi.base = 0;
++    root->msi.intr[0].enable = 0;
++    root->msi.intr[0].mask = 0;
++    root->msi.intr[0].status = 0;
++    qemu_set_irq(host->pci.msi, 0);
+ }
+ 
+ static void designware_pcie_set_irq(void *opaque, int irq_num, int level)
+@@ -620,6 +643,7 @@ static void designware_pcie_root_class_init(ObjectClass *klass,
+ {
+     PCIDeviceClass *k = PCI_DEVICE_CLASS(klass);
+     DeviceClass *dc = DEVICE_CLASS(klass);
++    ResettableClass *rc = RESETTABLE_CLASS(klass);
+ 
+     k->vendor_id = PCI_VENDOR_ID_SYNOPSYS;
+     k->device_id = 0xABCD;
+@@ -629,8 +653,8 @@ static void designware_pcie_root_class_init(ObjectClass *klass,
+     k->realize = designware_pcie_root_realize;
+     k->config_read = designware_pcie_root_config_read;
+     k->config_write = designware_pcie_root_config_write;
++    rc->phases.hold = designware_pcie_root_reset_hold;
+ 
+-    device_class_set_legacy_reset(dc, pci_bridge_reset);
+     /*
+      * PCI-facing part of the host bridge, not usable without the
+      * host-facing part, which can't be device_add'ed, yet.
 
 -- 
 2.43.0

@@ -1,65 +1,65 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9465A606A31F
-	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 13:21:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91E3C606A321
+	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 13:21:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Sq4SwWhD
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=brjYGBle
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdSRV-0001Uf-Do; Tue, 15 Dec 2026 08:19:45 -0500
+	id 1xdSRZ-0001WN-SJ; Tue, 15 Dec 2026 08:19:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdSRT-0001T6-Hi
- for qemu-arm@nongnu.org; Tue, 15 Dec 2026 08:19:43 -0500
+ (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdSRY-0001WA-Ht
+ for qemu-arm@nongnu.org; Tue, 15 Dec 2026 08:19:48 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdSRR-0006za-Qa
- for qemu-arm@nongnu.org; Tue, 15 Dec 2026 08:19:43 -0500
+ (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdSRW-0007fJ-F2
+ for qemu-arm@nongnu.org; Tue, 15 Dec 2026 08:19:48 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797340781;
+ s=mimecast20190719; t=1797340785;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=uncU/QXBXoVq6dLLSir8HYVkXvf3pH+kOmp7RMzXT4U=;
- b=Sq4SwWhDPK6EXI1KG4zlnxilF6VOwZIcAex6LviWgzrRM759ilO4chgszVdavCMDwhBrJ9
- L/ZX58sWVIE/qd60w7EwbJWZAG5mRzfn2+zDzWwY1Qd+RBvtdE7N5AswuIOtjm89toD6j6
- rUJRWVpi7ox4FQPGOKr1Gz0cqAvt7uI=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ bh=lnd2alQYAfPOI28wIwpCfbPYmRg/2GogRy54Fc6XjVI=;
+ b=brjYGBleQ4Ri33gwhooN2POnVW28rgI7UTMSNnkWi2gKvPAZOayBIxy4TP/ZvTs2OAXBO9
+ VB8MIk0GPEXrOaoUZ3eV+4b2xIgUM6g2kxTOX3idugQ1nueprf/OZtnPkwb3y8rMUvZA6j
+ rjOnxWyhxXTZSrXzr+3fD1z0cddmxy4=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-53-OlW7XPIoMFu3WTHIAX53uQ-1; Tue,
- 15 Dec 2026 13:19:37 +0000
-X-MC-Unique: OlW7XPIoMFu3WTHIAX53uQ-1
-X-Mimecast-MFC-AGG-ID: OlW7XPIoMFu3WTHIAX53uQ_1797340776
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-489-rCsCbsZLPYWXOnNKX1QQiQ-1; Tue,
+ 15 Dec 2026 13:19:40 +0000
+X-MC-Unique: rCsCbsZLPYWXOnNKX1QQiQ-1
+X-Mimecast-MFC-AGG-ID: rCsCbsZLPYWXOnNKX1QQiQ_1797340779
 Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id BBC6E1800541; Tue, 15 Dec 2026 13:19:35 +0000 (UTC)
+ by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 0052418004E2; Tue, 15 Dec 2026 13:19:39 +0000 (UTC)
 Received: from thuth-p1g4.redhat.corp
  (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
  by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id DA1771956086; Tue, 15 Dec 2026 13:19:33 +0000 (UTC)
+ id 3BA201956086; Tue, 15 Dec 2026 13:19:36 +0000 (UTC)
 From: Thomas Huth <thuth@redhat.com>
 To: Peter Maydell <peter.maydell@linaro.org>,
- Jason Wang <jasowangio@gmail.com>,
- Subbaraya Sundeep <sundeep.lkml@gmail.com>
+ Jason Wang <jasowangio@gmail.com>, Tyrone Ting <kfting@nuvoton.com>,
+ Hao Wu <wuhaotsh@google.com>
 Cc: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org
-Subject: [PATCH 03/13] hw/net/msf2-emac: Disallow DMA transfers to IO memory
-Date: Tue, 15 Dec 2026 14:19:13 +0100
-Message-ID: <20261215131924.618737-4-thuth@redhat.com>
+Subject: [PATCH 04/13] hw/net/npcm7xx_emc: Disallow DMA transfers to IO memory
+Date: Tue, 15 Dec 2026 14:19:14 +0100
+Message-ID: <20261215131924.618737-5-thuth@redhat.com>
 In-Reply-To: <20261215131924.618737-1-thuth@redhat.com>
 References: <20261215131924.618737-1-thuth@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-X-Mimecast-MFC-PROC-ID: YciratRPP3p8lOuWn6sHK3ST8-MDGW6HhCzVAZvqzSc_1797340776
+X-Mimecast-MFC-PROC-ID: II5Ib_NTPPwV1ZsX7aRA2H4cH-nodQjkQziBKmM5xkE_1797340779
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 content-type: text/plain; charset="US-ASCII"; x-default=true
@@ -90,55 +90,77 @@ X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-There is no compelling reason that a NIC like the msf2-emac can do DMA
+There is no compelling reason that a NIC like the npcm7xx can do DMA
 transfers into the IO memory of itself or other devices, so limit
 its transfers to plain memory now.
 
 Signed-off-by: Thomas Huth <thuth@redhat.com>
 ---
- hw/net/msf2-emac.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ hw/net/npcm7xx_emc.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/hw/net/msf2-emac.c b/hw/net/msf2-emac.c
-index 077485c95d9..572f929d7fc 100644
---- a/hw/net/msf2-emac.c
-+++ b/hw/net/msf2-emac.c
-@@ -111,7 +111,7 @@ static void emac_update_irq(MSF2EmacState *s)
- 
- static void emac_load_desc(MSF2EmacState *s, EmacDesc *d, hwaddr desc)
+diff --git a/hw/net/npcm7xx_emc.c b/hw/net/npcm7xx_emc.c
+index 4105e894297..d100b6324f4 100644
+--- a/hw/net/npcm7xx_emc.c
++++ b/hw/net/npcm7xx_emc.c
+@@ -211,7 +211,7 @@ static void emc_update_irq_from_reg_change(NPCM7xxEMCState *emc)
+ static int emc_read_tx_desc(dma_addr_t addr, NPCM7xxEMCTxDesc *desc)
  {
--    address_space_read(&s->dma_as, desc, MEMTXATTRS_UNSPECIFIED, d, sizeof *d);
-+    address_space_read(&s->dma_as, desc, MEMTXATTRS_RAM_ONLY, d, sizeof *d);
-     /* Convert from LE into host endianness. */
-     d->pktaddr = le32_to_cpu(d->pktaddr);
-     d->pktsize = le32_to_cpu(d->pktsize);
-@@ -129,7 +129,7 @@ static void emac_store_desc(MSF2EmacState *s, const EmacDesc *d, hwaddr desc)
-     outd.pktsize = cpu_to_le32(d->pktsize);
-     outd.next = cpu_to_le32(d->next);
+     if (dma_memory_read(&address_space_memory, addr, desc,
+-                        sizeof(*desc), MEMTXATTRS_UNSPECIFIED)) {
++                        sizeof(*desc), MEMTXATTRS_RAM_ONLY)) {
+         qemu_log_mask(LOG_GUEST_ERROR, "%s: Failed to read descriptor @ 0x%"
+                       HWADDR_PRIx "\n", __func__, addr);
+         return -1;
+@@ -232,7 +232,7 @@ static int emc_write_tx_desc(const NPCM7xxEMCTxDesc *desc, dma_addr_t addr)
+     le_desc.status_and_length = cpu_to_le32(desc->status_and_length);
+     le_desc.ntxdsa = cpu_to_le32(desc->ntxdsa);
+     if (dma_memory_write(&address_space_memory, addr, &le_desc,
+-                         sizeof(le_desc), MEMTXATTRS_UNSPECIFIED)) {
++                         sizeof(le_desc), MEMTXATTRS_RAM_ONLY)) {
+         qemu_log_mask(LOG_GUEST_ERROR, "%s: Failed to write descriptor @ 0x%"
+                       HWADDR_PRIx "\n", __func__, addr);
+         return -1;
+@@ -243,7 +243,7 @@ static int emc_write_tx_desc(const NPCM7xxEMCTxDesc *desc, dma_addr_t addr)
+ static int emc_read_rx_desc(dma_addr_t addr, NPCM7xxEMCRxDesc *desc)
+ {
+     if (dma_memory_read(&address_space_memory, addr, desc,
+-                        sizeof(*desc), MEMTXATTRS_UNSPECIFIED)) {
++                        sizeof(*desc), MEMTXATTRS_RAM_ONLY)) {
+         qemu_log_mask(LOG_GUEST_ERROR, "%s: Failed to read descriptor @ 0x%"
+                       HWADDR_PRIx "\n", __func__, addr);
+         return -1;
+@@ -264,7 +264,7 @@ static int emc_write_rx_desc(const NPCM7xxEMCRxDesc *desc, dma_addr_t addr)
+     le_desc.reserved = cpu_to_le32(desc->reserved);
+     le_desc.nrxdsa = cpu_to_le32(desc->nrxdsa);
+     if (dma_memory_write(&address_space_memory, addr, &le_desc,
+-                         sizeof(le_desc), MEMTXATTRS_UNSPECIFIED)) {
++                         sizeof(le_desc), MEMTXATTRS_RAM_ONLY)) {
+         qemu_log_mask(LOG_GUEST_ERROR, "%s: Failed to write descriptor @ 0x%"
+                       HWADDR_PRIx "\n", __func__, addr);
+         return -1;
+@@ -379,7 +379,7 @@ static void emc_try_send_next_packet(NPCM7xxEMCState *emc)
+     }
  
--    address_space_write(&s->dma_as, desc, MEMTXATTRS_UNSPECIFIED, &outd, sizeof outd);
-+    address_space_write(&s->dma_as, desc, MEMTXATTRS_RAM_ONLY, &outd, sizeof outd);
- }
- 
- static void msf2_dma_tx(MSF2EmacState *s)
-@@ -152,7 +152,7 @@ static void msf2_dma_tx(MSF2EmacState *s)
-             break;
-         }
-         size = d.pktsize & PKT_SIZE;
--        address_space_read(&s->dma_as, d.pktaddr, MEMTXATTRS_UNSPECIFIED,
-+        address_space_read(&s->dma_as, d.pktaddr, MEMTXATTRS_RAM_ONLY,
-                            buf, size);
-         /*
-          * This is very basic way to send packets. Ideally there should be
-@@ -475,7 +475,7 @@ static ssize_t emac_rx(NetClientState *nc, const uint8_t *buf, size_t size)
-     emac_load_desc(s, &d, s->rx_desc);
- 
-     if (d.pktsize & EMPTY_MASK) {
--        address_space_write(&s->dma_as, d.pktaddr, MEMTXATTRS_UNSPECIFIED,
-+        address_space_write(&s->dma_as, d.pktaddr, MEMTXATTRS_RAM_ONLY,
-                             buf, size & PKT_SIZE);
-         d.pktsize = size & PKT_SIZE;
-         emac_store_desc(s, &d, s->rx_desc);
+     if (dma_memory_read(&address_space_memory, next_buf_addr, buf,
+-                        length, MEMTXATTRS_UNSPECIFIED)) {
++                        length, MEMTXATTRS_RAM_ONLY)) {
+         qemu_log_mask(LOG_GUEST_ERROR, "%s: Failed to read packet @ 0x%x\n",
+                       __func__, next_buf_addr);
+         emc_set_mista(emc, REG_MISTA_TXBERR);
+@@ -577,10 +577,10 @@ static ssize_t emc_receive(NetClientState *nc, const uint8_t *buf, size_t len1)
+     buf_addr = rx_desc.rxbsa;
+     emc->regs[REG_CRXBSA] = buf_addr;
+     if (dma_memory_write(&address_space_memory, buf_addr, buf,
+-                         len, MEMTXATTRS_UNSPECIFIED) ||
++                         len, MEMTXATTRS_RAM_ONLY) ||
+         (!(emc->regs[REG_MCMDR] & REG_MCMDR_SPCRC) &&
+          dma_memory_write(&address_space_memory, buf_addr + len,
+-                          crc_ptr, 4, MEMTXATTRS_UNSPECIFIED))) {
++                          crc_ptr, 4, MEMTXATTRS_RAM_ONLY))) {
+         qemu_log_mask(LOG_GUEST_ERROR, "%s: Bus error writing packet\n",
+                       __func__);
+         emc_set_mista(emc, REG_MISTA_RXBERR);
 -- 
 2.56.1
 

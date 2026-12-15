@@ -1,26 +1,26 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 199C2606A33A
-	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 03:44:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E4E606A324
+	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 03:45:00 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdJS2-0002IT-L8; Mon, 14 Dec 2026 22:43:42 -0500
+	id 1xdJS0-0002Gk-5F; Mon, 14 Dec 2026 22:43:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xdJRz-0002Fi-BP; Mon, 14 Dec 2026 22:43:39 -0500
+ id 1xdJRy-0002FT-Qj; Mon, 14 Dec 2026 22:43:38 -0500
 Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xdJRx-0005YB-KI; Mon, 14 Dec 2026 22:43:38 -0500
+ id 1xdJRv-0005Ze-JR; Mon, 14 Dec 2026 22:43:38 -0500
 Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
- by hzbj-icmmx-6 (Coremail) with UTF8SMTP id AQAAfwDHz1tftyBry4FoAg--.27591S2; 
+ by hzbj-icmmx-7 (Coremail) with UTF8SMTP id AQAAfwAnKc1ftyBr3EUtCA--.64605S2; 
  Tue, 15 Dec 2026 11:43:27 +0800 (CST)
 Received: from phytium.com.cn (unknown [218.76.62.144])
- by mail (Coremail) with SMTP id AQAAf8DwsHNTtyBrLecIAQ--.61373S4;
- Tue, 15 Dec 2026 11:43:21 +0800 (CST)
+ by mail (Coremail) with SMTP id AQAAf8DwsHNTtyBrLecIAQ--.61373S6;
+ Tue, 15 Dec 2026 11:43:24 +0800 (CST)
 From: Tao Tang <tangtao1634@phytium.com.cn>
 To: Peter Maydell <peter.maydell@linaro.org>,
  Eric Auger <eric.auger@redhat.com>
@@ -32,24 +32,24 @@ Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
  Chen Baozi <chenbaozi@phytium.com.cn>,
  Jim MacArthur <jim.macarthur@linaro.org>,
  Tao Tang <tangtao1634@phytium.com.cn>
-Subject: [PATCH 1/6] hw/arm/smmuv3: Fix ATC invalidation command checks
-Date: Tue, 15 Dec 2026 11:43:10 +0800
-Message-Id: <20261215034315.2845346-2-tangtao1634@phytium.com.cn>
+Subject: [PATCH 3/6] hw/arm/smmuv3: Ignore CR2 writes while the SMMU is enabled
+Date: Tue, 15 Dec 2026 11:43:12 +0800
+Message-Id: <20261215034315.2845346-4-tangtao1634@phytium.com.cn>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261215034315.2845346-1-tangtao1634@phytium.com.cn>
 References: <20261215034315.2845346-1-tangtao1634@phytium.com.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8DwsHNTtyBrLecIAQ--.61373S4
-X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAJBWse8kgF+wAdsh
-Authentication-Results: hzbj-icmmx-6; spf=neutral smtp.mail=tangtao163
+X-CM-TRANSID: AQAAf8DwsHNTtyBrLecIAQ--.61373S6
+X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAKBWsgQ8kBhQAAsL
+Authentication-Results: hzbj-icmmx-7; spf=neutral smtp.mail=tangtao163
  4@phytium.com.cn;
-X-Coremail-Antispam: 1Uk129KBjvJXoW7WFWxAw4Dtr45ur15Wr45KFg_yoW8Jw15pw
- 4rG3s8KrW8tw1fGF9rta1I9Fy3Ka1kWr45trWfG34Sv347Jry3Jry8Kr15KF9FgFy7ZF47
- ZFn7uFs7u3W5trJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
- DUYxn0WfASr-VFAU7a7-sFnT9fnUUIcSsGvfJ3UbIYCTnIWIevJa73UjIFyTuYvj4RJUUU
- UUUUU
+X-Coremail-Antispam: 1Uk129KBjvdXoW7Jr1UtF48Zw47uFyfuF18AFb_yoWkuFgEga
+ 18twn5Wr40kFyfW3Zrur47Z34S9r4rJFn8GryIqF90yw4DWryUAr4DW3ykXa13X3WUuFyf
+ uFsavrW3Gr9rWjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8wcxFpf9Il3svdxBIdaVrnU
+ Uv73VFW2AGmfu7jjvjm3AaLaJ3UjIYCTnIWjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRUUUUU
+ UUUU=
 Received-SPF: pass client-ip=162.243.164.118;
  envelope-from=tangtao1634@phytium.com.cn;
  helo=zg8tmtyylji0my4xnjqumte4.icoremail.net
@@ -77,48 +77,38 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Report CERROR_ILL for CMD_ATC_INV when SMMU_IDR0.ATS is zero, before
-checking the target SID or whether the SMMU is enabled.
+CR2 writes currently update the register even when the SMMU is enabled.
+CR2 is read-only once the SMMUEN update to one completes. SMMUv3.2
+and later also require writes during the update to be ignored.
 
-When ATS is advertised, ignore the command if SMMUEN is clear, as
-required by IHI 0070G.b, section 4.5.1.
+The model acknowledges SMMUEN synchronously, so checking smmu_enabled()
+is sufficient. Retain writes while the SMMU is disabled.
 
-Fixes: dadd1a0809b1 ("hw/arm/smmuv3: Queue helpers")
-Fixes: f7f5013a55a3 ("hw/arm/smmuv3-accel: Add support for ATS")
+Fixes: fae4be38b35d ("hw/arm/smmuv3: Implement MMIO write operations")
 Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
-Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
+Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
 Reviewed-by: Mostafa Saleh <smostafa@google.com>
 Reviewed-by: Eric Auger <eric.auger@redhat.com>
 ---
- hw/arm/smmuv3.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ hw/arm/smmuv3.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-index 2a9721b87e7..62773995388 100644
+index 212632177f2..d50f1deb39d 100644
 --- a/hw/arm/smmuv3.c
 +++ b/hw/arm/smmuv3.c
-@@ -1542,9 +1542,19 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp)
-             break;
-         case SMMU_CMD_ATC_INV:
-         {
--            SMMUDevice *sdev = smmu_find_sdev(bs, CMD_SID(&cmd));
-+            SMMUDevice *sdev;
- 
--            if (!sdev || !smmuv3_ats_enabled(s)) {
-+            if (!smmuv3_ats_enabled(s)) {
-+                cmd_error = SMMU_CERROR_ILL;
-+                break;
-+            }
-+
-+            if (!smmu_enabled(s)) {
-+                break;
-+            }
-+
-+            sdev = smmu_find_sdev(bs, CMD_SID(&cmd));
-+            if (!sdev) {
-                 trace_smmuv3_unhandled_cmd(type);
-                 break;
-             }
+@@ -1664,7 +1664,10 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
+         s->cr[1] = data;
+         break;
+     case A_CR2:
+-        s->cr[2] = data;
++        if (!smmu_enabled(s)) {
++            /* SMMUEN is acknowledged synchronously in this model. */
++            s->cr[2] = data;
++        }
+         break;
+     case A_IRQ_CTRL:
+         s->irq_ctrl = data;
 -- 
 2.34.1
 

@@ -1,26 +1,26 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E77F5606A31F
-	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 10:07:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 144AC606A687
+	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 10:07:22 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdPQc-0006qQ-HB; Tue, 15 Dec 2026 05:06:38 -0500
+	id 1xdPQP-0006cb-LO; Tue, 15 Dec 2026 05:06:25 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xdPQW-0006e6-JK; Tue, 15 Dec 2026 05:06:32 -0500
+ id 1xdPQO-0006bt-0M; Tue, 15 Dec 2026 05:06:24 -0500
 Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xdPQT-0004Sw-S7; Tue, 15 Dec 2026 05:06:32 -0500
+ id 1xdPQL-0003SD-Gv; Tue, 15 Dec 2026 05:06:23 -0500
 Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
- by hzbj-icmmx-6 (Coremail) with UTF8SMTP id AQAAfwDHzlojESFrYMlpAg--.28868S2; 
- Tue, 15 Dec 2026 18:06:27 +0800 (CST)
+ by hzbj-icmmx-6 (Coremail) with UTF8SMTP id AQAAfwAnfdwaESFrN8lpAg--.40925S2; 
+ Tue, 15 Dec 2026 18:06:18 +0800 (CST)
 Received: from phytium.com.cn (unknown [218.76.62.144])
- by mail (Coremail) with SMTP id AQAAf8Dw9XIbESFr3P4IAQ--.3521S3;
- Tue, 15 Dec 2026 18:06:19 +0800 (CST)
+ by mail (Coremail) with SMTP id AQAAf8DwBnMXESFr1f4IAQ--.52287S3;
+ Tue, 15 Dec 2026 18:06:15 +0800 (CST)
 From: Tao Tang <tangtao1634@phytium.com.cn>
 To: Peter Maydell <peter.maydell@linaro.org>,
  Eric Auger <eric.auger@redhat.com>
@@ -32,22 +32,23 @@ Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
  Chen Baozi <chenbaozi@phytium.com.cn>,
  Jim MacArthur <jim.macarthur@linaro.org>,
  Tao Tang <tangtao1634@phytium.com.cn>
-Subject: [PATCH v7 04/28] hw/arm/smmuv3: Track SEC_SID in configs and events
-Date: Tue, 15 Dec 2026 18:06:19 +0800
-Message-Id: <20261215100619.3418373-1-tangtao1634@phytium.com.cn>
+Subject: [PATCH v7 03/28] hw/arm/smmuv3: Thread SEC_SID through helper APIs
+Date: Tue, 15 Dec 2026 18:06:14 +0800
+Message-Id: <20261215100614.3418321-1-tangtao1634@phytium.com.cn>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
 References: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8Dw9XIbESFr3P4IAQ--.3521S3
-X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAKBWsgQ8kEaQAAsi
+X-CM-TRANSID: AQAAf8DwBnMXESFr1f4IAQ--.52287S3
+X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAKBWsgQ8kEZwAAss
 Authentication-Results: hzbj-icmmx-6; spf=neutral smtp.mail=tangtao163
  4@phytium.com.cn;
-X-Coremail-Antispam: 1Uk129KBjvJXoW3GF45JFW3CF4Dur4xGrWrAFb_yoW3Xryfpw
- 1DGrn8Kr1Dt3WfZF13Xa18A3W3Xw1kKrnxtryqgFyrAw4DAry7XF4DGw1Ykr909rWjva9F
- vayIgF43u347ArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+X-Coremail-Antispam: 1Uk129KBjvJXoW3ury7GF43tr4xur4kuF18AFb_yoWDKF1rpr
+ WDGa4fKrWUt34SgFsxAayrCw17Xw4xKrnxtrn8Ga93Ca48Ary5Xrs7W34ftFyqgF9rCan8
+ Z3yfKF4Uuw4jy3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
  DUYxn0WfASr-VFAU7a7-sFnT9fnUUIcSsGvfJ3UbIYCTnIWIevJa73UjIFyTuYvj4RJUUU
  UUUUU
 Received-SPF: pass client-ip=162.243.164.118;
@@ -77,183 +78,307 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Pass the SEC_SID explicitly to smmuv3_decode_config() so configuration
-decoding can be tied to the correct register bank.
+Extend the register and queue helper routines to accept an explicit
+SEC_SID argument instead of hard-coding the Non-secure bank.
 
-Plumb the SEC_SID through tracepoints and queue helpers so diagnostics
-and event logs always show which security interface emitted the record.
-To support this, the SEC_SID is placed in SMMUEventInfo so the bank is
-identified as soon as an event record is built.
+All existing callers are updated to pass SMMU_SEC_SID_NS, so the
+behavior remains identical. This prepares the code for handling
+additional security state banks in the future. So Non-secure state
+is the only state bank supported for now.
 
 Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
 Reviewed-by: Eric Auger <eric.auger@redhat.com>
 Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
+Link: https://lore.kernel.org/qemu-devel/3097d58e-3793-4434-8beb-2e4f4c52f772@redhat.com/
 Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
 Reviewed-by: Mostafa Saleh <smostafa@google.com>
 ---
- hw/arm/smmuv3-internal.h |  3 ++-
- include/hw/arm/smmuv3.h  |  1 +
- hw/arm/smmuv3-accel.c    |  2 +-
- hw/arm/smmuv3.c          | 26 +++++++++++++++-----------
- hw/arm/trace-events      |  2 +-
- 5 files changed, 20 insertions(+), 14 deletions(-)
+ hw/arm/smmuv3-internal.h | 21 +++++++++-----------
+ hw/arm/smmuv3-accel.c    |  4 ++--
+ hw/arm/smmuv3.c          | 43 ++++++++++++++++++++--------------------
+ 3 files changed, 33 insertions(+), 35 deletions(-)
 
 diff --git a/hw/arm/smmuv3-internal.h b/hw/arm/smmuv3-internal.h
-index a88743ba9cd..202cd533636 100644
+index 10154ca161d..a88743ba9cd 100644
 --- a/hw/arm/smmuv3-internal.h
 +++ b/hw/arm/smmuv3-internal.h
-@@ -274,6 +274,7 @@ static inline const char *smmu_event_string(SMMUEventType type)
+@@ -39,9 +39,8 @@ typedef enum SMMUTranslationClass {
+     SMMU_CLASS_IN,
+ } SMMUTranslationClass;
  
- /*  Encode an event record */
- typedef struct SMMUEventInfo {
-+    SMMUSecSID sec_sid;
-     SMMUEventType type;
-     uint32_t sid;
-     bool recorded;
-@@ -365,7 +366,7 @@ typedef struct SMMUEventInfo {
- #define EVT_GET_SID(x)   ((x)->word[1])
- 
- void smmuv3_record_event(SMMUv3State *s, SMMUEventInfo *event);
--void smmuv3_propagate_event(SMMUv3State *s, Evt *evt);
-+void smmuv3_propagate_event(SMMUv3State *s, Evt *evt, SMMUSecSID sec_sid);
- int smmu_find_ste(SMMUv3State *s, uint32_t sid, STE *ste, SMMUEventInfo *event);
- 
- #define STE_SIZE 6
-diff --git a/include/hw/arm/smmuv3.h b/include/hw/arm/smmuv3.h
-index 45033d26a1b..8cd2edc3412 100644
---- a/include/hw/arm/smmuv3.h
-+++ b/include/hw/arm/smmuv3.h
-@@ -115,6 +115,7 @@ OBJECT_DECLARE_TYPE(SMMUv3State, SMMUv3Class, ARM_SMMUV3)
- 
- static inline SMMUv3RegBank *smmuv3_bank(SMMUv3State *s, SMMUSecSID sec_sid)
- {
-+    g_assert(sec_sid < SMMU_SEC_SID_NUM);
-     return &s->bank[sec_sid];
- }
- 
-diff --git a/hw/arm/smmuv3-accel.c b/hw/arm/smmuv3-accel.c
-index 84d6718173c..e66f4970562 100644
---- a/hw/arm/smmuv3-accel.c
-+++ b/hw/arm/smmuv3-accel.c
-@@ -508,7 +508,7 @@ static void smmuv3_accel_event_read(void *opaque)
-     if (ret > 0) {
-         return; /* EAGAIN/EINTR */
-     }
--    smmuv3_propagate_event(s, (Evt *)&buf.vevent);
-+    smmuv3_propagate_event(s, (Evt *)&buf.vevent, SMMU_SEC_SID_NS);
- }
- 
- static void smmuv3_accel_free_veventq(SMMUv3AccelState *accel)
-diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-index 1af6d5da7dd..088d206d66a 100644
---- a/hw/arm/smmuv3.c
-+++ b/hw/arm/smmuv3.c
-@@ -149,9 +149,9 @@ static MemTxResult queue_write(SMMUQueue *q, Evt *evt_in)
-     return MEMTX_OK;
- }
- 
--static MemTxResult smmuv3_write_eventq(SMMUv3State *s, Evt *evt)
-+static MemTxResult smmuv3_write_eventq(SMMUv3State *s, SMMUSecSID sec_sid,
-+                                       Evt *evt)
+-static inline int smmu_enabled(SMMUv3State *s)
++static inline int smmu_enabled(SMMUv3State *s, SMMUSecSID sec_sid)
  {
 -    SMMUSecSID sec_sid = SMMU_SEC_SID_NS;
      SMMUv3RegBank *bank = smmuv3_bank(s, sec_sid);
-     SMMUQueue *q = &bank->eventq;
-     MemTxResult r;
-@@ -175,14 +175,14 @@ static MemTxResult smmuv3_write_eventq(SMMUv3State *s, Evt *evt)
-     return MEMTX_OK;
+     return FIELD_EX32(bank->cr[0], CR0, SMMUEN);
+ }
+@@ -69,16 +68,16 @@ static inline uint32_t smmuv3_idreg(int regoffset)
+     return smmuv3_ids[regoffset / 4];
  }
  
--void smmuv3_propagate_event(SMMUv3State *s, Evt *evt)
-+void smmuv3_propagate_event(SMMUv3State *s, Evt *evt, SMMUSecSID sec_sid)
+-static inline bool smmuv3_eventq_irq_enabled(SMMUv3State *s)
++static inline bool smmuv3_eventq_irq_enabled(SMMUv3State *s,
++                                             SMMUSecSID sec_sid)
  {
+-    SMMUSecSID sec_sid = SMMU_SEC_SID_NS;
+     SMMUv3RegBank *bank = smmuv3_bank(s, sec_sid);
+     return FIELD_EX32(bank->irq_ctrl, IRQ_CTRL, EVENTQ_IRQEN);
+ }
+ 
+-static inline bool smmuv3_gerror_irq_enabled(SMMUv3State *s)
++static inline bool smmuv3_gerror_irq_enabled(SMMUv3State *s,
++                                             SMMUSecSID sec_sid)
+ {
+-    SMMUSecSID sec_sid = SMMU_SEC_SID_NS;
+     SMMUv3RegBank *bank = smmuv3_bank(s, sec_sid);
+     return FIELD_EX32(bank->irq_ctrl, IRQ_CTRL, GERROR_IRQEN);
+ }
+@@ -123,23 +122,21 @@ static inline void queue_cons_incr(SMMUQueue *q)
+     q->cons = deposit32(q->cons, 0, q->log2size + 1, q->cons + 1);
+ }
+ 
+-static inline bool smmuv3_cmdq_enabled(SMMUv3State *s)
++static inline bool smmuv3_cmdq_enabled(SMMUv3State *s, SMMUSecSID sec_sid)
+ {
+-    SMMUSecSID sec_sid = SMMU_SEC_SID_NS;
+     SMMUv3RegBank *bank = smmuv3_bank(s, sec_sid);
+     return FIELD_EX32(bank->cr[0], CR0, CMDQEN);
+ }
+ 
+-static inline bool smmuv3_eventq_enabled(SMMUv3State *s)
++static inline bool smmuv3_eventq_enabled(SMMUv3State *s, SMMUSecSID sec_sid)
+ {
+-    SMMUSecSID sec_sid = SMMU_SEC_SID_NS;
+     SMMUv3RegBank *bank = smmuv3_bank(s, sec_sid);
+     return FIELD_EX32(bank->cr[0], CR0, EVENTQEN);
+ }
+ 
+-static inline void smmu_write_cmdq_err(SMMUv3State *s, uint32_t err_type)
++static inline void smmu_write_cmdq_err(SMMUv3State *s, uint32_t err_type,
++                                       SMMUSecSID sec_sid)
+ {
+-    SMMUSecSID sec_sid = SMMU_SEC_SID_NS;
+     SMMUv3RegBank *bank = smmuv3_bank(s, sec_sid);
+     bank->cmdq.cons = FIELD_DP32(bank->cmdq.cons, CMDQ_CONS, ERR, err_type);
+ }
+diff --git a/hw/arm/smmuv3-accel.c b/hw/arm/smmuv3-accel.c
+index 91df3362215..84d6718173c 100644
+--- a/hw/arm/smmuv3-accel.c
++++ b/hw/arm/smmuv3-accel.c
+@@ -323,7 +323,7 @@ bool smmuv3_accel_install_ste(SMMUv3State *s, SMMUDevice *sdev, int sid,
+      * attach/alloc fails, since the Guest–Host SID mapping stays
+      * valid as long as the device is behind the accelerated SMMUv3.
+      */
+-    if (!smmu_enabled(s)) {
++    if (!smmu_enabled(s, SMMU_SEC_SID_NS)) {
+         hwpt_id = smmuv3_accel_gbpa_hwpt(s, accel);
+     } else {
+         config = STE_CONFIG(&ste);
+@@ -558,7 +558,7 @@ bool smmuv3_accel_alloc_veventq(SMMUv3State *s, Error **errp)
+         return true;
+     }
+ 
+-    if (!smmuv3_eventq_enabled(s)) {
++    if (!smmuv3_eventq_enabled(s, sec_sid)) {
+         return true;
+     }
+ 
+diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
+index a25bbe5457a..1af6d5da7dd 100644
+--- a/hw/arm/smmuv3.c
++++ b/hw/arm/smmuv3.c
+@@ -60,7 +60,7 @@ static void smmuv3_trigger_irq(SMMUv3State *s, SMMUIrq irq,
+ 
+     switch (irq) {
+     case SMMU_IRQ_EVTQ:
+-        pulse = smmuv3_eventq_irq_enabled(s);
++        pulse = smmuv3_eventq_irq_enabled(s, sec_sid);
+         break;
+     case SMMU_IRQ_PRIQ:
+         qemu_log_mask(LOG_UNIMP, "PRI not yet supported\n");
+@@ -80,7 +80,7 @@ static void smmuv3_trigger_irq(SMMUv3State *s, SMMUIrq irq,
+         bank->gerror ^= new_gerrors;
+         trace_smmuv3_write_gerror(new_gerrors, bank->gerror);
+ 
+-        pulse = smmuv3_gerror_irq_enabled(s);
++        pulse = smmuv3_gerror_irq_enabled(s, sec_sid);
+         break;
+     }
+     }
+@@ -156,7 +156,7 @@ static MemTxResult smmuv3_write_eventq(SMMUv3State *s, Evt *evt)
+     SMMUQueue *q = &bank->eventq;
      MemTxResult r;
  
--    trace_smmuv3_propagate_event(smmu_event_string(EVT_GET_TYPE(evt)),
-+    trace_smmuv3_propagate_event(sec_sid, smmu_event_string(EVT_GET_TYPE(evt)),
-                                  EVT_GET_SID(evt));
-     QEMU_LOCK_GUARD(&s->mutex);
--    r = smmuv3_write_eventq(s, evt);
-+    r = smmuv3_write_eventq(s, sec_sid, evt);
-     if (r != MEMTX_OK) {
-         smmuv3_trigger_irq(s, SMMU_IRQ_GERROR, R_GERROR_EVENTQ_ABT_ERR_MASK);
+-    if (!smmuv3_eventq_enabled(s)) {
++    if (!smmuv3_eventq_enabled(s, sec_sid)) {
+         return MEMTX_ERROR;
      }
-@@ -191,7 +191,7 @@ void smmuv3_propagate_event(SMMUv3State *s, Evt *evt)
+ 
+@@ -191,8 +191,9 @@ void smmuv3_propagate_event(SMMUv3State *s, Evt *evt)
  void smmuv3_record_event(SMMUv3State *s, SMMUEventInfo *info)
  {
      Evt evt = {};
--    SMMUSecSID sec_sid = SMMU_SEC_SID_NS;
-+    SMMUSecSID sec_sid = info->sec_sid;
++    SMMUSecSID sec_sid = SMMU_SEC_SID_NS;
  
-     if (!smmuv3_eventq_enabled(s, sec_sid)) {
+-    if (!smmuv3_eventq_enabled(s)) {
++    if (!smmuv3_eventq_enabled(s, sec_sid)) {
          return;
-@@ -271,7 +271,7 @@ void smmuv3_record_event(SMMUv3State *s, SMMUEventInfo *info)
-         g_assert_not_reached();
      }
  
--    smmuv3_propagate_event(s, &evt);
-+    smmuv3_propagate_event(s, &evt, sec_sid);
-     info->recorded = true;
- }
+@@ -1126,7 +1127,7 @@ static IOMMUTLBEntry smmuv3_translate(IOMMUMemoryRegion *mr, hwaddr addr,
  
-@@ -885,12 +885,13 @@ bad_cd:
-  * @cfg: output translation configuration which is populated through
-  *       the different configuration decoding steps
-  * @event: must be zero'ed by the caller
-+ * @sec_sid: StreamID Security state
-  *
-  * return < 0 in case of config decoding error (@event is filled
-  * accordingly). Return 0 otherwise.
-  */
- static int smmuv3_decode_config(IOMMUMemoryRegion *mr, SMMUTransCfg *cfg,
--                                SMMUEventInfo *event)
-+                                SMMUEventInfo *event, SMMUSecSID sec_sid)
- {
-     SMMUDevice *sdev = container_of(mr, SMMUDevice, iommu);
-     uint32_t sid = smmu_get_sid(sdev);
-@@ -957,7 +958,7 @@ static SMMUTransCfg *smmuv3_get_config(SMMUDevice *sdev, SMMUEventInfo *event)
-                             (sdev->cfg_cache_hits + sdev->cfg_cache_misses));
-         cfg = g_new0(SMMUTransCfg, 1);
+     qemu_mutex_lock(&s->mutex);
  
--        if (!smmuv3_decode_config(&sdev->iommu, cfg, event)) {
-+        if (!smmuv3_decode_config(&sdev->iommu, cfg, event, SMMU_SEC_SID_NS)) {
-             g_hash_table_insert(bc->configs, sdev, cfg);
+-    if (!smmu_enabled(s)) {
++    if (!smmu_enabled(s, sec_sid)) {
+         if (FIELD_EX32(bank->gbpa, GBPA, ABORT)) {
+             status = SMMU_TRANS_ABORT;
          } else {
-             g_free(cfg);
-@@ -1113,7 +1114,8 @@ static IOMMUTLBEntry smmuv3_translate(IOMMUMemoryRegion *mr, hwaddr addr,
-     SMMUv3RegBank *bank = smmuv3_bank(s, sec_sid);
-     SMMUEventInfo event = {.type = SMMU_EVT_NONE,
-                            .sid = sid,
--                           .inval_ste_allowed = false};
-+                           .inval_ste_allowed = false,
-+                           .sec_sid = sec_sid};
-     SMMUTranslationStatus status;
-     SMMUTransCfg *cfg = NULL;
-     IOMMUTLBEntry entry = {
-@@ -1215,7 +1217,9 @@ static void smmuv3_notify_iova(IOMMUMemoryRegion *mr,
-                                uint64_t num_pages, int stage)
- {
-     SMMUDevice *sdev = container_of(mr, SMMUDevice, iommu);
--    SMMUEventInfo eventinfo = {.inval_ste_allowed = true};
-+    SMMUSecSID sec_sid = SMMU_SEC_SID_NS;
-+    SMMUEventInfo eventinfo = {.sec_sid = sec_sid,
-+                               .inval_ste_allowed = true};
-     SMMUTransCfg *cfg = smmuv3_get_config(sdev, &eventinfo);
-     IOMMUTLBEvent event;
-     uint8_t granule;
-diff --git a/hw/arm/trace-events b/hw/arm/trace-events
-index 579d4b12c21..50fe4af07c5 100644
---- a/hw/arm/trace-events
-+++ b/hw/arm/trace-events
-@@ -41,7 +41,7 @@ smmuv3_cmdq_opcode(const char *opcode) "<--- %s"
- smmuv3_cmdq_consume_out(uint32_t prod, uint32_t cons, uint8_t prod_wrap, uint8_t cons_wrap) "prod:%d, cons:%d, prod_wrap:%d, cons_wrap:%d "
- smmuv3_cmdq_consume_error(const char *cmd_name, uint8_t cmd_error) "Error on %s command execution: %d"
- smmuv3_write_mmio(uint64_t addr, uint64_t val, unsigned size, uint32_t r) "addr: 0x%"PRIx64" val:0x%"PRIx64" size: 0x%x(%d)"
--smmuv3_propagate_event(const char *type, uint32_t sid) "%s sid=0x%x"
-+smmuv3_propagate_event(int sec_sid, const char *type, uint32_t sid) "sec_sid=%d %s sid=0x%x"
- smmuv3_find_ste(uint16_t sid, uint32_t features, uint16_t sid_split) "sid=0x%x features:0x%x, sid_split:0x%x"
- smmuv3_find_ste_2lvl(uint64_t strtab_base, uint64_t l1ptr, int l1_ste_offset, uint64_t l2ptr, int l2_ste_offset, int max_l2_ste) "strtab_base:0x%"PRIx64" l1ptr:0x%"PRIx64" l1_off:0x%x, l2ptr:0x%"PRIx64" l2_off:0x%x max_l2_ste:%d"
- smmuv3_get_ste(uint64_t addr) "STE addr: 0x%"PRIx64
+@@ -1356,7 +1357,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp)
+     SMMUQueue *q = &bank->cmdq;
+     SMMUCommandType type = 0;
+ 
+-    if (!smmuv3_cmdq_enabled(s)) {
++    if (!smmuv3_cmdq_enabled(s, sec_sid)) {
+         return 0;
+     }
+     /*
+@@ -1577,7 +1578,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp)
+                 break;
+             }
+ 
+-            if (!smmu_enabled(s)) {
++            if (!smmu_enabled(s, sec_sid)) {
+                 break;
+             }
+ 
+@@ -1626,7 +1627,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp)
+ 
+     if (cmd_error) {
+         trace_smmuv3_cmdq_consume_error(smmu_cmd_string(type), cmd_error);
+-        smmu_write_cmdq_err(s, cmd_error);
++        smmu_write_cmdq_err(s, cmd_error, sec_sid);
+         smmuv3_trigger_irq(s, SMMU_IRQ_GERROR, R_GERROR_CMDQ_ERR_MASK);
+     }
+ 
+@@ -1646,7 +1647,7 @@ static MemTxResult smmu_writell(SMMUv3State *s, hwaddr offset,
+     case A_GERROR_IRQ_CFG0:
+         return MEMTX_OK;
+     case A_STRTAB_BASE:
+-        if (smmu_enabled(s)) {
++        if (smmu_enabled(s, reg_sec_sid)) {
+             qemu_log_mask(LOG_GUEST_ERROR,
+                           "STRTAB_BASE write ignored: register is RO\n");
+             return MEMTX_OK;
+@@ -1656,7 +1657,7 @@ static MemTxResult smmu_writell(SMMUv3State *s, hwaddr offset,
+         bank->strtab_base = data & SMMU_STRTAB_BASE_RESERVED;
+         return MEMTX_OK;
+     case A_CMDQ_BASE:
+-        if (smmuv3_cmdq_enabled(s)) {
++        if (smmuv3_cmdq_enabled(s, reg_sec_sid)) {
+             qemu_log_mask(LOG_GUEST_ERROR,
+                           "CMDQ_BASE write ignored: register is RO\n");
+             return MEMTX_OK;
+@@ -1669,7 +1670,7 @@ static MemTxResult smmu_writell(SMMUv3State *s, hwaddr offset,
+         }
+         return MEMTX_OK;
+     case A_EVENTQ_BASE:
+-        if (smmuv3_eventq_enabled(s)) {
++        if (smmuv3_eventq_enabled(s, reg_sec_sid)) {
+             qemu_log_mask(LOG_GUEST_ERROR,
+                           "EVENTQ_BASE write ignored: register is RO\n");
+             return MEMTX_OK;
+@@ -1715,7 +1716,7 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
+         bank->cr[1] = data;
+         break;
+     case A_CR2:
+-        if (!smmu_enabled(s)) {
++        if (!smmu_enabled(s, reg_sec_sid)) {
+             /* SMMUEN is acknowledged synchronously in this model. */
+             bank->cr[2] = data;
+         }
+@@ -1748,7 +1749,7 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
+         }
+         break;
+     case A_STRTAB_BASE: /* 64b */
+-        if (smmu_enabled(s)) {
++        if (smmu_enabled(s, reg_sec_sid)) {
+             qemu_log_mask(LOG_GUEST_ERROR,
+                           "STRTAB_BASE write ignored: register is RO\n");
+             return MEMTX_OK;
+@@ -1758,7 +1759,7 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
+         bank->strtab_base = deposit64(bank->strtab_base, 0, 32, data);
+         break;
+     case A_STRTAB_BASE + 4:
+-        if (smmu_enabled(s)) {
++        if (smmu_enabled(s, reg_sec_sid)) {
+             qemu_log_mask(LOG_GUEST_ERROR,
+                           "STRTAB_BASE + 4 write ignored: register is RO\n");
+             return MEMTX_OK;
+@@ -1768,7 +1769,7 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
+         bank->strtab_base = deposit64(bank->strtab_base, 32, 32, data);
+         break;
+     case A_STRTAB_BASE_CFG:
+-        if (smmu_enabled(s)) {
++        if (smmu_enabled(s, reg_sec_sid)) {
+             qemu_log_mask(LOG_GUEST_ERROR,
+                           "STRTAB_BASE_CFG write ignored: register is RO\n");
+             return MEMTX_OK;
+@@ -1789,7 +1790,7 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
+         }
+         break;
+     case A_CMDQ_BASE: /* 64b */
+-        if (smmuv3_cmdq_enabled(s)) {
++        if (smmuv3_cmdq_enabled(s, reg_sec_sid)) {
+             qemu_log_mask(LOG_GUEST_ERROR,
+                           "CMDQ_BASE write ignored: register is RO\n");
+             return MEMTX_OK;
+@@ -1803,7 +1804,7 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
+         }
+         break;
+     case A_CMDQ_BASE + 4:
+-        if (smmuv3_cmdq_enabled(s)) {
++        if (smmuv3_cmdq_enabled(s, reg_sec_sid)) {
+             qemu_log_mask(LOG_GUEST_ERROR,
+                           "CMDQ_BASE + 4 write ignored: register is RO\n");
+             return MEMTX_OK;
+@@ -1817,7 +1818,7 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
+         smmuv3_cmdq_consume(s, &local_err);
+         break;
+     case A_CMDQ_CONS:
+-        if (smmuv3_cmdq_enabled(s)) {
++        if (smmuv3_cmdq_enabled(s, reg_sec_sid)) {
+             qemu_log_mask(LOG_GUEST_ERROR,
+                           "CMDQ_CONS write ignored: register is RO\n");
+             return MEMTX_OK;
+@@ -1826,7 +1827,7 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
+         bank->cmdq.cons = data;
+         break;
+     case A_EVENTQ_BASE: /* 64b */
+-        if (smmuv3_eventq_enabled(s)) {
++        if (smmuv3_eventq_enabled(s, reg_sec_sid)) {
+             qemu_log_mask(LOG_GUEST_ERROR,
+                           "EVENTQ_BASE write ignored: register is RO\n");
+             return MEMTX_OK;
+@@ -1840,7 +1841,7 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
+         }
+         break;
+     case A_EVENTQ_BASE + 4:
+-        if (smmuv3_eventq_enabled(s)) {
++        if (smmuv3_eventq_enabled(s, reg_sec_sid)) {
+             qemu_log_mask(LOG_GUEST_ERROR,
+                           "EVENTQ_BASE + 4 write ignored: register is RO\n");
+             return MEMTX_OK;
+@@ -1850,7 +1851,7 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
+         bank->eventq.base = deposit64(bank->eventq.base, 32, 32, data);
+         break;
+     case A_EVENTQ_PROD:
+-        if (smmuv3_eventq_enabled(s)) {
++        if (smmuv3_eventq_enabled(s, reg_sec_sid)) {
+             qemu_log_mask(LOG_GUEST_ERROR,
+                           "EVENTQ_PROD write ignored: register is RO\n");
+             return MEMTX_OK;
 -- 
 2.34.1
 

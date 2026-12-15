@@ -1,84 +1,85 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41546606A31D
-	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 13:13:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2D77606A31D
+	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 13:13:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VbMLdQmH
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LtzLhDcP
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdSK8-0003zy-38; Tue, 15 Dec 2026 08:12:08 -0500
+	id 1xdSK3-0003uG-9s; Tue, 15 Dec 2026 08:12:03 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xdSJt-0003oj-CG
- for qemu-arm@nongnu.org; Tue, 15 Dec 2026 08:11:55 -0500
-Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
+ id 1xdSJq-0003la-Gp
+ for qemu-arm@nongnu.org; Tue, 15 Dec 2026 08:11:51 -0500
+Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xdSJr-0002Ic-DS
- for qemu-arm@nongnu.org; Tue, 15 Dec 2026 08:11:53 -0500
-Received: by mail-wm1-x329.google.com with SMTP id
- 5b1f17b1804b1-4bc36889656so5691445e9.0
- for <qemu-arm@nongnu.org>; Tue, 15 Dec 2026 05:11:50 -0800 (PST)
+ id 1xdSJo-0002HQ-02
+ for qemu-arm@nongnu.org; Tue, 15 Dec 2026 08:11:50 -0500
+Received: by mail-wm1-x32f.google.com with SMTP id
+ 5b1f17b1804b1-4bd86ee2b3cso4745935e9.1
+ for <qemu-arm@nongnu.org>; Tue, 15 Dec 2026 05:11:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797340310; x=1797945110; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797340306; x=1797945106; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=NyQAQQ2ZiGE4S4X0qeBi0d8qjFPiHj6gGCBAumVgReg=;
- b=VbMLdQmH6kY8P0LsmXu0wuwy1nMOs6DHip9+H3f0kD2EArLs5VW0H1lp9bg6QpGNef
- WjB6ea/SNBQBqLfQacPCXoEDahTvVuFkfc88J9INsEJiQ0jxFTXpLPeCsPLKOQJHi7rt
- n34AMPR4RVLc/dTE2VV102e7WDcefkIqbAndUFJJcmX5kVV3PqE8Lrjk4nbuyj3TySwr
- XwI8MDNqPpuDvfYNcyaCQXPVH8N3uqX5+BTZtcFCzOHH7mMOjRpJUdh0Y9ulOGLVE/w8
- t0iqka9+d1icdU8vpkXoSgMqQx2P4OHCrXVUibgkw7xz8mNpxtEA/90GJwgbroW0c/30
- Wb+A==
+ bh=sy/Q3pls8FK6JQ+M4RCJ4pMSRLhzed+AnQJ72vVMgk8=;
+ b=LtzLhDcPCeLx1maXwjBey2zUMRpx1ISdONFaB+SIXPwyfXOt0wi0SNHsBtLyHQFbda
+ jqUI2ktQHRXAqIx1dJd1mR8ZYqkKPfwUiMd1uGOJzDuq0N9yroycGTOcBSv7plubBdaK
+ Iwsb5oR0xdD2lB/zQlMyM3IQrK07v7DUZVAc4INtAYR4Ez/D5/w/iOkIw5iwqbCLS/k+
+ H6Lh8Cp4rLTukJ0IJNhQxni0JL8HpykNKzXo98GhUIzftrRPEn6pphB9q/4KWhBjA8wa
+ L8hfXFk+ScYacRIUNCYlgY4SH1faU4g6kO7xGQT86I07Wm4KdWCwpsiHtf2paVZscmh5
+ zesw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797340310; x=1797945110;
+ d=1e100.net; s=20260707; t=1797340306; x=1797945106;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=NyQAQQ2ZiGE4S4X0qeBi0d8qjFPiHj6gGCBAumVgReg=;
- b=j5IEu2Ph3usnwCBuXqFfYJKxP4hBxxrlpOu0K+ev7DtorGI5PoAWG3Rg4dulEGVrIm
- 6tcG/DYmqJetnT1UKIzPIzprx/k+USkbYJXFfhv5VXBSJ/SlmLPZ23V0vW7oM0XZhelz
- kuSjU0mxfW9wsWVpNNZUZWhEuYHBB9o7XigaQ1VK105ef12f/oPTWfZpsgjXq58DDfKT
- W/HrMdlxcM69W2HRU53dm97fjsmVqq2aQjVGxwClAZ/p/GFn+wkUTlRIVrMu6oBYGUSk
- TfubgxmXgcW2jEJUoOyfOjWJ0JjJPIzipSCkJQ017mHNr5WBkaWxrf+C6FJLgmCHg70S
- QYnQ==
+ bh=sy/Q3pls8FK6JQ+M4RCJ4pMSRLhzed+AnQJ72vVMgk8=;
+ b=0GMZcyov3hdtU+9OMozXuxMwRvBVwfTb03S+32kRinZr3w99JTyw5dJKTGb5WB24lp
+ AJFJPSH3MA85BOKI+S9mXBcP7ZB3A2Y/aOLqphcZtKLhPxrAJxpQ5xwSgN+Ttu1Hgp8m
+ D81kfDuhEvo86oJTkXY7BFngYi/q83d4MDqbzP6KusfsKjzJWgeePANKDddk0ogCL3ce
+ t/9/KR6zxnT8Y3qiR0SafE+iht4lzMhwa4zpqVeHwIxI+bbE3aHVqwpMi1pUFRExRkKf
+ ooGCdxplS9+ky0vI4ygErqRivunGuQVNPd+dnvmcW54kuIVEzZypXTuJo7yKp0g/ZBAY
+ +dyg==
 X-Forwarded-Encrypted: i=1;
- AL+hErGIENuRBtFm5o1XMpj2BmPtPwwFou3gtIiDT4B0f4bJRxtQVdva1GdHqxwl3Iklh/hsUFRiiJWYlA==@nongnu.org
-X-Gm-Message-State: AB4q+uGYks3OQozmcJu+FiD7QK8yTopktjCYGQrl7b4IHd8IA/Xv2RgY
- NieJsPE3Y59aDiB4IKya0TTZWWSr4JdcyWampdVqlyQh9iLMaUEEtMb5tfQEubwh3x0=
-X-Gm-Gg: AZFdTZccJwv//S7PyB8HAtliSAbtfKW0DrFKSZ8LD/oCrLq1dK09YHSumDq7TrkDRf7
- tb3iuaW6Ug/W95QbpmSjwmDlmtWFSLfQ7CED7fPNIh05fuD75UV7xEc9k0y8XRKUOd8qr3FxT4C
- SZXdLrFcLjn3UFpKQbhRmvjabNGEipIXTO/9v6HgRDvtdVd1ki9d3R7lPQLlY3gD5n0dV5kYN/A
- TTkOYGGj/UYzt6sSodeRiCfo6WVWmnDPPhRv4s/cthl/jAtSbDMd55qBsmH7niReD/DjNJVYAbE
- dqGtZzFrZh6Cwr80u7Sy3WtyHNXaDJh9cWRnNlFMvhV+usr4Q4f4So+h6P5F7tiNHTQuup79L/m
- PI3dX6TfKpW7W6N/Qdzdh37teSqpmAH8T3zviMNJ7+MIeaurgMKIgjmC50bg5YB8LW0UP63/hKr
- lshEIcRdNK/IBFC4z4ySS/EqYAZUpjywzgz0vqMvX6jMNOjByhexpcT2yhrkD7QCs68NmknjFwV
- d7UZJfn50oCEHdY//d9ELXtq8s7AngrXCw98gjXe7DdqKqxWeLo9DUkLZPYB77FwG7RxzwnmxSw
- HS4NTyanoEj1YdpxgZvUnuuGGVMK/20sfcoRW56a0tS5Fi3qcs2WWZXYAA6MzPcYt8/RjXq2e6/
- vMFDeRTGp6ATDB24UeCjIwp/SI3jzPO2n2FRT4778XzT4lHrzd2vCTkLvHc/5zzzz5kSlZ8DQcw
- ODeOZ1ytU+uV20iDPnqEG68o8EvIUh2VTfPwrT6Sh+EoWojl44lRo=
-X-Received: by 2002:a05:600c:a205:b0:4bc:38f2:701d with SMTP id
- 5b1f17b1804b1-4bc38f27151mr117769755e9.12.1797340309790; 
- Tue, 15 Dec 2026 05:11:49 -0800 (PST)
+ AL+hErGTWPtHFTDhKHTXhDrM0Jb05cHEm4gScKMdATRvYfVj1j352DTIGlguKesFB9kFHzASni6E19i6iw==@nongnu.org
+X-Gm-Message-State: AB4q+uEssBcudm0byvPoRU4RYEUtv5vcO4i64yUn8j8E3Isq5Y/Sp7RR
+ NNPlEkHyJWK6SgOkT60QVmAqeMMIPzZgOCZvNA/743e9MmZ2rbW69agL3P2/NQVkVnA=
+X-Gm-Gg: AZFdTZekxYkyew9WNJ7Gy8Z1ihDCoZySgMHTlbchnuFLALKnVU34eECk0sBI+G0JPdN
+ UISUaLaLLF8pwcoHinL0F3+0dB9eEDYlPHCU/K0PVYHaNJs41SotcMv5ZKrip3ze7vY9wBODrSn
+ 8Odeu7jkBU2ZhEtVojIMiV+nvsTvX90PgGjLZKM8iXMAaf+2VOWIVxqMFVKwyDaXLvzh8e838pv
+ dfWWFmB1Pdl8OKTkYNATNVAGSsqesJb9tmGQt/+egR0do/54mjMHIA5Xj5WpMJ3OyL85UBYFG/+
+ PEfXQkzVLi+tKULIAbxff6gcryv8Kz8nww/AbUDMNk4DqYWmYCUqZh/p93ormkmg9ap7iyQHxE4
+ Qr4gB7PQfO6zHx1T3NbjCtnYYFFJUpIQtwE/7nkxdFqMFNzkYh0cDhmOOABP+74Yi7MzN9pxAyg
+ BsZQpn+QfDgjJ56SwUXXYMdR/oZR7+AH9Wnush7WvICTNrnkUCepSWYQyNBk5w+B753L850wwxG
+ kJy3GpHaBP/0hsxerpslX7sz6OSVBjGgAekvquH9W/9nL+8QsN8l2eA+ZtZ3eoyae++LDFr7WVj
+ PniYTeAtz5t4zsKk6jhb+9AR45vgpuJV6+qYwVBgtp/lAsXWEwI58EqBaAyiQSps7fWeTrp8SDM
+ k9aZz3bsfgzYJIi/anRESDm1VGVPbUCrPTxWnF4Utf0FDgpnKciYjk/pH9xc0c865nPUEg6UUa0
+ WHv9LBgpVuG0bHyAkC+lfRuZ8ADa8DQVH4zP9fwj50jMtm2b/wCRM=
+X-Received: by 2002:a05:600c:4ec7:b0:4bd:9129:6748 with SMTP id
+ 5b1f17b1804b1-4bd91296b26mr9416135e9.13.1797340306264; 
+ Tue, 15 Dec 2026 05:11:46 -0800 (PST)
 Received: from localhost.localdomain ([46.189.47.18])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd8bfb8a17sm45105065e9.5.2026.12.15.05.11.49
+ 5b1f17b1804b1-4bd8bfb8a17sm45105065e9.5.2026.12.15.05.11.45
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Tue, 15 Dec 2026 05:11:49 -0800 (PST)
+ Tue, 15 Dec 2026 05:11:45 -0800 (PST)
 From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
  Paolo Bonzini <pbonzini@redhat.com>, qemu-arm@nongnu.org,
  Peter Maydell <peter.maydell@linaro.org>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@linaro.org>
-Subject: [PATCH 6/8] hw/char/pl011: Consider TX FIFO overrun error
-Date: Tue, 15 Dec 2026 14:11:39 +0100
-Message-ID: <20261215131141.45430-7-mohamed.mediouni@linaro.org>
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@linaro.org>,
+ =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
+Subject: [PATCH 2/8] hw/char/pl011: Add transmit FIFO to PL011State
+Date: Tue, 15 Dec 2026 14:11:35 +0100
+Message-ID: <20261215131141.45430-3-mohamed.mediouni@linaro.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261215131141.45430-1-mohamed.mediouni@linaro.org>
 References: <20261215131141.45430-1-mohamed.mediouni@linaro.org>
@@ -86,8 +87,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::329;
- envelope-from=mohamed.mediouni@linaro.org; helo=mail-wm1-x329.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::32f;
+ envelope-from=mohamed.mediouni@linaro.org; helo=mail-wm1-x32f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -116,80 +117,137 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Philippe Mathieu-Daudé <philmd@linaro.org>
 
-When transmission is disabled, characters are still queued
-to the FIFO which eventually overruns. Report that error
-condition in the status register.
+In order to make the next commit easier to review,
+introduce the transmit FIFO, but do not yet use it.
 
+We only migrate the TX FIFO if it is in use.
+
+When migrating from new to old VM:
+- if the fifo is empty, migration will still work because
+   of the subsection.
+- if the fifo is not empty, the subsection will be ignored,
+  with the only consequence being that some characters will
+  be dropped.
+
+Since the FIFO is created empty, we don't need a migration
+pre_load() handler.
+
+Uninline pl011_reset_tx_fifo().
+
+Reviewed-by: Alex Bennée <alex.bennee@linaro.org>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@linaro.org>
-Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
 ---
- hw/char/pl011.c      | 22 ++++++++++++++++++++++
- hw/char/trace-events |  2 ++
- 2 files changed, 24 insertions(+)
+ hw/char/pl011.c         | 37 +++++++++++++++++++++++++++++++++++--
+ include/hw/char/pl011.h |  2 ++
+ 2 files changed, 37 insertions(+), 2 deletions(-)
 
 diff --git a/hw/char/pl011.c b/hw/char/pl011.c
-index 7afca32f60..ad17ad11c3 100644
+index 5ad9e7358d..04b69c4a36 100644
 --- a/hw/char/pl011.c
 +++ b/hw/char/pl011.c
-@@ -61,6 +61,9 @@ DeviceState *pl011_create(hwaddr addr, qemu_irq irq, Chardev *chr)
- /* Data Register, UARTDR */
- #define DR_BE   (1 << 10)
- 
-+/* Receive Status Register/Error Clear Register, UARTRSR/UARTECR */
-+#define RSR_OE  (1 << 3)
-+
- /* Interrupt status bits in UARTRIS, UARTMIS, UARTIMSC */
- #define INT_OE (1 << 10)
- #define INT_BE (1 << 9)
-@@ -157,6 +160,18 @@ static inline unsigned pl011_get_fifo_depth(PL011State *s)
-     return pl011_is_fifo_enabled(s) ? PL011_FIFO_DEPTH : 1;
+@@ -167,11 +167,13 @@ static inline void pl011_reset_rx_fifo(PL011State *s)
+     s->flags |= PL011_FLAG_RXFE;
  }
  
-+static bool pl011_is_tx_fifo_full(PL011State *s)
+-static inline void pl011_reset_tx_fifo(PL011State *s)
++static void pl011_reset_tx_fifo(PL011State *s)
+ {
+     /* Reset FIFO flags */
+     s->flags &= ~PL011_FLAG_TXFF;
+     s->flags |= PL011_FLAG_TXFE;
++
++    fifo8_reset(&s->xmit_fifo);
+ }
+ 
+ static void pl011_fifo_rx_put(void *opaque, uint32_t value)
+@@ -584,6 +586,24 @@ static const VMStateDescription vmstate_pl011_clock = {
+     }
+ };
+ 
++static bool pl011_xmit_fifo_state_needed(void *opaque)
 +{
-+    bool fifo_enabled = pl011_is_fifo_enabled(s);
-+    bool tx_fifo_full = fifo_enabled
-+                        ? fifo8_is_full(&s->xmit_fifo)
-+                        : !fifo8_is_empty(&s->xmit_fifo);
++    PL011State* s = opaque;
 +
-+    trace_pl011_fifo_tx_is_full(fifo_enabled ? "FIFO" : "CHAR", tx_fifo_full);
-+
-+    return tx_fifo_full;
++    return pl011_is_fifo_enabled(s) && !fifo8_is_empty(&s->xmit_fifo);
 +}
 +
- static inline void pl011_reset_rx_fifo(PL011State *s)
- {
-     s->read_count = 0;
-@@ -290,6 +305,13 @@ static void pl011_write_txdata(PL011State *s, uint8_t data)
-                       "PL011 data written to disabled TX UART\n");
-     }
- 
-+    if (pl011_is_tx_fifo_full(s)) {
-+        /* The FIFO is already full. Content remains valid. */
-+        trace_pl011_fifo_tx_overrun();
-+        s->rsr |= RSR_OE;
-+        return;
++static const VMStateDescription vmstate_pl011_xmit_fifo = {
++    .name = "pl011/xmit_fifo",
++    .version_id = 1,
++    .minimum_version_id = 1,
++    .needed = pl011_xmit_fifo_state_needed,
++    .fields = (VMStateField[]) {
++        VMSTATE_FIFO8(xmit_fifo, PL011State),
++        VMSTATE_END_OF_LIST()
 +    }
++};
 +
-     trace_pl011_fifo_tx_put(data);
-     pl011_loopback_tx(s, data);
-     fifo8_push(&s->xmit_fifo, data);
-diff --git a/hw/char/trace-events b/hw/char/trace-events
-index e17622e69d..236ea7ddee 100644
---- a/hw/char/trace-events
-+++ b/hw/char/trace-events
-@@ -67,9 +67,11 @@ pl011_can_receive(uint32_t lcr, unsigned rx_fifo_used, unsigned rx_fifo_depth, u
- pl011_fifo_enable(bool enable) "enable:%u"
- pl011_fifo_rx_put(uint32_t c, unsigned read_count, unsigned rx_fifo_depth) "RX FIFO push char [0x%02x] %d/%u depth used"
- pl011_fifo_rx_full(void) "RX FIFO now full, RXFF set"
-+pl011_fifo_tx_is_full(const char *desc, bool full) "mode:%s full:%u"
- pl011_fifo_tx_put(uint8_t byte) "TX FIFO push char [0x%02x]"
- pl011_fifo_tx_xmit_used(unsigned sent) "TX FIFO used %u chars"
- pl011_fifo_tx_xmit_consumed(unsigned sent) "TX FIFO consumed %u chars"
-+pl011_fifo_tx_overrun(void) "TX FIFO overrun"
- pl011_baudrate_change(unsigned int baudrate, uint64_t clock, uint32_t ibrd, uint32_t fbrd) "new baudrate %u (clk: %" PRIu64 "hz, ibrd: %" PRIu32 ", fbrd: %" PRIu32 ")"
- pl011_receive(size_t size) "recv %zd chars"
+ static int pl011_post_load(void *opaque, int version_id)
+ {
+     PL011State* s = opaque;
+@@ -638,7 +658,11 @@ static const VMStateDescription vmstate_pl011 = {
+     .subsections = (const VMStateDescription * const []) {
+         &vmstate_pl011_clock,
+         NULL
+-    }
++    },
++    .subsections = (const VMStateDescription * []) {
++        &vmstate_pl011_xmit_fifo,
++        NULL
++    },
+ };
  
+ static const Property pl011_properties[] = {
+@@ -652,6 +676,7 @@ static void pl011_init(Object *obj)
+     PL011State *s = PL011(obj);
+     int i;
+ 
++    fifo8_create(&s->xmit_fifo, PL011_FIFO_DEPTH);
+     memory_region_init_io(&s->iomem, OBJECT(s), &pl011_ops, s, "pl011", 0x1000);
+     sysbus_init_mmio(sbd, &s->iomem);
+     for (i = 0; i < ARRAY_SIZE(s->irq); i++) {
+@@ -682,6 +707,13 @@ static int pl011_be_change(void *opaque)
+     return 0;
+ }
+ 
++static void pl011_finalize(Object *obj)
++{
++    PL011State *s = PL011(obj);
++
++    fifo8_destroy(&s->xmit_fifo);
++}
++
+ static void pl011_realize(DeviceState *dev, Error **errp)
+ {
+     PL011State *s = PL011(dev);
+@@ -725,6 +757,7 @@ static const TypeInfo pl011_arm_info = {
+     .parent        = TYPE_SYS_BUS_DEVICE,
+     .instance_size = sizeof(PL011State),
+     .instance_init = pl011_init,
++    .instance_finalize = pl011_finalize,
+     .class_init    = pl011_class_init,
+ };
+ 
+diff --git a/include/hw/char/pl011.h b/include/hw/char/pl011.h
+index 5695787650..e806cf97e6 100644
+--- a/include/hw/char/pl011.h
++++ b/include/hw/char/pl011.h
+@@ -18,6 +18,7 @@
+ #include "hw/core/sysbus.h"
+ #include "chardev/char-fe.h"
+ #include "qom/object.h"
++#include "qemu/fifo8.h"
+ 
+ #define TYPE_PL011 "pl011"
+ OBJECT_DECLARE_SIMPLE_TYPE(PL011State, PL011)
+@@ -53,6 +54,7 @@ struct PL011State {
+     bool migrate_clk;
+     bool logged_disabled_uart;
+     const unsigned char *id;
++    Fifo8 xmit_fifo;
+     /*
+      * Since some users embed this struct directly, we must
+      * ensure that the C struct is at least as big as the Rust one.
 -- 
 2.54.0 (Apple Git-157)
 

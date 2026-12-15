@@ -1,110 +1,99 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E127606A31D
-	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 18:03:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3C6C606A33B
+	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 19:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MeKXv+7W
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=bEgo6+sr
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdWrV-0004Hp-JV; Tue, 15 Dec 2026 13:02:53 -0500
+	id 1xdYNB-00067u-5C; Tue, 15 Dec 2026 14:39:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xdWrT-0004HZ-Pn
- for qemu-arm@nongnu.org; Tue, 15 Dec 2026 13:02:51 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xdWrR-0002Xt-6I
- for qemu-arm@nongnu.org; Tue, 15 Dec 2026 13:02:51 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797357768;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=KRBjfkLqZ0SEuI9PGJZ7FpAWsJKWc99XLmaRgYgD26w=;
- b=MeKXv+7Wu3lPvp9jAHzAYpLiu9Ya7rVmYrqx+SIINnwCgUlDSRfyUyZPPglJjGNQhjMFmL
- 0HTBtPlz7ptxXYjnNQrJ/bZIJXNUGKSvjQrViEMSZO1dV6aIaI2ETcaxlW7SytTa0C7nzc
- lQlnLeAnEXcgJLc/jA3MbjuFQ1NRrj8=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-472-xSLVQAAKNkOKr-NMNTkZBg-1; Tue, 15 Dec 2026 18:02:44 +0000
-X-MC-Unique: xSLVQAAKNkOKr-NMNTkZBg-1
-X-Mimecast-MFC-AGG-ID: xSLVQAAKNkOKr-NMNTkZBg_1797357763
-Received: by mail-wm1-f71.google.com with SMTP id
- 5b1f17b1804b1-4bd7eb04b46so8449435e9.0
- for <qemu-arm@nongnu.org>; Tue, 15 Dec 2026 10:02:44 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
+ id 1xdYN9-00067M-Of
+ for qemu-arm@nongnu.org; Tue, 15 Dec 2026 14:39:39 -0500
+Received: from mail-oi1-x234.google.com ([2607:f8b0:4864:20::234])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
+ id 1xdYN7-0007oJ-ES
+ for qemu-arm@nongnu.org; Tue, 15 Dec 2026 14:39:39 -0500
+Received: by mail-oi1-x234.google.com with SMTP id
+ 5614622812f47-57e4bd7fb1eso469192b6e.0
+ for <qemu-arm@nongnu.org>; Tue, 15 Dec 2026 11:39:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=tenstorrent.com; s=google; t=1797363576; x=1797968376; darn=nongnu.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=3JdFBQTSsTps6tQtdx9tuBRxTCxyp/TOi1NwadCmpeA=;
+ b=bEgo6+srMB5sEzvlTFQs5D93OW9WvudmwSZoQxwziTQmEmjPXotjDHGFEvt1E7zTVC
+ DgbgLRfb5fJ/Cd5ZGm8UKdgLe0CtmlHUruyKF2cb1Oqp5j2fVpvauwF37eso49sBWT+U
+ hSUbeodVtEVvX4vSuIa0dxog0iugY1+a8525AYBs49cZPasyEbtqJPvc9sJDn7iLwZPL
+ Xitfezgfk+d2DkKttGeeJCmFkq9c+1YbJBLttxjY1xq75APcPOo3667AWmLpPSSPbWlG
+ sFB3CtSTIaZjgveFfAzL2yHDM/I7Iueebmd9O/G9QSgAEvGkmqwEcalATNhm6wX3Hh+E
+ u2ww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797357763; x=1797962563;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=KRBjfkLqZ0SEuI9PGJZ7FpAWsJKWc99XLmaRgYgD26w=;
- b=W9buomqiimrpF5H3yk2NkVMxMakzijaxh8jd0N7xK+17LNyYa5ivRKWCgLNinJAQd3
- Ta+sFia/EV8MVHKpFH0NtFGVgV2gP7W11ZecG2TnuXD9sa3QEmdTeqkC0i0fkbLcX5o+
- zaRKQeTPAQFqlMkjDjUXdynUPOHs4GRwiocVXXevcPDNzkz/O8Zqx8smHbwQN3OoMgAf
- eV3bYpUPo7ou6HtFC2rj5FcT/Xz4I4I03OPnr3RmWA2Wsc2F3bnpiyRubKSWhY6cNiA3
- XFiwY2IeBNiEMGqgxJBpYZmUZXqMKF6Ydo9vBMmclWXDnb3+fjsebKYiNc+GKFrUhFeF
- aFeg==
+ d=1e100.net; s=20260707; t=1797363576; x=1797968376;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=3JdFBQTSsTps6tQtdx9tuBRxTCxyp/TOi1NwadCmpeA=;
+ b=ddsk/e1rNnfF1VyqbMUnmGORLaArSzmpqS2SpynwSopJZkXAB+AZ8okvfbSDcsmt1q
+ Su7v0U4oNW3yk4gKyLV5T3dQK/NUtZ/TpIqyYwVZgadZpbon2huc/bhvDKQN3/V813wG
+ mYJfykQA5/J7c3OssjE++U4JEbLpOrZ1X6xalR3Khk5/GbJ+rbNLdwoLLZgyUJgIl4Cp
+ QAPtUh8tcmeCxE6Nl4dvroxx44fi/GR/oZXD/KIMCzgi0ZFNI/82Rx8OothIJi+us5VV
+ lgPbCgm95OQIkJSea9euj4fF+HF3gFJuNf/5vzt7LGvRHhvzIcbS1bXp3WdxNNWVWV1J
+ TNxw==
 X-Forwarded-Encrypted: i=1;
- AL+hErGl7udw2m+Frx22uscJWZzj7y7x0xglh66/ymZ4a6YK5QcxF7oRNFEhJC32nC5fP5V1eoluYyZTNg==@nongnu.org
-X-Gm-Message-State: AB4q+uFRJuE0NWaZM5L10o1TqKhE7AFn666QQk3qnogPu59qcz1jPkSQ
- IGUPFMn7ErDmkjIMP6UsVqSRPggtD8KTeQmPBqirtSVsOUi3oTBBLfQkUN2qrxHIymo2pNTxYZu
- b9L2oFR3jEWZwcdhjQdhETHrtYrVYvUtD7k/Qbcbcvs4Zv+RR7GoozA==
-X-Gm-Gg: AZFdTZdMlNrHILvzYCmFrpQZ6SaBmPp9GdWuZy+SdE/tgCy5iSm2Wl4gF0RME2VSOfu
- UzLppcuaTdlyMw6PzWCIbZk7SZXSmmsAJkvVyh/syC6jXYTzUdTOliQ0CPu0rrMo4SpzbV3pZum
- LBN51rO1Y4IQKpYXUGhvNoIjWUz4EFICStDj5t0Wc9JprOjTNrYuwVXnOGqleoC/xL3l5wgROgu
- UuRqyG7b/zvI9ZXSVD5dkoLN5EkqTAkGjUIR6pd3AjyFN0WKKc5Of98wUcdWZ1iLBKFdZd1nNzH
- YD1B4N1+jYpXcyBikHGa6uLN6prOPx30JBssxT8+2ts+Cag1XsI2jzHkniCViiETQ6R+hGm8MC4
- CNd9ltqNWQ3wz9lgRQ6kFS+R+hIThGsAVGgVkEI/Op4K/sWRmy+WigyIc53KQQvK1bh7NAi/8ie
- Y2wgziGNf0pZPpihqgofLbjSP0hLw=
-X-Received: by 2002:a05:600c:492f:b0:4bd:8fb0:86b7 with SMTP id
- 5b1f17b1804b1-4bd92cd0ae2mr372515e9.11.1797357763401; 
- Tue, 15 Dec 2026 10:02:43 -0800 (PST)
-X-Received: by 2002:a05:600c:492f:b0:4bd:8fb0:86b7 with SMTP id
- 5b1f17b1804b1-4bd92cd0ae2mr371965e9.11.1797357763048; 
- Tue, 15 Dec 2026 10:02:43 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
- ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
+ AL+hErGUJ7EmklH1GxD5j81BxqGn3l10tVhrPLXd+90zOQsKVFnjaSrRGW6mqj0sU9jTZ+uJmZpD51uEng==@nongnu.org
+X-Gm-Message-State: AB4q+uF4SZ+JIF5+N/5GHFL9EQTFBCZ5FIDInKLcQDbj3i93l/CANnZL
+ Iu9tvS1ggSzL08izjbH5kUE+24/6omrsMtTG76iY37qLZmIlzLKfBYnhiNsnnBbzS2M=
+X-Gm-Gg: AZFdTZcu2EvcbcZex3nU5nBlTZlK8F/VwIC6FSyP/64urppstjHoklLl1dhLytrmeiz
+ 3XqEZR0UbzkOOKPFg2njtfNgMeA9icAsDtjaYbOph4FLU8qtR+VzQvU5d8yS9dywCweB4d1ItZ1
+ O7gEngCSnJpocLbzHX7JHyV1K4eCOYn6ItMnwMTvam0FtdkjDLdLS9tnNNTY4Ik5+FYMmpRLbwN
+ dqu/Vz2qdhozYc/x8EfqM/vFgJf7myqpq8IMr2ubCUBW/yehmkdQEB8H4BQcX077bBiqWkCzP1X
+ T1GGgd3dWvdFGUmtuSUUz19FlFm2Y4XAfYexzU+pfLwQKJZ7xska41+RAMnUbWR1FugW2gBhdE1
+ mwDTYij5GlzYUhQN+rawKVe8yvZ8anzBMhfA65D89IdyDSDoxdSQL0UcOiOleHbMLR+LJaZz4IT
+ ab5DMI6FRJZKEWq8pypACUGjH7k3IMnlzn2D1+fbJO9tslNZfxwLiyP/qOX5H6IlfM8VHns6WRw
+ nOG0Z/Yr6O4T1qqVrXI7U/fPg75w4/Md+PgDpWZLkaXaK681jIK5MukLdABc1lfJiOHPlJ0bMQg
+ BmOro5sm6B1ys+QpYV5ULJZWJfHJ07J6b8Ljv/XRsofGBydq+cG3MUnRxG0Rxufb+GwLxKinDkI
+ z30k=
+X-Received: by 2002:a05:6808:1b24:b0:580:313b:1e44 with SMTP id
+ 5614622812f47-581e56cc52bmr698759b6e.37.1797363575852; 
+ Tue, 15 Dec 2026 11:39:35 -0800 (PST)
+Received: from [10.200.24.109] ([12.55.13.134])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd9281aa29sm3968945e9.0.2026.12.15.10.02.41
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 15 Dec 2026 10:02:42 -0800 (PST)
-Message-ID: <ba46ad7c-4fc5-4325-9bb2-95b5fcb6836a@redhat.com>
-Date: Tue, 15 Dec 2026 19:02:41 +0100
+ 5614622812f47-58043a11495sm2006273b6e.1.2026.12.15.11.39.35
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 15 Dec 2026 11:39:35 -0800 (PST)
+From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Subject: [PATCH 00/17] Designware PCIe fixes and new functionality
+Date: Tue, 15 Dec 2026 13:39:21 -0600
+Message-Id: <20261215-asrinivasan-designware_pcie_fixes-v1-0-835d3802030d@oss.tenstorrent.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/6] hw/arm/smmuv3: Fix CMD_ATC_INV and register accesses
-To: Tao Tang <tangtao1634@phytium.com.cn>,
- Peter Maydell <peter.maydell@linaro.org>, Eric Auger <eric.auger@redhat.com>
-Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
- =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Mostafa Saleh <smostafa@google.com>, Chao Liu <chao.liu@processmission.com>,
- Chen Baozi <chenbaozi@phytium.com.cn>,
- Jim MacArthur <jim.macarthur@linaro.org>
-References: <20261215034315.2845346-1-tangtao1634@phytium.com.cn>
-From: Eric Auger <eauger@redhat.com>
-In-Reply-To: <20261215034315.2845346-1-tangtao1634@phytium.com.cn>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: lh_zcMvYNf31nQJxPdKOo3EVm-N2CaEsroAgGwkZ0Dc_1797357763
-X-Mimecast-Originator: redhat.com
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=eauger@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -42
-X-Spam_score: -4.3
-X-Spam_bar: ----
-X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+X-B4-Tracking: v=1; b=H4sIAGmXIWsC/yXMQQrCMBBG4auUWRtIQirqVUTKmP6t42IsmVqF0
+ rsbdfnx4K1kKAKjU7NSwSImD60Iu4byjXWEk76aoo/7EEPr2IqoLGysrofJqC8u6KYs6AZ5w5x
+ P4cjtwQ+JE9XPVPALdXO+/G3P6x15/o5p2z7H/4hkhQAAAA==
+X-Change-ID: 20261215-asrinivasan-designware_pcie_fixes-0419a580f4a4
+To: qemu-devel@nongnu.org
+Cc: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org, 
+ Bernhard Beschow <shentey@gmail.com>, Joel Stanley <joel@jms.id.au>, 
+ "Michael S. Tsirkin" <mst@redhat.com>, 
+ Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+X-Mailer: b4 0.15.1
+Received-SPF: pass client-ip=2607:f8b0:4864:20::234;
+ envelope-from=asrinivasan@tenstorrent.com; helo=mail-oi1-x234.google.com
+X-Spam_score_int: -19
+X-Spam_score: -2.0
+X-Spam_bar: --
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -116,57 +105,83 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Peter,
+This series consists of fixes and feature enhancements to the designware
+pcie controller model in QEMU. This controller is currently used by
+some iMX6-8 machines, but endpoints connected to the controller do not
+function once linux boots.
 
-On 12/15/26 4:43 AM, Tao Tang wrote:
-> Hi all,
-> 
-> I've split patches 20-25 out of the v6 Secure SMMUv3 series [1].
-> These changes apply to the existing SMMUv3 model and can be merged
-> independently. I've kept all changes related to Secure state in the
-> Secure SMMUv3 series.
-> 
-> The first patch fixes the checks for CMD_ATC_INV. The remaining patches
-> handle MSI configuration registers when MSI is unsupported and guard
-> writes to CR2, the stream table registers and the queue registers.
-> 
-> I'll send v7 of the Secure SMMUv3 series on top of these patches.
-> GitLab CI passed on the full v7 branch, including these six patches [2].
+The first 8 patches are fixes to the controller to get it working on
+these existing machines. A test is also added to the imx8mp-evk machine
+that exercises the controller with virtio-blk (with iommu_platform=on)
+and e1000 endpoints. These tests should ensure the MSI, DMA and IO
+address space work properly with this controller. Some of these fixes
+are adapted from Bernhard Beschow's series from last year [1].
 
-This prerequisite series of fixes have collected reviews. Please consider pulling it.
+The remaining 9 patches add additional functionality to the controller.
+Some of the features added are: greater than 4G window sizes, IO address
+space that sits on 32-bit addresses, unrolled iATU region, multiple RCs
+in the same machine and instantiating the controller in a machine that
+has it's own IOMMU. Many of these features are configurable options of
+the designware IP, and qdev properties are used to enable/disable these
+features.
 
-Thank you in advance
+These features are needed to get the designware pcie controller working
+on RISC-V machines like the spacemit-k3 (being added to qemu here[2])
+and tt-atlantis [3]. PCIe support will be added to these machines in
+the future.
 
-Eric
+One missing feature from the controller (that these RISC-V systems
+with this IP have) is support for more than 4 inbound/outbound
+viewports. This is however not needed at the moment as the 4 outbound
+viewports the controller implements covers the PCIe ranges that the host
+needs to access(CFG, IO, MMIO32 and MMIO64).
 
-> 
-> Best regards,
-> Tao
-> 
-> [1] https://lore.kernel.org/qemu-devel/20261114154623.3599750-1-tangtao1634@phytium.com.cn/
-> [2] https://gitlab.com/TaoTang/qemu/-/pipelines/3197207573
-> 
-> Tao Tang (6):
->   hw/arm/smmuv3: Fix ATC invalidation command checks
->   hw/arm/smmuv3: Make GERROR_IRQ_CFG registers RES0 without MSI
->   hw/arm/smmuv3: Ignore CR2 writes while the SMMU is enabled
->   hw/arm/smmuv3: Guard stream table register writes
->   hw/arm/smmuv3: Guard command queue register writes
->   hw/arm/smmuv3: Guard event queue register writes
-> 
->  include/hw/arm/smmuv3-common.h |   3 +
->  hw/arm/smmuv3.c                | 151 +++++++++++++++++++++++++--------
->  2 files changed, 118 insertions(+), 36 deletions(-)
-> 
-> 
-> base-commit: 20c0565dea3cafee2ac9f1e9e28b4ee2b1df7746
+[1] https://lore.kernel.org/qemu-devel/20250820211932.27302-1-shentey@gmail.com/
+[2] https://lore.kernel.org/qemu-riscv/20261129-spacemit_k3-v2-0-462c078463e9@oss.tenstorrent.com/
+[3] https://www.qemu.org/docs/master/system/riscv/tt_atlantis.html
+
+Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+---
+Anirudh Srinivasan (13):
+      hw/pci-host/designware: check only the TYPE field of CR1 register
+      hw/pci-host/designware: calculate viewport size correctly in 64-bit scenarios
+      hw/pci-host/designware: Pass unmatched inbound accesses through to system memory
+      tests/functional: Exercise the designware pcie controller in imx8mp_evk tests
+      hw/pci-host/designware: Allow configuring IP version register
+      hw/pci-host/designware: Add support for larger than 4G windows
+      hw/pci-host/designware: Support multiple root complexes in a machine
+      hw/pci-host/designware: Move atu register handling to separate function
+      hw/pci-host/designware: Support unrolled iATU region
+      hw/pci-host/designware: Support controllers that are behind an iommu
+      hw/pci-host/designware: Allow customizing cpu-memory pointer used for configuring windows
+      hw/pci: Clear upper 16 bits of IO base/limit register on bridge reset
+      hw/pci-host/designware: Support 32-bit I/O addresses
+
+Bernhard Beschow (4):
+      hw/pci-host/designware: Implement I/O space
+      hw/pci-host/designware: Fix I/O range
+      hw/pci-host/designware: Implement device reset
+      hw/arm/fsl-imx8mp: Do not map PCI window as unimplemented
+
+ hw/arm/fsl-imx8mp.c                         |   1 +
+ hw/pci-host/designware.c                    | 431 ++++++++++++++++++++++------
+ hw/pci/pci_bridge.c                         |   2 +
+ include/hw/pci-host/designware.h            |  23 +-
+ tests/functional/aarch64/test_imx8mp_evk.py | 111 ++++---
+ 5 files changed, 444 insertions(+), 124 deletions(-)
+---
+base-commit: f210851c088e477e9b79fa906b60c4f15a8bb011
+change-id: 20261215-asrinivasan-designware_pcie_fixes-0419a580f4a4
+
+Best regards,
+--  
+Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 
 

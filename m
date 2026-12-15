@@ -1,115 +1,105 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62CBA606A321
-	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 14:27:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=DHY3EpoT
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16CCF606A31D
+	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 14:48:06 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdTUz-0001yN-KF; Tue, 15 Dec 2026 09:27:26 -0500
+	id 1xdTon-0000ds-WE; Tue, 15 Dec 2026 09:47:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <marcandre.lureau@gmail.com>)
- id 1xdTUw-0001wO-Cl
- for qemu-arm@nongnu.org; Tue, 15 Dec 2026 09:27:22 -0500
-Received: from mail-dy1-x132b.google.com ([2607:f8b0:4864:20::132b])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <marcandre.lureau@gmail.com>)
- id 1xdTUt-0002uf-B3
- for qemu-arm@nongnu.org; Tue, 15 Dec 2026 09:27:22 -0500
-Received: by mail-dy1-x132b.google.com with SMTP id
- 5a478bee46e88-386ab9ab619so1291369eec.1
- for <qemu-arm@nongnu.org>; Tue, 15 Dec 2026 06:27:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797344838; cv=none;
- d=google.com; s=arc-20260327;
- b=jHlfpV6kppHrSNEZWEELqTNR9EqUPNZulaFxJ8ygowm/5XOecQx4wQOHzieRNJzRqb
- UDLO2zt5tSXoOiGiudzkI7f7gJ+ftaGmHoO6YREFvwscMFtNKWYNTDUSpW6ZYKPcXgzp
- cBkbRTA7ASN/Oy7DjNiCWuKkeoN8o/gGGn/DEAp6lpwQaXRSpwj6ajnHu546kBImfFaU
- iXhAxlTLb1n3ybmnG+wlSYsnq21632foL06OzO2ZwxZMJ+7HkuSD+cxE+csTG6I72MP+
- wmn7DGVkF0J3G+ImP+FGh37DUWtW1MDH4CXW/D23i0SYFZWl+Ycox+/hQoEr9bYfi03n
- rMaA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=B+eoEM0JQgIrGeeBQNS/1Bl1LFJRhYbDE2uQvgCtNTY=;
- fh=F7QX3n5ihOJdjjrNL/OMzpdCyWnXj6Lb7UTbsMaAPMg=;
- b=Kc7Mu3K8HEZlkxN/QKSjUutD9BwtQktryVZqWkEQbI/eNS36Z1y0VO/jVvXI3/hLUz
- qccnbCL9zbD1etJI2L/RA03d/s4ISYBcpdhHDSEsmtgXEL+N3aem0RsWROMEcJJSM5hL
- Pw/4qQ7qZcYTiBGzUez1ESQSH5lCckdelHCTHjzgzH0b1acI32J78TY3KLui3vpXPXqs
- 21WCbDjokxLLB73I56n4iGCSWr6B7zr6IcdrgL+3hza7zUsZDZdMRNoX6y/keuW0rlHz
- nlYu1AicUu+h2qvVmFHwWCICF6GtefDD9fdxLVix9R49f3XGJxphHao2kRnjkto6X869
- OWHQ==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1797344838; x=1797949638; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=B+eoEM0JQgIrGeeBQNS/1Bl1LFJRhYbDE2uQvgCtNTY=;
- b=DHY3EpoTz/Ak5GEywdVmluIOw79S7GChfmfzXfx8bawC8SeJAI7KYmyBWcfKXjcWs7
- FuzCX4hkS16Dfny4cfPPxW+kKj91TvOQxXAFzMqEkoWaiFkCJtubIqL7IHsh2ATdxkN9
- W9uu9+3P3w7uuWYvNFOrVD2XlT3dmRtenfimz5dUWusVvya2/gKwB/MbTRj0075N1RMC
- RTuov3nhiWxvn4gX4BJA1iqPjzcDLrzfkU+sR5OIAcsge6SXeudDk1GA5/dNzXtpZgSm
- FUEyU9W8069E8GmrsMdYDBMZMxPMkW2B71bqZlASPFkX9RaYHq2SL/dxaxX5vbYXI4Jk
- TZaw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797344838; x=1797949638;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=B+eoEM0JQgIrGeeBQNS/1Bl1LFJRhYbDE2uQvgCtNTY=;
- b=cxtuQJHED5dive9rF+pKpUHIgb1V5CwJnxK+ZRsdzhVmZc5lRGqyZO8eeryAc7HT4k
- HoLgBfUwGzjggBbGm/ZNQXJh6rRdzSPMDpwDjk9//99Uz+Ns9kv6Pf5n4+9abFUUdcJs
- 2whR8vj3lsVGu+2Mx+Y64Rf7JBG70AaSEy09isBbE7K5ovE1tyjBTHdAkW3O2PFOmAgH
- BNtMK3ssDJMQ1Jn5qIbbsOKZM+JWZHhulhlp1VKgzmicSkAkQbHewjsuluHT0qREl9VS
- KINNlGIVLS8B17m/ij8DYd8srnAouwiNsxkEj6zPRgIyc1xPqyyf1NdBmLQy8UzuqunJ
- BqMg==
-X-Forwarded-Encrypted: i=1;
- AL+hErHpr5/843B/m3xoQVU1luNriQx35n8U6NwkfCetgmz0xevJPQZaBN0uMSRbmcVcjQgHL9uIhWTGaQ==@nongnu.org
-X-Gm-Message-State: AB4q+uHUROngxAq5HxDaGQh2h3pkW/mAlfJMbtyCpnV85mIfqXz7HliC
- S68zWIAczMaSOPyJSkiyLGdmJaRwiQEzbVwOlnqp83qXOPzf4L8HOApj7zs8sHldOuJ8TUiHxO1
- 8SpzkGxJXQAHa60Ep5BnlY2s7299KIXc=
-X-Gm-Gg: AZFdTZezABLNKyRqR7oVHy7mzWfbSYIEnT1AQDMau8hpsdAxkWleZK8Dbmmf0LfIoFd
- qj3Itu2RVMKc04lTe7kXd21HHdlRnoTyuPxVOr6Wtn2WHICDLhFTZ6qeXpoWiIMFQEbCmLIXLxZ
- 2PGLLWXc9jXlsVpPHboeiLI1izZEg6k6JBdDRyyr95qQHUkGIdEc11cWQCW5GGtvbUc4X3XljaJ
- jLH4plq9L4I76a7LuH1T+uRmzL0kKSsHXFqh7AOJGy2cxqO936wEKxCm8fJEsBU/zdiQIV80gD5
- 9K5npjO5c/2kC8gWIRRA8dCCkwTFdC1vxdywRfMbEbKIkUfRTGwhHO+Ky68hSqZSwIOR30CliAB
- TEaNy2q/GO9ApUmRKxRckvEEasobdZcMNSah+52jgO3AtlZgiPkq7+bO8K/v58IfqapcpIEfhsg
- yPU94BkgHVqOsCng==
-X-Received: by 2002:a05:7300:7241:b0:387:217d:98d with SMTP id
- 5a478bee46e88-38a40b5e706mr2809523eec.32.1797344837510; Tue, 15 Dec 2026
- 06:27:17 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <mhej@vps-ovh.mhejs.net>)
+ id 1xdToi-0000cq-R7; Tue, 15 Dec 2026 09:47:49 -0500
+Received: from vps-ovh.mhejs.net ([145.239.82.108])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <mhej@vps-ovh.mhejs.net>)
+ id 1xdToh-0008Ia-3E; Tue, 15 Dec 2026 09:47:48 -0500
+Received: from MUA
+ by vps-ovh.mhejs.net with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
+ (Exim 4.100.1) (envelope-from <mhej@vps-ovh.mhejs.net>)
+ id 1xdTob-000000024e4-1VFy; Tue, 15 Dec 2026 15:47:41 +0100
+Message-ID: <2828fb7a-23b5-434c-bb00-10daa4e8935e@maciej.szmigiero.name>
+Date: Tue, 15 Dec 2026 15:47:41 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261215141734.52419-1-mohamed.mediouni@linaro.org>
- <20261215141734.52419-2-mohamed.mediouni@linaro.org>
-In-Reply-To: <20261215141734.52419-2-mohamed.mediouni@linaro.org>
-From: =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>
-Date: Tue, 15 Dec 2026 18:27:05 +0400
-X-Gm-Features: Aa3M54qSRiYv1FxrRZ6XeZBf4TIru8xayAm1LpyBTyF6AnLtJ2P9PR6vuo4vObM
-Message-ID: <CAJ+F1CKKdboDRDP+bc6SB_Thg4L70YdRmx1ameRR-qPhfu9m2g@mail.gmail.com>
-Subject: Re: [PATCH v2 01/10] chardev: char-hub: also consider r == 0 as an
- error
-To: Mohamed Mediouni <mohamed.mediouni@linaro.org>
-Cc: qemu-devel@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>, 
- "Michael S. Tsirkin" <mst@redhat.com>, Peter Maydell <peter.maydell@linaro.org>,
- qemu-arm@nongnu.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::132b;
- envelope-from=marcandre.lureau@gmail.com; helo=mail-dy1-x132b.google.com
-X-Spam_score_int: -19
-X-Spam_score: -2.0
-X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, FREEMAIL_FORGED_FROMDOMAIN=0.001,
- FREEMAIL_FROM=0.001, HEADER_FROM_DIFFERENT_DOMAINS=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 07/13] runstate: Start/stop interrupt controllers
+ before/after ordinary devices
+To: Peter Xu <peterx@redhat.com>
+Cc: Avihai Horon <avihaih@nvidia.com>, Alex Williamson <alex@shazbot.org>,
+ =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>,
+ Fabiano Rosas <farosas@suse.de>, Paolo Bonzini <pbonzini@redhat.com>,
+ Peter Maydell <peter.maydell@linaro.org>, Glenn Miles
+ <milesg@linux.ibm.com>, Gautam Menghani <gautam@linux.ibm.com>,
+ Nicholas Piggin <npiggin@gmail.com>,
+ Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ Amit Machhiwal <amachhiw@linux.ibm.com>, qemu-arm@nongnu.org,
+ qemu-ppc@nongnu.org, qemu-devel@nongnu.org,
+ Narayana Murty N <nnmlinux@linux.ibm.com>,
+ Stefan Hajnoczi <stefanha@redhat.com>
+References: <cover.1792758435.git.maciej.szmigiero@oracle.com>
+ <eeedb2ec3c595fb060884d24733a0a4379322178.1792758436.git.maciej.szmigiero@oracle.com>
+ <axh11OnR5RiLjPky@zhexu-thinkpadt14gen5.rmtcaon.csb>
+ <6c2fbd20-7631-4780-92ba-f34b1fc37b49@maciej.szmigiero.name>
+ <ayBUFcXusABEyP6X@zhexu-thinkpadt14gen5.rmtcaon.csb>
+ <590391b6-a17a-4786-8180-d6f21c28950c@nvidia.com>
+ <960a1570-54ac-4a83-a751-35b18f520794@maciej.szmigiero.name>
+ <ayE4TG5YLDsm96Mo@zhexu-thinkpadt14gen5.rmtcaon.csb>
+From: "Maciej S. Szmigiero" <mail@maciej.szmigiero.name>
+Content-Language: en-US, pl-PL
+Autocrypt: addr=mail@maciej.szmigiero.name; keydata=
+ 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
+In-Reply-To: <ayE4TG5YLDsm96Mo@zhexu-thinkpadt14gen5.rmtcaon.csb>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=145.239.82.108;
+ envelope-from=mhej@vps-ovh.mhejs.net; helo=vps-ovh.mhejs.net
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9,
+ HEADER_FROM_DIFFERENT_DOMAINS=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -121,45 +111,58 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 6:23=E2=80=AFPM Mohamed Mediouni
-<mohamed.mediouni@linaro.org> wrote:
->
-> Preparing for having qemu_chr_fe_write return 0 on EAGAIN.
->
-> Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+On 15.12.2026 13:53, Peter Xu wrote:
+> On Tue, Dec 15, 2026 at 01:03:17PM +0100, Maciej S. Szmigiero wrote:
+>>> Hi,
+>>>
+>>> Sorry, I've been busy with other stuff and couldn't follow all the details, so please bear with me.
+>>>
+>>> Indeed, device state transition can be a delicate flow in FW, so I can imagine it'd be useful to have an option to run it serially for debug/testing purposes.
+>>> If you want to drop the prepare_cb() from notifier core, maybe we can implement a VFIO-only serial flow through the notifier->async()? E.g., a lock internal to VFIO?
+>>
+>> I guess you mean using the whole new VFIO device state change framework and its
+>> threads but having a serialization interlock around actual changing of state
+>> operation done by these threads?
+>>
+>> This would still use mostly the new code and new VM state change handler ordering,
+> 
+> IMHO keeping the ordering as legacy code, maintained together with new
+> ordering might be an overkill to QEMU.  We either should choose to keep it
+> to be conservative, or change it, likely not keeping both.
 
-Reviewed-by: Marc-Andr=C3=A9 Lureau <marcandre.lureau@redhat.com>
+The new code is doing the actual state change by calling the old
+vfio_vmstate_change_prepare() and vfio_vmstate_change() VM state change handlers
+anyway so if prepare_cb() was kept implementing the old way in VFIO is just
+matter of registering these two VM state change handlers via
+qdev_add_vm_change_state_handler() as the old code did.
+So it shouldn't be a maintenance burden.
 
-> ---
->  chardev/char-hub.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/chardev/char-hub.c b/chardev/char-hub.c
-> index 05cf722b5b..6c4e620bd9 100644
-> --- a/chardev/char-hub.c
-> +++ b/chardev/char-hub.c
-> @@ -65,8 +65,8 @@ static int hub_chr_write(Chardev *chr, const uint8_t *b=
-uf, int len)
->              continue;
->          }
->          r =3D qemu_chr_fe_write(&d->backends[i].fe, buf, len);
-> -        if (r < 0) {
-> -            if (errno =3D=3D EAGAIN) {
-> +        if (r <=3D 0) {
-> +            if (len !=3D 0) {
->                  /* Set index and expect to be called soon on watch wake =
-up */
->                  d->be_eagain_ind =3D i;
->              }
-> --
-> 2.54.0 (Apple Git-157)
->
->
+But as you wrote below, let's wait for Cédric (and Alex) answer.
+
+>> so wouldn't be optimal from debugging/regression checking perspective.
+>>
+>> I think we should just keep the existing prepare_cb() functionality.
+>> After all, it's already there and does not conflict with the new async notifiers.
+> 
+> IIUC the prepare_cb() is a separate question, even if keeping prepare_cb()
+> we may change the depth ordering for VFIO against other devices.
+> 
+> For prepare_cb() on its own, I think what Avihai suggested sounds like a
+> good idea?  If we think random FW may break with concurrency, a conditional
+> mutex sounds like a good fit and low maint burden (and if Cédric agrees
+> too).
+> 
+> Thanks,
+> 
+
+Thanks,
+Maciej
+
 

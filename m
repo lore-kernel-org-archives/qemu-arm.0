@@ -1,74 +1,61 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F2E4606A321
-	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 15:39:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7193606A31F
+	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 16:20:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VCD6HZIB
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XiVFjAcL
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdUcz-0008QI-7t; Tue, 15 Dec 2026 10:39:47 -0500
+	id 1xdVFc-00082I-7Q; Tue, 15 Dec 2026 11:19:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdUci-0008Ki-OG
- for qemu-arm@nongnu.org; Tue, 15 Dec 2026 10:39:34 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdUcg-0003Z8-Nn
- for qemu-arm@nongnu.org; Tue, 15 Dec 2026 10:39:28 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797349164;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=9xdmQMXSQ7f1djjX0c3ig5JvWhcpddpxRJ1QPd1qY4Q=;
- b=VCD6HZIBqTCd5/fQwPnp9cWeK6IieNydSiafuw6QPvmXtaXDXBTPYr6aNfjCAW06JUOrYM
- gOFkU7+lzc01q845OLRYATrgFJB12XxU++VGdrGlVrMnORekMzIdnmybQDIAU0HwiUr2Y8
- AoEWMFoBtUT4dQS79rPX81BoVrhDweg=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-124-Tt_ewjOcNOS2dQMdPIl3nw-1; Tue,
- 15 Dec 2026 15:39:18 +0000
-X-MC-Unique: Tt_ewjOcNOS2dQMdPIl3nw-1
-X-Mimecast-MFC-AGG-ID: Tt_ewjOcNOS2dQMdPIl3nw_1797349157
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 286E81800476; Tue, 15 Dec 2026 15:39:17 +0000 (UTC)
-Received: from thuth-p1g4.redhat.corp
- (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
- by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 4E395420; Tue, 15 Dec 2026 15:39:15 +0000 (UTC)
-From: Thomas Huth <thuth@redhat.com>
-To: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org,
-	qemu-arm@nongnu.org
-Subject: [PATCH] hw/sensor/max31785: Prohibit possible out-of-bounds array
- accesses
-Date: Tue, 15 Dec 2026 16:39:13 +0100
-Message-ID: <20261215153913.735607-1-thuth@redhat.com>
+ (Exim 4.90_1) (envelope-from <fuad.tabba@linux.dev>)
+ id 1xdVFb-00081h-9F
+ for qemu-arm@nongnu.org; Tue, 15 Dec 2026 11:19:39 -0500
+Received: from out-15.mta0.migadu.com ([2001:41d0:1004:224b::f]
+ helo=mta0.migadu.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <fuad.tabba@linux.dev>)
+ id 1xdVFY-0005kx-Os
+ for qemu-arm@nongnu.org; Tue, 15 Dec 2026 11:19:38 -0500
+X-Envelope-To: qemu-arm@nongnu.org
+DKIM-Signature: a=rsa-sha256; bh=EbJVS2Q9tFUUidOh89sgqXtRXwtKu2JhUE6TbQxxRKY=; 
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797351571; v=1; x=1797956371;
+ b=XiVFjAcLXmpwmRJUXSHPaIcK+xtSz6Daov4QE09X9P5LtggbdFSUgPaOUI4i3S3BfnUrhgje
+ VRdMudcKPqAbGobE0wgixo7MNIaJPMdgIQw7LbYcNN9TR4JOyASrauRw+dxlFu6U/zUbe4LAs1m
+ dQNoTIleKc5YGN9JY9DwZWUE=
+X-Envelope-To: qemu-arm@nongnu.org
+Received: by smtp.migadu.com with ESMTPS id 450b93f2d037495c;
+ Tue, 15 Dec 2026 16:19:31 +0000
+X-Mizu-Trace-ID: 450b93f2d037495c
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Peter Maydell <peter.maydell@linaro.org>
+Cc: qemu-arm@nongnu.org, qemu-devel@nongnu.org, qemu-stable@nongnu.org,
+ Marc Zyngier <maz@kernel.org>, Xuheng Li <xuheng@cs.columbia.edu>,
+ Fuad Tabba <tabba@google.com>
+Subject: [PATCH 1/2] hw/intc/arm_gicv3_cpuif: Record the active priority at
+ the minimum BPR
+Date: Tue, 15 Dec 2026 16:19:29 +0000
+Message-ID: <20261215161930.243705-2-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261215161930.243705-1-fuad.tabba@linux.dev>
+References: <20261215161930.243705-1-fuad.tabba@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
-X-Mimecast-MFC-PROC-ID: Ef5pd0of_gnA6FuzhZcBGeN1UiJSnkajXurrlZhEzsE_1797349157
-X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=thuth@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -42
-X-Spam_score: -4.3
-X-Spam_bar: ----
-X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+Received-SPF: pass client-ip=2001:41d0:1004:224b::f;
+ envelope-from=fuad.tabba@linux.dev; helo=mta0.migadu.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -80,67 +67,86 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The "receive_byte" handlers of a PMBus device can be called with
-pmdev->page set to PB_ALL_PAGES = 0xff. In this case the max31785
-device accesses its mfr_mode[], fault_response[] and time_count[]
-arrays outside of their bounds. For reading, we should follow the
-comment in pmbus_receive_byte():
+When an interrupt is acknowledged, QEMU sets the bit in the Active
+Priority Registers for the interrupt's priority masked with the current
+binary point. The GICv3 architecture specification defines ICC_RPR_EL1
+and ICV_RPR_EL1 as "the group priority as if the BPR for the current
+Exception level and Security state was set to the minimum value of
+BPR".
 
- Reading from all pages will return the value from page 0
+A guest that sets BPR above its minimum and acknowledges an interrupt
+can therefore read a higher priority from ICC_RPR_EL1 than the
+interrupt's. QEMU can also fail to signal a pending interrupt of higher
+priority than the active one, if the pending interrupt's group has a
+lower binary point than the one the active interrupt was acknowledged
+with.
 
-Thus make sure to use page index 0 here.
+Set the bit for the priority at the minimum binary point.
+icv_eoir_write() compares the dropped priority with the priority in the
+list register, which it masks with the current binary point. Mask it
+with the minimum binary point instead.
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5015
-Signed-off-by: Thomas Huth <thuth@redhat.com>
+Reported-by: Xuheng Li <xuheng@cs.columbia.edu>
+Fixes: 227a8653669a ("hw/intc/arm_gicv3: Add IRQ handling CPU interface registers")
+Fixes: b3b48f529fe8 ("hw/intc/arm_gicv3: Implement ICV_ registers EOIR and IAR")
+Fixes: c3f21b065a41 ("hw/intc/arm_gicv3_cpuif: Support vLPIs")
+Cc: qemu-stable@nongnu.org
+Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 ---
- hw/sensor/max31785.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ hw/intc/arm_gicv3_cpuif.c | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/hw/sensor/max31785.c b/hw/sensor/max31785.c
-index 468858a60e4..c5fb62a432c 100644
---- a/hw/sensor/max31785.c
-+++ b/hw/sensor/max31785.c
-@@ -169,6 +169,8 @@ typedef struct MAX31785State {
- static uint8_t max31785_read_byte(PMBusDevice *pmdev)
+diff --git a/hw/intc/arm_gicv3_cpuif.c b/hw/intc/arm_gicv3_cpuif.c
+index 02e1e7c254..c43faa9715 100644
+--- a/hw/intc/arm_gicv3_cpuif.c
++++ b/hw/intc/arm_gicv3_cpuif.c
+@@ -769,8 +769,7 @@ static void icv_activate_irq(GICv3CPUState *cs, int idx, int grp)
+      * by moving it from Pending to Active state, and update the
+      * Active Priority Registers.
+      */
+-    uint32_t mask = icv_gprio_mask(cs, grp);
+-    int prio = ich_lr_prio(cs->ich_lr_el2[idx]) & mask;
++    int prio = ich_lr_prio(cs->ich_lr_el2[idx]);
+     bool nmi = cs->ich_lr_el2[idx] & ICH_LR_EL2_NMI;
+     int aprbit = prio >> (8 - cs->vprebits);
+     int regno = aprbit / 32;
+@@ -788,8 +787,7 @@ static void icv_activate_irq(GICv3CPUState *cs, int idx, int grp)
+ 
+ static void icv_activate_vlpi(GICv3CPUState *cs)
  {
-     MAX31785State *s = MAX31785(pmdev);
-+    uint8_t page = pmdev->page < MAX31785_TOTAL_NUM_PAGES ? pmdev->page : 0;
-+
-     switch (pmdev->code) {
+-    uint32_t mask = icv_gprio_mask(cs, cs->hppvlpi.grp);
+-    int prio = cs->hppvlpi.prio & mask;
++    int prio = cs->hppvlpi.prio;
+     int aprbit = prio >> (8 - cs->vprebits);
+     int regno = aprbit / 32;
+     int regbit = aprbit % 32;
+@@ -1161,8 +1159,7 @@ static void icc_activate_irq(GICv3CPUState *cs, int irq)
+     /* Move the interrupt from the Pending state to Active, and update
+      * the Active Priority Registers
+      */
+-    uint32_t mask = icc_gprio_mask(cs, cs->hppi.grp);
+-    int prio = cs->hppi.prio & mask;
++    int prio = cs->hppi.prio;
+     int aprbit = prio >> (8 - cs->prebits);
+     int regno = aprbit / 32;
+     int regbit = aprbit % 32;
+@@ -1626,7 +1623,7 @@ static void icv_eoir_write(CPUARMState *env, const ARMCPRegInfo *ri,
+     } else {
+         uint64_t lr = cs->ich_lr_el2[idx];
+         int thisgrp = (lr & ICH_LR_EL2_GROUP) ? GICV3_G1NS : GICV3_G0;
+-        int lr_gprio = ich_lr_prio(lr) & icv_gprio_mask(cs, grp);
++        int lr_gprio = ich_lr_prio(lr) & (~0U << (icv_min_vbpr(cs) + 1));
+         bool thisnmi = lr & ICH_LR_EL2_NMI;
  
-     case PMBUS_FAN_CONFIG_1_2:
-@@ -220,7 +222,7 @@ static uint8_t max31785_read_byte(PMBusDevice *pmdev)
-         break;
- 
-     case MAX31785_MFR_MODE:
--        pmbus_send16(pmdev, s->mfr_mode[pmdev->page]);
-+        pmbus_send16(pmdev, s->mfr_mode[page]);
-         break;
- 
-     case MAX31785_MFR_VOUT_PEAK:
-@@ -245,11 +247,11 @@ static uint8_t max31785_read_byte(PMBusDevice *pmdev)
-         break;
- 
-     case MAX31785_MFR_FAULT_RESPONSE:
--        pmbus_send8(pmdev, s->fault_response[pmdev->page]);
-+        pmbus_send8(pmdev, s->fault_response[page]);
-         break;
- 
-     case MAX31785_MFR_TIME_COUNT: /* R/W 32 */
--        pmbus_send32(pmdev, s->time_count[pmdev->page]);
-+        pmbus_send32(pmdev, s->time_count[page]);
-         break;
- 
-     case MAX31785_MFR_TEMP_SENSOR_CONFIG: /* R/W 16 */
+         if (thisgrp == grp && (lr_gprio == dropprio || (thisnmi & nmi))) {
 -- 
-2.56.1
+2.47.3
 
 

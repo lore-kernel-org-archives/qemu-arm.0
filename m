@@ -1,83 +1,83 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21DC8606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94BFC606A336
 	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 19:40:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=YWQAudwH
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=HVid46fR
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdYNJ-0006FV-1i; Tue, 15 Dec 2026 14:39:49 -0500
+	id 1xdYNK-0006Gy-Eu; Tue, 15 Dec 2026 14:39:50 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xdYNF-0006C8-R0
- for qemu-arm@nongnu.org; Tue, 15 Dec 2026 14:39:45 -0500
-Received: from mail-oi1-x22a.google.com ([2607:f8b0:4864:20::22a])
+ id 1xdYNE-0006Aq-Bw
+ for qemu-arm@nongnu.org; Tue, 15 Dec 2026 14:39:44 -0500
+Received: from mail-oi1-x22d.google.com ([2607:f8b0:4864:20::22d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xdYNC-0007q9-B7
- for qemu-arm@nongnu.org; Tue, 15 Dec 2026 14:39:45 -0500
-Received: by mail-oi1-x22a.google.com with SMTP id
- 5614622812f47-57e49de1d8bso624129b6e.2
+ id 1xdYNB-0007ph-NP
+ for qemu-arm@nongnu.org; Tue, 15 Dec 2026 14:39:44 -0500
+Received: by mail-oi1-x22d.google.com with SMTP id
+ 5614622812f47-5722bc8ddc5so422079b6e.2
  for <qemu-arm@nongnu.org>; Tue, 15 Dec 2026 11:39:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1797363581; x=1797968381; darn=nongnu.org;
+ d=tenstorrent.com; s=google; t=1797363580; x=1797968380; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=tEGH/NDT0fn0lXz7BbruxFDcvqorTYgH4qyRoBXo/lg=;
- b=YWQAudwHgeaImaQ9p75ltDSadHjPTXbw8RD5Yj8/BbkB837HrbbvdloRJzuLFlJvtZ
- e6rxUZOC71OnAjypq2iO2wVgrTo4JHasbe/vnZTCJAsbA5eqc1T+bdQmGueNBBXYiGsJ
- 1ikJvmecFe9o67+karIIbRjeqC9XMq6mDOedpx+nf4sLMMK1cUECBjFeS0P4mDXSLUAD
- ULw4DW2ZHXxHxLlN6KVgKeHK2lFfxpVBdBYssZ+UGlstlw25zqqstSWLbkqIwUUOTxb4
- FAUsL4gkY5ZR75tYEaRAYfpgaKxrePgPXy7pPGkEkhmNYKeRkmA3Poo9PQudyJij8YK0
- Qbkw==
+ bh=XlJJU34co6izrl/WcwU/zG3MMZHLMMimy8nlXMIIv/0=;
+ b=HVid46fR81ZhhIbEQh6SVX9fGFiS/lqQNhhmA3VpqRGH0mJ2FXgf56KSFJRLa7/OgQ
+ 9ChyDuO6mNmkgNLxV1aA/Geqhz2Qr8lp+av5qFdlmsn2Cyu0iXXgEmK9rjT4w2eJzLRj
+ 5gNSBN0pY1yk/gTPKHrKCWZGv5ovKeMpvFCj6veCdJ9AuC/GRXN9TFodNOS1xXTKzbSW
+ E3y2+nQM/0iFvV2XIAsRq9sRDXoe1CQR2VArbLTbzp1TU9dRAkgxuPLCAzlsPRAXxeVx
+ Iuf/XhWBJhZTJfXHZGZEqPVM6Sj38jROBIDlp9w+EaZ4KtnK8E0mrK9aw3I3yrRuN+C+
+ GhUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797363581; x=1797968381;
+ d=1e100.net; s=20260707; t=1797363580; x=1797968380;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=tEGH/NDT0fn0lXz7BbruxFDcvqorTYgH4qyRoBXo/lg=;
- b=KsgIpe2ZCZywaWT8uGdUHyR0I/QOkMd2YrFgrcxn427EZY4h7PZPgca5jgzpvNN6MK
- fY565KVLq6sJuSi9cdSe+R3qBGgY4onWugXpCncHStvAA7SGb/x85lEhdrByKJIUQAVz
- wJ61rd7i03Zs4NM9ER0KGgY7EwhQjADou+y1T0A6n7rufCGH82cMU9i2alqfkvR+dOVe
- fvjZfa7abZM5rDf2LM9Y1LEA2jjRD+wDbCjwBT0djIW7L21E1Hwr1TqwM4RzmcAthPHN
- 40iJ6M0/WqEc3TPgTyMPWqZV41/birKp6tXJ74u5w0zvBH9NcILXR7CukQc2KBBYH2vW
- EMow==
+ bh=XlJJU34co6izrl/WcwU/zG3MMZHLMMimy8nlXMIIv/0=;
+ b=m8x8vstkSzASoJSPdqP/MW3zL2L9rNmlTyjPuGMf8BsAOJFO71z1uO2O9KZx76vP/f
+ pMJHMDP60k5GDwY0TaXv/WQe0nHAwLcglnLm9Aek9dHcOQEHhACimYvx5zcdrd1+xpAD
+ 7Q4GjwarKsZWiMmFoqdqhQmoQyma9tfcr4reO522N9eRQk9VykZ1NvxBP8OwsmgecxYK
+ s0MdevLfWELdrbOK8AvG5QxSQZHBl8K42zCp3vRtB0ZHwvD3ZhzjruG/Zxh+sSyDIr2+
+ x7CY707DeeVWkohnibN+qg20x6iPnjiImjMorEY8yGkzRZoJ0kFpONC4MMvaGoSSg3jC
+ +9Zw==
 X-Forwarded-Encrypted: i=1;
- AL+hErFjeyW6iQKpzu6bImNR6BeR16USDql3uoRW9Beq8HsGRxjvQBo5nrP6q+3u550CX0EPTlS0s/oLhQ==@nongnu.org
-X-Gm-Message-State: AB4q+uHg/SWjvJ0YNInkrP0RCCSxoWiL7YdR3AjcCvZg6+PgOcutvCh6
- Dl+GfvTPj6Q9ELtOdwIbRejZYMO+jZZgV/Sf4vmQNWtAiAED8wQ8ZXr0oQDGAw52qXg=
-X-Gm-Gg: AZFdTZcAliYgTx7JnepX4iv7a3Yhq3C9/ESqsCE1klJxrWVGTe1c9oiM3WRjShFwVHW
- ollpYeGUCKkGfo3es/KIjfepnPw261TACkQDFl4th8Vyv3moKaMzs1O9bePNmEY471VTgAeaktJ
- Y6Br13zvyNn+AznyfgfoKTC2U08B5L09KiykJd1ixGPaDDAWY96z+lPLbYVvpVeuXQ+xdzVlaXE
- RzxguS/OSNjS2/0Sid2Lz5zXaqqYFU3NWG9cAmiMJE1t1mKRSDT+7HwqXkU3vhSlyNlLffZ/Pg5
- zk68I3BBowOCuoijR5j5SVBCo5PCU070C5ZwTRWCRd4kr2oFlILIdQjK52tVHZHfFhP0B2yPzgW
- uy4PEYttoSBOrCF9viHdG3d0Z+8aKTr6F4i7OhOm1tJvuBhqcJFGdPPt6mbU/Wa0u4SQh1injh1
- DqjlNLyDBq0K8yJE3wp6i/XGxmV9AZpWvw5xj0YesFIyPQl3SRo1yoFh57NRF1zTaXOmwMxQLh2
- 570e+g0qid3p4hNCHRQPoWo2LMIYQf3ytiWH8S9e18w2xMlDt0KIIh/j/Cxrn72QW9nINe1PFcK
- kY1uCD2W/X4SiaY2rAXiQb4koUHRQTk2veBCcG7cD7TJaks8WHaYxlc9zdsZrTo7XN8jnDvl9ik
- b2ro=
-X-Received: by 2002:a05:6808:5090:b0:572:75e6:1cf3 with SMTP id
- 5614622812f47-581f1e8d39bmr635240b6e.35.1797363581074; 
- Tue, 15 Dec 2026 11:39:41 -0800 (PST)
+ AL+hErGdhziJufzbHYIlzGIra4uO8F8GOacOU8LOSlIaH/fg5jJg5x17c+/FRhmEL+U9ECzuBVdVE9DcYw==@nongnu.org
+X-Gm-Message-State: AB4q+uG6ymTJVF/sfm9ePVaab6tJwSvBMIQc4xFlKMkoOUeZTWzHzKhi
+ o9naR4OVDSfcij7XHEv42HD3Cbfjedfazga88qRZgwjp5ZmU7C2UX0DxgdiSuNfNEyQ=
+X-Gm-Gg: AZFdTZdmuXWc9c510zbREL0Hbe2x1N2yk0U1wNxp7QKBrEcUuqRfwlZdfjUaaEp+aYk
+ wcne+BnZmqKRVyt8OaRzGmiWl7ZumlDEovZ3wUEY2yCuIL1lsCvr9T/PKZ4cAtqWr0SJ1J3jEqp
+ NuOXWQn5JbFeBugOl8x37byn2ltpakUZvE3PK42Tl2cdCkmvklalUtdsoL5reJ+OIlkDLhl7gW8
+ jIzJkmNJxTQXdGaonNNIeI31agZu6a5P/vntZzCBSOzzqyRWal1II27Y5Hf0R6bT/v95uR1i9aD
+ Ap2sHr6tayJ42+aMyY28bsp9UYJHNo4wpTV00aO3uVlhxMtUqwPnTpAKDPOSiBLmdLt1ZAJUd71
+ rf3TwOElmfcEuDwoNH4EoLrsQ5Qd/J1DRa7LFzfTrq92ikfxN3cfywR728PkznK6Pm3U1Wei2K3
+ KGg0Pl88W3GAW3zpS9PYuRFsSd9nXmlG78PflSYzB9VJITWyWu4Y0uehBb6Yf1HzezJiZMFht9T
+ PerCXB5gMgTaJc033J9vl3GGCHUJYwIrIm1q6E9N6ilAhmbMDnGZ3actzpxgXFDVpEd00h6SWjU
+ Czv73FYSur6L7Vde/FzgUfWJRfjs5HDnsmXBskOwVnmG68YRz6LNh9gScNZS/h3wxp2IDxUjiCd
+ WARY=
+X-Received: by 2002:a05:6808:1387:b0:574:54c:4e08 with SMTP id
+ 5614622812f47-581f1dee023mr642909b6e.64.1797363580443; 
+ Tue, 15 Dec 2026 11:39:40 -0800 (PST)
 Received: from [10.200.24.109] ([12.55.13.134])
  by smtp.gmail.com with ESMTPSA id
- 5614622812f47-58043a11495sm2006273b6e.1.2026.12.15.11.39.40
+ 5614622812f47-58043a11495sm2006273b6e.1.2026.12.15.11.39.39
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
  Tue, 15 Dec 2026 11:39:40 -0800 (PST)
 From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Date: Tue, 15 Dec 2026 13:39:29 -0600
-Subject: [PATCH 08/17] tests/functional: Exercise the designware pcie
- controller in imx8mp_evk tests
+Date: Tue, 15 Dec 2026 13:39:28 -0600
+Subject: [PATCH 07/17] hw/arm/fsl-imx8mp: Do not map PCI window as
+ unimplemented
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-asrinivasan-designware_pcie_fixes-v1-8-835d3802030d@oss.tenstorrent.com>
+Message-Id: <20261215-asrinivasan-designware_pcie_fixes-v1-7-835d3802030d@oss.tenstorrent.com>
 References: <20261215-asrinivasan-designware_pcie_fixes-v1-0-835d3802030d@oss.tenstorrent.com>
 In-Reply-To: <20261215-asrinivasan-designware_pcie_fixes-v1-0-835d3802030d@oss.tenstorrent.com>
 To: qemu-devel@nongnu.org
@@ -86,14 +86,14 @@ Cc: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
  "Michael S. Tsirkin" <mst@redhat.com>, 
  Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 X-Mailer: b4 0.15.1
-Received-SPF: pass client-ip=2607:f8b0:4864:20::22a;
- envelope-from=asrinivasan@tenstorrent.com; helo=mail-oi1-x22a.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::22d;
+ envelope-from=asrinivasan@tenstorrent.com; helo=mail-oi1-x22d.google.com
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
 X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -112,161 +112,32 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Update the imx8mp_evk tests to fetch a newer kernel and rootfs from
-tuxboot. PCIe is functional with this kernel, so add 2 tests that
-exercise the designware pcie controller. The first test uses virtio-blk
-with iommu_platform=on so that the DMA path provided by the controller
-is actually used (instead of directly accessing the system's
-address_space_memory). The 2nd test uses the e1000 nic to make sure that
-IO address space is working properly.
+From: Bernhard Beschow <shentey@gmail.com>
 
+Now that populating the PCI window via iATUs is functional, it's no longer
+necessary to cover the PCI window with an unimplemented memory region.
+Previously, this workaround was required because the device model failed to map
+all configured memory regions, which caused Linux to emit backtraces during
+access attempts.
+
+Signed-off-by: Bernhard Beschow <shentey@gmail.com>
 Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 ---
- tests/functional/aarch64/test_imx8mp_evk.py | 111 ++++++++++++++++++----------
- 1 file changed, 71 insertions(+), 40 deletions(-)
+ hw/arm/fsl-imx8mp.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/tests/functional/aarch64/test_imx8mp_evk.py b/tests/functional/aarch64/test_imx8mp_evk.py
-index 2ec421c326..d46c3631d3 100755
---- a/tests/functional/aarch64/test_imx8mp_evk.py
-+++ b/tests/functional/aarch64/test_imx8mp_evk.py
-@@ -1,66 +1,97 @@
- #!/usr/bin/env python3
- #
--# Functional test that boots a Linux kernel and checks the console
-+# Functional tests that boot a Linux kernel on the iMX8MP-EVK
-+# machine, tests SD and PCIe (storage and networking)
- #
- # SPDX-License-Identifier: GPL-2.0-or-later
- 
--from qemu_test import LinuxKernelTest, Asset
-+from qemu_test import (
-+    LinuxKernelTest,
-+    Asset,
-+    exec_command_and_wait_for_pattern,
-+    skipIfMissingCommands,
-+)
- 
- 
- class Imx8mpEvkMachine(LinuxKernelTest):
- 
--    ASSET_IMAGE = Asset(
--        ('https://cloud.debian.org/images/cloud/bookworm/20231210-1590/'
--         'debian-12-generic-arm64-20231210-1590.tar.xz'),
--        '7ebf1577b32d5af6204df74b54ca2e4675de9b5a9fa14f3ff70b88eeb7b3b359')
--
--    KERNEL_OFFSET = 0x51000000
--    KERNEL_SIZE = 32622528
--    INITRD_OFFSET = 0x76000000
--    INITRD_SIZE = 30987766
--    DTB_OFFSET = 0x64F51000
--    DTB_SIZE = 45 * 1024
--
--    def extract(self, in_path, out_path, offset, size):
--        try:
--            with open(in_path, "rb") as source:
--                source.seek(offset)
--                data = source.read(size)
--            with open(out_path, "wb") as target:
--                target.write(data)
--        except (IOError, ValueError) as e:
--            self.log.error(f"Failed to extract {out_path}: {e}")
--            raise
-+    ASSET_KERNEL = Asset(
-+        'https://storage.tuxboot.com/kernels/20261110/6.18.54/arm64/Image.gz',
-+        'e297f12682af7e88735a0aae38e6fbd137192b516ab5f0fc1a81c4bcc3992e80')
-+    ASSET_DTB = Asset(
-+        'https://storage.tuxboot.com/kernels/20261110/6.18.54/arm64/dtbs/freescale/imx8mp-evk.dtb',
-+        '705508513473bce9bf2b5a742cd186f4f792eb5cf5672ed939ee39e19169b8e5')
-+    ASSET_ROOTFS_EXT4 = Asset(
-+        'https://storage.tuxboot.com/buildroot/20241119/arm64/rootfs.ext4.zst',
-+        'a1acaaae2068df4648d04ff75f532aaa8c5edcd6b936122b6f0db4848a07b465')
- 
-+    @skipIfMissingCommands('zstd')
-     def setUp(self):
-         super().setUp()
- 
--        self.image_path = self.scratch_file("disk.raw")
--        self.kernel_path = self.scratch_file("linux")
--        self.initrd_path = self.scratch_file("initrd.zstd")
--        self.dtb_path = self.scratch_file("imx8mp-evk.dtb")
--
--        self.archive_extract(self.ASSET_IMAGE)
--        self.extract(self.image_path, self.kernel_path,
--                     self.KERNEL_OFFSET, self.KERNEL_SIZE)
--        self.extract(self.image_path, self.initrd_path,
--                     self.INITRD_OFFSET, self.INITRD_SIZE)
--        self.extract(self.image_path, self.dtb_path,
--                     self.DTB_OFFSET, self.DTB_SIZE)
-+        self.kernel_path = self.uncompress(self.ASSET_KERNEL)
-+        self.dtb_path = self.ASSET_DTB.fetch()
-+        self.rootfs_path = self.uncompress(self.ASSET_ROOTFS_EXT4)
- 
-     def test_aarch64_imx8mp_evk_usdhc(self):
-         self.require_accelerator("tcg")
-         self.set_machine('imx8mp-evk')
-         self.vm.set_console(console_index=1)
-         self.vm.add_args('-kernel', self.kernel_path,
--                         '-initrd', self.initrd_path,
-                          '-dtb', self.dtb_path,
--                         '-append', 'root=/dev/mmcblk2p1',
--                         '-drive', f'file={self.image_path},if=sd,bus=2,'
-+                         '-append', 'root=/dev/mmcblk2 init=/bin/sh',
-+                         '-drive', f'file={self.rootfs_path},if=sd,bus=2,'
-                                     'format=raw,id=mmcblk2,snapshot=on')
- 
-         self.vm.launch()
--        self.wait_for_console_pattern('Welcome to ')
-+        self.wait_for_console_pattern('mmc2: new high speed SD card at address')
-+        self.wait_for_console_pattern('EXT4-fs (mmcblk2): mounted filesystem')
-+        self.wait_for_console_pattern('sh-5.2#')
-+
-+    def test_aarch64_imx8mp_evk_pcie_virtio_blk(self):
-+        self.require_accelerator("tcg")
-+        self.set_machine('imx8mp-evk')
-+        self.require_device("virtio-blk-pci")
-+        self.vm.set_console(console_index=1)
-+        self.vm.add_args('-kernel', self.kernel_path,
-+                         '-dtb', self.dtb_path,
-+                         '-append', 'root=/dev/vda init=/bin/sh',
-+                         '-drive', f'file={self.rootfs_path},if=none,'
-+                                    'format=raw,id=virtio0,snapshot=on',
-+                         '-device',
-+                         'virtio-blk-pci,drive=virtio0,iommu_platform=on'
-+                         )
-+
-+        self.vm.launch()
-+        self.wait_for_console_pattern('virtio_blk virtio0: [vda]')
-+        self.wait_for_console_pattern('EXT4-fs (vda): mounted filesystem')
-+        self.wait_for_console_pattern('sh-5.2#')
-+
-+    def test_aarch64_imx8mp_evk_pcie_e1000(self):
-+        self.require_accelerator("tcg")
-+        self.require_netdev("user")
-+        self.require_device("e1000")
-+        self.set_machine('imx8mp-evk')
-+        self.vm.set_console(console_index=1)
-+        self.vm.add_args('-kernel', self.kernel_path,
-+                         '-dtb', self.dtb_path,
-+                         '-append', 'root=/dev/mmcblk2 init=/bin/sh',
-+                         '-drive', f'file={self.rootfs_path},if=sd,bus=2,'
-+                                    'format=raw,id=mmcblk2,snapshot=on',
-+                         '-device', 'e1000,netdev=n0',
-+                         '-netdev', 'user,id=n0')
-+
-+        self.vm.launch()
-+        self.wait_for_console_pattern('e1000 0000:01:00.0 eth1:')
-+        self.wait_for_console_pattern('sh-5.2#')
-+        exec_command_and_wait_for_pattern(self,
-+                                          "ip link set eth1 up", "#")
-+        exec_command_and_wait_for_pattern(self,
-+                                          "ip addr add 10.0.2.15/24 dev eth1",
-+                                          "#")
-+        exec_command_and_wait_for_pattern(self,
-+                                          "ping -c 3 10.0.2.2",
-+                                          "64 bytes from 10.0.2.2")
- 
- if __name__ == '__main__':
-     LinuxKernelTest.main()
+diff --git a/hw/arm/fsl-imx8mp.c b/hw/arm/fsl-imx8mp.c
+index fbc094b7db..7d3be59d88 100644
+--- a/hw/arm/fsl-imx8mp.c
++++ b/hw/arm/fsl-imx8mp.c
+@@ -728,6 +728,7 @@ static void fsl_imx8mp_realize(DeviceState *dev, Error **errp)
+         case FSL_IMX8MP_I2C1 ... FSL_IMX8MP_I2C6:
+         case FSL_IMX8MP_OCRAM:
+         case FSL_IMX8MP_PCIE1:
++        case FSL_IMX8MP_PCIE1_MEM:
+         case FSL_IMX8MP_PCIE_PHY1:
+         case FSL_IMX8MP_RAM:
+         case FSL_IMX8MP_SNVS_HP:
 
 -- 
 2.43.0

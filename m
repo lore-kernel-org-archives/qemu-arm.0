@@ -1,26 +1,26 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F607606A31D
-	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 03:44:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 199C2606A33A
+	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 03:44:50 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdJSB-0002Ka-FQ; Mon, 14 Dec 2026 22:43:51 -0500
+	id 1xdJS2-0002IT-L8; Mon, 14 Dec 2026 22:43:42 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xdJS1-0002HJ-4k; Mon, 14 Dec 2026 22:43:41 -0500
+ id 1xdJRz-0002Fi-BP; Mon, 14 Dec 2026 22:43:39 -0500
 Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xdJRy-0006vS-R7; Mon, 14 Dec 2026 22:43:40 -0500
+ id 1xdJRx-0005YB-KI; Mon, 14 Dec 2026 22:43:38 -0500
 Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
- by hzbj-icmmx-7 (Coremail) with UTF8SMTP id AQAAfwC3vcFntyBrTEYtCA--.65224S2; 
- Tue, 15 Dec 2026 11:43:35 +0800 (CST)
+ by hzbj-icmmx-6 (Coremail) with UTF8SMTP id AQAAfwDHz1tftyBry4FoAg--.27591S2; 
+ Tue, 15 Dec 2026 11:43:27 +0800 (CST)
 Received: from phytium.com.cn (unknown [218.76.62.144])
- by mail (Coremail) with SMTP id AQAAf8DwsHNTtyBrLecIAQ--.61373S9;
- Tue, 15 Dec 2026 11:43:28 +0800 (CST)
+ by mail (Coremail) with SMTP id AQAAf8DwsHNTtyBrLecIAQ--.61373S4;
+ Tue, 15 Dec 2026 11:43:21 +0800 (CST)
 From: Tao Tang <tangtao1634@phytium.com.cn>
 To: Peter Maydell <peter.maydell@linaro.org>,
  Eric Auger <eric.auger@redhat.com>
@@ -32,22 +32,22 @@ Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
  Chen Baozi <chenbaozi@phytium.com.cn>,
  Jim MacArthur <jim.macarthur@linaro.org>,
  Tao Tang <tangtao1634@phytium.com.cn>
-Subject: [PATCH 6/6] hw/arm/smmuv3: Guard event queue register writes
-Date: Tue, 15 Dec 2026 11:43:15 +0800
-Message-Id: <20261215034315.2845346-7-tangtao1634@phytium.com.cn>
+Subject: [PATCH 1/6] hw/arm/smmuv3: Fix ATC invalidation command checks
+Date: Tue, 15 Dec 2026 11:43:10 +0800
+Message-Id: <20261215034315.2845346-2-tangtao1634@phytium.com.cn>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261215034315.2845346-1-tangtao1634@phytium.com.cn>
 References: <20261215034315.2845346-1-tangtao1634@phytium.com.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8DwsHNTtyBrLecIAQ--.61373S9
-X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAKBWsgQ8kBiwABsE
-Authentication-Results: hzbj-icmmx-7; spf=neutral smtp.mail=tangtao163
+X-CM-TRANSID: AQAAf8DwsHNTtyBrLecIAQ--.61373S4
+X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAJBWse8kgF+wAdsh
+Authentication-Results: hzbj-icmmx-6; spf=neutral smtp.mail=tangtao163
  4@phytium.com.cn;
-X-Coremail-Antispam: 1Uk129KBjvJXoWxGF1xGF4Uuw45Xr1UCFyUZFb_yoWrXr18p3
- srAFyrKa12kw4a93Z3A348Aws8uwn7XryxCry3G345Ww18Wr45Aa1UWFyfKF98JF1UGw4U
- GrZFvF1DuryUK3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+X-Coremail-Antispam: 1Uk129KBjvJXoW7WFWxAw4Dtr45ur15Wr45KFg_yoW8Jw15pw
+ 4rG3s8KrW8tw1fGF9rta1I9Fy3Ka1kWr45trWfG34Sv347Jry3Jry8Kr15KF9FgFy7ZF47
+ ZFn7uFs7u3W5trJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
  DUYxn0WfASr-VFAU7a7-sFnT9fnUUIcSsGvfJ3UbIYCTnIWIevJa73UjIFyTuYvj4RJUUU
  UUUUU
 Received-SPF: pass client-ip=162.243.164.118;
@@ -72,134 +72,53 @@ List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Ignore writes to EVENTQ_BASE and EVENTQ_PROD while EVENTQEN is set.
-This is permitted in SMMUv3.1 and earlier and required in SMMUv3.2 and
-later.
+Report CERROR_ILL for CMD_ATC_INV when SMMU_IDR0.ATS is zero, before
+checking the target SID or whether the SMMU is enabled.
 
-Mask reserved EVENTQ_BASE bits on 64-bit writes and writes to either
-32-bit half. Use the high-half mask for writes to EVENTQ_BASE + 4.
+When ATS is advertised, ignore the command if SMMUEN is clear, as
+required by IHI 0070G.b, section 4.5.1.
 
-The model does not advertise MSI support. Make EVENTQ_IRQ_CFG0/1/2 read
-as zero and ignore writes, including accesses to both halves of CFG0.
-
-Fixes: fae4be38b35d ("hw/arm/smmuv3: Implement MMIO write operations")
+Fixes: dadd1a0809b1 ("hw/arm/smmuv3: Queue helpers")
+Fixes: f7f5013a55a3 ("hw/arm/smmuv3-accel: Add support for ATS")
 Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
-Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
+Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
+Reviewed-by: Mostafa Saleh <smostafa@google.com>
 Reviewed-by: Eric Auger <eric.auger@redhat.com>
 ---
- hw/arm/smmuv3.c | 49 ++++++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 38 insertions(+), 11 deletions(-)
+ hw/arm/smmuv3.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
 diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-index 5a606e9abc9..96fefd4b85a 100644
+index 2a9721b87e7..62773995388 100644
 --- a/hw/arm/smmuv3.c
 +++ b/hw/arm/smmuv3.c
-@@ -1638,14 +1638,19 @@ static MemTxResult smmu_writell(SMMUv3State *s, hwaddr offset,
-         }
-         return MEMTX_OK;
-     case A_EVENTQ_BASE:
--        s->eventq.base = data;
-+        if (smmuv3_eventq_enabled(s)) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "EVENTQ_BASE write ignored: register is RO\n");
-+            return MEMTX_OK;
-+        }
+@@ -1542,9 +1542,19 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp)
+             break;
+         case SMMU_CMD_ATC_INV:
+         {
+-            SMMUDevice *sdev = smmu_find_sdev(bs, CMD_SID(&cmd));
++            SMMUDevice *sdev;
+ 
+-            if (!sdev || !smmuv3_ats_enabled(s)) {
++            if (!smmuv3_ats_enabled(s)) {
++                cmd_error = SMMU_CERROR_ILL;
++                break;
++            }
 +
-+        s->eventq.base = data & SMMU_QUEUE_BASE_RESERVED;
-         s->eventq.log2size = extract64(s->eventq.base, 0, 5);
-         if (s->eventq.log2size > SMMU_EVENTQS) {
-             s->eventq.log2size = SMMU_EVENTQS;
-         }
-         return MEMTX_OK;
-     case A_EVENTQ_IRQ_CFG0:
--        s->eventq_irq_cfg0 = data;
-         return MEMTX_OK;
-     default:
-         qemu_log_mask(LOG_UNIMP,
-@@ -1787,6 +1792,13 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
-         s->cmdq.cons = data;
-         break;
-     case A_EVENTQ_BASE: /* 64b */
-+        if (smmuv3_eventq_enabled(s)) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "EVENTQ_BASE write ignored: register is RO\n");
-+            return MEMTX_OK;
-+        }
++            if (!smmu_enabled(s)) {
++                break;
++            }
 +
-+        data &= SMMU_QUEUE_BASE_RESERVED;
-         s->eventq.base = deposit64(s->eventq.base, 0, 32, data);
-         s->eventq.log2size = extract64(s->eventq.base, 0, 5);
-         if (s->eventq.log2size > SMMU_EVENTQS) {
-@@ -1794,26 +1806,32 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
-         }
-         break;
-     case A_EVENTQ_BASE + 4:
-+        if (smmuv3_eventq_enabled(s)) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "EVENTQ_BASE + 4 write ignored: register is RO\n");
-+            return MEMTX_OK;
-+        }
-+
-+        data &= SMMU_QUEUE_BASE_RESERVED >> 32;
-         s->eventq.base = deposit64(s->eventq.base, 32, 32, data);
-         break;
-     case A_EVENTQ_PROD:
-+        if (smmuv3_eventq_enabled(s)) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "EVENTQ_PROD write ignored: register is RO\n");
-+            return MEMTX_OK;
-+        }
-+
-         s->eventq.prod = data;
-         break;
-     case A_EVENTQ_CONS:
-         s->eventq.cons = data;
-         break;
--    case A_EVENTQ_IRQ_CFG0: /* 64b */
--        s->eventq_irq_cfg0 = deposit64(s->eventq_irq_cfg0, 0, 32, data);
--        break;
-+    case A_EVENTQ_IRQ_CFG0:
-     case A_EVENTQ_IRQ_CFG0 + 4:
--        s->eventq_irq_cfg0 = deposit64(s->eventq_irq_cfg0, 32, 32, data);
--        break;
-     case A_EVENTQ_IRQ_CFG1:
--        s->eventq_irq_cfg1 = data;
--        break;
-     case A_EVENTQ_IRQ_CFG2:
--        s->eventq_irq_cfg2 = data;
--        break;
-+        return MEMTX_OK;
-     default:
-         qemu_log_mask(LOG_UNIMP,
-                       "%s Unexpected 32-bit access to 0x%"PRIx64" (WI)\n",
-@@ -1869,6 +1887,9 @@ static MemTxResult smmu_readll(SMMUv3State *s, hwaddr offset,
-     case A_EVENTQ_BASE:
-         *data = s->eventq.base;
-         return MEMTX_OK;
-+    case A_EVENTQ_IRQ_CFG0:
-+        *data = 0;
-+        return MEMTX_OK;
-     default:
-         *data = 0;
-         qemu_log_mask(LOG_UNIMP,
-@@ -1961,6 +1982,12 @@ static MemTxResult smmu_readl(SMMUv3State *s, hwaddr offset,
-     case A_EVENTQ_CONS:
-         *data = s->eventq.cons;
-         return MEMTX_OK;
-+    case A_EVENTQ_IRQ_CFG0:
-+    case A_EVENTQ_IRQ_CFG0 + 4:
-+    case A_EVENTQ_IRQ_CFG1:
-+    case A_EVENTQ_IRQ_CFG2:
-+        *data = 0;
-+        return MEMTX_OK;
-     default:
-         *data = 0;
-         qemu_log_mask(LOG_UNIMP,
++            sdev = smmu_find_sdev(bs, CMD_SID(&cmd));
++            if (!sdev) {
+                 trace_smmuv3_unhandled_cmd(type);
+                 break;
+             }
 -- 
 2.34.1
 

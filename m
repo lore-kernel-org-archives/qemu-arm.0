@@ -1,26 +1,26 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F8A3606A31D
-	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 10:15:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4A3D606A32D
+	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 10:15:59 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdPZY-0002sC-4I; Tue, 15 Dec 2026 05:15:52 -0500
+	id 1xdPZT-0002PA-9x; Tue, 15 Dec 2026 05:15:47 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xdPUI-0003Uh-76; Tue, 15 Dec 2026 05:10:26 -0500
+ id 1xdPW4-00053q-Cu; Tue, 15 Dec 2026 05:12:16 -0500
 Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xdPUF-0004cP-K6; Tue, 15 Dec 2026 05:10:25 -0500
+ id 1xdPW1-0006rB-Cv; Tue, 15 Dec 2026 05:12:16 -0500
 Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
- by hzbj-icmmx-6 (Coremail) with UTF8SMTP id AQAAfwAHXt0MEiFr38xpAg--.39460S2; 
- Tue, 15 Dec 2026 18:10:20 +0800 (CST)
+ by hzbj-icmmx-6 (Coremail) with UTF8SMTP id AQAAfwDnBN5zEiFroc5pAg--.28156S2; 
+ Tue, 15 Dec 2026 18:12:03 +0800 (CST)
 Received: from phytium.com.cn (unknown [218.76.62.144])
- by mail (Coremail) with SMTP id AQAAf8DwJnUDEiFrVgAJAQ--.59051S3;
- Tue, 15 Dec 2026 18:10:12 +0800 (CST)
+ by mail (Coremail) with SMTP id AQAAf8DwsHNwEiFr7gAJAQ--.61580S3;
+ Tue, 15 Dec 2026 18:12:00 +0800 (CST)
 From: Tao Tang <tangtao1634@phytium.com.cn>
 To: Peter Maydell <peter.maydell@linaro.org>,
  Eric Auger <eric.auger@redhat.com>
@@ -32,23 +32,22 @@ Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
  Chen Baozi <chenbaozi@phytium.com.cn>,
  Jim MacArthur <jim.macarthur@linaro.org>,
  Tao Tang <tangtao1634@phytium.com.cn>
-Subject: [PATCH v7 08/28] hw/arm/smmu-common: Key configuration cache on
- SMMUDevice and SEC_SID
-Date: Tue, 15 Dec 2026 18:10:11 +0800
-Message-Id: <20261215101011.3424294-1-tangtao1634@phytium.com.cn>
+Subject: [PATCH v7 20/28] hw/arm/smmuv3: Implement SMMU_S_INIT register
+Date: Tue, 15 Dec 2026 18:11:59 +0800
+Message-Id: <20261215101159.3427386-1-tangtao1634@phytium.com.cn>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
 References: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8DwJnUDEiFrVgAJAQ--.59051S3
-X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAKBWsgQ8kEgAABsK
+X-CM-TRANSID: AQAAf8DwsHNwEiFr7gAJAQ--.61580S3
+X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAKBWsgQ8kEnwAAsU
 Authentication-Results: hzbj-icmmx-6; spf=neutral smtp.mail=tangtao163
  4@phytium.com.cn;
-X-Coremail-Antispam: 1Uk129KBjvJXoWxtFWUZr1UCF1xJFWDGFykZrb_yoWxuw43pr
- W8JF98Jr4UGF1fCF4fXFWI93Z8Wwn2gr1fGryagr9YyFyqyryUAF4DK3yYk3s3CrWkJF47
- ZayxWFyUCr1xA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+X-Coremail-Antispam: 1Uk129KBjvJXoWxCF4UXr43Kw1rtF4UXF1fZwb_yoWrGrW3pr
+ WkG398Gay0y3WfXFnxKa1kZa15u3ykKF17CrZxWryY93Wvy34qyF4qgr12kr98CF15Jay7
+ Wws3uFs7ur15X3DanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
  DUYxn0WfASr-VFAU7a7-sFnT9fnUUIcSsGvfJ3UbIYCTnIWIevJa73UjIFyTuYvj4RJUUU
  UUUUU
 Received-SPF: pass client-ip=162.243.164.118;
@@ -78,182 +77,103 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Adapt the configuration cache to distinguish entries decoded through
-different SEC_SID-selected programming interfaces by introducing a
-composite SMMUConfigKey. The key combines SMMUDevice with SEC_SID,
-preventing Secure and Non-secure configuration entries from aliasing in
-the cache and leaving the key extensible for a future Realm SEC_SID
-namespace.
+Implement read/write handlers for the SMMU_S_INIT Secure-only register.
 
-The cache lookup, insertion, and invalidation mechanisms are updated to
-use this new keying infrastructure.
+Writing INV_ALL provides a mechanism for software to perform a global
+invalidation of ALL caches within the SMMU, including IOTLBs and
+configuration caches across all security states.
+
+The MMIO dispatcher decodes the target register bank from the offset and
+normalizes Secure-window offsets by subtracting SMMU_SECURE_REG_START
+before switching on the bank-local offset. S_INIT is a Secure-only
+register and its A_S_INIT constant is an absolute Secure-window offset,
+so the handler matches it using A_S_INIT - SMMU_SECURE_REG_START and
+rejects accesses through Non-secure banks.
 
 Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
-Reviewed-by: Eric Auger <eric.auger@redhat.com>
 Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
-Link: https://lore.kernel.org/qemu-devel/a9a840a6-c65f-4352-9a49-ddd1b5483f43@redhat.com/
 Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
 Reviewed-by: Mostafa Saleh <smostafa@google.com>
+Reviewed-by: Eric Auger <eric.auger@redhat.com>
 ---
- include/hw/arm/smmu-common.h |  7 ++++++
- hw/arm/smmu-common.c         | 45 ++++++++++++++++++++++++++++++++++--
- hw/arm/smmuv3.c              | 12 ++++++----
- 3 files changed, 57 insertions(+), 7 deletions(-)
+ hw/arm/smmuv3.c     | 30 ++++++++++++++++++++++++++++++
+ hw/arm/trace-events |  1 +
+ 2 files changed, 31 insertions(+)
 
-diff --git a/include/hw/arm/smmu-common.h b/include/hw/arm/smmu-common.h
-index fa175515f93..34ad308c032 100644
---- a/include/hw/arm/smmu-common.h
-+++ b/include/hw/arm/smmu-common.h
-@@ -152,6 +152,11 @@ typedef struct SMMUIOTLBKey {
-     uint8_t level;
- } SMMUIOTLBKey;
- 
-+typedef struct SMMUConfigKey {
-+    SMMUDevice *sdev;
-+    SMMUSecSID sec_sid;
-+} SMMUConfigKey;
-+
- typedef struct SMMUSIDRange {
-     uint32_t start;
-     uint32_t end;
-@@ -245,6 +250,7 @@ SMMUTLBEntry *smmu_iotlb_lookup(SMMUState *bs, SMMUTransCfg *cfg,
- void smmu_iotlb_insert(SMMUState *bs, SMMUTransCfg *cfg, SMMUTLBEntry *entry);
- SMMUIOTLBKey smmu_get_iotlb_key(int asid, int vmid, uint64_t iova,
-                                 uint8_t tg, uint8_t level);
-+SMMUConfigKey smmu_get_config_key(SMMUDevice *sdev, SMMUSecSID sec_sid);
- void smmu_iotlb_inv_all(SMMUState *s);
- void smmu_iotlb_inv_asid_vmid(SMMUState *s, int asid, int vmid);
- void smmu_iotlb_inv_vmid(SMMUState *s, int vmid);
-@@ -254,6 +260,7 @@ void smmu_iotlb_inv_iova(SMMUState *s, int asid, int vmid, dma_addr_t iova,
- void smmu_iotlb_inv_ipa(SMMUState *s, int vmid, dma_addr_t ipa, uint8_t tg,
-                         uint64_t num_pages, uint8_t ttl);
- void smmu_configs_inv_sid_range(SMMUState *s, SMMUSIDRange sid_range);
-+void smmu_configs_inv_sdev(SMMUState *s, SMMUDevice *sdev);
- /* Unmap the range of all the notifiers registered to any IOMMU mr */
- void smmu_inv_notifiers_all(SMMUState *s);
- 
-diff --git a/hw/arm/smmu-common.c b/hw/arm/smmu-common.c
-index d245e6c4665..0f079b16868 100644
---- a/hw/arm/smmu-common.c
-+++ b/hw/arm/smmu-common.c
-@@ -30,6 +30,26 @@
- #include "hw/arm/smmu-common.h"
- #include "smmu-internal.h"
- 
-+/* Configuration Cache Management */
-+static guint smmu_config_key_hash(gconstpointer key)
-+{
-+    const SMMUConfigKey *k = key;
-+    return g_direct_hash(k->sdev) ^ (guint)k->sec_sid;
-+}
-+
-+static gboolean smmu_config_key_equal(gconstpointer a, gconstpointer b)
-+{
-+    const SMMUConfigKey *ka = a;
-+    const SMMUConfigKey *kb = b;
-+    return ka->sdev == kb->sdev && ka->sec_sid == kb->sec_sid;
-+}
-+
-+SMMUConfigKey smmu_get_config_key(SMMUDevice *sdev, SMMUSecSID sec_sid)
-+{
-+    SMMUConfigKey key = {.sdev = sdev, .sec_sid = sec_sid};
-+    return key;
-+}
-+
- static ARMSecuritySpace smmu_get_security_space(SMMUSecSID sec_sid)
- {
-     switch (sec_sid) {
-@@ -270,7 +290,8 @@ static gboolean smmu_hash_remove_by_vmid_ipa(gpointer key, gpointer value,
- static gboolean
- smmu_hash_remove_by_sid_range(gpointer key, gpointer value, gpointer user_data)
- {
--    SMMUDevice *sdev = (SMMUDevice *)key;
-+    SMMUConfigKey *config_key = (SMMUConfigKey *)key;
-+    SMMUDevice *sdev = config_key->sdev;
-     uint32_t sid = smmu_get_sid(sdev);
-     SMMUSIDRange *sid_range = (SMMUSIDRange *)user_data;
- 
-@@ -288,6 +309,24 @@ void smmu_configs_inv_sid_range(SMMUState *s, SMMUSIDRange sid_range)
-                                 &sid_range);
- }
- 
-+static gboolean smmu_hash_remove_by_sdev(gpointer key, gpointer value,
-+                                         gpointer user_data)
-+{
-+    SMMUConfigKey *config_key = (SMMUConfigKey *)key;
-+    SMMUDevice *target = (SMMUDevice *)user_data;
-+
-+    if (config_key->sdev != target) {
-+        return false;
-+    }
-+    trace_smmu_config_cache_inv(smmu_get_sid(target));
-+    return true;
-+}
-+
-+void smmu_configs_inv_sdev(SMMUState *s, SMMUDevice *sdev)
-+{
-+    g_hash_table_foreach_remove(s->configs, smmu_hash_remove_by_sdev, sdev);
-+}
-+
- void smmu_iotlb_inv_iova(SMMUState *s, int asid, int vmid, dma_addr_t iova,
-                          uint8_t tg, uint64_t num_pages, uint8_t ttl)
- {
-@@ -983,7 +1022,9 @@ static void smmu_base_realize(DeviceState *dev, Error **errp)
-         error_propagate(errp, local_err);
-         return;
-     }
--    s->configs = g_hash_table_new_full(NULL, NULL, NULL, g_free);
-+    s->configs = g_hash_table_new_full(smmu_config_key_hash,
-+                                       smmu_config_key_equal,
-+                                       g_free, g_free);
-     s->iotlb = g_hash_table_new_full(smmu_iotlb_key_hash, smmu_iotlb_key_equal,
-                                      g_free, g_free);
-     s->smmu_pcibus_by_busptr = g_hash_table_new(NULL, NULL);
 diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-index a2d967ad935..1e49bb4c9a3 100644
+index d7eeccf77ce..1fd2bed0f23 100644
 --- a/hw/arm/smmuv3.c
 +++ b/hw/arm/smmuv3.c
-@@ -948,7 +948,7 @@ static int smmuv3_decode_config(IOMMUMemoryRegion *mr, SMMUTransCfg *cfg,
-  *
-  * The configuration cache contains data resulting from both STE and CD
-  * decoding under the form of an SMMUTransCfg struct. The hash table is indexed
-- * by the SMMUDevice handle.
-+ * by a composite key of the SMMUDevice and the sec_sid.
-  */
- static SMMUTransCfg *smmuv3_get_config(SMMUDevice *sdev, SMMUEventInfo *event,
-                                        SMMUSecSID sec_sid)
-@@ -956,8 +956,9 @@ static SMMUTransCfg *smmuv3_get_config(SMMUDevice *sdev, SMMUEventInfo *event,
-     SMMUv3State *s = sdev->smmu;
-     SMMUState *bc = &s->smmu_state;
-     SMMUTransCfg *cfg;
-+    SMMUConfigKey lookup_key = smmu_get_config_key(sdev, sec_sid);
+@@ -402,6 +402,23 @@ static int smmu_get_ste(SMMUv3State *s, dma_addr_t addr, STE *buf,
  
--    cfg = g_hash_table_lookup(bc->configs, sdev);
-+    cfg = g_hash_table_lookup(bc->configs, &lookup_key);
-     if (cfg) {
-         sdev->cfg_cache_hits++;
-         trace_smmuv3_config_cache_hit(smmu_get_sid(sdev),
-@@ -973,7 +974,9 @@ static SMMUTransCfg *smmuv3_get_config(SMMUDevice *sdev, SMMUEventInfo *event,
-         cfg = g_new0(SMMUTransCfg, 1);
- 
-         if (!smmuv3_decode_config(&sdev->iommu, cfg, event, sec_sid)) {
--            g_hash_table_insert(bc->configs, sdev, cfg);
-+            SMMUConfigKey *persistent_key = g_new(SMMUConfigKey, 1);
-+            *persistent_key = lookup_key;
-+            g_hash_table_insert(bc->configs, persistent_key, cfg);
-         } else {
-             g_free(cfg);
-             cfg = NULL;
-@@ -987,8 +990,7 @@ static void smmuv3_flush_config(SMMUDevice *sdev)
-     SMMUv3State *s = sdev->smmu;
-     SMMUState *bc = &s->smmu_state;
- 
--    trace_smmu_config_cache_inv(smmu_get_sid(sdev));
--    g_hash_table_remove(bc->configs, sdev);
-+    smmu_configs_inv_sdev(bc, sdev);
  }
  
- /* Do translation with TLB lookup. */
++static void smmuv3_invalidate_all_caches(SMMUv3State *s)
++{
++    SMMUState *bs = &s->smmu_state;
++    QEMU_LOCK_GUARD(&s->mutex);
++
++    trace_smmuv3_invalidate_all_caches();
++
++    /* Clear all cached configs including STE and CD */
++    if (bs->configs) {
++        g_hash_table_remove_all(bs->configs);
++    }
++
++    /* Invalidate all SMMU IOTLB entries */
++    smmu_inv_notifiers_all(&s->smmu_state);
++    smmu_iotlb_inv_all(bs);
++}
++
+ static SMMUTranslationStatus smmuv3_do_translate(SMMUv3State *s, hwaddr addr,
+                                                  SMMUTransCfg *cfg,
+                                                  SMMUEventInfo *event,
+@@ -1766,6 +1783,8 @@ static bool smmuv3_reg_is_raz_wi(hwaddr offset, SMMUSecSID reg_sec_sid)
+     case A_STATUSR:
+     case A_IDREGS ... A_IDREGS + 0x2f:
+         return smmu_sec_sid_is_secure(reg_sec_sid);
++    case A_S_INIT - SMMU_SECURE_REG_START:
++        return !smmu_sec_sid_is_secure(reg_sec_sid);
+     default:
+         return false;
+     }
+@@ -2005,6 +2024,16 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
+     case A_EVENTQ_IRQ_CFG1:
+     case A_EVENTQ_IRQ_CFG2:
+         return MEMTX_OK;
++    case A_S_INIT - SMMU_SECURE_REG_START:
++        if (data & R_S_INIT_INV_ALL_MASK) {
++            /*
++             * Complete synchronously, including when SMMUEN is set. Root
++             * and GPC are not implemented; GPCEN must gate this operation
++             * when that support is added.
++             */
++            smmuv3_invalidate_all_caches(s);
++        }
++        break;
+     default:
+         qemu_log_mask(LOG_UNIMP,
+                       "%s Unexpected 32-bit access to 0x%"PRIx64" (WI)\n",
+@@ -2189,6 +2218,7 @@ static MemTxResult smmu_readl(SMMUv3State *s, hwaddr offset,
+     case A_EVENTQ_IRQ_CFG0 + 4:
+     case A_EVENTQ_IRQ_CFG1:
+     case A_EVENTQ_IRQ_CFG2:
++    case A_S_INIT - SMMU_SECURE_REG_START:
+         *data = 0;
+         return MEMTX_OK;
+     default:
+diff --git a/hw/arm/trace-events b/hw/arm/trace-events
+index f450ba0dd6c..39b8948a0ec 100644
+--- a/hw/arm/trace-events
++++ b/hw/arm/trace-events
+@@ -66,6 +66,7 @@ smmuv3_cmdq_tlbi_s12_vmid(int vmid) "vmid=%d"
+ smmuv3_notify_flag_add(const char *iommu) "ADD SMMUNotifier node for iommu mr=%s"
+ smmuv3_notify_flag_del(const char *iommu) "DEL SMMUNotifier node for iommu mr=%s"
+ smmuv3_inv_notifiers_iova(const char *name, int asid, int vmid, uint64_t iova, uint8_t tg, uint64_t num_pages, int stage) "iommu mr=%s asid=%d vmid=%d iova=0x%"PRIx64" tg=%d num_pages=0x%"PRIx64" stage=%d"
++smmuv3_invalidate_all_caches(void) "Invalidate all SMMU caches and TLBs"
+ smmu_reset_exit(void) ""
+ 
+ #smmuv3-accel.c
 -- 
 2.34.1
 

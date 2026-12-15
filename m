@@ -1,83 +1,83 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A670606A31F
-	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 19:41:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC95D606A31D
+	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 19:41:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=cVjDI5zk
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=hPcU7x+j
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdYNK-0006HS-W8; Tue, 15 Dec 2026 14:39:51 -0500
+	id 1xdYNH-0006E0-La; Tue, 15 Dec 2026 14:39:47 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xdYNJ-0006Fj-EY
- for qemu-arm@nongnu.org; Tue, 15 Dec 2026 14:39:49 -0500
-Received: from mail-oi1-x22e.google.com ([2607:f8b0:4864:20::22e])
+ id 1xdYNF-0006C9-Un
+ for qemu-arm@nongnu.org; Tue, 15 Dec 2026 14:39:46 -0500
+Received: from mail-oi1-x22c.google.com ([2607:f8b0:4864:20::22c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xdYNH-0007sT-0A
- for qemu-arm@nongnu.org; Tue, 15 Dec 2026 14:39:48 -0500
-Received: by mail-oi1-x22e.google.com with SMTP id
- 5614622812f47-53dda625f63so715663b6e.1
- for <qemu-arm@nongnu.org>; Tue, 15 Dec 2026 11:39:46 -0800 (PST)
+ id 1xdYNC-0007qO-VN
+ for qemu-arm@nongnu.org; Tue, 15 Dec 2026 14:39:45 -0500
+Received: by mail-oi1-x22c.google.com with SMTP id
+ 5614622812f47-57ed36fe5eeso682039b6e.3
+ for <qemu-arm@nongnu.org>; Tue, 15 Dec 2026 11:39:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1797363586; x=1797968386; darn=nongnu.org;
+ d=tenstorrent.com; s=google; t=1797363582; x=1797968382; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=gj75SdF+uBT/1TPwE7mnD+iwHI+IjR8wmbptReOolYA=;
- b=cVjDI5zkTlWHaKWOzqxiPP68VUpr/rsM8sfY2wNv3itsHlbSMzNFlGqiiw0YLWCNcF
- /cKyEu3cEPMOxypKMWYCvtpeKgzIP8+yhXWMr5Fp9rioAaHBo8hRj7nuSz7ShN8az6h3
- 78uBLEvvsVHPbxHWCacwBLNZF/ioHYb4lO7x6hPsGUhWLc+YaK/Gyg10sqtJEuufYPOi
- uBdFdwhbnh1Qg6dQGIFM05ylu4jlzh5xIVIcDYjeroCJE6rfd13uNyo5MxI0Ladm0a7w
- upxNHZIJ+DqC94UB904U4t4+p7+w7KxDhdIB/728vwFQqZI9etoz2L31lvvPfq0uSV9c
- ch7Q==
+ bh=0dJlVHN3k00+AW+7vEfBLWM/08+iO8lb2TYQtNiZB0Y=;
+ b=hPcU7x+jV8VEaa5dn9fJPristNlB8ECwOK/KaOa4YeZKCmVaUgL5RSkLdBEqjgls5+
+ rnOtpYn3LuKXLYiab8Qx7eNBNTR9uG1RgJ0CvAs2MoS+msMqs7GNInCT1rfUHNAKYHzS
+ s9QV7K7gkluUfPit8f1Bbf2/gJLUhzUxL1HGMb+F+Dzkh5md5zm+f7VNUorWbpcgiEWU
+ XvWbTqjtwjeR92W2WYs4HmSmg6x2Mssr7bIkApwfVj/Zth+Slgl2HTXywkF4/mDve9cc
+ 2SNBykYVo2kuxe9rtWvzust0ZdVnBeRBJRZgDFKbRk5L/taI7/7Qg4UO6iaqwn+LxlLd
+ SpOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797363586; x=1797968386;
+ d=1e100.net; s=20260707; t=1797363582; x=1797968382;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=gj75SdF+uBT/1TPwE7mnD+iwHI+IjR8wmbptReOolYA=;
- b=Ft9uLs7bLs1+rf2MnOHMGEdDCSyXWPx0wbE5NoreG3udm01/CNQeXKPQDOlfm2/yNj
- RgbyoWs7YqgaTZQ7Xa9ab3vsiiMqZXvLraMU+FJ8iWQ+0H6Hw8PVuE9b2yoypubv/gBW
- LZlVi/hr/CJWqgN70dPF0Z15AewUqCuXMfRqnPk4NdotVMMyhCYsYEiSsWOzY0kX4c2e
- P97zNI3M6nKnAeuKoYM78icB0yehiang8gVGA8sXQMKyFJ9KU/gXRH8KlQLujqYmETfI
- DV9vOeP+v0Z6zZwEHWuOwjPGBTS7+Ki8Edp0Yxf3+zSVDelZyfR2o/bycMJ97yYqgfDG
- CbOw==
+ bh=0dJlVHN3k00+AW+7vEfBLWM/08+iO8lb2TYQtNiZB0Y=;
+ b=rwkSXmuB0VMbGMdyCyDhs3H8Y4AP2ALTlOp55wJx5usfxfJ2IBjlshK6tJ2geA51H1
+ xgiW+6IB7zCGb5/oSRcn3SVrSwkeNNKMD+0P25lGe24kAv7tvqOiH9nipYBT+qzHLMMN
+ /PrAG68BuRV1Ui2DITtSkdHMIRcq6X0Y6yfPn3CcpiAcBc9qv6mkR9XDbR+HUjXwuN/S
+ XcRC+fi7QEvOwuWbrtgEaW3OLGPg9lDxPBYzBCRoz7DAmMryEyI2CiiNyx/w7ndXHoHs
+ bGGTTIEkwFu0PyvJXzie5XnJU6LcSXmLsL6EnaMGUrDIVark2fE1NHB8K5z82cuqAepk
+ 1UpA==
 X-Forwarded-Encrypted: i=1;
- AL+hErHGUyFpHZUqAYK52Y4zs1zQgclSm07gzEhZiwG6R3dxf8xvJfKsLq/6FMxPTHLIh/YzMJQn9pWsGA==@nongnu.org
-X-Gm-Message-State: AB4q+uHNOP89bvn4ShozZYXK23EShaSZipJcFcLYCWxKjyiTkmh5loXC
- 44rMvYWed+JZFOP+tBXGJVs0XguxDmeNdkHOeddRI7zKE+wJpeRDkS15T6hZhLy/lts=
-X-Gm-Gg: AZFdTZcayCI3oDdk60fyy8fjwnZQydQpuB/7KL7GdLNUSJyAycxc309pjY0eDl1G53E
- Pa50ZbhYfTpUQd3f+ZRveZJMmP+Kval5rO4VET7vQ35W4IXTUp7eJHnWyzyh8yIivpNdfqbY758
- iIII/m8Ooww1rrlgTa6YOBmfGhsW9VRTz/P6/RrJgIpNhZpLg1ZdZbDF5IYLuYq4G+T7swBI5vF
- AmWrS3RqwqNSnsfOBA4/+mNR5skmuCt/jVSTDqoPmk5CYhMkdH2uJYTnrvfw8u0EZgy1J0cbdl9
- evcx5+J8DeHhQ8jB0NzYYrx1k1M/2j2vNYs9sTVAHuWLiFLAMcpV4heCzfL5suPRUOkRXKUdP+D
- /6RmGc0Zzg+IbQPqOuqic0Dp8bY8dZpqNBtLMI7pzZj3VaOssDlsaWt8otjG7UJmFs1ENnas60Q
- CQEL/tGIOrUsKjxwwyMkwnQVAJOM1rLN/AjVOAUWY4zxPO0oEVxQjOkdUgxup7zz+Ciavl2c2MG
- lwZUVnkJ9KDRiEKxkOOOzz13fOD6+K3aGXEn4MH2CDrilGp0ec31oFoTVSH6lJLrZJRwxvQHbjz
- g1yTuIjUpAZVYZz36l4yrGc4zTS2blWP8ltGLb4GeBERZFLFD3ou3TUULKeCDUGSOyPpLHPdes1
- Zc2HqkHQjgIP0K5xWU5bWpVjP
-X-Received: by 2002:a05:6808:4f4e:b0:57e:8312:4dc1 with SMTP id
- 5614622812f47-581d985566emr595992b6e.25.1797363585928; 
- Tue, 15 Dec 2026 11:39:45 -0800 (PST)
+ AL+hErFovVRnpegqcwQIIQEuKjO+JVIYx6XNgZdctvQ0jnnGriknAPt4Cu/dq7bAxdsWdti9qjS56impxw==@nongnu.org
+X-Gm-Message-State: AB4q+uGfscYYIgDDtitIcNHWEPL/cCoVxzZp9VMJKIka4qqIcWCnIUkG
+ h9IP15/l3YXNy5NynfiNYdkKbn9jENwgoMKErEt16F0CkFJafdWlDy9Ma3fO9ZRfbbc=
+X-Gm-Gg: AZFdTZfkbYBHyHU00BZMDiwXbQZA1ErNrA+VhYGxCb/2hAnzU4ZV0aZmCHhfeiNvzCE
+ 4xkmEmGEpleRZSekAxfx7mFew21Hn56d7InDb2sJFH/tvpoT027lljHJIiFURhjHr6Niha8dFvW
+ VeumMNBwPMt0Jp7FsYBdisjTO6tSL+ORTiqHRQjECSqzaaamZ1jFj6+bivf/3abZs/lRMbGBCWB
+ bxZdbBdo6WULz791C1p7Dn00bJqQzXHlRwM/tvZjaANXamdMYDfZLWOkoExxYppobMFUU1y2ldc
+ 9ioLmIrGcneGydPykJblBvG3vIisyEVh/fHuxFV69EBEN9TlYDx05qFOz3POS1WzkalDh5LhzYO
+ CwHonGz970MQnQNSj/HD1ESLNfD7CB67Mb/MX/WR44vap2a9qde+nqyWi8nw3w+DTWFedQ1+lwB
+ WExhzcL+xxgSAlvri20LDwg5B48qEwX1B3kHdskxC8VMB5TiyIUBpJbgV/KP4gcaa1rlYgMZt90
+ kuWl8tDVmLXRNLF6IrDAh/W17eqj3utadRkfBGtCtJ88IfN29uxM1d8m6nh/mwsjZLA4U8I0PJo
+ gvnpe4UPoop56b4Y5oOAc/FgJ8dMEAr05OUePlLet9YDvLfuVPXg7SLkeWIlsQg48ZJCpd58xkq
+ oH1l/tsfKQ55PPU1YmBz4TzmI
+X-Received: by 2002:a05:6808:4fc9:b0:57a:e9d5:f41c with SMTP id
+ 5614622812f47-581f1d7f8a3mr619029b6e.53.1797363581814; 
+ Tue, 15 Dec 2026 11:39:41 -0800 (PST)
 Received: from [10.200.24.109] ([12.55.13.134])
  by smtp.gmail.com with ESMTPSA id
- 5614622812f47-58043a11495sm2006273b6e.1.2026.12.15.11.39.45
+ 5614622812f47-58043a11495sm2006273b6e.1.2026.12.15.11.39.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 11:39:45 -0800 (PST)
+ Tue, 15 Dec 2026 11:39:41 -0800 (PST)
 From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Date: Tue, 15 Dec 2026 13:39:35 -0600
-Subject: [PATCH 14/17] hw/pci-host/designware: Support controllers that are
- behind an iommu
+Date: Tue, 15 Dec 2026 13:39:30 -0600
+Subject: [PATCH 09/17] hw/pci-host/designware: Allow configuring IP version
+ register
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-asrinivasan-designware_pcie_fixes-v1-14-835d3802030d@oss.tenstorrent.com>
+Message-Id: <20261215-asrinivasan-designware_pcie_fixes-v1-9-835d3802030d@oss.tenstorrent.com>
 References: <20261215-asrinivasan-designware_pcie_fixes-v1-0-835d3802030d@oss.tenstorrent.com>
 In-Reply-To: <20261215-asrinivasan-designware_pcie_fixes-v1-0-835d3802030d@oss.tenstorrent.com>
 To: qemu-devel@nongnu.org
@@ -86,8 +86,8 @@ Cc: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
  "Michael S. Tsirkin" <mst@redhat.com>, 
  Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 X-Mailer: b4 0.15.1
-Received-SPF: pass client-ip=2607:f8b0:4864:20::22e;
- envelope-from=asrinivasan@tenstorrent.com; helo=mail-oi1-x22e.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::22c;
+ envelope-from=asrinivasan@tenstorrent.com; helo=mail-oi1-x22c.google.com
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
@@ -112,63 +112,77 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add an option to allow disabling the Designware controller model from
-registering it's iommu_ops function for the pcie bus. This allows
-another iommu on the system (e.g RISC-V IOMMU, ARM SMMU) to register
-its own iommu_ops for the PCIe bus and handle address translation.
-
-Note that this bypasses the inbound iATU rules that are setup in the
-controller, and the integrated MSI receiver's registers are also
-inaccessible to endpoints. This isn't an issue though as most systems
-with an IOMMU don't use the inbuilt MSI receiver and rely on some other
-component in the system to handle MSIs (RISC-V IMSIC, ARM GIC).
+The Designware PCIe IP version register always returns 0 currently.
+Some drivers read this register value to determine the manner in which
+the controller is configured. Allow configuring this register's value
+via a qdev property.
 
 Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 ---
- hw/pci-host/designware.c         | 12 ++++++++----
+ hw/pci-host/designware.c         | 11 +++++++++++
  include/hw/pci-host/designware.h |  2 ++
- 2 files changed, 10 insertions(+), 4 deletions(-)
+ 2 files changed, 13 insertions(+)
 
 diff --git a/hw/pci-host/designware.c b/hw/pci-host/designware.c
-index 4f3fd688d5..2490dd9455 100644
+index 06feec2e8e..18b52f1bb3 100644
 --- a/hw/pci-host/designware.c
 +++ b/hw/pci-host/designware.c
-@@ -947,10 +947,12 @@ static void designware_pcie_host_realize(DeviceState *dev, Error **errp)
-                                         &s->pci.address_space_root_default,
-                                         -10);
+@@ -42,6 +42,7 @@
+ #define DESIGNWARE_PCIE_MSI_INTR0_ENABLE           0x828
+ #define DESIGNWARE_PCIE_MSI_INTR0_MASK             0x82C
+ #define DESIGNWARE_PCIE_MSI_INTR0_STATUS           0x830
++#define DESIGNWARE_PCIE_VERSION_NUMBER             0x8F8
+ #define DESIGNWARE_PCIE_ATU_VIEWPORT               0x900
+ #define DESIGNWARE_PCIE_ATU_REGION_INBOUND         BIT(31)
+ #define DESIGNWARE_PCIE_ATU_CR1                    0x904
+@@ -145,6 +146,7 @@ designware_pcie_root_config_read(PCIDevice *d, uint32_t address, int len)
+     DesignwarePCIERoot *root = DESIGNWARE_PCIE_ROOT(d);
+     DesignwarePCIEViewport *viewport =
+         designware_pcie_root_get_current_viewport(root);
++    DesignwarePCIEHost *host = designware_pcie_root_to_host(root);
  
--    address_space_init(&s->pci.address_space,
--                       &s->pci.address_space_root,
--                       "pcie-bus-address-space");
--    pci_setup_iommu(pci->bus, &designware_iommu_ops, s);
-+    if (!s->behind_iommu) {
-+        address_space_init(&s->pci.address_space,
-+                           &s->pci.address_space_root,
-+                           "pcie-bus-address-space");
-+        pci_setup_iommu(pci->bus, &designware_iommu_ops, s);
-+    }
+     uint32_t val;
  
-     qdev_realize(DEVICE(&s->root), BUS(pci->bus), &error_fatal);
- }
-@@ -974,6 +976,8 @@ static const Property designware_pcie_host_properties[] = {
-     DEFINE_PROP_UINT8("atu-addr-bits", DesignwarePCIEHost, atu_addr_bits, 32),
-     DEFINE_PROP_UINT32("domain", DesignwarePCIEHost, domain, 0),
-     DEFINE_PROP_BOOL("unrolled-iatu", DesignwarePCIEHost, unrolled_iatu, false),
-+    DEFINE_PROP_BOOL("behind-iommu", DesignwarePCIEHost,
-+                     behind_iommu, false),
+@@ -185,6 +187,10 @@ designware_pcie_root_config_read(PCIDevice *d, uint32_t address, int len)
+         val = root->msi.intr[0].status;
+         break;
+ 
++    case DESIGNWARE_PCIE_VERSION_NUMBER:
++        val = host->version;
++        break;
++
+     case DESIGNWARE_PCIE_PHY_DEBUG_R1:
+         val = DESIGNWARE_PCIE_PHY_DEBUG_R1_XMLH_LINK_UP;
+         break;
+@@ -791,6 +797,10 @@ static const VMStateDescription vmstate_designware_pcie_host = {
+     }
  };
  
++static const Property designware_pcie_host_properties[] = {
++    DEFINE_PROP_UINT32("version", DesignwarePCIEHost, version, 0),
++};
++
  static void designware_pcie_host_class_init(ObjectClass *klass,
+                                             const void *data)
+ {
+@@ -801,6 +811,7 @@ static void designware_pcie_host_class_init(ObjectClass *klass,
+     dc->realize = designware_pcie_host_realize;
+     dc->fw_name = "pci";
+     dc->vmsd = &vmstate_designware_pcie_host;
++    device_class_set_props(dc, designware_pcie_host_properties);
+ }
+ 
+ static void designware_pcie_host_init(Object *obj)
 diff --git a/include/hw/pci-host/designware.h b/include/hw/pci-host/designware.h
-index b461c8fb27..0eab410122 100644
+index 5aa17d5b12..1ebea74d67 100644
 --- a/include/hw/pci-host/designware.h
 +++ b/include/hw/pci-host/designware.h
-@@ -110,6 +110,8 @@ struct DesignwarePCIEHost {
-     char bus_path[16]; /* root-bus path "%04x:00" derived from domain */
+@@ -99,6 +99,8 @@ struct DesignwarePCIEHost {
+     } pci;
  
-     bool unrolled_iatu;
+     MemoryRegion mmio;
 +
-+    bool behind_iommu;
++    uint32_t version; /* Designware PCIe IP version number */
  };
  
  #endif /* DESIGNWARE_H */

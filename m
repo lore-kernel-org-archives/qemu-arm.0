@@ -1,26 +1,26 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BEA4606A33A
-	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 10:16:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22AED606A32C
+	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 10:16:04 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdPZa-00039e-TN; Tue, 15 Dec 2026 05:15:54 -0500
+	id 1xdPZe-0003So-Nn; Tue, 15 Dec 2026 05:15:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xdPY9-0007gF-Ci; Tue, 15 Dec 2026 05:14:26 -0500
+ id 1xdPZ6-0000VO-5a; Tue, 15 Dec 2026 05:15:29 -0500
 Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xdPY5-0005qr-7h; Tue, 15 Dec 2026 05:14:25 -0500
+ id 1xdPZ3-0001pD-0n; Tue, 15 Dec 2026 05:15:23 -0500
 Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
- by hzbj-icmmx-6 (Coremail) with UTF8SMTP id AQAAfwCXn1v0EiFrg9BpAg--.28567S2; 
- Tue, 15 Dec 2026 18:14:12 +0800 (CST)
+ by hzbj-icmmx-7 (Coremail) with UTF8SMTP id AQAAfwAHDaU2EyFrxFUzCA--.7880S2;
+ Tue, 15 Dec 2026 18:15:18 +0800 (CST)
 Received: from phytium.com.cn (unknown [218.76.62.144])
- by mail (Coremail) with SMTP id AQAAf8DwBXTvEiFrqAEJAQ--.60415S3;
- Tue, 15 Dec 2026 18:14:08 +0800 (CST)
+ by mail (Coremail) with SMTP id AQAAf8DwfHQyEyFrDwIJAQ--.64590S3;
+ Tue, 15 Dec 2026 18:15:14 +0800 (CST)
 From: Tao Tang <tangtao1634@phytium.com.cn>
 To: Peter Maydell <peter.maydell@linaro.org>,
  Eric Auger <eric.auger@redhat.com>
@@ -32,23 +32,22 @@ Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
  Chen Baozi <chenbaozi@phytium.com.cn>,
  Jim MacArthur <jim.macarthur@linaro.org>,
  Tao Tang <tangtao1634@phytium.com.cn>
-Subject: [PATCH v7 24/28] hw/arm/smmuv3: Select the register bank and bypass
- address space
-Date: Tue, 15 Dec 2026 18:14:07 +0800
-Message-Id: <20261215101407.3430702-1-tangtao1634@phytium.com.cn>
+Subject: [PATCH v7 26/28] hw/arm/smmuv3: Initialize the Secure register bank
+Date: Tue, 15 Dec 2026 18:15:14 +0800
+Message-Id: <20261215101514.3432737-1-tangtao1634@phytium.com.cn>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
 References: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8DwBXTvEiFrqAEJAQ--.60415S3
-X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAKBWsgQ8kErQAAsm
-Authentication-Results: hzbj-icmmx-6; spf=neutral smtp.mail=tangtao163
+X-CM-TRANSID: AQAAf8DwfHQyEyFrDwIJAQ--.64590S3
+X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAKBWsgQ8kEtQABs-
+Authentication-Results: hzbj-icmmx-7; spf=neutral smtp.mail=tangtao163
  4@phytium.com.cn;
-X-Coremail-Antispam: 1Uk129KBjvJXoWxXFykWFW5uFyxKw47GF15urg_yoWrGFWfpa
- 1DArnYgr1UGw1SyF1fJa1UZa13Ww4kWF15GrW7Ka95Cw1Utw1fXrnrK34Ykr9xCFWUAF47
- uayIgrWkWF40yrJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+X-Coremail-Antispam: 1Uk129KBjvJXoW7uF4DGr4UAFW5Gr17ur4kWFg_yoW5JrWDpF
+ srAw15Kr9rK3Z3Xr43ZayxAF43ur4ftwnIyrWxGF15Z3W5AryUXr4DGw1Fyr9Fvryrua1a
+ qF1S9ay5Ww4YyrJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
  DUYxn0WfASr-VFAU7a7-sFnT9fnUUIcSsGvfJ3UbIYCTnIWIevJa73UjIFyTuYvj4RJUUU
  UUUUU
 Received-SPF: pass client-ip=162.243.164.118;
@@ -73,118 +72,80 @@ List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use sdev->sec_sid in smmuv3_translate() to select the register bank.
+Initialize the Secure ID registers during realize. The SECURE_IMPL bit
+of S_IDR1 will be set by a later patch.
 
-Use the incoming transaction's IOMMU index to select the address space
-for global and STE bypass on Secure streams.
+Share the reset helper between the Non-secure and Secure banks so
+both use the same queue entry sizes and GBPA reset value. Reset the
+shared STATUSR register once.
 
 Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
 Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
+Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
+Reviewed-by: Mostafa Saleh <smostafa@google.com>
+Reviewed-by: Eric Auger <eric.auger@redhat.com>
 ---
- include/hw/arm/smmu-common.h |  2 ++
- hw/arm/smmu-common.c         | 14 ++++++++++++++
- hw/arm/smmuv3.c              | 24 +++++++++++++++++++++++-
- 3 files changed, 39 insertions(+), 1 deletion(-)
+ hw/arm/smmuv3.c | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
 
-diff --git a/include/hw/arm/smmu-common.h b/include/hw/arm/smmu-common.h
-index e961472370d..c106b9e2674 100644
---- a/include/hw/arm/smmu-common.h
-+++ b/include/hw/arm/smmu-common.h
-@@ -49,6 +49,8 @@ typedef enum SMMUSecSID {
- } SMMUSecSID;
- 
- MemTxAttrs smmu_get_txattrs(SMMUSecSID sec_sid);
-+int smmu_attrs_to_index(IOMMUMemoryRegion *iommu, MemTxAttrs attrs);
-+int smmu_num_indexes(IOMMUMemoryRegion *iommu);
- 
- /*
-  * Page table walk error types
-diff --git a/hw/arm/smmu-common.c b/hw/arm/smmu-common.c
-index d7e5fa73fa4..646c98f8cf5 100644
---- a/hw/arm/smmu-common.c
-+++ b/hw/arm/smmu-common.c
-@@ -92,6 +92,20 @@ AddressSpace *smmu_get_address_space(SMMUState *s, SMMUSecSID sec_sid)
-     g_assert_not_reached();
- }
- 
-+/*
-+ * The index describes the incoming transaction, independently of the
-+ * device's SEC_SID. Use the SMMUSecSID encoding, not ARMSecuritySpace.
-+ */
-+int smmu_attrs_to_index(IOMMUMemoryRegion *iommu, MemTxAttrs attrs)
-+{
-+    return smmu_attrs_is_secure(attrs) ? SMMU_SEC_SID_S : SMMU_SEC_SID_NS;
-+}
-+
-+int smmu_num_indexes(IOMMUMemoryRegion *iommu)
-+{
-+    return SMMU_SEC_SID_NUM;
-+}
-+
- /* IOTLB Management */
- 
- static guint smmu_iotlb_key_hash(gconstpointer v)
 diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-index eda4b67105e..69f53d9a076 100644
+index 51fc31e283c..eb46a08bb30 100644
 --- a/hw/arm/smmuv3.c
 +++ b/hw/arm/smmuv3.c
-@@ -1161,6 +1161,24 @@ static void smmuv3_fixup_event(SMMUEventInfo *event, hwaddr iova)
-     }
+@@ -297,6 +297,7 @@ void smmuv3_record_event(SMMUv3State *s, SMMUEventInfo *info)
+ static void smmuv3_init_id_regs(SMMUv3State *s)
+ {
+     SMMUv3RegBank *bank = smmuv3_bank(s, SMMU_SEC_SID_NS);
++    SMMUv3RegBank *sbank = smmuv3_bank(s, SMMU_SEC_SID_S);
+ 
+     /* Based on sys property, the stages supported in smmu will be advertised.*/
+     if (s->stage && !strcmp("2", s->stage)) {
+@@ -343,7 +344,15 @@ static void smmuv3_init_id_regs(SMMUv3State *s)
+     bank->idr[5] = FIELD_DP32(bank->idr[5], IDR5, GRAN4K, 1);
+     bank->idr[5] = FIELD_DP32(bank->idr[5], IDR5, GRAN16K, 1);
+     bank->idr[5] = FIELD_DP32(bank->idr[5], IDR5, GRAN64K, 1);
++
+     s->aidr = 0x1;
++
++    /* Initialize Secure bank */
++    /* No stall */
++    sbank->idr[0] = FIELD_DP32(sbank->idr[0], S_IDR0, STALL_MODEL, 1);
++
++    sbank->idr[1] = FIELD_DP32(sbank->idr[1], S_IDR1, S_SIDSIZE,
++                               SMMU_IDR1_SIDSIZE);
+     smmuv3_accel_idr_override(s);
  }
  
-+/*
-+ * Global and STE bypass use the incoming NS attribute for Secure streams.
-+ * Translated transactions get their target address space from the walk.
-+ */
-+static AddressSpace *smmuv3_bypass_target_as(SMMUv3State *s,
-+                                             SMMUSecSID sec_sid,
-+                                             int iommu_idx)
-+{
-+    g_assert(iommu_idx >= SMMU_SEC_SID_NS &&
-+             iommu_idx < SMMU_SEC_SID_NUM);
-+
-+    if (smmu_sec_sid_is_secure(sec_sid) &&
-+        smmu_sec_sid_is_secure(iommu_idx)) {
-+        return smmu_get_address_space(&s->smmu_state, SMMU_SEC_SID_S);
-+    }
-+    return smmu_get_address_space(&s->smmu_state, SMMU_SEC_SID_NS);
+@@ -353,10 +362,8 @@ bool smmuv3_ats_enabled(SMMUv3State *s)
+     return FIELD_EX32(bank->idr[0], IDR0, ATS);
+ }
+ 
+-static void smmuv3_reset(SMMUv3State *s)
++static void smmuv3_init_bank(SMMUv3RegBank *bank)
+ {
+-    SMMUv3RegBank *bank = smmuv3_bank(s, SMMU_SEC_SID_NS);
+-
+     bank->cmdq.base = deposit64(bank->cmdq.base, 0, 5, SMMU_CMDQS);
+     bank->cmdq.prod = 0;
+     bank->cmdq.cons = 0;
+@@ -374,6 +381,12 @@ static void smmuv3_reset(SMMUv3State *s)
+     bank->gerror = 0;
+     bank->gerrorn = 0;
+     bank->gbpa = SMMU_GBPA_RESET_VAL;
 +}
 +
- /* Entry point to SMMU, does everything. */
- static IOMMUTLBEntry smmuv3_translate(IOMMUMemoryRegion *mr, hwaddr addr,
-                                       IOMMUAccessFlags flag, int iommu_idx)
-@@ -1168,7 +1186,7 @@ static IOMMUTLBEntry smmuv3_translate(IOMMUMemoryRegion *mr, hwaddr addr,
-     SMMUDevice *sdev = container_of(mr, SMMUDevice, iommu);
-     SMMUv3State *s = sdev->smmu;
-     uint32_t sid = smmu_get_sid(sdev);
--    SMMUSecSID sec_sid = SMMU_SEC_SID_NS;
-+    SMMUSecSID sec_sid = sdev->sec_sid;
-     SMMUv3RegBank *bank = smmuv3_bank(s, sec_sid);
-     SMMUEventInfo event = {.type = SMMU_EVT_NONE,
-                            .sid = sid,
-@@ -1185,6 +1203,8 @@ static IOMMUTLBEntry smmuv3_translate(IOMMUMemoryRegion *mr, hwaddr addr,
-     };
-     SMMUTLBEntry *cached_entry = NULL;
++static void smmuv3_reset(SMMUv3State *s)
++{
++    smmuv3_init_bank(smmuv3_bank(s, SMMU_SEC_SID_NS));
++    smmuv3_init_bank(smmuv3_bank(s, SMMU_SEC_SID_S));
  
-+    entry.target_as = smmuv3_bypass_target_as(s, sec_sid, iommu_idx);
-+
-     qemu_mutex_lock(&s->mutex);
- 
-     if (!smmu_enabled(s, sec_sid)) {
-@@ -2633,6 +2653,8 @@ static void smmuv3_iommu_memory_region_class_init(ObjectClass *klass,
- 
-     imrc->translate = smmuv3_translate;
-     imrc->notify_flag_changed = smmuv3_notify_flag_changed;
-+    imrc->attrs_to_index = smmu_attrs_to_index;
-+    imrc->num_indexes = smmu_num_indexes;
+     s->statusr = 0;
  }
- 
- static const TypeInfo smmuv3_type_info = {
 -- 
 2.34.1
 

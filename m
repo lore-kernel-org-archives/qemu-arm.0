@@ -1,77 +1,76 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE5CF606A321
-	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 13:22:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76B80606A31D
+	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 13:22:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KK/UQYN/
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=N2+cTgLJ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdSRm-0001jI-PZ; Tue, 15 Dec 2026 08:20:03 -0500
+	id 1xdSRd-0001ZG-62; Tue, 15 Dec 2026 08:19:53 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdSRi-0001cI-Ow
- for qemu-arm@nongnu.org; Tue, 15 Dec 2026 08:19:58 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdSRc-0001YN-5L
+ for qemu-arm@nongnu.org; Tue, 15 Dec 2026 08:19:52 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdSRg-0000F7-0s
- for qemu-arm@nongnu.org; Tue, 15 Dec 2026 08:19:58 -0500
+ (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdSRa-00089z-CH
+ for qemu-arm@nongnu.org; Tue, 15 Dec 2026 08:19:51 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797340793;
+ s=mimecast20190719; t=1797340789;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=Km+XhcDK8N1K6LoshldVD+P5ImkTKPTLNrG+3MFcE8U=;
- b=KK/UQYN/VUEIWa2lBjRKqs+nBnK1/8B46prl1L6PXLXiWkN14Dt9q0+AkLvOJ5nk4ycCoc
- vEVP+Jy7lYzGTFFNJ0KlkhMD3tAw+Bfo46L+HSLv3dOy0TwOhKBzEZJFAEJvsFDnvhLLpv
- TZRp83NhNYwElbDsM8S5hIogV75gFKQ=
+ bh=2SZKf54eyjSszv3YmtUEKCWpA1u53++bx3gQo0vZQ2U=;
+ b=N2+cTgLJJgjAEqdko1cA1JWBUIoxkqQXPCZjtNcw71TTms8s3vrPZQ879SX087lC1pSfuK
+ tiqCuwQ6Nrzprqlqj8zTW1UR7WYeA5bim9h8scr392oYkeGpYNk5MPYmef2hWe9EPNvVyI
+ Ed9Md3pO12+iQzLjC4AH2HrUnnslldY=
 Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-496-oSZX0_XHNWOXrJomYb8cuw-1; Tue,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-183-j26qPwYKPhSS0_w3VSYaQA-1; Tue,
  15 Dec 2026 13:19:45 +0000
-X-MC-Unique: oSZX0_XHNWOXrJomYb8cuw-1
-X-Mimecast-MFC-AGG-ID: oSZX0_XHNWOXrJomYb8cuw_1797340782
+X-MC-Unique: j26qPwYKPhSS0_w3VSYaQA-1
+X-Mimecast-MFC-AGG-ID: j26qPwYKPhSS0_w3VSYaQA_1797340784
 Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
  by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id C9D951800370; Tue, 15 Dec 2026 13:19:41 +0000 (UTC)
+ id 369BF1800471; Tue, 15 Dec 2026 13:19:44 +0000 (UTC)
 Received: from thuth-p1g4.redhat.corp
  (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
  by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 7749E1956086; Tue, 15 Dec 2026 13:19:39 +0000 (UTC)
+ id 51EB81956088; Tue, 15 Dec 2026 13:19:42 +0000 (UTC)
 From: Thomas Huth <thuth@redhat.com>
-To: Peter Maydell <peter.maydell@linaro.org>,
- Jason Wang <jasowangio@gmail.com>, Tyrone Ting <kfting@nuvoton.com>,
- Hao Wu <wuhaotsh@google.com>
-Cc: qemu-devel@nongnu.org,
-	qemu-arm@nongnu.org
-Subject: [PATCH 05/13] hw/net/npcm_gmac: Disallow DMA transfers to IO memory
-Date: Tue, 15 Dec 2026 14:19:15 +0100
-Message-ID: <20261215131924.618737-6-thuth@redhat.com>
+To: Peter Maydell <peter.maydell@linaro.org>, Jason Wang <jasowangio@gmail.com>
+Cc: qemu-devel@nongnu.org, Strahinja Jankovic <strahinja.p.jankovic@gmail.com>,
+ qemu-arm@nongnu.org
+Subject: [PATCH 06/13] hw/net/allwinner-sun8i-emac: Disallow DMA transfers to
+ IO memory
+Date: Tue, 15 Dec 2026 14:19:16 +0100
+Message-ID: <20261215131924.618737-7-thuth@redhat.com>
 In-Reply-To: <20261215131924.618737-1-thuth@redhat.com>
 References: <20261215131924.618737-1-thuth@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-X-Mimecast-MFC-PROC-ID: XNilFvbp8H_37C1IgQ6TKkbNZ6YJAJ4agdPANfeYhkY_1797340782
+X-Mimecast-MFC-PROC-ID: 9eyvbtN4W_RoVNSSvqHKFMCEmgidfAq0kIbX5DN3FLs_1797340784
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 content-type: text/plain; charset="US-ASCII"; x-default=true
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=thuth@redhat.com;
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=thuth@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -42
 X-Spam_score: -4.3
 X-Spam_bar: ----
 X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -90,82 +89,55 @@ X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-There is no compelling reason that a NIC like the npcm_gmac can do DMA
-transfers into the IO memory of itself or other devices, so limit
-its transfers to plain memory now.
+There is no compelling reason that a NIC like the sun8i-ema can do
+DMA transfers into the IO memory of itself or other devices, so
+limit its transfers to plain memory now.
 
 Signed-off-by: Thomas Huth <thuth@redhat.com>
 ---
- hw/net/npcm_gmac.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ hw/net/allwinner-sun8i-emac.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/hw/net/npcm_gmac.c b/hw/net/npcm_gmac.c
-index d9902d9ab5d..3af5c3f237b 100644
---- a/hw/net/npcm_gmac.c
-+++ b/hw/net/npcm_gmac.c
-@@ -210,7 +210,7 @@ static void gmac_update_irq(NPCMGMACState *gmac)
- static int gmac_read_rx_desc(dma_addr_t addr, struct NPCMGMACRxDesc *desc)
+diff --git a/hw/net/allwinner-sun8i-emac.c b/hw/net/allwinner-sun8i-emac.c
+index 8ddaa6101ff..93659375adc 100644
+--- a/hw/net/allwinner-sun8i-emac.c
++++ b/hw/net/allwinner-sun8i-emac.c
+@@ -352,7 +352,7 @@ static void allwinner_sun8i_emac_get_desc(AwSun8iEmacState *s,
  {
-     if (dma_memory_read(&address_space_memory, addr, desc,
--                        sizeof(*desc), MEMTXATTRS_UNSPECIFIED)) {
-+                        sizeof(*desc), MEMTXATTRS_RAM_ONLY)) {
-         qemu_log_mask(LOG_GUEST_ERROR, "%s: Failed to read descriptor @ 0x%"
-                       HWADDR_PRIx "\n", __func__, addr);
-         return -1;
-@@ -230,7 +230,7 @@ static int gmac_write_rx_desc(dma_addr_t addr, struct NPCMGMACRxDesc *desc)
-     le_desc.rdes2 = cpu_to_le32(desc->rdes2);
-     le_desc.rdes3 = cpu_to_le32(desc->rdes3);
-     if (dma_memory_write(&address_space_memory, addr, &le_desc,
--                        sizeof(le_desc), MEMTXATTRS_UNSPECIFIED)) {
-+                        sizeof(le_desc), MEMTXATTRS_RAM_ONLY)) {
-         qemu_log_mask(LOG_GUEST_ERROR, "%s: Failed to write descriptor @ 0x%"
-                       HWADDR_PRIx "\n", __func__, addr);
-         return -1;
-@@ -241,7 +241,7 @@ static int gmac_write_rx_desc(dma_addr_t addr, struct NPCMGMACRxDesc *desc)
- static int gmac_read_tx_desc(dma_addr_t addr, struct NPCMGMACTxDesc *desc)
- {
-     if (dma_memory_read(&address_space_memory, addr, desc,
--                        sizeof(*desc), MEMTXATTRS_UNSPECIFIED)) {
-+                        sizeof(*desc), MEMTXATTRS_RAM_ONLY)) {
-         qemu_log_mask(LOG_GUEST_ERROR, "%s: Failed to read descriptor @ 0x%"
-                       HWADDR_PRIx "\n", __func__, addr);
-         return -1;
-@@ -261,7 +261,7 @@ static int gmac_write_tx_desc(dma_addr_t addr, struct NPCMGMACTxDesc *desc)
-     le_desc.tdes2 = cpu_to_le32(desc->tdes2);
-     le_desc.tdes3 = cpu_to_le32(desc->tdes3);
-     if (dma_memory_write(&address_space_memory, addr, &le_desc,
--                        sizeof(le_desc), MEMTXATTRS_UNSPECIFIED)) {
-+                        sizeof(le_desc), MEMTXATTRS_RAM_ONLY)) {
-         qemu_log_mask(LOG_GUEST_ERROR, "%s: Failed to write descriptor @ 0x%"
-                       HWADDR_PRIx "\n", __func__, addr);
-         return -1;
-@@ -291,7 +291,7 @@ static int gmac_rx_transfer_frame_to_buffer(uint32_t rx_buf_len,
+     uint32_t desc_words[4];
+     dma_memory_read(&s->dma_as, phys_addr, &desc_words, sizeof(desc_words),
+-                    MEMTXATTRS_UNSPECIFIED);
++                    MEMTXATTRS_RAM_ONLY);
+     desc->status = le32_to_cpu(desc_words[0]);
+     desc->status2 = le32_to_cpu(desc_words[1]);
+     desc->addr = le32_to_cpu(desc_words[2]);
+@@ -414,7 +414,7 @@ static void allwinner_sun8i_emac_flush_desc(AwSun8iEmacState *s,
+     desc_words[2] = cpu_to_le32(desc->addr);
+     desc_words[3] = cpu_to_le32(desc->next);
+     dma_memory_write(&s->dma_as, phys_addr, &desc_words, sizeof(desc_words),
+-                     MEMTXATTRS_UNSPECIFIED);
++                     MEMTXATTRS_RAM_ONLY);
+ }
  
-     /* write frame part to memory */
-     if (dma_memory_write(&address_space_memory, (uint64_t) rx_buf_addr,
--                         *frame_ptr, to_transfer, MEMTXATTRS_UNSPECIFIED)) {
-+                         *frame_ptr, to_transfer, MEMTXATTRS_RAM_ONLY)) {
-         return -1;
-     }
+ static bool allwinner_sun8i_emac_can_receive(NetClientState *nc)
+@@ -473,7 +473,7 @@ static ssize_t allwinner_sun8i_emac_receive(NetClientState *nc,
+         }
  
-@@ -575,7 +575,7 @@ static void gmac_try_send_next_packet(NPCMGMACState *gmac)
-         /* step 5 */
-         if (dma_memory_read(&address_space_memory, tx_buf_addr,
-                             tx_send_buffer + prev_buf_size,
--                            tx_buf_len, MEMTXATTRS_UNSPECIFIED)) {
-+                            tx_buf_len, MEMTXATTRS_RAM_ONLY)) {
-             qemu_log_mask(LOG_GUEST_ERROR, "%s: Failed to read packet @ 0x%x\n",
-                         __func__, tx_buf_addr);
-             return;
-@@ -595,7 +595,7 @@ static void gmac_try_send_next_packet(NPCMGMACState *gmac)
- 
-             if (dma_memory_read(&address_space_memory, tx_buf_addr,
-                                 tx_send_buffer + prev_buf_size,
--                                tx_buf_len, MEMTXATTRS_UNSPECIFIED)) {
-+                                tx_buf_len, MEMTXATTRS_RAM_ONLY)) {
-                 qemu_log_mask(LOG_GUEST_ERROR,
-                               "%s: Failed to read packet @ 0x%x\n",
-                               __func__, tx_buf_addr);
+         dma_memory_write(&s->dma_as, desc.addr, buf, desc_bytes,
+-                         MEMTXATTRS_UNSPECIFIED);
++                         MEMTXATTRS_RAM_ONLY);
+         allwinner_sun8i_emac_flush_desc(s, &desc, s->rx_desc_curr);
+         trace_allwinner_sun8i_emac_receive(s->rx_desc_curr, desc.addr,
+                                            desc_bytes);
+@@ -526,7 +526,7 @@ static void allwinner_sun8i_emac_transmit(AwSun8iEmacState *s)
+             break;
+         }
+         dma_memory_read(&s->dma_as, desc.addr, packet_buf + packet_bytes,
+-                        bytes, MEMTXATTRS_UNSPECIFIED);
++                        bytes, MEMTXATTRS_RAM_ONLY);
+         packet_bytes += bytes;
+         desc.status &= ~DESC_STATUS_CTL;
+         allwinner_sun8i_emac_flush_desc(s, &desc, s->tx_desc_curr);
 -- 
 2.56.1
 

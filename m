@@ -1,111 +1,65 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0DA8606A322
-	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 10:15:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vkKHf76l
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BC38606A31D
+	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 10:15:31 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdPYP-0007wh-HY; Tue, 15 Dec 2026 05:14:41 -0500
+	id 1xdPYu-0008Vk-Um; Tue, 15 Dec 2026 05:15:14 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xdPUV-0003rR-Ux
- for qemu-arm@nongnu.org; Tue, 15 Dec 2026 05:10:42 -0500
-Received: from mail-yx1-xb12a.google.com ([2607:f8b0:4864:20::b12a])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xdPUS-0005mj-7b
- for qemu-arm@nongnu.org; Tue, 15 Dec 2026 05:10:39 -0500
-Received: by mail-yx1-xb12a.google.com with SMTP id
- 956f58d0204a3-67be1e468a8so433720d50.0
- for <qemu-arm@nongnu.org>; Tue, 15 Dec 2026 02:10:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797329431; cv=none;
- d=google.com; s=arc-20260327;
- b=cn3C1kfiWmhEmJRk6iRVc5b6yy5rEP4JU8Qlc32BzB/b2mahIOaRTFKD7XcK0b0XwC
- nYERimdWcJp64tQl9qnmQp/bYHj1vbSv5I4NMIdfCxv4urKHKG0rd9FWHqDvAmGLKB9u
- Py2eZCw6O9ZTr+mOp7JYHYmql0w39NBEKlg4nYpHOcK9b/tLsHVHErGsTSPgMMCnKr3N
- gmaQNB64SmvZut1bOIlVxFr3UvZkasqwCRjIKFv7Ebx4ePP3RuXjtTGb9jI9hugOnmKq
- CwSQKO3YRwv9zUdX03OibDKzk6J5d3EbhxRJPGhE4ty/heMc7uEfENtYuSXOytZ8atwJ
- XWwQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=CGs8d4Y3ksdGr3Mq7pq+slDlcpQsV9C1yoiX+l0v/a8=;
- fh=VbqI7vLImWnxGixb14e/pZX9+UHV7mMifITPcs/Jnsw=;
- b=eFYmxF7LAtTW02vBUcTMiv1IkoNKhgKbTfyfYmM/y2rjzUG0I7P8SxEf0Ze9gZJehC
- r1NSlM4+SAqwgcfyyu+GNBh9KoueIbR7+AzOh5TwRBSy8Mq1hzs7TOFshRxw3Id/YdAo
- qGnXtv/kh6TFMNWLYl+uGgYZNIBsupzhl5RoQlL8o2OVYdEG391Nu3pHS+AWU4T5KBCP
- Pj+WKHbX5uyJMRIAwyR+XmiXskSu1b1R9jK2M1WCS/b0xCTCYyhPQlUBVf1nBp3iYavH
- kOLTZ2qxB7nO6aPk/xJnceuWcUBCTZFdh/WWYmlq6D8vZ7FWIGDXcl3QHYZAumJ7clew
- eHkQ==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797329431; x=1797934231; darn=nongnu.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=CGs8d4Y3ksdGr3Mq7pq+slDlcpQsV9C1yoiX+l0v/a8=;
- b=vkKHf76lCwKKd++VAgLiWmjCo+2SYya/Ci4BkNeJZKlpiGQGjQtSG/HH8gxpWAqZsS
- Blyk5H02Ptft+HtCZunw5gV8s37vK8kGSChZpdWcbzxkuOQ2X2zHHs6X4nKVWgWAiCCk
- QlcaYF4WG9B5niv29hRCP+hgyLvLH4A5vVKpcxh9o9qrOGrweV8xUwKnhbCzKEVOafJS
- bY+rtulN3+VMbkZUW8KnukuXjzjmTuETK39lnd77bjAsZvTjKynUH+HIVASfXvYIDwcm
- 7zyQODMGNkUKJ+Omp9WN+TOEOsRa1xhvz2xM1b2IZ3QQCfCjJKAL10Tlf8JEN9Mrdy8w
- JPtQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797329431; x=1797934231;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=CGs8d4Y3ksdGr3Mq7pq+slDlcpQsV9C1yoiX+l0v/a8=;
- b=wvWZqr8Xkx/MO0Mx5lUmoJxwOD3noLsT6Ai4gdiAyMSpQu11SF0hdb9GuV16InBsAM
- +z4+pUCd7Ku+0aSYX2qrK35fOhqOHWnjYXzqmGG6TUiy0aZ96uUZwfSkirwW/boE6CPm
- /DY6wCL30AxMBNC6cSRaoUp6gTOwuWOBsShBA+TZVSPZIeW7rw6rjAIhPwJp973YUhhZ
- /3r8Uc0B7BCRX1xgMzU+0uUhV+C7Hs+/pVmXDTswUbfgNbmzbScXi/ev332sijaD55rG
- EbdErrM0o+keeVN38h7km6GpTMmtqdXWdGe4aELywD9TK5bqPNruhsmWs3YyCSocrNcp
- rA0w==
-X-Forwarded-Encrypted: i=1;
- AL+hErHCPs3DQcB8zKyudHSyjzQgRCvmz9vLvXHv0xO1RoJ2l/xMHqA4U4W7jnlksneMPLHGeoO/RONRpw==@nongnu.org
-X-Gm-Message-State: AB4q+uE0AJKxELkWsf3g0l4g/zZWPWC+gTOZVaicpdGbsUexGXog4GH8
- EcOcPevcyytsO2r0ktAIggNmtkiSPtpzlBz4lWcKf0Hu7ChgNaV0DrFNLVnoK3U7UA/YzNGJqI7
- 2RsPF7iKXY/ziBMtP2hE0L2OIR4rhJUh2F/mML+j9Eg==
-X-Gm-Gg: AZFdTZd5Fc7iXZUkHbt28Ih/TNqZiAMKxMqQti/5TWrDXmkBzNIY1MhzsGTpeNIoRio
- m/wD8T0Cw0umwxc1h37l4iu8nLej2SNoqSEjx5qfkaqUV2Pru/XBmrNNyh+HUwWJoD0VsB8r0Le
- dAxEcgKMyoP/sYBJckWBROnErwCqllywK5iiUtNUvxFxTRExKcl+7/RxVyMTX5XRRF3K05nVG2x
- UBwcCW+Fa2FEQ4RRljkGuZkjZupFewyeJqC2nGNpvdDTGCWYTDVrNBtMq6yPmD5+Xp3++XhDh5K
- B3nUniAjJvAZK8KRRCYw+iNosztap+Csh6N57kCNrGrJwykb4gY7FgI9t+0CCk7cAPvJet143Ck
- JhSo9NKEM6PPGM4QLyej3PndhjOlsu5qT8Z0BVmF5rRfQojXSgrZwwfyErhiyxJzrWCzg27CTod
- vlF3qDvi83fEREJQZAWDSFkIqZCB/Zcb4KqK7iV4zQ2A==
-X-Received: by 2002:a05:690e:418b:b0:67c:11a9:bbe1 with SMTP id
- 956f58d0204a3-68094450e5fmr470209d50.105.1797329430999; Tue, 15 Dec 2026
- 02:10:30 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <tangtao1634@phytium.com.cn>)
+ id 1xdPVy-00050U-Kv; Tue, 15 Dec 2026 05:12:11 -0500
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <tangtao1634@phytium.com.cn>)
+ id 1xdPVv-0006HB-RH; Tue, 15 Dec 2026 05:12:10 -0500
+Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
+ by hzbj-icmmx-7 (Coremail) with UTF8SMTP id AQAAfwAnLqZrEiFroUwzCA--.7098S2;
+ Tue, 15 Dec 2026 18:11:55 +0800 (CST)
+Received: from phytium.com.cn (unknown [218.76.62.144])
+ by mail (Coremail) with SMTP id AQAAf8DwSXRlEiFr3gAJAQ--.63809S3;
+ Tue, 15 Dec 2026 18:11:49 +0800 (CST)
+From: Tao Tang <tangtao1634@phytium.com.cn>
+To: Peter Maydell <peter.maydell@linaro.org>,
+ Eric Auger <eric.auger@redhat.com>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Mostafa Saleh <smostafa@google.com>,
+ Chao Liu <chao.liu@processmission.com>,
+ Chen Baozi <chenbaozi@phytium.com.cn>,
+ Jim MacArthur <jim.macarthur@linaro.org>,
+ Tao Tang <tangtao1634@phytium.com.cn>
+Subject: [PATCH v7 18/28] hw/arm/smmuv3: Select and validate register banks on
+ MMIO accesses
+Date: Tue, 15 Dec 2026 18:11:48 +0800
+Message-Id: <20261215101148.3426949-1-tangtao1634@phytium.com.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
+References: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <CAKBg-E3ygKb0MjcN7zj69Lrvpf9jH01rF23PKwbdfPxXz5ZhvQ@mail.gmail.com>
- <1a6a968e-6b8e-4fa5-86e6-137132ee41ab@tls.msk.ru>
-In-Reply-To: <1a6a968e-6b8e-4fa5-86e6-137132ee41ab@tls.msk.ru>
-From: Peter Maydell <peter.maydell@linaro.org>
-Date: Tue, 15 Dec 2026 10:10:19 +0000
-X-Gm-Features: Aa3M54pdhGB9wy7IrlJfWhP9Gsw93h6xCqiZ6K9XaDYomeaQg7I07JS0r6oH7Pk
-Message-ID: <CAFEAcA_vDo-75WA20w-O3KEVCwgyDFbMzGpC5HbfHSd9New++g@mail.gmail.com>
-Subject: Re: stable-10.0: please pick 88b73373110b + 63b2c8de7139 (SVE2
- UQXTNB/UQXTNT wrong for 64-bit inputs >= 2^63)
-To: Michael Tokarev <mjt@tls.msk.ru>
-Cc: Abdallah Mohamed Fathi Saber Afifi <abdallahfathi@aucegypt.edu>,
- qemu-stable@nongnu.org, 
- qemu-devel@nongnu.org, qemu-arm@nongnu.org, richard.henderson@linaro.org
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b12a;
- envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb12a.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: AQAAf8DwSXRlEiFr3gAJAQ--.63809S3
+X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAKBWsgQ8kEnQAAsW
+Authentication-Results: hzbj-icmmx-7; spf=neutral smtp.mail=tangtao163
+ 4@phytium.com.cn;
+X-Coremail-Antispam: 1Uk129KBjvJXoWxKryUJFyrur1furW8JryrWFg_yoWfGr1xpr
+ WkGryFgr1DKayfJFZxJa1UC3W8Jan2gr1ayr9xK34UuayUtw1xXay0934S9ryDGFyUZws5
+ WrWfCr43ur1qy3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+ DUYxn0WfASr-VFAU7a7-sFnT9fnUUIcSsGvfJ3UbIYCTnIWIevJa73UjIFyTuYvj4RJUUU
+ UUUUU
+Received-SPF: pass client-ip=162.243.164.118;
+ envelope-from=tangtao1634@phytium.com.cn;
+ helo=zg8tmtyylji0my4xnjqumte4.icoremail.net
+X-Spam_score_int: -25
+X-Spam_score: -2.6
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -117,51 +71,273 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 14 Dec 2026 at 19:31, Michael Tokarev <mjt@tls.msk.ru> wrote:
->
-> On 12/14/26 21:46, Abdallah Mohamed Fathi Saber Afifi wrote:
-> ...
-> > Besides the clean-up, 63b2c8de7139 also fixes a wrong-result bug whose code is
-> > still in 10.0.16. In 10.0.x, the out-of-line helpers for SVE2 UQXTNB and UQXTNT
-> > on 64-bit source elements use
-> >
-> >      #define DO_UQXTN_D(n)  do_sat_bhs(n, 0, UINT32_MAX)
-> >
-> > do_sat_bhs() takes int64_t, so a uint64_t input >= 2^63 becomes negative and
-> > saturates to 0 instead of 0xffffffff. The inline expansion (gen_uqxtnb_vec,
-> > unsigned umin) is correct, so the bug only shows when TCG calls the helper. On
-> > my arm64 host that happens above 512 bits, so the instructions are wrong at
-> > 1024 and 2048 bits and right at 128 to 512. 10.1.0 and later are correct.
->
-> This feels like a somewhat niche thing, no?
-> I don't know what all these instructions does really.  And at the first sight,
-> the change looks completely innocent and not a candidate for stable at all...
-> until one reads your comment above.
+Modify the main MMIO handlers to select the target register bank from the
+memory-mapped offset.
 
-These instructions are all various kinds of saturating arithmetic;
-UQXTNB and UQXTNT are "unsigned saturating extract and narrow", i.e.
-"take a vector of elements, and for each one put it into the new
-vector as an element half the original size; if it's too big, saturate
-to min/max". I think they're probably mostly going to be used in
-hand-coded DSP and other processing type operations rather than
-emitted by the compiler. So to run into the bug you need to be
-running QEMU with a non-default vector width that's so big that no
-actual hardware implements it, and also running specific kinds of
-guest code. This probably mostly affects people trying to test their
-code with QEMU to check that it can handle high vector widths.
+Offsets in the Secure register window select SMMU_SEC_SID_S and are
+normalized by subtracting SMMU_SECURE_REG_START. Other offsets select the
+Non-secure bank. Pass the selected SEC_SID to the register access helpers,
+where the normalized bank-local offset identifies the register.
 
-It looks like we did a cleanup and didn't notice that the old code that
-we were cleaning up had a bug that the new version didn't. Taking it into
-stable should be fine I think: probably if we'd noticed at the time
-that it was fixing a bug then we'd have cc'd stable on it.
+Keep bank-specific differences explicit, such as S_IDR5 being unimplemented.
+Realm and Root programming interfaces are not modeled.
 
-thanks
--- PMM
+First, accesses to the Secure register space are gated by whether
+SECURE_IMPL is enabled. When it is disabled, all SMMU_S_* registers are
+read-as-zero and write-ignored.
+
+Second, require both !attrs.unspecified and attrs.secure for Secure
+register accesses, since a zero-initialized MemTxAttrs also has
+space == ARMSS_Secure.
+
+Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
+Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
+Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
+Reviewed-by: Eric Auger <eric.auger@redhat.com>
+Reviewed-by: Mostafa Saleh <smostafa@google.com>
+---
+ include/hw/arm/smmu-common.h |   5 ++
+ hw/arm/smmuv3.c              | 127 +++++++++++++++++++++++++++++++----
+ 2 files changed, 118 insertions(+), 14 deletions(-)
+
+diff --git a/include/hw/arm/smmu-common.h b/include/hw/arm/smmu-common.h
+index 92bab819653..076db405160 100644
+--- a/include/hw/arm/smmu-common.h
++++ b/include/hw/arm/smmu-common.h
+@@ -225,6 +225,11 @@ static inline bool smmu_sec_sid_is_secure(SMMUSecSID sec_sid)
+     return sec_sid == SMMU_SEC_SID_S;
+ }
+ 
++static inline bool smmu_attrs_is_secure(MemTxAttrs attrs)
++{
++    return !attrs.unspecified && attrs.secure;
++}
++
+ /* Return the stream ID of an SMMU device */
+ static inline uint16_t smmu_get_sid(SMMUDevice *sdev)
+ {
+diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
+index 56701545437..a2ed97d797b 100644
+--- a/hw/arm/smmuv3.c
++++ b/hw/arm/smmuv3.c
+@@ -1400,6 +1400,12 @@ static void smmuv3_range_inval(SMMUState *s, Cmd *cmd, SMMUStage stage,
+     }
+ }
+ 
++/* Check if the SMMU hardware itself implements Secure state features */
++static inline bool smmu_hw_secure_implemented(SMMUv3State *s)
++{
++    return FIELD_EX32(s->bank[SMMU_SEC_SID_S].idr[1], S_IDR1, SECURE_IMPL);
++}
++
+ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+ {
+     SMMUState *bs = ARM_SMMU(s);
+@@ -1709,10 +1715,54 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+     return 0;
+ }
+ 
++/*
++ * Helper function for Secure register access validation.
++ *
++ * Follow S_IDR1.SECURE_IMPL accessibility rules for SMMU_S_*:
++ *  - SECURE_IMPL == 0: Secure state is not implemented; SMMU_S_* are RAZ/WI to
++ *    all accesses.
++ *  - SECURE_IMPL == 1: Non-secure accesses to SMMU_S_* are RAZ/WI.
++ */
++static bool smmuv3_secure_reg_is_raz_wi(SMMUv3State *s, MemTxAttrs attrs,
++                                        hwaddr offset, bool is_read)
++{
++    /* Check if the access is Secure */
++    if (!smmu_attrs_is_secure(attrs)) {
++        qemu_log_mask(LOG_GUEST_ERROR,
++            "%s: Non-secure %s at offset 0x%" PRIx64 "\n",
++            __func__, is_read ? "read" : "write", offset);
++        return true;
++    }
++
++    /* Check if the Secure state is implemented. */
++    if (!smmu_hw_secure_implemented(s)) {
++        qemu_log_mask(LOG_GUEST_ERROR,
++            "%s: Secure %s at offset 0x%" PRIx64
++            ": Secure state is not implemented\n",
++            __func__, is_read ? "read" : "write", offset);
++        return true;
++    }
++    return false;
++}
++
++static bool smmuv3_reg_is_raz_wi(hwaddr offset, SMMUSecSID reg_sec_sid)
++{
++    switch (offset) {
++    case A_IDR5:
++    case A_IIDR:
++    case A_AIDR:
++    case A_STATUSR:
++    case A_IDREGS ... A_IDREGS + 0x2f:
++        return smmu_sec_sid_is_secure(reg_sec_sid);
++    default:
++        return false;
++    }
++}
++
+ static MemTxResult smmu_writell(SMMUv3State *s, hwaddr offset,
+-                               uint64_t data, MemTxAttrs attrs)
++                                uint64_t data, MemTxAttrs attrs,
++                                SMMUSecSID reg_sec_sid)
+ {
+-    SMMUSecSID reg_sec_sid = SMMU_SEC_SID_NS;
+     SMMUv3RegBank *bank = smmuv3_bank(s, reg_sec_sid);
+ 
+     switch (offset) {
+@@ -1765,16 +1815,18 @@ static MemTxResult smmu_writell(SMMUv3State *s, hwaddr offset,
+ }
+ 
+ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
+-                               uint64_t data, MemTxAttrs attrs)
++                               uint64_t data, MemTxAttrs attrs,
++                               SMMUSecSID reg_sec_sid)
+ {
+     Error *local_err = NULL;
+-    SMMUSecSID reg_sec_sid = SMMU_SEC_SID_NS;
+     SMMUv3RegBank *bank = smmuv3_bank(s, reg_sec_sid);
+ 
+     switch (offset) {
+     case A_CR0:
++        data &= ~(smmu_sec_sid_is_secure(reg_sec_sid) ?
++                  SMMU_S_CR0_RESERVED : SMMU_CR0_RESERVED);
+         bank->cr[0] = data;
+-        bank->cr0ack = data & ~SMMU_CR0_RESERVED;
++        bank->cr0ack = data;
+         /* in case the command queue has been enabled */
+         smmuv3_cmdq_consume(s, &local_err, reg_sec_sid);
+         if (local_err) {
+@@ -1817,7 +1869,9 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
+         if (data & R_GBPA_UPDATE_MASK) {
+             /* Ignore update bit as write is synchronous. */
+             bank->gbpa = data & ~R_GBPA_UPDATE_MASK;
+-            smmuv3_accel_attach_gbpa_hwpt(s, &local_err);
++            if (!smmu_sec_sid_is_secure(reg_sec_sid)) {
++                smmuv3_accel_attach_gbpa_hwpt(s, &local_err);
++            }
+         }
+         break;
+     case A_STRTAB_BASE: /* 64b */
+@@ -1958,16 +2012,40 @@ static MemTxResult smmu_write_mmio(void *opaque, hwaddr offset, uint64_t data,
+     SMMUState *sys = opaque;
+     SMMUv3State *s = ARM_SMMUV3(sys);
+     MemTxResult r;
++    SMMUSecSID reg_sec_sid = SMMU_SEC_SID_NS;
+ 
+     /* CONSTRAINED UNPREDICTABLE choice to have page0/1 be exact aliases */
+     offset &= ~0x10000;
+ 
++    /*
++     * Dispatch the Non-secure window directly. After access validation,
++     * translate the Secure window to its bank-local register offsets.
++     */
++    if (offset >= SMMU_SECURE_REG_START) {
++        if (smmuv3_secure_reg_is_raz_wi(s, attrs, offset, false)) {
++            trace_smmuv3_write_mmio(offset, data, size, MEMTX_OK);
++            /* WI */
++            return MEMTX_OK;
++        }
++        reg_sec_sid = SMMU_SEC_SID_S;
++        offset -= SMMU_SECURE_REG_START;
++    }
++
++    if (smmuv3_reg_is_raz_wi(offset, reg_sec_sid)) {
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "%s: write to undefined register: bank=%d "
++                      "offset=0x%" PRIx64 " (WI)\n",
++                      __func__, reg_sec_sid, offset);
++        trace_smmuv3_write_mmio(offset, data, size, MEMTX_OK);
++        return MEMTX_OK;
++    }
++
+     switch (size) {
+     case 8:
+-        r = smmu_writell(s, offset, data, attrs);
++        r = smmu_writell(s, offset, data, attrs, reg_sec_sid);
+         break;
+     case 4:
+-        r = smmu_writel(s, offset, data, attrs);
++        r = smmu_writel(s, offset, data, attrs, reg_sec_sid);
+         break;
+     default:
+         r = MEMTX_ERROR;
+@@ -1979,9 +2057,9 @@ static MemTxResult smmu_write_mmio(void *opaque, hwaddr offset, uint64_t data,
+ }
+ 
+ static MemTxResult smmu_readll(SMMUv3State *s, hwaddr offset,
+-                               uint64_t *data, MemTxAttrs attrs)
++                               uint64_t *data, MemTxAttrs attrs,
++                               SMMUSecSID reg_sec_sid)
+ {
+-    SMMUSecSID reg_sec_sid = SMMU_SEC_SID_NS;
+     SMMUv3RegBank *bank = smmuv3_bank(s, reg_sec_sid);
+ 
+     switch (offset) {
+@@ -2010,9 +2088,9 @@ static MemTxResult smmu_readll(SMMUv3State *s, hwaddr offset,
+ }
+ 
+ static MemTxResult smmu_readl(SMMUv3State *s, hwaddr offset,
+-                              uint64_t *data, MemTxAttrs attrs)
++                              uint64_t *data, MemTxAttrs attrs,
++                              SMMUSecSID reg_sec_sid)
+ {
+-    SMMUSecSID reg_sec_sid = SMMU_SEC_SID_NS;
+     SMMUv3RegBank *bank = smmuv3_bank(s, reg_sec_sid);
+ 
+     switch (offset) {
+@@ -2116,16 +2194,37 @@ static MemTxResult smmu_read_mmio(void *opaque, hwaddr offset, uint64_t *data,
+     SMMUState *sys = opaque;
+     SMMUv3State *s = ARM_SMMUV3(sys);
+     MemTxResult r;
++    SMMUSecSID reg_sec_sid = SMMU_SEC_SID_NS;
+ 
+     /* CONSTRAINED UNPREDICTABLE choice to have page0/1 be exact aliases */
+     offset &= ~0x10000;
++    if (offset >= SMMU_SECURE_REG_START) {
++        if (smmuv3_secure_reg_is_raz_wi(s, attrs, offset, true)) {
++            /* RAZ */
++            *data = 0;
++            trace_smmuv3_read_mmio(offset, *data, size, MEMTX_OK);
++            return MEMTX_OK;
++        }
++        reg_sec_sid = SMMU_SEC_SID_S;
++        offset -= SMMU_SECURE_REG_START;
++    }
++
++    if (smmuv3_reg_is_raz_wi(offset, reg_sec_sid)) {
++        *data = 0;
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "%s: read from undefined register: bank=%d "
++                      "offset=0x%" PRIx64 " (RAZ)\n",
++                      __func__, reg_sec_sid, offset);
++        trace_smmuv3_read_mmio(offset, *data, size, MEMTX_OK);
++        return MEMTX_OK;
++    }
+ 
+     switch (size) {
+     case 8:
+-        r = smmu_readll(s, offset, data, attrs);
++        r = smmu_readll(s, offset, data, attrs, reg_sec_sid);
+         break;
+     case 4:
+-        r = smmu_readl(s, offset, data, attrs);
++        r = smmu_readl(s, offset, data, attrs, reg_sec_sid);
+         break;
+     default:
+         r = MEMTX_ERROR;
+-- 
+2.34.1
+
 

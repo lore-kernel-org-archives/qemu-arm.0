@@ -1,79 +1,122 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A80606A322
-	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 10:50:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D8A3606A329
+	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 10:51:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eLc8UP+W
+	dkim=pass (2048-bit key, unprotected) header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=l+swR3wz
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdmYP-0002hg-OQ; Wed, 16 Dec 2026 05:48:13 -0500
+	id 1xdmbs-0001Wk-Kc; Wed, 16 Dec 2026 05:51:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdmYN-0002gp-UF
- for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:48:11 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xdmbo-0001Mo-R4
+ for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:51:46 -0500
+Received: from smtpout9.mo538.mail-out.ovh.net ([51.210.91.38])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdmYL-0006K2-Kb
- for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:48:11 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797418089;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=yQTf7Cr2mEPq5tHGCf9ZSa7vejly3E0UwqEdkZVQBxE=;
- b=eLc8UP+WiIkFBfHacNCBXyYsQRz8fDrxDJfRHdYxZIG4IW4RiWIs4Dso3l2abjN2t9hQxE
- Or/ZwMZuC3hUvxIWJh7/+aebH9Fv5NfzNRpREkYKOoY300EBGHEZHs4ozgGkiIFtMq9JzN
- vshAiRYm90hNOGki1Xss+DwNZ/anVok=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-198-0hpKnGjvMiekgqhJAZnWFw-1; Wed,
- 16 Dec 2026 10:48:06 +0000
-X-MC-Unique: 0hpKnGjvMiekgqhJAZnWFw-1
-X-Mimecast-MFC-AGG-ID: 0hpKnGjvMiekgqhJAZnWFw_1797418085
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 71B7F19560B3; Wed, 16 Dec 2026 10:48:04 +0000 (UTC)
-Received: from circe.redhat.com (unknown [10.44.32.40])
- by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 69DFF195608B; Wed, 16 Dec 2026 10:48:02 +0000 (UTC)
-From: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
-To: qemu-arm@nongnu.org,
-	qemu-devel@nongnu.org
-Cc: Jamin Lin <jamin_lin@aspeedtech.com>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@kaod.org>,
- =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
-Subject: [PULL 06/16] hw/misc/aspeed_scu: Implement SSP reset and power-on
- control via SCU registers
-Date: Wed, 16 Dec 2026 11:47:34 +0100
-Message-ID: <20261216104744.4051142-7-clg@redhat.com>
-In-Reply-To: <20261216104744.4051142-1-clg@redhat.com>
-References: <20261216104744.4051142-1-clg@redhat.com>
+ (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xdmbi-000833-Cn
+ for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:51:44 -0500
+Received: from director3.derp.mail-out.ovh.net
+ (director3.derp.mail-out.ovh.net [79.137.60.223])
+ by mo538.mail-out.ovh.net (Postfix) with ESMTPS id 4jq9hQ11xmz60fK;
+ Wed, 16 Dec 2026 10:51:33 +0000 (UTC)
+Received: from director3.derp.mail-out.ovh.net
+ (director3.derp.mail-out.ovh.net. [127.0.0.1])
+ by director3.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+ for <jamin_lin@aspeedtech.com>; Wed, 16 Dec 2026 10:51:33 +0000 (UTC)
+Received: from mta3.priv.ovhmail-u2.ea.mail.ovh.net (unknown [10.110.43.206])
+ by director3.derp.mail-out.ovh.net (Postfix) with ESMTPS id
+ 4jq9hP4sp5z1xqN; Wed, 16 Dec 2026 10:51:33 +0000 (UTC)
+Received: from kaod.org (unknown [10.1.6.2])
+ (Authenticated sender: clg@kaod.org)
+ by mta3.priv.ovhmail-u2.ea.mail.ovh.net (Postfix) with ESMTPSA id 43FAB12E4475;
+ Wed, 16 Dec 2026 10:51:33 +0000 (UTC)
+Authentication-Results: garm.ovh; auth=pass
+ (GARM-107S001ac18410f-81c1-40f0-aa27-76bfc5a072bd,
+ DB545A07BDB28B900FB8AB683097910688869C85) smtp.auth=clg@kaod.org
+X-OVh-ClientIp: 82.66.77.115
+Message-ID: <724dabec-306e-4207-a3fb-0d04aec4504a@kaod.org>
+Date: Wed, 16 Dec 2026 11:51:32 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-X-Mimecast-MFC-PROC-ID: gDTjqnhLtCergIv1MXmnBVu-u3S-vHtchDWt49PyyEw_1797418085
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 07/13] hw/net/ftgmac100: Disallow DMA transfers to IO
+ memory
+To: Thomas Huth <thuth@redhat.com>, Peter Maydell <peter.maydell@linaro.org>, 
+ Jason Wang <jasowangio@gmail.com>
+Cc: qemu-devel@nongnu.org, Jamin Lin <jamin_lin@aspeedtech.com>,
+ Kane Chen <kane_chen@aspeedtech.com>, qemu-arm@nongnu.org
+References: <20261215131924.618737-1-thuth@redhat.com>
+ <20261215131924.618737-8-thuth@redhat.com>
+From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>
+Content-Language: en-US, fr
+Autocrypt: addr=clg@kaod.org; keydata=
+ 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
+In-Reply-To: <20261215131924.618737-8-thuth@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=clg@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -9
-X-Spam_score: -1.0
-X-Spam_bar: -
-X-Spam_report: (-1.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+x-ovh-tracer-id: 7869195925133372561
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTGK3MfqtYVFpPeYlexH6yyO+MT3jsFMeimRRinEET5qckquGqZLsdnNEPID9g5/AgeeKLGBTKwIVJimvkN6HCnk5fr+0u5zqZmtfqW4bTQQM4jkSpCyTX28yrbB/ihrfvP1K2W2PPTvIHY0diD26qjBx0ICaIDjBfIUYZxhWfvjhT2VWC+ef8J9fuRFsD87Q+QHqCDki+fMf0CQb+hTLnIyko3qazhX31etLNme75u+yn6ONlwHRMQlPGbyu9pDUozKbGhkNhtvDQObVy8Fd9m8aR8GT6TlmSql25VGZOZs5PW0ILc1sTfnIOto3QJzPisR8oP4CP3PV6XI0kcc848MIXiphmv+ARZE3FBM48Ntgb3KpMDjhj+qQvD5IJERKyvORcWxqDQrLgN5W5q46tumGPPWH1IzOXAskwuftmGoyoyQLSdLG3jDWcY3mBnZpKSRkrMAG4n819rkvBQ/StJTuXnh2n/Gy8+LgPbf1yOBp+CFsLvX43YmA0KGgo90sRnmlmof5fLyZqI+oNd2w9PqXu4cf4LAMb+NeS3uoKh0EjeQoICcf7m7z6vz9eSYBDItWkwfyaTujINkl3iTofCjpydz5kC0trik4xuMhWaoT4BkGOhjygEQBrR3dyI704A8FD3iqBtIv5BeGjBmvKdZWVViA1pYU5Ro7PT+1pwwkA
+DKIM-Signature: a=rsa-sha256; bh=Ac0a8dXs7e8RFr4asd95rI0St8ZUVkZtFXNux6hVVSo=; 
+ c=relaxed/relaxed; d=kaod.org; h=From; s=ovhmo393970-selector1;
+ t=1797418294; v=1;
+ b=l+swR3wzs1v/B6GhoVdFHQ8kCWcZ4m7u8b3yVx0XBGScgJU2aUE4y+ULIpVx0ATmB8N13OtM
+ trPfUcisXcV4zrCW9RrJbueMYaLGkKNghfeFDXcczXHm0ksEhpdZ5ihhQRU+psvz5E8t9tuYa/Y
+ rFZmidG0tal9ATj+iVQLLE9ngJVzzV0U9RycW5ktjGdkLl5OBmv/ofcTcmgaVDvJlHwX3uBhoXO
+ XZAStStznrMVCpwWTRe+EtDgw2idpeFGHkfW2HUwFrP9bZosTRXIFdm/T/bsGRq/BUHWfxB2KsY
+ 9RoznHnFrDjtzTsYg8BeEbmtWOzVHSEskNL4LnVuG77LQ==
+Received-SPF: pass client-ip=51.210.91.38; envelope-from=clg@kaod.org;
+ helo=smtpout9.mo538.mail-out.ovh.net
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -85,236 +128,89 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jamin Lin <jamin_lin@aspeedtech.com>
+On 12/15/26 14:19, Thomas Huth wrote:
+> There is no compelling reason that a NIC like the ftgmac100 can
+> do DMA transfers into the IO memory of itself or other devices,
+> so limit its transfers to plain memory now.
+> 
+> Signed-off-by: Thomas Huth <thuth@redhat.com>
+> ---
+>   hw/net/ftgmac100.c | 16 ++++++++--------
+>   1 file changed, 8 insertions(+), 8 deletions(-)
+> 
+> diff --git a/hw/net/ftgmac100.c b/hw/net/ftgmac100.c
+> index a53c840c372..fb21c6044e9 100644
+> --- a/hw/net/ftgmac100.c
+> +++ b/hw/net/ftgmac100.c
+> @@ -468,7 +468,7 @@ static void do_phy_ctl(FTGMAC100State *s)
+>   static int ftgmac100_read_bd(FTGMAC100Desc *bd, dma_addr_t addr)
+>   {
+>       if (dma_memory_read(&address_space_memory, addr,
+> -                        bd, sizeof(*bd), MEMTXATTRS_UNSPECIFIED)) {
+> +                        bd, sizeof(*bd), MEMTXATTRS_RAM_ONLY)) {
+>           qemu_log_mask(LOG_GUEST_ERROR, "%s: failed to read descriptor @ 0x%"
+>                         HWADDR_PRIx "\n", __func__, addr);
+>           return -1;
+> @@ -489,7 +489,7 @@ static int ftgmac100_write_bd(FTGMAC100Desc *bd, dma_addr_t addr)
+>       lebd.des2 = cpu_to_le32(bd->des2);
+>       lebd.des3 = cpu_to_le32(bd->des3);
+>       if (dma_memory_write(&address_space_memory, addr,
+> -                         &lebd, sizeof(lebd), MEMTXATTRS_UNSPECIFIED)) {
+> +                         &lebd, sizeof(lebd), MEMTXATTRS_RAM_ONLY)) {
+>           qemu_log_mask(LOG_GUEST_ERROR, "%s: failed to write descriptor @ 0x%"
+>                         HWADDR_PRIx "\n", __func__, addr);
+>           return -1;
+> @@ -579,7 +579,7 @@ static void ftgmac100_do_tx(FTGMAC100State *s, uint64_t tx_ring,
+>                                    FTGMAC100_TXDES2_TXBUF_BADR_HI(bd.des2));
+>           }
+>           if (dma_memory_read(&address_space_memory, buf_addr,
+> -                            ptr, len, MEMTXATTRS_UNSPECIFIED)) {
+> +                            ptr, len, MEMTXATTRS_RAM_ONLY)) {
+>               qemu_log_mask(LOG_GUEST_ERROR, "%s: failed to read packet @ 0x%x\n",
+>                             __func__, bd.des3);
+>               s->isr |= FTGMAC100_INT_AHB_ERR;
+> @@ -1110,23 +1110,23 @@ static ssize_t ftgmac100_receive(NetClientState *nc, const uint8_t *buf,
+>   
+>               if (s->maccr & FTGMAC100_MACCR_RM_VLAN) {
+>                   dma_memory_write(&address_space_memory, buf_addr, buf, 12,
+> -                                 MEMTXATTRS_UNSPECIFIED);
+> +                                 MEMTXATTRS_RAM_ONLY);
+>                   dma_memory_write(&address_space_memory, buf_addr + 12,
+>                                    buf + 16, buf_len - 16,
+> -                                 MEMTXATTRS_UNSPECIFIED);
+> +                                 MEMTXATTRS_RAM_ONLY);
+>               } else {
+>                   dma_memory_write(&address_space_memory, buf_addr, buf,
+> -                                 buf_len, MEMTXATTRS_UNSPECIFIED);
+> +                                 buf_len, MEMTXATTRS_RAM_ONLY);
+>               }
+>           } else {
+>               bd.des1 = 0;
+>               dma_memory_write(&address_space_memory, buf_addr, buf, buf_len,
+> -                             MEMTXATTRS_UNSPECIFIED);
+> +                             MEMTXATTRS_RAM_ONLY);
+>           }
+>           buf += buf_len;
+>           if (size < 4) {
+>               dma_memory_write(&address_space_memory, buf_addr + buf_len,
+> -                             crc_ptr, 4 - size, MEMTXATTRS_UNSPECIFIED);
+> +                             crc_ptr, 4 - size, MEMTXATTRS_RAM_ONLY);
+>               crc_ptr += 4 - size;
+>           }
+>   
 
-This patch implements SSP reset and power control logic in the SCU for AST2700.
-It introduces support for the following behavior:
+Reviewed-by: Cédric Le Goater <clg@redhat.com>
 
-1. SSP Reset Trigger (via SCU 0x200):
-   - SSP reset is triggered by writing 1 to bit 30 (RW1S) of SYS_RESET_CTRL_1.
+Thanks,
 
-2. SSP Reset State and Source Hold (via SCU 0x120):
-   - Upon reset, bit 8 (RST_RB) is set to indicate the SSP is in reset.
-   - Bit 10 (RST_SRC_RB) is set to indicate the reset was triggered by an external source.
-   - Bit 1 (RST) is a software-controlled bit used to request holding SSP in reset.
-   - If an external reset source is present and bit 1 is set, bit 9 (RST_HOLD_RB)
-     will also be asserted to indicate the SSP is being held in reset.
-   - If bit 1 is cleared, RST_HOLD_RB will be deasserted accordingly.
-
-3. Hold Release and Power-on:
-   - If RST_HOLD_RB is clear (0), SSP is powered on immediately after reset is deasserted.
-   - If RST_HOLD_RB is set (1), the user must write ENABLE (bit 0) to SSP_CTRL_0 to release
-     the hold and power on SSP explicitly.
-   - Writing ENABLE (bit 0) is a one-shot operation and will auto-clear after execution.
-
-4. Reset Status Clear (via SCU 0x204):
-   - The reset status can be cleared by writing 1 to bit 30 (RW1C) of SYS_RST_CLR_1,
-     which will deassert RST_SRC_RB and potentially trigger power-on if no hold is active.
-
-5. SSP Power Control Logic:
-   - `handle_ssp_tsp_on()` clears RST_SRC_RB and RST_RB (if not held), and invokes
-     `arm_set_cpu_on_and_reset(cpuid)` to power on the SSP core (CPUID 4).
-   - `handle_ssp_tsp_off()` sets RST_RB and RST_SRC_RB; if RST is active, also asserts
-     RST_HOLD_RB and invokes `arm_set_cpu_off(cpuid)`.
-
-6. Register Initialization and Definitions:
-   - Adds SCU register definitions for SSP_CTRL_0 (0x120), SYS_RST_CTRL_1 (0x200),
-     and SYS_RST_CLR_1 (0x204).
-   - Updates the reset values for these registers during SCU initialization.
-
-The default values are based on EVB (evaluation board) register dump observations.
-This patch enables proper modeling of SSP lifecycle management across reset,
-hold, and power-on states for the AST2700 SoC.
-
-Signed-off-by: Jamin Lin <jamin_lin@aspeedtech.com>
-Tested-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Reviewed-by: Cédric Le Goater <clg@kaod.org>
-Link: https://lore.kernel.org/qemu-devel/20261124055150.1328856-7-jamin_lin@aspeedtech.com
-Signed-off-by: Cédric Le Goater <clg@redhat.com>
----
- hw/misc/aspeed_scu.c | 109 +++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 109 insertions(+)
-
-diff --git a/hw/misc/aspeed_scu.c b/hw/misc/aspeed_scu.c
-index f31545a1261a..b687f9d44d64 100644
---- a/hw/misc/aspeed_scu.c
-+++ b/hw/misc/aspeed_scu.c
-@@ -20,6 +20,7 @@
- #include "qemu/guest-random.h"
- #include "qemu/module.h"
- #include "trace.h"
-+#include "target/arm/arm-powerctl.h"
- 
- #define TO_REG(offset) ((offset) >> 2)
- 
-@@ -147,6 +148,17 @@
- #define AST2700_HW_STRAP1_SEC2    TO_REG(0x28)
- #define AST2700_HW_STRAP1_SEC3    TO_REG(0x2C)
- 
-+/* SSP TSP */
-+#define AST2700_SCU_SSP_CTRL_0          TO_REG(0x120)
-+#define AST2700_SSP_TSP_ENABLE          BIT(0)
-+#define AST2700_SSP_TSP_RST             BIT(1)
-+#define AST2700_SSP_TSP_RST_RB          BIT(8)
-+#define AST2700_SSP_TSP_RST_HOLD_RB     BIT(9)
-+#define AST2700_SSP_TSP_RST_SRC_RB      BIT(10)
-+#define AST2700_SCU_SYS_RST_CTRL_1      TO_REG(0x200)
-+#define AST2700_SCU_SYS_RST_CLR_1       TO_REG(0x204)
-+#define AST2700_SCU_SYS_RST_SSP         BIT(30)
-+
- #define AST2700_SCU_CLK_SEL_1       TO_REG(0x280)
- #define AST2700_SCU_HPLL_PARAM      TO_REG(0x300)
- #define AST2700_SCU_HPLL_EXT_PARAM  TO_REG(0x304)
-@@ -858,6 +870,35 @@ static void aspeed_2600_scu_class_init(ObjectClass *klass, const void *data)
-     asc->ops = &aspeed_ast2600_scu_ops;
- }
- 
-+static void handle_2700_ssp_tsp_on(struct AspeedSCUState *s, int cpuid,
-+                                   int reg)
-+{
-+    uint32_t val = s->regs[reg];
-+
-+    val &= ~AST2700_SSP_TSP_RST_SRC_RB;
-+    if (!(val & AST2700_SSP_TSP_RST_HOLD_RB)) {
-+        val &= ~AST2700_SSP_TSP_RST_RB;
-+        arm_set_cpu_on_and_reset(cpuid);
-+    }
-+
-+    s->regs[reg] = val;
-+}
-+
-+static void handle_2700_ssp_tsp_off(struct AspeedSCUState *s, int cpuid,
-+                                    int reg)
-+{
-+    uint32_t val = s->regs[reg];
-+
-+    val |= AST2700_SSP_TSP_RST_RB;
-+    val |= AST2700_SSP_TSP_RST_SRC_RB;
-+    if (val & AST2700_SSP_TSP_RST) {
-+        val |= AST2700_SSP_TSP_RST_HOLD_RB;
-+    }
-+    arm_set_cpu_off(cpuid);
-+
-+    s->regs[reg] = val;
-+}
-+
- static uint64_t aspeed_ast2700_scu_read(void *opaque, hwaddr offset,
-                                         unsigned size)
- {
-@@ -878,10 +919,14 @@ static uint64_t aspeed_ast2700_scu_read(void *opaque, hwaddr offset,
- static void aspeed_ast2700_scu_write(void *opaque, hwaddr offset,
-                                      uint64_t data64, unsigned size)
- {
-+    Aspeed2700SCUState *a = ASPEED_2700_SCU(opaque);
-     AspeedSCUState *s = ASPEED_SCU(opaque);
-     int reg = TO_REG(offset);
-     /* Truncate here so bitwise operations below behave as expected */
-     uint32_t data = data64;
-+    uint32_t active;
-+    uint32_t oldval;
-+    int cpuid;
- 
-     if (reg >= ASPEED_AST2700_SCU_NR_REGS) {
-         qemu_log_mask(LOG_GUEST_ERROR,
-@@ -893,6 +938,63 @@ static void aspeed_ast2700_scu_write(void *opaque, hwaddr offset,
-     trace_aspeed_ast2700_scu_write(offset, size, data);
- 
-     switch (reg) {
-+    case AST2700_SCU_SSP_CTRL_0:
-+        cpuid = a->ssp_cpuid;
-+        if (cpuid < 0) {
-+            return;
-+        }
-+        oldval = s->regs[reg];
-+        data &= 0xff;
-+        active = oldval ^ data;
-+
-+        /*
-+         * If reset bit is being released (1 -> 0) and no other reset source
-+         * is active, clear HOLD_RB and power on the corresponding CPU.
-+         */
-+        if ((active & AST2700_SSP_TSP_RST) && !(data & AST2700_SSP_TSP_RST)) {
-+            s->regs[reg] &= ~AST2700_SSP_TSP_RST_HOLD_RB;
-+            if ((oldval & AST2700_SSP_TSP_RST_RB) &&
-+                !(oldval & AST2700_SSP_TSP_RST_SRC_RB)) {
-+                handle_2700_ssp_tsp_on(s, cpuid, reg);
-+            }
-+        }
-+
-+        /*
-+         * If ENABLE bit is newly set and reset state is ready,
-+         * clear HOLD_RB and power on the corresponding CPU.
-+         */
-+        if ((active & AST2700_SSP_TSP_ENABLE) &&
-+            (oldval & AST2700_SSP_TSP_RST_RB) &&
-+            (oldval & AST2700_SSP_TSP_RST_HOLD_RB) &&
-+            !(oldval & AST2700_SSP_TSP_RST_SRC_RB)) {
-+                s->regs[reg] &= ~AST2700_SSP_TSP_RST_HOLD_RB;
-+                handle_2700_ssp_tsp_on(s, cpuid, reg);
-+        }
-+
-+        /* Auto-clear the ENABLE bit (one-shot behavior) */
-+        data &= ~AST2700_SSP_TSP_ENABLE;
-+        s->regs[reg] = (s->regs[reg] & ~0xff) | (data & 0xff);
-+        return;
-+    case AST2700_SCU_SYS_RST_CTRL_1:
-+        if (a->ssp_cpuid < 0) {
-+            return;
-+        }
-+        if (data & AST2700_SCU_SYS_RST_SSP) {
-+            handle_2700_ssp_tsp_off(s, a->ssp_cpuid, AST2700_SCU_SSP_CTRL_0);
-+        }
-+        s->regs[reg] |= data;
-+        return;
-+    case AST2700_SCU_SYS_RST_CLR_1:
-+        if (a->ssp_cpuid < 0) {
-+            return;
-+        }
-+        oldval = s->regs[AST2700_SCU_SYS_RST_CTRL_1];
-+        active = data & oldval;
-+        if (active & AST2700_SCU_SYS_RST_SSP) {
-+            handle_2700_ssp_tsp_on(s, a->ssp_cpuid, AST2700_SCU_SSP_CTRL_0);
-+        }
-+        s->regs[AST2700_SCU_SYS_RST_CTRL_1] &= ~active;
-+        return;
-     default:
-         qemu_log_mask(LOG_GUEST_ERROR,
-                       "%s: Unhandled write at offset 0x%" HWADDR_PRIx "\n",
-@@ -920,6 +1022,8 @@ static const uint32_t ast2700_a0_resets[ASPEED_AST2700_SCU_NR_REGS] = {
-     [AST2700_HW_STRAP1_SEC1]        = 0x000000FF,
-     [AST2700_HW_STRAP1_SEC2]        = 0x00000000,
-     [AST2700_HW_STRAP1_SEC3]        = 0x1000408F,
-+    [AST2700_SCU_SSP_CTRL_0]        = 0x000007FE,
-+    [AST2700_SCU_SYS_RST_CTRL_1]    = 0xFFC37FDC,
-     [AST2700_SCU_HPLL_PARAM]        = 0x0000009f,
-     [AST2700_SCU_HPLL_EXT_PARAM]    = 0x8000004f,
-     [AST2700_SCU_DPLL_PARAM]        = 0x0080009f,
-@@ -939,12 +1043,17 @@ static const uint32_t ast2700_a0_resets[ASPEED_AST2700_SCU_NR_REGS] = {
- 
- static void aspeed_ast2700_scu_reset_hold(Object *obj, ResetType type)
- {
-+    Aspeed2700SCUState *a = ASPEED_2700_SCU(obj);
-     AspeedSCUState *s = ASPEED_SCU(obj);
-     AspeedSCUClass *asc = ASPEED_SCU_GET_CLASS(obj);
- 
-     memcpy(s->regs, asc->resets, asc->nr_regs * 4);
-     s->regs[AST2700_SILICON_REV] = s->silicon_rev;
-     s->regs[AST2700_HW_STRAP1] = s->hw_strap1;
-+
-+    if (a->ssp_cpuid >= 0) {
-+        arm_set_cpu_off(a->ssp_cpuid);
-+    }
- }
- 
- static void aspeed_2700_scu_instance_init(Object *obj)
--- 
-2.56.1
+C.
 
 

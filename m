@@ -1,76 +1,78 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA08606A320
-	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 10:50:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0515C606A320
+	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 10:50:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NxgHqTVY
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=abp3hKPZ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdmYh-0002um-7O; Wed, 16 Dec 2026 05:48:31 -0500
+	id 1xdmYP-0002hf-Mk; Wed, 16 Dec 2026 05:48:13 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdmYd-0002q8-Qu
- for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:48:28 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdmYM-0002gI-5o
+ for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:48:10 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdmYa-0000CF-Sk
- for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:48:27 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdmYK-00065t-7z
+ for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:48:09 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797418104;
+ s=mimecast20190719; t=1797418087;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=sM9zzmH/J1bSvqKgqsyrD7m9gtT8I0QV1MjAgiCFYEM=;
- b=NxgHqTVYsn8K3lnLSiMvqbybpQULl3QqEgJ0aRRSkT1L3MDi3Xqc3Z6d3um+QFAGvPW0Bk
- QaJS2eAV+PAZsborjfP0AvrZoIAwSSHjS1PR/MjYHB2l3eL3uB2khjNfL/1VStKzQcKN0k
- 8EmAXkdD5MaSR5g7SGuKVPypRsWXqic=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ bh=qLf2G4RKFZ0xyyxDeK+yoXiPY3Cla5NKNwx/A6ktLbs=;
+ b=abp3hKPZOaVCFjrPECFDSZgbnf72YwLW48z7kN2mfGdHTqGn/mMyD2kssFGJt+1n06uN1g
+ zKwAZJVjn+7Fa7xNHRxKGCBqrlY14+IylI6exP1xDXFDvJmF5I1odAGGn5ujGHHacOGZnv
+ yTE+4/ITaDG3b6lfYoQuHAacBJqI5f4=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-387-FInIklwKNDKJ7vSxGPHSzw-1; Wed,
- 16 Dec 2026 10:48:21 +0000
-X-MC-Unique: FInIklwKNDKJ7vSxGPHSzw-1
-X-Mimecast-MFC-AGG-ID: FInIklwKNDKJ7vSxGPHSzw_1797418100
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-689-S3PoFN9tMRm2Jczj8VU9Hw-1; Wed,
+ 16 Dec 2026 10:48:03 +0000
+X-MC-Unique: S3PoFN9tMRm2Jczj8VU9Hw-1
+X-Mimecast-MFC-AGG-ID: S3PoFN9tMRm2Jczj8VU9Hw_1797418082
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id A2F15180049D; Wed, 16 Dec 2026 10:48:20 +0000 (UTC)
+ by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 00018195BDF3; Wed, 16 Dec 2026 10:48:01 +0000 (UTC)
 Received: from circe.redhat.com (unknown [10.44.32.40])
  by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id D2B9E1956086; Wed, 16 Dec 2026 10:48:18 +0000 (UTC)
+ id ED5881956086; Wed, 16 Dec 2026 10:47:59 +0000 (UTC)
 From: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
 To: qemu-arm@nongnu.org,
 	qemu-devel@nongnu.org
 Cc: Jamin Lin <jamin_lin@aspeedtech.com>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@kaod.org>,
  =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
-Subject: [PULL 13/16] hw/usb/hcd-ehci-pci: Use DEFINE_TYPES
-Date: Wed, 16 Dec 2026 11:47:41 +0100
-Message-ID: <20261216104744.4051142-14-clg@redhat.com>
+Subject: [PULL 05/16] hw/arm/ast27x0: Add DRAM alias for TSP SDRAM remap
+Date: Wed, 16 Dec 2026 11:47:33 +0100
+Message-ID: <20261216104744.4051142-6-clg@redhat.com>
 In-Reply-To: <20261216104744.4051142-1-clg@redhat.com>
 References: <20261216104744.4051142-1-clg@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-X-Mimecast-MFC-PROC-ID: sDpXaEf61wB4kz_JLod65-f2y1HgnxV-Ok4fY-udZzc_1797418100
+X-Mimecast-MFC-PROC-ID: blwxawCLv98J113OW8SymUj1zWkmG1sWJc8hb5e1510_1797418082
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=170.10.129.124; envelope-from=clg@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -42
-X-Spam_score: -4.3
-X-Spam_bar: ----
-X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
+X-Spam_score_int: -9
+X-Spam_score: -1.0
+X-Spam_bar: -
+X-Spam_report: (-1.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -85,151 +87,148 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Jamin Lin <jamin_lin@aspeedtech.com>
 
-Register the EHCI PCI types with one TypeInfo array and DEFINE_TYPES().
-This is the current QEMU style for registering types.
+This commit adds a MemoryRegion alias to support PSP access to
+TSP SDRAM through shared memory remapping.
 
-No functional change.
+The TSP coprocessor exposes one DRAM alias:
+- remap maps PSP DRAM at 0x42E000000 to TSP SDRAM offset 0x0
+
+These mappings follow the default SCU register configuration used by
+the ASPEED SDK firmware, which defines the memory window mapping
+between PSP and TSP.
+
+The alias MemoryRegion belongs to the TSP coprocessor state itself
+(Aspeed27x0CoprocessorState), mirroring the SSP remap; the SCU only
+holds a pointer to it (tsp_remap) so its control registers can
+reposition/resize the alias at runtime. The pointer is exposed as the
+SCU's "tsp-remap" link property and is wired up by the board once the
+TSP is realized, so the TSP does not need to reach into the shared SCU.
+
+The TSP cpu_index is only known once the TSP's armv7m core is
+realized, so the board also sets it in the SCU at that point. Its
+"not wired up" default of -1 is set in the SCU's instance_init().
 
 Signed-off-by: Jamin Lin <jamin_lin@aspeedtech.com>
+Tested-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Reviewed-by: Cédric Le Goater <clg@kaod.org>
-Link: https://lore.kernel.org/qemu-devel/20261207035648.3758449-3-jamin_lin@aspeedtech.com
+Link: https://lore.kernel.org/qemu-devel/20261124055150.1328856-6-jamin_lin@aspeedtech.com
 Signed-off-by: Cédric Le Goater <clg@redhat.com>
 ---
- hw/usb/hcd-ehci-pci.c | 99 ++++++++++++++++++++++---------------------
- 1 file changed, 50 insertions(+), 49 deletions(-)
+ include/hw/misc/aspeed_scu.h |  2 ++
+ hw/arm/aspeed_ast27x0-fc.c   |  7 +++++++
+ hw/arm/aspeed_ast27x0-tsp.c  | 17 +++++++++++++++++
+ hw/misc/aspeed_scu.c         |  4 ++++
+ 4 files changed, 30 insertions(+)
 
-diff --git a/hw/usb/hcd-ehci-pci.c b/hw/usb/hcd-ehci-pci.c
-index fd35d253407d..c35529eece40 100644
---- a/hw/usb/hcd-ehci-pci.c
-+++ b/hw/usb/hcd-ehci-pci.c
-@@ -23,7 +23,6 @@
- #include "qemu/range.h"
+diff --git a/include/hw/misc/aspeed_scu.h b/include/hw/misc/aspeed_scu.h
+index d4a5fa43d07a..4ad3bb230897 100644
+--- a/include/hw/misc/aspeed_scu.h
++++ b/include/hw/misc/aspeed_scu.h
+@@ -46,7 +46,9 @@ struct Aspeed2700SCUState {
+     AspeedSCUState parent_obj;
  
- typedef struct EHCIPCIInfo {
--    const char *name;
-     uint16_t vendor_id;
-     uint16_t device_id;
-     uint8_t  revision;
-@@ -164,20 +163,6 @@ static void ehci_class_init(ObjectClass *klass, const void *data)
-     device_class_set_legacy_reset(dc, usb_ehci_pci_reset);
- }
- 
--static const TypeInfo ehci_pci_type_info = {
--    .name = TYPE_PCI_EHCI,
--    .parent = TYPE_PCI_DEVICE,
--    .instance_size = sizeof(EHCIPCIState),
--    .instance_init = usb_ehci_pci_init,
--    .instance_finalize = usb_ehci_pci_finalize,
--    .abstract = true,
--    .class_init = ehci_class_init,
--    .interfaces = (const InterfaceInfo[]) {
--        { INTERFACE_CONVENTIONAL_PCI_DEVICE },
--        { },
--    },
--};
--
- static void ehci_data_class_init(ObjectClass *klass, const void *data)
- {
-     PCIDeviceClass *k = PCI_DEVICE_CLASS(klass);
-@@ -193,42 +178,58 @@ static void ehci_data_class_init(ObjectClass *klass, const void *data)
-     }
- }
- 
--static struct EHCIPCIInfo ehci_pci_info[] = {
--    {
--        .name      = "usb-ehci",
--        .vendor_id = PCI_VENDOR_ID_INTEL,
--        .device_id = PCI_DEVICE_ID_INTEL_82801D, /* ich4 */
--        .revision  = 0x10,
--    },{
--        .name      = "ich9-usb-ehci1", /* 00:1d.7 */
--        .vendor_id = PCI_VENDOR_ID_INTEL,
--        .device_id = PCI_DEVICE_ID_INTEL_82801I_EHCI1,
--        .revision  = 0x03,
--        .companion = true,
--    },{
--        .name      = "ich9-usb-ehci2", /* 00:1a.7 */
--        .vendor_id = PCI_VENDOR_ID_INTEL,
--        .device_id = PCI_DEVICE_ID_INTEL_82801I_EHCI2,
--        .revision  = 0x03,
--        .companion = true,
--    }
-+static const EHCIPCIInfo usb_ehci_info = {
-+    .vendor_id = PCI_VENDOR_ID_INTEL,
-+    .device_id = PCI_DEVICE_ID_INTEL_82801D, /* ich4 */
-+    .revision  = 0x10,
+     MemoryRegion *ssp_remap[2];
++    MemoryRegion *tsp_remap;
+     int ssp_cpuid;
++    int tsp_cpuid;
  };
  
--static void ehci_pci_register_types(void)
--{
--    TypeInfo ehci_type_info = {
--        .parent        = TYPE_PCI_EHCI,
--        .class_init    = ehci_data_class_init,
--    };
--    int i;
-+static const EHCIPCIInfo ich9_usb_ehci1_info = {
-+    .vendor_id = PCI_VENDOR_ID_INTEL,
-+    .device_id = PCI_DEVICE_ID_INTEL_82801I_EHCI1,
-+    .revision  = 0x03,
-+    .companion = true,
-+};
+ #define AST2400_A1_SILICON_REV   0x02010303U
+diff --git a/hw/arm/aspeed_ast27x0-fc.c b/hw/arm/aspeed_ast27x0-fc.c
+index 2ad1ad39f306..0da960893354 100644
+--- a/hw/arm/aspeed_ast27x0-fc.c
++++ b/hw/arm/aspeed_ast27x0-fc.c
+@@ -196,6 +196,8 @@ static bool ast2700fc_tsp_init(Ast2700FCState *s, AspeedSoCState *psp,
+                             &error_abort);
+     object_property_set_link(OBJECT(&s->tsp), "sram",
+                              OBJECT(&psp->sram), &error_abort);
++    object_property_set_link(OBJECT(&s->tsp), "dram",
++                             OBJECT(psp->dram_mr), &error_abort);
+     object_property_set_link(OBJECT(&s->tsp), "scu",
+                              OBJECT(&s->ca35.scu), &error_abort);
+     object_property_set_link(OBJECT(&s->tsp), "scuio",
+@@ -206,6 +208,11 @@ static bool ast2700fc_tsp_init(Ast2700FCState *s, AspeedSoCState *psp,
+         return false;
+     }
  
--    type_register_static(&ehci_pci_type_info);
-+static const EHCIPCIInfo ich9_usb_ehci2_info = {
-+    .vendor_id = PCI_VENDOR_ID_INTEL,
-+    .device_id = PCI_DEVICE_ID_INTEL_82801I_EHCI2,
-+    .revision  = 0x03,
-+    .companion = true,
-+};
++    /* The remap alias and cpu_index only exist once the TSP is realized. */
++    object_property_set_link(OBJECT(&s->ca35.scu), "tsp-remap",
++                             OBJECT(&s->tsp.dram_remap[0]), &error_abort);
++    s->ca35.scu.tsp_cpuid = CPU(s->tsp.armv7m.cpu)->cpu_index;
++
+     return true;
+ }
  
--    for (i = 0; i < ARRAY_SIZE(ehci_pci_info); i++) {
--        ehci_type_info.name = ehci_pci_info[i].name;
--        ehci_type_info.class_data = ehci_pci_info + i;
--        type_register_static(&ehci_type_info);
--    }
--}
-+static const TypeInfo ehci_pci_types[] = {
-+    {
-+        .name          = TYPE_PCI_EHCI,
-+        .parent        = TYPE_PCI_DEVICE,
-+        .instance_size = sizeof(EHCIPCIState),
-+        .instance_init = usb_ehci_pci_init,
-+        .instance_finalize = usb_ehci_pci_finalize,
-+        .abstract      = true,
-+        .class_init    = ehci_class_init,
-+        .interfaces    = (const InterfaceInfo[]) {
-+            { INTERFACE_CONVENTIONAL_PCI_DEVICE },
-+            { },
-+        },
-+    },
-+    {
-+        .name          = "usb-ehci",
-+        .parent        = TYPE_PCI_EHCI,
-+        .class_init    = ehci_data_class_init,
-+        .class_data    = &usb_ehci_info,
-+    },
-+    {
-+        .name          = "ich9-usb-ehci1", /* 00:1d.7 */
-+        .parent        = TYPE_PCI_EHCI,
-+        .class_init    = ehci_data_class_init,
-+        .class_data    = &ich9_usb_ehci1_info,
-+    },
-+    {
-+        .name          = "ich9-usb-ehci2", /* 00:1a.7 */
-+        .parent        = TYPE_PCI_EHCI,
-+        .class_init    = ehci_data_class_init,
-+        .class_data    = &ich9_usb_ehci2_info,
-+    },
-+};
+diff --git a/hw/arm/aspeed_ast27x0-tsp.c b/hw/arm/aspeed_ast27x0-tsp.c
+index 734883445813..a67823fc4701 100644
+--- a/hw/arm/aspeed_ast27x0-tsp.c
++++ b/hw/arm/aspeed_ast27x0-tsp.c
+@@ -181,6 +181,12 @@ static void aspeed_soc_ast27x0tsp_realize(DeviceState *dev_soc, Error **errp)
+         return;
+     }
  
--type_init(ehci_pci_register_types)
-+DEFINE_TYPES(ehci_pci_types)
++    if (!a->dram) {
++        error_setg(errp, TYPE_ASPEED27X0TSP_COPROCESSOR
++                   ": 'dram' link is not set");
++        return;
++    }
++
+     /* AST27X0 TSP Core */
+     armv7m = DEVICE(&a->armv7m);
+     qdev_prop_set_uint32(armv7m, "num-irq", 256);
+@@ -229,6 +235,15 @@ static void aspeed_soc_ast27x0tsp_realize(DeviceState *dev_soc, Error **errp)
+     memory_region_add_subregion(s->memory, sc->memmap[ASPEED_DEV_SCUIO],
+                                 &a->scuio_alias);
+ 
++    /*
++     * DRAM remap alias used by PSP to access TSP SDRAM:
++     * - remap maps PSP DRAM at 0x42E000000 (size: 32MB) to TSP SDRAM
++     *   offset 0x0
++     */
++    memory_region_init_alias(&a->dram_remap[0], OBJECT(a), "tsp.dram.remap",
++                             a->dram, 0x2e000000, 32 * MiB);
++    memory_region_add_subregion(&s->sdram, 0, &a->dram_remap[0]);
++
+     /* INTC */
+     if (!sysbus_realize(SYS_BUS_DEVICE(&a->intc[0]), errp)) {
+         return;
+@@ -298,6 +313,8 @@ static const Property aspeed_27x0_coprocessor_properties[] = {
+                      TYPE_ASPEED_SCU, AspeedSCUState *),
+     DEFINE_PROP_LINK("fmc", Aspeed27x0CoprocessorState, fmc, TYPE_ASPEED_SMC,
+                      AspeedSMCState *),
++    DEFINE_PROP_LINK("dram", Aspeed27x0CoprocessorState, dram,
++                     TYPE_MEMORY_REGION, MemoryRegion *),
+ };
+ 
+ static void aspeed_soc_ast27x0tsp_class_init(ObjectClass *klass,
+diff --git a/hw/misc/aspeed_scu.c b/hw/misc/aspeed_scu.c
+index 1568b749641a..f31545a1261a 100644
+--- a/hw/misc/aspeed_scu.c
++++ b/hw/misc/aspeed_scu.c
+@@ -952,6 +952,7 @@ static void aspeed_2700_scu_instance_init(Object *obj)
+     Aspeed2700SCUState *a = ASPEED_2700_SCU(obj);
+ 
+     a->ssp_cpuid = -1;
++    a->tsp_cpuid = -1;
+ 
+     object_property_add_link(obj, "ssp-remap0", TYPE_MEMORY_REGION,
+                              (Object **)&a->ssp_remap[0],
+@@ -959,6 +960,9 @@ static void aspeed_2700_scu_instance_init(Object *obj)
+     object_property_add_link(obj, "ssp-remap1", TYPE_MEMORY_REGION,
+                              (Object **)&a->ssp_remap[1],
+                              object_property_allow_set_link, 0);
++    object_property_add_link(obj, "tsp-remap", TYPE_MEMORY_REGION,
++                             (Object **)&a->tsp_remap,
++                             object_property_allow_set_link, 0);
+ }
+ 
+ static void aspeed_2700_scu_class_init(ObjectClass *klass, const void *data)
 -- 
 2.56.1
 

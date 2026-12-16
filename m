@@ -1,49 +1,49 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F877606A31F
-	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 10:49:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 106FA606A324
+	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 10:49:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fUxdEJ0v
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Irf3MJiL
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdmYK-0002ev-Vr; Wed, 16 Dec 2026 05:48:09 -0500
+	id 1xdmYX-0002ll-Fe; Wed, 16 Dec 2026 05:48:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdmYJ-0002eB-KM
- for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:48:07 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdmYV-0002jl-PH
+ for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:48:20 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdmYH-0005eA-DA
- for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:48:07 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdmYU-0007dZ-18
+ for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:48:19 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797418084;
+ s=mimecast20190719; t=1797418097;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=U4Pq+5Hd+wI15Fs9xy4uqOdSFtN2yJ8xKdII4lmXqIc=;
- b=fUxdEJ0v8W2kF3FmSbvA6cQa1Bh7pUTVnGht7JFUo7Krh47Nst/gat+H2sVVDSjjluadBK
- X7p58XC8an3xoe0wJVxajI4Ie3qaayeURryF4t7nGHHtg0a9ZU+hvjz65WFO9ft7cOGmks
- WJeGMqDxhTi897He9AVDgjdIZEJGUlM=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ bh=g8AUxSErnmKZHJVCANl7msfvpOZclE9fQTYqRV+cLkc=;
+ b=Irf3MJiLNkdTARp1rtrRPqh5pzOa3+lyPUk+YHMHxAt+zDFIZnfYX9po4tlaXvYkEKis5n
+ cPByQDO7JKS7Pu8LRVefLJX94XGMvMTL0gVezpVYcSsxeUDl+/9kLcHmZs7ao0OYKAla3H
+ SrFxmeNwDCSnj69QIQbG6Y8HJCvixgc=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-347-J26sIywXPDGq-tlohBSbJQ-1; Wed,
- 16 Dec 2026 10:48:00 +0000
-X-MC-Unique: J26sIywXPDGq-tlohBSbJQ-1
-X-Mimecast-MFC-AGG-ID: J26sIywXPDGq-tlohBSbJQ_1797418079
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-29-gqrUEkUFM9ydh0zc9-wALg-1; Wed,
+ 16 Dec 2026 10:48:15 +0000
+X-MC-Unique: gqrUEkUFM9ydh0zc9-wALg-1
+X-Mimecast-MFC-AGG-ID: gqrUEkUFM9ydh0zc9-wALg_1797418093
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 84000180047B; Wed, 16 Dec 2026 10:47:59 +0000 (UTC)
+ by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id C8E111956042; Wed, 16 Dec 2026 10:48:13 +0000 (UTC)
 Received: from circe.redhat.com (unknown [10.44.32.40])
  by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 5BE171956086; Wed, 16 Dec 2026 10:47:57 +0000 (UTC)
+ id F17211956086; Wed, 16 Dec 2026 10:48:11 +0000 (UTC)
 From: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
 To: qemu-arm@nongnu.org,
 	qemu-devel@nongnu.org
@@ -51,27 +51,29 @@ Cc: Jamin Lin <jamin_lin@aspeedtech.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@kaod.org>,
  =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
-Subject: [PULL 04/16] hw/arm/ast27x0: Add DRAM alias for SSP SDRAM remap
-Date: Wed, 16 Dec 2026 11:47:32 +0100
-Message-ID: <20261216104744.4051142-5-clg@redhat.com>
+Subject: [PULL 10/16] tests/functional/aarch64/test_aspeed_ast2700fc: Boot
+ SSP/TSP via PSP and load binaries from DRAM
+Date: Wed, 16 Dec 2026 11:47:38 +0100
+Message-ID: <20261216104744.4051142-11-clg@redhat.com>
 In-Reply-To: <20261216104744.4051142-1-clg@redhat.com>
 References: <20261216104744.4051142-1-clg@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-X-Mimecast-MFC-PROC-ID: Ucli-90WmebCBgjJJcKgQjLauDmKpNrsOb-PEYtUj0s_1797418079
+X-Mimecast-MFC-PROC-ID: jjaaQZubslVcNf233Fu2dWwYZts3QUVpDyZxM3edhVI_1797418093
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=170.10.129.124; envelope-from=clg@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -42
-X-Spam_score: -4.3
-X-Spam_bar: ----
-X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
+X-Spam_score_int: -9
+X-Spam_score: -1.0
+X-Spam_bar: -
+X-Spam_report: (-1.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -83,199 +85,124 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Jamin Lin <jamin_lin@aspeedtech.com>
 
-This commit adds two MemoryRegion aliases to support PSP access to
-SSP SDRAM through shared memory remapping.
+SSP and TSP now boot in a powered-off state by default. Enabling them requires
+the PSP (Cortex-A35) to explicitly set SCU control registers at runtime. This
+behavior aligns with real hardware.
 
-The SSP exposes two DRAM aliases:
-  - remap1 maps PSP DRAM at 0x400000000 to SSP SDRAM offset 0x5880000
-  - remap2 maps PSP DRAM at 0x42C000000 to SSP SDRAM offset 0x0
+Update the AST2700 FC functional test to reflect this behavior by enabling
+SSP and TSP from the U-Boot shell before booting OpenBMC. The test now
+programs the required SCU registers, saves the environment, and boots the
+system so that SSP and TSP are powered on when the PSP starts.
 
-These mappings follow the default SCU register configuration used by
-the ASPEED SDK firmware, which defines the memory window mapping
-between PSP and the SSP.
+Additionally, switch SSP and TSP loading from ELF-based CPU loaders to
+binary images loaded into PSP DRAM at fixed addresses, and remove the use
+of snapshot mode.
 
-The alias MemoryRegions belong to the SSP coprocessor state itself
-(Aspeed27x0CoprocessorState), since that is what they represent; the
-SCU only holds pointers to them (ssp_remap[0]/ssp_remap[1]) so its
-control registers can reposition/resize the aliases at runtime. The
-pointers are exposed as the SCU's "ssp-remap0"/"ssp-remap1" link
-properties and are wired up by the board once the SSP is realized, so
-the SSP does not need to reach into the shared SCU.
-
-The SSP cpu_index is only known once the SSP's armv7m core is
-realized, so the board also sets it in the SCU at that point. Its
-"not wired up" default of -1 is set in the SCU's instance_init().
-
-Since the default is no longer set in realize(), the AST2700 SCU's
-realize handler only forwards to aspeed_scu_realize(). Drop it and
-inherit realize from the parent class, like the other SCU models.
+Changes include:
+- Add enable_ast2700_ssp_tsp() to configure SCU registers via U-Boot
+- Remove snapshot option from QEMU command line
+- Load SSP binary at DRAM address 0x42C000000
+- Load TSP binary at DRAM address 0x42E000000
 
 Signed-off-by: Jamin Lin <jamin_lin@aspeedtech.com>
 Tested-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Reviewed-by: Cédric Le Goater <clg@kaod.org>
-Link: https://lore.kernel.org/qemu-devel/20261124055150.1328856-5-jamin_lin@aspeedtech.com
+Link: https://lore.kernel.org/qemu-devel/20261124055150.1328856-11-jamin_lin@aspeedtech.com
 Signed-off-by: Cédric Le Goater <clg@redhat.com>
 ---
- include/hw/arm/aspeed_coprocessor.h |  2 ++
- include/hw/misc/aspeed_scu.h        |  3 +++
- hw/arm/aspeed_ast27x0-fc.c          |  9 +++++++++
- hw/arm/aspeed_ast27x0-ssp.c         | 24 ++++++++++++++++++++++++
- hw/misc/aspeed_scu.c                | 15 ++++++++++++---
- 5 files changed, 50 insertions(+), 3 deletions(-)
+ .../aarch64/test_aspeed_ast2700fc.py          | 29 ++++++++++---------
+ 1 file changed, 16 insertions(+), 13 deletions(-)
 
-diff --git a/include/hw/arm/aspeed_coprocessor.h b/include/hw/arm/aspeed_coprocessor.h
-index b0d72f916383..2939ac1b1ce0 100644
---- a/include/hw/arm/aspeed_coprocessor.h
-+++ b/include/hw/arm/aspeed_coprocessor.h
-@@ -54,6 +54,8 @@ struct Aspeed27x0CoprocessorState {
-     MemoryRegion scu_alias;
-     MemoryRegion scuio_alias;
-     MemoryRegion fmc_alias;
-+    MemoryRegion dram_remap[2];
-+    MemoryRegion *dram;
-     Aspeed2700SCUState *scu;
-     AspeedSCUState *scuio;
-     AspeedSMCState *fmc;
-diff --git a/include/hw/misc/aspeed_scu.h b/include/hw/misc/aspeed_scu.h
-index a7014e43f21e..d4a5fa43d07a 100644
---- a/include/hw/misc/aspeed_scu.h
-+++ b/include/hw/misc/aspeed_scu.h
-@@ -44,6 +44,9 @@ struct AspeedSCUState {
+diff --git a/tests/functional/aarch64/test_aspeed_ast2700fc.py b/tests/functional/aarch64/test_aspeed_ast2700fc.py
+index 704477d7c583..09e97d5a9806 100755
+--- a/tests/functional/aarch64/test_aspeed_ast2700fc.py
++++ b/tests/functional/aarch64/test_aspeed_ast2700fc.py
+@@ -23,7 +23,7 @@ def do_test_aarch64_aspeed_sdk_start(self, image):
+         self.vm.add_args('-device', 'e1000e,netdev=net1,bus=pcie.2')
+         self.vm.add_args('-netdev', 'user,id=net1')
+         self.vm.add_args('-drive', 'file=' + image + ',if=mtd,format=raw',
+-                         '-net', 'nic', '-net', 'user', '-snapshot')
++                         '-net', 'nic', '-net', 'user')
  
- struct Aspeed2700SCUState {
-     AspeedSCUState parent_obj;
+         self.vm.launch()
+ 
+@@ -31,6 +31,12 @@ def disable_kernel_crypto_selftest(self):
+          exec_command_and_wait_for_pattern(self,
+             'setenv bootargs "${bootargs} cryptomgr.notests=1"', '=>')
+ 
++    def enable_ast2700_ssp_tsp(self):
++        exec_command_and_wait_for_pattern(self,
++            'setenv bootcmd "mw 12c02204 40000000; mw 12c02120 1; '
++            'mw 12c02224 00000200; mw 12c02160 1; run bootspi"', '=>')
++        exec_command_and_wait_for_pattern(self, 'saveenv', 'OK')
 +
-+    MemoryRegion *ssp_remap[2];
-+    int ssp_cpuid;
- };
+     def enable_ast2700_pcie2(self):
+         exec_command_and_wait_for_pattern(self,
+             'cp 100420000 403000000 900000', '=>')
+@@ -48,6 +54,7 @@ def verify_openbmc_boot_and_login(self, name):
+         wait_for_console_pattern(self, 'Hit any key to stop autoboot')
+         exec_command_and_wait_for_pattern(self, '\012', '=>')
+         self.disable_kernel_crypto_selftest()
++        self.enable_ast2700_ssp_tsp()
+         self.enable_ast2700_pcie2()
+         wait_for_console_pattern(self, 'Starting kernel ...')
  
- #define AST2400_A1_SILICON_REV   0x02010303U
-diff --git a/hw/arm/aspeed_ast27x0-fc.c b/hw/arm/aspeed_ast27x0-fc.c
-index 73362b60d2ab..2ad1ad39f306 100644
---- a/hw/arm/aspeed_ast27x0-fc.c
-+++ b/hw/arm/aspeed_ast27x0-fc.c
-@@ -153,6 +153,8 @@ static bool ast2700fc_ssp_init(Ast2700FCState *s, AspeedSoCState *psp,
-                             &error_abort);
-     object_property_set_link(OBJECT(&s->ssp), "sram",
-                              OBJECT(&psp->sram), &error_abort);
-+    object_property_set_link(OBJECT(&s->ssp), "dram",
-+                             OBJECT(psp->dram_mr), &error_abort);
-     object_property_set_link(OBJECT(&s->ssp), "scu",
-                              OBJECT(&s->ca35.scu), &error_abort);
-     object_property_set_link(OBJECT(&s->ssp), "scuio",
-@@ -163,6 +165,13 @@ static bool ast2700fc_ssp_init(Ast2700FCState *s, AspeedSoCState *psp,
-         return false;
-     }
+@@ -55,16 +62,6 @@ def verify_openbmc_boot_and_login(self, name):
+         exec_command_and_wait_for_pattern(self, 'root', 'Password:')
+         exec_command_and_wait_for_pattern(self, '0penBmc', f'root@{name}:~#')
  
-+    /* The remap aliases and cpu_index only exist once the SSP is realized. */
-+    object_property_set_link(OBJECT(&s->ca35.scu), "ssp-remap0",
-+                             OBJECT(&s->ssp.dram_remap[0]), &error_abort);
-+    object_property_set_link(OBJECT(&s->ca35.scu), "ssp-remap1",
-+                             OBJECT(&s->ssp.dram_remap[1]), &error_abort);
-+    s->ca35.scu.ssp_cpuid = CPU(s->ssp.armv7m.cpu)->cpu_index;
-+
-     return true;
- }
+-    def load_ast2700fc_coprocessor(self, name):
+-        load_elf_list = {
+-            'ssp': self.scratch_file(name, 'zephyr-aspeed-ssp.elf'),
+-            'tsp': self.scratch_file(name, 'zephyr-aspeed-tsp.elf')
+-        }
+-
+-        for cpu_num, key in enumerate(load_elf_list, start=4):
+-            file = load_elf_list[key]
+-            self.vm.add_args('-device',
+-                             f'loader,file={file},cpu-num={cpu_num}')
  
-diff --git a/hw/arm/aspeed_ast27x0-ssp.c b/hw/arm/aspeed_ast27x0-ssp.c
-index 8d333ef3c14c..db296ad9dc4d 100644
---- a/hw/arm/aspeed_ast27x0-ssp.c
-+++ b/hw/arm/aspeed_ast27x0-ssp.c
-@@ -181,6 +181,12 @@ static void aspeed_soc_ast27x0ssp_realize(DeviceState *dev_soc, Error **errp)
-         return;
-     }
+     ASSET_SDK_V1103_AST2700 = Asset(
+             'https://github.com/AspeedTech-BMC/openbmc/releases/download/v11.03/ast2700-default-image.tar.gz',
+@@ -123,6 +120,14 @@ def start_ast2700fc_test(self, name):
+                 'addr': '0x400000000',
+                 'file': self.scratch_file(name, 'u-boot.bin')
+             },
++            {
++                'addr': '0x42C000000',
++                'file': self.scratch_file(name, 'zephyr-aspeed-ssp.bin')
++            },
++            {
++                'addr': '0x42E000000',
++                'file': self.scratch_file(name, 'zephyr-aspeed-tsp.bin')
++            },
+             {
+                 'addr': '0x430000000',
+                 'file': self.scratch_file(name, 'trusted-firmware-a',
+@@ -144,13 +149,11 @@ def start_ast2700fc_test(self, name):
+             self.vm.add_args('-device',
+                              f'loader,addr=0x430000000,cpu-num={i}')
  
-+    if (!a->dram) {
-+        error_setg(errp, TYPE_ASPEED27X0SSP_COPROCESSOR
-+                   ": 'dram' link is not set");
-+        return;
-+    }
-+
-     /* AST27X0 SSP Core */
-     armv7m = DEVICE(&a->armv7m);
-     qdev_prop_set_uint32(armv7m, "num-irq", 256);
-@@ -229,6 +235,22 @@ static void aspeed_soc_ast27x0ssp_realize(DeviceState *dev_soc, Error **errp)
-     memory_region_add_subregion(s->memory, sc->memmap[ASPEED_DEV_SCUIO],
-                                 &a->scuio_alias);
+-        self.load_ast2700fc_coprocessor(name)
+         self.do_test_aarch64_aspeed_sdk_start(
+                 self.scratch_file(name, 'image-bmc'))
  
-+    /*
-+     * DRAM remap aliases used by PSP to access SSP SDRAM:
-+     * - remap[0] maps PSP DRAM at 0x400000000 (size: 0x1A77E000) to
-+     *   SSP SDRAM offset 0x5880000
-+     * - remap[1] maps PSP DRAM at 0x42C000000 (size: 0x05880000) to
-+     *   SSP SDRAM offset 0x0
-+     */
-+    memory_region_init_alias(&a->dram_remap[0], OBJECT(a), "ssp.dram.remap1",
-+                             a->dram, 0, 0x1a77e000);
-+    memory_region_init_alias(&a->dram_remap[1], OBJECT(a), "ssp.dram.remap2",
-+                             a->dram, 0x2c000000, 0x05880000);
-+    memory_region_add_subregion(&s->sdram, 0, &a->dram_remap[1]);
-+    memory_region_add_subregion(&s->sdram,
-+                                memory_region_size(&a->dram_remap[1]),
-+                                &a->dram_remap[0]);
-+
-     /* INTC */
-     if (!sysbus_realize(SYS_BUS_DEVICE(&a->intc[0]), errp)) {
-         return;
-@@ -298,6 +320,8 @@ static const Property aspeed_27x0_coprocessor_properties[] = {
-                      TYPE_ASPEED_SCU, AspeedSCUState *),
-     DEFINE_PROP_LINK("fmc", Aspeed27x0CoprocessorState, fmc, TYPE_ASPEED_SMC,
-                      AspeedSMCState *),
-+    DEFINE_PROP_LINK("dram", Aspeed27x0CoprocessorState, dram,
-+                     TYPE_MEMORY_REGION, MemoryRegion *),
- };
+     def start_ast2700fc_test_vbootrom(self, name):
+         self.vm.add_args('-bios', 'ast27x0_bootrom.bin')
+-        self.load_ast2700fc_coprocessor(name)
+         self.do_test_aarch64_aspeed_sdk_start(
+                 self.scratch_file(name, 'image-bmc'))
  
- static void aspeed_soc_ast27x0ssp_class_init(ObjectClass *klass,
-diff --git a/hw/misc/aspeed_scu.c b/hw/misc/aspeed_scu.c
-index df26dd0ef427..1568b749641a 100644
---- a/hw/misc/aspeed_scu.c
-+++ b/hw/misc/aspeed_scu.c
-@@ -947,9 +947,18 @@ static void aspeed_ast2700_scu_reset_hold(Object *obj, ResetType type)
-     s->regs[AST2700_HW_STRAP1] = s->hw_strap1;
- }
- 
--static void aspeed_2700_scu_realize(DeviceState *dev, Error **errp)
-+static void aspeed_2700_scu_instance_init(Object *obj)
- {
--    aspeed_scu_realize(dev, errp);
-+    Aspeed2700SCUState *a = ASPEED_2700_SCU(obj);
-+
-+    a->ssp_cpuid = -1;
-+
-+    object_property_add_link(obj, "ssp-remap0", TYPE_MEMORY_REGION,
-+                             (Object **)&a->ssp_remap[0],
-+                             object_property_allow_set_link, 0);
-+    object_property_add_link(obj, "ssp-remap1", TYPE_MEMORY_REGION,
-+                             (Object **)&a->ssp_remap[1],
-+                             object_property_allow_set_link, 0);
- }
- 
- static void aspeed_2700_scu_class_init(ObjectClass *klass, const void *data)
-@@ -959,7 +968,6 @@ static void aspeed_2700_scu_class_init(ObjectClass *klass, const void *data)
-     AspeedSCUClass *asc = ASPEED_SCU_CLASS(klass);
- 
-     dc->desc = "ASPEED 2700 System Control Unit";
--    dc->realize = aspeed_2700_scu_realize;
-     rc->phases.hold = aspeed_ast2700_scu_reset_hold;
-     asc->resets = ast2700_a0_resets;
-     asc->calc_hpll = aspeed_2600_scu_calc_hpll;
-@@ -1196,6 +1204,7 @@ static const TypeInfo aspeed_scu_types[] = {
-         .name = TYPE_ASPEED_2700_SCU,
-         .parent = TYPE_ASPEED_SCU,
-         .instance_size = sizeof(Aspeed2700SCUState),
-+        .instance_init = aspeed_2700_scu_instance_init,
-         .class_init = aspeed_2700_scu_class_init,
-     },
-     {
 -- 
 2.56.1
 

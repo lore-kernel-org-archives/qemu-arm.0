@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07A55606A31D
-	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 07:33:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 542DF606A31F
+	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 07:33:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=yvFygWXN
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=0TYFAeE8
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdjSa-0007VO-0U; Wed, 16 Dec 2026 02:30:00 -0500
+	id 1xdjS7-00071V-TS; Wed, 16 Dec 2026 02:29:31 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xdjS6-0006zl-Dp; Wed, 16 Dec 2026 02:29:30 -0500
-Received: from canpmsgout09.his.huawei.com ([113.46.200.224])
+ id 1xdjS3-0006vE-Su; Wed, 16 Dec 2026 02:29:27 -0500
+Received: from canpmsgout04.his.huawei.com ([113.46.200.219])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xdjS0-0003ED-Oz; Wed, 16 Dec 2026 02:29:30 -0500
+ id 1xdjRx-0002vw-3R; Wed, 16 Dec 2026 02:29:27 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=oNisV2QDLLBYGOy7j0bHem2CCqCkn75KyIdhSx/Fhgk=;
- b=yvFygWXNDQf536gZLPSCfKGYiRBL++VC9xf7i+vIpgVxx6x+ezG3TMZAbgk5xJsOwSHIXD7G9
- LE+2x3ZxkV8bbVQRnZ+0r3e/IahvmetOuEM37te2ZB/T9cUyzvr4VSydOpUPmEjgkV099jNRdqi
- N4UA1+pH7fgkqxld8LH4mZ0=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
- by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jq5975xmhz1cyQh;
- Wed, 16 Dec 2026 15:27:39 +0800 (CST)
+ bh=xYKB12dkD95wId/Uc4xAcUAd93UVL5yuDX0MhTNR5Tk=;
+ b=0TYFAeE82kZQMblfKkjX/fLLudoaFVYZ/obGg+VydB+LBH6H9enNq7UAXQUwmIqRtPNHmKn86
+ pNBsbx3r9EGeU4G5UD32VhCRyas10ldwRA+H0JCYcqaXR9GEq8MRoGQcEYOziEY9J6TWHxg13Cr
+ YpxBuFFYHDByFVV1RhVQgJU=
+Received: from mail.maildlp.com (unknown [172.19.162.144])
+ by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jq59F1VRxz1prKr;
+ Wed, 16 Dec 2026 15:27:45 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 88CA940586;
- Wed, 16 Dec 2026 15:29:18 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id 7C99740572;
+ Wed, 16 Dec 2026 15:29:17 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 16 Dec
- 2026 15:29:17 +0800
+ 2026 15:29:16 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,9 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <michael.roth@amd.com>, <eblake@redhat.com>, <farosas@suse.de>,
  <lvivier@redhat.com>, <qemu-arm@nongnu.org>, <qemu-devel@nongnu.org>,
  <fustini@kernel.org>
-Subject: [PATCH v3 12/31] hw/arm/mpam: Add per-RIS partition config storage
-Date: Wed, 16 Dec 2026 15:28:58 +0800
-Message-ID: <20261216072917.1129052-13-ruanjinjie@huawei.com>
+Subject: [PATCH v3 10/31] hw/arm/mpam: Add mpam-msc-cache MSC subtype
+Date: Wed, 16 Dec 2026 15:28:56 +0800
+Message-ID: <20261216072917.1129052-11-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261216072917.1129052-1-ruanjinjie@huawei.com>
 References: <20261216072917.1129052-1-ruanjinjie@huawei.com>
@@ -53,14 +53,14 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.224;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout09.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.219;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout04.his.huawei.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
 X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -83,84 +83,114 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
-Add the per-internal-PARTID configuration storage: MpamfPerNrwId
-holds every partition's CPBM bitmap, bandwidth, priority and
-capacity settings, allocated per RIS at realize together with the
-request-to-internal PARTID indirection table.
+Add the mpam-msc-cache subtype for cache components.  The
+cache-level/cache-type/cpu properties place the MSC in the cache
+topology; the partitioning feature bits arrive with the patches that
+implement the controls.
 
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
 v2:
-- Set the author to Jonathan Cameron, as the patch is split and
-  reworked from his RFC.
+- Match the IHI 0099 register names, field names and addresses.
 ---
- hw/arm/mpam.c | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ hw/arm/mpam.c | 45 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
 
 diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-index 81a454f5d3..2fa59a209a 100644
+index 6253d1eda5..b3344862f7 100644
 --- a/hw/arm/mpam.c
 +++ b/hw/arm/mpam.c
-@@ -213,6 +213,22 @@ REG32(MPAMCFG_MBW_PBM0, 0x2000)
- /* Implementer 0 is reserved for software; product ID 'Q'. */
- #define MPAM_IIDR_IMPLEMENTER 0
+@@ -251,6 +251,13 @@ typedef struct MPAMMSCMemState {
+     MPAMMSCState parent;
+ } MPAMMSCMemState;
  
-+/* 32-bit words in a partition bitmap of 'bits' bits. */
-+#define MPAM_PBM_WORD_BITS 32
-+#define MPAM_PBM_WORDS(bits) DIV_ROUND_UP(bits, MPAM_PBM_WORD_BITS)
-+#define MPAM_CPBM_WORDS MPAM_PBM_WORDS(MPAM_CACHE_PART)
-+#define MPAM_MBW_PBM_WORDS MPAM_PBM_WORDS(MPAM_MBW_PART)
++typedef struct MPAMMSCCacheState {
++    MPAMMSCState parent;
++    uint8_t cache_level;
++    uint8_t cache_type;
++    uint16_t cpu;
++} MPAMMSCCacheState;
 +
-+typedef struct MpamfPerNrwId {
-+    uint32_t cfg_cpbm[MPAM_CPBM_WORDS];
-+    uint32_t cfg_mbw_pbm[MPAM_MBW_PBM_WORDS];
-+    uint32_t cfg_pri;
-+    uint32_t cfg_cmax;
-+    uint32_t cfg_mbw_min;
-+    uint32_t cfg_mbw_max;
-+    uint32_t cfg_mbw_prop;
-+} MpamfPerNrwId;
-+
- typedef struct Mpamf {
-     uint64_t idr;
-     uint32_t iidr;
-@@ -231,6 +247,9 @@ typedef struct Mpamf {
-     uint32_t err_msi_data;
-     uint32_t err_msi_attr;
-     uint32_t cfg_part_sel;
-+    uint32_t *cfg_intpartid;
-+
-+    MpamfPerNrwId *per_nrw_id;
- } Mpamf;
+ DECLARE_INSTANCE_CHECKER(MPAMMSCState, MPAM_MSC_DEVICE, TYPE_MPAM_MSC);
  
- typedef struct MPAMMSCState {
-@@ -399,6 +418,13 @@ static void mpam_msc_state_init(MPAMMSCState *s)
-     s->ris = 0;
-     s->part_sel = 0;
-     s->internal_part_sel = false;
+ static bool mpam_has_csu_mon(Mpamf *mf)
+@@ -268,6 +275,9 @@ static bool mpam_has_mbwu_mon(Mpamf *mf)
+ DECLARE_INSTANCE_CHECKER(MPAMMSCMemState, MPAM_MSC_MEM_DEVICE,
+                          TYPE_MPAM_MSC_MEM);
+ 
++DECLARE_INSTANCE_CHECKER(MPAMMSCCacheState, MPAM_MSC_CACHE_DEVICE,
++                         TYPE_MPAM_MSC_CACHE);
 +
-+    for (int i = 0; i < s->num_ris; i++) {
-+        Mpamf *mpamf = &s->mpamf[i];
-+
-+        memset(mpamf->per_nrw_id, 0, sizeof(MpamfPerNrwId) * s->num_int_partid);
-+        memset(mpamf->cfg_intpartid, 0, sizeof(uint32_t) * s->num_partid);
-+    }
+ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
+ {
+     MPAMMSCState *s = MPAM_MSC_DEVICE(opaque);
+@@ -450,12 +460,31 @@ static void mpam_msc_mem_realize(DeviceState *dev, Error **errp)
+     mpam_msc_state_init(s);
  }
  
- static void mpam_msc_reset(DeviceState *dev)
-@@ -431,6 +457,10 @@ static void mpam_msc_realize(DeviceState *dev, Error **errp)
-         return;
-     }
-     s->mpamf = g_new0(Mpamf, s->num_ris);
-+    for (int i = 0; i < s->num_ris; i++) {
-+        s->mpamf[i].per_nrw_id = g_new0(MpamfPerNrwId, s->num_int_partid);
-+        s->mpamf[i].cfg_intpartid = g_new0(uint32_t, s->num_partid);
++static void mpam_msc_cache_realize(DeviceState *dev, Error **errp)
++{
++    MPAMMSCState *s = MPAM_MSC_DEVICE(dev);
++
++    mpam_msc_realize(dev, errp);
++    if (*errp) {
++        return;
 +    }
++
++    mpamf_init_common(s, s->num_ris > 1);
++    mpam_msc_state_init(s);
++}
++
+ static const Property mpam_msc_props[] = {
+     DEFINE_PROP_UINT8("num-ris", MPAMMSCState, num_ris, 1),
+     DEFINE_PROP_UINT32("num-partid", MPAMMSCState, num_partid, 1),
+     DEFINE_PROP_UINT32("num-int-partid", MPAMMSCState, num_int_partid, 0),
+ };
  
-     memory_region_init_io(&s->mr, OBJECT(s), &mpam_msc_ops, s, "mpam_msc",
-                           MPAM_SIZE);
++static const Property mpam_msc_cache_props[] = {
++    DEFINE_PROP_UINT8("cache-level", MPAMMSCCacheState, cache_level, 1),
++    DEFINE_PROP_UINT8("cache-type", MPAMMSCCacheState, cache_type, 1),
++    DEFINE_PROP_UINT16("cpu", MPAMMSCCacheState, cpu, 2),
++};
++
+ static void mpam_msc_init(ObjectClass *klass, const void *data)
+ {
+     DeviceClass *dc = DEVICE_CLASS(klass);
+@@ -474,6 +503,14 @@ static void mpam_msc_mem_init(ObjectClass *klass, const void *data)
+     dc->realize = mpam_msc_mem_realize;
+ }
+ 
++static void mpam_msc_cache_init(ObjectClass *klass, const void *data)
++{
++   DeviceClass *dc = DEVICE_CLASS(klass);
++
++   dc->realize = mpam_msc_cache_realize;
++   device_class_set_props(dc, mpam_msc_cache_props);
++}
++
+ static const TypeInfo mpam_msc_info = {
+     .name = TYPE_MPAM_MSC,
+     .parent = TYPE_SYS_BUS_DEVICE,
+@@ -488,9 +525,17 @@ static const TypeInfo mpam_msc_mem_info = {
+     .class_init = mpam_msc_mem_init
+ };
+ 
++static const TypeInfo mpam_msc_cache_info = {
++    .name = TYPE_MPAM_MSC_CACHE,
++    .parent = TYPE_MPAM_MSC,
++    .instance_size = sizeof(MPAMMSCCacheState),
++    .class_init = mpam_msc_cache_init
++};
++
+ static void mpam_register_types(void)
+ {
+     type_register_static(&mpam_msc_info);
+     type_register_static(&mpam_msc_mem_info);
++    type_register_static(&mpam_msc_cache_info);
+ }
+ type_init(mpam_register_types);
 -- 
 2.34.1
 

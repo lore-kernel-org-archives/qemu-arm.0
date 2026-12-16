@@ -1,85 +1,84 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2924606A31F
-	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 10:03:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24272606A32D
+	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 10:15:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VvGtX+nT
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M0gN7rEp
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdlqz-0003ny-FD; Wed, 16 Dec 2026 05:03:21 -0500
+	id 1xdm1r-0007lt-BU; Wed, 16 Dec 2026 05:14:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xdlqy-0003nc-0t
- for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:03:20 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xdm1p-0007lD-P2
+ for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:14:33 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xdlqv-0007KK-LV
- for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:03:19 -0500
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xdm1n-0000S6-Sg
+ for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:14:33 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797415395;
+ s=mimecast20190719; t=1797416070;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=+7sp8saFZIJYfBbChjwGsR5tguJWCvXnGUSMLWkH06o=;
- b=VvGtX+nTF9JXBjIIeShOzV4mBYcUpTQZyE8SV872wmFYnYw5HGWApdTcZ7RQOWZfxjAvjV
- WRgmudMl012uswwUpDWUsvddd0Jbul72bklLGFYsBq2yzD02mkn9VvuGN0218Avtt3FNJ8
- 8tkidcWItWrMdEeZLcB9Fjzh9rTW+fE=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=McJfRXjuG9DsHK2nh2kO8M/vDSb6YQtz1cmDXn+m55Q=;
+ b=M0gN7rEpZG6s+TQ0cw5C32lYiKbZ6BBljK5Oz20TAMKm9G4MIqsOazLBeqF+vsFC5a0aRs
+ O6CSMs5SzCF8JqJJhPR3bMGy8EL1lLp8f6rT0vtxGKDX/LOfHqqqBD2CIXFKfZw4XG/xXK
+ iyFtKQo9foVMWnY0q77o4FxvNHRk9l4=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-669-n2zkAi3HNcmFoXalZ6rBRA-1; Wed, 16 Dec 2026 10:03:14 +0000
-X-MC-Unique: n2zkAi3HNcmFoXalZ6rBRA-1
-X-Mimecast-MFC-AGG-ID: n2zkAi3HNcmFoXalZ6rBRA_1797415393
-Received: by mail-wr1-f72.google.com with SMTP id
- ffacd0b85a97d-4eb08a80586so187548f8f.1
- for <qemu-arm@nongnu.org>; Wed, 16 Dec 2026 02:03:14 -0800 (PST)
+ us-mta-202-NBK12-3wN-CPqtbie5EH0A-1; Wed, 16 Dec 2026 10:14:28 +0000
+X-MC-Unique: NBK12-3wN-CPqtbie5EH0A-1
+X-Mimecast-MFC-AGG-ID: NBK12-3wN-CPqtbie5EH0A_1797416067
+Received: by mail-wm1-f70.google.com with SMTP id
+ 5b1f17b1804b1-4994d67d0e3so12858775e9.2
+ for <qemu-arm@nongnu.org>; Wed, 16 Dec 2026 02:14:28 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797415393; x=1798020193;
+ d=1e100.net; s=20260707; t=1797416067; x=1798020867;
  h=content-transfer-encoding:content-type:in-reply-to:from
  :content-language:references:cc:to:subject:user-agent:mime-version
  :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=+7sp8saFZIJYfBbChjwGsR5tguJWCvXnGUSMLWkH06o=;
- b=u0EIJetC6Sr/0wyI2yClJPwlhlbgSs9z1cvG2FyIGDnDh1bOPHipte3S9Hxiy7EdAJ
- L4jfOIPGKwqUDNucAfgBEtHqcoC41zGr76PhKsMmOzYyn99upaI5+r4WmU6yqRShoPhD
- gaWM+LruvzmDdnOe2zx0BkPRHdpDgiJvIJES1NQM5KU6C1b8eynGU58ptN1jlVAX3rVx
- wvD1+S4TvJLg8QHYm7gXLNpSGtTLB9mxdlIZNHN/nw+iejWmlThOw5q1l4HmCyiBuoYB
- hlPgkd8XuaOCDSCGbAF3FVit+r+32RjjsYTpk1Cv1QfJ+oG+nNNNxbYISYrsurM8/AkV
- DhyA==
+ bh=McJfRXjuG9DsHK2nh2kO8M/vDSb6YQtz1cmDXn+m55Q=;
+ b=bGnmqYrFozhBPehkqQveG3OgFLjW/VXJc5ShE6wDjngFz5sp8d/XkRpyZOw8H572B8
+ 6QYbzo9IwYc1UrPrJP19HkJtqyZ6HB/+01pi6ju35eYGGZxD7dLsOsDQJJZrXHDBwA5N
+ zGl96fk75ZhiLb5QUxezIAs85Rc+7L6SprOZd3KL54BG7ouabn5fOtRMv0HlyyofPsRV
+ N4bLQxDqpQbgxU7AOXw1NN+8TPTrhdM+A0rdPbGg67hDIBZG1Zb9kZw4IJq3GvTMI6uR
+ rAv8KKLXyaU2+prhmyUOvZa7hEmOfHeNY8WguyyE9d7azNBFsTl1QFquO98sp320YDPT
+ 3PLg==
 X-Forwarded-Encrypted: i=1;
- AL+hErGV3Z3sT/QRCxEkrMLIR8DaA0eqjPDt/2GRALENNgSHB7hyNj+IcLPMnuecaj20myXEGoLjhxn30Q==@nongnu.org
-X-Gm-Message-State: AB4q+uGo2WUXfd1a052cHv3xbmIRhGzr7FasJbe8ht6bxUKZwLEGVPg3
- jkkIXTviYi8OR1egBBK7AiWszIEQKXPWmelgUDPW4NVWhwcLyoeWijywltdZ1dMU6v02HzZeDc+
- N1Q0uyytgJnXVX5JjMOblhbuOjUqIPMppHzJfAKyTIrP8WJ84CfV4yA==
-X-Gm-Gg: AZFdTZd/co4+zmO2eaLR11Vgo2qLHJP06Uoe+tNhwTPLOqOzGZ372ZWY2xlqaepy2Xy
- GXNJ8wir5ppNKgiEBhbXJHBxMYTqFGZnUHfP1AfRjKsa2qMg9YgIBOH2Svt5fLmWw4dyf7725Qd
- n+eJ8wWnwvoNWZkACFG/8SPutRJgNxy7PC2LtAh3T52/JG5Pm3jMq98GDdaDxrPB6VNm1/3eQJf
- le+oenLHlXFJZWTCOizoKm101dLvnbAHIcqac0gFSG75gRTXBzDAIdSfBF23BKUS+5J85zTlWhB
- vNYzfiOHCy+SdrAIztjh9aza0RmtT6StOK8FTpQKZdVn5Ai3BUGqBWvan5ASclEbAktVgDmZtdc
- BalzmG8pxsBedLLiAKy5CT+kuu9MdyMe46bt+IrKnOiLm+lmmXTp2mTQtSalOnJKnkRotig1zgd
- haLGmhsPcpwgD/kiqNBioBoTIvVsg=
-X-Received: by 2002:a05:6000:2087:b0:48e:b62:d133 with SMTP id
- ffacd0b85a97d-4ea7a886acfmr2946243f8f.5.1797415392830; 
- Wed, 16 Dec 2026 02:03:12 -0800 (PST)
-X-Received: by 2002:a05:6000:2087:b0:48e:b62:d133 with SMTP id
- ffacd0b85a97d-4ea7a886acfmr2946150f8f.5.1797415391919; 
- Wed, 16 Dec 2026 02:03:11 -0800 (PST)
+ AL+hErEa3PCQaCByIvoRuszW19q5nb5qtvuMjn1l+MNXxV7T6S5m/XLYDNOimuV3zg107QRZiPiDS4SHYg==@nongnu.org
+X-Gm-Message-State: AB4q+uEJSdL65PTTmzy0lS0216MY1C1VcuBonNLk6DLf3R8QTt7ewGZI
+ M8ziCUCBpp1hgtlg135V8EGAHxCJPmTwOTOT1PigV3WiPYBit8502BjzfnjhyHyyldVXS8eLiCa
+ DGVuk4ocsDuMYDt/X7RQil/Iorr9wTh732NUjG0tRBcAJmVvhFzyR1A==
+X-Gm-Gg: AZFdTZcUkjllcbpjy2V4LvulKEozV8wXkQ/uPNTOgZY/2prJipXi97p/Bdthh2fCRoI
+ DWiPOwr9yqdR/4jnS6uOCFuHiEviWq0rtH2G5W1jM6AEj854iQh4YQyqgUoR/C+Hf22OcVuI8J4
+ NxuvZuZSZqxO7zyUXYuytm6Thn7IzwzXYO8MrIpYxGGNP3yAyjupww1ovhlzl/E2UYJbsPgvRmW
+ uZeK9geNI7XM+ZZjhyK1UzuqUZVcmYcHAEYQY8jpooxrY/kjrDfzFLLpaTfjVqQePH/icJf/i8r
+ wKjH+vt+yqqQ9D1Q0euK7E2K74xWSmb90PsiOaenKq32me0eGu0VlfqiC4eUDwwF5y409qcOZCN
+ qyGaPm+C0pq9wkmzaOQJuX/bbw7wQiVm042lGX+Y2m6kfKflissjTeUVxD3NJYnekPf3Z3ZjC7E
+ eBwtyIMvGbSRDAtJOy0c/ccR6//Ik=
+X-Received: by 2002:a05:600c:348a:b0:4bb:5de1:e90f with SMTP id
+ 5b1f17b1804b1-4bd936c96efmr33799715e9.31.1797416067206; 
+ Wed, 16 Dec 2026 02:14:27 -0800 (PST)
+X-Received: by 2002:a05:600c:348a:b0:4bb:5de1:e90f with SMTP id
+ 5b1f17b1804b1-4bd936c96efmr33799075e9.31.1797416066864; 
+ Wed, 16 Dec 2026 02:14:26 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
  ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5c7f26a9sm4756020f8f.47.2026.12.16.02.03.10
+ 5b1f17b1804b1-4bd8968fc11sm128736875e9.0.2026.12.16.02.14.25
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 16 Dec 2026 02:03:11 -0800 (PST)
-Message-ID: <9a808fe1-1ef3-4492-9b12-c536bd90aa5c@redhat.com>
-Date: Wed, 16 Dec 2026 11:03:09 +0100
+ Wed, 16 Dec 2026 02:14:25 -0800 (PST)
+Message-ID: <c35aaf8b-fa97-4bcd-abc8-0ab5278550d9@redhat.com>
+Date: Wed, 16 Dec 2026 11:14:24 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v5 06/21] target/arm: skip creating SYSREG_ properties
- for few ID registers
+Subject: Re: [RFC PATCH v5 07/21] target/arm/kvm: handle writeback to DCZID_EL0
 To: Khushit Shah <khushit.shah@nutanix.com>, qemu-devel@nongnu.org,
  qemu-arm@nongnu.org, peter.maydell@linaro.org, eric.auger@redhat.com
 Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
@@ -88,23 +87,23 @@ Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
  skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
  jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org
 References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
- <20261208153936.1773531-7-khushit.shah@nutanix.com>
+ <20261208153936.1773531-8-khushit.shah@nutanix.com>
 From: Eric Auger <eauger@redhat.com>
-In-Reply-To: <20261208153936.1773531-7-khushit.shah@nutanix.com>
+In-Reply-To: <20261208153936.1773531-8-khushit.shah@nutanix.com>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: rAP36w1cVazbt9MVPwrGpHxJ58MjyMgVmzYNa9e88kE_1797415393
+X-Mimecast-MFC-PROC-ID: a_h97AUhd5VAIkZgEV7P4Nz9R73CsRBMfUaGRobBo8c_1797416067
 X-Mimecast-Originator: redhat.com
 Content-Language: en-US
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=eauger@redhat.com;
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=eauger@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -42
 X-Spam_score: -4.3
 X-Spam_bar: ----
 X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
  SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -120,109 +119,51 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Khushit,
+
 
 On 12/8/26 4:39 PM, Khushit Shah wrote:
-> Few ID registers (and fields) should not be written back to KVM as
-> either KVM does not expose them, or KVM own's them, or QEMU does not
-owns
-
-> properly support them.
-> 
-> Those are:
->   - SMIDR_EL1: KVM currently does not support SME and hence also does
->     not expose this field to the userspace (no r/w).
->   - GMID_EL1: KVM does not expose this field to the userspace. This is a
->     genuine miss when MTE is enabled for the guest.
->   - MPIDR_EL1: It is per vCPU register which KVM owns, let's not create
->     a property for this.
->   - AA64PFR0/PFR1.GIC: This is owned by gic-version property and we
->     should not allow user to writing to it.
-to write it. Actually you could and check it matches gic-version prop
-
->   - CLIDR/CCSDIRx_EL1: CCSIDRx is not correctly exposed today (no
-CCSIDRx_EL1
-
->     properties for DEMUX registers and the normal SET_ONE_REG path used;
-well the fact DEMUX regs are not exposed as props is a choice of this series and prereq series and if I understand correctly nothing would prevent us from writing/reading CCSIDRx_EL1/CCSELR using   regular KVM_SET|GET _ON_REG with KVM_REG_ARM64 | KVM_REG_SIZE_U32 | KVM_REG_ARM_DEMUX
-    | KVM_REG_ARM_DEMUX_ID_CCSIDR | csselr_index
-
->     Let's not expose them till QEMU properly supports these regs)
-> 
-> DCZID_EL0 is an exception to these are it's not exposed but we can
-> verify if named CPU models (or user) sets the same value as host or not.
+> As DCZID_EL0 is not exposed by KVM, check values set by named CPU models
+> (or users) with the host value of the register. KVM does not trap this
+> register and the guest reads the host value. Hence, do not allow setting
+> any other value to the register.
 > 
 > Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
+Reviewed-by: Eric Auger <eric.auger@redhat.com>
+
 > ---
->  target/arm/cpu64.c | 34 ++++++++++++++++++++++++++++++++++
->  1 file changed, 34 insertions(+)
+>  target/arm/kvm.c | 15 +++++++++++++++
+>  1 file changed, 15 insertions(+)
 > 
-> diff --git a/target/arm/cpu64.c b/target/arm/cpu64.c
-> index f09ad6308c..b473b0fe9e 100644
-> --- a/target/arm/cpu64.c
-> +++ b/target/arm/cpu64.c
-> @@ -835,6 +835,35 @@ static ARM64SysRegField *arm_sysreg_get_field(ARM64SysReg *reg, int bit)
->      return NULL;
->  }
+> diff --git a/target/arm/kvm.c b/target/arm/kvm.c
+> index 2253e7cc09..d908a14967 100644
+> --- a/target/arm/kvm.c
+> +++ b/target/arm/kvm.c
+> @@ -1316,6 +1316,21 @@ kvm_arm_set_idreg_field(ARMCPU *cpu, ARM64SysRegField *field,
 >  
-> +/*
-> + * List of ID registers and fields, which cannot/should not be written to
-remove comma 
-
-> + * KVM in normal scenario.
-> + */
-At first reading this was a bit confusing so see a mix or reg names and prop names. Wondering whether it would be cleaner to have a list of regs separate from a list of reg fields
-
-> +static const char * const sysreg_prop_skiplist[] = {
-> +    "SMIDR_EL1", /* no KVM SME support; not exposed by KVM */
-> +    "CLIDR_EL1", /* no proper support in QEMU to expose cache ID regs */
-Maybe move the comment above to cover the next 3 regs and remove /* ... */ below
-
-> +    "CCSIDR_EL1", /* ... */
-> +    "CCSIDR2_EL1", /* ... */
-> +    "GMID_EL1", /* not exposed by KVM; genuine miss when mte is enabled */
-> +    "MPIDR_EL1", /* per-vCPU instance */
-> +    "SYSREG_ID_AA64PFR0_EL1_GIC", /* owned by gic-version */
-same, move above.
-
-> +    "SYSREG_ID_PFR1_EL1_GIC", /* ... */
-> +};
-> +
-> +static bool aarch64_sysreg_prop_skipped(const ARM64SysReg *reg,
-> +                                        const char *prop_name)
-> +{
-> +    for (int i = 0; i < ARRAY_SIZE(sysreg_prop_skiplist); i++) {
-> +        const char *entry = sysreg_prop_skiplist[i];
-> +
-> +        if ((reg->name && g_str_equal(entry, reg->name)) ||
-> +            g_str_equal(entry, prop_name)) {
-> +            return true;
+>      reg = &arm64_id_regs[index];
+>  
+> +    if (index == DCZID_EL0_IDX) {
+> +        /* Not exposed by KVM; compare with the host value */
+> +        asm volatile("mrs %0, DCZID_EL0" : "=r" (current));
+> +        currentfv = extract64(current, lower, length);
+> +        if (currentfv != newfv) {
+> +            error_setg(errp,
+> +                "ID register field %s.%s: fail to apply new value=0x%"
+> +                PRIx64" (current is 0x%"PRIx64")",
+> +                reg->name, field->name, newfv, currentfv);
+> +            return -1;
 > +        }
+> +        *appliedfv = currentfv;
+> +        return 0;
 > +    }
-> +    return false;
-> +}
 > +
->  /*
->   * SYSREG properties that are known to map to vCPU init flags and should be
->   * pre-applied or checked for consistency before vCPU is created.
-> @@ -1148,6 +1177,11 @@ aarch64_add_one_idreg_properties(Object *obj, ARM64SysReg *reg)
->              prop_name = g_strdup_printf("SYSREG_%s_%s", reg->name, field->name);
->          }
+>      kvm_idx = idregs_sysreg_to_kvm_reg(id_register_sysreg[index]);
 >  
-> +        if (aarch64_sysreg_prop_skipped(reg, prop_name)) {
-> +            g_free(prop_name);
-> +            continue;
-> +        }
-> +
->          object_property_add(obj, prop_name, "uint64", &uint64_type_info,
->                              get_sysreg_prop, set_sysreg_prop, NULL, field);
->          trace_add_idreg_property(prop_name, lower, upper, field_writable_mask);
-Thanks
+>      ret = read_sys_reg64(fd, &current, kvm_idx);
 
-Eric
 

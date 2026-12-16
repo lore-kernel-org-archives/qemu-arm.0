@@ -1,56 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC68A606A320
-	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 09:32:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FA24606A31F
+	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 09:33:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=o2Ukc0lV
+	dkim=pass (2048-bit key, unprotected) header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=jjh9Wn1A
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdlN2-0007n2-7F; Wed, 16 Dec 2026 04:32:25 -0500
+	id 1xdlNI-0007q7-LJ; Wed, 16 Dec 2026 04:32:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@kaod.org>)
- id 1xdlN0-0007me-Pr; Wed, 16 Dec 2026 04:32:22 -0500
-Received: from smtpout1.mo2.mail-out.ovh.net ([79.137.123.219])
+ (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xdlNE-0007p9-LS
+ for qemu-arm@nongnu.org; Wed, 16 Dec 2026 04:32:36 -0500
+Received: from smtpout2.mo537.mail-out.ovh.net ([51.210.91.21])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@kaod.org>)
- id 1xdlMx-0001hC-2y; Wed, 16 Dec 2026 04:32:22 -0500
-Received: from director5.derp.mail-out.ovh.net
- (director5.derp.mail-out.ovh.net [79.137.60.225])
- by mo2.mail-out.ovh.net (Postfix) with ESMTPS id 4jq7wj6tbtz41gW;
- Wed, 16 Dec 2026 09:32:05 +0000 (UTC)
-Received: from director5.derp.mail-out.ovh.net
- (director5.derp.mail-out.ovh.net. [127.0.0.1])
- by director5.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
- for <jamin_lin@aspeedtech.com>; Wed, 16 Dec 2026 09:32:05 +0000 (UTC)
-Received: from mta2.priv.ovhmail-u2.ea.mail.ovh.net (unknown [10.110.164.204])
- by director5.derp.mail-out.ovh.net (Postfix) with ESMTPS id
- 4jq7wj2VC7z6M4L; Wed, 16 Dec 2026 09:32:05 +0000 (UTC)
-Received: from kaod.org (unknown [10.1.6.6])
+ (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xdlNC-0004bd-Fg
+ for qemu-arm@nongnu.org; Wed, 16 Dec 2026 04:32:36 -0500
+Received: from director1.derp.mail-out.ovh.net
+ (director1.derp.mail-out.ovh.net [79.137.60.221])
+ by mo537.mail-out.ovh.net (Postfix) with ESMTPS id 4jq7x937fNz42MM;
+ Wed, 16 Dec 2026 09:32:29 +0000 (UTC)
+Received: from director1.derp.mail-out.ovh.net
+ (director1.derp.mail-out.ovh.net. [127.0.0.1])
+ by director1.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+ for <jamin_lin@aspeedtech.com>; Wed, 16 Dec 2026 09:32:29 +0000 (UTC)
+Received: from mta7.priv.ovhmail-u2.ea.mail.ovh.net (unknown [10.110.37.22])
+ by director1.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jq7x90Psmz6LpH;
+ Wed, 16 Dec 2026 09:32:29 +0000 (UTC)
+Received: from kaod.org (unknown [10.1.6.4])
  (Authenticated sender: clg@kaod.org)
- by mta2.priv.ovhmail-u2.ea.mail.ovh.net (Postfix) with ESMTPSA id E2DE594229A; 
- Wed, 16 Dec 2026 09:32:04 +0000 (UTC)
+ by mta7.priv.ovhmail-u2.ea.mail.ovh.net (Postfix) with ESMTPSA id AC76A204472; 
+ Wed, 16 Dec 2026 09:32:28 +0000 (UTC)
 Authentication-Results: garm.ovh; auth=pass
- (GARM-103G005d9c2cb5a-146a-4c71-be6a-34973f391a34,
+ (GARM-108S0025b71c321-8c98-4136-a213-98ab39048730,
  DB545A07BDB28B900FB8AB683097910688869C85) smtp.auth=clg@kaod.org
 X-OVh-ClientIp: 82.66.77.115
-Message-ID: <e6a5b346-e6e3-471d-8ced-7e6c41902001@kaod.org>
-Date: Wed, 16 Dec 2026 10:32:02 +0100
+Message-ID: <bfbb57b4-2a4c-4f41-a58a-6453fe00b9d4@kaod.org>
+Date: Wed, 16 Dec 2026 10:32:28 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 00/11] Add SSP/TSP power control and DRAM remap support
- for AST2700
-To: Jamin Lin <jamin_lin@aspeedtech.com>,
- Peter Maydell <peter.maydell@linaro.org>,
- Kane Chen <kane_chen@aspeedtech.com>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- "open list:ASPEED BMCs" <qemu-arm@nongnu.org>,
- "open list:All patches CC here" <qemu-devel@nongnu.org>
-Cc: Troy Lee <troy_lee@aspeedtech.com>
-References: <20261124055150.1328856-1-jamin_lin@aspeedtech.com>
+Subject: Re: [PATCH for-12.0 0/2] tests/functional/arm/aspeed: image updates
+To: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>,
+ qemu-devel@nongnu.org, qemu-arm@nongnu.org
+Cc: Peter Maydell <peter.maydell@linaro.org>,
+ Jamin Lin <jamin_lin@aspeedtech.com>, kane_chen@aspeedtech.com
+References: <20261207102746.405133-1-clg@redhat.com>
 From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>
 Content-Language: en-US, fr
 Autocrypt: addr=clg@kaod.org; keydata=
@@ -95,30 +91,30 @@ Autocrypt: addr=clg@kaod.org; keydata=
  3GlqivBNkmYsHYSlFsbxc37E1HpTEaSWsGfAHQoPn9qrDJgsgcbBVc1gkUT6hnxShKPp4Pls
  ZVMNjvPAnr5TEBgHkk54HQRhhwcYv1T2QumQizDiU6iOrUzBThaMhZO3i927SG2DwWDVzZlt
  KrCMD1aMPvb3NU8FOYRhNmIFR3fcalYr+9gDuVKe8BVz4atMOoktmt0GWTOC8P4=
-In-Reply-To: <20261124055150.1328856-1-jamin_lin@aspeedtech.com>
+In-Reply-To: <20261207102746.405133-1-clg@redhat.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-x-ovh-tracer-id: 6527123236335365235
+Content-Transfer-Encoding: 8bit
+x-ovh-tracer-id: 6533878634517343256
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTGVnNbkzAoXhknoR8qzz51w9+33GOBV55WnDMCld+1blLpZzV+kSB60y9SeY+QDVb+n9hoiMFeZ0hHKyeejMwwAn0g+tahrpOAT46wuQZ9hz06UvOeKDQgYKWvDFAM49mpzwTEtL9ryhzmJAYR6PZmbWftoti6qBmrrjOUhBfkpWGXQlxRkylnnZOf+kxwel+ihpm4aeclp2rWBHmlV6ticakUDl4FDQn7wUuiBv1bIp9FaOk8JLi8hZIBDbi/Vu4s3SFqaNc84GJINoV3AKdHdraMIz2cd3csjJCk5UgsrTxN7G9Oj1fqYgoe24+t0NM3TNqLbkQ7s/wXCDXHw6aQMTCg8gtXzC3dIVfQ4J5+zsrryjPA9n/OEItOUmabmBBZo4Yt+SxbE6YTiYfwiAlF8zezze1yw6xs9/ATQdqCuubpA/u57n9JL2TN1ZYYHHWRgLb29ux/t2f04mtUPGL6rGNs9GNr2erAXDAzpuTRdk308H4CykSaM4gOi2FRXQzzDKiyCzkfbDdRJCgg4oz8c/oYt2H8lccbRDD7yA3vDbw6tdtG8FMoxev5avOgdoQBnngOTehRDg/NTMXjSIQK+N87PqoibHjsndMFgcZPw61lJXP+TvP2jzh+ZnDs85XMEoaRPDx6GgjLjedxgSdvrWyWB9+LbnDT5XJErWqdu6A
-DKIM-Signature: a=rsa-sha256; bh=64S7GOIkHAc94jJvbFLOucwbTGgPMgUPFOOUUaMEQ9k=; 
+X-VR-SPAMCAUSE: dmFkZTEvHRLtAqvQNL9utvWS/vI/ybWDFEk1KfthTjsb8/dHJ2+4f2GkREu4L4SYS2V5OkHA6KOnlFK+eRR3/6KyjAzNZp00flEsir6bM8fXTMXaWzAK0ER+8WpkHWADfs5IPX79pAVWh0IKMCDtIIRukBQWEEfbgJMwEeUCumIo7YhRMQfndfSSkews+t5WjuTulnBjn0AaitXDz3nOUnTl9MeHJ6Q9jsn+XTISW5kq29GVIZS/qdqcqV3R6Rw+RTpeBcF4bYBmLNzpf3H3BgblT3GcreUlyNpY8G8/qiz6Y4mGmL2uwYXx/u06pnA3ixjv9Dg/1ZmR7o1QA6n/6D9DgUvDsss0IiA3T36mql5TLZ9/v0eCwiDqx0/4wF7+aOzsRhJspKaWBhTvsLrMUvGV479Lh40INspQ96ogdZ0J/48rZ/mS+qsO8QXeBxRLv0vNqOoWkKCTBjwxK7xhagZfRdSupbLp2oywhMrAArMSHJAat8H/2HQd3V9gaaDEZxjlmetma3jm6+DB3nUcmiPOzpfL//6YdNYtzj0i6HAtMa46X27NBMxJCXnIF/2QHOXwK6XOrXNbKbJcFJhBnQQ+Fhukohazh3X+pmcrvK5cSuBQrgjxZKjmg+awQyKmXtXyebhfee/SmU16rM81O3nmo5KcJrI8G1/GANTSzG1D/2izVw
+DKIM-Signature: a=rsa-sha256; bh=KSEY6jgDAqmJsPPJJCgUluKH6bJ+Ql+r3L+/zhUjin0=; 
  c=relaxed/relaxed; d=kaod.org; h=From; s=ovhmo393970-selector1;
- t=1797413526; v=1;
- b=o2Ukc0lVmZBSRxCU7RvlTdUertB/OnXaP+i1C7EUdDAF7Vz9TOAXXAe7bhCYpyd3NciYxWm+
- S5axdkuYu3FHROtLa21xBhgSXG2k6NYZjD4VQVvVHtoq/GTcvkSOscxNSySqIz3Xlmbfo68rVgy
- VTVwGCFH09+o8gav0hM61e7eI2cgVzEml6htBa12D4o3XNN9UahOYaDT5qo7TgRpQn6M9ZjBk4W
- FVNMWSFy7f6DNEaUCR2LQdUX+8ytUHKYIJhcG0KS/Kfe9HF1MvAtilvZMCZCsop92mrJhfOHbSj
- fvoEpBCjt+pmPz/GTadTpAdawY+seoUIyTLWTdJnWIfwg==
-Received-SPF: pass client-ip=79.137.123.219; envelope-from=clg@kaod.org;
- helo=smtpout1.mo2.mail-out.ovh.net
+ t=1797413549; v=1;
+ b=jjh9Wn1Ap8pru1gQ6mSB5BpLCJDvg4+w8LPOGBN7DTc4C97m2zHtUfS/cffnMqsldBsi1XIt
+ EhYAPbtZduN8K7/GeG1ZGfFMyHf1dOsApsisrQCyKc0XIKfECPEYyXCh6Bx+A11SZT+LVzZiV0C
+ B3X4c0GvgMZZsHkrFmdpSX12I8XoJzMqkwZZYAx+VKT+v0Xfp8sg/qgn6wdOylbfbWdUBOP6toA
+ PHOaf9tXI8aUVGKojMUmutrOJfoJzLwA4J1rVohso697J5QpR3REzgVnnAY5MVMRTWIeLfyzQMr
+ rrUoTbnpLbB2A6qaAhQolC+iuSTfeQhcFwlfrUCYIv9nw==
+Received-SPF: pass client-ip=51.210.91.21; envelope-from=clg@kaod.org;
+ helo=smtpout2.mo537.mail-out.ovh.net
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -137,100 +133,23 @@ X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/24/26 06:51, Jamin Lin wrote:
-> This series improves AST2700 platform support by aligning SSP/TSP
-> power and reset behavior with hardware, and enabling DRAM remapping
-> required for proper firmware boot flow.
+On 12/7/26 11:27, Cédric Le Goater wrote:
+> Hello,
 > 
-> This series depends on:
-> [v4,0/9] Refactor AST2700 SCU preparation for coprocessors
-> https://www.mail-archive.com/qemu-devel@nongnu.org/msg1209540.html
+> Update rainier and ast2[56]00 buildroot images.
 > 
-> v1:
->    1. The changes move DRAM/SDMC initialization earlier to support memory
-> aliasing, add DRAM aliases for SSP/TSP SDRAM remap, and implement
-> SSP/TSP reset, power-on, and remap controls via SCU registers.
->    2. With these updates, SSP and TSP can be booted via PSP and load their
-> binaries from DRAM. Functional tests and documentation are updated
-> accordingly.
+> Thanks,
 > 
-> v2:
->    Fix "make check" failure caused by both AST2700 and AST1700 realizing the same
->    TYPE_AST2700_SCU model.
->    
-> v3:
->   1. Drop "Move DRAM and SDMC initialization earlier to support memory aliasing"
->   2. Support SPI/FMC FIFO Mode
->   3. Add unimplemented devices
+> C.
 > 
-> v4:
->   1. Introduce Aspeed2700SCU subclass and separate from generic SCU.
->   2. Add separate reset handler for AST2700 SCUIO
->   3. Add AST2700 SCUIO RNG control and data registers
->   4. Share single SCUIO instance across PSP, SSP, and TSP
->   5. Fix AST2700 FC hardware strap settings
+> Cédric Le Goater (2):
+>    tests/functional/arm/aspeed: Update rainier eMMC image
+>    tests/functional/arm/aspeed: Update buildroot images to 2026.11
 > 
-> v5:
->   1. To speed up the review process, move the following patches into a separate
->      patch series, as they are not directly related to the main topic of this series:
->   
->      [v4,01/21] hw/misc/aspeed_scu: Introduce Aspeed2700SCU subclass and separate from generic SCU
->      [v4,02/21] hw/misc/aspeed_scu: Add separate reset handler for AST2700 SCUIO
->      [v4,11/21] hw/arm/ast27x0: Share FMC controller with SSP and TSP
->      [v4,12/21] hw/arm/aspeed_ast27x0: Add unimplemented Privilege Controller MMIO regions for SSP/TSP (Merged)
->      [v4,13/21] hw/arm/aspeed_ast27x0: Add unimplemented OTP controller MMIO regions for SSP/TSP (Merged)
->      [v4,14/21] hw/block/m25p80: Implement volatile status register write enable for Winbond
->      [v4,15/21] hw/ssi/aspeed_smc: Add Data FIFO-based flash access support for AST2700
->      [v4,16/21] hw/misc/aspeed_scu: Drop noisy unhandled read logs for AST2700 SCU/SCUIO (Merged)
->      [v4,17/21] hw/misc/aspeed_scu: Add AST2700 SCUIO RNG control and data registers (Merged)
->      [v4,18/21] hw/arm/ast27x0: Share single SCUIO instance across PSP, SSP, and TSP
->      [v4,19/21] hw/arm/aspeed_ast27x0-fc: Fix hardware strap settings (Merged)
->      
->    2. Add memory_region_transaction_begin() and memory_region_transaction_commit()
->       to protect the transaction.
-> 
-> v6:
->    1. Move the DRAM remap MemoryRegions from the SCU to the SSP/TSP
->       coprocessor state itself.
->    2. Set ssp_cpuid/tsp_cpuid directly once the SSP/TSP's armv7m core is
->       realized, instead of pre-guessing them from board code via a QOM
->       property.
->    3. Correct AST2700 SCU to SCUIO to AST1700
-> 
-> v7:
->    1. SSP/TSP no longer write into the SCU; the board wires the remap
->       aliases and cpu_index after realize.
->    2. Drop the redundant AST2700 SCU realize wrapper.
-> 
-> Jamin Lin (11):
->    hw/arm/aspeed_ast1700: Correct AST2700 SCU to SCUIO
->    hw/arm/ast27x0: Start SSP in powered-off state to match hardware
->      behavior
->    hw/arm/ast27x0: Start TSP in powered-off state to match hardware
->      behavior
->    hw/arm/ast27x0: Add DRAM alias for SSP SDRAM remap
->    hw/arm/ast27x0: Add DRAM alias for TSP SDRAM remap
->    hw/misc/aspeed_scu: Implement SSP reset and power-on control via SCU
->      registers
->    hw/misc/aspeed_scu: Implement TSP reset and power-on control via SCU
->      registers
->    hw/misc/aspeed_scu: Add SCU support for SSP SDRAM remap
->    hw/misc/aspeed_scu: Add SCU support for TSP SDRAM remap
->    tests/functional/aarch64/test_aspeed_ast2700fc: Boot SSP/TSP via PSP
->      and load binaries from DRAM
->    docs: Add support vbootrom and update Manual boot for ast2700fc
-> 
->   docs/system/arm/aspeed.rst                    |  42 ++-
->   include/hw/arm/aspeed_ast1700.h               |   2 +-
->   include/hw/arm/aspeed_coprocessor.h           |   2 +
->   include/hw/misc/aspeed_scu.h                  |   5 +
->   hw/arm/aspeed_ast1700.c                       |  22 +-
->   hw/arm/aspeed_ast27x0-fc.c                    |  16 ++
->   hw/arm/aspeed_ast27x0-ssp.c                   |  31 +++
->   hw/arm/aspeed_ast27x0-tsp.c                   |  24 ++
->   hw/misc/aspeed_scu.c                          | 259 +++++++++++++++++-
->   .../aarch64/test_aspeed_ast2700fc.py          |  29 +-
->   10 files changed, 397 insertions(+), 35 deletions(-)
+>   tests/functional/arm/test_aspeed_ast2500_buildroot.py | 4 ++--
+>   tests/functional/arm/test_aspeed_ast2600_buildroot.py | 4 ++--
+>   tests/functional/arm/test_aspeed_rainier.py           | 4 ++--
+>   3 files changed, 6 insertions(+), 6 deletions(-)
 > 
 
 Applied to aspeed-next.

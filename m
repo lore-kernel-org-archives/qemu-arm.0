@@ -1,144 +1,106 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FB6D606A31D
-	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 14:30:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18739606A321
+	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 16:20:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jRajIteI;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OidU3/b7
+	dkim=pass (2048-bit key, unprotected) header.d=unpredictable.fr header.i=@unpredictable.fr header.a=rsa-sha256 header.s=sig1 header.b=E4ra/S6e
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdq17-00036m-VA; Wed, 16 Dec 2026 09:30:06 -0500
+	id 1xdrjs-0002bX-Ix; Wed, 16 Dec 2026 11:20:24 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xdq0c-0002ao-3Y
- for qemu-arm@nongnu.org; Wed, 16 Dec 2026 09:29:36 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
+ id 1xdrjp-0002Zf-RK
+ for qemu-arm@nongnu.org; Wed, 16 Dec 2026 11:20:22 -0500
+Received: from pv-2005d-snip6-3.eps.apple.com ([2a01:b747:3003:202::2b]
+ helo=outbound.pv.icloud.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xdq0X-0002wi-KF
- for qemu-arm@nongnu.org; Wed, 16 Dec 2026 09:29:32 -0500
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BGBbEMm3909880
- for <qemu-arm@nongnu.org>; Wed, 16 Dec 2026 14:29:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- PEHwzRQUWSLlKT/3PSLviEgV1g5oHpx/aBhZwQqEv5M=; b=jRajIteIferbeSEP
- bhd3LxWA1N0JWZ8N3KRHic/OdP68pIw0yAQCLR4SJQ9PmVjv1mM3pHsj5+811xQU
- VYs779k1VfgVIk0DkN8AoZsYijf1gW27LUSmUYmjux3dEYLOYM4TUc5y+xf4BNXY
- 4VqDET9ZS8qd739LU5WnekJ7Ce7bA4BJ7oii2adGi4ULFVYBOr+Gh/QquUWl4kmA
- 4P+txJtXXPyxX8H69uLuN4oJZ9y0UXCJ3BOUfA7QH9qh9kH9oV4BwjQkeY3u7X3K
- VAskEhXNu54n4Ebw4q2uMumxjfwYHg85SYu9f6QJOMdDvKPP2/O35ra/DSauODOp
- xDwgpQ==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com
- [209.85.217.70])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkgmh35c7-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-arm@nongnu.org>; Wed, 16 Dec 2026 14:29:26 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id
- ada2fe7eead31-7d2cba05824so1319149137.1
- for <qemu-arm@nongnu.org>; Wed, 16 Dec 2026 06:29:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797431366; x=1798036166; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=PEHwzRQUWSLlKT/3PSLviEgV1g5oHpx/aBhZwQqEv5M=;
- b=OidU3/b7KLR/8Y7vPtw5yUxG83dZQ3/lv6MCPfoDYimuVpfX1yHYAs0Mcb0Zyk7xAc
- ScaZJynb+RzA3Ii6sFfzofjgNqNK9RKEIqbX39FXAYAJ1jaTBSGDn8ha90LIJHf8mCgT
- sJCDyLnupEfI6NrGmJ/WYD/+R8NGCvAocsspkEfX2TbvW+14keYpOdUytuWaRekg3IWg
- 1SPxfAnYl38EOAw4CbPUKfOZ8ARopYFVVmQLhZIJazJcUBjjDzzdid30TcJE39NgI11N
- nrLRDHIbRwO22Q2KbxtaeTj7oIgJWb+33f0adPHL7hSeB5k7h9jYG/4zV7CZlfq9+INm
- lQmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797431366; x=1798036166;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=PEHwzRQUWSLlKT/3PSLviEgV1g5oHpx/aBhZwQqEv5M=;
- b=nfbHYNcfTviDdGSig7LTpqwudufEbuBbKFjflaz9xvaSg0t67cxALO330FGOK5Jxra
- DOs/wgjUgZaEua1nxxNUFXOW/u/M/pDzGzJLpM5R31c02LQy6ZNc5unvAhe7p8r+Lfrs
- kQBialMo+0VRre5Mgz2JOynsUYFLiq5Ql20496iYiLY4og1QPRPXVbSvsQuihsGL6yEk
- J40kNDNZJnYipxQSVQrUv9yVHApRzldr7itGbsqKelsAjSTqBU7dYaSZZY7HlU1SGjRW
- HWsq+HPhPS5NMvPCZlu9wPinI4MLhiU1ideqG7mEF2rA4GPlfn2zTfP4dFOAnHoqhuNu
- GkaQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErHHNPUUqr6Sc39MKkJTIg5qJsgZWw+EmQBEFomiv2OTx1Y52M5vun+yIN5OEX+QVULh6Q2QJrf9UA==@nongnu.org
-X-Gm-Message-State: AB4q+uG09XebkcHIQLClR76oJq6qsT1YoDfsBAykRR3IYYvnhRolMnPt
- lptUwJnXGZU3Dtqn7lkLycDDW9elXxGtmMI28700Wo/MczvV6gbZZyd3bFgO6+psqCAX6Z0O166
- rmOW0srKFCseZwOQElqv/o9E/MZrF3Up0paJ1dKkSjg100L7PdIQYOa3zpTajTisCqw==
-X-Gm-Gg: AZFdTZcu9AZtXmTgGU60GcFLMmOarQ+zcs6nE/TGyAQMaLXpXBl7OGfqL2crrormKcj
- am4jbzyJc8/07dPHCp4KmPHTm7O+GwWbX1fk5h6lp0YyV/mMKC416GkgFtnEbWQaESlQ+Z0WD13
- nyyOSlOGLN9k0eISBuw1s8eBnmGday3+p7y5mNn7K6cLgZ4JatD1U1LNidAsGTyuWNwaG+T3mX6
- COieDjAbWVqkp2oGpn/mJOvmdH2qC3sRnLH4IcazB4HEKloSdMW00QTzHyJGp35z5ajyPKZV9v+
- ouAUdg3/3DY1x89lFVxSF+YOzVJKyzc971PeaqQ6BZx/u2W9NgvsQrH9RrjXrdQYYUbyW/RbKTn
- MTT7fCW+/E8xO00nUPmPc69adpMCmLjZkdKmgZxENxOcEwiXJwz4/+hE52tnImEJ1jGZjRanhhy
- ew2tgVt09bLrUrPpdOXi5PquJM
-X-Received: by 2002:a05:6102:d90:b0:7db:bc7d:9bbc with SMTP id
- ada2fe7eead31-7dbd259f929mr1031427137.13.1797431365676; 
- Wed, 16 Dec 2026 06:29:25 -0800 (PST)
-X-Received: by 2002:a05:6102:d90:b0:7db:bc7d:9bbc with SMTP id
- ada2fe7eead31-7dbd259f929mr1031406137.13.1797431365047; 
- Wed, 16 Dec 2026 06:29:25 -0800 (PST)
-Received: from localhost.localdomain (pmd666.hd.free.fr. [82.67.153.177])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd8970ebdesm135780255e9.2.2026.12.16.06.29.23
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Wed, 16 Dec 2026 06:29:24 -0800 (PST)
-From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-To: qemu-devel@nongnu.org
-Cc: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Subject: [PATCH 3/3] hw/arm/omap1: Remove McBSP I2S codec support
-Date: Wed, 16 Dec 2026 15:29:01 +0100
-Message-ID: <20261216142901.61930-4-philmd@oss.qualcomm.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261216142901.61930-1-philmd@oss.qualcomm.com>
-References: <20261216142901.61930-1-philmd@oss.qualcomm.com>
+ (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
+ id 1xdrjm-0003ck-Oq
+ for qemu-arm@nongnu.org; Wed, 16 Dec 2026 11:20:21 -0500
+Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
+ by p00-icloudmta-asmtp-us-west-1a-60-percent-2 (Postfix) with ESMTPS id
+ 15550180014C; Wed, 16 Dec 2026 16:20:11 +0000 (UTC)
+X-ICL-RepId: 01a27fa7-79c2-7229-ae7b-971b153b414b
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unpredictable.fr;
+ s=sig1; t=1797438015; x=1828974015;
+ bh=7EyReUtFkBA2/a2kyQQlIG4tfRicErVKdGsSUSSuA40=;
+ h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme;
+ b=E4ra/S6e/kGRFnO0F8Lk5VMKf5e5mdz0l58f0h/I19GWmIfmt6RNQ2OZSD289Y+VM+zmyZ6vT9EEC124cncIwqWQ1/vl/7+27pz7d7zouZGpZVV73KbaICEpmw3KHQfl+pQG5XZD+QWrQXZ+JJw3uNrngu9B/fSrhdKV+R3Xl9z+qrnvXM8NTTnCj1uxJwK0wHYYgWytKV81jR+nQ+cvp3FlBDZmA10WVZmUcCdQHbVn20XmIKV5PlFGsmCpst5CkMXrEdd28+RoQH91ONXxiAzc/ny781x3mQaTMrf+JNDOJF+dTaMLFJ70Hxiauxw01ShYbMzTLzI/5XPKtzZWSw==
+mail-alias-created-date: 1752046281608
+Received: from smtpclient.apple (unknown [17.156.192.29])
+ by p00-icloudmta-asmtp-us-west-1a-60-percent-2 (Postfix) with ESMTPSA id
+ 62FF418014FE; Wed, 16 Dec 2026 16:20:08 +0000 (UTC)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: TxvZ3pYwvQSO6FSEIW9JoGRcDzBjxhWB
-X-Authority-Analysis: v=2.4 cv=Y+1tIReN c=1 sm=1 tr=0 ts=6b22a046 cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=Kio7ut1Q1tHxO43AqlEA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=crWF4MFLhNY0qMRaF8an:22
-X-Proofpoint-ORIG-GUID: TxvZ3pYwvQSO6FSEIW9JoGRcDzBjxhWB
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1NyBTYWx0ZWRfX507S4fpAUiOs
- LbuJt2IHrGoOmR4HpnbMjogPUFJHLtqb4QTd0Vq1I8YHVsX6OzkdXzFzhyrTsaBEcqrrTW463X1
- wzwpuYw2lrrkI+5+rmRSLdaweCCI6wA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1NyBTYWx0ZWRfXwqXa1C1WQsDS
- u8TlGG7uDmXXD46jQ674z2q+oRuM6w0qrbaeKweDPf+ZQTTGiy14J2osApTZ5GqUYcbkAzwwhBX
- gC0E1wJzOmNguNvRI98CZt7m46N3T8vYv2ha58O6M+yAr8TMLAgLh81NHA2ApNoLYtt5V7ZTYNF
- oxFB+8ghOtFnH4M4GqQeK+OftAgFY48jFIrbuAv1ecJcOqPR3l4JXfLMseXAhRYaABnr1XG5XcG
- 88qHgoKf9vwnyopDKqKFB7x9USZ6vYDHjLMa/1CuI984kr3zshy2RnAl4iLIBTWfaGC7ZJCEUj3
- A7inMBq8BKMGbEfKPnrzRbWJF7LE58cD9u51arYGw/AEjrKAZOw6xDzIC1H3wSutxGVB1Ejz1Ib
- GaSFhKc6DR+tQtrFpD45Cyfm4XbwzkdYHmHZh+CGvGYW5T0FG1i7QDR7auuMCWon+udjWXlV5qv
- VcO20MjOVHc+yE+JJtA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 suspectscore=0 adultscore=0 priorityscore=1501 phishscore=0
- bulkscore=0 clxscore=1015 spamscore=0 lowpriorityscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160057
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.300.60.1.1\))
+Subject: Re: [PATCH v3 08/31] hw/arm/mpam: Add MPAM MSC base device
+From: Mohamed Mediouni <mohamed@unpredictable.fr>
+In-Reply-To: <20261216072917.1129052-9-ruanjinjie@huawei.com>
+Date: Wed, 16 Dec 2026 17:19:56 +0100
+Cc: peter.maydell@linaro.org, pierrick.bouvier@oss.qualcomm.com,
+ mst@redhat.com, imammedo@redhat.com, anisinha@redhat.com,
+ pbonzini@redhat.com, jonathan.cameron@oss.qualcomm.com, armbru@redhat.com,
+ michael.roth@amd.com, eblake@redhat.com, farosas@suse.de,
+ lvivier@redhat.com, qemu-arm@nongnu.org, qemu-devel@nongnu.org,
+ fustini@kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <511F12A3-7C15-4BA8-A346-BA2519E3560B@unpredictable.fr>
+References: <20261216072917.1129052-1-ruanjinjie@huawei.com>
+ <20261216072917.1129052-9-ruanjinjie@huawei.com>
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+X-Mailer: Apple Mail (2.3901.300.60.1.1)
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX9KajJDa7IqM7
+ q6I7xNExI/tbrJliRpVTOx5/W+eKLcTnXN3t6VvdSwzhDNCpbU5vF2JjARrjhCBJHfOvZWuZWYt
+ f9cZjWqis68CfjVqsR59t6ZNTz73ygiET4Ynq9ix3yRJw6LVvZQpIa6wI9P3o4mPwET6uAgVnmU
+ vR4x5hCth1wnAfcl2u6Lg65It8jV/p6RI+vT8keENfJckgC8EQHipnjQruSkMY851grJzZsqpT1
+ iTmEtEjm3uBXwaKxmo+H6S9qC8KUKkN6BLTMH4itswZbj46X8t8a9j1sOOzrGVc0wBf385pEUh3
+ dhws+Q/+sWGos60mbh91yrQleStxPeHS9NMb2RxeXF96D3eVyme+9JUe0zvaQI=
+X-Proofpoint-GUID: kdatMOLIQ0LTJIhxY_6agnlZQsXpP-kw
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfXw8Vt056zrmni
+ B/fbxy+TY5UVcDizYjBF/xEidCzr3+JwTsbChLObGicp3ORtQa26Ylkvq6tYEeUx+pxfg4uDXFz
+ HNPSNJ+Ij0EWkkv97dC6HB1fAVhPuVA=
+X-Proofpoint-ORIG-GUID: kdatMOLIQ0LTJIhxY_6agnlZQsXpP-kw
+X-Authority-Info-Out: v=2.4 cv=fp9J914f c=1 sm=1 tr=0 ts=6b22ba3e
+ cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
+ a=aW9mcIavGNWWFvFFKOxBSA==:17 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=c8vfPlyRl1mTKFn8zNL0:22 a=yT6sIdzOf0r-iBnXWO0s:22
+ a=i0EeH86SAAAA:8 a=EUspDBNiAAAA:8 a=KKAkSRfTAAAA:8 a=wi40P3BOLQQxBRhOA7QA:9
+ a=CjuIK1q_8ugA:10 a=cvBusfyB2V15izCimMoJ:22
+X-JNJ: AAAAAAAB6p8WzeEOe7hTb3MFgz8ZPL5oHLKmvquQzQzrcPPeZb+m9gZl/Xln9Fl/4Z41M7
+ bHMewsiDk02kRdWTq6ef/iR2ccv/GYZLHZmY1ysi/OQsL7yd8m0ZjAeAA4UiypyQ5VZXjP
+ 6x0GZ0S23GbOJlqEGLH66U60kOlMN8u6EZ84nc30q+jtsilALtN9T09iFutYOrvLdEmnN+
+ EQE3+W2ZV/J0ZP033vhOaxWgMH1ZOhTem57V980jDxRIOprF3iSoGsIYpm3v+0jteCLTOG
+ z+eL+fl6pjfTD7DAIPq8QPHYSVf7n0RTHf8DxjMqv7dlxyNP7MsddFmzoxU4NdVjGYQUvA
+ TGeVgea8GHwrDaHaiVUOJIhG/1xRz0d/EU49q+binyJuj12RLbc6GZWfnJ3ytiMQIR4dD8
+ iT05heC4/87PdfvfGDreidAXyL6NKoCdCgD0E0j7aD1vfGvIs1Tnx4+2hODyITxrDh/TxJ
+ Wc3yB4P44pEUBoHoXOjmr0eDEAG9NQggirBrrE0IBgGUyMPDP2Qj2BQa5MWL38XblGfUoL
+ fZ0FRYy4NR5Wdb2V0pegdyQdhsx46DaewKgDzl1mnRyoGw7/Ue4jxw/R9kTNWxMzgzLBOH
+ 1Xt1b6T4aRvBoAJ0N1LKKgULzbEDnW60iN+o441QCnuex0YgYIAoJ4mlEvxujh/wgG1itU
+ 5MtgSHdF2ir5khB72ak8XJFcJkR59zJtn0GpZx7IBkXpzFs0+Hc7xe67ULFmm3nUTh6TM9
+ o0GRa9P5GliHROcxW2z4XgUmAguLYNhhjtf0EKGubnaF0jL1NDk/vQQ8+7VkBKalqNQjG4
+ ad3McXo4JP4TIJT/Aa7SJdBGm98Ib7rXRj2g4vXKMf7eVM3RG+wIpVYChHZ+oo3lYSQBKW
+ /Sa/9DSfMvxe3Zwfz/dsQ3IfBWs6axlQW7v8lNJOO8PNtJZmBewSnIwCV6tyxoc0/8UEag
+ tktqilde0kfIczhaqOTizxSPChqybc2JP+CluS6h7erKiIAyXrpP4al6z/k8r1sjpWmxHO
+ 6hXwvQDaoWFCv94gCuQq8nk7viPH85/+AtISxiPuKJ1Ex6o7qVqmfYXAVtnEmtZYpinGaq
+ JuhiBkFwz8nwj1Z+MlkBBPe0gPqTQ4aexqb7U6oqDtzgDpvnjwqtYZ9APrDvNthPFGPHIQ
+ 49MJLZgw/wrr8Zt5FsMHsOe+kDZHtnaTI/urQczu/eMjbudEIVtBH3MRUBiLz5SDabT9ip
+ 2FgjfyBkqbwLgoIVRIDB9fx69EO1helrKNta4OcS3uTlH4elxPWgdOmRQnzmunbugW53na
+ WfWYE0JJ/OPtiBj4ZDHiDticKO8nsPSjk1sqrDVfKsTm/XrKHGj8nV88rGLMfbQ9eACfEZ
+ nXRJHScZJ3mm/Yv+4z8Omac5ccLKa1Ho7uIDm0URWrDG3gfj8c29OBxXbbO345alRj2tPo
+ u/1w/XstWF8XIUWi0BAc5z4EBbVrsEhvfYhGe6GkUhUyf1oWSJDsI03cMZnPHNTEHqH4NB
+ eBchXoX5fI06Ua5lxLXmyVsPl9S5w6DONN5pfo4o2EQ/O+uZZ0OG6miviKzPXbrS4KLoMM
+ lw3l8=
+Received-SPF: pass client-ip=2a01:b747:3003:202::2b;
+ envelope-from=mohamed@unpredictable.fr; helo=outbound.pv.icloud.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -151,233 +113,269 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The SX1 board never attaches a codec. Last omap_mcbsp_i2s_attach()
-caller was removed in commit 6af139c385bf ("hw/arm: Remove 'cheetah'
-machine").
 
-Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
----
- include/hw/arm/omap.h   | 27 ---------------
- include/qemu/typedefs.h |  1 -
- hw/arm/omap1.c          | 76 +++--------------------------------------
- 3 files changed, 5 insertions(+), 99 deletions(-)
 
-diff --git a/include/hw/arm/omap.h b/include/hw/arm/omap.h
-index 9f744ac5e41e..28eab483e27a 100644
---- a/include/hw/arm/omap.h
-+++ b/include/hw/arm/omap.h
-@@ -266,33 +266,6 @@ struct omap_mpuio_s;
- 
- struct omap_uwire_s;
- 
--struct I2SCodec {
--    void *opaque;
--
--    /* The CPU can call this if it is generating the clock signal on the
--     * i2s port.  The CODEC can ignore it if it is set up as a clock
--     * master and generates its own clock.  */
--    void (*set_rate)(void *opaque, int in, int out);
--
--    void (*tx_swallow)(void *opaque);
--    qemu_irq rx_swallow;
--    qemu_irq tx_start;
--
--    int tx_rate;
--    int cts;
--    int rx_rate;
--    int rts;
--
--    struct i2s_fifo_s {
--        uint8_t *fifo;
--        int len;
--        int start;
--        int size;
--    } in, out;
--};
--struct omap_mcbsp_s;
--void omap_mcbsp_i2s_attach(struct omap_mcbsp_s *s, I2SCodec *slave);
--
- /* omap_lcdc.c */
- struct omap_lcd_panel_s;
- void omap_lcdc_reset(struct omap_lcd_panel_s *s);
-diff --git a/include/qemu/typedefs.h b/include/qemu/typedefs.h
-index 488d2556670f..4843e276abcb 100644
---- a/include/qemu/typedefs.h
-+++ b/include/qemu/typedefs.h
-@@ -56,7 +56,6 @@ typedef struct FWCfgState FWCfgState;
- typedef struct GuestPhysBlockList GuestPhysBlockList;
- typedef struct HostMemoryBackend HostMemoryBackend;
- typedef struct I2CBus I2CBus;
--typedef struct I2SCodec I2SCodec;
- typedef struct IgvmCfg IgvmCfg;
- typedef struct IOMMUMemoryRegion IOMMUMemoryRegion;
- typedef struct ISABus ISABus;
-diff --git a/hw/arm/omap1.c b/hw/arm/omap1.c
-index 0f78cbd41049..46f35fcd222d 100644
---- a/hw/arm/omap1.c
-+++ b/hw/arm/omap1.c
-@@ -2863,7 +2863,6 @@ struct omap_mcbsp_s {
-     int tx_req;
-     int rx_req;
- 
--    I2SCodec *codec;
-     QEMUTimer *source_timer;
-     QEMUTimer *sink_timer;
- };
-@@ -2932,12 +2931,7 @@ static void omap_mcbsp_source_tick(void *opaque)
- 
- static void omap_mcbsp_rx_start(struct omap_mcbsp_s *s)
- {
--    if (!s->codec || !s->codec->rts)
--        omap_mcbsp_source_tick(s);
--    else if (s->codec->in.len) {
--        s->rx_req = s->codec->in.len;
--        omap_mcbsp_rx_newdata(s);
--    }
-+    omap_mcbsp_source_tick(s);
- }
- 
- static void omap_mcbsp_rx_stop(struct omap_mcbsp_s *s)
-@@ -2979,12 +2973,7 @@ static void omap_mcbsp_sink_tick(void *opaque)
- 
- static void omap_mcbsp_tx_start(struct omap_mcbsp_s *s)
- {
--    if (!s->codec || !s->codec->cts)
--        omap_mcbsp_sink_tick(s);
--    else if (s->codec->out.size) {
--        s->tx_req = s->codec->out.size;
--        omap_mcbsp_tx_newdata(s);
--    }
-+    omap_mcbsp_sink_tick(s);
- }
- 
- static void omap_mcbsp_tx_done(struct omap_mcbsp_s *s)
-@@ -2992,8 +2981,6 @@ static void omap_mcbsp_tx_done(struct omap_mcbsp_s *s)
-     s->spcr[1] &= ~(1 << 1);                /* XRDY */
-     qemu_irq_lower(s->txdrq);
-     omap_mcbsp_intr_update(s);
--    if (s->codec && s->codec->cts)
--        s->codec->tx_swallow(s->codec->opaque);
- }
- 
- static void omap_mcbsp_tx_stop(struct omap_mcbsp_s *s)
-@@ -3017,9 +3004,7 @@ static void omap_mcbsp_req_update(struct omap_mcbsp_s *s)
-                 if (~s->pcr & (1 << 7))                 /* SCLKME */
-                     rx_rate = cpu_rate /
-                             ((s->srgr[0] & 0xff) + 1);  /* CLKGDV */
--            } else
--                if (s->codec)
--                    rx_rate = s->codec->rx_rate;
-+            }
-         }
- 
-         if (s->spcr[1] & (1 << 0)) {                    /* XRST */
-@@ -3028,9 +3013,7 @@ static void omap_mcbsp_req_update(struct omap_mcbsp_s *s)
-                 if (~s->pcr & (1 << 7))                 /* SCLKME */
-                     tx_rate = cpu_rate /
-                             ((s->srgr[0] & 0xff) + 1);  /* CLKGDV */
--            } else
--                if (s->codec)
--                    tx_rate = s->codec->tx_rate;
-+            }
-         }
-     }
-     prev_tx_rate = s->tx_rate;
-@@ -3038,9 +3021,6 @@ static void omap_mcbsp_req_update(struct omap_mcbsp_s *s)
-     s->tx_rate = tx_rate;
-     s->rx_rate = rx_rate;
- 
--    if (s->codec)
--        s->codec->set_rate(s->codec->opaque, rx_rate, tx_rate);
--
-     if (!prev_tx_rate && tx_rate)
-         omap_mcbsp_tx_start(s);
-     else if (s->tx_rate && !tx_rate)
-@@ -3076,12 +3056,7 @@ static uint64_t omap_mcbsp_read(void *opaque, hwaddr addr,
-             omap_mcbsp_rx_done(s);
-         } else {
-             s->tx_req -= 2;
--            if (s->codec && s->codec->in.len >= 2) {
--                ret = s->codec->in.fifo[s->codec->in.start ++] << 8;
--                ret |= s->codec->in.fifo[s->codec->in.start ++];
--                s->codec->in.len -= 2;
--            } else
--                ret = 0x0000;
-+            ret = 0x0000;
-             if (!s->tx_req)
-                 omap_mcbsp_rx_done(s);
-             return ret;
-@@ -3171,10 +3146,6 @@ static void omap_mcbsp_writeh(void *opaque, hwaddr addr,
-     case 0x06:  /* DXR1 */
-         if (s->tx_req > 1) {
-             s->tx_req -= 2;
--            if (s->codec && s->codec->cts) {
--                s->codec->out.fifo[s->codec->out.len ++] = (value >> 8) & 0xff;
--                s->codec->out.fifo[s->codec->out.len ++] = (value >> 0) & 0xff;
--            }
-             if (s->tx_req < 2)
-                 omap_mcbsp_tx_done(s);
-         } else {
-@@ -3309,16 +3280,6 @@ static void omap_mcbsp_writew(void *opaque, hwaddr addr,
-             return;
-         if (s->tx_req > 3) {
-             s->tx_req -= 4;
--            if (s->codec && s->codec->cts) {
--                s->codec->out.fifo[s->codec->out.len ++] =
--                        (value >> 24) & 0xff;
--                s->codec->out.fifo[s->codec->out.len ++] =
--                        (value >> 16) & 0xff;
--                s->codec->out.fifo[s->codec->out.len ++] =
--                        (value >> 8) & 0xff;
--                s->codec->out.fifo[s->codec->out.len ++] =
--                        (value >> 0) & 0xff;
--            }
-             if (s->tx_req < 4)
-                 omap_mcbsp_tx_done(s);
-         } else {
-@@ -3393,33 +3354,6 @@ static struct omap_mcbsp_s *omap_mcbsp_init(MemoryRegion *system_memory,
-     return s;
- }
- 
--static void omap_mcbsp_i2s_swallow(void *opaque, int line, int level)
--{
--    struct omap_mcbsp_s *s = opaque;
--
--    if (s->rx_rate) {
--        s->rx_req = s->codec->in.len;
--        omap_mcbsp_rx_newdata(s);
--    }
--}
--
--static void omap_mcbsp_i2s_start(void *opaque, int line, int level)
--{
--    struct omap_mcbsp_s *s = opaque;
--
--    if (s->tx_rate) {
--        s->tx_req = s->codec->out.size;
--        omap_mcbsp_tx_newdata(s);
--    }
--}
--
--void omap_mcbsp_i2s_attach(struct omap_mcbsp_s *s, I2SCodec *slave)
--{
--    s->codec = slave;
--    slave->rx_swallow = qemu_allocate_irq(omap_mcbsp_i2s_swallow, s, 0);
--    slave->tx_start = qemu_allocate_irq(omap_mcbsp_i2s_start, s, 0);
--}
--
- /* LED Pulse Generators */
- struct omap_lpg_s {
-     MemoryRegion iomem;
--- 
-2.55.0
+> On 16. Dec 2026, at 08:28, Jinjie Ruan <ruanjinjie@huawei.com> wrote:
+>=20
+> From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+>=20
+> Add the mpam-msc sysbus device: the per-RIS register bank, the
+> selector state and the device properties the board sets (num-ris,
+> num-partid, num-int-partid), the MMIO region and the handlers for the
+> identification registers.
+>=20
+> The MMIO interface is 32-bit only, as IHI 0099 9.1 only requires
+> 32-bit MMR accesses to be single-copy atomic; the 64-bit MPAMF_IDR is
+> read as two 32-bit halves, with its EXT high half at 0x4.
+>=20
+> The base type registers no features; the mpam-msc-mem and
+> mpam-msc-cache subtypes assemble their feature IDR fields.  The
+> power-on state is shared between realize and reset.
+>=20
+> Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+> ---
+> hw/arm/mpam.c | 203 ++++++++++++++++++++++++++++++++++++++++++++++++++
+> 1 file changed, 203 insertions(+)
+>=20
+> diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
+> index fcf492cd8d..06c23de6b1 100644
+> --- a/hw/arm/mpam.c
+> +++ b/hw/arm/mpam.c
+> @@ -212,3 +212,206 @@ REG32(MPAMCFG_MBW_PBM0, 0x2000)
+> #define MPAM_CACHE_PART 32
+> /* Implementer 0 is reserved for software; product ID 'Q'. */
+> #define MPAM_IIDR_IMPLEMENTER 0
+> +
+> +typedef struct Mpamf {
+> +    uint64_t idr;
+> +    uint32_t iidr;
+> +    uint32_t aidr;
+> +    uint32_t cpor_idr;
+> +    uint32_t ccap_idr;
+> +    uint32_t mbw_idr;
+> +    uint32_t pri_idr;
+> +    uint32_t partid_nrw_idr;
+> +    uint32_t msmon_idr;
+> +    uint32_t csumon_idr;
+> +    uint32_t mbwumon_idr;
+> +    uint32_t err_msi_mpam;
+> +    uint32_t err_msi_addr_l;
+> +    uint32_t err_msi_addr_h;
+> +    uint32_t err_msi_data;
+> +    uint32_t err_msi_attr;
+> +    uint32_t cfg_part_sel;
+> +} Mpamf;
+> +
+> +typedef struct MPAMMSCState {
+> +    SysBusDevice parent_obj;
+> +
+> +    Mpamf *mpamf;
+> +
+> +    uint8_t ris;
+> +    uint16_t part_sel; /* Technically per ris, but in same reg */
+> +    bool internal_part_sel;
+> +    struct MemoryRegion mr;
+> +    uint32_t num_partid;
+> +    uint32_t num_int_partid;
+> +    uint8_t num_ris;
+> +} MPAMMSCState;
+> +
+> +DECLARE_INSTANCE_CHECKER(MPAMMSCState, MPAM_MSC_DEVICE, =
+TYPE_MPAM_MSC);
+> +
+> +static bool mpam_has_csu_mon(Mpamf *mf)
+> +{
+> +    return FIELD_EX32(mf->idr, MPAMF_IDR, HAS_MSMON) &&
+> +           FIELD_EX32(mf->msmon_idr, MPAMF_MSMON_IDR, MSMON_CSU);
+> +}
+> +
+> +static bool mpam_has_mbwu_mon(Mpamf *mf)
+> +{
+> +    return FIELD_EX32(mf->idr, MPAMF_IDR, HAS_MSMON) &&
+> +           FIELD_EX32(mf->msmon_idr, MPAMF_MSMON_IDR, MSMON_MBWU);
+> +}
+> +
+> +static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, =
+unsigned size)
+> +{
+> +    MPAMMSCState *s =3D MPAM_MSC_DEVICE(opaque);
+> +    Mpamf *mpamf =3D &s->mpamf[s->ris];
+> +
+> +    switch (offset) {
+> +    case A_MPAMF_IDR:
+> +        return mpamf->idr;
+> +    case A_MPAMF_IDR + 0x04:
+> +        /* 64-bit MPAMF_IDR (EXT =3D=3D 1 in this model): the high =
+half. */
+> +        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, EXT)) {
+> +            return 0;
+> +        }
+> +        return extract64(mpamf->idr, 32, 32);
+> +    case A_MPAMF_IIDR:
+> +        return mpamf->iidr;
+> +    case A_MPAMF_AIDR:
+> +        return mpamf->aidr;
+> +    case A_MPAMF_PARTID_NRW_IDR: {
+> +        return mpamf->partid_nrw_idr;
+> +    }
+> +    case A_MPAMF_MSMON_IDR:
+> +        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_MSMON)) {
+> +            return 0;
+> +        }
+> +        return mpamf->msmon_idr;
+> +    case A_MPAMF_CSUMON_IDR:
+> +        if (!mpam_has_csu_mon(mpamf)) {
+> +            qemu_log_mask(LOG_UNIMP,
+> +                "MPAM: Unexpected read of CSUMON_IDR with no CSU =
+monitor\n");
+> +            return 0;
+> +        }
+> +        return mpamf->csumon_idr;
+> +    case A_MPAMF_MBWUMON_IDR:
+> +        if (!mpam_has_mbwu_mon(mpamf)) {
+> +            qemu_log_mask(LOG_UNIMP,
+> +                "MPAM: Unexpected read of MBWUMON_IDR with no MBWU =
+monitor\n");
+> +            return 0;
+> +        }
+> +        return mpamf->mbwumon_idr;
+> +    default:
+> +        qemu_log_mask(LOG_UNIMP, "MPAM: Unexpected read of %lx\n", =
+offset);
+> +        return 0x0;
+> +    }
+> +}
+> +
+> +static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t =
+value,
+> +                               unsigned size)
+> +{
+> +    switch (offset) {
+> +    default:
+> +        qemu_log_mask(LOG_UNIMP,
+> +                      "MPAM: Write to unexpected register Addr %lx =
+Value=3D%lx\n",
+> +                      offset, value);
+> +    }
+> +}
+> +
+> +/*
+> + * IHI 0099 B.d 9.1 only requires 32-bit MMR accesses to be =
+single-copy
+> + * atomic.  The interface is therefore 32-bit only: the 64-bit =
+MPAMF_IDR
+> + * is read as two halves, with the high half at offset 0x4 present =
+when
+> + * MPAMF_IDR.EXT is set.
+> + */
+> +static const MemoryRegionOps mpam_msc_ops =3D {
+> +    .read =3D mpam_msc_read_reg,
+> +    .write =3D mpam_msc_write_reg,
+> +    .endianness =3D DEVICE_LITTLE_ENDIAN,
+> +    .valid =3D {
+> +        .min_access_size =3D 4,
+> +        .max_access_size =3D 4,
+> +        .unaligned =3D false,
+> +    },
+> +    .impl =3D {
+> +        .min_access_size =3D 4,
+> +        .max_access_size =3D 4,
+> +    },
+> +};
+> +
+> +/*
+> + * Power-on state of the MSC, shared between realize and reset.
+> + */
+> +static void mpam_msc_state_init(MPAMMSCState *s)
+> +{
+> +    s->ris =3D 0;
+> +    s->part_sel =3D 0;
+> +    s->internal_part_sel =3D false;
+> +}
+> +
+> +static void mpam_msc_reset(DeviceState *dev)
+> +{
+> +    MPAMMSCState *s =3D MPAM_MSC_DEVICE(dev);
+> +
+> +    mpam_msc_state_init(s);
+> +}
+> +
+> +static void mpam_msc_realize(DeviceState *dev, Error **errp)
+> +{
+> +    MPAMMSCState *s =3D MPAM_MSC_DEVICE(dev);
+> +
+> +    /* IHI 0099: MPAMCFG_PART_SEL.RIS is 4 bits, so at most 16 RIS. =
+*/
+> +    if (s->num_ris < 1 || s->num_ris > MPAM_MSC_MAX_NUM_RIS) {
+> +        error_setg(errp, "num-ris must be in the range 1..%d",
+> +                   MPAM_MSC_MAX_NUM_RIS);
+> +        return;
+> +    }
+> +    /* PARTID_MAX is a 16-bit field. */
+> +    if (s->num_partid < 1 || s->num_partid > 65536) {
+> +        error_setg(errp, "num-partid must be in the range 1..65536");
+> +        return;
+> +    }
+> +    if (s->num_int_partid =3D=3D 0) {
+> +        s->num_int_partid =3D s->num_partid;
+> +    }
+> +    if (s->num_int_partid > 65536) {
+> +        error_setg(errp, "num-int-partid must be <=3D 65536");
+> +        return;
+> +    }
+> +    s->mpamf =3D g_new0(Mpamf, s->num_ris);
+> +    mpam_msc_state_init(s);
+> +
+> +    memory_region_init_io(&s->mr, OBJECT(s), &mpam_msc_ops, s, =
+"mpam_msc",
+> +                          MPAM_SIZE);
+> +    sysbus_init_mmio(SYS_BUS_DEVICE(dev), &s->mr);
+> +}
+> +
+> +static const Property mpam_msc_props[] =3D {
+> +    DEFINE_PROP_UINT8("num-ris", MPAMMSCState, num_ris, 1),
+> +    DEFINE_PROP_UINT32("num-partid", MPAMMSCState, num_partid, 1),
+> +    DEFINE_PROP_UINT32("num-int-partid", MPAMMSCState, =
+num_int_partid, 0),
+> +};
+> +
+> +static void mpam_msc_init(ObjectClass *klass, const void *data)
+> +{
+> +    DeviceClass *dc =3D DEVICE_CLASS(klass);
+> +
+> +    device_class_set_props(dc, mpam_msc_props);
+> +    dc->realize =3D mpam_msc_realize;
+> +    /* Board-internal sysbus devices; not creatable from the command =
+line. */
+> +    dc->user_creatable =3D false;
+> +    device_class_set_legacy_reset(dc, mpam_msc_reset);
+> +}
+> +
+> +static const TypeInfo mpam_msc_info =3D {
+> +    .name =3D TYPE_MPAM_MSC,
+> +    .parent =3D TYPE_SYS_BUS_DEVICE,
+> +    .instance_size =3D sizeof(MPAMMSCState),
+> +    .class_init =3D mpam_msc_init
+> +};
+> +
+> +static void mpam_register_types(void)
+> +{
+> +    type_register_static(&mpam_msc_info);
+> +}
+> +type_init(mpam_register_types);
+> --=20
+> 2.34.1
+>=20
+>=20
 
 

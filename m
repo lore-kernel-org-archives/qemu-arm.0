@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 319AE606A31F
-	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 07:32:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A0FC606A320
+	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 07:32:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=xgX4g2J0
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=soOhhREG
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdjSY-0007TZ-6E; Wed, 16 Dec 2026 02:29:58 -0500
+	id 1xdjSY-0007Tu-Jo; Wed, 16 Dec 2026 02:29:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xdjSB-00075q-Bd; Wed, 16 Dec 2026 02:29:36 -0500
+ id 1xdjSB-00075r-Je; Wed, 16 Dec 2026 02:29:36 -0500
 Received: from canpmsgout04.his.huawei.com ([113.46.200.219])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xdjS5-0004AH-Uq; Wed, 16 Dec 2026 02:29:35 -0500
+ id 1xdjS5-000429-18; Wed, 16 Dec 2026 02:29:35 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=7QwyRNw5Kg3V7dp8ISLstR/KKxb6a8uYsS/JfERmzSo=;
- b=xgX4g2J0xprG7uvIwA7pBcxqU3E1H1B177sic+Omyw9SWMXkNL+gfWhgzpMduym/ulorsWFZ5
- hKGtp/9gUXKX/U118gr1F4D8ZIhzY70qAwp6fB7E8ij9S/+k0H0PDsnLyhPmu16/xqz9OsGHWnb
- e/UXGgpUDhDTWR2J+ISvNSE=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
- by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jq59Q3vxDz1prKs;
- Wed, 16 Dec 2026 15:27:54 +0800 (CST)
+ bh=jplUgdVJ8rLvHOEHgDTo0UPaDtny7xC57o4YhEF1gTI=;
+ b=soOhhREG8OMZpFeg9dMWF46Mxm2M3eQ/bj+88GFMbNTpwjzANk+j079ZCqXKit06BADA6GX/S
+ 5wUj3thPC1Im7nymX78aO7+CBM64rqGGIl5Jvvb46CfTAYXwdYiCk2CkQFAH96bsQiubLwsxap6
+ gIwmAXu7/7ALsTWTLlxgvWw=
+Received: from mail.maildlp.com (unknown [172.19.163.104])
+ by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jq59P3fZ1z1prKr;
+ Wed, 16 Dec 2026 15:27:53 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id CFFD140577;
- Wed, 16 Dec 2026 15:29:26 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id C7EF54058C;
+ Wed, 16 Dec 2026 15:29:25 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 16 Dec
- 2026 15:29:26 +0800
+ 2026 15:29:25 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,9 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <michael.roth@amd.com>, <eblake@redhat.com>, <farosas@suse.de>,
  <lvivier@redhat.com>, <qemu-arm@nongnu.org>, <qemu-devel@nongnu.org>,
  <fustini@kernel.org>
-Subject: [PATCH v3 28/31] hw/arm/mpam: Add ECR/ESR as MSC-global registers
-Date: Wed, 16 Dec 2026 15:29:14 +0800
-Message-ID: <20261216072917.1129052-29-ruanjinjie@huawei.com>
+Subject: [PATCH v3 26/31] hw/arm/mpam: Implement CMIN/CASSOC storage
+Date: Wed, 16 Dec 2026 15:29:12 +0800
+Message-ID: <20261216072917.1129052-27-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261216072917.1129052-1-ruanjinjie@huawei.com>
 References: <20261216072917.1129052-1-ruanjinjie@huawei.com>
@@ -81,131 +81,143 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-MPAMF_ECR and MPAMF_ESR are single per-MSC registers (IHI 0099
-4.3), independent of the RIS selection.  Add them at MSC level:
-ECR writes store masked, ESR writes deposit into either half, and
-the extended ESR upper half (guarded on MPAMF_IDR.EXT) is readable.
-Error recording semantics and the interrupt outputs arrive with the
-error reporting patches.
+Add MPAMCFG_CMIN and MPAMCFG_CASSOC storage and read/write handling
+per internal PARTID, and advertise HAS_CMIN and HAS_CASSOC (with
+CASSOC_WD) now that the registers exist.  CMIN uses the CMAX width
+(IHI 0099 5.2.4), so both controls encode the same fraction format.
 
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
- hw/arm/mpam.c | 72 +++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
+ hw/arm/mpam.c | 70 ++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 69 insertions(+), 1 deletion(-)
 
 diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-index 30f032cfe0..5ac96db47c 100644
+index 78f81120e0..3ac9793322 100644
 --- a/hw/arm/mpam.c
 +++ b/hw/arm/mpam.c
-@@ -214,6 +214,10 @@ REG64(MPAMF_ESR, 0x00f8)
-     FIELD(MPAMF_ESR, ERRCODE, 24, 4)
-     FIELD(MPAMF_ESR, OVRWR, 31, 1)
-     FIELD(MPAMF_ESR, RIS, 32, 4)
-+#define MPAMF_ESR_WRITE_MASK ( \
-+    R_MPAMF_ESR_PARTID_MON_MASK | R_MPAMF_ESR_PMG_MASK | \
-+    R_MPAMF_ESR_ERRCODE_MASK | R_MPAMF_ESR_OVRWR_MASK | \
-+    R_MPAMF_ESR_RIS_MASK)
- 
- REG32(MPAMCFG_PART_SEL, 0x0100)
-     FIELD(MPAMCFG_PART_SEL, PARTID_SEL, 0, 16)
-@@ -392,6 +396,14 @@ typedef struct MPAMMSCState {
-     uint32_t num_csu_mon;
-     uint64_t csu_capacity;
- 
-+    /*
-+     * MPAMF_ECR / MPAMF_ESR are single per-MSC registers (IHI 0099 4.3),
-+     * independent of the RIS selection.  The 64-bit ESR records the RIS
-+     * the error was detected against in its top half.
-+     */
-+    uint32_t ecr;
-+    uint64_t esr;
-+
-     /*
-      * Wired-interrupt GSIVs the board assigned (INTID = SPI + 32).  Zero
-      * means "no wired interrupt"; the ACPI MPAM table reports them as-is.
-@@ -895,6 +907,27 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
-             return mpamf->err_msi_attr;
+@@ -285,6 +285,8 @@ typedef struct MpamfPerNrwId {
+     uint32_t cfg_mbw_pbm[MPAM_MBW_PBM_WORDS];
+     uint32_t cfg_pri;
+     uint32_t cfg_cmax;
++    uint32_t cfg_cmin;
++    uint32_t cfg_cassoc;
+     uint32_t cfg_mbw_min;
+     uint32_t cfg_mbw_max;
+     uint32_t cfg_mbw_prop;
+@@ -815,6 +817,22 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
+             return 0;
          }
-         g_assert_not_reached();
-+    case A_MPAMF_ECR:
-+        if (!FIELD_EX64(mpamf->idr, MPAMF_IDR, HAS_ESR)) {
+         return mpamf->per_nrw_id[nrw_part_sel].cfg_cmax;
++    case A_MPAMCFG_CMIN:
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CCAP_PART) ||
++            !FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, HAS_CMIN)) {
 +            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected read of ECR with no ESR support\n");
++                "MPAM: Unexpected read of CMIN with no CMIN support\n");
 +            return 0;
 +        }
-+        return s->ecr;
-+    case A_MPAMF_ESR:
-+        if (!FIELD_EX64(mpamf->idr, MPAMF_IDR, HAS_ESR)) {
++        return mpamf->per_nrw_id[nrw_part_sel].cfg_cmin;
++    case A_MPAMCFG_CASSOC:
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CCAP_PART) ||
++            !FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, HAS_CASSOC)) {
 +            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected read of ESR with no ESR support\n");
++                "MPAM: Unexpected read of CASSOC with no CASSOC support\n");
 +            return 0;
 +        }
-+        return (uint32_t)s->esr;
-+    case A_MPAMF_ESR + 0x4:
-+        if (!FIELD_EX64(mpamf->idr, MPAMF_IDR, HAS_ESR) ||
-+            !FIELD_EX64(mpamf->idr, MPAMF_IDR, HAS_EXTD_ESR)) {
-+            qemu_log_mask(LOG_UNIMP, "MPAM: Unexpected read of extended ESR\n");
-+            return 0;
-+        }
-+        return extract64(s->esr, 32, 32);
-     case A_MPAMCFG_PART_SEL:
-         return mpamf->cfg_part_sel;
-     case A_MPAMCFG_INTPARTID: {
-@@ -1369,6 +1402,43 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
-          * ignored and the snapshot stays permanently ready (NRDY == 0).
-          */
++        return mpamf->per_nrw_id[nrw_part_sel].cfg_cassoc;
+     case A_MPAMCFG_MBW_WINWD:
+         /* No accounting window is modelled: reads as zero. */
+         return 0;
+@@ -985,6 +1003,47 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+         mpamf->per_nrw_id[nrw_part_sel].cfg_cmax = value & valid;
          return;
-+    case A_MPAMF_ECR:
-+        if (!FIELD_EX64(mpamf->idr, MPAMF_IDR, HAS_ESR)) {
+     }
++    case A_MPAMCFG_CMIN:
++    {
++        uint32_t wd, valid;
++
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CCAP_PART) ||
++            !FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, HAS_CMIN)) {
 +            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected write to ECR with no ESR support\n");
++                          "MPAM: Unexpected write to CMIN when not supported\n");
 +            return;
 +        }
-+        if (value & ~MPAMF_ECR_WRITE_MASK) {
++        /* CMIN uses the same implemented width as CMAX (IHI 0099 5.2.4). */
++        wd = FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, CMAX_WD);
++        valid = mpam_fracwd_mask(wd);
++        if (value & ~valid) {
 +            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected write to ECR Mask=%x Value=%lx\n",
-+                          MPAMF_ECR_WRITE_MASK, value);
++                          "MPAM: Unexpected write to CMIN Mask=%x Value=%lx\n",
++                          valid, value);
 +        }
-+        s->ecr = value & MPAMF_ECR_WRITE_MASK;
++        mpamf->per_nrw_id[nrw_part_sel].cfg_cmin = value & valid;
 +        return;
-+    case A_MPAMF_ESR:
-+        /*
-+         * Software clears an error by writing ERRCODE as zero; writing a
-+         * non-zero ERRCODE activates the level error interrupt (8.2).
-+         * Bits [30:28] are reserved.
-+         */
-+        if (!FIELD_EX64(mpamf->idr, MPAMF_IDR, HAS_ESR)) {
++    }
++    case A_MPAMCFG_CASSOC:
++    {
++        uint32_t wd, valid;
++
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CCAP_PART) ||
++            !FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, HAS_CASSOC)) {
 +            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected write to ESR with no ESR support\n");
++                          "MPAM: Unexpected write to CASSOC when not supported\n");
 +            return;
 +        }
-+        s->esr = deposit64(s->esr, 0, 32, value & MPAMF_ESR_WRITE_MASK);
-+        return;
-+    case A_MPAMF_ESR + 0x4:
-+        if (!FIELD_EX64(mpamf->idr, MPAMF_IDR, HAS_ESR) ||
-+            !FIELD_EX64(mpamf->idr, MPAMF_IDR, HAS_EXTD_ESR)) {
++        wd = FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, CASSOC_WD);
++        valid = mpam_fracwd_mask(wd);
++        if (value & ~valid) {
 +            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected write to extended ESR\n");
-+            return;
++                          "MPAM: Unexpected write to CASSOC Mask=%x Value=%lx\n",
++                          valid, value);
 +        }
-+        /* Bits [63:36] are reserved; [35:32] hold RIS. */
-+        s->esr = deposit64(s->esr, 32, 32,
-+                           value & (MPAMF_ESR_WRITE_MASK >> 32));
++        mpamf->per_nrw_id[nrw_part_sel].cfg_cassoc = value & valid;
 +        return;
-     default:
-         qemu_log_mask(LOG_UNIMP,
-                       "MPAM: Write to unexpected register Addr %lx Value=%lx\n",
-@@ -1406,6 +1476,8 @@ static void mpam_msc_state_init(MPAMMSCState *s)
-     s->part_sel = 0;
-     s->internal_part_sel = false;
++    }
+     case A_MPAMCFG_MBW_MIN:
+     {
+         uint32_t wd = FIELD_EX32(mpamf->mbw_idr, MPAMF_MBW_IDR, BWA_WD);
+@@ -1227,8 +1286,8 @@ static void mpam_msc_state_init(MPAMMSCState *s)
      s->mon_sel = 0;
-+    s->ecr = 0;
-+    s->esr = 0;
  
      for (int i = 0; i < s->num_ris; i++) {
-         uint32_t cmax_wd, cassoc_wd, cmax_mask, cassoc_mask;
++        uint32_t cmax_wd, cassoc_wd, cmax_mask, cassoc_mask;
+         Mpamf *mpamf = &s->mpamf[i];
+-        uint32_t cmax_wd, cmax_mask;
+ 
+         memset(mpamf->per_nrw_id, 0, sizeof(MpamfPerNrwId) * s->num_int_partid);
+         memset(mpamf->cfg_intpartid, 0, sizeof(uint32_t) * s->num_partid);
+@@ -1259,7 +1318,9 @@ static void mpam_msc_state_init(MPAMMSCState *s)
+          * entries, not num_partid.
+          */
+         cmax_wd = FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, CMAX_WD);
++        cassoc_wd = FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, CASSOC_WD);
+         cmax_mask = cmax_wd ? mpam_fracwd_mask(cmax_wd) : 0;
++        cassoc_mask = cassoc_wd ? mpam_fracwd_mask(cassoc_wd) : 0;
+ 
+         for (int p = 0; p < s->num_int_partid; p++) {
+             MpamfPerNrwId *cfg = &mpamf->per_nrw_id[p];
+@@ -1271,6 +1332,7 @@ static void mpam_msc_state_init(MPAMMSCState *s)
+              */
+             cfg->cfg_cpbm[0] = (uint32_t)MAKE_64BIT_MASK(0, MPAM_CACHE_PART);
+             cfg->cfg_cmax = cmax_mask;
++            cfg->cfg_cassoc = cassoc_mask;
+             cfg->cfg_mbw_pbm[0] = (uint32_t)MAKE_64BIT_MASK(0, MPAM_MBW_PART);
+             /* MAX/MIN are full bandwidth; HARDLIM stays 0. */
+             cfg->cfg_mbw_max = R_MPAMCFG_MBW_MAX_MAX_MASK;
+@@ -1463,6 +1525,12 @@ static void mpam_msc_cache_realize(DeviceState *dev, Error **errp)
+                                      HAS_CMAX_SOFTLIM, 1);
+         mpamf->ccap_idr = FIELD_DP32(mpamf->ccap_idr, MPAMF_CCAP_IDR,
+                                      NO_CMAX, 0);
++        mpamf->ccap_idr = FIELD_DP32(mpamf->ccap_idr, MPAMF_CCAP_IDR,
++                                     HAS_CMIN, 1);
++        mpamf->ccap_idr = FIELD_DP32(mpamf->ccap_idr, MPAMF_CCAP_IDR,
++                                     HAS_CASSOC, 1);
++        mpamf->ccap_idr = FIELD_DP32(mpamf->ccap_idr, MPAMF_CCAP_IDR,
++                                     CASSOC_WD, 4);
+         mpamf->ccap_idr = FIELD_DP32(mpamf->ccap_idr, MPAMF_CCAP_IDR,
+                                      CMAX_WD, 4);
+     }
 -- 
 2.34.1
 

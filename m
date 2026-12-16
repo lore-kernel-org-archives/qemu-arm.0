@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4AEA606A31F
-	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 07:30:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E04EB606A31D
+	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 07:31:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=CaT33hwb
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=5i0KJbJF
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdjSC-00076D-MG; Wed, 16 Dec 2026 02:29:36 -0500
+	id 1xdjSC-000768-L1; Wed, 16 Dec 2026 02:29:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xdjS4-0006wO-A4; Wed, 16 Dec 2026 02:29:28 -0500
-Received: from canpmsgout04.his.huawei.com ([113.46.200.219])
+ id 1xdjS2-0006uM-8O; Wed, 16 Dec 2026 02:29:26 -0500
+Received: from canpmsgout11.his.huawei.com ([113.46.200.226])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xdjRx-0002md-3I; Wed, 16 Dec 2026 02:29:27 -0500
+ id 1xdjRx-0002ZD-GR; Wed, 16 Dec 2026 02:29:25 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=Q7+0Vffr0PHL4rV5dWRxvd5uqfGao8JZc5yKygS5uew=;
- b=CaT33hwbcPsApAJraw4z5N1OGJthp9Lc24Qry1/P1djUZqhGwsT9sM0JxR1veWwN6QZqwR2Hp
- OCk3Qzm+yBdODnLBYbvZ5tldc2Fw1AC6yHe1vr+m2kGmKpK0DXIbIFtuFUfM24PIe/rBM8ut65w
- BKoYHyoqXpHwEHESKkAaObw=
-Received: from mail.maildlp.com (unknown [172.19.163.0])
- by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jq59D16QZz1prKr;
- Wed, 16 Dec 2026 15:27:44 +0800 (CST)
+ bh=lwOT2DoNiMq0ISXGzyNo5SCm6NVYCIrjOk+8bsh4LMc=;
+ b=5i0KJbJFus2NYgH/OAufxjlKS/KS2R7uD2OhZ7TPbIFHXDh/u69GEI+5RsuUVy78l0VT+GOVW
+ lIe+yPMj72mKIJ++PEjXx3CpO3gIyIoRbeSZ2rjM10xvdgFfY6br/LGd9pEYd99HfkrHAdGdBo4
+ BLWhZc/7KIPvEVSddPThBnQ=
+Received: from mail.maildlp.com (unknown [172.19.163.127])
+ by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jq5991RFTzKm5k;
+ Wed, 16 Dec 2026 15:27:41 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 6F89C4058B;
- Wed, 16 Dec 2026 15:29:16 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id DCC0940572;
+ Wed, 16 Dec 2026 15:29:14 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 16 Dec
- 2026 15:29:15 +0800
+ 2026 15:29:14 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,10 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <michael.roth@amd.com>, <eblake@redhat.com>, <farosas@suse.de>,
  <lvivier@redhat.com>, <qemu-arm@nongnu.org>, <qemu-devel@nongnu.org>,
  <fustini@kernel.org>
-Subject: [PATCH v3 08/31] hw/arm/mpam: Add MPAM MSC base device
-Date: Wed, 16 Dec 2026 15:28:54 +0800
-Message-ID: <20261216072917.1129052-9-ruanjinjie@huawei.com>
+Subject: [PATCH v3 05/31] hw/acpi: Build PPTT rev 3 with cache IDs for MPAM
+ cross-references
+Date: Wed, 16 Dec 2026 15:28:51 +0800
+Message-ID: <20261216072917.1129052-6-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261216072917.1129052-1-ruanjinjie@huawei.com>
 References: <20261216072917.1129052-1-ruanjinjie@huawei.com>
@@ -53,14 +54,14 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.219;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout04.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.226;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout11.his.huawei.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
 X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -76,243 +77,167 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+The MPAM ACPI table points at cache MSCs via a cache_reference that
+is resolved against a PPTT cache node carrying a Cache ID (only
+present in PPTT revision 3, with the Cache ID valid flag).  Without
+it, cache MSCs cannot be associated with caches and are rejected.
 
-Add the mpam-msc sysbus device: the per-RIS register bank, the
-selector state and the device properties the board sets (num-ris,
-num-partid, num-int-partid), the MMIO region and the handlers for the
-identification registers.
+Bump the PPTT to revision 3 and give every cache node an ID. The
+encoding is implementation defined, build a 32-bit ID as below:
 
-The MMIO interface is 32-bit only, as IHI 0099 9.1 only requires
-32-bit MMR accesses to be single-copy atomic; the 64-bit MPAMF_IDR is
-read as two 32-bit halves, with its EXT high half at 0x4.
+  bits 31:4   index of the first CPU in the cache's topology container
+  bits 3:1    cache level
+  bit 0       set for an instruction cache
 
-The base type registers no features; the mpam-msc-mem and
-mpam-msc-cache subtypes assemble their feature IDR fields.  The
-power-on state is shared between realize and reset.
+The MPAM table builder packs its cache locators the same way, so they
+resolve to the matching PPTT node.
 
-Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
- hw/arm/mpam.c | 203 ++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 203 insertions(+)
+v3:
+- Put the first CPU of the topology container in the high bits and
+  the cache level and an instruction-cache flag in the low bits.
+---
+ hw/acpi/aml-build.c         | 30 +++++++++++++++++++++---------
+ include/hw/acpi/aml-build.h | 10 ++++++++++
+ 2 files changed, 31 insertions(+), 9 deletions(-)
 
-diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-index fcf492cd8d..06c23de6b1 100644
---- a/hw/arm/mpam.c
-+++ b/hw/arm/mpam.c
-@@ -212,3 +212,206 @@ REG32(MPAMCFG_MBW_PBM0, 0x2000)
- #define MPAM_CACHE_PART 32
- /* Implementer 0 is reserved for software; product ID 'Q'. */
- #define MPAM_IIDR_IMPLEMENTER 0
+diff --git a/hw/acpi/aml-build.c b/hw/acpi/aml-build.c
+index 990abc64cd..028b92dca3 100644
+--- a/hw/acpi/aml-build.c
++++ b/hw/acpi/aml-build.c
+@@ -2185,16 +2185,16 @@ void build_spcr(GArray *table_data, BIOSLinker *linker,
+  * 5.2.29.2 Cache Type Structure (Type 1)
+  */
+ static void build_cache_nodes(GArray *tbl, CPUCoreCaches *cache,
+-                              uint32_t next_offset)
++                              uint32_t next_offset, uint32_t cache_id)
+ {
+-    const uint8_t node_length = 24;
++    const uint8_t node_length = 28;
+     int start_len = tbl->len;
+     int val;
+ 
+     build_append_byte(tbl, 1);                         /* Type 1 - cache */
+     build_append_byte(tbl, node_length);               /* Length */
+     build_append_int_noprefix(tbl, 0, 2);              /* Reserved */
+-    build_append_int_noprefix(tbl, 0x7f, 4);           /* Flags */
++    build_append_int_noprefix(tbl, 0xff, 4);           /* Flags */
+     build_append_int_noprefix(tbl, next_offset, 4);    /* Next Level of Cache */
+     build_append_int_noprefix(tbl, cache->size, 4);    /* Size */
+     build_append_int_noprefix(tbl, cache->sets, 4);    /* Number of sets */
+@@ -2213,6 +2213,7 @@ static void build_cache_nodes(GArray *tbl, CPUCoreCaches *cache,
+     }
+     build_append_byte(tbl, val);                        /* Attributes */
+     build_append_int_noprefix(tbl, cache->linesize, 2); /* Line size */
++    build_append_int_noprefix(tbl, cache_id, 4);        /* Cache ID (v1) */
+     g_assert(tbl->len == start_len + node_length);
+ }
+ 
+@@ -2230,7 +2231,8 @@ static bool build_caches(GArray *table_data, uint32_t pptt_start,
+                          uint8_t level_high, /* Inclusive */
+                          uint8_t level_low,  /* Inclusive */
+                          uint32_t *data_offset,
+-                         uint32_t *instr_offset)
++                         uint32_t *instr_offset,
++                         uint32_t base_cpu)
+ {
+     uint32_t next_level_offset_data = 0, next_level_offset_instruction = 0;
+     uint32_t this_offset, next_offset = 0;
+@@ -2240,10 +2242,19 @@ static bool build_caches(GArray *table_data, uint32_t pptt_start,
+     /* Walk caches from top to bottom */
+     for (level = level_high; level >= level_low; level--) {
+         for (c = 0; c < num_caches; c++) {
++            uint32_t cache_id;
 +
-+typedef struct Mpamf {
-+    uint64_t idr;
-+    uint32_t iidr;
-+    uint32_t aidr;
-+    uint32_t cpor_idr;
-+    uint32_t ccap_idr;
-+    uint32_t mbw_idr;
-+    uint32_t pri_idr;
-+    uint32_t partid_nrw_idr;
-+    uint32_t msmon_idr;
-+    uint32_t csumon_idr;
-+    uint32_t mbwumon_idr;
-+    uint32_t err_msi_mpam;
-+    uint32_t err_msi_addr_l;
-+    uint32_t err_msi_addr_h;
-+    uint32_t err_msi_data;
-+    uint32_t err_msi_attr;
-+    uint32_t cfg_part_sel;
-+} Mpamf;
+             if (caches[c].level != level) {
+                 continue;
+             }
+ 
++            /*
++             * MPAM cross-references caches from the MPAM table using
++             * this id. base_cpu identifies the topology container the
++             * cache belongs to (the id at which this call was made).
++             */
++            cache_id = PPTT_CACHE_ID(caches[c].type, caches[c].level, base_cpu);
 +
-+typedef struct MPAMMSCState {
-+    SysBusDevice parent_obj;
-+
-+    Mpamf *mpamf;
-+
-+    uint8_t ris;
-+    uint16_t part_sel; /* Technically per ris, but in same reg */
-+    bool internal_part_sel;
-+    struct MemoryRegion mr;
-+    uint32_t num_partid;
-+    uint32_t num_int_partid;
-+    uint8_t num_ris;
-+} MPAMMSCState;
-+
-+DECLARE_INSTANCE_CHECKER(MPAMMSCState, MPAM_MSC_DEVICE, TYPE_MPAM_MSC);
-+
-+static bool mpam_has_csu_mon(Mpamf *mf)
-+{
-+    return FIELD_EX32(mf->idr, MPAMF_IDR, HAS_MSMON) &&
-+           FIELD_EX32(mf->msmon_idr, MPAMF_MSMON_IDR, MSMON_CSU);
-+}
-+
-+static bool mpam_has_mbwu_mon(Mpamf *mf)
-+{
-+    return FIELD_EX32(mf->idr, MPAMF_IDR, HAS_MSMON) &&
-+           FIELD_EX32(mf->msmon_idr, MPAMF_MSMON_IDR, MSMON_MBWU);
-+}
-+
-+static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
-+{
-+    MPAMMSCState *s = MPAM_MSC_DEVICE(opaque);
-+    Mpamf *mpamf = &s->mpamf[s->ris];
-+
-+    switch (offset) {
-+    case A_MPAMF_IDR:
-+        return mpamf->idr;
-+    case A_MPAMF_IDR + 0x04:
-+        /* 64-bit MPAMF_IDR (EXT == 1 in this model): the high half. */
-+        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, EXT)) {
-+            return 0;
-+        }
-+        return extract64(mpamf->idr, 32, 32);
-+    case A_MPAMF_IIDR:
-+        return mpamf->iidr;
-+    case A_MPAMF_AIDR:
-+        return mpamf->aidr;
-+    case A_MPAMF_PARTID_NRW_IDR: {
-+        return mpamf->partid_nrw_idr;
-+    }
-+    case A_MPAMF_MSMON_IDR:
-+        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_MSMON)) {
-+            return 0;
-+        }
-+        return mpamf->msmon_idr;
-+    case A_MPAMF_CSUMON_IDR:
-+        if (!mpam_has_csu_mon(mpamf)) {
-+            qemu_log_mask(LOG_UNIMP,
-+                "MPAM: Unexpected read of CSUMON_IDR with no CSU monitor\n");
-+            return 0;
-+        }
-+        return mpamf->csumon_idr;
-+    case A_MPAMF_MBWUMON_IDR:
-+        if (!mpam_has_mbwu_mon(mpamf)) {
-+            qemu_log_mask(LOG_UNIMP,
-+                "MPAM: Unexpected read of MBWUMON_IDR with no MBWU monitor\n");
-+            return 0;
-+        }
-+        return mpamf->mbwumon_idr;
-+    default:
-+        qemu_log_mask(LOG_UNIMP, "MPAM: Unexpected read of %lx\n", offset);
-+        return 0x0;
-+    }
-+}
-+
-+static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
-+                               unsigned size)
-+{
-+    switch (offset) {
-+    default:
-+        qemu_log_mask(LOG_UNIMP,
-+                      "MPAM: Write to unexpected register Addr %lx Value=%lx\n",
-+                      offset, value);
-+    }
-+}
-+
+             /* Assume only unified above l1 for now */
+             this_offset = table_data->len - pptt_start;
+             switch (caches[c].type) {
+@@ -2258,7 +2269,7 @@ static bool build_caches(GArray *table_data, uint32_t pptt_start,
+                 next_offset = next_level_offset_instruction;
+                 break;
+             }
+-            build_cache_nodes(table_data, &caches[c], next_offset);
++            build_cache_nodes(table_data, &caches[c], next_offset, cache_id);
+             switch (caches[c].type) {
+             case INSTRUCTION_CACHE:
+                 next_level_offset_instruction = this_offset;
+@@ -2316,7 +2327,7 @@ void build_pptt(GArray *table_data, BIOSLinker *linker, MachineState *ms,
+     uint32_t num_priv = 0;
+     bool cache_at_topo_level;
+ 
+-    AcpiTable table = { .sig = "PPTT", .rev = 2,
++    AcpiTable table = { .sig = "PPTT", .rev = 3,
+                         .oem_id = oem_id, .oem_table_id = oem_table_id };
+ 
+     acpi_table_begin(&table, table_data);
+@@ -2353,7 +2364,7 @@ void build_pptt(GArray *table_data, BIOSLinker *linker, MachineState *ms,
+             if (cache_at_topo_level) {
+                 build_caches(table_data, pptt_start, num_caches, caches,
+                              top_node, bottom_node, &node_data_offset,
+-                             &node_instr_offset);
++                             &node_instr_offset, n);
+                 priv_rsrc[0] = node_instr_offset;
+                 priv_rsrc[1] = node_data_offset;
+                 if (node_instr_offset || node_data_offset) {
+@@ -2384,7 +2395,8 @@ void build_pptt(GArray *table_data, BIOSLinker *linker, MachineState *ms,
+                 if (cache_at_topo_level) {
+                     build_caches(table_data, pptt_start, num_caches, caches,
+                                  top_cluster, bottom_cluster,
+-                                 &cluster_data_offset, &cluster_instr_offset);
++                                 &cluster_data_offset, &cluster_instr_offset,
++                                 n);
+                     priv_rsrc[0] = cluster_instr_offset;
+                     priv_rsrc[1] = cluster_data_offset;
+                     if (cluster_instr_offset || cluster_data_offset) {
+@@ -2423,7 +2435,7 @@ void build_pptt(GArray *table_data, BIOSLinker *linker, MachineState *ms,
+             if (cache_at_topo_level) {
+                 build_caches(table_data, pptt_start, num_caches, caches,
+                              top_core, bottom_core, &core_data_offset,
+-                             &core_instr_offset);
++                             &core_instr_offset, n);
+                 priv_rsrc[0] = core_instr_offset;
+                 priv_rsrc[1] = core_data_offset;
+                 num_priv = core_instr_offset == core_data_offset ? 1 : 2;
+diff --git a/include/hw/acpi/aml-build.h b/include/hw/acpi/aml-build.h
+index eaff025d26..f1e293e2d3 100644
+--- a/include/hw/acpi/aml-build.h
++++ b/include/hw/acpi/aml-build.h
+@@ -501,6 +501,16 @@ void build_srat_acpi_generic_port(GArray *table_data, uint32_t node,
+ void build_slit(GArray *table_data, BIOSLinker *linker, MachineState *ms,
+                 const char *oem_id, const char *oem_table_id);
+ 
 +/*
-+ * IHI 0099 B.d 9.1 only requires 32-bit MMR accesses to be single-copy
-+ * atomic.  The interface is therefore 32-bit only: the 64-bit MPAMF_IDR
-+ * is read as two halves, with the high half at offset 0x4 present when
-+ * MPAMF_IDR.EXT is set.
++ * PPTT rev 3 Cache ID (ACPI 6.5 Table 5.157): the first CPU of the
++ * topology container in the high bits, cache level and an
++ * instruction-cache flag in the low bits.  The MPAM table cache
++ * locator uses the same encoding.
 + */
-+static const MemoryRegionOps mpam_msc_ops = {
-+    .read = mpam_msc_read_reg,
-+    .write = mpam_msc_write_reg,
-+    .endianness = DEVICE_LITTLE_ENDIAN,
-+    .valid = {
-+        .min_access_size = 4,
-+        .max_access_size = 4,
-+        .unaligned = false,
-+    },
-+    .impl = {
-+        .min_access_size = 4,
-+        .max_access_size = 4,
-+    },
-+};
++#define PPTT_CACHE_ID(type, level, cpu)                          \
++    (((uint32_t)(cpu) << 4) | ((uint32_t)(level) << 1) |         \
++     ((type) == INSTRUCTION_CACHE))
 +
-+/*
-+ * Power-on state of the MSC, shared between realize and reset.
-+ */
-+static void mpam_msc_state_init(MPAMMSCState *s)
-+{
-+    s->ris = 0;
-+    s->part_sel = 0;
-+    s->internal_part_sel = false;
-+}
-+
-+static void mpam_msc_reset(DeviceState *dev)
-+{
-+    MPAMMSCState *s = MPAM_MSC_DEVICE(dev);
-+
-+    mpam_msc_state_init(s);
-+}
-+
-+static void mpam_msc_realize(DeviceState *dev, Error **errp)
-+{
-+    MPAMMSCState *s = MPAM_MSC_DEVICE(dev);
-+
-+    /* IHI 0099: MPAMCFG_PART_SEL.RIS is 4 bits, so at most 16 RIS. */
-+    if (s->num_ris < 1 || s->num_ris > MPAM_MSC_MAX_NUM_RIS) {
-+        error_setg(errp, "num-ris must be in the range 1..%d",
-+                   MPAM_MSC_MAX_NUM_RIS);
-+        return;
-+    }
-+    /* PARTID_MAX is a 16-bit field. */
-+    if (s->num_partid < 1 || s->num_partid > 65536) {
-+        error_setg(errp, "num-partid must be in the range 1..65536");
-+        return;
-+    }
-+    if (s->num_int_partid == 0) {
-+        s->num_int_partid = s->num_partid;
-+    }
-+    if (s->num_int_partid > 65536) {
-+        error_setg(errp, "num-int-partid must be <= 65536");
-+        return;
-+    }
-+    s->mpamf = g_new0(Mpamf, s->num_ris);
-+    mpam_msc_state_init(s);
-+
-+    memory_region_init_io(&s->mr, OBJECT(s), &mpam_msc_ops, s, "mpam_msc",
-+                          MPAM_SIZE);
-+    sysbus_init_mmio(SYS_BUS_DEVICE(dev), &s->mr);
-+}
-+
-+static const Property mpam_msc_props[] = {
-+    DEFINE_PROP_UINT8("num-ris", MPAMMSCState, num_ris, 1),
-+    DEFINE_PROP_UINT32("num-partid", MPAMMSCState, num_partid, 1),
-+    DEFINE_PROP_UINT32("num-int-partid", MPAMMSCState, num_int_partid, 0),
-+};
-+
-+static void mpam_msc_init(ObjectClass *klass, const void *data)
-+{
-+    DeviceClass *dc = DEVICE_CLASS(klass);
-+
-+    device_class_set_props(dc, mpam_msc_props);
-+    dc->realize = mpam_msc_realize;
-+    /* Board-internal sysbus devices; not creatable from the command line. */
-+    dc->user_creatable = false;
-+    device_class_set_legacy_reset(dc, mpam_msc_reset);
-+}
-+
-+static const TypeInfo mpam_msc_info = {
-+    .name = TYPE_MPAM_MSC,
-+    .parent = TYPE_SYS_BUS_DEVICE,
-+    .instance_size = sizeof(MPAMMSCState),
-+    .class_init = mpam_msc_init
-+};
-+
-+static void mpam_register_types(void)
-+{
-+    type_register_static(&mpam_msc_info);
-+}
-+type_init(mpam_register_types);
+ void build_pptt(GArray *table_data, BIOSLinker *linker, MachineState *ms,
+                 const char *oem_id, const char *oem_table_id,
+                 int num_caches, CPUCoreCaches *caches);
 -- 
 2.34.1
 

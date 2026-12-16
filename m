@@ -1,46 +1,47 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CFB0606A31D
-	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 16:31:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F8F606A329
+	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 16:31:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=unpredictable.fr header.i=@unpredictable.fr header.a=rsa-sha256 header.s=sig1 header.b=LzTW6hQo
+	dkim=pass (2048-bit key, unprotected) header.d=unpredictable.fr header.i=@unpredictable.fr header.a=rsa-sha256 header.s=sig1 header.b=Yi5fispw
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdruL-0001ge-Ab; Wed, 16 Dec 2026 11:31:15 -0500
+	id 1xdrum-0001p8-SE; Wed, 16 Dec 2026 11:31:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
- id 1xdrtg-0001QI-U4
- for qemu-arm@nongnu.org; Wed, 16 Dec 2026 11:30:43 -0500
-Received: from mr-2001h-snip6-11.eps.apple.com ([2a01:b747:3000:200::51]
+ id 1xdrtU-0001K2-PJ
+ for qemu-arm@nongnu.org; Wed, 16 Dec 2026 11:30:22 -0500
+Received: from mr-2006k-snip6-1.eps.apple.com ([2a01:b747:3000:204::68]
  helo=outbound.mr.icloud.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
- id 1xdrtc-0000rR-IF
- for qemu-arm@nongnu.org; Wed, 16 Dec 2026 11:30:32 -0500
+ id 1xdrtR-0008SA-Hg
+ for qemu-arm@nongnu.org; Wed, 16 Dec 2026 11:30:19 -0500
 Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
  by p00-icloudmta-asmtp-us-west-2a-100-percent-11 (Postfix) with ESMTPS id
- E9E991804851; Wed, 16 Dec 2026 16:30:25 +0000 (UTC)
-X-ICL-RepId: 01a27fb0-d890-7ff5-818c-fc21ee97f3bb
+ A00DC180018A; Wed, 16 Dec 2026 16:30:14 +0000 (UTC)
+X-ICL-RepId: 01a27fb0-ac3a-77f8-8d51-f4bcec1baf15
 Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unpredictable.fr;
- s=sig1; t=1797438627; x=1828974627;
- bh=9tbS0ZaYw6Roa91asQ0nXVdPzQ5fE6CbDhYlJa1mDXc=;
+ s=sig1; t=1797438616; x=1828974616;
+ bh=/b6jt92tOlfBs5zXARnsY/OclSXSxMKt/hH6eKbOELE=;
  h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme;
- b=LzTW6hQoGdeC4+z3pAiP41hOH5sxAGwgdBYkjYOzD4tU8h/9ErkeYxFmBSMwksLICNDLRNalEianPFdcoO7XOO09gECFPCrP2oY2i7PAJIiASx0IWbXa8uDBgA3zkjOduhgXsu9kVK37zTwZj8crRs0Xjy66Di9PoHmNmLNemnrbN6FxpJxLCcOSBT+MsVh4qBJGr1//Wrw0FfwCcNEDABMc1dCvT9u2X6KXMAuvfALf/iDFPht7tiIReRQKfBS8GFSREcFTYLdWXrEaxeEInGqAnHuS0IgDmf92MxtsCRFsw97moPNmYz9zLMsFnbzBbJGUB6thGj8KL9FQNBMc0A==
+ b=Yi5fispwWp9vM5x8FCoj8jaMM1RucIR84WDgAPGKSC5Q0n9HWe1G9ZJCZOvpTsu/a/kepmYCPybFIF5EKMdLne4o47pgBL0E7uzk2eettVXPLOmjUb7/7Uh1C5ijJtb8eTG7vVZsoVmS/gdItQ+fDaEKYJWpW1T0rfTyzHownbnMhhcSY9P3cuRY9myjtdxSG0ZqNX6muAKk6V3AU3UTb4Yje3fDok4OlTuEhinZtBiq6oSF2+9LMuwUT1TSQMhzrr2CsUaDzfTstMuI95JbSTiUJReezWPb9FNUCCQRdUdiBjN4Acvqb9583P8AtfdcHG7Sz1F7nL9gQmVI+EIt6Q==
 mail-alias-created-date: 1752046281608
 Received: from smtpclient.apple (unknown [17.156.200.36])
  by p00-icloudmta-asmtp-us-west-2a-100-percent-11 (Postfix) with ESMTPSA id
- 3D81418009CA; Wed, 16 Dec 2026 16:30:23 +0000 (UTC)
+ AB2931802BFD; Wed, 16 Dec 2026 16:30:11 +0000 (UTC)
 Content-Type: text/plain;
 	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.300.60.1.1\))
-Subject: Re: [PATCH v3 07/31] hw/arm/mpam: Add MPAM MSC register map
+Subject: Re: [PATCH v3 13/31] hw/arm/mpam: Implement CPOR cache portion
+ partitioning
 From: Mohamed Mediouni <mohamed@unpredictable.fr>
-In-Reply-To: <20261216072917.1129052-8-ruanjinjie@huawei.com>
-Date: Wed, 16 Dec 2026 17:30:12 +0100
+In-Reply-To: <20261216072917.1129052-14-ruanjinjie@huawei.com>
+Date: Wed, 16 Dec 2026 17:30:01 +0100
 Cc: peter.maydell@linaro.org, pierrick.bouvier@oss.qualcomm.com,
  mst@redhat.com, imammedo@redhat.com, anisinha@redhat.com,
  pbonzini@redhat.com, jonathan.cameron@oss.qualcomm.com, armbru@redhat.com,
@@ -48,51 +49,51 @@ Cc: peter.maydell@linaro.org, pierrick.bouvier@oss.qualcomm.com,
  lvivier@redhat.com, qemu-arm@nongnu.org, qemu-devel@nongnu.org,
  fustini@kernel.org
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <632C3064-BB5A-4F2B-9680-0C08FACBDCFE@unpredictable.fr>
+Message-Id: <951D788D-925F-4F2F-B8E2-534EA8A4E606@unpredictable.fr>
 References: <20261216072917.1129052-1-ruanjinjie@huawei.com>
- <20261216072917.1129052-8-ruanjinjie@huawei.com>
+ <20261216072917.1129052-14-ruanjinjie@huawei.com>
 To: Jinjie Ruan <ruanjinjie@huawei.com>
 X-Mailer: Apple Mail (2.3901.300.60.1.1)
-X-Authority-Info-Out: v=2.4 cv=Z9N5j3RA c=1 sm=1 tr=0 ts=6b22bca2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX5uWOjfLFfblB
+ HyyF1Qa4zhIo6i23GGco5do9EMJOhuAyAalY6ojY2AxvW9z1GKrroZzkWhrRFjz7GKittuheByV
+ nqEENuJKuiqq1kDUS+9/i+rh7R/K2sA=
+X-Proofpoint-ORIG-GUID: CqTvb-znJWQW-JfXQu7isGoDb6nB32Iy
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX8aKjwyKnvroC
+ NVAKQJWRitseYfquSUjn7Ty+yvieBRurQ/CnUBp4DaszGYiZWSHKbs+jxme2SRXrVTK1TLdxBVl
+ gDXrb7UTmc1Gi7lv359wZbe+yyPmPmycXzr4UhLDRvV/DRONVXfKW/NtGkV0MGiBjAcRoFxr0VR
+ UEX6szw/487zja0UaRHKyzV+L9/MmzE6FQ1S/leVIOm7UgdnvnrrUQFYKn9ktPoe7E7e/huTuxG
+ GuOwujqtg2KueESpZZVq//DtJmGtqA3jraUXLavQzxB7k9ALmoDhX3eI3vrkM9ZTKaltXt2+lfq
+ Gsk8+PmzvnpvIjQ7Rh3K09ZP8ZfN6qShClH3gy88LyPQujtqMU4B4F/6rjrKjw=
+X-Proofpoint-GUID: CqTvb-znJWQW-JfXQu7isGoDb6nB32Iy
+X-Authority-Info-Out: v=2.4 cv=W/KtxhWk c=1 sm=1 tr=0 ts=6b22bc97
  cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
  a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=4Xuvw5ty44FKcjjuTMQI:22 a=wG_hwgY8LjaoynV9rlWb:22
- a=GaQpPoNlAAAA:8 a=i0EeH86SAAAA:8 a=EUspDBNiAAAA:8 a=KKAkSRfTAAAA:8
- a=C2Zbkxji1b4KQPQJtrYA:9 a=CjuIK1q_8ugA:10 a=xF5q_uoM5gZT5J3czcBi:22
- a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-ORIG-GUID: OgFxx0ITJ3wcko3hdKp3qZSwl54DxizB
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfXw7p9DtZY/4+E
- gMgR+V/Oi2eXcqVnBY+p6+Z9Axpf9PHUyDGsP5pUipxWHuwJLtjuROXIbTBeZfF+/b0Bhpck4St
- uoLLLt/84d5jrf0sckUdRh/EKmEa9nM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX4lMOjWNE/wpk
- xJgleFi6ZowiOdl5olzu7+ugPNDfLIxd4hHzlzLbwkhW4tbdViVMK/1ZLnUGcvrHsNle/wZyUGl
- Md3Zx6OxcFqM8yR9WtgQnV9XVKyuKURx1ePLBDz5wiH40uSRBaGdzC8wCPmSxM/RHpjp2Kmqqvw
- JTy7UTtHqWKlViff5Laq10f5WSHDx0khZA3UTXYRu3oYbtwIs+7byTE5ANl4JpNk5ZYb8pNtcr6
- RzBCnHm1w+R8dM+Lis1Xaa/lDoAlmjdmXUXk+DP81MkWaRTUwF3wuKPLasO11qJxa8BhUzAUX+H
- Vrk/D5kOPKbtGoY+/IeQ8VNDLvBRRfcNDSFfjxe8liWbPx/pv/pxv6rNqh7j4A=
-X-Proofpoint-GUID: OgFxx0ITJ3wcko3hdKp3qZSwl54DxizB
-X-JNJ: AAAAAAABTwi228Knlp7D/+cj0dPMuBKM2Rl+YKI4IJLiQ9yMiFUREGP6krqMLOkdOA+CLT
- EFeVgEMXRJH0h9bGgX1coL2Sh73mPqrafW9MoW5yR//TNrZXPQfdpVCClBL2o8kVi0BaZg
- VLw+aHhmBvIA2cFSH/EHtqzjLeFoG4QXCELYFwJGYqH6zuKJaaKl0R4MaVW7I08BIc7icE
- 6XS31RUNEUaN1baCxjljTWBJNhcX8o7Ti9HcgQPA3Pm2VgS3O/qCzdsVxNkI1E4BrXV0at
- YFGtinYNKCE/dAFYyKyVwriWPwFg7FCMvCBm5XXJsbKjU7+tGb2fMVoubDqJg1SNx6w+wj
- hVLTVaV5hLfdbv1ZbR9L4+9aegOOcXh2R8uXQXRO28+xzOrC0QbzFW2187BWUysAwydezC
- Hf2zMhI/n9/9p9XddKsDHWJnyYTSknxdQdrUs4PJv+m7Y8RNLyZC88SxrkBxtqxCnSb1wE
- Nk1KVbaqEeqrubyRV59Y5zl0uJlW3ory3YSah2S6OZPStlWRFRE3KlGmBFdwUtwWnEdLVs
- 2UEr37kligDGgs9BJLEC5M51AeTEul4SD0jmeY4piBa5iZkSHbzrDhQwNuE/dP3qTlagcF
- mi24jncsZr+Fp95Lcud7RXUN/fX16yas+kcY4x5a/KbJsHWNJ6iztZ6ryz5MhDzurKgTJp
- wMk+pIo956JVEoeLxG9ngDmEgQWFq9RWQvkLKMBeFMPtrjTTHLecVpch4K9d6E6+QFNGh/
- L5ZDTUYb+1idfoUgk05+up+AsLDq5tLiDq7jdftIgFcGg97PrucXdEYBweSYZsQXnNmb/X
- 5E3WZsm/ICa6sInXrz2oI2noGZnqcHN63TGhRYBqJgqWbdGjtdsiGNSsly1C3lc4lqgJ2T
- GHpBhIvSTwF2cAWWoNtZ2ahh7X2Rm7VMqww7yna5qklHykfU6OazK14e4xq0BgKJli
-Received-SPF: pass client-ip=2a01:b747:3000:200::51;
+ a=VkNPw1HP01LnGYTKEx00:22 a=wbbCu9YnSpm8ZdSLOl1R:22 a=xjfidZ8fO6b9a0a6N_f6:22
+ a=i0EeH86SAAAA:8 a=EUspDBNiAAAA:8 a=KKAkSRfTAAAA:8 a=KJAJtPRB8eDXJ1PQeE4A:9
+ a=CjuIK1q_8ugA:10 a=cvBusfyB2V15izCimMoJ:22
+X-JNJ: AAAAAAABgn/696s+HjRQZZPojBdwf5o0NlsQbkxe/ySQ1H0sI3spUyLiYUeoLvArpx7sEY
+ Vr1ZgAebxkPrQID7dQ64vH0W16SwMBUTpnKmO5eHqjeB5HPUPWfGSTVxQSYtIgmVi8EO4E
+ LVsT6YpBHHWfBkP4vLqPk7JVcwAD35NrtT58KFFnrPYg0DYv2UKxqzx9E/0HZK2lk/XNWr
+ FvT5yMrTx4nK4Ra947v/PLC6YaMaJDo8bAweq/76QiqYb6LcSuESPgF9Wqk2iwJMkokdfz
+ qGzvC+OxNR6lkA0ynGEeEKB6tDV9wEEymxQcV7WZiqkc8xFgnzTQ9z7zW4LPcvqhoxYXr/
+ 2A3yALm+KETyP25wj8171x4u3onyybKW5zAiz7Kup5nBsihxCBHrQilcOix0mqfAhSuTip
+ ipPyH58Mb/QlYVmh2uRnGqfAc5WYvjEJamM2Hd9B525aLxUeadF89Kn3XoW6TdycxApnUd
+ Nxjcso1iHKQsGh1OUUbQ6sLJROUIqKD141oJCHAyBWj0FogXNiwVqV7mqi7t6V44E/ABEM
+ L2Cc2DfgxpUV76Vb7Th3SFC/CMLGXZchRtc5UcBX0+j+YSApNsgupiI1lgY3m4CFxXZoSv
+ khkeqSJ446ck8jQC4oaNER8kmG4AeUb4rVoXBKX0JogJdvBiE4q0Dcd1v0LrQCyFtvn9M6
+ gqQBn5fx/xUcZpW8E1q98+v2knyqlc/O30KufRyTzObLoYe5BqrAlp9nEiIzdz3SHPb+wV
+ dXo7KdkMYdM31K3yRrTWiB51fFAy9pgSy68TbviYItS/M0Ci5M/J2oz8vBGMMXLhOZLBfl
+ G3PNCCc0RVErWcMXHECDjW+JLsEAU3Y2BoR7dxnXjw1HWbI7loZIitTCPwhMcTdit7NyZZ
+ g0iq7s1qk7asGEvl4ADOAvibps4N8zEHDgx7Dpaa9INTI=
+Received-SPF: pass client-ip=2a01:b747:3000:204::68;
  envelope-from=mohamed@unpredictable.fr; helo=outbound.mr.icloud.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001, UPPERCASE_50_75=0.008 autolearn=no autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -107,7 +108,7 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UPPERCASE_50_75 autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
@@ -117,325 +118,184 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 >=20
 > From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 >=20
-> Declare the register layout of an MPAM 1.1 Memory System Component
-> (IHI 0099 sections 4-6) with registerfields macros: the offsets, the
-> field positions and the write masks for the fields software may
-> program.  These are declarations only; the behaviour arrives with the
-> patches that implement each register group.
+> Implement the cache-portion partitioning control: MPAMF_CPOR_IDR
+> reports the CPBM width and the cache subtype advertises HAS_CPOR_PART,
+> so software can program the portion bitmap per internal PARTID.  CPBM
+> writes are masked to the implemented width, CPBM reads beyond that
+> width are rejected, and an MSC without CPOR support ignores the
+> accesses.
 >=20
-> Link: =
-https://patchew.org/QEMU/20230808115713.2613-1-Jonathan.Cameron@huawei.com=
-/
 > Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 > Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 > Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+
 > ---
-> v3:
-> - Copyright (c) 2023-2026 Huawei (Jonathan).
 > v2:
-> - Match the IHI 0099 register names, field names and addresses.
+> - Set the author to Jonathan Cameron, as the patch is split and
+>  reworked from his RFC.
 > ---
-> hw/arm/Kconfig        |   4 +
-> hw/arm/meson.build    |   1 +
-> hw/arm/mpam.c         | 214 ++++++++++++++++++++++++++++++++++++++++++
-> include/hw/arm/mpam.h |  23 +++++
-> 4 files changed, 242 insertions(+)
-> create mode 100644 hw/arm/mpam.c
-> create mode 100644 include/hw/arm/mpam.h
+> hw/arm/mpam.c | 83 +++++++++++++++++++++++++++++++++++++++++++++++++++
+> 1 file changed, 83 insertions(+)
 >=20
-> diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
-> index e9f796f718..b97cdde4f3 100644
-> --- a/hw/arm/Kconfig
-> +++ b/hw/arm/Kconfig
-> @@ -37,6 +37,7 @@ config ARM_VIRT
->     select ACPI_CXL
->     select ACPI_HMAT
->     select WDT_SBSA
-> +    select MPAM
->=20
-> config CUBIEBOARD
->     bool
-> @@ -685,6 +686,9 @@ config ARM_SMMUV3
->     select ARM_SMMUV3_ACCEL if IOMMUFD
->     imply TEGRA241_CMDQV
->=20
-> +config MPAM
-> +    bool
-> +
-> config FSL_IMX6UL
->     bool
->     default y
-> diff --git a/hw/arm/meson.build b/hw/arm/meson.build
-> index f3c1b0e00f..816786b916 100644
-> --- a/hw/arm/meson.build
-> +++ b/hw/arm/meson.build
-> @@ -108,6 +108,7 @@ arm_common_ss.add(when: 'CONFIG_RASPI', if_true: =
-files(
->     'bcm2838_peripherals.c',
->     'bcm2838_pcie.c'))
-> arm_common_ss.add(when: 'CONFIG_STRONGARM', if_true: =
-files('strongarm.c'))
-> +arm_common_ss.add(when: 'CONFIG_MPAM', if_true: files('mpam.c'))
-> arm_common_ss.add(when: 'CONFIG_SX1', if_true: files('omap_sx1.c'))
-> arm_common_ss.add(when: 'CONFIG_VERSATILE', if_true: =
-files('versatilepb.c'))
-> arm_common_ss.add(when: 'CONFIG_VEXPRESS', if_true: =
-files('vexpress.c'))
 > diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-> new file mode 100644
-> index 0000000000..fcf492cd8d
-> --- /dev/null
+> index 2fa59a209a..b795f3ba79 100644
+> --- a/hw/arm/mpam.c
 > +++ b/hw/arm/mpam.c
-> @@ -0,0 +1,214 @@
+> @@ -266,6 +266,27 @@ typedef struct MPAMMSCState {
+>     uint8_t num_ris;
+> } MPAMMSCState;
+>=20
 > +/*
-> + * MPAM emulation
-> + *
-> + * Copyright (c) 2023-2026 Huawei
-> + *
-> + * SPDX-License-Identifier: GPL-2.0-or-later
+> + * ID narrowing may be in effect.  If it is there is an indirection
+> + * table per RIS mapping from part_sel to the internal ID. To make =
+things
+> + * more complex, the Partition selection register can directly =
+address
+> + * internal IDs. That works for everything other than the ID map =
+itself.
+> + * This function pulls the right internal ID out of this complexity
+> + * for use in accessing the per_nrw_id structures.
 > + */
-> +#include "qemu/osdep.h"
-> +#include "qapi/error.h"
-> +#include "qemu/log.h"
-> +#include "hw/core/irq.h"
-> +#include "hw/core/qdev-properties.h"
-> +#include "hw/core/registerfields.h"
-> +#include "hw/core/sysbus.h"
-> +#include "qom/object.h"
-> +#include "hw/arm/mpam.h"
+> +static uint32_t mpam_get_nrw_id(MPAMMSCState *s)
+> +{
+> +    Mpamf *mpamf =3D &s->mpamf[s->ris];
 > +
-> +REG64(MPAMF_IDR, 0)
-> +    FIELD(MPAMF_IDR, PARTID_MAX, 0, 16)
-> +    FIELD(MPAMF_IDR, PMG_MAX, 16, 8)
-> +    FIELD(MPAMF_IDR, HAS_CCAP_PART, 24, 1)
-> +    FIELD(MPAMF_IDR, HAS_CPOR_PART, 25, 1)
-> +    FIELD(MPAMF_IDR, HAS_MBW_PART, 26, 1)
-> +    FIELD(MPAMF_IDR, HAS_PRI_PART, 27, 1)
-> +    FIELD(MPAMF_IDR, EXT, 28, 1)
-> +    FIELD(MPAMF_IDR, HAS_IMPL_IDR, 29, 1)
-> +    FIELD(MPAMF_IDR, HAS_MSMON, 30, 1)
-> +    FIELD(MPAMF_IDR, HAS_PARTID_NRW, 31, 1)
-> +    FIELD(MPAMF_IDR, HAS_RIS, 32, 1)
-> +    FIELD(MPAMF_IDR, NO_IMPL_PART, 36, 1)
-> +    FIELD(MPAMF_IDR, NO_IMPL_MSMON, 37, 1)
-> +    FIELD(MPAMF_IDR, HAS_EXTD_ESR, 38, 1)
-> +    FIELD(MPAMF_IDR, HAS_ESR, 39, 1)
-> +    FIELD(MPAMF_IDR, HAS_ERR_MSI, 40, 1)
-> +    FIELD(MPAMF_IDR, SP4, 41, 1)
-> +    FIELD(MPAMF_IDR, HAS_ENDIS, 42, 1)
-> +    FIELD(MPAMF_IDR, HAS_NFU, 43, 1)
-> +    FIELD(MPAMF_IDR, RIS_MAX, 56, 4)
+> +    if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_PARTID_NRW)) {
+> +        return s->part_sel;
+> +    }
+> +    if (s->internal_part_sel) {
+> +        return s->part_sel;
+> +    }
+> +    return mpamf->cfg_intpartid[s->part_sel];
+> +}
 > +
-> +REG32(MPAMF_IIDR, 0x0018)
-> +    FIELD(MPAMF_IIDR, IMPLEMENTER, 0, 12)
-> +    FIELD(MPAMF_IIDR, REVISION, 12, 4)
-> +    FIELD(MPAMF_IIDR, VARIANT, 16, 4)
-> +    FIELD(MPAMF_IIDR, PRODUCT_ID, 20, 12)
+> typedef struct MPAMMSCMemState {
+>     MPAMMSCState parent;
+> } MPAMMSCMemState;
+> @@ -301,6 +322,7 @@ static uint64_t mpam_msc_read_reg(void *opaque, =
+hwaddr offset, unsigned size)
+> {
+>     MPAMMSCState *s =3D MPAM_MSC_DEVICE(opaque);
+>     Mpamf *mpamf =3D &s->mpamf[s->ris];
+> +    uint32_t nrw_part_sel =3D mpam_get_nrw_id(s);
+>=20
+>     switch (offset) {
+>     case A_MPAMF_IDR:
+> @@ -315,6 +337,13 @@ static uint64_t mpam_msc_read_reg(void *opaque, =
+hwaddr offset, unsigned size)
+>         return mpamf->iidr;
+>     case A_MPAMF_AIDR:
+>         return mpamf->aidr;
+> +    case A_MPAMF_CPOR_IDR:
+> +        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CPOR_PART)) {
+> +            qemu_log_mask(LOG_UNIMP,
+> +                "MPAM: Unexpected read of CPOR_IDR with no CPOR =
+support\n");
+> +            return 0;
+> +        }
+> +        return mpamf->cpor_idr;
+>     case A_MPAMF_PARTID_NRW_IDR: {
+>         return mpamf->partid_nrw_idr;
+>     }
+> @@ -339,6 +368,26 @@ static uint64_t mpam_msc_read_reg(void *opaque, =
+hwaddr offset, unsigned size)
+>         return mpamf->mbwumon_idr;
+>     case A_MPAMCFG_PART_SEL:
+>         return mpamf->cfg_part_sel;
+> +    case A_MPAMCFG_CPBM0...
+> +        (A_MPAMCFG_CPBM0 + (MPAM_CPBM_WORDS - 1) * 4):
+> +    {
+> +        uint32_t cpbm_wd =3D FIELD_EX32(mpamf->cpor_idr, =
+MPAMF_CPOR_IDR, CPBM_WD);
+> +        uint32_t array_offset =3D (offset - A_MPAMCFG_CPBM0) / =
+sizeof(uint32_t);
 > +
-> +REG32(MPAMF_AIDR, 0x0020)
-> +    FIELD(MPAMF_AIDR, ARCH_MINOR_REV, 0, 4)
-> +    FIELD(MPAMF_AIDR, ARCH_MAJOR_REV, 4, 4)
+> +        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CPOR_PART)) {
+> +            qemu_log_mask(LOG_UNIMP,
+> +                "MPAM: Unexpected read of CPBM with no CPOR =
+support\n");
+> +            return 0;
+> +        }
 > +
-> +REG32(MPAMF_CPOR_IDR, 0x0030)
-> +    FIELD(MPAMF_CPOR_IDR, CPBM_WD, 0, 16)
+> +        if (array_offset * MPAM_PBM_WORD_BITS >=3D cpbm_wd) {
+> +            qemu_log_mask(LOG_GUEST_ERROR,
+> +                          "MPAM: CPBM%d out of range (CPBM_WD %u)\n",
+> +                          array_offset, cpbm_wd);
+> +            return 0;
+> +        }
+> +        return =
+mpamf->per_nrw_id[nrw_part_sel].cfg_cpbm[array_offset];
+> +    }
+>     default:
+>         qemu_log_mask(LOG_UNIMP, "MPAM: Unexpected read of %lx\n", =
+offset);
+>         return 0x0;
+> @@ -350,6 +399,7 @@ static void mpam_msc_write_reg(void *opaque, =
+hwaddr offset, uint64_t value,
+> {
+>     MPAMMSCState *s =3D MPAM_MSC_DEVICE(opaque);
+>     Mpamf *mpamf =3D &s->mpamf[s->ris];
+> +    uint32_t nrw_part_sel =3D mpam_get_nrw_id(s);
+>=20
+>     switch (offset) {
+>     case A_MPAMCFG_PART_SEL: {
+> @@ -382,6 +432,30 @@ static void mpam_msc_write_reg(void *opaque, =
+hwaddr offset, uint64_t value,
+>         mpamf->cfg_part_sel =3D value & MPAMCFG_PART_SEL_WRITE_MASK;
+>         return;
+>     }
+> +    case A_MPAMCFG_CPBM0...
+> +        (A_MPAMCFG_CPBM0 + (MPAM_CPBM_WORDS - 1) * 4):
+> +    {
+> +        uint32_t cpbm_wd =3D FIELD_EX32(mpamf->cpor_idr, =
+MPAMF_CPOR_IDR, CPBM_WD);
+> +        uint32_t array_offset =3D (offset - A_MPAMCFG_CPBM0) / =
+sizeof(uint32_t);
+> +        uint32_t bit =3D array_offset * MPAM_PBM_WORD_BITS;
+> +        uint32_t mask;
 > +
-> +REG32(MPAMF_CCAP_IDR, 0x0038)
-> +    FIELD(MPAMF_CCAP_IDR, CMAX_WD, 0, 6)
-> +    FIELD(MPAMF_CCAP_IDR, CASSOC_WD, 8, 5)
-> +    FIELD(MPAMF_CCAP_IDR, HAS_CASSOC, 28, 1)
-> +    FIELD(MPAMF_CCAP_IDR, HAS_CMIN, 29, 1)
-> +    FIELD(MPAMF_CCAP_IDR, NO_CMAX, 30, 1)
-> +    FIELD(MPAMF_CCAP_IDR, HAS_CMAX_SOFTLIM, 31, 1)
+> +        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CPOR_PART)) {
+> +            qemu_log_mask(LOG_UNIMP,
+> +                          "MPAM: Unexpected write to CPBM when =
+!HAS_CPOR_PART\n");
+> +            return;
+> +        }
 > +
-> +REG32(MPAMF_MBW_IDR, 0x0040)
-> +    FIELD(MPAMF_MBW_IDR, BWA_WD, 0, 6)
-> +    FIELD(MPAMF_MBW_IDR, HAS_MIN, 10, 1)
-> +    FIELD(MPAMF_MBW_IDR, HAS_MAX, 11, 1)
-> +    FIELD(MPAMF_MBW_IDR, HAS_PBM, 12, 1)
-> +    FIELD(MPAMF_MBW_IDR, HAS_PROP, 13, 1)
-> +    FIELD(MPAMF_MBW_IDR, WINDWR, 14, 1)
-> +    FIELD(MPAMF_MBW_IDR, BWPBM_WD, 16, 13)
+> +        if (bit >=3D cpbm_wd) {
+> +            qemu_log_mask(LOG_GUEST_ERROR,
+> +                          "MPAM: CPBM%d out of range (CPBM_WD %u)\n",
+> +                          array_offset, cpbm_wd);
+> +            return;
+> +        }
+> +        mask =3D (uint32_t)MAKE_64BIT_MASK(0, cpbm_wd - bit);
+> +        mpamf->per_nrw_id[nrw_part_sel].cfg_cpbm[array_offset] =3D =
+value & mask;
+> +        return;
+> +    }
+>     default:
+>         qemu_log_mask(LOG_UNIMP,
+>                       "MPAM: Write to unexpected register Addr %lx =
+Value=3D%lx\n",
+> @@ -535,6 +609,15 @@ static void mpam_msc_cache_realize(DeviceState =
+*dev, Error **errp)
+>     }
+>=20
+>     mpamf_init_common(s, s->num_ris > 1);
 > +
-> +REG32(MPAMF_PRI_IDR, 0x0048)
-> +    FIELD(MPAMF_PRI_IDR, HAS_INTPRI, 0, 1)
-> +    FIELD(MPAMF_PRI_IDR, INTPRI_0_IS_LOW, 1, 1)
-> +    FIELD(MPAMF_PRI_IDR, INTPRI_WD, 4, 6)
-> +    FIELD(MPAMF_PRI_IDR, HAS_DSPRI, 16, 1)
-> +    FIELD(MPAMF_PRI_IDR, DSPRI_0_IS_LOW, 17, 1)
-> +    FIELD(MPAMF_PRI_IDR, DSPRI_WD, 20, 6)
+> +    for (int i =3D 0; i < s->num_ris; i++) {
+> +        Mpamf *mpamf =3D &s->mpamf[i];
 > +
-> +REG32(MPAMF_PARTID_NRW_IDR, 0x0050)
-> +    FIELD(MPAMF_PARTID_NRW_IDR, INTPARTID_MAX, 0, 16)
+> +        mpamf->idr =3D FIELD_DP64(mpamf->idr, MPAMF_IDR, =
+HAS_CPOR_PART, 1);
 > +
-> +REG32(MPAMF_MSMON_IDR, 0x0080)
-> +    FIELD(MPAMF_MSMON_IDR, MSMON_CSU, 16, 1)
-> +    FIELD(MPAMF_MSMON_IDR, MSMON_MBWU, 17, 1)
-> +    FIELD(MPAMF_MSMON_IDR, HAS_OFLOW_SR, 28, 1)
-> +    FIELD(MPAMF_MSMON_IDR, HAS_OFLW_MSI, 29, 1)
-> +    FIELD(MPAMF_MSMON_IDR, NO_HW_OFLW_INTR, 30, 1)
-> +    FIELD(MPAMF_MSMON_IDR, HAS_LOCAL_CAPT_EVNT, 31, 1)
-> +
-> +REG32(MPAMF_CSUMON_IDR, 0x0088)
-> +    FIELD(MPAMF_CSUMON_IDR, NUM_MON, 0, 16)
-> +    FIELD(MPAMF_CSUMON_IDR, HAS_OFLOW_CAPT, 24, 1)
-> +    FIELD(MPAMF_CSUMON_IDR, HAS_CEVNT_OFLW, 25, 1)
-> +    FIELD(MPAMF_CSUMON_IDR, HAS_OFSR, 26, 1)
-> +    FIELD(MPAMF_CSUMON_IDR, HAS_OFLOW_LNKG, 27, 1)
-> +    FIELD(MPAMF_CSUMON_IDR, HAS_XCL, 29, 1)
-> +    FIELD(MPAMF_CSUMON_IDR, CSU_RO, 30, 1)
-> +    FIELD(MPAMF_CSUMON_IDR, HAS_CAPTURE, 31, 1)
-> +
-> +REG32(MPAMF_MBWUMON_IDR, 0x0090)
-> +    FIELD(MPAMF_MBWUMON_IDR, NUM_MON, 0, 16)
-> +    FIELD(MPAMF_MBWUMON_IDR, SCALE, 16, 5)
-> +    FIELD(MPAMF_MBWUMON_IDR, HAS_OFLOW_CAPT, 24, 1)
-> +    FIELD(MPAMF_MBWUMON_IDR, HAS_CEVNT_OFLW, 25, 1)
-> +    FIELD(MPAMF_MBWUMON_IDR, HAS_OFSR, 26, 1)
-> +    FIELD(MPAMF_MBWUMON_IDR, HAS_OFLOW_LNKG, 27, 1)
-> +    FIELD(MPAMF_MBWUMON_IDR, HAS_RWBW, 28, 1)
-> +    FIELD(MPAMF_MBWUMON_IDR, LWD, 29, 1)
-> +    FIELD(MPAMF_MBWUMON_IDR, HAS_LONG, 30, 1)
-> +    FIELD(MPAMF_MBWUMON_IDR, HAS_CAPTURE, 31, 1)
-> +
-> +REG32(MPAMF_ERR_MSI_MPAM, 0x00dc)
-> +REG32(MPAMF_ERR_MSI_ADDR_L, 0x00e0)
-> +REG32(MPAMF_ERR_MSI_ADDR_H, 0x00e4)
-> +REG32(MPAMF_ERR_MSI_DATA, 0x00e8)
-> +REG32(MPAMF_ERR_MSI_ATTR, 0x00ec)
-> +
-> +REG32(MPAMF_ECR, 0x00f0)
-> +    FIELD(MPAMF_ECR, INTEN, 0, 1)
-> +#define MPAMF_ECR_WRITE_MASK ( \
-> +    R_MPAMF_ECR_INTEN_MASK)
-> +
-> +REG64(MPAMF_ESR, 0x00f8)
-> +    FIELD(MPAMF_ESR, PARTID_MON, 0, 16)
-> +    FIELD(MPAMF_ESR, PMG, 16, 8)
-> +    FIELD(MPAMF_ESR, ERRCODE, 24, 4)
-> +    FIELD(MPAMF_ESR, OVRWR, 31, 1)
-> +    FIELD(MPAMF_ESR, RIS, 32, 4)
-> +
-> +REG32(MPAMCFG_PART_SEL, 0x0100)
-> +    FIELD(MPAMCFG_PART_SEL, PARTID_SEL, 0, 16)
-> +    FIELD(MPAMCFG_PART_SEL, INTERNAL, 16, 1)
-> +    FIELD(MPAMCFG_PART_SEL, RIS, 24, 4)
-> +#define MPAMCFG_PART_SEL_WRITE_MASK ( \
-> +    R_MPAMCFG_PART_SEL_PARTID_SEL_MASK | \
-> +    R_MPAMCFG_PART_SEL_INTERNAL_MASK | \
-> +    R_MPAMCFG_PART_SEL_RIS_MASK)
-> +
-> +REG32(MPAMCFG_CMAX, 0x0108)
-> +    FIELD(MPAMCFG_CMAX, CMAX, 0, 16)
-> +    FIELD(MPAMCFG_CMAX, SOFTLIM, 31, 1)
-> +#define MPAMCFG_CMAX_WRITE_MASK ( \
-> +    R_MPAMCFG_CMAX_CMAX_MASK | \
-> +    R_MPAMCFG_CMAX_SOFTLIM_MASK)
-> +
-> +REG32(MPAMCFG_CMIN, 0x0110)
-> +    FIELD(MPAMCFG_CMIN, CMIN, 0, 16)
-> +#define MPAMCFG_CMIN_WRITE_MASK ( \
-> +    R_MPAMCFG_CMIN_CMIN_MASK)
-> +
-> +REG32(MPAMCFG_CASSOC, 0x0118)
-> +    FIELD(MPAMCFG_CASSOC, CASSOC, 0, 16)
-> +#define MPAMCFG_CASSOC_WRITE_MASK ( \
-> +    R_MPAMCFG_CASSOC_CASSOC_MASK)
-> +
-> +REG32(MPAMCFG_MBW_MIN, 0x0200)
-> +    FIELD(MPAMCFG_MBW_MIN, MIN, 0, 16)
-> +#define MPAMCFG_MBW_MIN_WRITE_MASK ( \
-> +    R_MPAMCFG_MBW_MIN_MIN_MASK)
-> +
-> +REG32(MPAMCFG_MBW_MAX, 0x0208)
-> +    FIELD(MPAMCFG_MBW_MAX, MAX, 0, 16)
-> +    FIELD(MPAMCFG_MBW_MAX, HARDLIM, 31, 1)
-> +#define MPAMCFG_MBW_MAX_WRITE_MASK ( \
-> +    R_MPAMCFG_MBW_MAX_MAX_MASK | \
-> +    R_MPAMCFG_MBW_MAX_HARDLIM_MASK)
-> +
-> +REG32(MPAMCFG_MBW_WINWD, 0x0220)
-> +    FIELD(MPAMCFG_MBW_WINWD, US_FRAC, 0, 8)
-> +    FIELD(MPAMCFG_MBW_WINWD, US_INT, 8, 16)
-> +#define MPAMCFG_MBW_WINWD_WRITE_MASK ( \
-> +    R_MPAMCFG_MBW_WINWD_US_FRAC_MASK | \
-> +    R_MPAMCFG_MBW_WINWD_US_INT_MASK)
-> +
-> +/*
-> + * MPAMCFG_EN / MPAMCFG_DIS / MPAMCFG_EN_FLAGS (0x300-0x320) are not
-> + * implemented: MPAMF_IDR.HAS_ENDIS is never advertised (IHI 0099 =
-9.5),
-> + * so accesses fall through to the default RAZ/WI handler.
-> + */
-> +
-> +REG32(MPAMCFG_PRI, 0x0400)
-> +    FIELD(MPAMCFG_PRI, INTPRI, 0, 16)
-> +    FIELD(MPAMCFG_PRI, DSPRI, 16, 16)
-> +#define MPAMCFG_PRI_WRITE_MASK ( \
-> +    R_MPAMCFG_PRI_INTPRI_MASK | \
-> +    R_MPAMCFG_PRI_DSPRI_MASK)
-> +
-> +REG32(MPAMCFG_MBW_PROP, 0x0500)
-> +    FIELD(MPAMCFG_MBW_PROP, STRIDEM1, 0, 16)
-> +    FIELD(MPAMCFG_MBW_PROP, EN, 31, 1)
-> +#define MPAMCFG_MBW_PROP_WRITE_MASK ( \
-> +    R_MPAMCFG_MBW_PROP_STRIDEM1_MASK | \
-> +    R_MPAMCFG_MBW_PROP_EN_MASK)
-> +
-> +REG32(MPAMCFG_INTPARTID, 0x0600)
-> +    FIELD(MPAMCFG_INTPARTID, INTPARTID, 0, 16)
-> +    FIELD(MPAMCFG_INTPARTID, INTERNAL, 16, 1)
-> +#define MPAMCFG_INTPARTID_WRITE_MASK ( \
-> +    R_MPAMCFG_INTPARTID_INTPARTID_MASK | \
-> +    R_MPAMCFG_INTPARTID_INTERNAL_MASK)
-> +
-> +REG32(MPAMCFG_CPBM0, 0x1000)
-> +
-> +REG32(MPAMCFG_MBW_PBM0, 0x2000)
-> +
-> +#define TYPE_MPAM_MSC "mpam-msc"
-> +/*
-> + * Max number of portions this model exposes for the cache-portion =
-(CPOR)
-> + * bitmap and the memory-bandwidth-portion (MBW_PBM) bitmap.  IHI =
-0099
-> + * dimensions CPBM_WD/BWPBM_WD by these widths (see =
-MPAMF_CPOR/MBW_IDR).
-> + */
-> +#define MPAM_MBW_PART 4
-> +#define MPAM_CACHE_PART 32
-> +/* Implementer 0 is reserved for software; product ID 'Q'. */
-> +#define MPAM_IIDR_IMPLEMENTER 0
-> diff --git a/include/hw/arm/mpam.h b/include/hw/arm/mpam.h
-> new file mode 100644
-> index 0000000000..815c038674
-> --- /dev/null
-> +++ b/include/hw/arm/mpam.h
-> @@ -0,0 +1,23 @@
-> +/*
-> + * MPAM emulation
-> + *
-> + * SPDX-License-Identifier: GPL-2.0-or-later
-> + */
-> +#ifndef _MPAM_H_
-> +#define _MPAM_H_
-> +
-> +#include "qom/object.h"
-> +
-> +#define TYPE_MPAM_MSC_MEM "mpam-msc-mem"
-> +#define TYPE_MPAM_MSC_CACHE "mpam-msc-cache"
-> +
-> +/*
-> + * MMIO window of one MSC: IHI 0099 places the register block in a 16 =
-KiB
-> + * region (0x4000).
-> + */
-> +#define MPAM_SIZE 0x4000
-> +#define MPAM_MSC_SLOTS 256
-> +/* IHI 0099: MPAMCFG_PART_SEL.RIS is 4 bits. */
-> +#define MPAM_MSC_MAX_NUM_RIS 16
-> +
-> +#endif /* _MPAM_H_ */
+> +        mpamf->cpor_idr =3D FIELD_DP32(mpamf->cpor_idr, =
+MPAMF_CPOR_IDR, CPBM_WD,
+> +                                     MPAM_CACHE_PART);
+> +    }
+>     mpam_msc_state_init(s);
+> }
+>=20
 > --=20
 > 2.34.1
 >=20

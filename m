@@ -1,142 +1,121 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55DFD606A329
-	for <qemu-arm@archiver.kernel.org>; Tue, 15 Dec 2026 21:58:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 533C3606A31D
+	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 00:24:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JJeAo8re;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NWG6PqCq
+	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm1 header.b=YsUkCrcZ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=XblvKsjL
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdaXX-0007La-9p; Tue, 15 Dec 2026 16:58:32 -0500
+	id 1xdcp8-0007kz-Nv; Tue, 15 Dec 2026 19:24:50 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xdaXR-0007Kf-Du
- for qemu-arm@nongnu.org; Tue, 15 Dec 2026 16:58:26 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
+ id 1xdcp7-0007ke-8n
+ for qemu-arm@nongnu.org; Tue, 15 Dec 2026 19:24:49 -0500
+Received: from fhigh-b8-smtp.messagingengine.com ([202.12.124.159])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xdaXN-0001X6-Nx
- for qemu-arm@nongnu.org; Tue, 15 Dec 2026 16:58:25 -0500
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BFLHDIl109582
- for <qemu-arm@nongnu.org>; Tue, 15 Dec 2026 21:58:20 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:message-id
- :mime-version:subject:to; s=qcppdkim1; bh=ut/1Xwb8Sv1bYF0xF4l/Mn
- GzaY4XuwCqtO0l4Es5TtE=; b=JJeAo8retcBJ4O4HyyBVFhDocS9tBxi5Tun/cB
- q0mPuD3ZZ2snx0u71pa9J4C/hulHQHF/OJ3PFMeqSjf4ct+vTCeDeulvyfTGCkoi
- vi3i92ccvAEq2ZfcBDyhO+WoVu4zH7BKJyejDF7BkolEV44Q0Kff1uZh9rittUbr
- hSoezjuhvOL7VUHoto46QHbzyPt2+zGu5LxyeFm1NjxhEypZ6ZhIs8+WqFTtEIe+
- Wc69IolY+U2BSpuTENTOlMJJF1coNACcjAiFS9ScqcY61NTPyEf5ddEuJJEIrSE2
- 5r88n57N+iYCvAg4AFf8UDBJe88OWc7/CbXKAMTc1u/CO4zg==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
- [209.85.222.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk17e3jcb-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-arm@nongnu.org>; Tue, 15 Dec 2026 21:58:19 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id
- af79cd13be357-934963b2bc0so298059985a.3
- for <qemu-arm@nongnu.org>; Tue, 15 Dec 2026 13:58:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797371899; x=1797976699; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=ut/1Xwb8Sv1bYF0xF4l/MnGzaY4XuwCqtO0l4Es5TtE=;
- b=NWG6PqCqdyBYmyKKuTRKdoukyDLt5i0WrxRAn6uGQ1h3RrHFfFlHeAWF6CCfna7PTU
- u0o4BpQvU+Wa/xR0ZvkDJ5IL7or+E3pXVGcWAYBcH9tNr7GXhVb1watfn9I2Wd2EddLv
- 5Lynkim730IQNZM45ZMXVHt5sDXiyTuYSI6A2X07y2bVoZYKeQ55Txg9ImkbR+3O9Wd9
- dPjeexFfdfBziLv+lMeT7Nok+9ySNd+ZetjgCXEoTbag5+ESaEEcsA2AtYbb+uHN2p/a
- zzB6HUbuv46nI6ERiEfOrBAeNdi/gDW6r/mzlnSonyQlJLxAnrmi4dfjaIDBRsd7W2cj
- LNdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797371899; x=1797976699;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=ut/1Xwb8Sv1bYF0xF4l/MnGzaY4XuwCqtO0l4Es5TtE=;
- b=1WbO5jll14kq2v8TJraFHm7umrwO0CVEKe8+WstxqsE1/kwPpayxOzM1BKXUPN5i0L
- 8Z4aGiVXerrljt4DcPY1QeGA8G0SdDceem10WaTXUZizXo+YCOKSp0HPvqss9c8rT3QH
- AI/jUl9RdmREzIhOYM20+oCcbGRWDIdHFb1zWOhALXkoqLfqRnnw8PUDMAJsjIfnlvCO
- sn8wOkS0Km8Lkb2k+DL2g+d/IWIeGf4DPke/NA1uY55Hrf/oAOkKKmLrOf9Fn/KfO4vm
- xZhF1ZRpVv0MBIw9Xm60HBlZLAK5m4KWgYgg+n6XC8uctzWBdBDG+pjvqhIoWD0LtPp8
- 2KLw==
-X-Forwarded-Encrypted: i=1;
- AL+hErEjtb7t0KEHdA6AiuNmpZ6RcCF4R10mzbY+24cz5A8R3yTyKU1ER8JWzMod7p/Ptj7s9i88mgcj1w==@nongnu.org
-X-Gm-Message-State: AB4q+uGHnane20sR/iJRL15PhcVhj3rrY1vp/fUIkKaWSOhM4pFqp7B4
- rT0UwFXZCqgnf3FHNDqY6einXiz4fdm2zjFTUtP0Ze7YqCriWn5/B6QUVgoLX6vqJvzE1v4P9/F
- vwJkPPsZbIOA9h4CDyue3Iz5+uPi/7xl5A7brJHnim8h8V4hR9EOpzaU=
-X-Gm-Gg: AZFdTZdQPuELDmKXy3bE2vXefyjUA84jvvetEA/l5K6ezhEqXL+nE9fzrE6fFf2qG7y
- jzOypC5hQ7Zqba0mtdK1hNT3QoqcOvCNVq8OtgbCgndvgarVm1ETk12tTOibTiyzwkCJq+F70Dx
- mnNUP0sQmPzLqh7bdoTurI2DRK/eHphWvl8cOTP+jqAdsUlMH3HyYro5HSKO1Uo9jiJ9PEATMKA
- nenEguh2cmV89SO6DVDvLqVIM31kUcPKKDEW/W5IG0rdjNTQqWpv5EvIoYJBrhjDu7wCmd+CPiU
- HbOttBRgtmHupixpBa2G0EqNIixXndYlnQjJNeCg8AfmrflHBjqWgXDSCMX+4uPzjtRCNRddBs4
- mFvYLZXtEzXnb5Ffx84HgEuFdJk7okuGJoj6BQem0Si2QTYTNot6NYMhZCwuUs44RkDJJp+bai3
- z90NNjhrsx15EbB252WYotk6cP
-X-Received: by 2002:a05:620a:9489:b0:94a:cd76:a468 with SMTP id
- af79cd13be357-94d4563f08fmr76551085a.4.1797371898494; 
- Tue, 15 Dec 2026 13:58:18 -0800 (PST)
-X-Received: by 2002:a05:620a:9489:b0:94a:cd76:a468 with SMTP id
- af79cd13be357-94d4563f08fmr76547185a.4.1797371897758; 
- Tue, 15 Dec 2026 13:58:17 -0800 (PST)
-Received: from localhost.localdomain (pmd666.hd.free.fr. [82.67.153.177])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd8970ee8bsm105134205e9.1.2026.12.15.13.58.16
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Tue, 15 Dec 2026 13:58:17 -0800 (PST)
-From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-To: qemu-devel@nongnu.org
-Cc: Gerd Hoffmann <kraxel@redhat.com>, qemu-arm@nongnu.org,
- Markus Armbruster <armbru@redhat.com>, qemu-riscv@nongnu.org,
- Paolo Bonzini <pbonzini@redhat.com>,
- =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>
-Subject: [PATCH] hw/display/ramfb: Convert standalone SysBusDevice to plain
- QDev
-Date: Tue, 15 Dec 2026 22:58:15 +0100
-Message-ID: <20261215215815.74301-1-philmd@oss.qualcomm.com>
-X-Mailer: git-send-email 2.55.0
+ (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
+ id 1xdcp4-00016p-LM
+ for qemu-arm@nongnu.org; Tue, 15 Dec 2026 19:24:48 -0500
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+ by mailfhigh.stl.internal (Postfix) with ESMTP id 778677A0113
+ for <qemu-arm@nongnu.org>; Tue, 15 Dec 2026 19:24:45 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+ by phl-compute-02.internal (MEProxy); Tue, 15 Dec 2026 19:24:45 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alistair23.me;
+ h=cc:cc:content-transfer-encoding:content-type:content-type
+ :date:date:from:from:in-reply-to:in-reply-to:message-id
+ :mime-version:references:reply-to:subject:subject:to:to; s=fm1;
+ t=1797380684; x=1797467084; bh=ILufkMZJjw8c7qA6zkFKC4R6stSsmCxE
+ +H8P7czol08=; b=YsUkCrcZfp0NLxt4F8ysZm1YZnNOdKgkWRqK8soqLYsbHDjY
+ WUnh293q753d2+5TzinnDIn8ydQgub5EgrKqauaQqfQVVXz0/PEfGBZqWrxC/m/4
+ kcJkORhSVX7bS1Dv3d/7m2forC13jpP2jyuabSWcpmzHeUt7iMxG2iYgrf9URd+4
+ 1Os5G6t25xpS3XKNcRZrVKlQQ5B/0vx5KonYgqAeo1KnA7Fh61oRgq3UPj7U3yOS
+ Ar1GDsk11GcT1qT4JEKjdK+mHePvUWmlSyYE7vtNt45hEyF+67dA8+6ZL6uTLdpi
+ L0PoWQtc2+ynWFTXVibN+2zU/d7DmySHgtQ4Cw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:cc:content-transfer-encoding
+ :content-type:content-type:date:date:feedback-id:feedback-id
+ :from:from:in-reply-to:in-reply-to:message-id:mime-version
+ :references:reply-to:subject:subject:to:to:x-me-proxy
+ :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797380684; x=
+ 1797467084; bh=ILufkMZJjw8c7qA6zkFKC4R6stSsmCxE+H8P7czol08=; b=X
+ blvKsjLixXfuKmqHNk/iqU3XAbl+O5o1UA7euQ6LOvTuWn5hjIMm7wLiBMValnxF
+ Q9/lvzTQTSnHfWLtRx/Q52O9wN4AZAJgimQKjz7PQJyJCSWI8IzXGuERm/spL17Z
+ /Aw5V+BIcC/kK7f1kmzeZmJtQPMYe68Rq6topaJ5/JBQWqIUW5UPyDgrBH5by2/9
+ PT0khnoASsMWFdv2Fz/2eew4W7gr5rA2S72ma6SdQ5ny1d9+9BDS/zipl5h9/oub
+ NoLRM0vO72afvJ+GYTan9zjyloiByaUPsLNjRDuyfqb8tM8aTzM6c++EC/4v91MS
+ xCtQGrK+zBEIfO/8/fK7w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=sign d=alistair23.me a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797380684; d=alistair23.me;
+ mf=PGFsaXN0YWlyQGFsaXN0YWlyMjMubWU+;
+ rt=PHFlbXUtYXJtQG5vbmdudS5vcmc+;
+ s=fm1:rsa-sha256:VcYKui6KuF8hqQGR06R95OCcUCngTt0febrR2wY3AyfOBiP
+ 4rqF1MUJEARFypmhIV/tSfA4oe/JezgLSB6RG70S7kSm/A6RopxCjT8yTnHdebeo
+ pzRhJib4zNktji+DXKlJBNb2Z9vg/u9aHW5xARYVDDtkZ/YyATh9OZzDGKXrXN6z
+ QC12CkQdv1bKJa3NcYBkQlWKlSbq4fkQ1G2txBuONX+6W/EOdcCMQ//lg/X541Re
+ L6Seef8oZtnoV6axZ4Z4ChiCFDULvQRiujI20Uf5y/kohcTI6Hs9pjFOW6D6eJ1n
+ L/YnIvaPmS+iyPj3aoC6v9PI/jjDb4mZS9wU+Sg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=mi-m=1; hc=13;
+ hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+ from,in-reply-to,message-id,mime-version,references,subject,to,
+ user-agent;
+Message-Instance: m=1;
+ h=sha256:DK0FHkQADk/TIM6WM9/us/sYI10yuY3vp6yY6/+KNKQ=:ILufkMZJjw8c7qA6zkFKC4R6stSsmCxE+H8P7czol08=;
+X-ME-Sender: <xms:TNoha9VL2hlbSArYo8NECO_emb7_lbQ4pJSzSWwXbizC_VLCvc7lWQ>
+ <xme:TNoha2gBbMQnCPx3prlSea-G9k67ZurZw9oicX3h5pRu3NsfDnKzsCZlwbyAw1kpk
+ C67TszzQrDub3IJqiHfee74T9lq13HAaiIwb59o9CVh8uAKsLYDyVAy>
+X-ME-Received: <xmr:TNoha09RWX3qYyNgQKqzPKh3XSwaf6gitLugAoPriNH7A6Vr2oFG6uenRvxecqmSY40NkWO6Y67EMoxAZUE3BYXaOGs>
+X-ME-Proxy-Cause: dmFkZTEE/ZRjqDFt8WZuKWUIRods04QyN/na5kjeudOb0iwEk85ya5OFgHOhts2zz45ptz
+ nmNw67o/SQ4IPYRYEWSh3+y+xt+RvW0vwcbNIGjJwYe+NZfjejHV24t63y9La635StJNtu
+ rnQWqpA5uPNp50sEljJRQF0v59Yl6sQ9zI6jNbzPDl2PmzrIP3cEjOwTcn5zdF0jggxyG3
+ 1EtF+FB7MQcF3gkA47IJA301wuxvfsLFMimNBdAXBvWxoV76ES0GVK3m19ISQF12+dhgS/
+ HMw5BXxGHc/naCnSW2k3NSFz4WskwkCXJcSqVbLeGBJQn09f9H0O1I6pUE7fkmcdI1p2hd
+ pL8EEnbW1g88eFUSpt3rmCpg9YqdyJJYvAlnJfPrFpArFpQegzixJvltgHxCbZJHO8vKbn
+ VnNctb1p5gPpCRpmDdCr6TlgOYsfGgQqyxk6uZlpKfqdrpP7coc100gnkw3LwR9bRCFjsP
+ SUXiNGa9DkSBrEIhh7N9yANPgkSjiNvdtPK8E/4Sdo/ygpgrlaR61tm+Dhq1ISaitgIO9t
+ fE9ckipqtasy5TfIaMLRwA9I6Ri4iPAq/iUSQH9w8tQnAtjnmdUKBqcC0k3q8xs08t3hgB
+ pM0YH91v7y/U7jB0Ng/7TTgRpj3La7g8HO4V7rANJwjs9+BP7aLBer/Xuvww
+X-ME-Proxy: <xmx:TNohawbaWQxnkx23cBQSbT6-3VQAlz9pKJl4m7KVDaAyfZ4EReaUPA>
+ <xmx:TNohaz2TbnZkxvmdtMGT3qmLzv6KPsmuKFdVtuNVv_85RD8vm1iuTA>
+ <xmx:TNoha7buhkv_GwDg_jPeVmRKmyqvyChhFKgf0EIPARRkr0NcvGUAFA>
+ <xmx:TNoha7L2KK2wngxwO_da8O7jOXaFZdEyq7jnByLXHDFrylJ_oE-zdA>
+ <xmx:TNoha5bE8RLWebESePpnwJTs2ez5As8ATMgWO8aroiueq6Cu-R9_Kt_7>
+Feedback-ID: ifd214418:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 15 Dec 2026 19:24:42 -0500 (EST)
+Message-ID: <e85694318f6700cc695bc676f2cf458f892b4330.camel@alistair23.me>
+Subject: Re: [PATCH 10/13] hw/net/cadence_gem: Disallow DMA transfers to IO
+ memory
+From: Alistair <alistair@alistair23.me>
+To: Thomas Huth <thuth@redhat.com>, Peter Maydell
+ <peter.maydell@linaro.org>,  Jason Wang <jasowangio@gmail.com>, "Edgar E.
+ Iglesias" <edgar.iglesias@gmail.com>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org
+Date: Wed, 16 Dec 2026 10:24:38 +1000
+In-Reply-To: <20261215131924.618737-11-thuth@redhat.com>
+References: <20261215131924.618737-1-thuth@redhat.com>
+ <20261215131924.618737-11-thuth@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: base64
+User-Agent: Evolution 3.62.2 (by Flathub.org) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA4NyBTYWx0ZWRfX9voGfHPb2sd/
- eL9EEtQD9lnUxyg7SZ3xRlBJIH39zi4ha72A139Edl0QVbJdfePzAw4OFAvMLLD9w8rHLG/cUK0
- ItveYcH0RP488/QL4s14zOVtf5E59bE=
-X-Authority-Analysis: v=2.4 cv=W8atxhWk c=1 sm=1 tr=0 ts=6b21b7fb cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=Fmc3s7bnN9SC3RaZt5kA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-ORIG-GUID: mtyoPODq37iwM8B-K14P5Rav0xWqOpdS
-X-Proofpoint-GUID: mtyoPODq37iwM8B-K14P5Rav0xWqOpdS
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA4NyBTYWx0ZWRfX3UTGBGKgNJK0
- pbFc/OFp8t+ihwurPzn+nXRpnWtP5IO4mfPUdH2v8cyOb4L5TAc3U9+UgTU5EwHo68SQx8UjIHz
- JjkbJmKdpfBNJsUGQ3cSisLqm6MqsKjBBEoLrc0VLRm4XvCKPl4jlB4XpB7Mk+jn2wSusAX1z1x
- wymP2Nz02pH7BWPLzj4W2UmAJ+W9/80xN3j9i3nX3vwM+pPj4V5SWpYgra+z6kDEbSnYBKUvprU
- BXyf7mPLR9lsznAdKz5MwaXou3WYx6tKjwmgwmw+b40uF7QPZVqN0g5g7bsYb3kLET+x3LOrnoN
- MJZxUxLZkihHSI5nPKYX7IAB3Xiv4FfDj9D0V1cmCJW3ugRTcRm/wAKcNsU+qcAhBqjDXgL5riw
- d/v1rlTTbTV8/mTcJIUUoRVQoVGN2W0AMmesY0SOuPd2vBKXnvXLTqRpv0tobh+XT2bU0MoWU00
- YbGxiJnZ/IBK3N6JvbA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 bulkscore=0 clxscore=1015 spamscore=0 lowpriorityscore=0
- adultscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150087
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Received-SPF: pass client-ip=202.12.124.159;
+ envelope-from=alistair@alistair23.me; helo=fhigh-b8-smtp.messagingengine.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -149,193 +128,109 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The ramfb-standalone device has no MMIO region and no IRQ, it
-only needs to exist to hold the console. ramfb_setup() does not
-use anything from SysBusDevice: it only needs fw_cfg_find() to
-return a device with DMA. Derive from plain QDev. The device has
-no reset handler, so the reset behaviour is unchanged. Migration
-IDs are unchanged.
-
-By no longer sitting on the main system bus, it is not listed in
-monitor 'info qtree' but it is still under /machine/peripheral.
-
-Being a sysbus device made it subject to the per-machine dynamic
-sysbus allow list. The allow list entries and the placeholder FDT
-binding are now dead: remove them, along with the includes they
-left unused.
-
-Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
----
- hw/arm/virt.c                 | 2 --
- hw/core/sysbus-fdt.c          | 2 --
- hw/display/ramfb-standalone.c | 7 +++++--
- hw/i386/microvm.c             | 1 -
- hw/i386/pc_piix.c             | 1 -
- hw/i386/pc_q35.c              | 1 -
- hw/loongarch/virt.c           | 2 --
- hw/riscv/virt.c               | 2 --
- 8 files changed, 5 insertions(+), 13 deletions(-)
-
-diff --git a/hw/arm/virt.c b/hw/arm/virt.c
-index 0b11f7e328cd..16bcb8add0f3 100644
---- a/hw/arm/virt.c
-+++ b/hw/arm/virt.c
-@@ -38,7 +38,6 @@
- #include "hw/arm/boot.h"
- #include "hw/arm/virt.h"
- #include "hw/block/flash.h"
--#include "hw/display/ramfb.h"
- #include "net/net.h"
- #include "system/device_tree.h"
- #include "system/numa.h"
-@@ -4176,7 +4175,6 @@ static void virt_machine_class_init(ObjectClass *oc, const void *data)
-      * configuration of the particular instance.
-      */
-     mc->max_cpus = 512;
--    machine_class_allow_dynamic_sysbus_dev(mc, TYPE_RAMFB_DEVICE);
-     machine_class_allow_dynamic_sysbus_dev(mc, TYPE_UEFI_VARS_SYSBUS);
-     machine_class_allow_dynamic_sysbus_dev(mc, TYPE_ARM_SMMUV3);
-     machine_class_allow_dynamic_sysbus_dev(mc, TYPE_WDT_SBSA);
-diff --git a/hw/core/sysbus-fdt.c b/hw/core/sysbus-fdt.c
-index 12238570b5e1..ddc02fb5385d 100644
---- a/hw/core/sysbus-fdt.c
-+++ b/hw/core/sysbus-fdt.c
-@@ -33,7 +33,6 @@
- #include "system/tpm.h"
- #include "hw/arm/smmuv3.h"
- #include "hw/core/platform-bus.h"
--#include "hw/display/ramfb.h"
- #include "hw/uefi/var-service-api.h"
- #include "hw/arm/fdt.h"
- #include "hw/watchdog/sbsa_gwdt.h"
-@@ -139,7 +138,6 @@ static const BindingEntry bindings[] = {
- #endif
-     /* No generic DT support for smmuv3 dev. Support added for arm virt only */
-     TYPE_BINDING(TYPE_ARM_SMMUV3, no_fdt_node),
--    TYPE_BINDING(TYPE_RAMFB_DEVICE, no_fdt_node),
-     TYPE_BINDING(TYPE_UEFI_VARS_SYSBUS, add_uefi_vars_node),
-     TYPE_BINDING(TYPE_WDT_SBSA, no_fdt_node),
-     TYPE_BINDING("", NULL), /* last element */
-diff --git a/hw/display/ramfb-standalone.c b/hw/display/ramfb-standalone.c
-index 9427009acc8b..c4301f1676bf 100644
---- a/hw/display/ramfb-standalone.c
-+++ b/hw/display/ramfb-standalone.c
-@@ -3,6 +3,7 @@
- #include "qapi/error.h"
- #include "qemu/module.h"
- #include "hw/core/loader.h"
-+#include "hw/core/qdev.h"
- #include "hw/core/qdev-properties.h"
- #include "hw/display/ramfb.h"
- #include "ui/console.h"
-@@ -13,7 +14,8 @@ DECLARE_INSTANCE_CHECKER(RAMFBStandaloneState, RAMFB,
-                          TYPE_RAMFB_DEVICE)
- 
- struct RAMFBStandaloneState {
--    SysBusDevice parent_obj;
-+    DeviceState parent_obj;
-+
-     QemuConsole *con;
-     RAMFBState *state;
-     bool migrate;
-@@ -78,11 +80,12 @@ static void ramfb_class_initfn(ObjectClass *klass, const void *data)
-     dc->realize = ramfb_realizefn;
-     dc->desc = "ram framebuffer standalone device";
-     device_class_set_props(dc, ramfb_properties);
-+    dc->hotpluggable = false;
- }
- 
- static const TypeInfo ramfb_info = {
-     .name          = TYPE_RAMFB_DEVICE,
--    .parent        = TYPE_DYNAMIC_SYS_BUS_DEVICE,
-+    .parent        = TYPE_DEVICE,
-     .instance_size = sizeof(RAMFBStandaloneState),
-     .class_init    = ramfb_class_initfn,
-     .secure        = true,
-diff --git a/hw/i386/microvm.c b/hw/i386/microvm.c
-index 18983a363bdf..6e0accec75aa 100644
---- a/hw/i386/microvm.c
-+++ b/hw/i386/microvm.c
-@@ -698,7 +698,6 @@ static void microvm_class_init(ObjectClass *oc, const void *data)
-         MICROVM_MACHINE_AUTO_KERNEL_CMDLINE,
-         "Set off to disable adding virtio-mmio devices to the kernel cmdline");
- 
--    machine_class_allow_dynamic_sysbus_dev(mc, TYPE_RAMFB_DEVICE);
- 
-     compat_props_add(mc->compat_props, microvm_properties,
-                      G_N_ELEMENTS(microvm_properties));
-diff --git a/hw/i386/pc_piix.c b/hw/i386/pc_piix.c
-index 6d04d1c75be7..9e186c5bb602 100644
---- a/hw/i386/pc_piix.c
-+++ b/hw/i386/pc_piix.c
-@@ -383,7 +383,6 @@ static void pc_i440fx_machine_options(MachineClass *m)
-     m->default_nic = "e1000";
-     m->no_floppy = !module_object_class_by_name(TYPE_ISA_FDC);
-     m->no_parallel = !module_object_class_by_name(TYPE_ISA_PARALLEL);
--    machine_class_allow_dynamic_sysbus_dev(m, TYPE_RAMFB_DEVICE);
-     machine_class_allow_dynamic_sysbus_dev(m, TYPE_VMBUS_BRIDGE);
-     machine_class_allow_dynamic_sysbus_dev(m, TYPE_UEFI_VARS_X64);
- 
-diff --git a/hw/i386/pc_q35.c b/hw/i386/pc_q35.c
-index e6a6c711f473..f6cb3f7cb80b 100644
---- a/hw/i386/pc_q35.c
-+++ b/hw/i386/pc_q35.c
-@@ -366,7 +366,6 @@ static void pc_q35_machine_options(MachineClass *m)
-     m->no_parallel = !module_object_class_by_name(TYPE_ISA_PARALLEL);
-     machine_class_allow_dynamic_sysbus_dev(m, TYPE_AMD_IOMMU_DEVICE);
-     machine_class_allow_dynamic_sysbus_dev(m, TYPE_INTEL_IOMMU_DEVICE);
--    machine_class_allow_dynamic_sysbus_dev(m, TYPE_RAMFB_DEVICE);
-     machine_class_allow_dynamic_sysbus_dev(m, TYPE_VMBUS_BRIDGE);
-     machine_class_allow_dynamic_sysbus_dev(m, TYPE_UEFI_VARS_X64);
-     object_class_property_add_bool(oc, "wdat",
-diff --git a/hw/loongarch/virt.c b/hw/loongarch/virt.c
-index c67dad095ab5..1ae6574383f8 100644
---- a/hw/loongarch/virt.c
-+++ b/hw/loongarch/virt.c
-@@ -41,7 +41,6 @@
- #include "hw/acpi/generic_event_device.h"
- #include "hw/mem/nvdimm.h"
- #include "hw/core/platform-bus.h"
--#include "hw/display/ramfb.h"
- #include "hw/uefi/var-service-api.h"
- #include "hw/mem/pc-dimm.h"
- #include "system/tpm.h"
-@@ -1484,7 +1483,6 @@ static void virt_class_init(ObjectClass *oc, const void *data)
-                                    virt_set_dmsi);
-     object_class_property_set_description(oc, "dmsi",
-                             "Enable direct Message-interrupts Controller.");
--    machine_class_allow_dynamic_sysbus_dev(mc, TYPE_RAMFB_DEVICE);
-     machine_class_allow_dynamic_sysbus_dev(mc, TYPE_UEFI_VARS_SYSBUS);
- #ifdef CONFIG_TPM
-     machine_class_allow_dynamic_sysbus_dev(mc, TYPE_TPM_TIS_SYSBUS);
-diff --git a/hw/riscv/virt.c b/hw/riscv/virt.c
-index c70671d8f967..649b31c1c3ec 100644
---- a/hw/riscv/virt.c
-+++ b/hw/riscv/virt.c
-@@ -56,7 +56,6 @@
- #include "system/qtest.h"
- #include "hw/pci/pci.h"
- #include "hw/pci-host/gpex.h"
--#include "hw/display/ramfb.h"
- #include "hw/acpi/aml-build.h"
- #include "qapi/qapi-type-infos-common.h"
- #include "hw/virtio/virtio-iommu.h"
-@@ -1162,7 +1161,6 @@ static void virt_machine_class_init(ObjectClass *oc, const void *data)
- 
-     hc->plug = virt_machine_device_plug_cb;
- 
--    machine_class_allow_dynamic_sysbus_dev(mc, TYPE_RAMFB_DEVICE);
-     machine_class_allow_dynamic_sysbus_dev(mc, TYPE_UEFI_VARS_SYSBUS);
- #ifdef CONFIG_TPM
-     machine_class_allow_dynamic_sysbus_dev(mc, TYPE_TPM_TIS_SYSBUS);
--- 
-2.55.0
-
+T24gVHVlLCAyMDI2LTEyLTE1IGF0IDE0OjE5ICswMTAwLCBUaG9tYXMgSHV0aCB3cm90ZToKPiBU
+aGVyZSBpcyBubyBjb21wZWxsaW5nIHJlYXNvbiB0aGF0IGEgTklDIGxpa2UgdGhlIGNhZGVuY2Vf
+Z2VtIGNhbgo+IGRvIERNQSB0cmFuc2ZlcnMgaW50byB0aGUgSU8gbWVtb3J5IG9mIGl0c2VsZiBv
+ciBvdGhlciBkZXZpY2VzLCBzbwo+IGxpbWl0IGl0cyB0cmFuc2ZlcnMgdG8gcGxhaW4gbWVtb3J5
+IG5vdy4KPiAKPiBTaWduZWQtb2ZmLWJ5OiBUaG9tYXMgSHV0aCA8dGh1dGhAcmVkaGF0LmNvbT4K
+CkFja2VkLWJ5OiBBbGlzdGFpciBGcmFuY2lzIDxhbGlzdGFpci5mcmFuY2lzQHdkYy5jb20+CgpB
+bGlzdGFpcgoKPiAtLS0KPiDCoGh3L25ldC9jYWRlbmNlX2dlbS5jIHwgMTYgKysrKysrKystLS0t
+LS0tLQo+IMKgMSBmaWxlIGNoYW5nZWQsIDggaW5zZXJ0aW9ucygrKSwgOCBkZWxldGlvbnMoLSkK
+PiAKPiBkaWZmIC0tZ2l0IGEvaHcvbmV0L2NhZGVuY2VfZ2VtLmMgYi9ody9uZXQvY2FkZW5jZV9n
+ZW0uYwo+IGluZGV4IDc0NTZmMGUxOGU3Li45ZWJiNjc1Yzk1NSAxMDA2NDQKPiAtLS0gYS9ody9u
+ZXQvY2FkZW5jZV9nZW0uYwo+ICsrKyBiL2h3L25ldC9jYWRlbmNlX2dlbS5jCj4gQEAgLTEwNTMs
+NyArMTA1Myw3IEBAIHN0YXRpYyB2b2lkIGdlbV9nZXRfcnhfZGVzYyhDYWRlbmNlR0VNU3RhdGUg
+KnMsCj4gaW50IHEpCj4gwqDCoMKgwqAgREJfUFJJTlQoInJlYWQgZGVzY3JpcHRvciAweCUiIEhX
+QUREUl9QUkl4ICJcbiIsIGRlc2NfYWRkcik7Cj4gwqAKPiDCoMKgwqDCoCAvKiByZWFkIGN1cnJl
+bnQgZGVzY3JpcHRvciAqLwo+IC3CoMKgwqAgYWRkcmVzc19zcGFjZV9yZWFkKCZzLT5kbWFfYXMs
+IGRlc2NfYWRkciwKPiBNRU1UWEFUVFJTX1VOU1BFQ0lGSUVELAo+ICvCoMKgwqAgYWRkcmVzc19z
+cGFjZV9yZWFkKCZzLT5kbWFfYXMsIGRlc2NfYWRkciwgTUVNVFhBVFRSU19SQU1fT05MWSwKPiDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHMtPnJ4X2Rlc2Nb
+cV0sCj4gwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBzaXpl
+b2YodWludDMyX3QpICogZ2VtX2dldF9kZXNjX2xlbihzLAo+IHRydWUpKTsKPiDCoAo+IEBAIC0x
+MTgwLDcgKzExODAsNyBAQCBzdGF0aWMgc3NpemVfdCBnZW1fcmVjZWl2ZShOZXRDbGllbnRTdGF0
+ZSAqbmMsCj4gY29uc3QgdWludDhfdCAqYnVmLCBzaXplX3Qgc2l6ZSkKPiDCoMKgwqDCoMKgwqDC
+oMKgIC8qIENvcHkgcGFja2V0IGRhdGEgdG8gZW11bGF0ZWQgRE1BIGJ1ZmZlciAqLwo+IMKgwqDC
+oMKgwqDCoMKgwqAgYWRkcmVzc19zcGFjZV93cml0ZSgmcy0+ZG1hX2FzLCByeF9kZXNjX2dldF9i
+dWZmZXIocywgcy0KPiA+cnhfZGVzY1txXSkgKwo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoAo+IHJ4YnVm
+X29mZnNldCwKPiAtwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgIE1FTVRYQVRUUlNfVU5TUEVDSUZJRUQsIHJ4YnVmX3B0ciwKPiArwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIE1FTVRYQVRUUlNf
+UkFNX09OTFksIHJ4YnVmX3B0ciwKPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBNSU4oYnl0ZXNfdG9fY29weSwgcnhidWZzaXplKSk7Cj4g
+wqDCoMKgwqDCoMKgwqDCoCByeGJ1Zl9wdHIgKz0gTUlOKGJ5dGVzX3RvX2NvcHksIHJ4YnVmc2l6
+ZSk7Cj4gwqDCoMKgwqDCoMKgwqDCoCBieXRlc190b19jb3B5IC09IE1JTihieXRlc190b19jb3B5
+LCByeGJ1ZnNpemUpOwo+IEBAIC0xMjE4LDcgKzEyMTgsNyBAQCBzdGF0aWMgc3NpemVfdCBnZW1f
+cmVjZWl2ZShOZXRDbGllbnRTdGF0ZSAqbmMsCj4gY29uc3QgdWludDhfdCAqYnVmLCBzaXplX3Qg
+c2l6ZSkKPiDCoAo+IMKgwqDCoMKgwqDCoMKgwqAgLyogRGVzY3JpcHRvciB3cml0ZS1iYWNrLsKg
+ICovCj4gwqDCoMKgwqDCoMKgwqDCoCBkZXNjX2FkZHIgPSBnZW1fZ2V0X3J4X2Rlc2NfYWRkcihz
+LCBxKTsKPiAtwqDCoMKgwqDCoMKgwqAgYWRkcmVzc19zcGFjZV93cml0ZSgmcy0+ZG1hX2FzLCBk
+ZXNjX2FkZHIsCj4gTUVNVFhBVFRSU19VTlNQRUNJRklFRCwKPiArwqDCoMKgwqDCoMKgwqAgYWRk
+cmVzc19zcGFjZV93cml0ZSgmcy0+ZG1hX2FzLCBkZXNjX2FkZHIsCj4gTUVNVFhBVFRSU19SQU1f
+T05MWSwKPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoCBzLT5yeF9kZXNjW3FdLAo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHNpemVvZih1aW50MzJfdCkgKiBnZW1fZ2V0X2Rlc2Nf
+bGVuKHMsCj4gdHJ1ZSkpOwo+IMKgCj4gQEAgLTEzMjQsNyArMTMyNCw3IEBAIHN0YXRpYyB2b2lk
+IGdlbV90cmFuc21pdChDYWRlbmNlR0VNU3RhdGUgKnMpCj4gwqAKPiDCoMKgwqDCoMKgwqDCoMKg
+IERCX1BSSU5UKCJyZWFkIGRlc2NyaXB0b3IgMHglIiBIV0FERFJfUFJJeCAiXG4iLAo+IHBhY2tl
+dF9kZXNjX2FkZHIpOwo+IMKgwqDCoMKgwqDCoMKgwqAgYWRkcmVzc19zcGFjZV9yZWFkKCZzLT5k
+bWFfYXMsIHBhY2tldF9kZXNjX2FkZHIsCj4gLcKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgTUVNVFhBVFRSU19VTlNQRUNJRklFRCwgZGVzYywKPiAr
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBNRU1U
+WEFUVFJTX1JBTV9PTkxZLCBkZXNjLAo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBzaXplb2YodWludDMyX3QpICogZ2VtX2dldF9kZXNjX2xl
+bihzLAo+IGZhbHNlKSk7Cj4gwqDCoMKgwqDCoMKgwqDCoCAvKiBIYW5kbGUgYWxsIGRlc2NyaXB0
+b3JzIG93bmVkIGJ5IGhhcmR3YXJlICovCj4gwqDCoMKgwqDCoMKgwqDCoCB3aGlsZSAodHhfZGVz
+Y19nZXRfdXNlZChkZXNjKSA9PSAwKSB7Cj4gQEAgLTEzNTksNyArMTM1OSw3IEBAIHN0YXRpYyB2
+b2lkIGdlbV90cmFuc21pdChDYWRlbmNlR0VNU3RhdGUgKnMpCj4gwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqAgKiBjb250aWcgYnVmZmVyLgo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgICov
+Cj4gwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIGFkZHJlc3Nfc3BhY2VfcmVhZCgmcy0+ZG1hX2Fz
+LCB0eF9kZXNjX2dldF9idWZmZXIocywKPiBkZXNjKSwKPiAtwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIE1FTVRYQVRUUlNfVU5TUEVD
+SUZJRUQsCj4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoCBNRU1UWEFUVFJTX1JBTV9PTkxZLAo+IMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHAsIHR4X2Rlc2NfZ2V0
+X2xlbmd0aChkZXNjKSk7Cj4gwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHAgKz0gdHhfZGVzY19n
+ZXRfbGVuZ3RoKGRlc2MpOwo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCB0b3RhbF9ieXRlcyAr
+PSB0eF9kZXNjX2dldF9sZW5ndGgoZGVzYyk7Cj4gQEAgLTEzNzMsMTEgKzEzNzMsMTEgQEAgc3Rh
+dGljIHZvaWQgZ2VtX3RyYW5zbWl0KENhZGVuY2VHRU1TdGF0ZSAqcykKPiDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgICogdGhlIHByb2Nlc3Nvci4KPiDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgICovCj4gwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAg
+YWRkcmVzc19zcGFjZV9yZWFkKCZzLT5kbWFfYXMsIGRlc2NfYWRkciwKPiAtwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAg
+TUVNVFhBVFRSU19VTlNQRUNJRklFRCwKPiBkZXNjX2ZpcnN0LAo+ICvCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBNRU1U
+WEFUVFJTX1JBTV9PTkxZLCBkZXNjX2ZpcnN0LAo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgc2l6ZW9mKGRlc2Nf
+Zmlyc3QpKTsKPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCB0eF9kZXNjX3NldF91
+c2VkKGRlc2NfZmlyc3QpOwo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIGFkZHJl
+c3Nfc3BhY2Vfd3JpdGUoJnMtPmRtYV9hcywgZGVzY19hZGRyLAo+IC3CoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIE1F
+TVRYQVRUUlNfVU5TUEVDSUZJRUQsCj4gZGVzY19maXJzdCwKPiArwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBNRU1U
+WEFUVFJTX1JBTV9PTkxZLCBkZXNjX2ZpcnN0LAo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBzaXplb2YoZGVz
+Y19maXJzdCkpOwo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIC8qIEFkdmFuY2Ug
+dGhlIGhhcmR3YXJlIGN1cnJlbnQgZGVzY3JpcHRvciBwYXN0IHRoaXMKPiBwYWNrZXQgKi8KPiDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBpZiAodHhfZGVzY19nZXRfd3JhcChkZXNj
+KSkgewo+IEBAIC0xNDMxLDcgKzE0MzEsNyBAQCBzdGF0aWMgdm9pZCBnZW1fdHJhbnNtaXQoQ2Fk
+ZW5jZUdFTVN0YXRlICpzKQo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCB9Cj4gwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgIERCX1BSSU5UKCJyZWFkIGRlc2NyaXB0b3IgMHglIiBIV0FERFJfUFJJ
+eCAiXG4iLAo+IHBhY2tldF9kZXNjX2FkZHIpOwo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBh
+ZGRyZXNzX3NwYWNlX3JlYWQoJnMtPmRtYV9hcywgcGFja2V0X2Rlc2NfYWRkciwKPiAtwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIE1F
+TVRYQVRUUlNfVU5TUEVDSUZJRUQsIGRlc2MsCj4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBNRU1UWEFUVFJTX1JBTV9PTkxZLCBk
+ZXNjLAo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgIHNpemVvZih1aW50MzJfdCkgKgo+IGdlbV9nZXRfZGVzY19sZW4ocywgZmFs
+c2UpKTsKPiDCoMKgwqDCoMKgwqDCoMKgIH0KPiDCoAo=
 

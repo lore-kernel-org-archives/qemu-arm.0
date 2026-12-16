@@ -1,49 +1,49 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 106FA606A324
-	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 10:49:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF74E606A68B
+	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 10:49:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Irf3MJiL
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QfxIggzJ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdmYX-0002ll-Fe; Wed, 16 Dec 2026 05:48:21 -0500
+	id 1xdmYZ-0002n8-LQ; Wed, 16 Dec 2026 05:48:23 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdmYV-0002jl-PH
- for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:48:20 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdmYX-0002lB-6c
+ for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:48:21 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdmYU-0007dZ-18
- for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:48:19 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdmYV-0007nj-Ei
+ for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:48:20 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797418097;
+ s=mimecast20190719; t=1797418098;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=g8AUxSErnmKZHJVCANl7msfvpOZclE9fQTYqRV+cLkc=;
- b=Irf3MJiLNkdTARp1rtrRPqh5pzOa3+lyPUk+YHMHxAt+zDFIZnfYX9po4tlaXvYkEKis5n
- cPByQDO7JKS7Pu8LRVefLJX94XGMvMTL0gVezpVYcSsxeUDl+/9kLcHmZs7ao0OYKAla3H
- SrFxmeNwDCSnj69QIQbG6Y8HJCvixgc=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ bh=O6IckMASOHWjr58IlAQz6F6jskm3QXElkThwnc3HxDI=;
+ b=QfxIggzJgOlUHt/YSqKWOhHoeqY8VdUoEC1HcGEgM6RQ3IBBO5mefy+gHXTKq0gsc8W0RB
+ OvkefNOFD0BAoAnBy4hLRGoKLaYOxybmukac4/mGPGJRerTjGyRIazY1VEmYBzKncthcrm
+ mSIbGld6hTl1xVuZuPN0ARM0aRwIGjc=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-29-gqrUEkUFM9ydh0zc9-wALg-1; Wed,
- 16 Dec 2026 10:48:15 +0000
-X-MC-Unique: gqrUEkUFM9ydh0zc9-wALg-1
-X-Mimecast-MFC-AGG-ID: gqrUEkUFM9ydh0zc9-wALg_1797418093
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-683-DschXB5iN1ibRWeluX6Mtw-1; Wed,
+ 16 Dec 2026 10:48:12 +0000
+X-MC-Unique: DschXB5iN1ibRWeluX6Mtw-1
+X-Mimecast-MFC-AGG-ID: DschXB5iN1ibRWeluX6Mtw_1797418091
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id C8E111956042; Wed, 16 Dec 2026 10:48:13 +0000 (UTC)
+ by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 877C51956096; Wed, 16 Dec 2026 10:48:11 +0000 (UTC)
 Received: from circe.redhat.com (unknown [10.44.32.40])
  by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id F17211956086; Wed, 16 Dec 2026 10:48:11 +0000 (UTC)
+ id B0F6A1956086; Wed, 16 Dec 2026 10:48:09 +0000 (UTC)
 From: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
 To: qemu-arm@nongnu.org,
 	qemu-devel@nongnu.org
@@ -51,16 +51,15 @@ Cc: Jamin Lin <jamin_lin@aspeedtech.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@kaod.org>,
  =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
-Subject: [PULL 10/16] tests/functional/aarch64/test_aspeed_ast2700fc: Boot
- SSP/TSP via PSP and load binaries from DRAM
-Date: Wed, 16 Dec 2026 11:47:38 +0100
-Message-ID: <20261216104744.4051142-11-clg@redhat.com>
+Subject: [PULL 09/16] hw/misc/aspeed_scu: Add SCU support for TSP SDRAM remap
+Date: Wed, 16 Dec 2026 11:47:37 +0100
+Message-ID: <20261216104744.4051142-10-clg@redhat.com>
 In-Reply-To: <20261216104744.4051142-1-clg@redhat.com>
 References: <20261216104744.4051142-1-clg@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-X-Mimecast-MFC-PROC-ID: jjaaQZubslVcNf233Fu2dWwYZts3QUVpDyZxM3edhVI_1797418093
+X-Mimecast-MFC-PROC-ID: 8iqMyqI8QrpHR4AqeZ_yFUEHCbYyU3QF_6i2-i_KV8E_1797418091
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -85,123 +84,114 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Jamin Lin <jamin_lin@aspeedtech.com>
 
-SSP and TSP now boot in a powered-off state by default. Enabling them requires
-the PSP (Cortex-A35) to explicitly set SCU control registers at runtime. This
-behavior aligns with real hardware.
+This commit adds SCU register support for TSP SDRAM remap control and runtime
+activation. Unlike SSP, the TSP does not support configurable target address remapping
+through SCU registers. It only supports setting the PSP DRAM base and size, which
+are then aliased into the TSP-visible SDRAM window.
 
-Update the AST2700 FC functional test to reflect this behavior by enabling
-SSP and TSP from the U-Boot shell before booting OpenBMC. The test now
-programs the required SCU registers, saves the environment, and boots the
-system so that SSP and TSP are powered on when the PSP starts.
+coprocessor_sdram_remap[2]: maps PSP DRAM offset 0x42E000000 (size: 32MB) to TSP SDRAM
+      offset 0x0
 
-Additionally, switch SSP and TSP loading from ELF-based CPU loaders to
-binary images loaded into PSP DRAM at fixed addresses, and remove the use
-of snapshot mode.
+The SCU registers AST2700_SCU_TSP_CTRL_1 and
+AST2700_SCU_TSP_REMAP_SIZE_2 allow runtime reconfiguration of the DRAM base (alias offset)
+and mapping size.
 
-Changes include:
-- Add enable_ast2700_ssp_tsp() to configure SCU registers via U-Boot
-- Remove snapshot option from QEMU command line
-- Load SSP binary at DRAM address 0x42C000000
-- Load TSP binary at DRAM address 0x42E000000
+|------------------------------------------|         |----------------------------|
+|               PSP DRAM                   |         |        TSP SDRAM           |
+|------------------------------------------|         |----------------------------|
+| 0x42E0_0000_0 (SCU_168 << 4)             |         | 0x0000_0000                |
+|   remap base                             |------>  |  - fixed target addr       |
+|   size: 32MB    (SCU_194)                |         |                            |
+|------------------------------------------|         |----------------------------|
 
 Signed-off-by: Jamin Lin <jamin_lin@aspeedtech.com>
 Tested-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Reviewed-by: Cédric Le Goater <clg@kaod.org>
-Link: https://lore.kernel.org/qemu-devel/20261124055150.1328856-11-jamin_lin@aspeedtech.com
+Link: https://lore.kernel.org/qemu-devel/20261124055150.1328856-10-jamin_lin@aspeedtech.com
 Signed-off-by: Cédric Le Goater <clg@redhat.com>
 ---
- .../aarch64/test_aspeed_ast2700fc.py          | 29 ++++++++++---------
- 1 file changed, 16 insertions(+), 13 deletions(-)
+ hw/misc/aspeed_scu.c | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/tests/functional/aarch64/test_aspeed_ast2700fc.py b/tests/functional/aarch64/test_aspeed_ast2700fc.py
-index 704477d7c583..09e97d5a9806 100755
---- a/tests/functional/aarch64/test_aspeed_ast2700fc.py
-+++ b/tests/functional/aarch64/test_aspeed_ast2700fc.py
-@@ -23,7 +23,7 @@ def do_test_aarch64_aspeed_sdk_start(self, image):
-         self.vm.add_args('-device', 'e1000e,netdev=net1,bus=pcie.2')
-         self.vm.add_args('-netdev', 'user,id=net1')
-         self.vm.add_args('-drive', 'file=' + image + ',if=mtd,format=raw',
--                         '-net', 'nic', '-net', 'user', '-snapshot')
-+                         '-net', 'nic', '-net', 'user')
+diff --git a/hw/misc/aspeed_scu.c b/hw/misc/aspeed_scu.c
+index a9c5c9bacd96..9becf308d0c8 100644
+--- a/hw/misc/aspeed_scu.c
++++ b/hw/misc/aspeed_scu.c
+@@ -20,6 +20,7 @@
+ #include "qemu/guest-random.h"
+ #include "qemu/module.h"
+ #include "trace.h"
++#include "qemu/units.h"
+ #include "target/arm/arm-powerctl.h"
  
-         self.vm.launch()
+ #define TO_REG(offset) ((offset) >> 2)
+@@ -164,6 +165,8 @@
+ #define AST2700_SSP_TSP_RST_RB          BIT(8)
+ #define AST2700_SSP_TSP_RST_HOLD_RB     BIT(9)
+ #define AST2700_SSP_TSP_RST_SRC_RB      BIT(10)
++#define AST2700_SCU_TSP_CTRL_1          TO_REG(0x168)
++#define AST2700_SCU_TSP_REMAP_SIZE_2    TO_REG(0x194)
+ #define AST2700_SCU_SYS_RST_CTRL_1      TO_REG(0x200)
+ #define AST2700_SCU_SYS_RST_CLR_1       TO_REG(0x204)
+ #define AST2700_SCU_SYS_RST_SSP         BIT(30)
+@@ -1028,6 +1031,27 @@ static void aspeed_ast2700_scu_write(void *opaque, hwaddr offset,
+         memory_region_set_size(mr, data);
+         memory_region_transaction_commit();
+         break;
++    case AST2700_SCU_TSP_CTRL_1:
++        mr = a->tsp_remap;
++        if (a->tsp_cpuid < 0 || mr == NULL) {
++            return;
++        }
++        data &= 0x7fffffff;
++        memory_region_transaction_begin();
++        memory_region_set_alias_offset(mr,
++                                       ((uint64_t) data << 4) & 0x3ffffffff);
++        memory_region_transaction_commit();
++        break;
++    case AST2700_SCU_TSP_REMAP_SIZE_2:
++        mr = a->tsp_remap;
++        if (a->tsp_cpuid < 0 || mr == NULL) {
++            return;
++        }
++        data &= 0x3fffffff;
++        memory_region_transaction_begin();
++        memory_region_set_size(mr, data);
++        memory_region_transaction_commit();
++        break;
+     case AST2700_SCU_SYS_RST_CTRL_1:
+         if (a->ssp_cpuid < 0) {
+             return;
+@@ -1107,6 +1131,8 @@ static const uint32_t ast2700_a0_resets[ASPEED_AST2700_SCU_NR_REGS] = {
+     [AST2700_SCU_SSP_REMAP_ADDR_2]  = 0x00000000,
+     [AST2700_SCU_SSP_REMAP_SIZE_2]  = 0x05880000,
+     [AST2700_SCU_TSP_CTRL_0]        = 0x000007FE,
++    [AST2700_SCU_TSP_CTRL_1]        = 0x42E00000,
++    [AST2700_SCU_TSP_REMAP_SIZE_2]  = 0x02000000,
+     [AST2700_SCU_SYS_RST_CTRL_1]    = 0xFFC37FDC,
+     [AST2700_SCU_SYS_RST_CTRL_2]    = 0x00001FFF,
+     [AST2700_SCU_HPLL_PARAM]        = 0x0000009f,
+@@ -1152,6 +1178,12 @@ static void aspeed_ast2700_scu_reset_hold(Object *obj, ResetType type)
  
-@@ -31,6 +31,12 @@ def disable_kernel_crypto_selftest(self):
-          exec_command_and_wait_for_pattern(self,
-             'setenv bootargs "${bootargs} cryptomgr.notests=1"', '=>')
- 
-+    def enable_ast2700_ssp_tsp(self):
-+        exec_command_and_wait_for_pattern(self,
-+            'setenv bootcmd "mw 12c02204 40000000; mw 12c02120 1; '
-+            'mw 12c02224 00000200; mw 12c02160 1; run bootspi"', '=>')
-+        exec_command_and_wait_for_pattern(self, 'saveenv', 'OK')
-+
-     def enable_ast2700_pcie2(self):
-         exec_command_and_wait_for_pattern(self,
-             'cp 100420000 403000000 900000', '=>')
-@@ -48,6 +54,7 @@ def verify_openbmc_boot_and_login(self, name):
-         wait_for_console_pattern(self, 'Hit any key to stop autoboot')
-         exec_command_and_wait_for_pattern(self, '\012', '=>')
-         self.disable_kernel_crypto_selftest()
-+        self.enable_ast2700_ssp_tsp()
-         self.enable_ast2700_pcie2()
-         wait_for_console_pattern(self, 'Starting kernel ...')
- 
-@@ -55,16 +62,6 @@ def verify_openbmc_boot_and_login(self, name):
-         exec_command_and_wait_for_pattern(self, 'root', 'Password:')
-         exec_command_and_wait_for_pattern(self, '0penBmc', f'root@{name}:~#')
- 
--    def load_ast2700fc_coprocessor(self, name):
--        load_elf_list = {
--            'ssp': self.scratch_file(name, 'zephyr-aspeed-ssp.elf'),
--            'tsp': self.scratch_file(name, 'zephyr-aspeed-tsp.elf')
--        }
--
--        for cpu_num, key in enumerate(load_elf_list, start=4):
--            file = load_elf_list[key]
--            self.vm.add_args('-device',
--                             f'loader,file={file},cpu-num={cpu_num}')
- 
-     ASSET_SDK_V1103_AST2700 = Asset(
-             'https://github.com/AspeedTech-BMC/openbmc/releases/download/v11.03/ast2700-default-image.tar.gz',
-@@ -123,6 +120,14 @@ def start_ast2700fc_test(self, name):
-                 'addr': '0x400000000',
-                 'file': self.scratch_file(name, 'u-boot.bin')
-             },
-+            {
-+                'addr': '0x42C000000',
-+                'file': self.scratch_file(name, 'zephyr-aspeed-ssp.bin')
-+            },
-+            {
-+                'addr': '0x42E000000',
-+                'file': self.scratch_file(name, 'zephyr-aspeed-tsp.bin')
-+            },
-             {
-                 'addr': '0x430000000',
-                 'file': self.scratch_file(name, 'trusted-firmware-a',
-@@ -144,13 +149,11 @@ def start_ast2700fc_test(self, name):
-             self.vm.add_args('-device',
-                              f'loader,addr=0x430000000,cpu-num={i}')
- 
--        self.load_ast2700fc_coprocessor(name)
-         self.do_test_aarch64_aspeed_sdk_start(
-                 self.scratch_file(name, 'image-bmc'))
- 
-     def start_ast2700fc_test_vbootrom(self, name):
-         self.vm.add_args('-bios', 'ast27x0_bootrom.bin')
--        self.load_ast2700fc_coprocessor(name)
-         self.do_test_aarch64_aspeed_sdk_start(
-                 self.scratch_file(name, 'image-bmc'))
+     if (a->tsp_cpuid >= 0) {
+         arm_set_cpu_off(a->tsp_cpuid);
++        if (a->tsp_remap) {
++            memory_region_transaction_begin();
++            memory_region_set_alias_offset(a->tsp_remap, 0x2e000000);
++            memory_region_set_size(a->tsp_remap, 32 * MiB);
++            memory_region_transaction_commit();
++        }
+     }
+ }
  
 -- 
 2.56.1

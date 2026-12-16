@@ -1,79 +1,76 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 056D2606A31F
-	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 10:48:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 535D7606A31F
+	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 10:48:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=abvpxDpy
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=K5BhZJuf
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdmYH-0002bE-QU; Wed, 16 Dec 2026 05:48:05 -0500
+	id 1xdmYF-0002Zm-3z; Wed, 16 Dec 2026 05:48:03 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdmYF-0002a3-W4
- for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:48:04 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdmYD-0002YX-RE
+ for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:48:01 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdmYE-0005Bh-DX
- for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:48:03 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdmYB-0004jh-M8
+ for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:48:01 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797418081;
+ s=mimecast20190719; t=1797418078;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=wVPtcrvnKSSrT3t8SD9bjFlaT1EhcxcmULxuaiuJEO8=;
- b=abvpxDpyhBSsMF4xIyNojvxkEoIjWm9w8Yy9a7cGR3ODL5sqT1G3SVhwEe5qYsrurG0Z71
- 2+NGFkCweZFE+UOzagQ5PRBTrdnfH74i/BOMnCD6qQaMbCAjP1IMsjQv3196w4Zk9T4Vwc
- /lF6KUNHaoyFAtp4QqXYPzROkfPDy9U=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ bh=UQ4sed4tV0G2XDMo4+100VMb9rKP5rLmznO7eTnZ+GQ=;
+ b=K5BhZJufIXbV5Qtri8C/G0+y3BfWkI02ehOUy9+olpe+96KI8gF8A9RjyAgcSilbktFeBn
+ 8jCx26aezI/SpYCOeaYWWLkgSXJLBXsicN3jkx2nXZsa+pR8Yutp8f4v6zS1371a5SLPzR
+ 8V6L2bdFgN4zZ4ol6siehMlHrY9Uq/w=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-653-uxOQHMBFMmKVvwHtjgJwug-1; Wed,
- 16 Dec 2026 10:47:56 +0000
-X-MC-Unique: uxOQHMBFMmKVvwHtjgJwug-1
-X-Mimecast-MFC-AGG-ID: uxOQHMBFMmKVvwHtjgJwug_1797418074
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-465-uzGUFQxdPomX5uj7wCHdhg-1; Wed,
+ 16 Dec 2026 10:47:53 +0000
+X-MC-Unique: uzGUFQxdPomX5uj7wCHdhg-1
+X-Mimecast-MFC-AGG-ID: uzGUFQxdPomX5uj7wCHdhg_1797418071
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 6DDE8195608C; Wed, 16 Dec 2026 10:47:54 +0000 (UTC)
+ by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 718E2180047A; Wed, 16 Dec 2026 10:47:51 +0000 (UTC)
 Received: from circe.redhat.com (unknown [10.44.32.40])
  by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 1381B1956086; Wed, 16 Dec 2026 10:47:51 +0000 (UTC)
+ id F10D21956086; Wed, 16 Dec 2026 10:47:48 +0000 (UTC)
 From: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
 To: qemu-arm@nongnu.org,
 	qemu-devel@nongnu.org
-Cc: Jamin Lin <jamin_lin@aspeedtech.com>,
- =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@kaod.org>
-Subject: [PULL 02/16] hw/arm/ast27x0: Start SSP in powered-off state to match
- hardware behavior
-Date: Wed, 16 Dec 2026 11:47:30 +0100
-Message-ID: <20261216104744.4051142-3-clg@redhat.com>
+Cc: Jamin Lin <jamin_lin@aspeedtech.com>, Kane Chen <kane_chen@aspeedtech.com>,
+ =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@kaod.org>,
+ =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
+Subject: [PULL 01/16] hw/arm/aspeed_ast1700: Correct AST2700 SCU to SCUIO
+Date: Wed, 16 Dec 2026 11:47:29 +0100
+Message-ID: <20261216104744.4051142-2-clg@redhat.com>
 In-Reply-To: <20261216104744.4051142-1-clg@redhat.com>
 References: <20261216104744.4051142-1-clg@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-X-Mimecast-MFC-PROC-ID: a1qYsIFfA1CIwDr1wI4rvC_r55w-IAI0QsfPnLIBIHA_1797418074
+X-Mimecast-MFC-PROC-ID: pr_Yb-X6hBlSlBSD9WFEnycIDf5hkYdrW87dnFKmn8w_1797418071
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=170.10.129.124; envelope-from=clg@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -9
-X-Spam_score: -1.0
-X-Spam_bar: -
-X-Spam_report: (-1.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
+X-Spam_score_int: -42
+X-Spam_score: -4.3
+X-Spam_bar: ----
+X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -88,51 +85,107 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Jamin Lin <jamin_lin@aspeedtech.com>
 
-In the previous design, both the PSP and SSP were started together during
-SoC initialization. However, on real hardware, the SSP begins in a powered-off
-state. The typical boot sequence involves the PSP powering up first, loading
-the SSP firmware binary into shared memory via DRAM remap, and then releasing
-the SSP reset and enabling it through SCU control registers.
+Per the AST1700 datasheet, its SCU register layout matches the AST2700
+SCUIO (I/O-die SCU), not the AST2700 SCU. Correct the I/O expander to
+instantiate TYPE_ASPEED_2700_SCUIO instead of TYPE_ASPEED_2700_SCU, and
+rename the "scu" field/property to "scuio" throughout
+aspeed_ast1700.c/h so the type change is clear at every call site.
 
-To more accurately model this behavior in QEMU, this commit sets the
-"start-powered-off" property for the SSP's ARMv7M core. This change ensures
-the SSP remains off until explicitly enabled via the SCU, simulating the
-real-world flow where the PSP controls SSP boot through SCU interaction.
-
+Fixes: b500ab00552da06566a505a397255f4c031670aa ("hw/arm/aspeed: Attach SCU device to AST1700 model")
 Signed-off-by: Jamin Lin <jamin_lin@aspeedtech.com>
-Reviewed-by: Cédric Le Goater <clg@redhat.com>
-Tested-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Reviewed-by: Kane Chen <kane_chen@aspeedtech.com>
 Reviewed-by: Cédric Le Goater <clg@kaod.org>
-Link: https://lore.kernel.org/qemu-devel/20261124055150.1328856-3-jamin_lin@aspeedtech.com
+Link: https://lore.kernel.org/qemu-devel/20261124055150.1328856-2-jamin_lin@aspeedtech.com
 Signed-off-by: Cédric Le Goater <clg@redhat.com>
 ---
- hw/arm/aspeed_ast27x0-ssp.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ include/hw/arm/aspeed_ast1700.h |  2 +-
+ hw/arm/aspeed_ast1700.c         | 22 +++++++++++-----------
+ 2 files changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/hw/arm/aspeed_ast27x0-ssp.c b/hw/arm/aspeed_ast27x0-ssp.c
-index 0238dc36725f..8d333ef3c14c 100644
---- a/hw/arm/aspeed_ast27x0-ssp.c
-+++ b/hw/arm/aspeed_ast27x0-ssp.c
-@@ -189,6 +189,13 @@ static void aspeed_soc_ast27x0ssp_realize(DeviceState *dev_soc, Error **errp)
-     qdev_connect_clock_in(armv7m, "cpuclk", s->sysclk);
-     object_property_set_link(OBJECT(&a->armv7m), "memory",
-                              OBJECT(s->memory), &error_abort);
-+    /*
-+     * The SSP starts in a powered-down state and can be powered up
-+     * by setting the SSP Control Register through the SCU
-+     * (System Control Unit)
-+     */
-+    object_property_set_bool(OBJECT(&a->armv7m), "start-powered-off", true,
-+                             &error_abort);
-     sysbus_realize(SYS_BUS_DEVICE(&a->armv7m), &error_abort);
+diff --git a/include/hw/arm/aspeed_ast1700.h b/include/hw/arm/aspeed_ast1700.h
+index d30483c88a69..878d9d542006 100644
+--- a/include/hw/arm/aspeed_ast1700.h
++++ b/include/hw/arm/aspeed_ast1700.h
+@@ -41,7 +41,7 @@ struct AspeedAST1700SoCState {
+     MemoryRegion sram;
+     AspeedSMCState spi;
+     AspeedADCState adc;
+-    Aspeed2700SCUState scu;
++    AspeedSCUState scuio;
+     AspeedGPIOState gpio;
+     AspeedSGPIOState sgpiom[AST1700_SGPIO_NUM];
+     AspeedI2CState i2c;
+diff --git a/hw/arm/aspeed_ast1700.c b/hw/arm/aspeed_ast1700.c
+index e5d5bf405623..d92d9ee46c79 100644
+--- a/hw/arm/aspeed_ast1700.c
++++ b/hw/arm/aspeed_ast1700.c
+@@ -21,7 +21,7 @@ enum {
+     ASPEED_AST1700_DEV_PWM,
+     ASPEED_AST1700_DEV_SRAM,
+     ASPEED_AST1700_DEV_ADC,
+-    ASPEED_AST1700_DEV_SCU,
++    ASPEED_AST1700_DEV_SCUIO,
+     ASPEED_AST1700_DEV_GPIO,
+     ASPEED_AST1700_DEV_SGPIOM0,
+     ASPEED_AST1700_DEV_SGPIOM1,
+@@ -38,7 +38,7 @@ static const hwaddr aspeed_ast1700_io_memmap[] = {
+     [ASPEED_AST1700_DEV_PWM]       =  0x000C0000,
+     [ASPEED_AST1700_DEV_SRAM]      =  0x00BC0000,
+     [ASPEED_AST1700_DEV_ADC]       =  0x00C00000,
+-    [ASPEED_AST1700_DEV_SCU]       =  0x00C02000,
++    [ASPEED_AST1700_DEV_SCUIO]     =  0x00C02000,
+     [ASPEED_AST1700_DEV_GPIO]      =  0x00C0B000,
+     [ASPEED_AST1700_DEV_SGPIOM0]   =  0x00C0C000,
+     [ASPEED_AST1700_DEV_SGPIOM1]   =  0x00C0D000,
+@@ -112,15 +112,15 @@ static void aspeed_ast1700_realize(DeviceState *dev, Error **errp)
+                         aspeed_ast1700_io_memmap[ASPEED_AST1700_DEV_ADC],
+                         sysbus_mmio_get_region(SYS_BUS_DEVICE(&s->adc), 0));
  
-     /* SDRAM */
+-    /* SCU */
+-    qdev_prop_set_uint32(DEVICE(&s->scu), "silicon-rev",
++    /* SCUIO */
++    qdev_prop_set_uint32(DEVICE(&s->scuio), "silicon-rev",
+                          s->silicon_rev);
+-    if (!sysbus_realize(SYS_BUS_DEVICE(&s->scu), errp)) {
++    if (!sysbus_realize(SYS_BUS_DEVICE(&s->scuio), errp)) {
+         return;
+     }
+     memory_region_add_subregion(&s->iomem,
+-                        aspeed_ast1700_io_memmap[ASPEED_AST1700_DEV_SCU],
+-                        sysbus_mmio_get_region(SYS_BUS_DEVICE(&s->scu), 0));
++                        aspeed_ast1700_io_memmap[ASPEED_AST1700_DEV_SCUIO],
++                        sysbus_mmio_get_region(SYS_BUS_DEVICE(&s->scuio), 0));
+ 
+     /* GPIO */
+     if (!sysbus_realize(SYS_BUS_DEVICE(&s->gpio), errp)) {
+@@ -175,7 +175,7 @@ static void aspeed_ast1700_realize(DeviceState *dev, Error **errp)
+         hwaddr wdt_offset = aspeed_ast1700_io_memmap[ASPEED_AST1700_DEV_WDT] +
+                             i * awc->iosize;
+ 
+-        object_property_set_link(OBJECT(&s->wdt[i]), "scu", OBJECT(&s->scu),
++        object_property_set_link(OBJECT(&s->wdt[i]), "scu", OBJECT(&s->scuio),
+                                  errp);
+         if (!sysbus_realize(SYS_BUS_DEVICE(&s->wdt[i]), errp)) {
+             return;
+@@ -206,9 +206,9 @@ static void aspeed_ast1700_instance_init(Object *obj)
+     object_initialize_child(obj, "ioexp-adc", &s->adc,
+                             "aspeed.adc-ast2700");
+ 
+-    /* SCU */
+-    object_initialize_child(obj, "ioexp-scu", &s->scu,
+-                            TYPE_ASPEED_2700_SCU);
++    /* SCUIO */
++    object_initialize_child(obj, "ioexp-scu", &s->scuio,
++                            TYPE_ASPEED_2700_SCUIO);
+ 
+     /* GPIO */
+     object_initialize_child(obj, "ioexp-gpio", &s->gpio,
 -- 
 2.56.1
 

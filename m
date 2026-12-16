@@ -1,110 +1,72 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24272606A32D
-	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 10:15:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2DD6606A31F
+	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 10:48:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M0gN7rEp
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fvVyjwDq
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdm1r-0007lt-BU; Wed, 16 Dec 2026 05:14:35 -0500
+	id 1xdmY9-0002VR-Ij; Wed, 16 Dec 2026 05:47:57 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xdm1p-0007lD-P2
- for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:14:33 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdmY8-0002Ua-9B
+ for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:47:56 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xdm1n-0000S6-Sg
- for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:14:33 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdmY6-0003qg-2i
+ for qemu-arm@nongnu.org; Wed, 16 Dec 2026 05:47:56 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797416070;
+ s=mimecast20190719; t=1797418073;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=McJfRXjuG9DsHK2nh2kO8M/vDSb6YQtz1cmDXn+m55Q=;
- b=M0gN7rEpZG6s+TQ0cw5C32lYiKbZ6BBljK5Oz20TAMKm9G4MIqsOazLBeqF+vsFC5a0aRs
- O6CSMs5SzCF8JqJJhPR3bMGy8EL1lLp8f6rT0vtxGKDX/LOfHqqqBD2CIXFKfZw4XG/xXK
- iyFtKQo9foVMWnY0q77o4FxvNHRk9l4=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-202-NBK12-3wN-CPqtbie5EH0A-1; Wed, 16 Dec 2026 10:14:28 +0000
-X-MC-Unique: NBK12-3wN-CPqtbie5EH0A-1
-X-Mimecast-MFC-AGG-ID: NBK12-3wN-CPqtbie5EH0A_1797416067
-Received: by mail-wm1-f70.google.com with SMTP id
- 5b1f17b1804b1-4994d67d0e3so12858775e9.2
- for <qemu-arm@nongnu.org>; Wed, 16 Dec 2026 02:14:28 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797416067; x=1798020867;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=McJfRXjuG9DsHK2nh2kO8M/vDSb6YQtz1cmDXn+m55Q=;
- b=bGnmqYrFozhBPehkqQveG3OgFLjW/VXJc5ShE6wDjngFz5sp8d/XkRpyZOw8H572B8
- 6QYbzo9IwYc1UrPrJP19HkJtqyZ6HB/+01pi6ju35eYGGZxD7dLsOsDQJJZrXHDBwA5N
- zGl96fk75ZhiLb5QUxezIAs85Rc+7L6SprOZd3KL54BG7ouabn5fOtRMv0HlyyofPsRV
- N4bLQxDqpQbgxU7AOXw1NN+8TPTrhdM+A0rdPbGg67hDIBZG1Zb9kZw4IJq3GvTMI6uR
- rAv8KKLXyaU2+prhmyUOvZa7hEmOfHeNY8WguyyE9d7azNBFsTl1QFquO98sp320YDPT
- 3PLg==
-X-Forwarded-Encrypted: i=1;
- AL+hErEa3PCQaCByIvoRuszW19q5nb5qtvuMjn1l+MNXxV7T6S5m/XLYDNOimuV3zg107QRZiPiDS4SHYg==@nongnu.org
-X-Gm-Message-State: AB4q+uEJSdL65PTTmzy0lS0216MY1C1VcuBonNLk6DLf3R8QTt7ewGZI
- M8ziCUCBpp1hgtlg135V8EGAHxCJPmTwOTOT1PigV3WiPYBit8502BjzfnjhyHyyldVXS8eLiCa
- DGVuk4ocsDuMYDt/X7RQil/Iorr9wTh732NUjG0tRBcAJmVvhFzyR1A==
-X-Gm-Gg: AZFdTZcUkjllcbpjy2V4LvulKEozV8wXkQ/uPNTOgZY/2prJipXi97p/Bdthh2fCRoI
- DWiPOwr9yqdR/4jnS6uOCFuHiEviWq0rtH2G5W1jM6AEj854iQh4YQyqgUoR/C+Hf22OcVuI8J4
- NxuvZuZSZqxO7zyUXYuytm6Thn7IzwzXYO8MrIpYxGGNP3yAyjupww1ovhlzl/E2UYJbsPgvRmW
- uZeK9geNI7XM+ZZjhyK1UzuqUZVcmYcHAEYQY8jpooxrY/kjrDfzFLLpaTfjVqQePH/icJf/i8r
- wKjH+vt+yqqQ9D1Q0euK7E2K74xWSmb90PsiOaenKq32me0eGu0VlfqiC4eUDwwF5y409qcOZCN
- qyGaPm+C0pq9wkmzaOQJuX/bbw7wQiVm042lGX+Y2m6kfKflissjTeUVxD3NJYnekPf3Z3ZjC7E
- eBwtyIMvGbSRDAtJOy0c/ccR6//Ik=
-X-Received: by 2002:a05:600c:348a:b0:4bb:5de1:e90f with SMTP id
- 5b1f17b1804b1-4bd936c96efmr33799715e9.31.1797416067206; 
- Wed, 16 Dec 2026 02:14:27 -0800 (PST)
-X-Received: by 2002:a05:600c:348a:b0:4bb:5de1:e90f with SMTP id
- 5b1f17b1804b1-4bd936c96efmr33799075e9.31.1797416066864; 
- Wed, 16 Dec 2026 02:14:26 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
- ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd8968fc11sm128736875e9.0.2026.12.16.02.14.25
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 16 Dec 2026 02:14:25 -0800 (PST)
-Message-ID: <c35aaf8b-fa97-4bcd-abc8-0ab5278550d9@redhat.com>
-Date: Wed, 16 Dec 2026 11:14:24 +0100
+ content-transfer-encoding:content-transfer-encoding;
+ bh=2lvMt8xrj2tzLItej6IoOgQMuimUuK02mmEqwiqFrA4=;
+ b=fvVyjwDqxxmdtz/KN+g7TjUwmO02J665TS0SPqZNAOaY8ArF8+v/+s9SAoq+bWf+H9U5LO
+ lfRKDau0sNpAumD9vcRk1mQbmztGTAk7ca1Byzmh1xrqja5sfM4lU2t79z5oCGzldJ5TJE
+ NnfUO4DRzbIfXcilHqf+7TAu4/t7T9A=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-379-1B9czS_6OAOuqc9Q-2tDzw-1; Wed,
+ 16 Dec 2026 10:47:49 +0000
+X-MC-Unique: 1B9czS_6OAOuqc9Q-2tDzw-1
+X-Mimecast-MFC-AGG-ID: 1B9czS_6OAOuqc9Q-2tDzw_1797418068
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 6DF001956040; Wed, 16 Dec 2026 10:47:48 +0000 (UTC)
+Received: from circe.redhat.com (unknown [10.44.32.40])
+ by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id 063A51956086; Wed, 16 Dec 2026 10:47:46 +0000 (UTC)
+From: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
+To: qemu-arm@nongnu.org,
+	qemu-devel@nongnu.org
+Cc: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
+Subject: [PULL 00/16] aspeed queue
+Date: Wed, 16 Dec 2026 11:47:28 +0100
+Message-ID: <20261216104744.4051142-1-clg@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v5 07/21] target/arm/kvm: handle writeback to DCZID_EL0
-To: Khushit Shah <khushit.shah@nutanix.com>, qemu-devel@nongnu.org,
- qemu-arm@nongnu.org, peter.maydell@linaro.org, eric.auger@redhat.com
-Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
- pbonzini@redhat.com, philmd@oss.qualcomm.com, armbru@redhat.com,
- eblake@redhat.com, zhao1.liu@intel.com, cohuck@redhat.com,
- skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
- jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org
-References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
- <20261208153936.1773531-8-khushit.shah@nutanix.com>
-From: Eric Auger <eauger@redhat.com>
-In-Reply-To: <20261208153936.1773531-8-khushit.shah@nutanix.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: a_h97AUhd5VAIkZgEV7P4Nz9R73CsRBMfUaGRobBo8c_1797416067
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+X-Mimecast-MFC-PROC-ID: jYP_ucgsoY3ldBjJfcJ97mdZi3goJr85fAqG2gRBNuI_1797418068
 X-Mimecast-Originator: redhat.com
-Content-Language: en-US
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=eauger@redhat.com;
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=clg@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -42
-X-Spam_score: -4.3
-X-Spam_bar: ----
-X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
+X-Spam_score_int: -9
+X-Spam_score: -1.0
+X-Spam_bar: -
+X-Spam_report: (-1.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -116,54 +78,79 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+The following changes since commit 88504569ca0b866453260fbc01f7990bbbf40b47:
 
+  Update version for v11.2.0 release (2026-12-16 19:23:46 +1100)
 
-On 12/8/26 4:39 PM, Khushit Shah wrote:
-> As DCZID_EL0 is not exposed by KVM, check values set by named CPU models
-> (or users) with the host value of the register. KVM does not trap this
-> register and the guest reads the host value. Hence, do not allow setting
-> any other value to the register.
-> 
-> Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
-Reviewed-by: Eric Auger <eric.auger@redhat.com>
+are available in the Git repository at:
 
-> ---
->  target/arm/kvm.c | 15 +++++++++++++++
->  1 file changed, 15 insertions(+)
-> 
-> diff --git a/target/arm/kvm.c b/target/arm/kvm.c
-> index 2253e7cc09..d908a14967 100644
-> --- a/target/arm/kvm.c
-> +++ b/target/arm/kvm.c
-> @@ -1316,6 +1316,21 @@ kvm_arm_set_idreg_field(ARMCPU *cpu, ARM64SysRegField *field,
->  
->      reg = &arm64_id_regs[index];
->  
-> +    if (index == DCZID_EL0_IDX) {
-> +        /* Not exposed by KVM; compare with the host value */
-> +        asm volatile("mrs %0, DCZID_EL0" : "=r" (current));
-> +        currentfv = extract64(current, lower, length);
-> +        if (currentfv != newfv) {
-> +            error_setg(errp,
-> +                "ID register field %s.%s: fail to apply new value=0x%"
-> +                PRIx64" (current is 0x%"PRIx64")",
-> +                reg->name, field->name, newfv, currentfv);
-> +            return -1;
-> +        }
-> +        *appliedfv = currentfv;
-> +        return 0;
-> +    }
-> +
->      kvm_idx = idregs_sysreg_to_kvm_reg(id_register_sysreg[index]);
->  
->      ret = read_sys_reg64(fd, &current, kvm_idx);
+  https://github.com/legoater/qemu/ tags/pull-aspeed-20261216
+
+for you to fetch changes up to 2c57048a3a09f70f9c6a02a62cfa5276e6f8300c:
+
+  tests/functional/arm/aspeed: Update buildroot images to 2026.11 (2026-12-16 10:00:44 +0100)
+
+----------------------------------------------------------------
+aspeed queue:
+
+* Fix the AST1700 SCU device to be the SCUIO variant
+* Add SSP/TSP power control and SDRAM remap support
+* Fix lost INTx interrupts in the ASPEED PCIe host
+* Add AST2700 PCIe EHCI support
+* Update the functional test eMMC image for the rainier machine
+* Update the functional test buildroot images to 2026.11
+
+----------------------------------------------------------------
+Cédric Le Goater (2):
+      tests/functional/arm/aspeed: Update rainier eMMC image
+      tests/functional/arm/aspeed: Update buildroot images to 2026.11
+
+Jamin Lin (14):
+      hw/arm/aspeed_ast1700: Correct AST2700 SCU to SCUIO
+      hw/arm/ast27x0: Start SSP in powered-off state to match hardware behavior
+      hw/arm/ast27x0: Start TSP in powered-off state to match hardware behavior
+      hw/arm/ast27x0: Add DRAM alias for SSP SDRAM remap
+      hw/arm/ast27x0: Add DRAM alias for TSP SDRAM remap
+      hw/misc/aspeed_scu: Implement SSP reset and power-on control via SCU registers
+      hw/misc/aspeed_scu: Implement TSP reset and power-on control via SCU registers
+      hw/misc/aspeed_scu: Add SCU support for SSP SDRAM remap
+      hw/misc/aspeed_scu: Add SCU support for TSP SDRAM remap
+      tests/functional/aarch64/test_aspeed_ast2700fc: Boot SSP/TSP via PSP and load binaries from DRAM
+      docs: Add support vbootrom and update Manual boot for ast2700fc
+      hw/pci-host/aspeed_pcie: Fix lost INTx interrupts
+      hw/usb/hcd-ehci-pci: Use DEFINE_TYPES
+      hw/usb/hcd-ehci-pci-aspeed: Add the AST2700 PCIe EHCI
+
+ docs/system/arm/aspeed.rst                         |  42 +++-
+ include/hw/arm/aspeed_ast1700.h                    |   2 +-
+ include/hw/arm/aspeed_coprocessor.h                |   2 +
+ include/hw/misc/aspeed_scu.h                       |   5 +
+ include/hw/pci-host/aspeed_pcie.h                  |   3 +
+ hw/arm/aspeed_ast1700.c                            |  22 +-
+ hw/arm/aspeed_ast27x0-fc.c                         |  16 ++
+ hw/arm/aspeed_ast27x0-ssp.c                        |  31 +++
+ hw/arm/aspeed_ast27x0-tsp.c                        |  24 ++
+ hw/misc/aspeed_scu.c                               | 259 ++++++++++++++++++++-
+ hw/pci-host/aspeed_pcie.c                          |  63 +++--
+ hw/usb/hcd-ehci-pci-aspeed.c                       | 118 ++++++++++
+ hw/usb/hcd-ehci-pci.c                              |  99 ++++----
+ hw/arm/Kconfig                                     |   1 +
+ hw/pci-host/trace-events                           |   6 +-
+ hw/usb/Kconfig                                     |   4 +
+ hw/usb/meson.build                                 |   1 +
+ tests/functional/aarch64/test_aspeed_ast2700fc.py  |  29 +--
+ .../arm/test_aspeed_ast2500_buildroot.py           |   4 +-
+ .../arm/test_aspeed_ast2600_buildroot.py           |   4 +-
+ tests/functional/arm/test_aspeed_rainier.py        |   4 +-
+ 21 files changed, 628 insertions(+), 111 deletions(-)
+ create mode 100644 hw/usb/hcd-ehci-pci-aspeed.c
 
 

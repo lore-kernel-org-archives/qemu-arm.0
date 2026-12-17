@@ -1,108 +1,112 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13328606A31D
-	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 22:37:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5023606A31D
+	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 22:40:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=nUYAx3l5
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pyUW12QX
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xeK6D-0005Cy-9x; Thu, 17 Dec 2026 17:37:21 -0500
+	id 1xeK8b-0000HH-7g; Thu, 17 Dec 2026 17:39:51 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeEno-0004Zm-Vn
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 11:58:24 -0500
-Received: from mail-yx1-xb136.google.com ([2607:f8b0:4864:20::b136])
+ id 1xeFk4-0006hP-KH
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 12:58:50 -0500
+Received: from mail-yw1-x1130.google.com ([2607:f8b0:4864:20::1130])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeEaC-0005OY-70
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 11:44:03 -0500
-Received: by mail-yx1-xb136.google.com with SMTP id
- 956f58d0204a3-680b4095ddaso1009413d50.0
- for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 08:43:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797525821; cv=none;
+ id 1xeFjw-00089Y-Ts
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 12:58:11 -0500
+Received: by mail-yw1-x1130.google.com with SMTP id
+ 00721157ae682-8b5981c4834so10009587b3.2
+ for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 09:57:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797530269; cv=none;
  d=google.com; s=arc-20260327;
- b=hHJEk/xEao0MX0MK2oklm2an6CbXC7/y0Mi4FDhITbuZX+F1CQF0vMdUponhDtVoy4
- Iu8TCigTmNx4QDHMmXt7hKZ7ZVIN5w1z4yesvi+Ssjrf8D+l/AjaQVQK746KAJx+IUB5
- 5AMXvfJCcN0N9XcquT6d27DU1NuKOLsx1zHP7dIU/Ge83DnhYM5Gp8NaiFiV2l45B037
- mY3PTP2wGbsG7AEwF+EAUgNnPJX4ldfYN3R52IeC85c/BsUtc8AnzfRD2Ts0du3MhL/p
- VaTwY5H9wcNlj5hBzEOlSxXIwfxDAjsvdPwYpXPf1odPV+3rN0+EY8Gqc7R1U4v68MLQ
- Ioag==
+ b=dPWsDN7bQro+nGmfcaWXE9xL7clS4SX8zhoRAhHrepVPIb3ZWgBprp7h6aycyz45RT
+ JXTwD4SSQoNOgWuhK6cJ8wPXao8cS4xVtjKt6c0U1HogihReRAVLhGJVzfotTLq3qt45
+ bMJi/LkRASVaI1Ud5SoTGzNYK6OdQPpPGuWWhRKkKIk62Nc1EPYkdrXdHHWHl9jHfuSN
+ 8YzPdT5wHbaCVuIMLzTvI5fWnbMRkw5OxJmSw/YVDefBssaOyl5PsLrDd5AuWGPaicSi
+ 9aXXVGe33soP+2Jx68PDIe6GC9/9zEytbz1gfGcwISPlXsyGXoVpuhBq6914TUk6GY8v
+ n1Cw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=g/E3C6DkwKoPjaqgXMsZn1F25tLbIACfaiOH66wT1Hk=;
- fh=waLPYpyCvzE/SR30gn5TxU2f2XjAJBl29ETi3ZbfR9M=;
- b=fDGEzdvUKOqpWgXeE5WmcltqzPufXYkGzAzknA1WEHYHD4xxBfnmfharbay1MGmvdg
- 3tYq9NUdEJjirts2dvxCLycliy/vDCMW1mW1bamKZzixVCrjq63I4fPQYoPINF+8gAQ2
- 3kSCUi70yUGIVz/tNE7dba21RsqaW5s+1RX5+hsflXx/yqMvMgJwn8cKIjH7sKhrGK8W
- BNkYUf4MKBhruXzulW4B4gGQKqNvQd+vxNAvYRvlLkxnT56z0A7xjTppXLx1eAJrXduD
- fQ10nKH3XlJsjE9R/jqSLNyA3AGYyKBA+I19FUL4sycxdxRrvE1EBbTgFYO1d/yZSz+8
- NZgQ==; darn=nongnu.org
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=JSMK/stFOm1Vy1H5wUAETC/kCyrs55R40l5tgaUluHA=;
+ fh=ASbcgmRwgVr6Z96w6kvQ0gi+0z13+vUFFFe7GNeygX8=;
+ b=fxHCYTyDd1OZEiq+xyjuVGPskeU3PskXx979oGrD1xhOvd8eLTnALKHG8KVK0iUIAc
+ ED6tGCXqqSXJt37aC+y2NufxdLHjn+1j0mib/mhvooIYiYyEuyOQB0ZjlvulF6XxGZDw
+ O6nFYu0OTJscyNkqBKm0WRP+FFacPOd2bWe9VM4b6RKyYZjws01U9+LKqM3d2FHUM8is
+ 2AgQl3taov0HtG8nZ4yQjGgbo8EpnBkl11neV85cIAVbOQcg+qGGCqsGJIEMcdcXltmd
+ Kg8lqHWK2ERBfI0QF+QuuMGnrVdHK5PBBvmK2le73EqPFQtcer9JhqaFi6DveBKBsbQH
+ oNew==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797525821; x=1798130621; darn=nongnu.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=g/E3C6DkwKoPjaqgXMsZn1F25tLbIACfaiOH66wT1Hk=;
- b=nUYAx3l5TBonnhGf2ewzEc/UlMgcdwge3RUMswOuLyfhs625RrTA0801up5gPy6bcW
- fQowV1t+Rf9t9Ow1ZwHB/uwv5lo7YovELKNkon9Fxn9E7TfW8r8DooNgArpC4CX7hNwu
- druChfVK9O/P3E48BA7ABaK96wcicaC5z7z3EmCa6mrgMPIYddzVwQG646zhnC+qgY4W
- yuFi+dyRzMti3OEoRamiut0JvgfJCnFxHR9/H0cAUyo4j6/u86Xgdf3kVihuClvYn3IO
- xseFsTCy6NQI0lqDlJ8H8UAlnNVN6Xn5SyFpH/oLfqE9Mp5c6M6gHQdt1tJvNwyYYET7
- dOkA==
+ d=linaro.org; s=google; t=1797530269; x=1798135069; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=JSMK/stFOm1Vy1H5wUAETC/kCyrs55R40l5tgaUluHA=;
+ b=pyUW12QX+De5X4xz+12J7BFdk133mg7jcQbPopr8zzGYfXS47PGdaewdq5um47vcAJ
+ CBLqoJ6KuR29jDsipOwAvaVju7FJDElCfQieiwp0VVBIKxsby/l9G91bBbWXWb5CvGba
+ /YqM4Xz0kjCgf2Qze4xyLFhgG6oiUkBwh1c/aFo5Oz1V/1+M+gkdso9h7pEaUsdvh90e
+ syXzNR28qNGLOhTFGnKiaHn2OOxPoEeianf43fTEjFBr5DSPg5DEZZv5y+sDtTqahjw1
+ 1znRDzKi7BEavdtESuXmiqpqogAR5Z179TjSfdPFj0J3ozWuMUZvVfMvfOZWJsX2ISuH
+ bC6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797525821; x=1798130621;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=g/E3C6DkwKoPjaqgXMsZn1F25tLbIACfaiOH66wT1Hk=;
- b=gZpvgFiyrEedlfGMO8qhqYuSQM1WD/9UIZZlFFR5A980GV7ua2HqBc3fdbeR9PBdZ4
- D+xM5Wx3fDcYKn5hKDFsoLpryzRFJIkO5KreyXFbaNXCWjvrGpA536Acv6uF+loMhud4
- 84pFrmNSbd9ZDJBMEih3w3SiLnLryyoK8ftnuO8C1k7IDtanRiAGTpfE6NUQwj7JhBmZ
- Tv8anOWnfAzVL+XCsLJ65k2QtBiIUES4ylHVsicSRou35OSXRmpI67Z73odkgzbvJsSU
- PtT1XPWsFkE+ba7j4oMTrhcKpWAu8KvUfXxw1jN+er+jh5xi6LOKvcBrcuF68NDx3pXp
- LDTw==
+ d=1e100.net; s=20260707; t=1797530269; x=1798135069;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=JSMK/stFOm1Vy1H5wUAETC/kCyrs55R40l5tgaUluHA=;
+ b=SAGr7JwQrA8l4WFPEQMFUZgoanxrf0gzI3bdEGVhAk6rO6KOOQJCeZv6jzosRB9YiG
+ LcQkhpzDL2XqVb4aHNU03KZ8S2b1lw+o7MFbUdvUgZy0DzSJ21Uam/b8EfFAFFDaw76O
+ SoPQzra3BAEWAZpFnbo39NYRXraEtn/mgcsdzOc5AH8dWLlPwOLWaxegLXkR4RWWyLAY
+ nD288xxq5inSnF2WYnpPjG0jK/jIb4aIWOrUzj6kPH2E/B1KSAMFGU4cC+3hVrHN4afC
+ 33TxBLJlT1/JyKm6VP/uq4n9knpQ7Ja41y1n6j62OH3xkCatwaxL94GIU3iGUs5xAJU7
+ Aa+Q==
 X-Forwarded-Encrypted: i=1;
- AL+hErE5QFvbdP7r9QxOoP4wajMt/sjRip+Z9envFynrTlzqOtemhk06aQ+S1gMp1tjoLucnnMGY8DGN5A==@nongnu.org
-X-Gm-Message-State: AB4q+uGza2dlv2zY/dnFSvZt9hLbgLrt5VzoHmnwmM0MBpwYhsgHIEQC
- 5du0lNxbvG6sCkd5OqnMSw6ir2uPqq4F0exGgUVjDGEegzRicGyAJhAZrUBKOueWDoqPUcqQtYD
- LGbwUwTxXM77tNcLGeSvMUJfPJXjR8H7HYTYpxV9mHw==
-X-Gm-Gg: AZFdTZchqo0Q9gXLNiRedV41tnZDRnZMUSfeySO1cDOHR3+EHEQTANdONFcTCJDohxz
- F4HPcMlcF8TNwuBun2WcvTIRANQCowP7zPiUiTL1Kh5CXrnLSLrroyRO9ZSX4AJxIhNWDESVHWQ
- WcS14tfwqxnLwwBB57KUPDhqjpC6qPEoRsWY4ivkKXw41wXNuS635ytQxB0nRjTmN00yxLZdARq
- nWwva+IDB1ionp2YbJHPWvuHZT7cnOHBzvBYpApFt8Zh1rigdRyLshkEbnMupivWSr5hLhwJ1Sh
- 0slWXpRmZfH/p5V5A2TXmBr9kXLUBOHVNO+lR+Xp5O253ZCypXEWgfa2yj6SZD8bwYzE/SU5AQv
- aRZ1TsdJRNEsqBMe1/+YLQ0HtHR3UaKd4zvPeAQz+Mg33WXEKeQRlcyN3InsHc9OIeCYW9xW7pG
- eJUetE0aoGmGwFfWGhqUHdGXPw32Qu0lxZ3NWhlTbw1Q==
-X-Received: by 2002:a05:690e:128d:b0:680:956e:432 with SMTP id
- 956f58d0204a3-680bd5e976dmr990943d50.76.1797525820977; Thu, 17 Dec 2026
- 08:43:40 -0800 (PST)
+ AL+hErEZHmNJS/JlaLcg0QMzHC2BLo8Nnvbt3eqJp/BqvqLxtyQgKhCMgxGaS3lZLvr4k5q4TqxjNZINbQ==@nongnu.org
+X-Gm-Message-State: AB4q+uExJWrpRx++c4SVZla/S9rorNwevFW1CQHsIry6y2LB8X5die71
+ HYcl81lXnF+W+64kpQcEW1s4aIc13uMuWzPWBAyygcDDMJtdMTObpLwAVfws/XEGwD9MzLPKAoH
+ S3EH/nyQiEsBpfTnrgJpi2/OhdJxvRQ6iUzoh1Po2CA==
+X-Gm-Gg: AZFdTZeiIStiqhcnTUADA8/KTEwmVokqBcln5hHHU1CAzQ+BeWLpEi1LS+BZoc6STI5
+ VtzqiOYp9n+XW0JaF0QtfuM14Udsb4F0UNZTFms7K2R0ZKFTT0I35/o9VLQtI/YxWnBkelHA6na
+ E8OjbzOXSl9TcEhd1D6+4rEVcRon19O2MI3pl0HgNkhqxO3Nlgxq6XQqQugou7y697oeFmELTUM
+ Y2h3NGDJF9D27K4QS+5qSzcvK95edfdMMkYXttj1WIsGHuRkjBcx4x+TKsigaYZ6+Nl6lriZZO7
+ oEv2izdNUw8O7BRmAny9eg2icmn+4AFGo1xkbJ8NWS/YG7imrh2cSm4sNm4SkVsitFkOhqEqLNt
+ +mLjobMDKUkxXhfUpr58CJHUUnUZHmwXl7qiKajuNfmEM0kDMxvpCMm/5lksD6ScQpuU1L3wI/J
+ p63ekRMWOlS3s4QnC64L6QgcInCsXMiPrUwKTJykUQMQ==
+X-Received: by 2002:a53:b119:0:b0:67d:e36c:6beb with SMTP id
+ 956f58d0204a3-680bd614b7dmr873412d50.96.1797530268703; Thu, 17 Dec 2026
+ 09:57:48 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261214062604.5171-1-q1969730106@gmail.com>
-In-Reply-To: <20261214062604.5171-1-q1969730106@gmail.com>
+References: <20261119221321.62258-1-philmd@oss.qualcomm.com>
+In-Reply-To: <20261119221321.62258-1-philmd@oss.qualcomm.com>
 From: Peter Maydell <peter.maydell@linaro.org>
-Date: Thu, 17 Dec 2026 16:43:29 +0000
-X-Gm-Features: Aa3M54otRGv5mpCED7Qhn0QOzsjWgCJuitlBI29AjbeFnYQnjnsfxHK7o9tVbOo
-Message-ID: <CAFEAcA_uZCYSOiDVJ1D8hXNTzuH=oYc9upGmcskvDh2O1FBFMw@mail.gmail.com>
-Subject: Re: [PATCH] hw/intc/arm_gic: Pass physical CPU id in
- gic_do_hyp_write()
-To: Wei Zhang <q1969730106@gmail.com>
-Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org
+Date: Thu, 17 Dec 2026 17:57:34 +0000
+X-Gm-Features: Aa3M54raGTmehWxG0ZU1UjtRf-uPjTtGB0WAwRo99esUX5KcvSNyGlgOeeL56jA
+Message-ID: <CAFEAcA_NtE1uBQTvaobWkGbG4daHMD8e9vQ_4OcB-djf0swwgA@mail.gmail.com>
+Subject: Re: [PATCH] target/arm: Include the overflowing event in PMU timer
+ delays
+To: =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>
+Cc: qemu-devel@nongnu.org, Aaron Lindsay <aaron@os.amperecomputing.com>, 
+ qemu-arm@nongnu.org
 Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b136;
- envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb136.google.com
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1130;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x1130.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -114,36 +118,70 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 14 Dec 2026 at 06:26, Wei Zhang <q1969730106@gmail.com> wrote:
+On Thu, 19 Nov 2026 at 22:13, Philippe Mathieu-Daud=C3=A9
+<philmd@oss.qualcomm.com> wrote:
 >
-> gic_do_hyp_write() passes id + GIC_NCPU to gic_hyp_write(), even though
-> gic_hyp_write() expects a physical CPU index (0 .. GIC_NCPU - 1),
-> indexes s->h_hcr[cpu], s->h_apr[cpu], and s->h_lr[lr_idx][cpu] directly,
-> and computes vcpu = cpu + GIC_NCPU internally.
+> pmevcntr_op_finish() passes the number of events remaining minus
+> one. When it reaches zero, the instruction event converts that to
+> a zero delay and no timer is armed. Add the overflowing event to
+> avoid the last event leaving the PMU interrupt pending forever.
 >
-> As a result, writes through processor-specific GICH windows offset into
-> the next list register (GICH_LR<n> lands in GICH_LR<n+1>) and access
-> other per-CPU GICH arrays out of bounds.
->
-> Pass id directly, matching gic_do_hyp_read().
->
-> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5171
-> Signed-off-by: Wei Zhang <q1969730106@gmail.com>
+> Fixes: 4e7beb0cc0f3 ("target/arm: Add a timer to predict PMU counter over=
+flow")
+> Signed-off-by: Philippe Mathieu-Daud=C3=A9 <philmd@oss.qualcomm.com>
 > ---
->  hw/intc/arm_gic.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  target/arm/cpregs-pmu.c | 7 ++++++-
+>  1 file changed, 6 insertions(+), 1 deletion(-)
+>
+> diff --git a/target/arm/cpregs-pmu.c b/target/arm/cpregs-pmu.c
+> index 46df6597b1ab..9e27c38f855f 100644
+> --- a/target/arm/cpregs-pmu.c
+> +++ b/target/arm/cpregs-pmu.c
+> @@ -106,7 +106,12 @@ static uint64_t instructions_get_count(CPUARMState *=
+env)
+>  static int64_t instructions_ns_per(uint64_t icount)
+>  {
+>      assert(icount_enabled() =3D=3D ICOUNT_PRECISE);
+> -    return icount_to_ns((int64_t)icount);
+> +    /*
+> +     * The caller passes the events left minus one, and a zero result is
+> +     * not armed: with a timer due exactly when the count is reached, th=
+e
+> +     * last event would raise no interrupt.  Wait for the overflowing on=
+e.
+> +     */
+> +    return icount_to_ns((int64_t)(icount + (icount !=3D UINT64_MAX)));
 
+The documentation of the pm_event ns_per_count method says:
 
+    /*
+     * Return how many nanoseconds it will take (at a minimum) for count ev=
+ents
+     * to occur. A negative value indicates the counter will never overflow=
+, or
+     * that the counter has otherwise arranged for the overflow bit to be s=
+et
+     * and the PMU interrupt to be raised on overflow.
+     */
 
-Applied to target-arm.next, thanks.
+What does it mean for this method to be called with a zero argument?
+"Time for no events to occur" would be 0 for everything, presumably.
+If 0 is supposed to mean something here we should document that.
 
+cycles_ns_per() also returns 0 for a 0 input -- is that case wrong also?
+
+I haven't looked too closely at the code, but maybe the problem
+is in the caller? If we've exactly hit the point where the counter
+overflows, shouldn't we handle that immediately, rather than
+setting a timer in the future ?
+
+thanks
 -- PMM
 

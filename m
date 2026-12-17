@@ -1,108 +1,107 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB708606A329
-	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 14:16:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 641C5606A31D
+	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 14:20:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IG/QltDi
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZR8RQ9uM
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xeCHN-000488-LT; Thu, 17 Dec 2026 09:16:22 -0500
+	id 1xeCL4-0004lg-1F; Thu, 17 Dec 2026 09:20:10 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeCHK-00046p-5N
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 09:16:18 -0500
-Received: from mail-yw1-x112b.google.com ([2607:f8b0:4864:20::112b])
+ id 1xeCKT-0004g0-Hi
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 09:19:39 -0500
+Received: from mail-yx1-xb129.google.com ([2607:f8b0:4864:20::b129])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeCHI-0001TG-Dz
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 09:16:17 -0500
-Received: by mail-yw1-x112b.google.com with SMTP id
- 00721157ae682-8b7d5547177so7427287b3.0
- for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 06:16:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797516975; cv=none;
+ id 1xeCKQ-0005Xo-NY
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 09:19:32 -0500
+Received: by mail-yx1-xb129.google.com with SMTP id
+ 956f58d0204a3-68081eb31cfso594356d50.0
+ for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 06:19:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797517166; cv=none;
  d=google.com; s=arc-20260327;
- b=Xx41XKIOzfPYJCIIJvEOxPyZpZwpLBathC4HEExUjFZY2LdtCn68eC+zd8Hps6xsI0
- uu+qjyft3xKiLm1qerQ4x2R/f/E2kBXhhlCdKC0yJKxilYk4dgOXnYTZ+QfQf3Jj+tbt
- owzZ4queH1XLhSCwSxJGC7iX0l2qJt7sykY6yOweoquvPbN1Z03vhSN0SnvN1X2qadAf
- k9fq5x7rT49KBgJFIjkLmn8TBh3XRKir4SXb1sPueQRBdz6Qv2pzgr83txGwUwLOY4Sk
- o9EKgyXlMOYWcj00T+OKmug5Q+tSA81r5TkpEiGY0Qfy3xtI62/Pc0lB1YZz7/RtAo2y
- c4CA==
+ b=FFmclGmQfJt7IFQQgG0/Xp2IJ2bX1P8bZi0tSytPHWekerNZUGesvyZc7pvrlAMQW2
+ jBaoW/2BvP+seJIv5EPruCwByZ/hUd7la+ehiY3I9W248A6Kjv8X6clKbRFmMifkhnG4
+ zH+6vYtUJHrY/YfWMLOk9oUDiTZ7/LKtdHHh0QOa4pECuzK8m9Zw99L3IgxERmdmv2mS
+ QshL9Uc2y/DqNcY7isJokmrQKLDhlJZVFrtbdhQkh3dWYd3a9q2r3EGGHVt8zcw9fXmL
+ u5sT1GtUno2ZafDN/VY93Mygx+Pm12ysEou20Q/XfLy4QDQN4zmOdgs6uXC0U9PZIhYs
+ xuxQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:in-reply-to:references
  :mime-version:dkim-signature;
- bh=MRQp+p7A1y7AYpdOUxUq/17z7088o/Qs4vzP1+AM9io=;
- fh=TI4wlVUlscb+EoB9D5isUf30zHvtiJh1hxDx58j1Srk=;
- b=GMWo5uqsnGMWHqKrUX/DjJWZ7i9LCLFqkjL2cAhirLPEFWcvcSiOZiFXuPqKn5nCSp
- CPzT7IkUHQe37AyMvx2gGPLZfVa48n7gJmn1NS21p2+bCQdyBKXivBU/dyizTeM960Tk
- 35ae+PKSjJtoY+r8zxnshnbUcOlRNpxOazY2A8MEuBLV+miUWWUa/QukheEsRTr6d2CQ
- ScFSCI38i4hRn4NAowsl4USCJhRbm6EFMjKNMCV5aHceklQEtQQEq2lCeFBoqP40rCd4
- JXkFqhPZxg6u/F0VZJrfhrmgreSgk7UHFLVUDQpnzop8Ps6dUj20XSDNPjitiqD0TLYv
- vczA==; darn=nongnu.org
+ bh=0XASL3ixw44LzzRyLjzlos3M2BUdBYSmLD0CTRdzQOg=;
+ fh=vOozkQNwNGAJzCxxvltwKjHGi8Ty7jufrLiEnpGAbEw=;
+ b=LH9K2Ky/WFZ4erV+OzTmA8sFy6flf1Dy6E7pYkSE9WrNvrgcSyLEFX5qFK8A7+CWQN
+ IuG1LcJtbHFfkyGwa2lKRPVixgLTQcwARC6gU5zDCvwPUFqq+1XRK9lNthvD847I4Nn6
+ ipwF0eBgMVLWcCVmE7qPUFb4S5eb/75ZxSwQs2+biBB5NqHPYzPRk4L2ljiXimQcHeb3
+ DxqmAHMfSEikaZvk9iFU36IVfItI01W2lZWzikji9h/XVSfkMgZt5gKQW6fWnP9jH1On
+ tvGsPz4e9Jyl+vNM/Dn3Frc+XH/YXwPHLQVAAkHcaJErb5L+OO857HzuoDxmOAX37VAH
+ qSrA==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797516975; x=1798121775; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797517166; x=1798121966; darn=nongnu.org;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=MRQp+p7A1y7AYpdOUxUq/17z7088o/Qs4vzP1+AM9io=;
- b=IG/QltDiHD1SSrt5LIVGPwd1he2+3MrfgpFIQG90gDSCtkBgwoIqMlciko36A88pWq
- FbyUM+iApoHnoKHdRUekBE7wYK9oaWTP39jcD8UJXCpVZe2t9uShrcRbrRdRcry3dnrT
- VbmFff0FqpTjeGgvPjyo3vo012R4XjmPK1eUCAT2nmjlbCsOukzmUqjqOfzf7YfDHP8W
- rSktH1wLnCkHYCRIkLiAGmgeoAEuvwo8yWYuPL4b8f+25pJ4MVOfQxA4NE6vMRvPwj3M
- MW+M6gGtBEuLWl7FOr2g6X11CZJH+iEWeo70ikHRjum0XjXSXcgDg1PbylX1Nhj2PHvL
- 2bEA==
+ :content-type; bh=0XASL3ixw44LzzRyLjzlos3M2BUdBYSmLD0CTRdzQOg=;
+ b=ZR8RQ9uMPtbU2wNXRKKC7SKVqwxYLgibb49uXyd20RFxuzqoOM75ribwGwyvxWEUin
+ 7+2tfbVTZow/oK44pBRCe4FMlAc/p2j0n74S3+OgYAocVKneksdyDOPRz4eVttCkdc4q
+ liVf7HYCmXr0ZBrl7Ox3h/rRxOPSDy5P0B2XYXsNpB2ToD5vYnC1qGcw9zXMKVpR89E8
+ BKzZ0ghp5dpaMoSmn3XG1ecH7wGZ84iDKQKkhLJfNy2yD1boY5WarNZD4FuFRs8rb6X/
+ 0R+tVLQKxBjR6AN/WnhchPOzYqgGL0xZfwo8AZdP9/vxihMj4vC0euKUtGy6cPPUgbm5
+ XirA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797516975; x=1798121775;
+ d=1e100.net; s=20260707; t=1797517166; x=1798121966;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=MRQp+p7A1y7AYpdOUxUq/17z7088o/Qs4vzP1+AM9io=;
- b=0w7zISF+4osSI+zL85wX5E2xJPA8N6e2AnqTWFmTuNZeNxvZfEMy2LinANk8iiW68V
- thbhL2SMDXOTHFWJxuqt5hMnolXOGuYZDnrflm7wdKvOQlGmpJxPoRoOvjN9AYHuv+yv
- Se//5Pn/OwRoDk/C8dc9mWFy46k0JEHprNt0pi5UBFFWiDXAYnA+rdSC9ZgeH7sbZMAm
- 1eXMGCE+A1QktDeQ+EmW2Z9klRo4/1jhslq/JVNtw4/10stcrj2u3lSujcRYFVcIqjUO
- RillyJT+zixMSfqUSfB8ZQX0IJhts87cQzwWgN7lU3ZP4SE12Hm4n7fyLWnpml1J6Z2T
- OR0w==
+ bh=0XASL3ixw44LzzRyLjzlos3M2BUdBYSmLD0CTRdzQOg=;
+ b=n6Fj3OlGop6EZH6mrYdpvXJSjPYFRvAzGP5ta5Ud3HO08e0eOOFMrkOLXEeI8wOTG8
+ oj/Wg86rGhm/rS1S2FlX/+QUpQt/RynYdQtzDXh/I2KazjZsZwqNLdcTTeMeiVqpzB14
+ SOsxEdFxfFn67wXnwlGUzXDzAgznDAXqg/fo3aAnqYUBXjhJ1CgZFYlFYgC3gycYCCDa
+ bdhoubcgMdwGM6YeQR0KQZhaMWiA/+nUC6b2yP+cjbEOmYZNetkzKFAFacS1Eq/7AGg5
+ teS6MSXc1TjPQyjXMAUsxHpwPnZ9d1BLAncJiHqHgo1dXnABqqAhPTqn+9lgRjBZjtgV
+ QwPw==
 X-Forwarded-Encrypted: i=1;
- AL+hErEDIAgINOTgukgNezakxRfz15kB45dVO49cPOlCy6PjTqMBqJU1yBzVsyTFZEtwh7p9gl0HgXQu+Q==@nongnu.org
-X-Gm-Message-State: AB4q+uFTnH/A4HluzyTZDaOElZWV76Ys2Xjvq077RS4htsUoIAS2wr/f
- NIr7313AQ9V+/bP6tem6DOmlpiIhrlYogtOddwEPPMrE2qqeuyYUJkUZKJzjeLFA1AQZJp8hmqM
- Ce7fzpFzTkn8y3FDS6ywgV9BkMkE1y8ETGgN0u66iHFqIWNOzJgaRNwTQ/w==
-X-Gm-Gg: AZFdTZeI7ThCoKp2r7HuUDS+HMc9QG3cBQl1ZUb67wJ+LoxPgb7N558jlnoiHgBSxiN
- PO1Pof4+B53fntSVlBLazzgfdTp5ScftRQUxTl/ezmh4ToU/jjDQlq0SfkULZ/M6UbRbINJ+Ye8
- zwcYbVPWEGzBMm4W9T0YWZ466e9YiqfwCkQnixgRnsHWgZrvF0cFmLg2/JKBw5vf1cycEYIQ7+f
- MftVTUY16ynhc7+GmfmTcRzAIHtR9eb7tng81U40ZlMNtGZu7KpYPdOs9ymx6BI68A2QT34WkiX
- lOvkf5P8h3OsyzYYn3dvOORMHkNlY52D3kbZyUjT3JK3gSZywptTqCPTPEF5QuSlq4AS+4SILiT
- 2i9sPFHm1rb00b3TbEfzWY1GSO0VmFnukPTwTb1TSpDUVyjx7xMfTmty0D+C4PREqrWJXKmycki
- y5YXHNb00K31XAWsUtqexhxQjqxwjQTzjwIAYQMdXWZA==
-X-Received: by 2002:a05:690c:8013:20b0:8b5:9d99:4ced with SMTP id
- 00721157ae682-8b7d8a143a3mr3710047b3.76.1797516974869; Thu, 17 Dec 2026
- 06:16:14 -0800 (PST)
+ AL+hErFDbK+HfvRPTIttWJEd6mDIYAAOgzft/EXdIOX1teruKDTgoNOKmscyok55AbY98DjcAzYMBBoCjw==@nongnu.org
+X-Gm-Message-State: AB4q+uEcLdws8XbEfxb6s4Wd1m3PLBoSB9DkvMJsKbWGJtRAke0UTQQ5
+ GsRUFPl8XYyuK3H+ELlusKApDCw/m74tVkhjIOzjhNyGcPmrS4B+hlR/4CACXHUGoEXigwCI6oU
+ 78NYLDsgOFEl+CMUfoOKWUljKcRMIirFHFYJNQRzqPw==
+X-Gm-Gg: AZFdTZdibB6JPN1TosnvrPzqfHD+n+Q8WJ21pL+8UR3VtMC82s1C9S3J7V1DuG0C4kC
+ 4tIv5ITRar1uhAQVUe6HMriUSGsfPDLGI9xkXsBYqh33BweTpDHURmh4IuiiMRZiZ8OfOAk4t3s
+ 4cBopyXyYJX1VupzMgFKPPOcLuIzJXkiXsWr3p0wixIefBMcna9m6pY5+1TZLPmv3CHUfPPyNKl
+ 9+Cwgb08+b+zC4B+lyBhN7Ek5mn9PplSXzaW+RKX82WxUgg+NHKy+lJYImi2jRoXeRsJlv6cn9r
+ 2/7o+bBvKN1V2HZ8VBrqynmUx628Bp/gEgOrueFmTWp3uQSr1j3+yQfF7q7ceyyDhkw4yfpWhln
+ s78gVfFEgm0EM4C0jep2O+nph41M5Tx+Zyp218bcs7PIeV7rtZJwwlfbPuK40ubV7MKaiY4kowC
+ FOKA+/PatbhhTb3vwOLAywmKpoI4sKSZTYGxX8IvzV22lLmq9a/6ukSzVrWBGt+OM=
+X-Received: by 2002:a05:690e:419a:b0:680:93fb:b1b9 with SMTP id
+ 956f58d0204a3-680bd495e47mr493424d50.31.1797517166322; Thu, 17 Dec 2026
+ 06:19:26 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261210094649.5121-1-q1969730106@gmail.com>
-In-Reply-To: <20261210094649.5121-1-q1969730106@gmail.com>
+References: <20261216162950.1100-1-jinvas@126.com>
+In-Reply-To: <20261216162950.1100-1-jinvas@126.com>
 From: Peter Maydell <peter.maydell@linaro.org>
-Date: Thu, 17 Dec 2026 14:16:02 +0000
-X-Gm-Features: Aa3M54oJ5VHQUMNV81xP8ffF-APjSM_HpQ4L2k4f-9AgMyxdryo_iJGPhy0h4n8
-Message-ID: <CAFEAcA8hA+b83w1dMm9mocU2nsUc_OPeGbt8TdF3z+NshwpXfQ@mail.gmail.com>
-Subject: Re: [PATCH RESEND] hw/intc/arm_gicv3_redist: Fix LPI bounds check in
- gicv3_redist_mov_lpi()
-To: Wei Zhang <q1969730106@gmail.com>
-Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org
+Date: Thu, 17 Dec 2026 14:19:14 +0000
+X-Gm-Features: Aa3M54oSXWg_kOGMC8S70et7qyKfeNRNIeDpGWxFg2HGOOFz1ASEQ67j7yorA-A
+Message-ID: <CAFEAcA-havx2HHbz68guuWgXUTTVEXnr9xBZef4FUh-xifvNLg@mail.gmail.com>
+Subject: Re: [PATCH] hw/intc/arm_gicv3: Fix out-of-bounds access on LPI EOI
+To: Jin Qi <jinvas@126.com>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org, qemu-stable@nongnu.org
 Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::112b;
- envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x112b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b129;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb129.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -114,53 +113,97 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 10 Dec 2026 at 13:19, Wei Zhang <q1969730106@gmail.com> wrote:
+On Wed, 16 Dec 2026 at 16:30, Jin Qi <jinvas@126.com> wrote:
 >
-> pendt_size in gicv3_redist_mov_lpi() is computed as 1ULL << (idbits + 1),
-> which is already the upper bound on supported LPI INTIDs rather than a
-> byte count. Dividing irq by 8 before comparing against pendt_size
-> accepts out-of-range LPI IDs up to 8 * pendt_size - 1, causing ITS MOVI
-> to read and modify guest memory past the source and destination LPI
-> pending tables and signal out-of-range LPIs.
+> icc_deactivate_irq() treats every irq >= GIC_INTERNAL as an SPI and
+> indexes the distributor's per-interrupt arrays with it.  Those arrays
+> (gicd_irouter_target, gicd_ipriority and the GICD_ISACTIVER bitmap)
+> only cover GICV3_MAXIRQ (1020) interrupts, while an LPI intid is
+> >= GICV3_LPI_INTID_START (8192).
 >
-> Reject INTIDs below GICV3_LPI_INTID_START or >= pendt_size, matching
-> gicv3_redist_lpi_pending().
-
-gicv3_redist_lpi_pending() does not have any check on the intid it is passed.
-
-> Fixes: 961b4912c133 ("hw/intc/arm_gicv3_its: Implement MOVI")
-> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5121
-> Signed-off-by: Wei Zhang <q1969730106@gmail.com>
+> Commit 17fb5e36aab ("hw/intc: GICv3 redistributor ITS processing")
+> allowed LPI intids through the bounds check in icc_eoir_write(),
+> relying on icc_activate_irq() to handle them.  The deactivation path
+> has no LPI case: icc_deactivate_irq() passes the LPI intid to
+> gicv3_gicd_active_clear() and gicv3_update(), which write and read out
+> of bounds and finally dereference a garbage gicd_irouter_target[]
+> pointer in gicv3_get_priority(), crashing QEMU with SIGSEGV.
+>
+> A guest may legitimately write an LPI intid to ICC_EOIR1_EL1, since
+> ICC_IAR1_EL1 can return an LPI intid.  Under TCG this happens when
+> LPIs are enabled (the virt machine sets has-lpi when it has an ITS).
+>
+> Add the missing LPI branch to icc_deactivate_irq(): the active state
+> of an LPI is not tracked in the distributor's GICD_ISACTIVER bitmap,
+> so there is nothing to clear there.  Also guard gicv3_update_noirqset()
+> against intids >= GICV3_MAXIRQ as a defensive measure.
+>
+> Fixes: 17fb5e36aab ("hw/intc: GICv3 redistributor ITS processing")
+> Cc: qemu-stable@nongnu.org
+> Signed-off-by: Jin Qi <jinvas@126.com>
 > ---
-> Note: Resending from Gmail because earlier attempts from 126.com timed
-> out against nongnu.org and never reached qemu-devel/qemu-arm.
-> Omitting direct maintainer Cc to avoid duplicate noise.
+>  hw/intc/arm_gicv3.c       |  9 +++++++++
+>  hw/intc/arm_gicv3_cpuif.c | 13 ++++++++++++-
+>  2 files changed, 21 insertions(+), 1 deletion(-)
 >
->  hw/intc/arm_gicv3_redist.c |    2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/hw/intc/arm_gicv3.c b/hw/intc/arm_gicv3.c
+> index e93c1df..d25ebf7 100644
+> --- a/hw/intc/arm_gicv3.c
+> +++ b/hw/intc/arm_gicv3.c
+> @@ -272,6 +272,15 @@ static void gicv3_update_noirqset(GICv3State *s, int start, int len)
+>      for (i = start; i < start + len; i++) {
+>          GICv3CPUState *cs;
 >
-> diff --git a/hw/intc/arm_gicv3_redist.c b/hw/intc/arm_gicv3_redist.c
-> index 90b238f..0ec5a1f 100644
-> --- a/hw/intc/arm_gicv3_redist.c
-> +++ b/hw/intc/arm_gicv3_redist.c
-> @@ -946,7 +946,7 @@ void gicv3_redist_mov_lpi(GICv3CPUState *src, GICv3CPUState *dest, int irq)
->                   idbits);
->
->      pendt_size = 1ULL << (idbits + 1);
-> -    if ((irq / 8) >= pendt_size) {
-> +    if (irq < GICV3_LPI_INTID_START || (uint32_t)irq >= pendt_size) {
->          return;
+> +        if (i >= GICV3_MAXIRQ) {
+> +            /*
+> +             * Defensive: the distributor's per-interrupt arrays are only
+> +             * GICV3_MAXIRQ entries long, so an intid beyond that must
+> +             * never be used to index them.
+> +             */
+> +            break;
+> +        }
+
+If this can't happen then assert it. If it can happen then it's
+not "defensive". Be less annoyingly verbose in comments.
+
+> +
+>          if (i == start || (i & 0x1f) == 0) {
+>              /* Calculate the next 32 bits worth of pending status */
+>              pend = gicd_int_pending(s, i & ~0x1f);
+> diff --git a/hw/intc/arm_gicv3_cpuif.c b/hw/intc/arm_gicv3_cpuif.c
+> index 02e1e7c..85d2820 100644
+> --- a/hw/intc/arm_gicv3_cpuif.c
+> +++ b/hw/intc/arm_gicv3_cpuif.c
+> @@ -1439,9 +1439,20 @@ static void icc_deactivate_irq(GICv3CPUState *cs, int irq)
+>      if (irq < GIC_INTERNAL) {
+>          cs->gicr_iactiver0 = deposit32(cs->gicr_iactiver0, irq, 1, 0);
+>          gicv3_redist_update(cs);
+> -    } else {
+> +    } else if (irq < GICV3_LPI_INTID_START) {
+>          gicv3_gicd_active_clear(cs->gic, irq);
+>          gicv3_update(cs->gic, irq, 1);
+> +    } else {
+> +        /*
+> +         * LPI: the active state of an LPI is not tracked by the
+> +         * distributor's GICD_ISACTIVER bitmap (which only covers the
+> +         * GIC_INTERNAL interrupts and the SPIs), but by the redistributor's
+> +         * LPI pending table, so there is nothing to clear here.
+> +         *
+> +         * In particular we must not use the LPI intid to index the
+> +         * distributor's per-interrupt arrays: those are only GICV3_MAXIRQ
+> +         * entries long, and an LPI intid is >= GICV3_LPI_INTID_START.
+> +         */
 >      }
 
-The fix looks OK.
+Don't create an "else" case to write a long essay in a comment.
 
+thanks
 -- PMM
 

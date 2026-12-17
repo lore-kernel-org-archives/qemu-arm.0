@@ -1,74 +1,73 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B1ED606A31D
-	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 22:52:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09DF0606A323
+	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 22:52:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GudBDSRz
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zFYvMif6
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xeKKr-0000aX-BH; Thu, 17 Dec 2026 17:52:32 -0500
+	id 1xeKKj-00070w-Ai; Thu, 17 Dec 2026 17:52:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xeJBB-0001vn-PZ
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 16:38:36 -0500
-Received: from mail-pj1-x102a.google.com ([2607:f8b0:4864:20::102a])
+ id 1xeJAw-0001q7-T4
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 16:38:21 -0500
+Received: from mail-pg1-x52e.google.com ([2607:f8b0:4864:20::52e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xeJB5-0001PI-Kt
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 16:38:21 -0500
-Received: by mail-pj1-x102a.google.com with SMTP id
- 98e67ed59e1d1-3b59bcb3301so938387a91.0
- for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 13:38:06 -0800 (PST)
+ id 1xeJAr-0000Tv-6k
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 16:38:08 -0500
+Received: by mail-pg1-x52e.google.com with SMTP id
+ 41be03b00d2f7-ce15b24ec2fso488892a12.3
+ for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 13:38:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797543486; x=1798148286; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=R6shKTPJO2OMKOtP1Scv42yaR7N4lg4logstoB5OC0Q=;
- b=GudBDSRzlJjgzWV64tkGyeZqMVk2SFHXaItC0yL0oMe2yMtSDYNsPoUzYVpnlAa1+v
- xxcfKdIjYIX35/O87f9128971bzGPaoiZrGGQ9OHBADWOzN0IH/BvFqBy14CcImjo66r
- wuYO4f2t3wb5RFXWS7l4hNpoGge5SsRIzUHnqZqcCxtRkB8CIAVW/3KTWkKww2AcQ8ic
- O9ZN0TOT+EKmm5PXCsLEOres1Gx/CiPDLF9PRsInxRppqf8Iuomn0C/HMW8RMEhE1KBj
- 41eYx5enKLq34qdgxkax5Aomb5RPHckDXgPp5D8asJ/MLM0bSR7mdK7kyr71Mw/rM4Dr
- rHMg==
+ d=linaro.org; s=google; t=1797543480; x=1798148280; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=7v+mvtw7sgz+IJWlQXB8LNZwB+CzmnmW108BLvbr2BI=;
+ b=zFYvMif6sROQbWC6RStIV1tBgs52oJM8JywBoO69adWQv/2x7IcyyAFraReb4AYMZC
+ BsVuzam8knc+4SGikl+CrVBDffjKs2sHER7BNk0RGu0+CnHDHTwbs9rq0LVF5SvU7N1M
+ M9Joe9QUfvtSeHW171XcGpiAHeFNf9VZk2NWDYyXFKQWUrfpOYV4gBUEiXYaHNWQDas8
+ fkh+3kpWN/7N0YzJm/4kN1n34fq9ddsEiOmTddHerKeUwvmJeQNRHfZhFH/3+Ak3fOre
+ rkcEpeXLtcl0cmBljAtq2ocmjBIJNEKeWzq9iu2Ecpr5R/e7XIklM1ggq2+3ukCsHUul
+ Yy8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797543486; x=1798148286;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=R6shKTPJO2OMKOtP1Scv42yaR7N4lg4logstoB5OC0Q=;
- b=Tzz6p6tuMJ9xxDnD7vXoQMsVULubfU4Okh3ZgShqKrNyZj6qr5hA4RuMha7iZO6iiF
- S6JKuy+1icdKVKzxnLqHHM/0ZmJsAwsvrUum2oobVAZPuqFpTCoh7ybk4p+4n2YtmA+V
- xiV9nHMn4mF7UWBDNthZ4YC7UWFVy4oE1aNUQqhhA/VsZWb1Qe0+4cwfy1zGjMvD8dh7
- OaAn/E3z0tC3Q4KnmEo12WffTespUzhdNATSUxO3qDr8HxczreV1439uqM3/26Ckd6c9
- 67AAXMZ34HsbuyaV8ZQM0I6tbwIDEXhpa37aKkgmJvmb42NAM4DupHl/kolx1fygiLPC
- K6+Q==
+ d=1e100.net; s=20260707; t=1797543480; x=1798148280;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=7v+mvtw7sgz+IJWlQXB8LNZwB+CzmnmW108BLvbr2BI=;
+ b=2eFiKGtvYhKAI/WYOGSBeBudgcr4k80lvcyxlPFPip5c7JYwkxEVEmO8G0A2svpurg
+ 9n4Bx7AvM8YDQwy9nHSgsE9AQVz7i/SexcBvVAlq/74TobPk7UP1qYjSP3PoNmEBIT46
+ DpLaMC9l8Hi7eX+M15KF4BTc21n4bHySVXH5DnLV0QD2QyzoxBPWiVWjrJlagXf0/Qml
+ 4H1IxDaG2xYwrDlYPf3nshNrwRrkmXxduW0A1SA3aZWcQCQvYuymflBpP/u4x9HRqCJF
+ 1RCZA6F7CdTInI0t8AXTzdKrpPDOsKQBcaRBah8K7f9T6t5VKbQ4lLrvxo9U08GaNx79
+ VkAg==
 X-Forwarded-Encrypted: i=1;
- AL+hErF5+HZZ+8DvBjP2sIQFRZIX8L1teI1cRb7SKmu9dG+uG80KDKoY8BG+ThC5bj9rcYLxeXnCWIfHhQ==@nongnu.org
-X-Gm-Message-State: AB4q+uFiky3tsyZmwexkEr79ZPhBScOL7xSSKg6N7NL4VL87cyjYXAQL
- Dc32D0AQReNHgye213hz8ZOkteVMJEEAsKTaQ0ZEm1lgyBl5P/KIqVj3LmeHkbWv6Ko=
-X-Gm-Gg: AZFdTZd4VBfrgIL/9AsFEgw1gNZ3fvy5WZn7k3AMAo4nImfqmhyjlTDtD622krHedrf
- 8xH3TRfKWpReMG9iXceQaRD81MCvTUikT1h4dtvP8UGzBe0f8qhjakGYJoFtq0T/bqOd+X6x93E
- 0ggr3sajpwruck5IlO3CKkE48cQS2RoGjsZzmhYvEls9pk1LA/ZdUYVmz2qV0pH1M5H+nMBcvvc
- 7RpjFVYtYRE1PNaORBiGA8d0aFP965VAxvfI1h2qO5OL1798GNqWMdYNqLTN1l5FdlbvEZkMUaM
- k80+u7xzQSwA0ye8kO90RJARUF3sOi08B7tGN/SKgVj8cBX9XhFsi8noRAXDKDuVcM6SjDgB0ml
- UmVuNtZ9qdXXOF5rOHPIJh1Snh0HaAJZgupE1BGkYrUHSK/aoCjwSkN6ad+74kcN8EAKw+b7MgU
- tmLncOLbfg6IOFaOSifOZIIo1RQdBZTydFjetkZnhxVthnuw0d9U6G7T4aH5axkg/25RSmVeVBN
- CtPsomJp9jSSe5qQkERUr1ttEHb9bRmKAzSv1Rd0zuDpodoLh+9MUjRGbMLmOSL0iLuXnP7n84X
- 2+tXmY8Ty0XQ9LqV3bwh9sZbKxYkYtslKlo9NhMtzsuss8VxcL1GSpXpxCO+vhaCte4tpHnANIw
- K
-X-Received: by 2002:a17:90b:3952:b0:3b4:fcba:8c50 with SMTP id
- 98e67ed59e1d1-3b97013dd72mr1566255a91.23.1797543485603; 
- Thu, 17 Dec 2026 13:38:05 -0800 (PST)
+ AL+hErGP8BIbfY57Owi83Fyja8zvEST9oY4N/lR1PlqzcST6m8WfMh+yft4s/VsaHuuOb/jBiCTAeCMDUA==@nongnu.org
+X-Gm-Message-State: AB4q+uHa1pd7JfJF6pkmYhPqZVbzCUa7C4GDGmKhVfkHwEvIQcq5lq1S
+ ez97K0H/7L4KXHA6NntuhbxGZ3yYpRDid7spRDDuJgsZPvM9vAyS/bXVCm76LS1fkY4=
+X-Gm-Gg: AZFdTZfLzeRfCuDlRSdW/XJVOnrpV0sPzQTXICu4ZdAQ7Vz9h2GsGPCTGLYF0sCFdTl
+ mdxS/kZ83T3BRStLhrk+T+yknNoUiLJUlr22N6a+Jk1AzCCp+pYiD/cHZnFK4kEczlW/H2li4Hi
+ 1Yb1Byh79S+U0Gxsqdy1sjdBVWDj36mqvUYyyi70uyJ1kU3kuQyxXUe5bqrSOC4kPV81u4krU4R
+ PNDEmD95plYwHZe8AiLePMnHwYMbHxFv7Zfy7aBy0GlvXdwZ5RV/BA93mlsL385+oTQ6nyf/VFG
+ 18CCrBmu7E7eq2wsCs06HweKyLRL+hznom145rI8gVGNEuxL1RYqPMSED3PRNme3vbqR3Znth2P
+ 03YTOB5YkFcVWpj1lit8FaIJ+DoaAOFpSWohZjlnBnEpbtK67LJgqNpwVHutsQTqKAJdC9dX8Ot
+ 3v9Lmmp5lOBP2juGc2fpfYeIll/SVwRCbvwRkSqNVNoHcI6jwXHgrvWRWqxojDVBrvX5uSs51X0
+ y9nnSvOjLyGemEyWkGkRUBFUIikpXTV7S/3KwJe0VteFhFAiQMWMvExdiG9VqxJ0UlFceeBeZ6O
+ mVBZcAfPXV8z0+rrVpcehdep+OCTs7g7VxWIVoiSqWWktyVlA3V4vhax+qAFjCIpwV0ZjpYjjJW
+ 3
+X-Received: by 2002:a17:90b:224c:b0:3b5:728d:2d30 with SMTP id
+ 98e67ed59e1d1-3b970299905mr2470280a91.40.1797543479570; 
+ Thu, 17 Dec 2026 13:37:59 -0800 (PST)
 Received: from p14s.cg.shawcable.net
  ([2604:3d09:148c:c800:7411:473e:e9cc:6c79])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b98910b424sm609991a91.0.2026.12.17.13.38.04
+ 98e67ed59e1d1-3b98910b424sm609991a91.0.2026.12.17.13.37.58
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 13:38:05 -0800 (PST)
+ Thu, 17 Dec 2026 13:37:59 -0800 (PST)
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
 To: berrange@redhat.com, kchamart@redhat.com,
  pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
@@ -78,17 +77,16 @@ To: berrange@redhat.com, kchamart@redhat.com,
 Cc: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org,
 	kvm@vger.kernel.org
-Subject: [PATCH v8 04/24] target/arm/kvm: Split kvm_arch_get/put_registers
-Date: Thu, 17 Dec 2026 15:37:37 -0600
-Message-ID: <20261217213757.2945959-5-mathieu.poirier@linaro.org>
+Subject: [PATCH v8 00/24] Add Realm support to QEMU-VMM 
+Date: Thu, 17 Dec 2026 15:37:33 -0600
+Message-ID: <20261217213757.2945959-1-mathieu.poirier@linaro.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217213757.2945959-1-mathieu.poirier@linaro.org>
-References: <20261217213757.2945959-1-mathieu.poirier@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102a;
- envelope-from=mathieu.poirier@linaro.org; helo=mail-pj1-x102a.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::52e;
+ envelope-from=mathieu.poirier@linaro.org; helo=mail-pg1-x52e.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -108,87 +106,109 @@ List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jean-Philippe Brucker <jean-philippe@linaro.org>
+This patchset provides minimal functionality to start a Realm VM
+from an Arm RME capable host using the following command line:
 
-For a Realm, KVM is much more restrictive on the registers a VMM can
-initialize.  To prepare for Realm VM initialization, split the get/put
-register functions for a non-secure VM in their own function.
+qemu-system-aarch64 \
+ -M confidential-guest-support=rme0,memory-backend=ram0 \
+ -object rme-guest,id=rme0 \
+ -object memory-backend-memfd,id=ram0,size=1G,share=on \
+ -cpu host -M virt -enable-kvm -M gic-version=3,its=on -nodefaults ..
 
-Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
-Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
----
- target/arm/kvm.c | 30 ++++++++++++++++++++++++++++--
- 1 file changed, 28 insertions(+), 2 deletions(-)
+It is a refactoring of Jean-Philippe Brucker's initial work dating from a while
+back.  It is based on Steven Price's latest work [1] and the integration branch
+that comes with it.  It is also compatible with Michael Roth's third revision of
+his work on guest-memfd convert-in-place [2], rebased to QEMU master.
 
-diff --git a/target/arm/kvm.c b/target/arm/kvm.c
-index 04dd85ee2776..5f40b665cb7d 100644
---- a/target/arm/kvm.c
-+++ b/target/arm/kvm.c
-@@ -2257,7 +2257,7 @@ static int kvm_arch_put_sve(CPUState *cs, uint32_t vq, bool have_ffr)
-     return 0;
- }
- 
--int kvm_arch_put_registers(CPUState *cs, KvmPutState level, Error **errp)
-+static int kvm_arm_put_core_regs(CPUState *cs, Error **errp)
- {
-     uint64_t val;
-     uint32_t fpr;
-@@ -2360,6 +2360,19 @@ int kvm_arch_put_registers(CPUState *cs, KvmPutState level, Error **errp)
-         return ret;
-     }
- 
-+    return 0;
-+}
-+
-+int kvm_arch_put_registers(CPUState *cs, KvmPutState level, Error **errp)
-+{
-+    int ret;
-+    ARMCPU *cpu = ARM_CPU(cs);
-+
-+    ret = kvm_arm_put_core_regs(cs, errp);
-+    if (ret) {
-+        return ret;
-+    }
-+
-     write_cpustate_to_list(cpu, true);
- 
-     if (!write_list_to_kvmstate(cpu, level)) {
-@@ -2442,7 +2455,7 @@ static int kvm_arch_get_sve(CPUState *cs, uint32_t vq, bool have_ffr)
-     return 0;
- }
- 
--int kvm_arch_get_registers(CPUState *cs, Error **errp)
-+static int kvm_arm_get_core_regs(CPUState *cs, Error **errp)
- {
-     uint64_t val;
-     unsigned int el;
-@@ -2545,6 +2558,19 @@ int kvm_arch_get_registers(CPUState *cs, Error **errp)
-     }
-     vfp_set_fpcr(env, fpr);
- 
-+    return 0;
-+}
-+
-+int kvm_arch_get_registers(CPUState *cs, Error **errp)
-+{
-+    int ret;
-+    ARMCPU *cpu = ARM_CPU(cs);
-+
-+    ret = kvm_arm_get_core_regs(cs, errp);
-+    if (ret) {
-+        return ret;
-+    }
-+
-     ret = kvm_get_vcpu_events(cpu);
-     if (ret) {
-         return ret;
+It was tested on the QEMU SBSA machine.
+
+For convenience a repository is hosted here [3], along with the TF-A [4],
+RMM [5] and kernel [6].  Instructions to compile and run the entire stack are
+here [7].
+
+Of all the issues raised by Gavin in this post [8], only the last one, i.e (5),
+has yet to be addressed.  The other ones have either been fixed or commented on.
+
+[1]. https://lore.kernel.org/kvm/20261216161749.161009-1-steven.price@arm.com/ 
+[2]. https://lore.kernel.org/kvm/20261007134323.1606088-1-michael.roth@amd.com/
+[3]. https://gitlab.com/Linaro/cca-public/qemu/-/tree/upstream-v8?ref_type=heads
+[4]. https://gitlab.com/Linaro/cca-public/tf-a/trusted-firmware-a/-/tree/cca/v13?ref_type=heads
+[5]. https://gitlab.com/Linaro/cca-public/rmm/-/tree/cca/v20?ref_type=heads
+[6]. https://gitlab.com/Linaro/cca-public/linux/-/tree/upstream-v7?ref_type=heads
+[7]. https://gitlab.com/Linaro/cca-public/build-instructions
+[8]. https://lore.kernel.org/kvm/20260903193611.1058589-1-mathieu.poirier@linaro.org/T/#ma596f1f403f045262a39cbddd796349eb7d02e63
+
+v7: https://lore.kernel.org/kvm/20261209201627.358877-1-mathieu.poirier@linaro.org/
+v6: https://lore.kernel.org/kvm/20261109223110.1619504-1-mathieu.poirier@linaro.org/
+v5: https://lore.kernel.org/kvm/20261002202026.1204110-1-mathieu.poirier@linaro.org/
+v4: https://lore.kernel.org/kvm/20260903193611.1058589-1-mathieu.poirier@linaro.org/
+v3: https://lore.kernel.org/kvm/20260825220101.3443954-1-mathieu.poirier@linaro.org/
+v2: https://lore.kernel.org/kvm/20260728192630.240375-1-mathieu.poirier@linaro.org/
+v1: https://lists.gnu.org/archive/html/qemu-devel/2026-07/msg02307.html
+
+Changes for V8:
+- Added a missing `return` statement to patch 14/24 (Kohei)
+- Fix compilation failure when CONFIG_USER_ONLY is set in 13/24 (Markus) 
+
+Jean-Philippe Brucker (20):
+  [NOT-FOR-MERGE] linux-headers: Add RME related definitions
+  target/arm: Add confidential guest support
+  target/arm/kvm: Split kvm_arch_get/put_registers
+  target/arm/kvm-rme: Initialize vCPU
+  target/arm/kvm: Create scratch Realm VM when requested
+  target/arm/kvm: Use kvm_vm_check_extension() where necessary
+  target/arm/kvm-rme: Keep track of images loaded in Realm memory
+  target/arm/cpu: Set number of breakpoints and watchpoints in KVM
+  target/arm/cpu: Set number of PMU counters in KVM
+  target/arm/cpu: Don't read Realm registers
+  hw/arm/virt: Set proper conduit method for Realms
+  hw/arm/virt: Embed Realm VM type with IPA address space
+  hw/arm/virt: Reserve one bit of guest physical address for RME
+  hw/arm/virt: Disable DTB randomness for confidential VMs
+  hw/arm/virt: Move virt_flash_create() to machvirt_init()
+  hw/arm/virt: Use RAM instead of flash for confidential guest firmware
+  target/arm/kvm-rme: Add DMA remapping for the shared memory region
+  docs/interop/firmware.json: Add arm-rme firmware feature
+  hw/arm/boot: Load DTB as is for confidential VMs
+  hw/arm/boot: Skip bootloader for confidential guests
+
+Lorenzo Pieralisi (1):
+  target/arm/kvm: Add support for PSCI 0.2 to 'features' flag
+
+Mathieu Poirier (3):
+  target/arm/kvm-rme: Add mechanic to initialize realms
+  target/arm/kvm-rme: Populate Realm with runtime images
+  target/arm/cpu: Don't adjust virtual counter for Realms
+
+ docs/interop/firmware.json                 |   5 +-
+ docs/system/arm/virt.rst                   |   9 +-
+ docs/system/confidential-guest-support.rst |   1 +
+ hw/arm/boot.c                              |  70 +++-
+ hw/arm/virt.c                              | 142 ++++++--
+ hw/core/loader.c                           |  24 ++
+ include/hw/arm/boot.h                      |   9 +
+ include/hw/arm/virt.h                      |   2 +-
+ include/hw/core/loader.h                   |  14 +
+ linux-headers/linux/kvm.h                  |  18 +-
+ qapi/qom.json                              |   1 +
+ target/arm/arm-qmp-cmds.c                  |   1 +
+ target/arm/cpu.c                           |   7 +
+ target/arm/cpu.h                           |   7 +
+ target/arm/cpu64.c                         | 135 +++++++
+ target/arm/kvm-rme.c                       | 395 +++++++++++++++++++++
+ target/arm/kvm-stub.c                      |   4 +
+ target/arm/kvm.c                           | 223 +++++++++++-
+ target/arm/kvm_arm.h                       |  10 +
+ target/arm/meson.build                     |   5 +-
+ 20 files changed, 1030 insertions(+), 52 deletions(-)
+ create mode 100644 target/arm/kvm-rme.c
+
 -- 
 2.53.0
 

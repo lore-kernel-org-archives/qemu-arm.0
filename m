@@ -1,117 +1,69 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 500CB606A322
-	for <qemu-arm@archiver.kernel.org>; Wed, 16 Dec 2026 22:01:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E32B606A680
+	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 08:48:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eRV+gwYo
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=QxkMiEAu
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xdx3k-0001vE-Qu; Wed, 16 Dec 2026 17:01:16 -0500
+	id 1xe7AK-0003QB-EA; Thu, 17 Dec 2026 03:48:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xdx3i-0001su-H0
- for qemu-arm@nongnu.org; Wed, 16 Dec 2026 17:01:14 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xe7AJ-0003Pw-3x; Thu, 17 Dec 2026 03:48:43 -0500
+Received: from canpmsgout11.his.huawei.com ([113.46.200.226])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xdx3e-0002Ix-Oy
- for qemu-arm@nongnu.org; Wed, 16 Dec 2026 17:01:14 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797458469;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=oAnQqhawET2rDOVs/V26ginOjYDqeXhsWXP3F12ORSI=;
- b=eRV+gwYo3nrDSdpM6MLI0QwiX9V10kGhq9JdTWKXwFelsAJcN/aGDUnWqx81aEl/FpLoP7
- 9AYcpYjdX/eqOrtWF/md/aZaew6qZIp2Rf2aPymSoeHnEU93xTnWT5BiBx3OEX3dqrv+BI
- j29N4b0NbVP4RbNdodJWjoUTV72+XT0=
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
- [209.85.160.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-350-ISyx18vDNsSa5sHXtLSDYg-1; Wed, 16 Dec 2026 22:01:06 +0000
-X-MC-Unique: ISyx18vDNsSa5sHXtLSDYg-1
-X-Mimecast-MFC-AGG-ID: ISyx18vDNsSa5sHXtLSDYg_1797458466
-Received: by mail-qt1-f199.google.com with SMTP id
- d75a77b69052e-5363763b556so2252061cf.3
- for <qemu-arm@nongnu.org>; Wed, 16 Dec 2026 14:01:06 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797458466; x=1798063266;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=oAnQqhawET2rDOVs/V26ginOjYDqeXhsWXP3F12ORSI=;
- b=bat4hiP9MHrsifIwaZnKV/n9YvONKNCVFsfXB1H1fS8O2Ff2jlTpwYG99VU9j5rqt3
- K43EbWTpUb9+8HJCytJS68M/akr4L7oUELQBFvJhx6e3l1THFcxyl2B9eLTz+xqSmNNE
- iVqPA3rj0/pYdsq3S2hLNFUjg2z1+r9o7u/++2O5SMn+zNMjDf9VMFM0cDYjEjAtoQKO
- 0xMMQPn6DMPYg+fZIGwPL3GMI7ruiRY0Vq/EAkAK0YZKKgFvXkDp2TLX6MIoQaqkhTS8
- uL6YuRtolJZ7CS70GKtImYdkLQ/FomtinLJIVlkwYOenmtyWo1oC3aSXePZedm3NBYYp
- 4BZg==
-X-Forwarded-Encrypted: i=1;
- AL+hErHgohB3vwk4POx2iWSmvQtiRSdlo1KEyOdzYd7h9YKzjfpHCYjgGJMyrGYthRDJIedQdJWxVIJ9mg==@nongnu.org
-X-Gm-Message-State: AB4q+uEIwGtknntuydiMyjR6f0FUc6G+y6fGaRdQpYD1AmrzoMmU4PSw
- TU72Fy9d47tkDZHvvN4aWY/9JQVYelmViSc6bJ/YggsEsx2lDL4dkdTPaFVN/ilRvswcA3UjSXE
- lj8VANnxAPdFIWBdUiVHh+hTbxMtg9zvC0MwjiRq8GkMwvPFeo/KbSQ==
-X-Gm-Gg: AZFdTZeGv9eyLdzaMXn2g45tJMdJhb7JqR51T5pWvuc1Zow01SRRJS1OpVZhp1wDHl/
- cjtxBZRcNWDw8H3KC01lkBDJuYFof19KotvdeQs4HVUENh2uKD7jTGoKIJ/Yc2LD2CFcXZJ2PGt
- 4dwbcCD21+2MOn3f9QVrxGCa2bhk99g6wSNkiCh/KyvIevOcmkXJr/+xFqPQHKWYvNKqYvysnXt
- mACQmLeDqxIv3Vxy0aWcr0yJVlI8WAjfLaGldwSb6MUoJDPi/Axg4Sbcdsb+gcksAgHoZTPETAe
- l6ZCLjvYvPxEnjRW2KvcL77XOxvm2/mCxpULN/EPx6Y7C3AOx2pSSKCqG85Bxtpri9HmLSSvI8h
- I7LAG6vmqA5UAA/VdglQBosA9GT3m4/RvpwUv9cAu4a0xy//Rkq+vEV8=
-X-Received: by 2002:a05:622a:7d8c:b0:54f:783a:f8d2 with SMTP id
- d75a77b69052e-5604002c8c6mr52465171cf.62.1797458465601; 
- Wed, 16 Dec 2026 14:01:05 -0800 (PST)
-X-Received: by 2002:a05:622a:7d8c:b0:54f:783a:f8d2 with SMTP id
- d75a77b69052e-5604002c8c6mr52464321cf.62.1797458464868; 
- Wed, 16 Dec 2026 14:01:04 -0800 (PST)
-Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-9243581f10csm28795716d6.30.2026.12.16.14.01.03
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 14:01:04 -0800 (PST)
-Date: Wed, 16 Dec 2026 17:01:03 -0500
-From: Peter Xu <peterx@redhat.com>
-To: "Maciej S. Szmigiero" <mail@maciej.szmigiero.name>
-Cc: Alex Williamson <alex@shazbot.org>,
- =?utf-8?Q?C=C3=A9dric?= Le Goater <clg@redhat.com>,
- Fabiano Rosas <farosas@suse.de>, Paolo Bonzini <pbonzini@redhat.com>,
- Avihai Horon <avihaih@nvidia.com>,
- Peter Maydell <peter.maydell@linaro.org>,
- Glenn Miles <milesg@linux.ibm.com>, Gautam Menghani <gautam@linux.ibm.com>,
- Nicholas Piggin <npiggin@gmail.com>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>,
- Amit Machhiwal <amachhiw@linux.ibm.com>, qemu-arm@nongnu.org,
- qemu-ppc@nongnu.org, qemu-devel@nongnu.org,
- Narayana Murty N <nnmlinux@linux.ibm.com>,
- Stefan Hajnoczi <stefanha@redhat.com>
-Subject: Re: [PATCH v2 07/13] runstate: Start/stop interrupt controllers
- before/after ordinary devices
-Message-ID: <ayMKH1LfTN0PeTD0@zhexu-thinkpadt14gen5.rmtcaon.csb>
-References: <cover.1792758435.git.maciej.szmigiero@oracle.com>
- <eeedb2ec3c595fb060884d24733a0a4379322178.1792758436.git.maciej.szmigiero@oracle.com>
- <axh11OnR5RiLjPky@zhexu-thinkpadt14gen5.rmtcaon.csb>
- <6c2fbd20-7631-4780-92ba-f34b1fc37b49@maciej.szmigiero.name>
- <ayBUFcXusABEyP6X@zhexu-thinkpadt14gen5.rmtcaon.csb>
- <48b05bd3-4cf9-4714-aaef-66471c32fd2d@maciej.szmigiero.name>
- <ayGttgslFsC_iA2l@zhexu-thinkpadt14gen5.rmtcaon.csb>
- <342a2251-08af-4da5-8f35-9f1dbbbdd6ad@maciej.szmigiero.name>
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xe7AE-0003HV-DV; Thu, 17 Dec 2026 03:48:42 -0500
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+ c=relaxed/relaxed; q=dns/txt; h=From;
+ bh=9a2ilqvFbpwm/j8emYdtQDQI9h/CuElk92HpFKh4JhI=;
+ b=QxkMiEAuHr/AkIm0yNQ5AgxFicEWIIqLoSDaKRmGJuXuUzOIem2DV9z923Xk4nw6D4jDNZayS
+ zlCOa0abju2DOAvnkSszCBAErynB8z7JUSQg0Qvg/GGr6CLQUyFKOf9fXk8mSNTl81NBKSUa5Nq
+ jbhjZqwXrHnBMPO99EWVF7Y=
+Received: from mail.maildlp.com (unknown [172.19.163.15])
+ by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jqkst3ScyzKm4N;
+ Thu, 17 Dec 2026 16:46:42 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+ by mail.maildlp.com (Postfix) with ESMTPS id CD1EE40578;
+ Thu, 17 Dec 2026 16:48:16 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 17 Dec
+ 2026 16:48:16 +0800
+Message-ID: <bb241640-db72-4616-b987-b4073bdd00fb@huawei.com>
+Date: Thu, 17 Dec 2026 16:48:15 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <342a2251-08af-4da5-8f35-9f1dbbbdd6ad@maciej.szmigiero.name>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: z9ajVj1bZAoZndl_hbAdvRyDEGMwfMf0VEQz1WVIiyw_1797458466
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=peterx@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -40
-X-Spam_score: -4.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 02/31] target/arm: Add support for MPAM CPU registers
+To: Mohamed Mediouni <mohamed@unpredictable.fr>
+CC: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
+ <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
+ <pbonzini@redhat.com>, <jonathan.cameron@oss.qualcomm.com>,
+ <armbru@redhat.com>, <michael.roth@amd.com>, <eblake@redhat.com>,
+ <farosas@suse.de>, <lvivier@redhat.com>, <qemu-arm@nongnu.org>,
+ <qemu-devel@nongnu.org>, <fustini@kernel.org>
+References: <20261216072917.1129052-1-ruanjinjie@huawei.com>
+ <20261216072917.1129052-3-ruanjinjie@huawei.com>
+ <9B20BB37-DA38-4AC5-9764-64E7810DBAC9@unpredictable.fr>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <9B20BB37-DA38-4AC5-9764-64E7810DBAC9@unpredictable.fr>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
+Received-SPF: pass client-ip=113.46.200.226;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout11.his.huawei.com
+X-Spam_score_int: -43
+X-Spam_score: -4.4
 X-Spam_bar: ----
-X-Spam_report: (-4.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.289,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -123,255 +75,322 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 10:09:34PM +0100, Maciej S. Szmigiero wrote:
-> On 15.12.2026 22:14, Peter Xu wrote:
-> > On Tue, Dec 15, 2026 at 03:47:32PM +0100, Maciej S. Szmigiero wrote:
-> > > > The question is whether those depth=0 notifiers need to be ordered at all.
-> > > > 
-> > > > I had this impression that they're depth=0 only because they never cared.
-> > > > But it's a good question asked now.  So IMO one way is we ignore them until
-> > > > needed.
-> > > 
-> > > I think depth=0 handlers do not care about ordering with respect to other
-> > > depth=0 handlers.
-> > > 
-> > > But the same can't be said about ordering wrt to positive depth handlers -
-> > > I think certainly handler like net does care about ordering with respect to
-> > > virtio-net (besides the DMA started/stopped by depth=0 handlers ordering
-> > > requirement vs VFIO devices).
-> > 
-> > IIUC this is fine.  Note that before Stefan's work at [1] below, there's no
-> > depth concept at all, it means the virtio_init() vmstate handler and the
-> > net one were both using the same depth.
-> 
-> Stefan's work was in 2019, I presume complex QEMU live migration wasn't
-> in such wide use yet - for example, at that point there wasn't VFIO live
-> migration support at all.
-> 
-> Also, these issues can be very subtle and specific to particular
-> (possibly not very common) VM configuration.
-> 
-> With respect to virtio-net, it definitely behaves differently depending
-> on whether virtio is ordered *after* global net in VM start order
-> (like in the current git master and in v2) or reversed like in this
-> new proposal.
-> 
-> The virtio VM state change handler sets the virtio device vm_running
-> flag appropriately.
-> This flag is tested by virtio_net_can_receive() and
-> virtio_net_do_receive() returns -1 immediately if it is false.
-> 
-> The global net handler on VM stop tries to deliver all queued packets
-> to the VM via virtio_net_do_receive().
-> In the current and v2 code it wouldn't actually do that since
-> virtio_net_do_receive() returns -1 without doing anything if
-> virtio_net_can_receive() returns false.
-> 
-> But in the new handler design it would instead try to deliver
-> these packets to the VM - it's probably *not* a good idea to try
-> to deliver packets to a stopped VM mid-switchover.
-> 
-> 
-> However, there seems to be another ordering issue in the
-> new/discussed handler design for the recently introduced TAP
-> handler with respect to virtio handler - assuming the TAP handler
-> is assigned VM_CHANGE_STATE_DEPTH_BACKEND and virtio is assigned
-> VM_CHANGE_STATE_DEPTH_BUS.
-> 
-> This is caused by subtle dependency between vhost-net and TAP:
-> virtio VM state change handler has to be ordered *after* the TAP one
-> on a VM start since the TAP handler attaches its own TAP FD handlers in
-> tap_read_poll(true) -> tap_update_fd_handler() while vhost-net in
-> vhost_net_start_one() detaches such FD handlers by calling tap_read_poll(false)
-> and instead provides that TAP FD to kernel to set it as vhost-net backend.
-> 
-> I presume bad things can happen if these start handlers execute in
-> the opposite order (for example, when restarting the VM on switchover
-> failure) and TAP FD ends up being serviced both by userspace TAP handler
-> *and* kernel vhost-net code.
-> 
-> 
-> These two issues can be fixed by introducing a new
-> VM_CHANGE_STATE_DEPTH_BACKEND_NET (or VM_CHANGE_STATE_DEPTH_BACKEND_PRE_BUS
-> VM_CHANGE_STATE_DEPTH_BACKEND_HIGH...)
-> between the proposed VM_CHANGE_STATE_DEPTH_VFIO and VM_CHANGE_STATE_DEPTH_BUS
-> depths and putting global net and TAP handlers there.
+Hi Mohamed,
 
-Thanks for figuring out the net details.  I didn't try to read deep into
-the net device problem, but I almost assumed what you meant is "it used to
-work, but by accident".
-
-If so, it's definitely great opportunity we pay the debt now making it
-solidly working by using the pre-defined depths too, rather than relying on
-sheer luck.
-
+在 2026/12/17 0:32, Mohamed Mediouni 写道:
 > 
-> > > > Now thinking again, if the initial problem was only about iothread and so
-> > > > only that scsi bus & device depth matters:
-> > > > 
-> > > > https://lore.kernel.org/qemu-devel/20190620173709.14753-4-stefanha@redhat.com/
-> > 
-> > [1]
-> > 
-> > > > 
-> > > > Then I wonder if we can assume that most of the rest do not care, and then
-> > > > we can also explicitly define the depth always, even including the iothread
-> > > > problem, where we can define depth for the scsi bus and scsi device.
-> > > > 
-> > > > The point is to avoid a mixture of definition of depth to be either one of
-> > > > (1) qom depth, (2) custom.
-> > > 
-> > > I'm not sure I fully understand what's your proposal here - as you wrote above,
-> > > there's need for ordering between SCSI device handler and its parent SCSI
-> > > controller/bus handler (like virtio-scsi).
-> > > So some kind of "depth" mechanism is necessary for these.
-> > 
-> > Yes.  What I was proposing is still relying on the depth, but do not mix
-> > use QOM depth and custom depth, but stick with custom depth always.
-> > 
-> > > 
-> > > Then there's VFIO ordering dependency vs IRQ controllers and DMA-producing
-> > > devices.
-> > 
-> > True.
-> > 
-> > > 
-> > > Then there's a ordering dependency of global net handler and virtio-net.
-> > 
-> > I assume not true on this one, as discussed above.
-> > 
-> > > 
-> > > That's not necessary an exhaustive list - one of the issues there is that
-> > > finding such dependencies reliably isn't easy.
-> > 
-> > The same reasoning should apply here: all notifiers before Stefan's work
-> > used to have totally no ordering, depth wasn't even there.  So I don't
-> > worry too much on this yet, unless you have an explicit reason to.
-> > 
-> > Said that, there is one qdev_add_vm_change_state_handler() that needs
-> > special care I think (virtio_blk_device_realize), it has one line comment:
-> > 
-> >      /*
-> >       * This must be after virtio_init() so virtio_blk_dma_restart_cb() gets
-> >       * called after ->start_ioeventfd() has already set blk's AioContext.
-> >       */
-> >      s->change =
-> >          qdev_add_vm_change_state_handler(dev, virtio_blk_dma_restart_cb, NULL, s);
-> > 
-> > So IIUC it needs to happen after virtio_init()'s handler.
-> > 
-> > > 
-> > > > We could break things if some silent dependency introduced after Stefan's
-> > > > depth work, but then we trying to maintain old behavior forever will also
-> > > > be a burden to QEMU.  I actually now slightly prefer doing it the right way
-> > > > we think.
-> > > > 
-> > > > If so, it'll be clearer IMO, comparing to hard-coding depth for VFIO, which
-> > > > I'd confess is another way of hack that I proposed before..
-> > > 
-> > > If don't want to hardcode depth for VFIO then let's just use its native qdev
-> > > depth with HIGH/MEDIUM/LOW handler priorities...
-> > 
-> > We need to hard-code VFIO.
-> > 
-> > So here is a rephrased proposal, with more explanations below.
-> > 
-> > The native qdev depth doesn't work for VFIO otherwise when VFIO devices put
-> > under different levels will report different depths.  We need them to
-> > report the same thing to do proper concurrency with two stages.
-> > 
-> > We need to drop the API, qdev_add_vm_change_state_handler(), because the
-> > QOM depth is enough for the two block layer requirements, but it's not
-> > enough for VFIO and the rest because they need not only order between
-> > directly attached devices (which QOM depth guarantees, say, bus / devices
-> > under it) but also globally too (which QOM depth doesn't gurarantee
-> > anymore).
-> > 
-> > And, the goal is to remove prepare_cb() along the way too, the same VFIO
-> > depth is required to support async and finally drop prepare_cb().
-> > 
-> > Firstly, I think we can drop qdev depth completely and still covering the
-> > two known depth orders.  The two known depth orders are all covered by the
-> > existing user of the API qdev_add_vm_change_state_handler():
-> > 
-> >    - Stefan's original commit 1a8c091c4ea5db in 2019, which requires depth
-> >      of scsi_dma_restart_cb() to be higher than virtio_init().
-> > 
-> >    - Stefan's latter commit a937f8e8577b in 2022, which requires depth of
-> >      virtio_blk_dma_restart_cb() to be higher than virtio_init().
-> > 
-> > So the idea is to have exactly one scheme, an explicit set of levels, no
-> > qdev tree depth anywhere.  Something like:
-> > 
-> >      typedef enum VMChangeStateHandlerDepth {
-> >          VM_CHANGE_STATE_DEPTH_IRQ       = -300, /* this can be multiple */
-> >          VM_CHANGE_STATE_DEPTH_VFIO      = -200,
-> >          VM_CHANGE_STATE_DEPTH_BUS       = -100,
-> >          VM_CHANGE_STATE_DEPTH_DEVICE    = 0,    /* default, all uses 0, rather than QOM depth */
-> >          VM_CHANGE_STATE_DEPTH_BACKEND   = 100,
-> >      } VMChangeStateHandlerDepth;
-> > 
-> > And since we don't mix use QOM depth, we can even start with zero or
-> > anything, not negative.  Doesn't matter now.
-> > 
-> > VM start goes low to high, stop goes high to low, as today.
-> > 
-> > Above should explain the depth design.
-> > 
-> > For async: we still need support of it to get rid of prepare_cb().  Now
-> > with all VFIO devices under the same level, we can define the async logic
-> > as discussed previously, so that we join() all the async work after
-> > traversing all the handlers at the same depth.  Then in the async handler
-> > for VFIO, we do the trick I mentioned to synchronize between VFIO handlers,
-> > moving P2P to STOP_COPY, then report to join()s.
-> > 
-> > Then if we plus what Avihai suggested on the debuggability, we'd add a
-> > mutex controlled by a vfio flag, serialize async tasks only for VFIO's,
-> > default off.
-> > 
-> > Please review above to see if it makes sense to you.
 > 
-> The overall design definitely makes sense to me, but to be honest, there
-> was a bit more parallelism in v2 since the VFIO threads were joined on
-> VM_CHANGE_STATE_PRI_NORMAL, where they sit together with other qdev handlers.
-> So possibly these other qdev handlers could run in parallel with the second
-> VFIO state transition.
+>> On 16. Dec 2026, at 08:28, Jinjie Ruan <ruanjinjie@huawei.com> wrote:
+>>
+>> From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+>>
+>> Add the MPAM system registers for TCG: MPAMIDR_EL1 (RO) reporting 64
+>> PARTIDs and 4 PMGs, and MPAM0_EL1/MPAM1_EL1.
+>>
+>> MPAM1_EL1.MPAMEN is the read-only copy of MPAM2_EL2.MPAMEN when EL2 is
+>> implemented and EL3 is not, so an EL2 owner controls whether MPAM
+>> is enabled for EL1. A write to MPAM1_EL1.MPAMEN does not change it.
+>>
+>> Advertise FEAT_MPAM via ID_AA64PFR0.MPAM, and MPAM v1.1 via
+>> ID_AA64PFR1.MPAM_frac, for TCG CPUs.
+>>
+>> It is common to support MPAM on CPU cores, but not in the rest of the
+>> system, so there is little disadvantage in always enabling these.
+>>
+>> Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+>> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+>> Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 > 
-> But I guess for now I can live with this parallelism difference - unless
-> runtime tests on future v3 show significant performance regression due to
-> that, of course.
-
-Yes, the hope is we don't need to bother..
-
-Just to say, if you want, you can also define the depth in a way that
-whatever you prefer running in parallel with VFIO share the same.  IIUC,
-it's not a must that VFIO must have its separate depth number.
-
-I think it works as long as: (1) All VFIO devices share whatever depth VFIO
-will use, and (2) whatever devices that need to order with VFIO's state
-transitions use different depth number.
-
+> Oh nevermind, saw that the define_mpam_el1_regs call is conditional.
 > 
-> However, I still think that a new VM_CHANGE_STATE_DEPTH_BACKEND_NET (or
-> whatever it ends up being called) for TAP and net is very desirable
-> (if not outright necessary) due to the issues I described above.
+> Given that,
+> 
+> Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 
-Yes, please.
+Thanks for the review, guided by the below statement in the ARM manual,
+add the conditional support.
 
-Note that what I raised for discussion was only the rough idea. It doesn't
-need to be strictly what to repost: please take whatever you think useful
-and change whatever you see fit.  The important part is you agree with the
-high level approach.
+"This register is present only when FEAT_MPAM is implemented."
 
 Thanks,
+Jinjie
 
--- 
-Peter Xu
+>> ---
+>> v3:
+>> - Move MPAMIDR_EL1, MPAM0_EL1 and MPAM1_EL1 from v8_idregs[] into
+>>  define_mpam_el1_regs(), and register them only when the CPU has
+>>  FEAT_MPAM.
+>> v2:
+>> - MPAMIDR_EL1.HAS_TIDR is 1, so MPAM2_EL2.TIDR traps MPAMIDR_EL1 reads
+>>  from EL1 to EL2; HAS_HCR stays 0 because the model does not
+>>  implement MPAM virtualization.
+>> - Report MPAM v1.1 via ID_AA64PFR1.MPAM_frac.
+>> - MPAM1_EL1.MPAMEN is a read-only copy of MPAM2_EL2.MPAMEN when EL2 is
+>>  implemented.
+>> - Drop ARM_CP_ALIAS and give explicit reset values.
+>> ---
+>> target/arm/cpu-features.h |  17 ++++++
+>> target/arm/cpu.c          |  25 ++++++++-
+>> target/arm/cpu.h          |   5 ++
+>> target/arm/helper.c       | 109 ++++++++++++++++++++++++++++++++++++--
+>> 4 files changed, 149 insertions(+), 7 deletions(-)
+>>
+>> diff --git a/target/arm/cpu-features.h b/target/arm/cpu-features.h
+>> index 9c53464051..fb8fa600ae 100644
+>> --- a/target/arm/cpu-features.h
+>> +++ b/target/arm/cpu-features.h
+>> @@ -469,6 +469,23 @@ FIELD(MPAM2_EL2, PMG_I, 32, 8)
+>> FIELD(MPAM2_EL2, PARTID_D, 16, 16)
+>> FIELD(MPAM2_EL2, PARTID_I, 0, 16)
+>>
+>> +FIELD(MPAMIDR, PARTID_MAX, 0, 16)
+>> +FIELD(MPAMIDR, HAS_HCR, 17, 1)
+>> +FIELD(MPAMIDR, VPMR_MAX, 18, 3)
+>> +FIELD(MPAMIDR, PMG_MAX, 32, 8)
+>> +FIELD(MPAMIDR, HAS_ALTSP, 57, 1)
+>> +FIELD(MPAMIDR, HAS_TIDR, 58, 1)
+>> +FIELD(MPAMIDR, SP4, 59, 1)
+>> +FIELD(MPAMIDR, HAS_FORCE_NS, 60, 1)
+>> +FIELD(MPAMIDR, HAS_SDEFLT, 61, 1)
+>> +FIELD(MPAM0_EL1, PARTID_D, 16, 16)
+>> +FIELD(MPAM0_EL1, PMG_D, 40, 8)
+>> +FIELD(MPAM1_EL1, PARTID_D, 16, 16)
+>> +FIELD(MPAM1_EL1, PMG_D, 40, 8)
+>> +FIELD(MPAM1_EL1, PARTID_I, 0, 16)
+>> +FIELD(MPAM1_EL1, PMG_I, 32, 8)
+>> +FIELD(MPAM1_EL1, MPAMEN, 63, 1)
+>> +
+>> FIELD(DBGDEVID1, PCSROFFSET, 0, 4)
+>>
+>> FIELD(MVFR0, SIMDREG, 0, 4)
+>> diff --git a/target/arm/cpu.c b/target/arm/cpu.c
+>> index dde03ffdd6..31a96c33d7 100644
+>> --- a/target/arm/cpu.c
+>> +++ b/target/arm/cpu.c
+>> @@ -1329,6 +1329,9 @@ static const Property arm_cpu_has_el2_property =
+>> static const Property arm_cpu_has_el3_property =
+>>             DEFINE_PROP_BOOL("has_el3", ARMCPU, has_el3, true);
+>>
+>> +static const Property arm_cpu_has_mpam_property =
+>> +            DEFINE_PROP_BOOL("has_mpam", ARMCPU, has_mpam, false);
+>> +
+>> static const Property arm_cpu_has_gcie_property =
+>>             DEFINE_PROP_BOOL("has_gcie", ARMCPU, has_gcie, false);
+>> #endif
+>> @@ -1623,6 +1626,10 @@ static void arm_cpu_post_init(Object *obj)
+>>     if (arm_feature(&cpu->env, ARM_FEATURE_EL2)) {
+>>         qdev_property_add_static(DEVICE(obj), &arm_cpu_has_el2_property);
+>>     }
+>> +
+>> +    if (arm_feature(&cpu->env, ARM_FEATURE_AARCH64)) {
+>> +        qdev_property_add_static(DEVICE(obj), &arm_cpu_has_mpam_property);
+>> +    }
+>> #endif
+>>
+>>     if (arm_feature(&cpu->env, ARM_FEATURE_PMU)) {
+>> @@ -2342,8 +2349,22 @@ static void arm_cpu_realizefn(DeviceState *dev, Error **errp)
+>>         /* FEAT_AMU (Activity Monitors Extension) */
+>>         FIELD_DP64_IDREG(isar, ID_AA64PFR0, AMU, 0);
+>>         FIELD_DP32_IDREG(isar, ID_PFR0, AMU, 0);
+>> -        /* FEAT_MPAM (Memory Partitioning and Monitoring Extension) */
+>> -        FIELD_DP64_IDREG(isar, ID_AA64PFR0, MPAM, 0);
+>> +        /*
+>> +         * FEAT_MPAM (Memory Partitioning and Monitoring Extension).
+>> +         * Only advertise it when the machine actually provides the MSCs:
+>> +         * named CPU models must not gain the feature implicitly.
+>> +         */
+>> +        if (cpu->has_mpam) {
+>> +            /* MPAM v1.1: major 1, minor 1. */
+>> +            FIELD_DP64_IDREG(isar, ID_AA64PFR0, MPAM, 1);
+>> +            FIELD_DP64_IDREG(isar, ID_AA64PFR1, MPAM_FRAC, 1);
+>> +            cpu->isar.mpamidr_el1 =
+>> +                FIELD_DP64(cpu->isar.mpamidr_el1, MPAMIDR, PARTID_MAX, 63);
+>> +            cpu->isar.mpamidr_el1 =
+>> +                FIELD_DP64(cpu->isar.mpamidr_el1, MPAMIDR, PMG_MAX, 3);
+>> +            cpu->isar.mpamidr_el1 =
+>> +                FIELD_DP64(cpu->isar.mpamidr_el1, MPAMIDR, HAS_TIDR, 1);
+>> +        }
+>>     }
+>>
+>>     /* MPU can be configured out of a PMSA CPU either by setting has-mpu
+>> diff --git a/target/arm/cpu.h b/target/arm/cpu.h
+>> index b485ae5150..c8b883b1dd 100644
+>> --- a/target/arm/cpu.h
+>> +++ b/target/arm/cpu.h
+>> @@ -759,6 +759,8 @@ typedef struct CPUArchState {
+>>     struct CPUBreakpoint *cpu_breakpoint[16];
+>>     struct CPUWatchpoint *cpu_watchpoint[16];
+>>
+>> +    uint64_t mpam0_el1;
+>> +    uint64_t mpam1_el1;
+>>     uint64_t mpam2_el2;
+>>
+>>     /* Optional fault info across tlb lookup. */
+>> @@ -1024,6 +1026,8 @@ struct ArchCPU {
+>>     bool has_el2;
+>>     /* CPU has security extension */
+>>     bool has_el3;
+>> +    /* CPU advertises FEAT_MPAM (machine must also provide the MSCs) */
+>> +    bool has_mpam;
+>>     /* CPU has PMU (Performance Monitor Unit) */
+>>     bool has_pmu;
+>>     /* CPU has VFP */
+>> @@ -1128,6 +1132,7 @@ struct ArchCPU {
+>>         uint32_t dbgdevid;
+>>         uint32_t dbgdevid1;
+>>         uint64_t reset_pmcr_el0;
+>> +        uint64_t mpamidr_el1;
+>>         uint64_t idregs[NUM_ID_IDX];
+>>     } isar;
+>>     uint32_t reset_fpsid;
+>> diff --git a/target/arm/helper.c b/target/arm/helper.c
+>> index b52eaf5da3..86564dc812 100644
+>> --- a/target/arm/helper.c
+>> +++ b/target/arm/helper.c
+>> @@ -6554,13 +6554,14 @@ static const ARMCPRegInfo fgwte3_reginfo[] = {
+>>
+>> /*
+>>  * The emulated PE implements MPAM v1.1 (ID_AA64PFR0_EL1.MPAM == 1 and
+>> - * ID_AA64PFR1_EL1.MPAM_FRAC == 1).  The alternative PARTID spaces and
+>> - * MPAM3_EL3 are not implemented (no RME, no EL3 in this model), so
+>> - * MPAMIDR_EL1 reports HAS_ALTSP and HAS_FORCE_NS as zero and those
+>> - * fields are RES0.
+>> + * ID_AA64PFR1_EL1.MPAM_FRAC == 1).  MPAM2_EL2.TIDR is implemented and
+>> + * traps MPAMIDR_EL1 reads from EL1 to EL2 (D24.12.3).  The alternative
+>> + * PARTID spaces and MPAM3_EL3 are not implemented (no RME, no EL3 in
+>> + * this model), so MPAMIDR_EL1 reports HAS_ALTSP and HAS_FORCE_NS as
+>> + * zero and those fields are RES0.
+>>  */
+>> #define MPAM2_EL2_VALID_MASK \
+>> -    (R_MPAM2_EL2_MPAMEN_MASK | \
+>> +    (R_MPAM2_EL2_MPAMEN_MASK | R_MPAM2_EL2_TIDR_MASK | \
+>>      R_MPAM2_EL2_EnMPAMSM_MASK | \
+>>      R_MPAM2_EL2_TRAPMPAM0EL1_MASK | R_MPAM2_EL2_TRAPMPAM1EL1_MASK | \
+>>      R_MPAM2_EL2_PMG_D_MASK | R_MPAM2_EL2_PMG_I_MASK | \
+>> @@ -6581,6 +6582,103 @@ static const ARMCPRegInfo mpam2_el2_reginfo = {
+>>     .writefn = mpam2_el2_write, .raw_writefn = raw_write,
+>> };
+>>
+>> +#define MPAM0_EL1_VALID_MASK \
+>> +    (R_MPAM0_EL1_PARTID_D_MASK | R_MPAM0_EL1_PMG_D_MASK)
+>> +
+>> +#define MPAM1_EL1_VALID_MASK \
+>> +    (R_MPAM1_EL1_MPAMEN_MASK | R_MPAM1_EL1_PARTID_D_MASK | \
+>> +     R_MPAM1_EL1_PMG_D_MASK | R_MPAM1_EL1_PARTID_I_MASK | \
+>> +     R_MPAM1_EL1_PMG_I_MASK)
+>> +
+>> +static void mpam0_el1_write(CPUARMState *env, const ARMCPRegInfo *ri,
+>> +                            uint64_t value)
+>> +{
+>> +    raw_write(env, ri, value & MPAM0_EL1_VALID_MASK);
+>> +}
+>> +
+>> +/*
+>> + * D24.12.2: when EL2 is implemented and EL3 is not, MPAM1_EL1 bit [63] is
+>> + * architecturally mapped to MPAM2_EL2[63] and is read-only, reading
+>> + * MPAM2_EL2.MPAMEN. MPAM2_EL2.MPAMEN is the writable MPAM enable control
+>> + * in that case (D21.1.6).
+>> + */
+>> +static uint64_t mpam1_el1_read(CPUARMState *env, const ARMCPRegInfo *ri)
+>> +{
+>> +    uint64_t value = env->mpam1_el1;
+>> +
+>> +    if (arm_feature(env, ARM_FEATURE_EL2)) {
+>> +        value = deposit64(value, 63, 1, extract64(env->mpam2_el2, 63, 1));
+>> +    }
+>> +    return value;
+>> +}
+>> +
+>> +static void mpam1_el1_write(CPUARMState *env, const ARMCPRegInfo *ri,
+>> +                            uint64_t value)
+>> +{
+>> +    if (arm_feature(env, ARM_FEATURE_EL2)) {
+>> +        value = deposit64(value, 63, 1, extract64(env->mpam2_el2, 63, 1));
+>> +    }
+>> +    raw_write(env, ri, value & MPAM1_EL1_VALID_MASK);
+>> +}
+>> +
+>> +static CPAccessResult access_mpamidr(CPUARMState *env,
+>> +                                      const ARMCPRegInfo *ri, bool isread)
+>> +{
+>> +    /* MPAM2_EL2.TIDR: traps MPAMIDR_EL1 reads from EL1 to EL2. */
+>> +    if (arm_current_el(env) < 2 && arm_is_el2_enabled(env) &&
+>> +        (env->mpam2_el2 & R_MPAM2_EL2_TIDR_MASK)) {
+>> +        return CP_ACCESS_TRAP_EL2;
+>> +    }
+>> +    return CP_ACCESS_OK;
+>> +}
+>> +
+>> +static CPAccessResult access_mpam1(CPUARMState *env,
+>> +                                   const ARMCPRegInfo *ri, bool isread)
+>> +{
+>> +    if (arm_current_el(env) < 2 && arm_is_el2_enabled(env) &&
+>> +        (env->mpam2_el2 & R_MPAM2_EL2_TRAPMPAM1EL1_MASK)) {
+>> +        return CP_ACCESS_TRAP_EL2;
+>> +    }
+>> +    return CP_ACCESS_OK;
+>> +}
+>> +
+>> +static CPAccessResult access_mpam0(CPUARMState *env,
+>> +                                   const ARMCPRegInfo *ri, bool isread)
+>> +{
+>> +    if (arm_current_el(env) < 2 && arm_is_el2_enabled(env) &&
+>> +        (env->mpam2_el2 & R_MPAM2_EL2_TRAPMPAM0EL1_MASK)) {
+>> +        return CP_ACCESS_TRAP_EL2;
+>> +    }
+>> +    return CP_ACCESS_OK;
+>> +}
+>> +
+>> +static void define_mpam_el1_regs(ARMCPU *cpu)
+>> +{
+>> +    ARMCPRegInfo mpam_el1_reginfo[] = {
+>> +        { .name = "MPAMIDR_EL1", .state = ARM_CP_STATE_AA64,
+>> +          .opc0 = 3, .opc1 = 0, .crn = 0xa, .crm = 4, .opc2 = 4,
+>> +          .access = PL1_R, .type = ARM_CP_CONST,
+>> +          .accessfn = access_mpamidr,
+>> +          .resetvalue = cpu->isar.mpamidr_el1 },
+>> +        { .name = "MPAM0_EL1", .state = ARM_CP_STATE_AA64,
+>> +          .opc0 = 3, .opc1 = 0, .crn = 0xa, .crm = 5, .opc2 = 1,
+>> +          .access = PL1_RW, .accessfn = access_mpam0,
+>> +          .fieldoffset = offsetof(CPUARMState, mpam0_el1),
+>> +          .resetvalue = 0,
+>> +          .writefn = mpam0_el1_write, .raw_writefn = raw_write },
+>> +        { .name = "MPAM1_EL1", .state = ARM_CP_STATE_AA64,
+>> +          .opc0 = 3, .opc1 = 0, .crn = 0xa, .crm = 5, .opc2 = 0,
+>> +          .access = PL1_RW, .accessfn = access_mpam1,
+>> +          .fieldoffset = offsetof(CPUARMState, mpam1_el1),
+>> +          .resetvalue = R_MPAM1_EL1_MPAMEN_MASK,
+>> +          .readfn = mpam1_el1_read,
+>> +          .writefn = mpam1_el1_write, .raw_writefn = raw_write },
+>> +    };
+>> +
+>> +    define_arm_cp_regs(cpu, mpam_el1_reginfo);
+>> +}
+>> +
+>> +
+>> void register_cp_regs_for_features(ARMCPU *cpu)
+>> {
+>>     /* Register all the coprocessor registers based on feature bits */
+>> @@ -7809,6 +7907,7 @@ void register_cp_regs_for_features(ARMCPU *cpu)
+>>
+>>     if (cpu_isar_feature(aa64_mpam, cpu)) {
+>>         define_one_arm_cp_reg(cpu, &mpam2_el2_reginfo);
+>> +        define_mpam_el1_regs(cpu);
+>>     }
+>>
+>>     if (cpu_isar_feature(aa64_sme, cpu)) {
+>> -- 
+>> 2.34.1
+>>
+>>
+> 
+
 

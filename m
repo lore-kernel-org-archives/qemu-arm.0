@@ -1,74 +1,74 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0BD5606A323
-	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 23:22:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B41B606A31D
+	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 23:23:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ogB5QZ7S
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=f3dIp9YB
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xeKnk-0003yc-KL; Thu, 17 Dec 2026 18:22:20 -0500
+	id 1xeKnb-0003sR-Pl; Thu, 17 Dec 2026 18:22:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xeKne-0003uY-0M
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 18:22:14 -0500
-Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
+ id 1xeKnZ-0003rW-Hq
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 18:22:09 -0500
+Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xeKnY-0008Pb-R1
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 18:22:13 -0500
-Received: by mail-wr1-x42d.google.com with SMTP id
- ffacd0b85a97d-4eb2bb4c578so982006f8f.0
- for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 15:22:08 -0800 (PST)
+ id 1xeKnX-0008IK-Q0
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 18:22:09 -0500
+Received: by mail-wr1-x431.google.com with SMTP id
+ ffacd0b85a97d-4ed55f28ac3so60759f8f.2
+ for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 15:22:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797549727; x=1798154527; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797549725; x=1798154525; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=OqyQu2Fv9Em+eGVjXKj0arSVkLQJYOTreCi+6kEFl7U=;
- b=ogB5QZ7SbgaJYnXudk9zvTtph0Kz6iWkbybbGi2Twr9J9YPCZLFetqxeWbXyhNl6ZO
- abTq10tzLYTqbJ0ufwjEexlFd4fxCe3KmWKh4M5wDPcdDeggPNKAaWlvCK9pLi7hSKBk
- Bnzu2+a7cTGqnr17yPp4nDjNScFVibN04RZAz+OgmbTZW/egbko7dV8IMLson10k6fSS
- riwwKTegcd1bU+xOIypQMgwMADvuqHf7azWmq1IOwMwPternyIcV7L/yXxyNbFM5TbQW
- bIj32Bbg71SR72Iws5lI58SdC8Ra2E5MClLzlwY3OfIt9/+0MXb+UV37yvtnUyGQWGEB
- 5eYw==
+ bh=d/QRFhUcz4RnIhL+r/wjEBvW9u1hwf6/RqjY++VLmQM=;
+ b=f3dIp9YBKtkJX8f8ecZu9Pfd8vb71M4LwESmhJinVcj4LO1i2P3NuXosUiYnxC5Otz
+ VZ90/Og+frnuDrUkb+zWixAkqicycFuGSci0jqUnOoy1rPUbrni4fFbkw6Rxs6W4ddRU
+ ZRsP8jd2GlUfi+/YthL/2OuMXAOscFIf0eUqRaJ5dLE43eu0YKU/CQnhyrpPgqXQ2hdu
+ Z7egaKlgsUj/Ee+t0LSA4rQCaRNV/fdpuPBqOWWyZe4/LidV0JKxY1rrarfmAhG9UZjE
+ 7op48G6+9gZckzqDXQq4pY/mVOhfp3rkghaJR+TE9HrL80DI2vWmmyj2M+rFarIPeOmc
+ uL6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797549727; x=1798154527;
+ d=1e100.net; s=20260707; t=1797549725; x=1798154525;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=OqyQu2Fv9Em+eGVjXKj0arSVkLQJYOTreCi+6kEFl7U=;
- b=GVNHTlcAHRccVnYOG4bDSKDxtP7MIgPbVjXsCJdh4KaMlC5x5MJ15cUdw8SYAltECc
- GUI5x50eYsAoWc0iNpuwLci/xIlmA7550+dmVK8XjCpUeU6/no6KDBLNRkKoJqs83mkE
- lTwap2g/Cly5jTXC0o05awBw0X+EhzXg+dCC0OEwsoInoG86bxIS18SWY/jOUS6zd5p8
- 2St6rAWnOXY82FrALQrRT4Akm3EiILR7jfY88Fc1pUrKO1y7zjmbXZaRgL9KEL9n1iey
- vxNMhyWy6SWO75/oxJcyrUuZJqAxJeJwUa27hiA8MUpDLhfVjEpQUt8/V8YSA8o13D6T
- JNPg==
+ bh=d/QRFhUcz4RnIhL+r/wjEBvW9u1hwf6/RqjY++VLmQM=;
+ b=SVsR6SKfgoVfRDbb/SHwD0Qe4M6EkW5qx1A1ag4AK3HBcoZCRi5lmZfAyJcdOqEJEw
+ VyP6Rp0cKLf9yOssoKf5daBQmf6h4MbYaM3gbXgD8s0hPHpYTPYWLs0fFC5mvFRB32hT
+ VY1l4CfPlLsdZtl2BkYzlXa3EsRnaaTjj9r0s78Ie2sCAZRr8rc2xtZ8pyQXTiJB4Nyk
+ ofWvgrgdhVSKFGsTXJTsvPikfs/e/Ei4GLIw8M1L4/5ME8sXkzxHfoY4zsj/ku5uw3Q+
+ 9XWa2HskJqukHrp8TfAOd6LHSlgDm+v5u4INaHWDEZi4iXuIRaN/7lw/gj6nklxNRi85
+ uhLw==
 X-Forwarded-Encrypted: i=1;
- AL+hErGC8KcUPTUU+2xVVYlWEBJTVF9vcJn786r5mVb8dbPG9H9CKir3sSMk2CMwg3n7iEmn+rievrfDZA==@nongnu.org
-X-Gm-Message-State: AB4q+uH0gQ4WbhtExUzCkumcn2IYMsvw1oyJW/GEMtpdpEDORuzBryCs
- GF+o0Xf5UIZqqFMZALmbsuN7ek8F2VLCKCSNM5flkpKKm7aUarSN0nphnZI3kMDhd3c=
-X-Gm-Gg: AZFdTZetUaLWDbdkVzbXGXPakQz8qMNREIIy3uNi8qo8SEct5ZWciL4a72Nd3toyyUc
- RZpPLZBezthQnMBN9FHtWNXRgiTuHdHv42kb9KkOn6l/t/TtcCivNHnX8Ah7PLUeXAbyv8usMgf
- omsp+3PSnY6I4DNLTzmS47sMSrlIJZmSzJMg/YeFz5mrcM3uVirK1qDO/95aqzEuKBr9nE09AGi
- RHjz24WXDOehX9sIM+TPnpTDG48un7ShKn2R4NGMXOeaCHHATXB8HlBNVfwMs09wZlDyq1f7vv6
- MSojZk82Qc+i8aRG5+97nYqmhCeZsF1irVc6K74IbAE6geidalHzv7Sn5CAbBcrPR1xY+qPJwqe
- 2QZmKaWqLrIlqJwGWcEMig6qWxw37ZvKCkXXiptMns0YfIOWa0r39Kh9GiTOHYbzP6mOuncelBh
- 4Fu6vidqAjubWy6qhk/aw5ROiUwhnx810WBcDlJbUNrqvrtnmxtnUcmIvbxQm4w5gktoTPsgpAf
- T8MBDbSZr82t/J8bXc5+C1eCw8wWe2fWsGBalrEqd5E39ia/2sb+6vvEg2TzsdKwo74uYC5n4om
- hHvK30As1Vqti2sGsFxpbs8JqIatHFEFif1wLfDlcfNicIZBTg==
-X-Received: by 2002:a05:6000:1a89:b0:4a3:8b21:51c1 with SMTP id
- ffacd0b85a97d-4ec1efc049emr4962395f8f.53.1797549726863; 
- Thu, 17 Dec 2026 15:22:06 -0800 (PST)
-Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ec0681b1f9sm7711978f8f.55.2026.12.17.15.22.04
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ AL+hErECABqFzsTh1FBbvWDdCSzmz8dfLwYa+NTInNx/7EDEv1zONU3PUoO+3XQFap3YLFS3TmOndYNwbg==@nongnu.org
+X-Gm-Message-State: AB4q+uHnLzpa8Nnu8Zj3TUaTLu6lttkmQK5fhfNb13fLe1QS5EcFNSYL
+ WheOM0Sa7/3RKpL1REzvmZY5pcB0uXHozi44YTl5Dd2YmUULlNl4mxTIyS6fLkuXj78=
+X-Gm-Gg: AZFdTZc9yhbn1RSCj8JfPf/jclKdnCzv0ZWQSAuXNcRJL2SGvEG/YqG0g2NFxI15X8N
+ 6CLb1bO2in1cVPqsM6gqb1RcG74H7qz/jIki4cluf3hTch9L5Z+caFCQDj4yxOcd7zxagYWAcMw
+ yXaUOXEPmesIN5Jp/MKBQ2JarmSXnYQKB7z5huKnl5tcGD+Fw/GYN3TRo5FmFqSnWTUgorl3/yH
+ n0Akg7GznWn39rigCh6junyBxwSg3ARukBWUYVaoYcxGgBi0Fypd+d9ieA9GGVEM3n1et8MJ/DC
+ P4iD/loNaTNNUgeK42/93wLxbeMP4+GVFcF7b23a6eq/veOhmA96hfEf7WiDTFbBR2WgY7066fN
+ L9Fxhu2M555sx8gdEkjWlx3OBwu4BPaFFAh4NwvKMg/HSfjXdun+U249WmOzDKvUSdZwgJ/YGTJ
+ WvKr61x+CYVthj8a4nVUx/dSeLM+nuaJiMtk5uvSV81vbbTudeZUYixKZY6n+IMMRKPkMYLkG+9
+ YOPXugStayotYTjlGIllWhDriBu7cR/goPLREbC2aXSFJLnTbqs/WCG00re7isAkJfajNDjSoXK
+ N6T+O1RZ0ztyA30Ngzz9rpqEIcoDc3i/KwI0WFn3Rea0cIhV0sDMvryzzIbhLdegb1omOuY=
+X-Received: by 2002:a05:600c:3e19:b0:4bd:813f:5585 with SMTP id
+ 5b1f17b1804b1-4bd9e0b0e20mr54854555e9.6.1797549725639; 
  Thu, 17 Dec 2026 15:22:05 -0800 (PST)
+Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bda3704aaasm23768295e9.1.2026.12.17.15.22.04
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 17 Dec 2026 15:22:04 -0800 (PST)
 Received: from draig.lan (localhost [IPv6:::1])
- by draig.lan (Postfix) with ESMTP id D80BB5F9DA;
+ by draig.lan (Postfix) with ESMTP id EFA905F9F8;
  Thu, 17 Dec 2026 23:22:03 +0000 (GMT)
 From: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
 To: qemu-devel@nongnu.org
@@ -89,9 +89,10 @@ Cc: Peter Maydell <peter.maydell@linaro.org>,
  Richard Henderson <richard.henderson@linaro.org>,
  Alistair Francis <alistair.francis@wdc.com>,
  =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
-Subject: [PATCH 3/9] accel/tcg: move tb lock cleanup code into tb-maint
-Date: Thu, 17 Dec 2026 23:21:56 +0000
-Message-ID: <20261217232203.679653-4-alex.bennee@linaro.org>
+Subject: [PATCH 4/9] accel/tcg: match WP/notdirty_write order in
+ atomic_mmu_lookup
+Date: Thu, 17 Dec 2026 23:21:57 +0000
+Message-ID: <20261217232203.679653-5-alex.bennee@linaro.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261217232203.679653-1-alex.bennee@linaro.org>
 References: <20261217232203.679653-1-alex.bennee@linaro.org>
@@ -99,8 +100,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::42d;
- envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x42d.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::431;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x431.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -122,101 +123,51 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In preparation for having even more clean-up to handle factor out the
-clean-up code into tb-maint. While we are at it we can move the
-assertion as its a NOP for user-mode anyway.
+Under the new store_guard regime we could end up trying to lock pages
+twice via tb_check_watchpoint()->tb_phys_invalidate() which would
+assert. By dealing with the watchpoint first (which matches the
+behaviour of probe_access) they can be released again before we go
+through the SMC check.
+
+This still leaves the cross-page mmu_lookup potentially causing the
+same issue due to processing both checks in page order.
 
 Signed-off-by: Alex Bennée <alex.bennee@linaro.org>
 ---
- accel/tcg/tb-internal.h |  9 +++++++++
- accel/tcg/cpu-exec.c    | 21 +++------------------
- accel/tcg/tb-maint.c    | 14 ++++++++++++++
- 3 files changed, 26 insertions(+), 18 deletions(-)
+ accel/tcg/cputlb.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/accel/tcg/tb-internal.h b/accel/tcg/tb-internal.h
-index 40439f03c3a..9c0bf2aaea5 100644
---- a/accel/tcg/tb-internal.h
-+++ b/accel/tcg/tb-internal.h
-@@ -47,6 +47,15 @@ void tb_unlock_pages(TranslationBlock *);
- #ifdef CONFIG_SOFTMMU
- void tb_invalidate_phys_range_fast(CPUState *cpu, ram_addr_t ram_addr,
-                                    unsigned size, uintptr_t retaddr);
-+
-+/**
-+ * tb_cleanup_page_locks() - perform page lock clean-up
-+ *
-+ * This should only be called when we exit the run-loop via a long
-+ * jump and the normal unlocking isn't done.
-+ */
-+void tb_cleanup_page_locks(void);
-+
- #endif /* CONFIG_SOFTMMU */
+diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
+index d79eae58df8..a9823b21216 100644
+--- a/accel/tcg/cputlb.c
++++ b/accel/tcg/cputlb.c
+@@ -1837,10 +1837,6 @@ static void *atomic_mmu_lookup(CPUState *cpu, vaddr addr, MemOpIdx oi,
  
- bool tb_invalidate_phys_page_unwind(CPUState *cpu, tb_page_addr_t addr,
-diff --git a/accel/tcg/cpu-exec.c b/accel/tcg/cpu-exec.c
-index 44977014866..9b9e8d4c619 100644
---- a/accel/tcg/cpu-exec.c
-+++ b/accel/tcg/cpu-exec.c
-@@ -524,29 +524,14 @@ static void cpu_exec_longjmp_cleanup(CPUState *cpu)
-     }
- #else
-     /*
--     * For softmmu, a tlb_fill fault during translation will land here,
--     * and we need to release any page locks held.  In system mode we
--     * have one tcg_ctx per thread, so we know it was this cpu doing
--     * the translation.
--     *
--     * Alternative 1: Install a cleanup to be called via an exception
--     * handling safe longjmp.  It seems plausible that all our hosts
--     * support such a thing.  We'd have to properly register unwind info
--     * for the JIT for EH, rather that just for GDB.
--     *
--     * Alternative 2: Set and restore cpu->jmp_env in tb_gen_code to
--     * capture the cpu_loop_exit longjmp, perform the cleanup, and
--     * jump again to arrive here.
-+     * For softmmu we need to release any page locks held for:
-+     *  - a tlb_fill fault during translation
-      */
--    if (tcg_ctx->gen_tb) {
--        tb_unlock_pages(tcg_ctx->gen_tb);
--        tcg_ctx->gen_tb = NULL;
+     hostaddr = (void *)((uintptr_t)addr + tlbe->addend);
+ 
+-    if (unlikely(tlb_addr & TLB_NOTDIRTY)) {
+-        notdirty_write(cpu, addr, size, full, retaddr);
 -    }
-+    tb_cleanup_page_locks();
- #endif
-     if (bql_locked()) {
-         bql_unlock();
-     }
--    assert_no_pages_locked();
- }
+-
+     if (unlikely(tlb_addr & TLB_WATCHPOINT)) {
+         int wp_flags = 0;
  
- void cpu_exec_step_atomic(CPUState *cpu)
-diff --git a/accel/tcg/tb-maint.c b/accel/tcg/tb-maint.c
-index a1469cad7cf..316c3f14131 100644
---- a/accel/tcg/tb-maint.c
-+++ b/accel/tcg/tb-maint.c
-@@ -1237,4 +1237,18 @@ void tb_invalidate_phys_range_fast(CPUState *cpu, ram_addr_t start,
+@@ -1854,6 +1850,10 @@ static void *atomic_mmu_lookup(CPUState *cpu, vaddr addr, MemOpIdx oi,
+                              full->attrs, wp_flags, retaddr);
      }
- }
  
-+/*
-+ * In system mode we have one tcg_ctx per thread and this is only
-+ * called from a vCPU run loop that has longjmp'ed out.
-+ */
-+
-+void tb_cleanup_page_locks(void)
-+{
-+    if (tcg_ctx->gen_tb) {
-+        tb_unlock_pages(tcg_ctx->gen_tb);
-+        tcg_ctx->gen_tb = NULL;
++    if (unlikely(tlb_addr & TLB_NOTDIRTY)) {
++        notdirty_write(cpu, addr, size, full, retaddr);
 +    }
-+    assert_no_pages_locked();
-+}
 +
- #endif /* CONFIG_USER_ONLY */
+     return hostaddr;
+ 
+  stop_the_world:
 -- 
 2.47.3
 

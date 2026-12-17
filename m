@@ -1,105 +1,94 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5023606A31D
-	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 22:40:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6412D606A31D
+	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 22:47:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pyUW12QX
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=O2DBYcXt
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xeK8b-0000HH-7g; Thu, 17 Dec 2026 17:39:51 -0500
+	id 1xeKG1-0006La-M9; Thu, 17 Dec 2026 17:47:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeFk4-0006hP-KH
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 12:58:50 -0500
-Received: from mail-yw1-x1130.google.com ([2607:f8b0:4864:20::1130])
+ (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
+ id 1xeJAx-0001qP-An
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 16:38:21 -0500
+Received: from mail-pf1-x436.google.com ([2607:f8b0:4864:20::436])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeFjw-00089Y-Ts
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 12:58:11 -0500
-Received: by mail-yw1-x1130.google.com with SMTP id
- 00721157ae682-8b5981c4834so10009587b3.2
- for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 09:57:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797530269; cv=none;
- d=google.com; s=arc-20260327;
- b=dPWsDN7bQro+nGmfcaWXE9xL7clS4SX8zhoRAhHrepVPIb3ZWgBprp7h6aycyz45RT
- JXTwD4SSQoNOgWuhK6cJ8wPXao8cS4xVtjKt6c0U1HogihReRAVLhGJVzfotTLq3qt45
- bMJi/LkRASVaI1Ud5SoTGzNYK6OdQPpPGuWWhRKkKIk62Nc1EPYkdrXdHHWHl9jHfuSN
- 8YzPdT5wHbaCVuIMLzTvI5fWnbMRkw5OxJmSw/YVDefBssaOyl5PsLrDd5AuWGPaicSi
- 9aXXVGe33soP+2Jx68PDIe6GC9/9zEytbz1gfGcwISPlXsyGXoVpuhBq6914TUk6GY8v
- n1Cw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=JSMK/stFOm1Vy1H5wUAETC/kCyrs55R40l5tgaUluHA=;
- fh=ASbcgmRwgVr6Z96w6kvQ0gi+0z13+vUFFFe7GNeygX8=;
- b=fxHCYTyDd1OZEiq+xyjuVGPskeU3PskXx979oGrD1xhOvd8eLTnALKHG8KVK0iUIAc
- ED6tGCXqqSXJt37aC+y2NufxdLHjn+1j0mib/mhvooIYiYyEuyOQB0ZjlvulF6XxGZDw
- O6nFYu0OTJscyNkqBKm0WRP+FFacPOd2bWe9VM4b6RKyYZjws01U9+LKqM3d2FHUM8is
- 2AgQl3taov0HtG8nZ4yQjGgbo8EpnBkl11neV85cIAVbOQcg+qGGCqsGJIEMcdcXltmd
- Kg8lqHWK2ERBfI0QF+QuuMGnrVdHK5PBBvmK2le73EqPFQtcer9JhqaFi6DveBKBsbQH
- oNew==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
+ id 1xeJAr-0000tM-Ap
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 16:38:08 -0500
+Received: by mail-pf1-x436.google.com with SMTP id
+ d2e1a72fcca58-8e0aee413c2so564142b3a.2
+ for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 13:38:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797530269; x=1798135069; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=JSMK/stFOm1Vy1H5wUAETC/kCyrs55R40l5tgaUluHA=;
- b=pyUW12QX+De5X4xz+12J7BFdk133mg7jcQbPopr8zzGYfXS47PGdaewdq5um47vcAJ
- CBLqoJ6KuR29jDsipOwAvaVju7FJDElCfQieiwp0VVBIKxsby/l9G91bBbWXWb5CvGba
- /YqM4Xz0kjCgf2Qze4xyLFhgG6oiUkBwh1c/aFo5Oz1V/1+M+gkdso9h7pEaUsdvh90e
- syXzNR28qNGLOhTFGnKiaHn2OOxPoEeianf43fTEjFBr5DSPg5DEZZv5y+sDtTqahjw1
- 1znRDzKi7BEavdtESuXmiqpqogAR5Z179TjSfdPFj0J3ozWuMUZvVfMvfOZWJsX2ISuH
- bC6Q==
+ d=linaro.org; s=google; t=1797543482; x=1798148282; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=yapDCwWaYL/ifQ/Kzw3oTS0oi9kFrUFgO9QVSEe2wOg=;
+ b=O2DBYcXtkLx8TJeqcgfGAiZjBMgSqu8FKR5DCByUXqnCeDO7liUV+kJl9/ypSxcA9T
+ 0P2/J4kxIowX1TPMGd1wvFMQaNxZmKnRGb2GEIgYPBBYCvVCgITXtf7xJYe3VgLCoqX8
+ ZnSegrj5hV53mKuYvrS4/XhBHVNi50xTylrpuSPT5ZisUUjAd5cEtilXWMfVbJg7poxI
+ CC9n43s7ESoNXkrcYe8jA463kEuuS72obuiQ2YFoe1rrgSJc0l51Q2r4J8EDQcsbHQ5M
+ XxjZHFV0fiP3nxqzEp5L94tso0JLaKZENmcJ8WJkQriW+6ApjB1hhkCX/sDcpFcS9fum
+ UcKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797530269; x=1798135069;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=JSMK/stFOm1Vy1H5wUAETC/kCyrs55R40l5tgaUluHA=;
- b=SAGr7JwQrA8l4WFPEQMFUZgoanxrf0gzI3bdEGVhAk6rO6KOOQJCeZv6jzosRB9YiG
- LcQkhpzDL2XqVb4aHNU03KZ8S2b1lw+o7MFbUdvUgZy0DzSJ21Uam/b8EfFAFFDaw76O
- SoPQzra3BAEWAZpFnbo39NYRXraEtn/mgcsdzOc5AH8dWLlPwOLWaxegLXkR4RWWyLAY
- nD288xxq5inSnF2WYnpPjG0jK/jIb4aIWOrUzj6kPH2E/B1KSAMFGU4cC+3hVrHN4afC
- 33TxBLJlT1/JyKm6VP/uq4n9knpQ7Ja41y1n6j62OH3xkCatwaxL94GIU3iGUs5xAJU7
- Aa+Q==
+ d=1e100.net; s=20260707; t=1797543482; x=1798148282;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=yapDCwWaYL/ifQ/Kzw3oTS0oi9kFrUFgO9QVSEe2wOg=;
+ b=IHmGVYHdm703JIZX0hSKNhIXQStsnN9PmP8L6XISz1nx/vUIK2LN0G6fgr+PbG3g1e
+ Bz6bH8zSpzGrETQVckzJnfJYnFo+iDEeojA8Ruo/Fo6KO6JTz0ANZ+OzSJtjmx855nBf
+ zUMys5L6oAP5A9+CPkIwq6Wn7WDWdVUZvdYw6IOLFAQJNeZWfloxPPizPm72dVbIoN5x
+ huTDp20IBVcZb/A8PFlDCWA0CE9Tme9ycFO+wa1Rj8yG4V1okHfu3GJp60iraTj2n+p4
+ slwgvbK5MOOB+re3n/4iA85jdp9uHgB/YG2FTHwOylKQSGl9NP83jN2ADij3zbaHL/dF
+ eeEA==
 X-Forwarded-Encrypted: i=1;
- AL+hErEZHmNJS/JlaLcg0QMzHC2BLo8Nnvbt3eqJp/BqvqLxtyQgKhCMgxGaS3lZLvr4k5q4TqxjNZINbQ==@nongnu.org
-X-Gm-Message-State: AB4q+uExJWrpRx++c4SVZla/S9rorNwevFW1CQHsIry6y2LB8X5die71
- HYcl81lXnF+W+64kpQcEW1s4aIc13uMuWzPWBAyygcDDMJtdMTObpLwAVfws/XEGwD9MzLPKAoH
- S3EH/nyQiEsBpfTnrgJpi2/OhdJxvRQ6iUzoh1Po2CA==
-X-Gm-Gg: AZFdTZeiIStiqhcnTUADA8/KTEwmVokqBcln5hHHU1CAzQ+BeWLpEi1LS+BZoc6STI5
- VtzqiOYp9n+XW0JaF0QtfuM14Udsb4F0UNZTFms7K2R0ZKFTT0I35/o9VLQtI/YxWnBkelHA6na
- E8OjbzOXSl9TcEhd1D6+4rEVcRon19O2MI3pl0HgNkhqxO3Nlgxq6XQqQugou7y697oeFmELTUM
- Y2h3NGDJF9D27K4QS+5qSzcvK95edfdMMkYXttj1WIsGHuRkjBcx4x+TKsigaYZ6+Nl6lriZZO7
- oEv2izdNUw8O7BRmAny9eg2icmn+4AFGo1xkbJ8NWS/YG7imrh2cSm4sNm4SkVsitFkOhqEqLNt
- +mLjobMDKUkxXhfUpr58CJHUUnUZHmwXl7qiKajuNfmEM0kDMxvpCMm/5lksD6ScQpuU1L3wI/J
- p63ekRMWOlS3s4QnC64L6QgcInCsXMiPrUwKTJykUQMQ==
-X-Received: by 2002:a53:b119:0:b0:67d:e36c:6beb with SMTP id
- 956f58d0204a3-680bd614b7dmr873412d50.96.1797530268703; Thu, 17 Dec 2026
- 09:57:48 -0800 (PST)
+ AL+hErFZ9/MfSAF0+Dzdfds5ZLeVBfb3TXK6f6EI/iD6/Sex24x4EFpI9BSLo/J1UMTCTEbpTrOQ8kUZeA==@nongnu.org
+X-Gm-Message-State: AB4q+uE8xsmnaHgqMCHOR01HFhdFzcDevIAlp3qgbUpiDkMHRt8nwhjG
+ 4U/4RCH1kyYIFiDG9/Ukdz7j77HA/ADX5tjL+UXuLi3T4uzLZqCdCqXWxOzyYuHWvoY=
+X-Gm-Gg: AZFdTZf7Ah2LYC6OxBaL+HSe61ZecpcmxyJHgpUTlu8FUU5h50Ro4xY2QvTHwD9WEDZ
+ tb5DJ9Ca5+zz7ItCPRy0nQtfxKe9c0kfbhfJrmw259gCn1LXUKE2pBKA6glU4jes4d/eKC75YoO
+ BsAxb0CaTaYOesHr1c4YEcb6//QUdNd3sIJZONuf3O2O0vmN5CIUtL0NVEwYnhvrtVnsUtf4QYx
+ OZXfB1l3T7tZBNoYwfB4ldZRo48OoS8aytgh12cRgJezCpMM8RINHrbBLOUBYVXYA9vQ8GqUF4F
+ p2xQGlvx9szR6ExgxlCP3/Gwpn5/cePC6r5aipsss+KnL+H/WCLOPZ9t7ViMnhOW4BvbnpL7NOr
+ fS0XH+X72wgQc9dChHfjCeykvZiHZCeitk5QqKZCvGORD07mKx+WC41teL7OHVxpFp147FhJS3o
+ 5UbZ8DBg4i5OdVncQrcs3zS3wDoNb9u17/t9kfwBpyYB6IbO1Yuv7thqJyGobWBUo3KhCPnxftH
+ wZIwYi+3+rlBmco9s6osdtQmO5mZkqu9fnkVopuh62S0dr/qQCBDhsq0khRsJ4zrkbK8UJEm+I2
+ 3ze8xqkxd+2sDzNObFt+qLBYhVTnrIcUG879CEQ54jiJi5ikk8tWdkuRY+AUcWx9rMmdhtxTf/G
+ I0hc98IKQxRKsGkOV+nMKRg==
+X-Received: by 2002:a17:90b:1fc8:b0:3b9:6260:318c with SMTP id
+ 98e67ed59e1d1-3b9701a1d79mr2498478a91.39.1797543482327; 
+ Thu, 17 Dec 2026 13:38:02 -0800 (PST)
+Received: from p14s.cg.shawcable.net
+ ([2604:3d09:148c:c800:7411:473e:e9cc:6c79])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b98910b424sm609991a91.0.2026.12.17.13.38.01
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 17 Dec 2026 13:38:01 -0800 (PST)
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: berrange@redhat.com, kchamart@redhat.com,
+ pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
+ mst@redhat.com, cohuck@redhat.com, pbonzini@redhat.com, eblake@redhat.com,
+ armbru@redhat.com, enju.kohei@fujitsu.com, lorenzo.pieralisi@linaro.org,
+ gshan@redhat.com, michael.roth@amd.com
+Cc: qemu-devel@nongnu.org,
+	qemu-arm@nongnu.org,
+	kvm@vger.kernel.org
+Subject: [PATCH v8 02/24] target/arm: Add confidential guest support
+Date: Thu, 17 Dec 2026 15:37:35 -0600
+Message-ID: <20261217213757.2945959-3-mathieu.poirier@linaro.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217213757.2945959-1-mathieu.poirier@linaro.org>
+References: <20261217213757.2945959-1-mathieu.poirier@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261119221321.62258-1-philmd@oss.qualcomm.com>
-In-Reply-To: <20261119221321.62258-1-philmd@oss.qualcomm.com>
-From: Peter Maydell <peter.maydell@linaro.org>
-Date: Thu, 17 Dec 2026 17:57:34 +0000
-X-Gm-Features: Aa3M54raGTmehWxG0ZU1UjtRf-uPjTtGB0WAwRo99esUX5KcvSNyGlgOeeL56jA
-Message-ID: <CAFEAcA_NtE1uBQTvaobWkGbG4daHMD8e9vQ_4OcB-djf0swwgA@mail.gmail.com>
-Subject: Re: [PATCH] target/arm: Include the overflowing event in PMU timer
- delays
-To: =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>
-Cc: qemu-devel@nongnu.org, Aaron Lindsay <aaron@os.amperecomputing.com>, 
- qemu-arm@nongnu.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1130;
- envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x1130.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::436;
+ envelope-from=mathieu.poirier@linaro.org; helo=mail-pf1-x436.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -118,70 +107,122 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 19 Nov 2026 at 22:13, Philippe Mathieu-Daud=C3=A9
-<philmd@oss.qualcomm.com> wrote:
->
-> pmevcntr_op_finish() passes the number of events remaining minus
-> one. When it reaches zero, the instruction event converts that to
-> a zero delay and no timer is armed. Add the overflowing event to
-> avoid the last event leaving the PMU interrupt pending forever.
->
-> Fixes: 4e7beb0cc0f3 ("target/arm: Add a timer to predict PMU counter over=
-flow")
-> Signed-off-by: Philippe Mathieu-Daud=C3=A9 <philmd@oss.qualcomm.com>
-> ---
->  target/arm/cpregs-pmu.c | 7 ++++++-
->  1 file changed, 6 insertions(+), 1 deletion(-)
->
-> diff --git a/target/arm/cpregs-pmu.c b/target/arm/cpregs-pmu.c
-> index 46df6597b1ab..9e27c38f855f 100644
-> --- a/target/arm/cpregs-pmu.c
-> +++ b/target/arm/cpregs-pmu.c
-> @@ -106,7 +106,12 @@ static uint64_t instructions_get_count(CPUARMState *=
-env)
->  static int64_t instructions_ns_per(uint64_t icount)
->  {
->      assert(icount_enabled() =3D=3D ICOUNT_PRECISE);
-> -    return icount_to_ns((int64_t)icount);
-> +    /*
-> +     * The caller passes the events left minus one, and a zero result is
-> +     * not armed: with a timer due exactly when the count is reached, th=
-e
-> +     * last event would raise no interrupt.  Wait for the overflowing on=
-e.
-> +     */
-> +    return icount_to_ns((int64_t)(icount + (icount !=3D UINT64_MAX)));
+From: Jean-Philippe Brucker <jean-philippe@linaro.org>
 
-The documentation of the pm_event ns_per_count method says:
+Add a new RmeGuest object, inheriting from ConfidentialGuestSupport, to
+support the Arm Realm Management Extension (RME). It is instantiated by
+passing on the command-line:
 
-    /*
-     * Return how many nanoseconds it will take (at a minimum) for count ev=
-ents
-     * to occur. A negative value indicates the counter will never overflow=
-, or
-     * that the counter has otherwise arranged for the overflow bit to be s=
-et
-     * and the PMU interrupt to be raised on overflow.
-     */
+  -M virt,confidential-guest-support=<id>
+  -object rme-guest,id=<id>
 
-What does it mean for this method to be called with a zero argument?
-"Time for no events to occur" would be 0 for everything, presumably.
-If 0 is supposed to mean something here we should document that.
+This is only the skeleton. Support will be added in following patches.
 
-cycles_ns_per() also returns 0 for a 0 input -- is that case wrong also?
+Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
+Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
+---
+ docs/system/confidential-guest-support.rst |  1 +
+ qapi/qom.json                              |  1 +
+ target/arm/kvm-rme.c                       | 42 ++++++++++++++++++++++
+ target/arm/meson.build                     |  5 ++-
+ 4 files changed, 48 insertions(+), 1 deletion(-)
+ create mode 100644 target/arm/kvm-rme.c
 
-I haven't looked too closely at the code, but maybe the problem
-is in the caller? If we've exactly hit the point where the counter
-overflows, shouldn't we handle that immediately, rather than
-setting a timer in the future ?
+diff --git a/docs/system/confidential-guest-support.rst b/docs/system/confidential-guest-support.rst
+index 58732d658f95..2d0b5c1b2654 100644
+--- a/docs/system/confidential-guest-support.rst
++++ b/docs/system/confidential-guest-support.rst
+@@ -44,5 +44,6 @@ Currently supported confidential guest mechanisms are:
+ * POWER Protected Execution Facility (PEF) (see :ref:`power-papr-protected-execution-facility-pef`)
+ * s390x Protected Virtualization (PV) (see :doc:`s390x/protvirt`)
+ * AWS Nitro Enclaves (see :doc:`nitro`)
++* Arm Realm Management Extension (RME)
+ 
+ Other mechanisms may be supported in future.
+diff --git a/qapi/qom.json b/qapi/qom.json
+index 47fb6306a427..491fa2d98bbe 100644
+--- a/qapi/qom.json
++++ b/qapi/qom.json
+@@ -1304,6 +1304,7 @@
+     { 'name': 'pr-manager-helper',
+       'if': 'CONFIG_LINUX' },
+     'qtest',
++    'rme-guest',
+     'rng-builtin',
+     'rng-egd',
+     { 'name': 'rng-random',
+diff --git a/target/arm/kvm-rme.c b/target/arm/kvm-rme.c
+new file mode 100644
+index 000000000000..42e1d1e7b859
+--- /dev/null
++++ b/target/arm/kvm-rme.c
+@@ -0,0 +1,42 @@
++/*
++ * QEMU Arm RME support
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ *
++ * Copyright Linaro 2026
++ */
++
++#include "qemu/osdep.h"
++
++#include "hw/core/boards.h"
++#include "hw/core/cpu.h"
++#include "kvm_arm.h"
++#include "migration/blocker.h"
++#include "qapi/error.h"
++#include "qom/object_interfaces.h"
++#include "system/confidential-guest-support.h"
++#include "system/kvm.h"
++#include "system/runstate.h"
++
++#define TYPE_RME_GUEST "rme-guest"
++OBJECT_DECLARE_SIMPLE_TYPE(RmeGuest, RME_GUEST)
++
++struct RmeGuest {
++    ConfidentialGuestSupport parent_obj;
++};
++
++OBJECT_DEFINE_SIMPLE_TYPE_WITH_INTERFACES(RmeGuest, rme_guest, RME_GUEST,
++                                          CONFIDENTIAL_GUEST_SUPPORT,
++                                          { TYPE_USER_CREATABLE }, { })
++
++static void rme_guest_class_init(ObjectClass *oc, const void *data)
++{
++}
++
++static void rme_guest_init(Object *obj)
++{
++}
++
++static void rme_guest_finalize(Object *obj)
++{
++}
+diff --git a/target/arm/meson.build b/target/arm/meson.build
+index 0369f96b4cc6..9d322a7aad28 100644
+--- a/target/arm/meson.build
++++ b/target/arm/meson.build
+@@ -31,7 +31,10 @@ arm_common_user_system_ss.add(when: 'TARGET_AARCH64', if_true: files(
+ arm_common_system_ss.add(files(
+   'arm-qmp-cmds.c',
+ ))
+-arm_system_ss.add(when: 'CONFIG_KVM', if_true: files('hyp_gdbstub.c', 'kvm.c'))
++arm_system_ss.add(when: 'CONFIG_KVM', if_true: files(
++  'hyp_gdbstub.c',
++  'kvm.c',
++  'kvm-rme.c'))
+ arm_system_ss.add(when: 'CONFIG_HVF', if_true: files('hyp_gdbstub.c'))
+ 
+ arm_user_ss.add(files('cpu.c'))
+-- 
+2.53.0
 
-thanks
--- PMM
 

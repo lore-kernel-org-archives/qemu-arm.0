@@ -1,82 +1,82 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47CBE606A31D
-	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 19:09:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E37AE606A31D
+	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 19:12:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ddtq/D9O
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KxNmQg49
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xeGkj-0007at-G3; Thu, 17 Dec 2026 14:04:28 -0500
+	id 1xeGh7-0006Su-ES; Thu, 17 Dec 2026 13:59:25 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xeEPx-00081O-Vl
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 11:33:41 -0500
-Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
+ (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xeEQE-00087i-S9
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 11:34:03 -0500
+Received: from mail-dy1-x1329.google.com ([2607:f8b0:4864:20::1329])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xeEPX-00083h-8f
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 11:33:02 -0500
-Received: by mail-dy1-x1336.google.com with SMTP id
- 5a478bee46e88-386bd881d39so1886041eec.1
- for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 08:32:47 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xeEPz-0001ux-JF
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 11:33:30 -0500
+Received: by mail-dy1-x1329.google.com with SMTP id
+ 5a478bee46e88-38699cf08dfso1355941eec.1
+ for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 08:32:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797525167; x=1798129967; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797525171; x=1798129971; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=YM6kf3ddg9b9/hwQrz/kJ1k3ldYb7wGYReGRLNE3Uj8=;
- b=ddtq/D9OQLa2pXVGDQ03b9J6RED7ULbdqLe0b7AmKi8BBH/q1LbXtw3ISTnvSjvEr8
- rObbTZVstuqeV4lhSCg6F+e/3AC4GmkM8EfgQeD0/12LVD32/c0QgeT3bcdCynbgahnx
- 9A1irhWiTEYZd+ctHc58gN08mjd4db5G3jePDcK8swBPd0YisLf49RP/xTWjN9hxeCal
- 7CfrR7HZpYFBMqpRkeq3CnEaqwxWSwfdqGKRqwUkUmjkH0YnxJqMGdEPX3HzexONVbgu
- oQ05Y/AXonQTfVgQcAXLDHNMWOsVN/xe3aR7KEl+I7Fo+oNm2D/4fdIMHjuwAQ6/E71Y
- cMiQ==
+ bh=uXeWxbVfd9Glanlb1jODmK7TxlTaI5oSVbJL3ch8DHE=;
+ b=KxNmQg49fq0oFym/hX7xQXDpdBT5bknhEqsOFBobdKHComkihE6lHQwBwzKxOyOJdq
+ wlU5bN4ZORl6+3J/6FhrTJ5Mg3MEc44rqK/koycH88oWHddAnednSuoFALM6JgxTf4+W
+ PdOGMJ/7e4aJezK9xfNcUB0k5rh0Uv3HqF2x/f3wnjbIno0GumJPCTEAU/kmLiS1h0ig
+ a/DZwc0ur7f0qSLOWvSpmCxsWxcF5jDNeRCe9VX+N9Gz6i7+pwJnoWOw3BlhT0HyziDK
+ liB57mBwKilGSb1VoOtY0VQ//NWupAQLnp0bUqg9AjrQCvhTueILLCPsWdDhLlQ0s2TT
+ HZ6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797525167; x=1798129967;
+ d=1e100.net; s=20260707; t=1797525171; x=1798129971;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=YM6kf3ddg9b9/hwQrz/kJ1k3ldYb7wGYReGRLNE3Uj8=;
- b=gX4HffTpvGa11jFHTWWsjj+V6vvYKPhqIbN9ljmAMJJKNyFFYGHJkb5UvDLkWZKnQf
- hura1d4uYmibbxXYw5t2qY3HSRW8r4kkvkIA1SeNcbF5x53ohMVIWTDwpuU0rH+V3K/W
- 8nUU79fRscMGLXKhbb3Hjk39HpdXJi39Q8747d3dDOxL8V78RDboVfqtdz9dmpSUOkaq
- 8UAVqshF7h09vPeNsN7i6YI+PdgVDoh1MJnKOsZPLqZK9HjK9ZbAUaTGqBPc6tAvJdgp
- T68UpSJz9AyiHYsokQcO4OW1h3t7pm5PqF8/INgDjGSmKxEwClipjdamJMLwdu6QsldY
- PLwQ==
-X-Gm-Message-State: AB4q+uH9UmlscdN9t0kYGfWuLb9bvEp4WhUz6+mquTw71pfUJMKnYy85
- QHYcXg7r8HKMSfuJAcaia3ddR5rGNr3yCIbPiKJIqNZSIXqeWlBuP8+pAmvyowLk
-X-Gm-Gg: AZFdTZfsArtyGBOFH0VV51oUsYL8OsgML4njhqMo4ovLhXMjdvUvPxUT7Vy12rcgjmk
- f2nXjg1ihx5eU8NqTiNbL4BjDuj0gKx+Y9P4UroBAlYecalolK6Q2uuxLCFFXzjBd4itA5Spgki
- EyRnAoOm4z6/OkdDifKwvEklJ71d0pVaHCovI6K7Z9Xkp/DIx9U23XoRh7ukg+94G/U4Uvn/OPr
- Rfhu3EkFUo5JSLJXHRyFfCUxg/v9jSeo1O9mM4FyeOMdv1ah0cu8OQP2NaX7ZDyHRteVdK41gwK
- RAfmCtgSPhPhWuhiU23H1P4aB+CmmmqChoSZcwV2ZMdEJSVqNPpULQ4/EbhZeSr2N/CYkrRhHMr
- N1G/+r0EwIf8jVf+Y3Nw5K9GDv2KM+sf0uZ9L0mMFVNYrAp+Ylkv06zCFuWNDpS4I0r95Dov3J5
- VdcCMb3Lqxrln36m2ZTsepvSm/+rWeDIfl2r7s5WgUjeT0Lm28Lbosba7w7s9otYKkOYJcHLncW
- dQH7+JrmeYN9JhxA6DmDhwYkmkK5h0b77qhVbzqJJSTLTlbkhh0oV78knEQuz1g+3MhZ5oqnAi0
- eqM/N5p5PoS3gXU7VNtUtzSeHeE2WdvqhlapCiUD1ResW048U1VtdloxCUqp1moB7ailJ9dlP/G
- iJh/Hr/0=
-X-Received: by 2002:a05:7300:6da4:b0:387:5d44:942c with SMTP id
- 5a478bee46e88-38a725def44mr3118240eec.16.1797525166425; 
- Thu, 17 Dec 2026 08:32:46 -0800 (PST)
+ bh=uXeWxbVfd9Glanlb1jODmK7TxlTaI5oSVbJL3ch8DHE=;
+ b=bOJByLF3u6c48zUOlzgC6sGuq/0yeVWUtPF8WtokeXzL2OoJbmLwuJ3n9dau2jPdwm
+ DyBO5zoVcDV4FDr4iURwkrH246tbozEA3hQ6/kjt3wyadIjI410llrINJKoXx1Yt3+zV
+ Cc2OWnLNuI2WtEhHPO8Fwtj7QXghe7tkLdXG2p5LT1NHzjPvmwUhQc9Fyd7QppIM4XTO
+ JL0n3dfoPIqNSSpT/FiX3B4xXQBeASjkT8eInOimWi01J1l8sBOi8Jz2zm689gnFHWo8
+ GtB/yotwqKpyXYH5G9ecRU5/8j5knFU8V3wuXrWU7rWp5sOfB0Qy1DhiBtsQSn90iDLI
+ d9UQ==
+X-Gm-Message-State: AB4q+uF/4xEjCgjXgBhCaz5WrZ2ylhfVhzJOanlSH/g+eJtAQIJvvNn7
+ bnkP8Jzig/X2w17ePQXNd4kdJoOI3uqar8Trin8K7ZUNANP6BBbK/dVV
+X-Gm-Gg: AZFdTZdgVAummis2NkvsRjsB3ckOM210T3tQizyq+Ux2Vx4hUEVb1kJF45SFBoE842o
+ aU1go46NKFEyryAWBrM+NEH3lP1kRTQn+w4YIOnkQjJfXZFYEHDyaTrjJcgJspVplaoy1DBMWfK
+ Hjj2aIpFlNioEMq9jP2l4E/D2baEgGelZYOobzU5wNnamsk5F8F3WL83AtNkXiHGK00oPTRbAZT
+ Bk1OTQdTT6NrXV9mdg1sx2SszlSu5o1ma80eSnzw3CgbmekfcmZcMAwru0yqeMSUhFe0xwQNPyF
+ eQ8PNJMkTsFCPb5k+tHWtdZEnIVN9swkyuJEMFpXwLUsC/vYDvMysIW26kn5W7TZqPKOq7OpJBG
+ gzkOzYpj28wsZRCoj1HMQwgpJVX65NtjouWqJRbBG39D3ni9lce8rYDMJUqmJ8c08aB+NsV8hiS
+ /qD6/kQD4UBihO5eHBAHRDirCoSjrEWQGJjHM2AkcknpM+cKoebqrP/AHgpQyf+Hqd56SbKjccu
+ DVWAC7+RL66znrJVGBx50nb+cyqz8W3k/RKrkvoWNN1tdKt9vEQMh6+9nzG3WWWCx9qWtqSoG7J
+ 89nlGTAvKoxv8Y1Gfg4lXaCudFmIjVJYX2q/F0koau4iVM3nnoKL6Q4QzuNTONITPvM5i35VffJ
+ ifAFGSaTdqFMfQAjwfZBfgCCdBVfr
+X-Received: by 2002:a05:7301:9c83:b0:386:a728:6c11 with SMTP id
+ 5a478bee46e88-38a725d1853mr2824420eec.17.1797525170599; 
+ Thu, 17 Dec 2026 08:32:50 -0800 (PST)
 Received: from canxin-Standard-PC-i440FX-PIIX-1996.lan ([144.225.124.35])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a5a05ec8dsm13034866eec.21.2026.12.17.08.32.45
+ 5a478bee46e88-38a419c9fa2sm23405555eec.9.2026.12.17.08.32.49
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 08:32:46 -0800 (PST)
+ Thu, 17 Dec 2026 08:32:50 -0800 (PST)
 From: Xudong Zhang <boxzxd@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org,
 	Peter Maydell <peter.maydell@linaro.org>
-Subject: [PATCH v2] target/arm: Avoid 32-bit shift overflow in
- tlbi_aa64_get_range()
-Date: Fri, 18 Dec 2026 00:32:42 +0800
-Message-ID: <20261217163242.393469-1-boxzxd@gmail.com>
+Subject: [PATCH v2] hw/intc/arm_gicv3: Don't let NS Group 1 NMI override
+ higher-priority Secure interrupts
+Date: Fri, 18 Dec 2026 00:32:46 +0800
+Message-ID: <20261217163247.393488-1-boxzxd@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1336;
- envelope-from=boxzxd@gmail.com; helo=mail-dy1-x1336.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1329;
+ envelope-from=boxzxd@gmail.com; helo=mail-dy1-x1329.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -103,53 +103,145 @@ X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In tlbi_aa64_get_range(), num, exponent, and page_shift are all
-32-bit unsigned ints, so:
+When Two Security States are enabled (GICD_CTLR.DS == 0), a Non-secure
+Group 1 NMI has an effective priority of 0x80, which is lower priority
+than Secure Group 0 and Secure Group 1 interrupts with priority in
+0x00..0x7f.
 
-    ret.length = (num + 1) << (exponent + page_shift);
+Previously, icc_highest_active_prio() and icc_highest_active_group()
+returned early as soon as ICC_AP1R_EL1_NMI was set in GICV3_G1NS. If a
+Secure interrupt in 0x00..0x7f preempted an active Non-secure Group 1
+NMI, icc_highest_active_prio() wrongly reported 0x80 (breaking
+ICC_RPR_EL1 and preemption checks) and icc_highest_active_group()
+wrongly returned GICV3_G1NS (causing Secure EOI writes to be ignored
+or to drop the wrong active interrupt).
 
-performs the shift in 32-bit arithmetic before widening to uint64_t.
-With FEAT_TLBIRANGE, num is in [0, 31], scale is in [0, 3]
-(exponent = 5 * scale + 1 in {1, 6, 11, 16}), and page_shift is in
-{12, 14, 16}:
+In both functions, when GICD_CTLR.DS == 0 and a Non-secure Group 1 NMI
+is active, continue scanning the APR registers so any active Secure
+interrupt with priority < 0x80 takes precedence over the 0x80 NMI,
+while keeping the NMI higher priority than non-NMI interrupts at
+priority >= 0x80 (including ties at 0x80).
 
-- For 4 KiB granule (page_shift = 12) and scale = 3 (exponent = 16),
-  num = 15 yields 16U << 28 which wraps modulo 2^32 to 0 instead of
-  4 GiB (and any num >= 15 truncates).
-- For 16 KiB granule (page_shift = 14) and scale = 3 (exponent = 16),
-  any num >= 3 overflows 32 bits.
-- For 64 KiB granule (page_shift = 16), scale = 2 with num = 31 wraps
-  32U << 27 to 0, and scale = 3 shifts a 32-bit unsigned int by 32,
-  which is undefined behavior in C.
-
-Cast (num + 1) to uint64_t so the shift is evaluated in 64-bit
-arithmetic (maximum shift count 32, maximum length 32 << 32 = 128 GiB).
-
-Fixes: ab1cdb47bf89 ("target/arm: Introduce tlbi_aa64_get_range")
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5101
+Fixes: 28cca59c469b ("hw/intc/arm_gicv3: Add NMI handling CPU interface registers")
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5102
 Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
 ---
 Changes in v2:
-- Drop the TG != param.gran check removal per Peter Maydell's review
-  (Arm ARM R_XKMMX allows not invalidating entries with a mismatched
-  translation granule), keeping only the 64-bit shift fix in this patch.
+- Keep the existing ARRAY_SIZE(cs->icc_apr[0]) loop bound in
+  icc_highest_active_group() instead of changing it to icc_num_aprs(cs)
+  (v1 changed it only to match icc_highest_active_prio(), which was an
+  unrelated cleanup since unused APR entries remain zero).
 
- target/arm/tcg/tlb-insns.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ hw/intc/arm_gicv3_cpuif.c | 52 ++++++++++++++++++++++++++++-----------
+ 1 file changed, 38 insertions(+), 14 deletions(-)
 
-diff --git a/target/arm/tcg/tlb-insns.c b/target/arm/tcg/tlb-insns.c
-index b24eb57788..bde122fb3d 100644
---- a/target/arm/tcg/tlb-insns.c
-+++ b/target/arm/tcg/tlb-insns.c
-@@ -865,7 +865,7 @@ static TLBIRange tlbi_aa64_get_range(CPUARMState *env, ARMMMUIdx mmuidx,
-     scale = extract64(value, 44, 2);
-     exponent = (5 * scale) + 1;
+diff --git a/hw/intc/arm_gicv3_cpuif.c b/hw/intc/arm_gicv3_cpuif.c
+index 02e1e7c254..5145386620 100644
+--- a/hw/intc/arm_gicv3_cpuif.c
++++ b/hw/intc/arm_gicv3_cpuif.c
+@@ -914,21 +914,28 @@ static int icc_highest_active_prio(GICv3CPUState *cs)
+      * in the Active Priority Registers.
+      */
+     int i;
++    int prio = 0xff;
  
--    ret.length = (num + 1) << (exponent + page_shift);
-+    ret.length = (uint64_t)(num + 1) << (exponent + page_shift);
+     if (cs->nmi_support) {
+         /*
+-         * If an NMI is active this takes precedence over anything else
+-         * for priority purposes; the NMI bit is only in the AP1R0 bit.
+-         * We return here the effective priority of the NMI, which is
+-         * either 0x0 or 0x80. Callers will need to check NMI again for
+-         * purposes of either setting the RPR register bits or for
+-         * prioritization of NMI vs non-NMI.
++         * If an NMI is active its effective priority is 0x0 for Secure
++         * Group 1 (or Non-secure Group 1 when GICD_CTLR.DS == 1) and
++         * 0x80 for Non-secure Group 1 when GICD_CTLR.DS == 0; the NMI
++         * bit is only in the AP1R0 register. In the DS == 0 Non-secure
++         * Group 1 case, a Secure interrupt with priority < 0x80 can
++         * preempt the NMI, so we must still check the APRs. Callers
++         * will need to check NMI again for purposes of either setting
++         * the RPR register bits or for prioritization of NMI vs
++         * non-NMI.
+          */
+         if (cs->icc_apr[GICV3_G1][0] & ICC_AP1R_EL1_NMI) {
+             return 0;
+         }
+         if (cs->icc_apr[GICV3_G1NS][0] & ICC_AP1R_EL1_NMI) {
+-            return (cs->gic->gicd_ctlr & GICD_CTLR_DS) ? 0 : 0x80;
++            if (cs->gic->gicd_ctlr & GICD_CTLR_DS) {
++                return 0;
++            }
++            prio = 0x80;
+         }
+     }
  
-     if (param.select) {
-         ret.base = sextract64(value, 0, 37);
+@@ -939,10 +946,10 @@ static int icc_highest_active_prio(GICv3CPUState *cs)
+         if (!apr) {
+             continue;
+         }
+-        return (i * 32 + ctz32(apr)) << (icc_min_bpr(cs) + 1);
++        return MIN(prio, (i * 32 + ctz32(apr)) << (icc_min_bpr(cs) + 1));
+     }
+-    /* No current active interrupts: return idle priority */
+-    return 0xff;
++    /* No current active non-NMI interrupts: return NMI or idle priority */
++    return prio;
+ }
+ 
+ static uint32_t icc_gprio_mask(GICv3CPUState *cs, int group)
+@@ -1403,13 +1410,17 @@ static int icc_highest_active_group(GICv3CPUState *cs)
+      * we're in UNPREDICTABLE territory.)
+      */
+     int i;
++    bool ns_nmi_active = false;
+ 
+     if (cs->nmi_support) {
+         if (cs->icc_apr[GICV3_G1][0] & ICC_AP1R_EL1_NMI) {
+             return GICV3_G1;
+         }
+         if (cs->icc_apr[GICV3_G1NS][0] & ICC_AP1R_EL1_NMI) {
+-            return GICV3_G1NS;
++            if (cs->gic->gicd_ctlr & GICD_CTLR_DS) {
++                return GICV3_G1NS;
++            }
++            ns_nmi_active = true;
+         }
+     }
+ 
+@@ -1417,6 +1428,16 @@ static int icc_highest_active_group(GICv3CPUState *cs)
+         int g0ctz = ctz32(cs->icc_apr[GICV3_G0][i]);
+         int g1ctz = ctz32(cs->icc_apr[GICV3_G1][i]);
+         int g1nsctz = ctz32(cs->icc_apr[GICV3_G1NS][i]);
++        int minctz = MIN(g0ctz, MIN(g1ctz, g1nsctz));
++
++        if (minctz == 32) {
++            continue;
++        }
++
++        if (ns_nmi_active &&
++            ((i * 32 + minctz) << (icc_min_bpr(cs) + 1)) >= 0x80) {
++            return GICV3_G1NS;
++        }
+ 
+         if (g1nsctz < g0ctz && g1nsctz < g1ctz) {
+             return GICV3_G1NS;
+@@ -1424,10 +1445,13 @@ static int icc_highest_active_group(GICv3CPUState *cs)
+         if (g1ctz < g0ctz) {
+             return GICV3_G1;
+         }
+-        if (g0ctz < 32) {
+-            return GICV3_G0;
+-        }
++        return GICV3_G0;
++    }
++
++    if (ns_nmi_active) {
++        return GICV3_G1NS;
+     }
++
+     /* No set active bits? UNPREDICTABLE; return -1 so the caller
+      * ignores the spurious EOI attempt.
+      */
 -- 
 2.43.0
 

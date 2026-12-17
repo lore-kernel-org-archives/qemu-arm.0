@@ -1,109 +1,109 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD0C8606A31D
-	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 11:10:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 595D8606A681
+	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 11:12:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Uyd3pSSl
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qRi92bYn
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xe9Mi-00020y-Ka; Thu, 17 Dec 2026 06:09:40 -0500
+	id 1xe9PK-0002jA-GU; Thu, 17 Dec 2026 06:12:22 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xe9Mh-00020d-FD
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 06:09:39 -0500
-Received: from mail-yx1-xb134.google.com ([2607:f8b0:4864:20::b134])
+ id 1xe9PI-0002ib-3i
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 06:12:20 -0500
+Received: from mail-yx1-xb133.google.com ([2607:f8b0:4864:20::b133])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xe9Me-0002wW-QE
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 06:09:39 -0500
-Received: by mail-yx1-xb134.google.com with SMTP id
- 956f58d0204a3-680b0717916so585199d50.1
- for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 03:09:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797505775; cv=none;
+ id 1xe9P4-0004bA-A4
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 06:12:07 -0500
+Received: by mail-yx1-xb133.google.com with SMTP id
+ 956f58d0204a3-67dae7d3f7dso491590d50.2
+ for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 03:12:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797505925; cv=none;
  d=google.com; s=arc-20260327;
- b=sCpsYaHKIZflo1xPTcJ7JMG9BNucuwZpVAX/Yp+W8S7LYGqAIABzm8zFQjriJawAeR
- P4yie34cgGg8KlVcUIKGGLA/luzUVljgDP35QtwWTTj700t67wEvBrx4dAYJ7yGRgVIw
- V5S74T6ecgb4GyQwbfVq3wVW/wqpzTNK1i96g0SlMFgyNCVpJBCpyNSxk7/znkccYhMU
- oy7Rt9uaUEhXMA+SUVmJ21wMNUwlOZiKhssl3r+cXwLlQm55IjDeBM1JZu2vFFhtFK7l
- nD854uxEJoGh5L4162kt0Yzxnx5tXQ/2YPzZELuGtG9IPA/BOOvCnkiNf32LpSFjVSBM
- ZHRg==
+ b=ewihpVCrlbL5id062VOoNP2ZsXO2qFdV+y7PlPrNmV8ffZ775+yj8OzP3ChbDglDgp
+ dJJyv2w2nJzQvkrrHSK5TmdxgnVIkJjrxcLg22E8izgt5+enMNzlV7gDTuO4LQ8ots7Y
+ N7qHyy1bw9w+6WfhyxQmGJYuGCKMc0WniaOiVzdeO/4rNq7+r27iC6Puc9NEP6l/9UNx
+ oVwEd11+mSECQGfA15HT9sbhrxFI5k2w18Rq+BwK5sY2EwHz/v9kC1ghFdIjFKZa86Ck
+ 1i3hJdnSRQXhKyYprx9JnxudOtPtj4Rn8R22D5wYKkFA9uMjh2Swmsenx9jvhHltXr4b
+ 4RoQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:in-reply-to:references
  :mime-version:dkim-signature;
- bh=9e0knput6Kl9lU6t2lGIjb7xDnXbMVjYhNspmsuLtfU=;
- fh=7qqtSHLXgdHq311zkFP4vIeymJeYkL0KWKE2QU6zYA0=;
- b=pReUuuP3Oym8MqemSfY5VS0isHzelWEyCWjUpsaHQsTYmpl5iKmdA8SX9svAYNrfb8
- bSoFhS810lAFXkkeCxhpz5vyvANdM3J0PNDW/r4qrj02Q5224ZEevbekxwop+WWu0PWi
- Zlr8JZhFch+ISLGux+2RKW9gSuddmvqy+mdFdBibNXKg1mOMp4Ob2494nIH9csnr11zb
- srGKJP+ku1QBREZYI5zRk4S7G5qq8UL4yTq7X/FGIkV7PEMIq07otEBYYxxccY98IbqV
- bnJM1TLhNp4FYBRpy61ZVS7rbZD207+K0E9mlfZfmfznUAyKJgMYqDjzjOXnxtyQzM8e
- N2og==; darn=nongnu.org
+ bh=MV4D9BQxew4tMVzZ25XG9QXbCyCVnU2k/FigkYhy80I=;
+ fh=CHNVrsQjfJCQhRqOjT/M+2mMEX8C+qEvcZDNgeqZ82M=;
+ b=FIHwdMzGBbBQ1le+84m5WpdBen+34DUMln5mEG55iQlacvmPAGeRLb9duUDXarsGw3
+ Aj5NrpJhKRhpUxp+nK6Caq3UuA62iu9L67IdYplDOWIoLC50QI1L7h+1LAU0YEyc2YWj
+ itDaKNd1yfJk95LkTJN8nTSMcjo9D6JJhD7HFfe+kgcNQfgE0FWEEoPpOaRmbjS7G1i1
+ Kcgi+2XHmAiqFijgnbvGWjMXRlsiYw+PC7HvK5z4oUsP6o7ceH4uhgK8KV08jAo99UFH
+ IlLpMDRGPiH3JQNZPLnHEwBAak9qrxIBcGVRpaJtkVRjKL4L0/rlMxZEe3jlFOu2H2Xh
+ LMZw==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797505775; x=1798110575; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797505925; x=1798110725; darn=nongnu.org;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=9e0knput6Kl9lU6t2lGIjb7xDnXbMVjYhNspmsuLtfU=;
- b=Uyd3pSSlDyfsv6Dh1Vqpt22ksTKVBzm4J4GmYEiaeIvYMYESf/R6PW3MIGZrPLWtki
- EWjT9WWoRJ9dLKayabZgonWiD+/Xc+8VKdZtjCcsdwDNTHXdNlqdIzMNjaV4tzNSfSQI
- PTl7lIkCn/yYX/wMUWDyfKb5qaQ5VSG/BAMNdHIxDh2qvPyjSi/cYpGyUYOAQwdGMxw9
- GrROPEPd9im6Yo63Dy8dk1gXXbklVLDa/wGGcn4LEY2RplFKuiMQuVrrYoKWecS67xXP
- uKoJ3j1Toe0auPcuGV/YFPX27LI958rundd72a1P6KaBor5JoGSz98HMkAwyGVgXoXtx
- iL6Q==
+ :content-type; bh=MV4D9BQxew4tMVzZ25XG9QXbCyCVnU2k/FigkYhy80I=;
+ b=qRi92bYn5NbyuNOpt1T7Un+pbaG7EKk+S3l4yGcex4dGfvz/4FgXYKg3+oMbhkLPBb
+ fBs86NfrYm/FZ9M5PYfiQdkgdxZc37w7V25tUws88emrgaN2wkGkp6Xp4lohw+Vgfhmm
+ KSIB+pbcm+up7g62sRrQX+2TPqTiiqFiAyK6twxKyktFQOf1yNLQvi4ASsC9neP9jL2F
+ DNM+pHOejDddJunLh74O0yiPPOyN+vprQj7HsIDdtTew0Xo8xw8qV6yl3fumw+vuNybX
+ JPo32SDKGJawF3DRjEw5Hm7dyW4OPXZb+uVqs+HVyT2sWpBhtaEYTXC+iVLFg+JgP3zM
+ mNgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797505775; x=1798110575;
+ d=1e100.net; s=20260707; t=1797505925; x=1798110725;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=9e0knput6Kl9lU6t2lGIjb7xDnXbMVjYhNspmsuLtfU=;
- b=jLJaZjcrcfhKjRhjWPQGAqeUFQkKdRjpX9Ciugnz8Dc3rZVuxFCbE2nryBmweDzlAi
- bU6Wt4MFkuEVWNC6rbQb/axfwlWtu6diEn6laTB+2nkc4x/UgrnBfGG+CJggKuQSFFo0
- z7ev5ES2BoTxokL+WqSaA693R54QYXTVx9tWbkTn+eRt1u4dB/zrTlk+kX95WtIyaTbv
- 3fmqxa0CS8/TRTY+Nj2UizAMxvxIn3fQoi7z+GRGUX8R2QtNNSJy/P1qTPpGBuwKxsvZ
- JB/Yf9HfhLXtAc0ujSu2lNOmoJ6pIGd+iORufi5oB+H34fjuX97KyiYpTdQgi1bqk79L
- aSJw==
+ bh=MV4D9BQxew4tMVzZ25XG9QXbCyCVnU2k/FigkYhy80I=;
+ b=CYirVBcMK/8IVinp2z5idmTZzyRcOMY0fZ3RKkxmYJviwJiSWHjDuHLfjRJrPkB5IK
+ oAL4A14EgK27SAiHA+9aP+LzdXa0d4Drn/RYVgks6D73YKvzOez5+2jMV30SOgkDCjBw
+ guebrWSdzefL5wPP3tIlojtsqKyFv7oitvuGynX8+oNNxifWZfDB12hhLhWq3VTkEgWs
+ DsvXJ6RpA8VkdzQAutz2QndvFal46o1fb6/LpmRcrk7xl7DcJKjtyhNtnPHrjXDk+CIA
+ U/v4ywCJWaj8UUPgSGexlfy15bOco60q3XXm4nakKz5pJOpJdDK0h0NPV8+wNXtWUu4V
+ LBug==
 X-Forwarded-Encrypted: i=1;
- AL+hErGkEJncJ1eer7TCpT+PlByWNgA11qRYJqVTUotc6Ra6GFWUrtw9xgNE6QaDgxo5wGsy5Rch7DAUVQ==@nongnu.org
-X-Gm-Message-State: AB4q+uGoqKeIBvC6Nuz2IZLfa/CKbW6FDnUffk1qDERQzk7s3Vzu6i5b
- H7IlKZ1NBEkVEtMfUJKFh6Jq8xrh6ciJ/x3cem0jUYmJa2ZJF865dMBynhjnPEMTS5iuxNrLV1V
- LkFEZfEllVUp1pyN+dY0QrN6w0sL3JMfX3oefr7qXUQ==
-X-Gm-Gg: AZFdTZdBAZIEeGq8G2zaJBowiT+grQbdFaUD1XYkk8hKLIfq7lXOEseaOU3A0abaH4M
- fEMyjAiu8zxe14eG/HYZ9Iitiw9/2Pl8ZXhLQz6SWQIlaaHdePBEeNVl3hGUWGUGyQXfyxgTmv1
- diXqUvpLxiz2D0Yq9eJOMRj4DPd5FP8uE8pYwcx0Mj0B09XLyW+1DppnvjqUYG97kG5mVaH383n
- 4N+Jg8k0Hj0c5qxIyYQ218jhUXby24koJEnKyywHyRQrhmqRSPkW+XClmnD9gMX5TzYY1Xa+AwE
- /9b6NIyvXQI1DfOycp3iv0sEZSGbT5aUMW3Hrm59E17Bt417FGvsJDfynLg19IwXdle/6vol9nI
- 5eCmS9eIjrHUcnWLqwO9k7htbtHQkh2TuXXRsjUyqrJmtigeaPg2sV1ggj5MfPIiChMcZhyWGv/
- B3qJAhMXc6uz/gT1fTo1XzupT7RsIn/9pFTLi+IE+2qw==
-X-Received: by 2002:a05:690e:23c4:b0:67d:c184:8f8d with SMTP id
- 956f58d0204a3-680bd5af271mr345367d50.54.1797505775125; Thu, 17 Dec 2026
- 03:09:35 -0800 (PST)
+ AL+hErELQT/U+dImRq/2rsVJ2H07g/2G2yWH+oPJzQhbPblZQelZDEjAuBrZpCacT16scpeNx4NdESdT1A==@nongnu.org
+X-Gm-Message-State: AB4q+uFhBJi5Ieqaev7TneRJg6a63P48z6T/RUGJcRNGZpbOLnusJoIK
+ nbeEy6naCNcHN1cU77yIwNtJI5S2WlWZo/YbMUz4HHcn5O8YRNm3e1j4BnUoPGotXLJL5CuNI1S
+ mZTgKbWjxODQU8hAVjvPo1fiEvPPe5gMHA1U0RRi3rA==
+X-Gm-Gg: AZFdTZd15eBBmDsqWeMNKxVpGiwSPEWgcD0b/u7QVhzvSr9afYk3Ru99olfco8axpwM
+ 3uQAS3pK2nWpDGOp9V+oSwrF5R8Y0oAGdWpTgKJ5CU9cftgbW6cNsUP8K3XCNdC3A9HoBr2KcF0
+ W8VMp7fq7kjVoKBdrC+RiBpI+pmfhw59lq3IeughL8apzC/eACm3u83I5skb0e9UhDrXkm3d8YH
+ rUMUugtAml/go8YvyaBt8jfdKOCu+q/xCxeo1FpOpD6pgmuwyKqz3jxX0aSowFlkQBHemSj8puj
+ 0iLYfnIf1TEY/sjaJxBIUBiRzJ8gNkWsbHHONtJmrSlovtkMTfgADi8f5lIOjTGMW2lK8gVrrkz
+ 11ccd+ZbhyyagGT7Djp51Myh1KTW/Zt3tKlzsFTw04YOk2lgPFFO7oMKx/Cbo/0jVInBbpQ/Jhs
+ eT15wZvHEOftwv7zXYEnVcTDWKVizLCJER3wrCOB9rgS9aZzmEXvTdH0903wer5T0L
+X-Received: by 2002:a05:690e:444f:b0:67d:e7ca:d7dd with SMTP id
+ 956f58d0204a3-680bd5ad9efmr334200d50.26.1797505924932; Thu, 17 Dec 2026
+ 03:12:04 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261209143039.644003-1-khushit.shah@nutanix.com>
-In-Reply-To: <20261209143039.644003-1-khushit.shah@nutanix.com>
+References: <20261207173529.4422-1-root@wjsota.com>
+ <cc2df565-ea91-4cb5-a36c-a62a27ba73f9@linaro.org>
+In-Reply-To: <cc2df565-ea91-4cb5-a36c-a62a27ba73f9@linaro.org>
 From: Peter Maydell <peter.maydell@linaro.org>
-Date: Thu, 17 Dec 2026 11:09:23 +0000
-X-Gm-Features: Aa3M54p3S8R0KjHp9-EP1c1lE2Rc4SXy2V4GK8S0q9pjg0BX0GbNfPyKkbbK5JA
-Message-ID: <CAFEAcA_fTHwmeqDXvnrUsMY=0PbUKk9ODOsr9L1NyO1hudT93g@mail.gmail.com>
-Subject: Re: [PATCH] qtest/arm-cpu-features: Replace __builtin_clzll with clz64
-To: Khushit Shah <khushit.shah@nutanix.com>
-Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org, 
- Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>, 
- Paolo Bonzini <pbonzini@redhat.com>
+Date: Thu, 17 Dec 2026 11:11:53 +0000
+X-Gm-Features: Aa3M54p2iZsdvNzOzLI7BmitpAbKLxEK9Zu6NZaefXdIxrU2lqsBdRLh12u01Zk
+Message-ID: <CAFEAcA-fRjT1aDO+_3OLQSo5GG5R-VZBWqZ2ZmBWcvTfngfs_g@mail.gmail.com>
+Subject: Re: [PATCH] target/arm: Make FMAXP,
+ FMINP UNDEF when SVE2 is not implemented
+To: Richard Henderson <richard.henderson@linaro.org>
+Cc: Solomon Tan <root@wjsota.com>, qemu-devel@nongnu.org, qemu-arm@nongnu.org
 Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b134;
- envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb134.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b133;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb133.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -118,22 +118,33 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 9 Dec 2026 at 14:30, Khushit Shah <khushit.shah@nutanix.com> wrote:
+On Fri, 11 Dec 2026 at 22:15, Richard Henderson
+<richard.henderson@linaro.org> wrote:
 >
-> __builtin_clzll(0) is UB, which happens when only a single SVE vector
-> length is supported (e.g., vls=1 and max_vq=1). This leads to a test
-> failure on GCC 15.2. Fix it by replacing __builtin_clzll() with clz64().
+> On 12/8/26 04:35, Solomon Tan wrote:
+> > According to the Arm A-profile A64 Instruction Set Architecture,
+> > the SVE2 FMAXP and FMINP instructions should be decoded as UNDEF if
+> > neither FEAT_SVE2 nor FEAT_SME is implemented.
+> >
+> > The feature test for these two became aa64_sme_or_sve when
+> > DO_ZPZZ_AH_FP was removed. FADDP, FMAXNMP and FMINNMP next to them
+> > still use aa64_sme_or_sve2.
+> >
+> > Fixes: cc80ed3524824 ("target/arm: Remove DO_ZPZZ_AH_FP from translate-sme.c")
+> > Signed-off-by: Solomon Tan<root@wjsota.com>
+> > ---
+> >   target/arm/tcg/translate-sve.c | 4 ++--
+> >   1 file changed, 2 insertions(+), 2 deletions(-)
 >
-> Fixes: 6fa8a37949d9 ("target/arm/cpu64: max cpu: Support sve properties with KVM")
-> Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
-> ---
->  tests/qtest/arm-cpu-features.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+> Oops,
 >
+> Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
+>
+> r~
 
 
 

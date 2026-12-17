@@ -1,121 +1,123 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B6B0606A31D
-	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 10:02:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21D07606A329
+	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 10:03:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Bwe04Hlr
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Rv2tY+f1
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xe8II-0001Fy-1k; Thu, 17 Dec 2026 05:01:02 -0500
+	id 1xe8IP-0001Ih-Fh; Thu, 17 Dec 2026 05:01:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <radu.pascale@nxp.com>)
- id 1xe8IC-0001F0-34; Thu, 17 Dec 2026 05:00:56 -0500
-Received: from mail-francecentralazlp170130007.outbound.protection.outlook.com
- ([2a01:111:f403:c20a::7] helo=PA4PR04CU001.outbound.protection.outlook.com)
+ id 1xe8IL-0001Gv-RI; Thu, 17 Dec 2026 05:01:05 -0500
+Received: from mail-westeuropeazlp170110003.outbound.protection.outlook.com
+ ([2a01:111:f403:c201::3] helo=AS8PR04CU009.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <radu.pascale@nxp.com>)
- id 1xe8I9-00063Q-G0; Thu, 17 Dec 2026 05:00:55 -0500
+ id 1xe8IG-0007DO-HC; Thu, 17 Dec 2026 05:01:04 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KTSy64cRDg5JQBOAhipxQv4lsfgfn61fltPWb8onyqMi38r6AFAGzgKuXnNSlJeG9K5J+8JDetM38ua7EvID1Z+fV/LmPyUFOH7xSO1oyDqtsTQXeYPX0vDsaLNQkbO02oDG6GY9y9b6HSsVKmQp5pW6mLtclJS4yfdCd6eoB7M/i9kGIA7W2PPTDjuAgW8FP7XXVz7iGc5oUymx448HH8HDRfg0tG/4ly0MBMR7NiSCilPtP/gE3atvgbyE039Pe+8c/bqucIVuYgFQgncjUj2DZCTwAe50EngglTSUehdbg3Ru0zBLQirz1JaQ5x0WUdpQ1neRrZ/XYINtHYHIRg==
+ b=cefHcL4j3DBkjrNdYvWxERl4W0UNhq6YuX8ZSODqEbzTo7a5zt9Bd1JmeP6fu303jYEwv1pIHfCYeIjVPSCDvP7x2nDtZlCndvhM4xloIjZRdfaZfcfzI63OxYk6cXBHWdMU669xquNkNuSdBasoXqg7SSjwI21iStaUbVssAU2hhSuNW2XdH5JBlYnvkVQFwHm/i4RZgUVZ6NzG82bfYAWoFeLUkFTo1mQZ9rNN+XkSbStvs8OlYx01fum3AWTGl6GnOdpL59Qs+Dw7sl98dNzPjPVvkNKr/+i6tYPaJAlXFQRXK6s3bFumK6suz6Q9T2BhkO3KSqEIMqjHe5wARA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JJGrc56GXxm6i6KFjJkK7GX1GRibmDkWVpkr14PpcEk=;
- b=dbgMSHty8fMLiU7arJU33GyrOJROkZCT3bAWtMqUZ7TLsYq32CJLJwrMiZHZFh+sMiURLv9lfBS4zSzqUcMS1s80qaFjc1t96elJ7scO75RztPS5kRvCG9ZLTIz4DhtBD8sEVnnq1fGd/l2CTp79yOgq1vZSI5baldToyIr/TSH7iKK+YfBjqsh6wg6wpz78Sn13+Zo/lLJfzioaDgj0fOGCXMMkQXc+NuPoPENaJuWDhs3oX5H4Li76UVWtyRr1/hjTxEGNZu38rnFbMaqOCVFshPSSqyclWSYpw6TKn3VA5zJCKIvCon7Nf4blwfe4o6/MBgLoGiX9mIpTM2MaDw==
+ bh=EN6MqD4X3W7stI3qLyz44PxvCSE7qmAhZULY1doSlVg=;
+ b=a8dfCtD46CseC3Djvl/pqNcjjIUPNHGsgnf60/w6CPCJ/cfb3DqFOjewyCHP63SzPgPnu44dq/xjE8YInJWt/WNSEfGG9J8SojzAv2Yu9eOnDGq+d3e6HZ41a3rS/Bap2EG4X1K+9oPh3aJ0kUGcGLmNwh6ybpfoWUe6Oo1ZkLl1SVj+qIWH1Q9LoqMpWbZ/wP5kYp6lhO+gysxGSNFiHXawnAU0FHiadXJXI9ojiMQ+kqKqSRYryyjbcGeczVkRigzpNCLL7JIbMWRmattTrWa/zWjKWKcG7u7GSVORJdkTbVHGzBcY/NpGJBjtOiVmY2Q0xl8iOfcLfHMzD0PaEg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
  header.d=nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JJGrc56GXxm6i6KFjJkK7GX1GRibmDkWVpkr14PpcEk=;
- b=Bwe04HlrsgEZNUAWFzHQ03vSbvk3GxpHutIJMmv1BGMxM2qTHLQ9N6QehDBsoulb1JZalhahfPwdZNbIBi3NDVwOrF70uO/o/tPU1W+JJeYzgreLdoSt24JPuxSgniL/PxESSMZM61V1mmWNPDqKktfXArptsBP+AElZrTToghDw1Frvgf6MW4IXRIAhAybFcFNsiaWE+BTmD4LAp9OkqnIEpXVUtw6c6ojXNWSWr2fo07mRQACP+Pupe9MxiVrZ/qoxQrKdd0IK7XVzC5zZ2a5G5NTEBBVmgzcOuHyVc7oyOXXjkuhVJkX+/MLwl4QOzOpVpivrV8OS2/j8tBY3JQ==
+ bh=EN6MqD4X3W7stI3qLyz44PxvCSE7qmAhZULY1doSlVg=;
+ b=Rv2tY+f1cKaDcZf5lwH0IDuqrFmAdbyujw/PtBM1MNP7Sram3wA3Cu0ubYM/UHHf7TmDCvNE+EZCicrNxlNQ1zN69T1COTHK09++N2XKQBFnzMo6y5uXWsgT6dPQdhMuyyAjQxUp3NEuSvgzzUwripZMQchNzrvg2CjZBYtwVUslY+RtWVh/XDhhY0Dn6hIms8L44qEdCv80Aoi7QkhsVLHShPx6qX3ub/Z5PwSjZOH37ax2h0YYYS8NWBPlcmi5P+RK6M7K//drjV/Lmx1lE2Q75Q/FNT5HTAg8L4A4GaD72sFsMVuQj5695RzakSPWwXTyffXqbXtK0HS8pQcP4w==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nxp.com;
 Received: from AS8PR04MB8484.eurprd04.prod.outlook.com (2603:10a6:20b:34c::12)
- by GV4PR04MB816561.eurprd04.prod.outlook.com with HTTP via P2P;
- Thu, 17 Dec 2026 10:00:48 +0000
+ by MMZPR04MB350073.eurprd04.prod.outlook.com with HTTP via P2P;
+ Thu, 17 Dec 2026 10:00:56 +0000
 Received: from AS8PR04MB8484.eurprd04.prod.outlook.com
  ([fe80::1ee2:acde:3104:5a35]) by AS8PR04MB8484.eurprd04.prod.outlook.com
  ([fe80::1ee2:acde:3104:5a35%4]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
- 10:00:48 +0000
+ 10:00:56 +0000
 From: Radu Pascale <radu.pascale@nxp.com>
 To: qemu-devel@nongnu.org
 Cc: Simona Toaca <simona.toaca@nxp.com>, Radu Pascale <radu.pascale@nxp.com>,
- Paolo Bonzini <pbonzini@redhat.com>, qemu-arm@nongnu.org
-Subject: [PATCH v2 1/7] hw/misc: Add i.MX95 Analog module implementation
-Date: Thu, 17 Dec 2026 12:01:09 +0200
-Message-ID: <20261217100117.2401617-2-radu.pascale@nxp.com>
+ Paolo Bonzini <pbonzini@redhat.com>,
+ =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
+ Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org
+Subject: [PATCH v2 5/7] hw/char: Add i.MX LPUART implementation
+Date: Thu, 17 Dec 2026 12:01:13 +0200
+Message-ID: <20261217100117.2401617-6-radu.pascale@nxp.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217100117.2401617-1-radu.pascale@nxp.com>
 References: <20261217100117.2401617-1-radu.pascale@nxp.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: FR4P281CA0293.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:e7::6) To AS8PR04MB8484.eurprd04.prod.outlook.com
+X-ClientProxiedBy: FRYP281CA0003.DEUP281.PROD.OUTLOOK.COM (2603:10a6:d10::13)
+ To AS8PR04MB8484.eurprd04.prod.outlook.com
  (2603:10a6:20b:34c::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AS8PR04MB8484:EE_|GV4PR04MB816561:EE_
+X-MS-TrafficTypeDiagnostic: AS8PR04MB8484:EE_|MMZPR04MB350073:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 6aba4aa9-07e9-4e95-92e3-74eeeb63b636
-request-id: 497e2e4b-6f9d-442c-ed93-08df5c24a016
-X-MS-Office365-Filtering-Correlation-Id: 497e2e4b-6f9d-442c-ed93-08df5c24a016
+client-request-id: afb33440-8956-4011-b35a-3068ea8ed639
+request-id: 44f48183-c931-48b5-832f-08df5c24a4f6
+X-MS-Office365-Filtering-Correlation-Id: 44f48183-c931-48b5-832f-08df5c24a4f6
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|23010399003|1800799024|366016|19092799006|11063799006|56012099006|261009223027099003|18002099003|22082099003|260925021311599003|260925021911599003|261022105027099003|261021121427099003|261022075727099003|261102123227099003|260925022911599003|261028144727099003|261026121527099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: 6LSld745dbDwFep0FkL1eoNu4UDzbftavfDmvQhfMBg0/LGoKwm8f8JgBHxaxuNhkAGohEioT5OWvnWaCUKqbuBq19dTn62l7flkenmyNP9EmgRqy/DedYunuVI/q+4FcJIlu5XS+5jH+5gBmMHI714MkLnGDMovVtQNCZOOYsuLAszbe0ay6GOs80qpTdU9fllR8X1jtsqVpLGXGf1d/DIDXo1v8lQExjFrDWBfLjcMI0DbRZ9f/dvfqx28Cfo7Uy3E2pOgyD+57pjWXmw34qHDzLuxaxYMgn8scgxEQ6FKYsth6nHuglFlTnlnz+aNyo/2WKl6E3bemkJ75OAdfr9fz0wL00/j2qxE0j5KZEBRcceCX3Q1hiLze/Afc7WReoDMcGqGZfb/5NFaLavSFJOG56NeJOlaEvouy+ThBexXKq02hxh0ezhSamn5wsY3S3K9WW4Vid/tQPHp8lYTwFueRb1WWKn6MTjrt4aXSsOZBCOX/hp0EBEgQQIJu/XuvWXMjFUjsS+AQw8lN8vjy6cF+JTKN+tU3Q06oxaIWCLtC6IgkSK22zNh1wH3V/E/kYTC1jDHDUh7HdW5wqwjvHoaoHDGGo7nZZ6wCwmnTpfF1QRSqYYhIBuRGJiq4X8ZlEozWVHELwwOcYBpoAvDyBNZFyJpwkTsY1NS1Z93TOU=
+ ARA:13230040|366016|1800799024|19092799006|376014|23010399003|18002099003|22082099003|261026140227099003|10067099003|260925022911599003|261026121527099003|260925021311599003|261028144727099003|260925021911599003|56012099006|261102123227099003|261021123027099003|261022075727099003|261021121427099003|261022105027099003|6133799003|11063799006|261009223027099003|3023799007;
+X-Microsoft-Antispam-Message-Info: OsX3Meql/z1io9Eq6KTsYb9K2Y7tM2uH2asSuRJH4e7tCf77wM90SqPDUUZEnE5l/3oUfjbqWYZ6E/3KYChs94Ls+Q3QAmPox/07jm9IWbfJ6KIAy5a4GZ5yLEhq5rKl7cETm1cCBnrje5UXgiVc0sWjLneHzp47GxMwbK97TIVOqUEXXL2S5V0ikFmK0ZTy19tnZX1Mb4v3Fe2GYJY1uwrlCin0SOJCTpr7pPe9T0AW6LD8o4W8gnvBIFlj+swH1cjWCR41N+LgPZkqRtKZcHyM5qhQ3RJ8kCfTKVusLNvoo9CAmwv0QBIfz9C+n0uaxCs7t+WQMnO01nGW3jWqYeoccHgP8tFY8Rp2wWGCrVaOTq0CU0rdYdI/NmCbf+ogVy8A4A6sirzUymsoTqCjj6iYpHjoZpSUWBXAkAjTZvI/pmiij3kNB+0nka457n/a1WG/y/YUbEQT5V4loHiTEJUpJuTxffsgU6/awiq3tBKCyjkrsJ3NVkIyPNvar7uuj5O9u/Aidm9T+7YNyp6oI5QN4I9yH4WuBkXTCessj34iFy26fL/hPYvtpYCaU4TMx3sr/FQLLT+ZG5JbXKWrT1fYiWHM78R9kaOW2hoPCKJy3tZLuafjj/49sX5vM3zDd60fCFYe2eOZTG0R80epqr6bKIxdUdWS/5tIZW7ihxw=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(23010399003)(1800799024)(366016)(19092799006)(11063799006)(56012099006)(261009223027099003)(18002099003)(22082099003)(260925021311599003)(260925021911599003)(261022105027099003)(261021121427099003)(261022075727099003)(261102123227099003)(260925022911599003)(261028144727099003)(261026121527099003)(261026140227099003)(10067099003);
+ SFS:(13230040)(366016)(1800799024)(19092799006)(376014)(23010399003)(18002099003)(22082099003)(261026140227099003)(10067099003)(260925022911599003)(261026121527099003)(260925021311599003)(261028144727099003)(260925021911599003)(56012099006)(261102123227099003)(261021123027099003)(261022075727099003)(261021121427099003)(261022105027099003)(6133799003)(11063799006)(261009223027099003)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?gXiTQsp4oOXePdjg0auNHqvsx/EY6Bpnj3GZRhi1fdviSpHbt8BZoUEQIqsp?=
- =?us-ascii?Q?ZKzHuheRVOWH0lVlbNWBh3YExLesT2B0hZNdS+H/XoCg3X8FrWlQNJhbwojL?=
- =?us-ascii?Q?lL+NE6bdXPsSrmzXqhPkdeiCtuxgXzLKGiGzgF+97IF5Hz7PRGEiOpui/aP0?=
- =?us-ascii?Q?x1XonQLmVu8+IoH1BMR5cRIPN0WLxFDtdeUYWpzg1Fk0yjAf8vovDxB/FLN/?=
- =?us-ascii?Q?lFl1VBVl5ra/MQ3HbqOwT66o7O8OJNxsIm1jpR/8wk3eg4WssDRObcoBVdC3?=
- =?us-ascii?Q?Qcu7E01Isyj81el0LUTPpVEuQ8ZrmLdsYKXP0DjQQg3857JU4qWDjmk7V/zJ?=
- =?us-ascii?Q?+RjttLkEsmNbIfeaBpi1TDVPmtZwsWCGZ4fUMRTrf/BnZHcNLMyljmQDcBih?=
- =?us-ascii?Q?hEpauMd6Ga2GUoUKlE6iIKvlds5ag7zsiWPmJWjp19ml4eeIOCjNy0zDyExK?=
- =?us-ascii?Q?giifCciGZm1TCAT3sKRM0yx9ao+cIovvXbag199pS4RfT+lZNCiXJC0BZ+fQ?=
- =?us-ascii?Q?cQvtgkUuxWy24MdWSlZTHQ/MFooPxtIhpmVN+2versDFL0KE1ce19Vz8tMdY?=
- =?us-ascii?Q?skllvS2T2GDUSFG2ukXbGWL1QN0DVl9QHoer//lQdTaAvOwwV8CDDbSH0jEm?=
- =?us-ascii?Q?/ysOx0JkGCXcik69de92uyXP53Zm66qUB6lqr37G43PCzkZtdemI/1d9nRgX?=
- =?us-ascii?Q?HGD4le/CcHli9xGuZrw69hsFxYvPy5bl1Z6+t13QpatKzgqmosQ6KRhasCsJ?=
- =?us-ascii?Q?nf9McuKnIXpTrP9RrAiZu/ME3jSVWwcb99e6Y0CxKUO3flomnWzRsg3VwUnE?=
- =?us-ascii?Q?8w9LhKQ8xhJatMGmDYEnu34unpZ+CNEBpaFV4m8W5yPM4QW/+JIA655WZbVb?=
- =?us-ascii?Q?Nwdmvx1fJm84e2HN+LO3ES+xB9g0UwDY2UioQLG2Ha9geLrWRmSosz6VzYFM?=
- =?us-ascii?Q?5q0nenFx7ebUueZKYV4JFeTUjI52fw5wD1hA5yW2vA1Z0K5ncmBtYMFnPJly?=
- =?us-ascii?Q?PsL33RaTAFuICOD7xt1z/+QPZ4bD7ZfSemUraZCuqmIwCudFdC0n1g7y757N?=
- =?us-ascii?Q?hXwpcF2hX7Bi6MftBK2qKB60E7QF1RtMKWw89YA4lYLtBIV1kjkr0D1+cHir?=
- =?us-ascii?Q?2ipX6Ed3N3mo4wH52SmdLH98rZWzyR/VFyIHhiseRZq6xv/kpVs7WKgL7/iZ?=
- =?us-ascii?Q?gcfpHiXUxmhhaFXq0bdxO+Jg8lPe+D3cCFuUglXcQGzBTJcCYaUAwLLVYJdB?=
- =?us-ascii?Q?tO7ba6V734e5PYsLZSzTTgaxCrNCBYRZ3V9G1WpC5Y2pKIZdpWJT4upM8169?=
- =?us-ascii?Q?lHW1O5k1594Do9+qYjIJ+fd8NnMQjgH8iGuYQlT9+NsnVlfQGekAk0kGbEeO?=
- =?us-ascii?Q?2y2k7GtDhHLW++1jZjoGt0gDmDidpnz1AbM8g+nCKpecn5eChd6rolT/GymN?=
- =?us-ascii?Q?h8lwZctGSxI63w1CrdGtct2zk9bOC/b6i9cIwf/BJ9GJykioyCVd1v4b1s+i?=
- =?us-ascii?Q?/DXvNNUU+A+ag2+42tBO8fplRq7fWGdDT2Sz4MUNWeYGRE6gY43KUD97pEWA?=
- =?us-ascii?Q?6ICS4RYY6oMRIkKRHE+hwtSRdI/RDNE0UCOKv21Sc+vw2CsG7bQRQpiulHci?=
- =?us-ascii?Q?nYQ7BU6ThzLXUigroDGIMtJ1Aa00YcjGnV5Lu6934uaDPQlHcZQ/sJcq7Zda?=
- =?us-ascii?Q?qSNZgl+RtP6f2s7A46ncUVOlnx4GlVZObJPy29AZZCLH0Ei1wvUbcHi+1UBQ?=
- =?us-ascii?Q?aPV3LopEkw=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?UqaxweUfh3zrkmB6B6eoFkEbd7L4CPoHsZHyY2z0CKCMeuRT0GRuuo73phU8?=
+ =?us-ascii?Q?fvk6PJMe2BC/sKEjz1eFKGtw82g9C7voNz9AmKWSbSe6sV3IcmG3J7SOsTb2?=
+ =?us-ascii?Q?CvWeJPg8g/LfebSZzoMt0N5p+MYfxWRYcRXH3IpeAAcsAx2U8ouZzDGHCgxk?=
+ =?us-ascii?Q?Q2z94yLOZgRc+EiYmCxnfJE6/hJAlSC+P7ooan93sjp4zV3Gsm7He1llhUfi?=
+ =?us-ascii?Q?3qfXmzlytqmpIl47xwhMbxK2F/LrFz+oaVlWTKd5bYwEz2Akv12Bm2Y6vKRt?=
+ =?us-ascii?Q?NSfIVl5aiEXWgqDoXbHsDxoHgtadtEf5jk4NoOyb0o1UbrIuQGrTMWyX7LpA?=
+ =?us-ascii?Q?80KL9j8hHDqg18tOPEgUkgbj2PQhwMmSzbEOwJIvF3N3TllIW5OKMPn+9sIU?=
+ =?us-ascii?Q?4BP1zyOxJ/7AqGeJmfixjLmlLSWmvpVcw8NxsKSPRwNaaZba5qI2eY9LC2nI?=
+ =?us-ascii?Q?8Lb52lUYN3+OfkckoSm98Rf3XgciYxV5o1RkzuDffsWP36e8E1dnecljhNIv?=
+ =?us-ascii?Q?Y8UnF2xtQsT/aVUdjP/0PDMDxYBebfoOztXpWBGUylSTInF8YsxOJDQ+hapU?=
+ =?us-ascii?Q?J/JeuneAg36lcwexHG+Fa1fkEyFyqHqYNDMUaHko1YtdoefgVKf3R+41KE7q?=
+ =?us-ascii?Q?IMYxETdOJMKhvi3LD/FzDl8PSzUl9NdD8v3BNy92vEzIqHUHU1uA0HHwHYmC?=
+ =?us-ascii?Q?/CKxLJAW4FVtqK+WznYLbWBU6kG9pcSZ5OH5OCUDHdn+t6XL8ulcDhL4zrCQ?=
+ =?us-ascii?Q?SdOV1mq9IA8GtD5rDh5ZiyRLJpThMNLHMTkG0UjwJVZ/bpKo4bkvnEHl3Zr0?=
+ =?us-ascii?Q?AlqslQDPBkkSLY1vr1h3qOjhAuwolqX8IbdsGLdiI6UqTIuG8v/V9i4X2aYu?=
+ =?us-ascii?Q?Ti3ukeajYcW8BUaFtIp6n6tbced+OsdisvgmiI6lsJUIXVI0+t6II1A3e9Iu?=
+ =?us-ascii?Q?09d20Uie4AZ5o/JCUrAN4y3GzYZKzQAZ4UN2opHYXOfPFbXOG8g66BJkx3VH?=
+ =?us-ascii?Q?8ZUfjvW873jxRfd+xUZRW6A4D0vDE9DPxNQQtthw4pMSNM5ILXBBisiAnPi3?=
+ =?us-ascii?Q?cemHqTIx4tauIWFAsK314DCFVLCKO4TblehHICGJ9r1U3k+lV9r7qso4NJEc?=
+ =?us-ascii?Q?LiyMQG/pz2D19C3rvOHvT3vdNy1xAdJNjJt4Bit+cDFFwUwTunzKshvgPrKq?=
+ =?us-ascii?Q?AxcCfY8toxQShFNZUJ9JmXxvr+znJMk0QzACkEMfSOKz34HgSvK5ialOeajL?=
+ =?us-ascii?Q?NzpnyDL2uQkpf5CDdeLjZjUUcrfAih7eVY7iBeiV8GZ1x1tjTs1GhtUGTW7q?=
+ =?us-ascii?Q?j/1Xt6vqlBl3HHqGmWytzdw07L8SDSbmJ0ZrNlyKaw0283GDvXBECctz7VyS?=
+ =?us-ascii?Q?D9zDs9Hl5gJ9qQKAUuFsxFd23Z4wiPX9ZHGKbgIVs2Vcv1tCCIdxK0DCflDU?=
+ =?us-ascii?Q?8UriD3wTnlrQk1Sq8D85xcSfGuFh0QF1yUHPfDtMh7xh9iZXa2KymvLJ/9pK?=
+ =?us-ascii?Q?iPNUcD827USXZWRh9LXLImwTqzGb2Ffg495favj8UPozegaGJiFbdv9T2FZV?=
+ =?us-ascii?Q?XNealVFkjs5VSgdPmTGRC0f4q9nn8kiFtH2ASFSBLX/VkYLe9zNA23e3qd3V?=
+ =?us-ascii?Q?5/BCbnsfboyuWNC4auSlDu8gHCY+FcE9gKtnP6TL+flWzcNRcOlPp2mzQYz7?=
+ =?us-ascii?Q?vCDNdky9tYTnCAKvBmEquKxRe4SJ9JneEWiotM24u/75eRRSi9Dw9qBnxCpJ?=
+ =?us-ascii?Q?WR4Tyx1Qdg=3D=3D?=
 X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 497e2e4b-6f9d-442c-ed93-08df5c24a016
+X-MS-Exchange-CrossTenant-Network-Message-Id: 44f48183-c931-48b5-832f-08df5c24a4f6
 X-MS-Exchange-CrossTenant-AuthSource: AS8PR04MB8484.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 10:00:48.5037 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 10:00:56.7364 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6rKlTdYYaYF12+pJOKYJaxnWELbjvNy4VPsPoI/kWywQeeYUv71qtcQQjm5KilMQbgQ5A436qUXsYfrNlTobUQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV4PR04MB816561
-Received-SPF: permerror client-ip=2a01:111:f403:c20a::7;
+X-MS-Exchange-CrossTenant-UserPrincipalName: YaLlkwD7WEC+2EAxGAGGqK9Uh6ux9SQ3QkRsU6MJFa90UlW8Ch4G7wZfedE0Ii1vsXVzD3ICaA5Zdtz3aC1Xyw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MMZPR04MB350073
+Received-SPF: permerror client-ip=2a01:111:f403:c201::3;
  envelope-from=radu.pascale@nxp.com;
- helo=PA4PR04CU001.outbound.protection.outlook.com
+ helo=AS8PR04CU009.outbound.protection.outlook.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -144,458 +146,825 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Simona Toaca <simona.toaca@nxp.com>
 
-The Analog module implementation provides the needed register
-interface for the software to set/read PLL settings. The DDRC
-PLL is powered up at reset since there is no software running
-to initialize it (on a real board, that would be OEI).
+This LPUART module is used on some i.MX platforms, including
+91, 93 and 95. It works with or without interrupts enabled.
+
+Writing to the DATA register enqueues the next chr into the TX fifo,
+which is shown on the screen according to the baud rate. Reading the
+DATA/DATARO registers pops the RX fifo. Writing to the console
+enqueues the characters into the RX fifo.
+
+Irqs are dispatched on TC, TDRE and RDRF (if enabled). The irq on RDRF
+signals to the kernel that it should read the DATA register.  Without
+interrupts, the DATA register is polled.
 
 Signed-off-by: Simona Toaca <simona.toaca@nxp.com>
 Signed-off-by: Radu Pascale <radu.pascale@nxp.com>
 ---
- hw/misc/Kconfig                |   3 +
- hw/misc/imx95_analog.c         | 243 +++++++++++++++++++++++++++++++++
- hw/misc/meson.build            |   1 +
- hw/misc/trace-events           |   4 +
- include/hw/misc/imx95_analog.h | 139 +++++++++++++++++++
- 5 files changed, 390 insertions(+)
- create mode 100644 hw/misc/imx95_analog.c
- create mode 100644 include/hw/misc/imx95_analog.h
+ hw/char/Kconfig              |   3 +
+ hw/char/imx_lpuart.c         | 565 +++++++++++++++++++++++++++++++++++
+ hw/char/meson.build          |   1 +
+ hw/char/trace-events         |   7 +
+ include/hw/char/imx_lpuart.h | 174 +++++++++++
+ 5 files changed, 750 insertions(+)
+ create mode 100644 hw/char/imx_lpuart.c
+ create mode 100644 include/hw/char/imx_lpuart.h
 
-diff --git a/hw/misc/Kconfig b/hw/misc/Kconfig
-index 685b7ff1e7..b9f95bc5ba 100644
---- a/hw/misc/Kconfig
-+++ b/hw/misc/Kconfig
-@@ -134,6 +134,9 @@ config FSL_IMX8MP_CCM
+diff --git a/hw/char/Kconfig b/hw/char/Kconfig
+index d77f851668..b3ba2321ec 100644
+--- a/hw/char/Kconfig
++++ b/hw/char/Kconfig
+@@ -51,6 +51,9 @@ config VIRTIO_SERIAL
+ config IMX_SERIAL
      bool
-     select IMX_CCM
  
-+config FSL_IMX95_ANALOG
++config IMX_LPUART
 +    bool
 +
- config STM32_RCC
+ config MAX78000_UART
      bool
  
-diff --git a/hw/misc/imx95_analog.c b/hw/misc/imx95_analog.c
+diff --git a/hw/char/imx_lpuart.c b/hw/char/imx_lpuart.c
 new file mode 100644
-index 0000000000..3a37fe1a0f
+index 0000000000..f54cdb12aa
 --- /dev/null
-+++ b/hw/misc/imx95_analog.c
-@@ -0,0 +1,243 @@
++++ b/hw/char/imx_lpuart.c
+@@ -0,0 +1,565 @@
 +/*
-+ * i.MX 95 ANALOG IP block emulation code
++ * i.MX LPUART
 + *
-+ * Copyright 2025 NXP
++ * Copyright 2025-2026 NXP
 + *
 + * Author: Simona Toaca, <simona.toaca@nxp.com>
-+ *
-+ * Based on hw/misc/imx8mp_analog.c
 + *
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + */
 +
 +#include "qemu/osdep.h"
-+#include "qemu/log.h"
-+#include "qemu/bswap.h"
-+
-+#include "hw/misc/imx95_analog.h"
++#include "hw/char/imx_lpuart.h"
++#include "hw/core/irq.h"
++#include "hw/core/qdev-properties.h"
++#include "hw/core/qdev-properties-system.h"
 +#include "migration/vmstate.h"
-+
++#include "qemu/log.h"
++#include "qemu/module.h"
++#include "qemu/fifo32.h"
 +#include "trace.h"
 +
-+#define OSC24_OFFSET    (0x800)
-+#define OSC24_DIGPROG_DEVICE_ID (0x00906020)
++#define MHz     (1000000ULL)
++#define MAX_CTRL_CHAR   (31)
 +
-+static const hwaddr imx95_analog_pll_offset[PLL_MAX] = {
-+    [PLL1_SYS]               = 0x1000,
-+    [PLL1_AUDIO]             = 0x1100,
-+    [PLL2_AUDIO]             = 0x1200,
-+    [PLL1_VIDEO]             = 0x1300,
-+    [PLL1_ARM]               = 0x1600,
-+    [PLL1_DRAM]              = 0x1700,
-+    [PLL1_HSIO]              = 0x1800,
-+    [PLL1_DISPLAY]           = 0x1900
++static const VMStateDescription vmstate_imx_lpuart = {
++    .name = TYPE_IMX_LPUART,
++    .version_id = 3,
++    .minimum_version_id = 3,
++    .fields = (const VMStateField[]) {
++        VMSTATE_FIFO32(rx_fifo, IMXLpuartState),
++        VMSTATE_FIFO32(tx_fifo, IMXLpuartState),
++        VMSTATE_TIMER(timer, IMXLpuartState),
++        VMSTATE_UINT32_ARRAY(regs, IMXLpuartState, MAX_LPUART_REGS),
++        VMSTATE_END_OF_LIST()
++    },
 +};
 +
-+static void imx95_analog_reset_pll_domain(DeviceState *dev,
-+                                          enum IMX95AnalogPLLs domain)
++static void imx_lpuart_send_brk(IMXLpuartState *s)
 +{
-+    IMX95AnalogState *s = IMX95_ANALOG(dev);
-+    uint32_t *pll = s->plls[domain];
++    int brk = 1;
 +
-+    memset(pll, 0, sizeof(s->plls[domain]));
++    qemu_chr_fe_ioctl(&s->chr, CHR_IOCTL_SERIAL_SET_BREAK, &brk);
++    timer_del(&s->timer);
++}
 +
-+    pll[DENOMINATOR] = 0x1;
-+    pll[DIV]         = 0x00C80000;
++static uint64_t imx_lpuart_compute_baudrate(IMXLpuartState *s)
++{
++    uint32_t sbr = s->regs[LPUART_BAUD] & LPUART_BAUD_SBR;
++    uint32_t osr = (s->regs[LPUART_BAUD] & LPUART_BAUD_OSR) >> 24;
 +
-+    if (domain == PLL1_DRAM) {
-+        /*
-+         * On a physical board, OEI would initialize DDRC,
-+         * thus activating the associated PLLs.
-+         */
-+        pll[CTRL] = PLL_CTRL_POWERUP | PLL_CTRL_CLKMUX_EN;
-+        pll[PLL_STATUS] = PLL_STATUS_PLL_LOCK;
++    osr = osr ? osr + 1 : 16;
++
++    if (!sbr) {
++        return 0;
++    }
++
++    return clock_get_hz(s->clk) / (osr * sbr);
++}
++
++static void imx_lpuart_update_params(IMXLpuartState *s)
++{
++    s->ssp.stop_bits = s->regs[LPUART_BAUD] & LPUART_BAUD_SBNS ? 2 : 1;
++    s->ssp.data_bits = s->regs[LPUART_CTRL] & LPUART_CTRL_M7 ? 7 : 8;
++    s->ssp.speed = imx_lpuart_compute_baudrate(s);
++    s->ssp.parity = 'N';
++
++    s->frame_size = s->ssp.data_bits + s->ssp.stop_bits + 1;
++
++    if (s->regs[LPUART_CTRL] & LPUART_CTRL_PE) {
++        s->frame_size++;
++        s->ssp.parity = s->regs[LPUART_CTRL] & LPUART_CTRL_PT ? 'O' : 'E';
++    }
++
++    if (s->ssp.speed) {
++        qemu_chr_fe_ioctl(&s->chr, CHR_IOCTL_SERIAL_SET_PARAMS, &s->ssp);
 +    }
 +}
 +
-+static void imx95_analog_reset_hold(Object *obj, ResetType type)
++static void imx_lpuart_irq(IMXLpuartState *s, int level, uint8_t mask)
 +{
-+    DeviceState *dev = DEVICE(obj);
-+    IMX95AnalogState *s = IMX95_ANALOG(obj);
-+    uint8_t *ram = memory_region_get_ram_ptr(&s->mmio.ram);
-+    int i;
++    if (level) {
++        s->irq_mask |= mask;
++    } else {
++        s->irq_mask &= ~mask;
++    }
 +
-+    /* Reset memory of RAM backed devices and write the device ID */
-+    memset(ram, 0, memory_region_size(&s->mmio.ram));
-+    stl_le_p(ram + OSC24_OFFSET, OSC24_DIGPROG_DEVICE_ID);
++    qemu_set_irq(s->irq, s->irq_mask ? 1 : 0);
++}
 +
-+    for (i = 0; i < PLL_MAX; i++) {
-+        imx95_analog_reset_pll_domain(dev, i);
++static void imx_lpuart_tx_fifo_timer_restart(void *opaque)
++{
++    /*
++     * Timer starts ticking when
++     * TX LPUART_FIFO is non empty and below trigger level.
++     * Timer is reset if new character is received or
++     * a LPUART_FIFO read occurs.
++     * Timer triggers an interrupt when duration of
++     * 8 characters has passed.
++     */
++    IMXLpuartState *s = (IMXLpuartState *) opaque;
++
++    if (s->ssp.speed &&
++        !(s->regs[LPUART_FIFO] & LPUART_FIFO_TXOF) &&
++        !(s->regs[LPUART_FIFO] & LPUART_FIFO_TXEMPT)) {
++        timer_mod_ns(&s->timer,
++                     qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) +
++                     AGE_DURATION_NS(s->frame_size, s->ssp.speed));
++    } else {
++        timer_del(&s->timer);
 +    }
 +}
 +
-+static uint64_t imx95_analog_pll_read(void *opaque, hwaddr offset,
-+                                      unsigned size)
++static void imx_lpuart_rx_fifo_push(IMXLpuartState *s, uint32_t value)
 +{
-+    IMX95AnalogBlock *blk = opaque;
-+    IMX95AnalogState *s = blk->state;
-+    uint32_t n_pll = blk->index;
-+    uint32_t value = 0;
-+    enum IMX95AnalogRegisters reg = GET_ANALOG_REG(offset);
++    uint8_t rx_water = GET_LPUART_RXWATER(s->regs[LPUART_WATER]);
++    uint8_t rx_count = GET_LPUART_RXCOUNT(s->regs[LPUART_WATER]);
++    s->regs[LPUART_FIFO] &= ~LPUART_FIFO_RXEMPT;
 +
-+    if (reg >= ANALOG_REG_MAX) {
-+        qemu_log_mask(LOG_GUEST_ERROR, "%s: Bad offset %" HWADDR_PRIx "\n",
++    if (fifo32_is_full(&s->rx_fifo)) {
++        return;
++    }
++
++    SET_LPUART_RXCOUNT(s->regs[LPUART_WATER], ++rx_count);
++    fifo32_push(&s->rx_fifo, value);
++
++    /**
++     * Poke receiver:
++     * - on any ctrl character, such as an Enter
++     * - on any character if FIFO is not enabled
++     * - if FIFO is enabled and rx_count > rx_water
++     */
++    if (!(s->regs[LPUART_FIFO] & LPUART_FIFO_RXFE) ||
++        (rx_count > rx_water) || value <= MAX_CTRL_CHAR) {
++        s->regs[LPUART_STAT] |= LPUART_STAT_RDRF;
++
++        if (s->regs[LPUART_CTRL] & LPUART_CTRL_RIE) {
++            imx_lpuart_irq(s, 1, LPUART_RDRF_IRQ);
++        }
++    }
++}
++
++static void imx_lpuart_tx_fifo_push(IMXLpuartState *s, uint32_t value)
++{
++    uint8_t tx_water = GET_LPUART_TXWATER(s->regs[LPUART_WATER]);
++    uint8_t tx_count = GET_LPUART_TXCOUNT(s->regs[LPUART_WATER]);
++    bool fifo_empty = fifo32_is_empty(&s->tx_fifo);
++
++    if (fifo32_is_full(&s->tx_fifo)) {
++        s->regs[LPUART_FIFO] |= LPUART_FIFO_TXOF;
++        return;
++    }
++
++    SET_LPUART_TXCOUNT(s->regs[LPUART_WATER], ++tx_count);
++    fifo32_push(&s->tx_fifo, value);
++
++    if (!(s->regs[LPUART_FIFO] & LPUART_FIFO_TXFE) ||
++        (tx_count > tx_water)) {
++        s->regs[LPUART_STAT] &= ~LPUART_STAT_TDRE;
++    }
++
++    if (fifo_empty) {
++        s->regs[LPUART_FIFO] &= ~LPUART_FIFO_TXEMPT;
++        s->regs[LPUART_STAT] &= ~LPUART_STAT_TC;
++
++        imx_lpuart_tx_fifo_timer_restart(s);
++    }
++}
++
++static uint32_t imx_lpuart_rx_fifo_pop(IMXLpuartState *s)
++{
++    uint8_t rx_water = GET_LPUART_RXWATER(s->regs[LPUART_WATER]);
++    uint8_t rx_count = GET_LPUART_RXCOUNT(s->regs[LPUART_WATER]);
++    uint32_t ch = 0;
++
++    if (fifo32_is_empty(&s->rx_fifo)) {
++        return 0;
++    }
++
++    SET_LPUART_RXCOUNT(s->regs[LPUART_WATER], --rx_count);
++
++    ch = fifo32_pop(&s->rx_fifo);
++    s->regs[LPUART_DATA] |= (ch & LPUART_DATA_MASK);
++
++    if (!(s->regs[LPUART_FIFO] & LPUART_FIFO_RXFE) ||
++        (rx_count <= rx_water) || ch <= MAX_CTRL_CHAR) {
++        s->regs[LPUART_STAT] &= ~LPUART_STAT_RDRF;
++
++        if (s->regs[LPUART_CTRL] & LPUART_CTRL_RIE) {
++            imx_lpuart_irq(s, 0, LPUART_RDRF_IRQ);
++        }
++    }
++
++    if (!rx_count) {
++        s->regs[LPUART_FIFO] |= LPUART_FIFO_RXEMPT;
++    }
++
++    return ch;
++}
++
++static uint32_t imx_lpuart_tx_fifo_pop(IMXLpuartState *s)
++{
++    uint8_t tx_water = GET_LPUART_TXWATER(s->regs[LPUART_WATER]);
++    uint8_t tx_count = GET_LPUART_TXCOUNT(s->regs[LPUART_WATER]);
++    uint32_t ch = 0;
++
++    if (fifo32_is_empty(&s->tx_fifo)) {
++        return 0;
++    }
++
++    SET_LPUART_TXCOUNT(s->regs[LPUART_WATER], --tx_count);
++
++    ch = fifo32_pop(&s->tx_fifo);
++    s->regs[LPUART_DATA] |= (ch & LPUART_DATA_MASK);
++
++    if (!(s->regs[LPUART_FIFO] & LPUART_FIFO_TXFE) ||
++        (tx_count <= tx_water)) {
++        s->regs[LPUART_STAT] |= LPUART_STAT_TDRE;
++
++        if (s->regs[LPUART_CTRL] & LPUART_CTRL_TIE) {
++            imx_lpuart_irq(s, 1, LPUART_TDRE_IRQ);
++        }
++    }
++
++    if (!tx_count) {
++        s->regs[LPUART_FIFO] |= LPUART_FIFO_TXEMPT;
++        s->regs[LPUART_STAT] |= LPUART_STAT_TC;
++
++        if (s->regs[LPUART_CTRL] & LPUART_CTRL_TCIE) {
++            imx_lpuart_irq(s, 1, LPUART_TC_IRQ);
++        }
++    }
++
++    return ch;
++}
++
++static gboolean imx_lpuart_tx_fifo_update(void *do_not_use, GIOCondition cond,
++                                          void *opaque)
++{
++    IMXLpuartState *s = (IMXLpuartState *) opaque;
++    uint8_t ch;
++
++    /* instant drain the fifo when there's no back-end */
++    if (!qemu_chr_fe_backend_connected(&s->chr)) {
++        fifo32_reset(&s->tx_fifo);
++        return G_SOURCE_REMOVE;
++    }
++
++    if (fifo32_is_empty(&s->tx_fifo)) {
++        return G_SOURCE_REMOVE;
++    }
++
++    ch = imx_lpuart_tx_fifo_pop(s) & UINT8_MAX;
++    if (!qemu_chr_fe_write(&s->chr, &ch, 1)) {
++        return G_SOURCE_REMOVE;
++    }
++
++    if (!fifo32_is_empty(&s->tx_fifo)) {
++        /* Continue consuming characters from the TX fifo */
++        imx_lpuart_tx_fifo_timer_restart(s);
++    } else {
++        timer_del(&s->timer);
++    }
++
++    return G_SOURCE_CONTINUE;
++}
++
++static void imx_lpuart_rx_fifo_flush(IMXLpuartState *s)
++{
++    fifo32_reset(&s->rx_fifo);
++    s->regs[LPUART_FIFO] |= LPUART_FIFO_RXEMPT;
++    s->regs[LPUART_STAT] &= ~LPUART_STAT_RDRF;
++    SET_LPUART_RXCOUNT(s->regs[LPUART_WATER], 0);
++}
++
++static void imx_lpuart_tx_fifo_flush(IMXLpuartState *s)
++{
++    fifo32_reset(&s->tx_fifo);
++    s->regs[LPUART_FIFO] |= LPUART_FIFO_TXEMPT;
++    s->regs[LPUART_STAT] |= LPUART_STAT_TDRE | LPUART_STAT_TC;
++    SET_LPUART_TXCOUNT(s->regs[LPUART_WATER], 0);
++}
++
++static void imx_lpuart_fifo_timer_int(void *opaque)
++{
++    IMXLpuartState *s = (IMXLpuartState *) opaque;
++
++    imx_lpuart_tx_fifo_update(NULL, G_IO_OUT, s);
++}
++
++static void imx_lpuart_reset(IMXLpuartState *s)
++{
++    memset(s->regs, 0, sizeof(s->regs));
++
++    s->regs[LPUART_VERID] = 0x04040007;
++    s->regs[LPUART_PARAM] = 0x00000404;
++    s->regs[LPUART_BAUD] = 0x0F000004;
++    s->regs[LPUART_STAT] = 0x00C00000;
++    s->regs[LPUART_DATA] = 0x00001000;
++    s->regs[LPUART_FIFO] = 0x00C00033;
++    s->regs[LPUART_DATARO] = s->regs[LPUART_DATA];
++    s->regs[LPUART_TOSR] = 0x0000000F;
++
++    s->irq_mask = 0;
++    fifo32_reset(&s->rx_fifo);
++    fifo32_reset(&s->tx_fifo);
++    timer_del(&s->timer);
++
++    if (s->clk) {
++        imx_lpuart_update_params(s);
++    }
++}
++
++static void imx_lpuart_reset_hold(Object *obj, ResetType type)
++{
++    IMXLpuartState *s = IMX_LPUART(obj);
++
++    imx_lpuart_reset(s);
++}
++
++static uint64_t imx_lpuart_read(void *opaque, hwaddr offset,
++                                unsigned size)
++{
++    IMXLpuartState *s = (IMXLpuartState *)opaque;
++    Chardev *chr = qemu_chr_fe_get_driver(&s->chr);
++    uint64_t value = 0;
++
++    if (offset >= MAX_LPUART_REGS * 4) {
++        qemu_log_mask(LOG_GUEST_ERROR, "%s: Bad offset 0x%" HWADDR_PRIx "\n",
 +                      __func__, offset);
 +        return 0;
 +    }
 +
-+    if (reg < PLL_STATUS) {
-+        reg &= ~TOG_MSK;
-+    }
++    offset >>= 2;
 +
-+    value = s->plls[n_pll][reg];
++    switch (offset) {
++    case LPUART_DATA:
++    case LPUART_DATARO:
++        if (!(s->regs[LPUART_FIFO] & LPUART_FIFO_RXEMPT)) {
++            value = imx_lpuart_rx_fifo_pop(s) & LPUART_DATA_MASK;
 +
-+    trace_imx95_analog_pll_read(n_pll, offset, value);
++            if (!value) {
++                s->regs[LPUART_FIFO] |= LPUART_FIFO_RXUF;
++            }
 +
-+    return value;
-+}
-+
-+static void imx95_analog_pll_write(void *opaque, hwaddr offset,
-+                                   uint64_t value, unsigned size)
-+{
-+    IMX95AnalogBlock *blk = opaque;
-+    IMX95AnalogState *s = blk->state;
-+    uint32_t n_pll = blk->index;
-+    enum IMX95AnalogRegisters reg = GET_ANALOG_REG(offset);
-+    uint32_t *pll;
-+    int dfs_idx = 4;
-+    uint64_t reg_stripped;
-+
-+    if (reg >= ANALOG_REG_MAX) {
-+        qemu_log_mask(LOG_GUEST_ERROR, "%s: Bad offset %" HWADDR_PRIx "\n",
-+                      __func__, offset);
-+        return;
-+    }
-+
-+    trace_imx95_analog_pll_write(n_pll, offset, value);
-+
-+    if (reg == PLL_STATUS || reg == DFS_STATUS) {
-+        return;
-+    }
-+
-+    pll = s->plls[n_pll];
-+    reg_stripped = reg & ~(TOG_MSK);
-+
-+    switch (reg) {
-+    case CTRL ... CTRL_SET:
-+        if (value & PLL_CTRL_POWERUP) {
-+            pll[PLL_STATUS] |= PLL_STATUS_PLL_LOCK;
-+        }
-+        break;
-+    case CTRL_CLR:
-+        if (value & PLL_CTRL_POWERUP) {
-+            pll[PLL_STATUS] &= ~PLL_STATUS_PLL_LOCK;
-+        }
-+        break;
-+    case NUMERATOR ... NUMERATOR_SET:
-+        pll[PLL_STATUS] &= (~PLL_STATUS_ANA_MFN);
-+        pll[PLL_STATUS] |= (value & NUMERATOR_MFN);
-+        break;
-+    case DFS_CTRL_0 ... DFS_CTRL_0_SET:
-+        dfs_idx--;
-+        QEMU_FALLTHROUGH;
-+    case DFS_CTRL_1 ... DFS_CTRL_1_SET:
-+        dfs_idx--;
-+        QEMU_FALLTHROUGH;
-+    case DFS_CTRL_2 ... DFS_CTRL_2_SET:
-+        dfs_idx--;
-+        QEMU_FALLTHROUGH;
-+    case DFS_CTRL_3 ... DFS_CTRL_3_SET:
-+        dfs_idx--;
-+        bool dfs_en = value & DFS_CTRL_ENABLE;
-+        bool clkout_en = pll[reg_stripped] & (DFS_CTRL_CLKOUT_EN |
-+                                              DFS_CTRL_CLKOUT_DIV2_EN);
-+        if (dfs_en && clkout_en) {
-+            pll[DFS_STATUS] |= (DFS_STATUS_OK << dfs_idx);
++            /* Clear flags */
++            s->regs[LPUART_STAT] &= ~(LPUART_STAT_CLR_FLAGS);
++        } else {
++            s->regs[LPUART_FIFO] |= LPUART_FIFO_RXUF;
 +        }
 +        break;
 +    default:
 +        break;
 +    }
 +
-+    if ((reg & TOG_MSK) == TOG_MSK) {
-+        value = pll[reg_stripped] ^ value;
-+    } else if ((reg & CLR_MSK) == CLR_MSK) {
-+        value = pll[reg_stripped] & (~value);
-+    } else if ((reg & SET_MSK) == SET_MSK) {
-+        value = pll[reg_stripped] | value;
-+    }
++    value = value ? value : s->regs[offset];
 +
-+    pll[reg_stripped] = value;
++    trace_imx_lpuart_read(chr ? chr->label : "NODEV", offset << 2, value);
++
++    return value;
 +}
 +
-+static const struct MemoryRegionOps imx95_analog_pll_ops = {
-+    .read = imx95_analog_pll_read,
-+    .write = imx95_analog_pll_write,
-+    .endianness = DEVICE_LITTLE_ENDIAN,
-+    .impl = {
-+        .min_access_size = 4,
-+        .max_access_size = 4,
-+        .unaligned = false,
-+    },
-+};
-+
-+static void imx95_analog_realize(DeviceState *dev, Error **errp)
++static void imx_lpuart_write(void *opaque, hwaddr offset,
++                             uint64_t value, unsigned size)
 +{
-+    IMX95AnalogState *s = IMX95_ANALOG(dev);
-+    uint32_t i;
++    IMXLpuartState *s = (IMXLpuartState *)opaque;
++    Chardev *chr = qemu_chr_fe_get_driver(&s->chr);
++    uint32_t clr_bits = 0;
 +
-+    memory_region_init(&s->mmio.container, OBJECT(dev), TYPE_IMX95_ANALOG,
-+                       0x10000);
-+
-+    for (i = 0; i < PLL_MAX; i++) {
-+        g_autofree char *name =
-+            g_strdup_printf(TYPE_IMX95_ANALOG ".pll%u", i);
-+
-+        s->pll_blk[i] = (IMX95AnalogBlock) { .state = s, .index = i };
-+        memory_region_init_io(&s->mmio.pll[i], OBJECT(dev),
-+                              &imx95_analog_pll_ops, &s->pll_blk[i],
-+                              name, 0x100);
-+        memory_region_add_subregion(&s->mmio.container,
-+                                    imx95_analog_pll_offset[i],
-+                                    &s->mmio.pll[i]);
++    if (offset >= MAX_LPUART_REGS * 4) {
++        qemu_log_mask(LOG_GUEST_ERROR, "%s: Bad offset 0x%" HWADDR_PRIx "\n",
++                      __func__, offset);
++        return;
 +    }
 +
-+    memory_region_init_ram(&s->mmio.ram, OBJECT(dev),
-+                           TYPE_IMX95_ANALOG ".ram", 0x10000, errp);
-+    memory_region_add_subregion_overlap(&s->mmio.container, 0,
-+                                        &s->mmio.ram, -1);
++    offset >>= 2;
++    value &= UINT32_MAX;
 +
-+    sysbus_init_mmio(SYS_BUS_DEVICE(dev), &s->mmio.container);
++    trace_imx_lpuart_write(chr ? chr->label : "NODEV", offset << 2, value);
++
++    switch (offset) {
++    case LPUART_VERID ... LPUART_PARAM: /* Read-only */
++    case LPUART_DATARO:
++        return;
++    case LPUART_GLOBAL:
++        if (value & LPUART_GLOBAL_RST) {
++            imx_lpuart_reset(s);
++        }
++        break;
++    case LPUART_STAT:
++        clr_bits = value & LPUART_STAT_CLR_BITS;
++
++        /* Clear these bits */
++        value = s->regs[LPUART_STAT] & (~clr_bits);
++        break;
++    case LPUART_CTRL:
++        if (value & LPUART_CTRL_RE & ~(s->regs[LPUART_CTRL])) {
++            /* Enabled Receiver -> can accept input */
++            qemu_chr_fe_accept_input(&s->chr);
++        }
++
++        if ((~(value & LPUART_CTRL_TIE)) & s->regs[LPUART_CTRL]) {
++            /* Clearing the bit clears the irq */
++            imx_lpuart_irq(s, 0, LPUART_TDRE_IRQ);
++        }
++
++        if ((~(value & LPUART_CTRL_TCIE)) & s->regs[LPUART_CTRL]) {
++            /* Clearing the bit clears the irq */
++            imx_lpuart_irq(s, 0, LPUART_TC_IRQ);
++        }
++
++        if (value & LPUART_CTRL_SBK) {
++            imx_lpuart_send_brk(s);
++        }
++
++        break;
++    case LPUART_DATA:
++        if (s->regs[LPUART_CTRL] & LPUART_CTRL_TE) {
++            /* This will write to the screen according to the BAUD rate */
++            imx_lpuart_tx_fifo_push(s, value & LPUART_DATA_MASK);
++        }
++        break;
++    case LPUART_WATER:
++        if (s->regs[LPUART_CTRL] & LPUART_CTRL_TE) {
++            return;
++        }
++
++        value &= LPUART_WATER_WRITABLE;
++        break;
++    case LPUART_FIFO:
++        value &= (LPUART_FIFO_WRITABLE & (~LPUART_FIFO_CLR_BITS));
++        value |= (s->regs[LPUART_FIFO] & (~LPUART_FIFO_WRITABLE));
++
++        if (value & LPUART_FIFO_RXFLUSH) {
++            imx_lpuart_rx_fifo_flush(s);
++        }
++
++        if (value & LPUART_FIFO_TXFLUSH) {
++            imx_lpuart_tx_fifo_flush(s);
++        }
++        break;
++    default:
++        break;
++    }
++
++    s->regs[offset] = value;
++
++    if (offset == LPUART_CTRL || offset == LPUART_BAUD) {
++        imx_lpuart_update_params(s);
++    }
 +}
 +
-+static const VMStateDescription imx95_analog_vmstate = {
-+    .name = TYPE_IMX95_ANALOG,
-+    .version_id = 1,
-+    .minimum_version_id = 1,
-+    .fields = (const VMStateField[]) {
-+        VMSTATE_UINT32_2DARRAY(plls, IMX95AnalogState, PLL_MAX, ANALOG_REG_MAX),
-+        VMSTATE_END_OF_LIST()
-+    },
++static int imx_lpuart_can_receive(void *opaque)
++{
++    IMXLpuartState *s = (IMXLpuartState *)opaque;
++
++    /* Is Receiver enabled? */
++    if (!(s->regs[LPUART_CTRL] & LPUART_CTRL_RE)) {
++        return 0;
++    }
++
++    return fifo32_num_free(&s->rx_fifo) ? 1 : 0;
++}
++
++static void imx_put_data(void *opaque, uint32_t value)
++{
++    IMXLpuartState *s = (IMXLpuartState *)opaque;
++    Chardev *chr = qemu_chr_fe_get_driver(&s->chr);
++
++    trace_imx_lpuart_put_data(chr ? chr->label : "NODEV", value);
++
++    imx_lpuart_rx_fifo_push(s, value);
++}
++
++static void imx_lpuart_receive(void *opaque, const uint8_t *buf, int size)
++{
++    for (int i = 0; i < size; i++) {
++        imx_put_data(opaque, buf[i]);
++    }
++}
++
++static void imx_lpuart_event(void *opaque, QEMUChrEvent event)
++{
++    if (event == CHR_EVENT_BREAK) {
++        imx_put_data(opaque, LPUART_DATA_LINBRK);
++    }
++}
++
++#define IMX_LPUART_REG_ACCESS          \
++    .valid = {                     \
++        .min_access_size = 4,      \
++        .max_access_size = 4,      \
++        .unaligned = false,        \
++    },                             \
++    .impl = {                      \
++        .min_access_size = 4,      \
++        .max_access_size = 4,      \
++    }
++
++static const struct MemoryRegionOps imx_lpuart_ops = {
++    .read = imx_lpuart_read,
++    .write = imx_lpuart_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    IMX_LPUART_REG_ACCESS,
 +};
 +
-+static void imx95_analog_class_init(ObjectClass *klass, const void *data)
++static void imx_lpuart_realize(DeviceState *dev, Error **errp)
++{
++    IMXLpuartState *s = IMX_LPUART(dev);
++
++    s->clk = qdev_init_clock_in(dev, "clk", NULL, NULL, 0);
++    clock_set_hz(s->clk, 24 * MHz);
++
++    fifo32_create(&s->rx_fifo, LPUART_FIFO_SIZE);
++    fifo32_create(&s->tx_fifo, LPUART_FIFO_SIZE);
++    timer_init_ns(&s->timer, QEMU_CLOCK_VIRTUAL,
++                  imx_lpuart_fifo_timer_int, s);
++
++    qemu_chr_fe_set_handlers(&s->chr, imx_lpuart_can_receive,
++                             imx_lpuart_receive, imx_lpuart_event,
++                             NULL, s, NULL, true);
++}
++
++static void imx_lpuart_init(Object *obj)
++{
++    SysBusDevice *sbd = SYS_BUS_DEVICE(obj);
++    IMXLpuartState *s = IMX_LPUART(obj);
++
++    memory_region_init_io(&s->iomem, obj, &imx_lpuart_ops, s,
++                          TYPE_IMX_LPUART, 0x10000);
++
++    sysbus_init_mmio(sbd, &s->iomem);
++    sysbus_init_irq(sbd, &s->irq);
++}
++
++static const Property imx_lpuart_properties[] = {
++    DEFINE_PROP_CHR("chardev", IMXLpuartState, chr),
++};
++
++static void imx_lpuart_class_init(ObjectClass *klass, const void *data)
 +{
 +    DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
 +
-+    rc->phases.hold = imx95_analog_reset_hold;
-+    dc->realize = imx95_analog_realize;
-+    dc->vmsd  = &imx95_analog_vmstate;
-+    dc->desc  = "i.MX 95 Analog Module";
++    dc->realize = imx_lpuart_realize;
++    dc->vmsd = &vmstate_imx_lpuart;
++    rc->phases.hold = imx_lpuart_reset_hold;
++    set_bit(DEVICE_CATEGORY_INPUT, dc->categories);
++    dc->desc = "i.MX series LPUART";
++    device_class_set_props(dc, imx_lpuart_properties);
 +}
 +
-+static const TypeInfo imx95_analog_types[] = {
-+    {
-+        .name          = TYPE_IMX95_ANALOG,
-+        .parent        = TYPE_SYS_BUS_DEVICE,
-+        .instance_size = sizeof(IMX95AnalogState),
-+        .class_init    = imx95_analog_class_init,
-+    }
++static const TypeInfo imx_lpuart_info = {
++    .name           = TYPE_IMX_LPUART,
++    .parent         = TYPE_SYS_BUS_DEVICE,
++    .instance_size  = sizeof(IMXLpuartState),
++    .instance_init  = imx_lpuart_init,
++    .class_init     = imx_lpuart_class_init,
 +};
 +
-+DEFINE_TYPES(imx95_analog_types);
-diff --git a/hw/misc/meson.build b/hw/misc/meson.build
-index 7a071af82b..5b3cf8ae4a 100644
---- a/hw/misc/meson.build
-+++ b/hw/misc/meson.build
-@@ -73,6 +73,7 @@ system_ss.add(when: 'CONFIG_FSL_IMX7_SNVS', if_true: files('imx7_snvs.c'))
- system_ss.add(when: 'CONFIG_FSL_IMX7_SRC', if_true: files('imx7_src.c'))
- system_ss.add(when: 'CONFIG_FSL_IMX8MP_ANALOG', if_true: files('imx8mp_analog.c'))
- system_ss.add(when: 'CONFIG_FSL_IMX8MP_CCM', if_true: files('imx8mp_ccm.c'))
-+system_ss.add(when: 'CONFIG_FSL_IMX95_ANALOG', if_true: files('imx95_analog.c'))
- system_ss.add(when: 'CONFIG_IMX_CCM', if_true: files('imx_ccm.c'))
- system_ss.add(when: 'CONFIG_IMX_RNG', if_true: files('imx_rngc.c'))
- system_ss.add(when: 'CONFIG_MAX78000_AES', if_true: files('max78000_aes.c'))
-diff --git a/hw/misc/trace-events b/hw/misc/trace-events
-index 6c425ce8da..962997a05d 100644
---- a/hw/misc/trace-events
-+++ b/hw/misc/trace-events
-@@ -296,6 +296,10 @@ imx31_ccm_get_clock_frequency(unsigned clock, uint32_t freq) "(clock = %u) = %u"
- imx31_ccm_read(const char *reg, uint32_t value) "reg[%s] => 0x%" PRIx32
- imx31_ccm_write(const char *reg, uint32_t value) "reg[%s] <= 0x%" PRIx32
- 
-+# imx95_analog.c
-+imx95_analog_pll_read(int pll, uint64_t reg, uint32_t value)   "pll %d reg 0x%"PRIx64" value 0x%"PRIx32
-+imx95_analog_pll_write(int pll, uint64_t reg, uint32_t value)  "pll %d reg 0x%"PRIx64" value 0x%"PRIx32
++static void imx_lpuart_register_types(void)
++{
++    type_register_static(&imx_lpuart_info);
++}
 +
- # iotkit-sysinfo.c
- iotkit_sysinfo_read(uint64_t offset, uint64_t data, unsigned size) "IoTKit SysInfo read: offset 0x%" PRIx64 " data 0x%" PRIx64 " size %u"
- iotkit_sysinfo_write(uint64_t offset, uint64_t data, unsigned size) "IoTKit SysInfo write: offset 0x%" PRIx64 " data 0x%" PRIx64 " size %u"
-diff --git a/include/hw/misc/imx95_analog.h b/include/hw/misc/imx95_analog.h
++type_init(imx_lpuart_register_types)
+diff --git a/hw/char/meson.build b/hw/char/meson.build
+index 111bc1da64..ff3482945f 100644
+--- a/hw/char/meson.build
++++ b/hw/char/meson.build
+@@ -4,6 +4,7 @@ system_ss.add(when: 'CONFIG_ESCC', if_true: files('escc.c'))
+ system_ss.add(when: 'CONFIG_GRLIB', if_true: files('grlib_apbuart.c'))
+ system_ss.add(when: 'CONFIG_IBEX', if_true: files('ibex_uart.c'))
+ system_ss.add(when: 'CONFIG_IMX_SERIAL', if_true: files('imx_serial.c'))
++system_ss.add(when: 'CONFIG_IMX_LPUART', if_true: files('imx_lpuart.c'))
+ system_ss.add(when: 'CONFIG_IP_OCTAL_232', if_true: files('ipoctal232.c'))
+ system_ss.add(when: 'CONFIG_ISA_BUS', if_true: files('parallel-isa.c'))
+ system_ss.add(when: 'CONFIG_ISA_DEBUG', if_true: files('debugcon.c'))
+diff --git a/hw/char/trace-events b/hw/char/trace-events
+index e387c8853f..9df19bd244 100644
+--- a/hw/char/trace-events
++++ b/hw/char/trace-events
+@@ -58,6 +58,13 @@ imx_serial_read(const char *chrname, uint64_t addr, uint64_t value) "%s:[0x%03"
+ imx_serial_write(const char *chrname, uint64_t addr, uint64_t value) "%s:[0x%03" PRIu64 "] <- 0x%08" PRIx64
+ imx_serial_put_data(const char *chrname, uint32_t value) "%s: 0x%" PRIx32
+ 
++# imx_lpuart.c
++imx_lpuart_read(const char *chrname, uint64_t addr, uint64_t value) "%s:[0x%03" PRIx64 "] -> 0x%08" PRIx64
++imx_lpuart_write(const char *chrname, uint64_t addr, uint64_t value) "%s:[0x%03" PRIx64 "] <- 0x%08" PRIx64
++imx_lpuart_put_data(const char *chrname, uint32_t value) "%s: 0x%" PRIx32
++
++
++
+ # pl011.c
+ pl011_irq_state(bool level) "irq state %d"
+ pl011_read(uint64_t addr, uint32_t value, const char *regname) "addr 0x%03" PRIx64 " value 0x%08x reg %s"
+diff --git a/include/hw/char/imx_lpuart.h b/include/hw/char/imx_lpuart.h
 new file mode 100644
-index 0000000000..b2af8c795e
+index 0000000000..fa0c1d335f
 --- /dev/null
-+++ b/include/hw/misc/imx95_analog.h
-@@ -0,0 +1,139 @@
++++ b/include/hw/char/imx_lpuart.h
+@@ -0,0 +1,174 @@
 +/*
-+ * i.MX95 ANALOG IP block emulation code
++ * i.MX LPUART
 + *
-+ * Copyright 2025 NXP
++ * Copyright 2025-2026 NXP
 + *
 + * Author: Simona Toaca, <simona.toaca@nxp.com>
 + *
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + */
 +
-+#ifndef IMX95_ANALOG_H
-+#define IMX95_ANALOG_H
++#ifndef IMX_LPUART_H
++#define IMX_LPUART_H
 +
-+#include "qom/object.h"
 +#include "hw/core/sysbus.h"
++#include "chardev/char-fe.h"
++#include "chardev/char-serial.h"
++#include "hw/core/qdev-clock.h"
++#include "qom/object.h"
++#include "qemu/fifo32.h"
 +
-+#define GET_ANALOG_REG(offset) \
-+        (((offset) & 0xFF) >> 2)
++#define TYPE_IMX_LPUART "imx.lpuart"
++OBJECT_DECLARE_SIMPLE_TYPE(IMXLpuartState, IMX_LPUART)
 +
-+#define SET_MSK BIT(0)
-+#define CLR_MSK BIT(1)
-+#define TOG_MSK (BIT(0) | BIT(1))
++#define LPUART_FIFO_SIZE      (16) /* Max FIFO size */
 +
-+/* PLL CTRL register fields */
-+#define PLL_CTRL_POWERUP        BIT(0)
-+#define PLL_CTRL_CLKMUX_EN      BIT(1)
-+#define PLL_CTRL_CLKMUX_BYPASS  BIT(2)
-+#define PLL_CTRL_SPREADCTL      BIT(8)
-+#define PLL_CTRL_HW_CTRL_SEL    BIT(16)
-+#define PLL_CTRL_LOCK_BYPASS    BIT(31)
++/* Bit time in nanoseconds for the given baud rate */
++#define BIT_TIME_NS(baud_rate)     (INT64_C(1000000000) / (baud_rate))
 +
-+/* PLL STATUS register fields */
-+#define PLL_STATUS_PLL_LOCK     BIT(0)
-+#define PLL_STATUS_ANA_MFN      (~(BIT(0) | BIT(1)))
++#define AGE_DURATION_NS(num_bits, baud_rate) \
++    ((num_bits) * BIT_TIME_NS(baud_rate))
 +
-+/* DFS CTRL */
-+#define DFS_CTRL_ENABLE         BIT(31)
-+#define DFS_CTRL_CLKOUT_EN      BIT(30)
-+#define DFS_CTRL_CLKOUT_DIV2_EN BIT(29)
-+#define DFS_CTRL_BYPASS_EN      BIT(23)
-+
-+/* DFS STATUS */
-+#define DFS_STATUS_OK           BIT(0)
-+
-+/* NUMERATOR */
-+#define NUMERATOR_MFN      (~(BIT(0) | BIT(1)))
-+
-+enum IMX95AnalogRegisters {
-+    CTRL = 0x0 / 4,
-+    CTRL_SET = 0x4 / 4,
-+    CTRL_CLR = 0x8 / 4,
-+    CTRL_TOG = 0xC / 4,
-+    SPREAD_SPECTRUM = 0x30 / 4,
-+    SPREAD_SPECTRUM_SET = 0x34 / 4,
-+    SPREAD_SPECTRUM_CLR = 0x38 / 4,
-+    SPREAD_SPECTRUM_TOG = 0x3C / 4,
-+    NUMERATOR = 0x40 / 4,
-+    NUMERATOR_SET = 0x44 / 4,
-+    NUMERATOR_CLR = 0x48 / 4,
-+    NUMERATOR_TOG = 0x4C / 4,
-+    DENOMINATOR   = 0x50 / 4,
-+    DENOMINATOR_SET = 0x54 / 4,
-+    DENOMINATOR_CLR = 0x58 / 4,
-+    DENOMINATOR_TOG = 0x5C / 4,
-+    DIV = 0x60 / 4,
-+    DIV_SET = 0x64 / 4,
-+    DIV_CLR = 0x68 / 4,
-+    DIV_TOG = 0x6C / 4,
-+    DFS_CTRL_0 = 0x70 / 4,
-+    DFS_CTRL_0_SET = 0x74 / 4,
-+    DFS_CTRL_0_CLR = 0x78 / 4,
-+    DFS_CTRL_0_TOG = 0x7C / 4,
-+    DFS_DIV_0 = 0x80 / 4,
-+    DFS_DIV_0_SET = 0x84 / 4,
-+    DFS_DIV_0_CLR = 0x88 / 4,
-+    DFS_DIV_0_TOG = 0x8C / 4,
-+    DFS_CTRL_1 = 0x90 / 4,
-+    DFS_CTRL_1_SET = 0x94 / 4,
-+    DFS_CTRL_1_CLR = 0x98 / 4,
-+    DFS_CTRL_1_TOG = 0x9C / 4,
-+    DFS_DIV_1 = 0xA0 / 4,
-+    DFS_DIV_1_SET = 0xA4 / 4,
-+    DFS_DIV_1_CLR = 0xA8 / 4,
-+    DFS_DIV_1_TOG = 0xAC / 4,
-+    DFS_CTRL_2 = 0xB0 / 4,
-+    DFS_CTRL_2_SET = 0xB4 / 4,
-+    DFS_CTRL_2_CLR = 0xB8 / 4,
-+    DFS_CTRL_2_TOG = 0xBC / 4,
-+    DFS_DIV_2 = 0xC0 / 4,
-+    DFS_DIV_2_SET = 0xC4 / 4,
-+    DFS_DIV_2_CLR = 0xC8 / 4,
-+    DFS_DIV_2_TOG = 0xCC / 4,
-+    DFS_CTRL_3 = 0xD0 / 4,
-+    DFS_CTRL_3_SET = 0xD4 / 4,
-+    DFS_CTRL_3_CLR = 0xD8 / 4,
-+    DFS_CTRL_3_TOG = 0xDC / 4,
-+    DFS_DIV_3 = 0xE0 / 4,
-+    DFS_DIV_3_SET = 0xE4 / 4,
-+    DFS_DIV_3_CLR = 0xE8 / 4,
-+    DFS_DIV_3_TOG = 0xEC / 4,
-+    PLL_STATUS = 0xF0 / 4,
-+    DFS_STATUS = 0xF4 / 4,
-+    ANALOG_REG_MAX = 0xF8 / 4
++enum IMXLpuartRegs {
++   LPUART_VERID,
++   LPUART_PARAM,
++   LPUART_GLOBAL,
++   LPUART_PINCFG,
++   LPUART_BAUD,
++   LPUART_STAT,
++   LPUART_CTRL,
++   LPUART_DATA,
++   LPUART_MATCH,
++   LPUART_MODIR,
++   LPUART_FIFO,
++   LPUART_WATER,
++   LPUART_DATARO = 0x30 / 4,
++   LPUART_MCR = 0x40 / 4,
++   LPUART_MSR,
++   LPUART_REIR,
++   LPUART_TEIR,
++   LPUART_HDCR,
++   LPUART_TOCR,
++   LPUART_TOSR,
++   LPUART_TIMEOUT_0 = 0x60 / 4,
++   LPUART_TIMEOUT_3 = LPUART_TIMEOUT_0 + 3,
++   LPUART_TCBR_0 = 0x200 / 4,
++   LPUART_TCBR_128 = LPUART_TCBR_0 + 127,
++   LPUART_TDBR_0 = 0x400 / 4,
++   LPUART_TDBR_255 = LPUART_TDBR_0 + 255,
++   MAX_LPUART_REGS
 +};
 +
-+enum IMX95AnalogPLLs {
-+    PLL1_SYS       = 0x0,
-+    PLL1_AUDIO     = 0x1,
-+    PLL2_AUDIO     = 0x2,
-+    PLL1_VIDEO     = 0x3,
-+    PLL1_ARM       = 0x4,
-+    PLL1_DRAM      = 0x5,
-+    PLL1_HSIO      = 0x6,
-+    PLL1_DISPLAY   = 0x7,
-+    PLL_MAX
-+};
++/* Register fields */
++#define LPUART_GLOBAL_RST      BIT(1)
 +
-+#define TYPE_IMX95_ANALOG "imx95.analog"
-+OBJECT_DECLARE_SIMPLE_TYPE(IMX95AnalogState, IMX95_ANALOG)
++#define LPUART_BAUD_SBR        (0x1FFF)
++#define LPUART_BAUD_LBKDIE     BIT(15)
++#define LPUART_BAUD_SBNS       BIT(13)
++#define LPUART_BAUD_OSR        (0x1FU << 24)
 +
-+typedef struct IMX95AnalogBlock {
-+    IMX95AnalogState *state;
-+    int index;
-+} IMX95AnalogBlock;
++#define LPUART_STAT_LBKDIF     BIT(31)
++#define LPUART_STAT_TDRE       BIT(23)
++#define LPUART_STAT_TC         BIT(22)
++#define LPUART_STAT_RDRF       BIT(21)
++#define LPUART_STAT_PF         BIT(16)
++#define LPUART_STAT_FE         BIT(17)
++#define LPUART_STAT_NF         BIT(18)
++#define LPUART_STAT_OR         BIT(19)
 +
-+struct IMX95AnalogState {
++#define LPUART_STAT_CLR_FLAGS  (LPUART_STAT_FE | LPUART_STAT_OR | \
++                                LPUART_STAT_NF | LPUART_STAT_PF)
++
++#define LPUART_CTRL_PT         BIT(0)
++#define LPUART_CTRL_PE         BIT(1)
++#define LPUART_CTRL_ILT        BIT(2)
++#define LPUART_CTRL_WAKE       BIT(3)
++#define LPUART_CTRL_M          BIT(4)
++#define LPUART_CTRL_RSRC       BIT(5)
++#define LPUART_CTRL_DOZEEN     BIT(6)
++#define LPUART_CTRL_LOOPS      BIT(7)
++#define LPUART_CTRL_IDLECFG    (BIT(8) | BIT(9) | BIT(10))
++#define LPUART_CTRL_M7         BIT(11)
++#define LPUART_CTRL_MA2IE      BIT(14)
++#define LPUART_CTRL_MA1IE      BIT(15)
++#define LPUART_CTRL_SBK        BIT(16)
++#define LPUART_CTRL_RWU        BIT(17)
++#define LPUART_CTRL_RE         BIT(18)
++#define LPUART_CTRL_TE         BIT(19)
++#define LPUART_CTRL_ILIE       BIT(20)
++#define LPUART_CTRL_RIE        BIT(21)
++#define LPUART_CTRL_TCIE       BIT(22)
++#define LPUART_CTRL_TIE        BIT(23)
++#define LPUART_CTRL_PEIE       BIT(24)
++#define LPUART_CTRL_FEIE       BIT(25)
++#define LPUART_CTRL_NEIE       BIT(26)
++#define LPUART_CTRL_ORIE       BIT(27)
++#define LPUART_CTRL_TXINV      BIT(28)
++#define LPUART_CTRL_TXDIR      BIT(29)
++#define LPUART_CTRL_R9T8       BIT(30)
++#define LPUART_CTRL_R8T9       BIT(31)
++
++#define LPUART_FIFO_RXFIFOSIZE (BIT(0) | BIT(1) | BIT(2))
++#define LPUART_FIFO_RXFE       BIT(3)
++#define LPUART_FIFO_TXFIFOSIZE (BIT(4) | BIT(5) | BIT(6))
++#define LPUART_FIFO_TXFE       BIT(7)
++#define LPUART_FIFO_RXUFE      BIT(8)
++#define LPUART_FIFO_TXOFE      BIT(9)
++#define LPUART_FIFO_RXFLUSH    BIT(14)
++#define LPUART_FIFO_TXFLUSH    BIT(15)
++#define LPUART_FIFO_RXUF       BIT(16)
++#define LPUART_FIFO_TXOF       BIT(17)
++#define LPUART_FIFO_RXEMPT     BIT(22)
++#define LPUART_FIFO_TXEMPT     BIT(23)
++#define LPUART_FIFO_CLR_BITS   (LPUART_FIFO_TXOF | LPUART_FIFO_RXUF)
++#define LPUART_FIFO_WRITABLE   (LPUART_FIFO_TXFLUSH | LPUART_FIFO_RXFLUSH | \
++                                LPUART_FIFO_TXOFE | LPUART_FIFO_RXUFE | \
++                                LPUART_FIFO_TXFE | LPUART_FIFO_RXFE)
++
++#define LPUART_DATA_LINBRK     BIT(10)
++#define LPUART_DATA_MASK       (0x3ff)
++
++#define LPUART_WATER_TXWATER    (0xF)
++#define LPUART_WATER_RXWATER    (0xF << 16)
++#define LPUART_WATER_WRITABLE   (LPUART_WATER_TXWATER | LPUART_WATER_RXWATER)
++
++#define LPUART_RXCOUNT_MASK     (0x1F << 24)
++#define LPUART_TXCOUNT_MASK     (0x1F << 8)
++#define GET_LPUART_RXWATER(value) ((value >> 16) & 0xF)
++#define GET_LPUART_TXWATER(value) (value & 0xF)
++#define GET_LPUART_RXCOUNT(value) ((value >> 24) & 0x1F)
++#define GET_LPUART_TXCOUNT(value) ((value >> 8) & 0x1F)
++#define SET_LPUART_RXCOUNT(reg, value) \
++        (reg = (reg & ~LPUART_RXCOUNT_MASK) | ((value & 0x1F) << 24))
++#define SET_LPUART_TXCOUNT(reg, value) \
++        (reg = (reg & ~LPUART_TXCOUNT_MASK) | ((value & 0x1F) << 8))
++
++/* Bits that when written actually clear the associated flags */
++#define LPUART_STAT_CLR_BITS    (BIT(31) | BIT(30) | BIT(20) | BIT(19) | \
++                                 BIT(18) | BIT(17) | BIT(16) | BIT(15) | \
++                                 BIT(14))
++
++struct IMXLpuartState {
++    /*< private >*/
 +    SysBusDevice parent_obj;
 +
-+    struct {
-+        MemoryRegion container;
-+        MemoryRegion pll[PLL_MAX];
-+        MemoryRegion ram;
-+    } mmio;
++    /*< public >*/
++    MemoryRegion iomem;
++    QEMUTimer timer;
++    QEMUSerialSetParams ssp;
++    Fifo32 rx_fifo;
++    Fifo32 tx_fifo;
++    Clock *clk;
++    uint8_t frame_size;
 +
-+    IMX95AnalogBlock pll_blk[PLL_MAX];
-+    uint32_t plls[PLL_MAX][ANALOG_REG_MAX];
++    uint32_t regs[MAX_LPUART_REGS];
++
++#define LPUART_RDRF_IRQ BIT(0)
++#define LPUART_TDRE_IRQ BIT(1)
++#define LPUART_TC_IRQ   BIT(2)
++    uint8_t irq_mask;
++    qemu_irq irq;
++    CharFrontend chr;
 +};
 +
-+#endif /* IMX95_ANALOG_H */
++#endif
 -- 
 2.53.0
 

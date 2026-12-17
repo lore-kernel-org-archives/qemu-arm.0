@@ -1,74 +1,75 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20E67606A31D
-	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 22:47:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E249606A31D
+	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 22:48:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=nr4oB3Bf
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bXVackOd
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xeKGF-00008M-0B; Thu, 17 Dec 2026 17:47:43 -0500
+	id 1xeKGT-0003Go-BS; Thu, 17 Dec 2026 17:47:57 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xeJB5-0001u4-1I
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 16:38:31 -0500
-Received: from mail-pf1-x42d.google.com ([2607:f8b0:4864:20::42d])
+ id 1xeJBZ-00029F-Pi
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 16:39:03 -0500
+Received: from mail-pf1-x434.google.com ([2607:f8b0:4864:20::434])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xeJAz-0001dP-Eq
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 16:38:18 -0500
-Received: by mail-pf1-x42d.google.com with SMTP id
- d2e1a72fcca58-8e1602a5d15so565619b3a.2
- for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 13:38:08 -0800 (PST)
+ id 1xeJBV-0005vv-CV
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 16:38:49 -0500
+Received: by mail-pf1-x434.google.com with SMTP id
+ d2e1a72fcca58-8f0bb67c65eso998366b3a.3
+ for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 13:38:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797543487; x=1798148287; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797543522; x=1798148322; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=QabwaZ3QztE12fUnRQUDmJLjH3Q7qN4pzyHF5b0I4hg=;
- b=nr4oB3Bfv52oY5qLRrgMynUxs1jJl4RQa32PeUW4mgDM4LjH5tZzeZ/FqY8fnBYkFX
- q1zpSCpqJCy9aJZhq/TuoPISSXcIT14SpxF3pkcjK1zMOgFZSKxec128Yx1oULcGBz5F
- Sd4iRtOXms0h2WwS/jzvpwJKj+YpSUcBrhTT0kd5aS7GLgFfbOJzGyGD5wgIfFPXmzPg
- Npqtww9lr0BU966MhJY2AR+EphoJzJiX7a06yh5J/e4cIiUbsfNWnh5nDFjPFd9FE9sG
- 5iqfYXqFn7md/X7mSD1ePbLYHDPDsFHsthER3wpXb3IGP6yW4yKvj5IoUovV+nOIu9sM
- 6zLw==
+ bh=5441FuHsTE4+VNAAN9IpQ+nxMvPG4b0Qt/NjzEEnxOI=;
+ b=bXVackOdXpcmtdssSPA/wAxNVkXAv6KSTimf97TKt9rGJqha2frNwbeyL2AmXOfxpf
+ IlVNFk3vARt+im8jP/YR1RU95ePbt57oVJUhHD7mZ3IlBtiBF+TnZAK8VPsabqvbjZs0
+ QVPrrqdqYCFpRhjrnTs1ok25jiKqILmqdgvzieTJMquXz3Ylh6cEVuGIi7qc2ppV/hmE
+ HjhJaVfWdIs0iMke+F/hyk47oPDZx/h135UheQ2Pd/zyoYkBaohKLkDt+doxFKNP5HnX
+ 5GMzOoR7uQO/8Fket2xKikN5k8tvh2nR37ev1dnfoK+IcCJE9sTaUCxo2bY3IWogjtvI
+ ROZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797543487; x=1798148287;
+ d=1e100.net; s=20260707; t=1797543522; x=1798148322;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=QabwaZ3QztE12fUnRQUDmJLjH3Q7qN4pzyHF5b0I4hg=;
- b=zYkjaeJlhBtr2qiAGNrXQm5BXZ0kxS37ICjL9YbWeN40cg3VN+t5sbXCkOe3WbzMP7
- LEvtQHDZwQ/OUout5P7GJ4A2YoAeAtnZP+1Tvd6IO81+mrOUvv7DmlQCsSn45QXrVgQ9
- Lc1T9T63Vh9ymI0AGzEUcIW+3q4PsvmrFgsTKhPH56O3V7fCol+8iF9niIseHWH7HVEf
- +YDEyK60XWpgjdtRRREBLMCRjlKuGYsf7m/1FhoA4VnouJgnJA0yxCgdXeGCw/3qVtvH
- gg+VTkiRDmGMVdzJ28LlHD2fy5lZJ1zdgOk0aryrF7CZxE8ownuawvPcy0cPWHZqCNhq
- A7ig==
+ bh=5441FuHsTE4+VNAAN9IpQ+nxMvPG4b0Qt/NjzEEnxOI=;
+ b=ev/qyR8bN8yr0NHNS5UNrLBy+/qYB/64bIK3a8486xo/vOck26GfBBF7SHkIA4Xp3F
+ 9C+W36BuLPQlSXQ+BO/ExB9oHRdSeVcEbUf6aA6nzJYnby+s4K7mvmLt6ddqagnOWPem
+ AmOz3sNUqxI99h0bSC/0VfLAE/U6EjWvluHCn2j/qht2eUQB6WK+YucuSUz93RQ6k4/D
+ UxDf2aA89UN5S5ZZcV02Cr9BryDdssMN4RRjtwjT8+1DGNbho74hjRr+8YI+rhM6lkyX
+ jILIq/ZgOaVJk9k/06XMhjyriwakuZBOhVhleFERY5N01fX7u8MP3SZ+HSD0EayEGMRs
+ BwbQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFUR/NMvLyC6Bs2EPm4Pfk8hIz8Zn87cx7KUfk71x5td+01TtLF/DTE+TLnVhTmEKF+rKyFspz3mA==@nongnu.org
-X-Gm-Message-State: AB4q+uFVlFTaUwVFthsDe5CbpiMze7VPYPEeu0tKDfqQieeAhuV/EVu9
- qYolULTpWjJBHtCPwEr2FXVKb4zmD+Lp0ib502VccSp8m1Zcn93pDjnfe1OVLh+pmXQ=
-X-Gm-Gg: AZFdTZflVp7cxTfyz2RpkLraeWgvg8W9r+qB4LmJbkRcfvffRrYpUzO88aRxmP90dRE
- aY4HWr/tOd8OtkjZ7EFWb9IOl13DQu4oYlHUV36udBa6AJtW7NuyDy5cpoH90c5gBYF5kNvTXNM
- zPCfKOh0EnmYpoOLwgU48rnfl2aKa3BufbLCewt6ckkU2+0nPFXEuPSCQEmBnlXYXwTJK0qahOj
- syWtnM3sRHbvXkD+xrDpsqKGnXe4Xli7wRGpHm641PIe1U6hRFibJZnS6KMFUWMX/KEp4F74Cnc
- iXJSDYNLuLDEy4N5WECkYmVe9uwuiZ8d/uP+GJvhynk4Tc+su/BhbtWcLVfUwIAfpIM3+6dly+D
- QUBtCNEx6Y3DhrDNSf3Pzg8vNgs9RqpnEZK+VC0cxt9NF9pL2rdxJY1Wh07141zvoVeTql0bZlu
- EnKa2o5wD45RmCj0Rjo6KJyEooqIHbI5IrJ6ndgwgU1nZ+nORSGmC/ItziB2ZQTAL48GQX8KJ85
- RLAPC8DkvOS2GUNhgBSaq/oc/FBJG3nCJ8z2hBg6tknEIRm/fEGdeE5Kg0al1T2gK1GMwg3cF7z
- SLPmhdeLX7eQqR6dJeIlOXa5iaRbunliZSuYTrxgWl67d0APbXib+Dplb5IAd0WY2rzySKuGKc1
- mqjw8e2zBNZ0zrigmUBWHzw==
-X-Received: by 2002:a17:90b:4a4a:b0:3b3:7759:d2da with SMTP id
- 98e67ed59e1d1-3b96fe84820mr2456234a91.5.1797543487199; 
- Thu, 17 Dec 2026 13:38:07 -0800 (PST)
+ AL+hErEIec1NMBOFr7yfjcq58a+aqDx6kY2Aumc9Bt/cMA5NokgIAUDHoZzf15655+C877uVd31cBy2JVg==@nongnu.org
+X-Gm-Message-State: AB4q+uFRd86atOqKp0F97h09LgISDCZJ5jfyGrHDs6SDir7HKQmYcsGQ
+ AFFOGyjFubL5z/++SKST+xQ2N0BLJzRD/QYaUZ8fhyBTPSWqjK2tzmHFD0WCvmHy0YSEKiiZUzk
+ 9MyAX
+X-Gm-Gg: AZFdTZd7E7t0exAlvBdYfEdp0VC9OXcwtfbp8BQuFI1WWXvIvsJqVaVcNKP/Prxnin8
+ d5RGURENcbBbxZq/1y68jWqdbKowdXRWoqKtXWMbv/X8zG+4DmVXLp52f7vJJPmNGJjQ1dkGBRx
+ GY0glX5plTooJCl7U3YwE1OptQrYq6+vikay/4kb26P4xKN0eMzHrecFxNB3PV96vO6ORTSK22K
+ SWI64jzvjybfvpgF5FHwFO3I2baE/LEPl0ikzlBOUFtmL0QLqd1tbmRKrlUEP0f1kUKDedhWNS+
+ aT4b4zYBqMgl29/fi9QQljoLpjXalp+e1GDsy4mHTP/YTVdnFoN/BPMDj4f1ZNbxfo/LatpWVIh
+ +mvpiEmgb6Lu/AIXB8oPpjj+vzU9DzKDs7gcnbBbBN4EPBBRIeAcf6Xx7UjkInucQKhz18x1Lyx
+ VHdMd+2z3M4wJpe9kul13xtRegvnYt75FSxKYHsB97wjphcL7KGyb6RRiT6ftvCcglsVsFsg3eB
+ 2ZsYvCsW7GfADLAzKCjTwOVv99+sKi/Cn9dafu7S4oY3rHnXvSrnxaI+uuuJJeq9mLeZKFj6nSG
+ HxeE/HIYNnsLFX+CFyD8aqVjrb4rewu9q8mD8VvRQehdB6AiI6gVn0J29KhKciF/f644v7WuRBY
+ C
+X-Received: by 2002:a17:90b:55ce:b0:3b5:a3:442a with SMTP id
+ 98e67ed59e1d1-3b9702534d2mr2689945a91.40.1797543521967; 
+ Thu, 17 Dec 2026 13:38:41 -0800 (PST)
 Received: from p14s.cg.shawcable.net
  ([2604:3d09:148c:c800:7411:473e:e9cc:6c79])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b98910b424sm609991a91.0.2026.12.17.13.38.05
+ 98e67ed59e1d1-3b98910b424sm609991a91.0.2026.12.17.13.38.40
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 13:38:06 -0800 (PST)
+ Thu, 17 Dec 2026 13:38:41 -0800 (PST)
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
 To: berrange@redhat.com, kchamart@redhat.com,
  pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
@@ -78,17 +79,17 @@ To: berrange@redhat.com, kchamart@redhat.com,
 Cc: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org,
 	kvm@vger.kernel.org
-Subject: [PATCH v8 05/24] target/arm/kvm-rme: Initialize vCPU
-Date: Thu, 17 Dec 2026 15:37:38 -0600
-Message-ID: <20261217213757.2945959-6-mathieu.poirier@linaro.org>
+Subject: [PATCH v8 23/24] hw/arm/boot: Load DTB as is for confidential VMs
+Date: Thu, 17 Dec 2026 15:37:56 -0600
+Message-ID: <20261217213757.2945959-24-mathieu.poirier@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217213757.2945959-1-mathieu.poirier@linaro.org>
 References: <20261217213757.2945959-1-mathieu.poirier@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42d;
- envelope-from=mathieu.poirier@linaro.org; helo=mail-pf1-x42d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::434;
+ envelope-from=mathieu.poirier@linaro.org; helo=mail-pf1-x434.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -116,102 +117,35 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jean-Philippe Brucker <jean-philippe@linaro.org>
 
-The target code calls kvm_arm_vcpu_init() to mark the vCPU as part of a
-Realm. For a Realm vCPU, only x0-x7 can be set at runtime. Before boot,
-the PC can also be set, and is ignored at runtime. KVM also accepts a
-few system register changes during initial configuration, as returned by
-KVM_GET_REG_LIST.
+Load DTB without modifications when provided.  That way it is possible
+for a verification entity to reconstruct the Realm's initial measurement.
 
 Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
 Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 ---
- target/arm/kvm.c | 52 ++++++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 50 insertions(+), 2 deletions(-)
+ hw/arm/boot.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/target/arm/kvm.c b/target/arm/kvm.c
-index 5f40b665cb7d..941951a9bc05 100644
---- a/target/arm/kvm.c
-+++ b/target/arm/kvm.c
-@@ -2257,6 +2257,29 @@ static int kvm_arch_put_sve(CPUState *cs, uint32_t vq, bool have_ffr)
-     return 0;
- }
+diff --git a/hw/arm/boot.c b/hw/arm/boot.c
+index 1e8efada209f..9b3d3558bcbc 100644
+--- a/hw/arm/boot.c
++++ b/hw/arm/boot.c
+@@ -477,7 +477,14 @@ int arm_load_dtb(hwaddr addr, const struct arm_boot_info *binfo,
+     g_autoptr(MemoryDeviceInfoList) md_list = NULL;
+     Error *err = NULL;
  
-+static int kvm_arm_rme_put_core_regs(CPUState *cs, Error **errp)
-+{
-+    int i, ret;
-+    ARMCPU *cpu = ARM_CPU(cs);
-+    CPUARMState *env = &cpu->env;
-+
-+    /* The RME ABI only allows us to set 8 GPRs and the PC */
-+    for (i = 0; i < 8; i++) {
-+        ret = kvm_set_one_reg(cs, AARCH64_CORE_REG(regs.regs[i]),
-+                              &env->xregs[i]);
-+        if (ret) {
-+            return ret;
-+        }
-+    }
-+
-+    ret = kvm_set_one_reg(cs, AARCH64_CORE_REG(regs.pc), &env->pc);
-+    if (ret) {
-+        return ret;
-+    }
-+
-+    return 0;
-+}
-+
- static int kvm_arm_put_core_regs(CPUState *cs, Error **errp)
- {
-     uint64_t val;
-@@ -2368,7 +2391,11 @@ int kvm_arch_put_registers(CPUState *cs, KvmPutState level, Error **errp)
-     int ret;
-     ARMCPU *cpu = ARM_CPU(cs);
- 
--    ret = kvm_arm_put_core_regs(cs, errp);
-+    if (MACHINE(qdev_get_machine())->cgs) {
-+        ret = kvm_arm_rme_put_core_regs(cs, errp);
-+    } else {
-+        ret = kvm_arm_put_core_regs(cs, errp);
-+    }
-     if (ret) {
-         return ret;
-     }
-@@ -2455,6 +2482,23 @@ static int kvm_arch_get_sve(CPUState *cs, uint32_t vq, bool have_ffr)
-     return 0;
- }
- 
-+static int kvm_arm_rme_get_core_regs(CPUState *cs, Error **errp)
-+{
-+    int i, ret;
-+    ARMCPU *cpu = ARM_CPU(cs);
-+    CPUARMState *env = &cpu->env;
-+
-+    for (i = 0; i < 8; i++) {
-+        ret = kvm_get_one_reg(cs, AARCH64_CORE_REG(regs.regs[i]),
-+                              &env->xregs[i]);
-+        if (ret) {
-+            return ret;
-+        }
-+    }
-+
-+    return 0;
-+}
-+
- static int kvm_arm_get_core_regs(CPUState *cs, Error **errp)
- {
-     uint64_t val;
-@@ -2566,7 +2610,11 @@ int kvm_arch_get_registers(CPUState *cs, Error **errp)
-     int ret;
-     ARMCPU *cpu = ARM_CPU(cs);
- 
--    ret = kvm_arm_get_core_regs(cs, errp);
-+    if (MACHINE(qdev_get_machine())->cgs) {
-+        ret = kvm_arm_rme_get_core_regs(cs, errp);
-+    } else {
-+        ret = kvm_arm_get_core_regs(cs, errp);
-+    }
-     if (ret) {
-         return ret;
-     }
+-    if (binfo->dtb_filename) {
++    if (binfo->dtb_filename && binfo->confidential) {
++        /*
++         * If the user is providing a DTB for a confidential VM, it is already
++         * tailored to this configuration and measured. Load it as is, without
++         * any modification.
++         */
++        return rom_add_file_fixed_as(binfo->dtb_filename, addr, -1, as);
++    } else if (binfo->dtb_filename) {
+         char *filename;
+         filename = qemu_find_file(QEMU_FILE_TYPE_DTB, binfo->dtb_filename);
+         if (!filename) {
 -- 
 2.53.0
 

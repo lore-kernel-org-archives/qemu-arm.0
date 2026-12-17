@@ -1,69 +1,128 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E32B606A680
-	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 08:48:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD38A606A31D
+	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 09:35:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=QxkMiEAu
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=kyKMaz5n
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xe7AK-0003QB-EA; Thu, 17 Dec 2026 03:48:45 -0500
+	id 1xe7tA-00015R-03; Thu, 17 Dec 2026 04:35:04 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xe7AJ-0003Pw-3x; Thu, 17 Dec 2026 03:48:43 -0500
-Received: from canpmsgout11.his.huawei.com ([113.46.200.226])
+ (Exim 4.90_1) (envelope-from <radu.pascale@nxp.com>)
+ id 1xe7t8-000156-7L; Thu, 17 Dec 2026 04:35:02 -0500
+Received: from mail-norwayeastazlp170130007.outbound.protection.outlook.com
+ ([2a01:111:f403:c20f::7] helo=OSPPR02CU001.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xe7AE-0003HV-DV; Thu, 17 Dec 2026 03:48:42 -0500
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
- c=relaxed/relaxed; q=dns/txt; h=From;
- bh=9a2ilqvFbpwm/j8emYdtQDQI9h/CuElk92HpFKh4JhI=;
- b=QxkMiEAuHr/AkIm0yNQ5AgxFicEWIIqLoSDaKRmGJuXuUzOIem2DV9z923Xk4nw6D4jDNZayS
- zlCOa0abju2DOAvnkSszCBAErynB8z7JUSQg0Qvg/GGr6CLQUyFKOf9fXk8mSNTl81NBKSUa5Nq
- jbhjZqwXrHnBMPO99EWVF7Y=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
- by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jqkst3ScyzKm4N;
- Thu, 17 Dec 2026 16:46:42 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id CD1EE40578;
- Thu, 17 Dec 2026 16:48:16 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 17 Dec
- 2026 16:48:16 +0800
-Message-ID: <bb241640-db72-4616-b987-b4073bdd00fb@huawei.com>
-Date: Thu, 17 Dec 2026 16:48:15 +0800
+ (Exim 4.90_1) (envelope-from <radu.pascale@nxp.com>)
+ id 1xe7t6-0006Q5-JS; Thu, 17 Dec 2026 04:35:01 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kXFSHoVbJhc8Op0SK9kTXMzwk/oNlVwF6biM0qwWQ+DcA53ikNKvumZWG9/y3uydSIKC5mHG9Ku+HKbGjNk1ox6+PW8maqGYyu+1x9YQvRuEiZzK6SfMkInWMypOR0+5Y1C/Ig81u2w4Q9hfjYEPDmuvTbBzgzkVGdRLtWQmwaFaTZase3oO372v1TR5jA3g9MDidcjN7juOeYziIEywEOq3ItS64GI8iKq5BHd0K1tnxJyII+C6YRcJrwZcxGVXRBPyn/glOSTOLCQQpNs5O+6PEIf8bBmUR5/wmHLFjr7CUqHfdL/C2fV9yDP5Ioz3JXP/kam8sbbKWaHbZZ+XdA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=VBBSgBcJ1eWO9hjVxrV9vHI60d5F/K694ewlBcthfu8=;
+ b=QDbNWdtbYkTxc8PCSu7+iTqAvzFnQKriQJDElVMpuCDYKFy96t9ScmkMdfnelnMTDgVlPBsbOlJU7UTwahQLi19z2ypLIw7/wotpaV9PyDlNQXivy6g7BG8sr0sCaVhWsr4Nr9Rr3YAFVdNdqFkXswiPuEhzBGHKnalCoTSi/ZQKQotrGd7xZu4w8BBtCJfWhsZz+DpmXQSw5eSpsXGgXpoPbt1o6/mf5y5JuMli+haM/4jgxGPkseuRwmiIgaZ+JWnHOFe2K76pyJGFAlFnhBzV9iUI71SaYeyoAG03QN5qL3mRklb/45h1+8mrXNcxzyDFzz0BjwSUOT/PzuS+tw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=VBBSgBcJ1eWO9hjVxrV9vHI60d5F/K694ewlBcthfu8=;
+ b=kyKMaz5nEchUXe1tfodbnZq/DjJIwqZsjm0cOrkqamH3bIoog1Kc7LQ/K2jq+TlGBkpUUveT4QDVQBUBNHtcy+G/QHP/H9TIpeNQCXXyNwY2K6/J4Lze6wrpgI3HiOh7jiO11710KHx4Ucx3HjHxrb9SY5dwh2HxlV5rxtEAl/IbOvpezbz6gHJS4ww0fPJ1EqnlRlvWaI9XFqA21BO6r98R0etsoyeaDCszHIP0+5CeUHEPxDX7fz+9mItqBSMuM+viRY/ydAvURlywZ9mu8tsSbwoM15SndAcvP85m2tlf/+GNn36aoLz+16qJnAVbBla5BhMyvPjzBqyLCOOvsw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from AS8PR04MB8484.eurprd04.prod.outlook.com (2603:10a6:20b:34c::12)
+ by GV2PR04MB11977.eurprd04.prod.outlook.com with HTTP via P2P;
+ Thu, 17 Dec 2026 09:34:55 +0000
+Received: from AS8PR04MB8484.eurprd04.prod.outlook.com
+ ([fe80::1ee2:acde:3104:5a35]) by AS8PR04MB8484.eurprd04.prod.outlook.com
+ ([fe80::1ee2:acde:3104:5a35%4]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
+ 09:34:55 +0000
+From: Radu Pascale <radu.pascale@nxp.com>
+To: aleszlucero@gmail.com
+Cc: pbonzini@redhat.com, qemu-arm@nongnu.org, qemu-devel@nongnu.org,
+ radu.pascale@nxp.com, simona.toaca@nxp.com
+Subject: Re: [PATCH 3/9] hw/misc: Add i.MX95 SRC implementation
+Date: Thu, 17 Dec 2026 11:36:02 +0200
+Message-ID: <20261217093602.2398009-1-radu.pascale@nxp.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CAHDi9totLLtmBzt4vrUi4Q6zLFRPff5zyQAiew7f-Vnr_1mcaw@mail.gmail.com>
+References: <CAHDi9totLLtmBzt4vrUi4Q6zLFRPff5zyQAiew7f-Vnr_1mcaw@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: FR4P281CA0012.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:c8::20) To AS8PR04MB8484.eurprd04.prod.outlook.com
+ (2603:10a6:20b:34c::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 02/31] target/arm: Add support for MPAM CPU registers
-To: Mohamed Mediouni <mohamed@unpredictable.fr>
-CC: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
- <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
- <pbonzini@redhat.com>, <jonathan.cameron@oss.qualcomm.com>,
- <armbru@redhat.com>, <michael.roth@amd.com>, <eblake@redhat.com>,
- <farosas@suse.de>, <lvivier@redhat.com>, <qemu-arm@nongnu.org>,
- <qemu-devel@nongnu.org>, <fustini@kernel.org>
-References: <20261216072917.1129052-1-ruanjinjie@huawei.com>
- <20261216072917.1129052-3-ruanjinjie@huawei.com>
- <9B20BB37-DA38-4AC5-9764-64E7810DBAC9@unpredictable.fr>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <9B20BB37-DA38-4AC5-9764-64E7810DBAC9@unpredictable.fr>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.226;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout11.his.huawei.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-MS-TrafficTypeDiagnostic: AS8PR04MB8484:EE_|GV2PR04MB11977:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: b02127c2-7ca0-4fd1-af9d-ce45250fb113
+request-id: 2ec24573-829e-44bd-9ca2-08df5c210220
+X-MS-Office365-Filtering-Correlation-Id: 2ec24573-829e-44bd-9ca2-08df5c210220
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|19092799006|23010399003|366016|1800799024|376014|11063799006|18002099003|261026140227099003|261022105027099003|261021121427099003|261022075727099003|22082099003|3023799007|56012099006|261009223027099003|261102123227099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: lTiK0NdGHrOESghSttnWM334598lwPbErtmQGjL69e4OT+XZtNDsnGeofN2KSM7jml4LAaCfwHpfx4NUyNzb6fs0SkAdkeIah6MMRywkE8FPALUNuGoDX3G3D4bOdY11oivo0EHVziD/cj+Sdc268W3RR/xWQVU7D3W25GQkD6Yj4D9ZLsx+HUik87KQ/BU0Sbl7/Y1j8FHqxzuqGMMBh4Hf7qg5eLMq8H4MVRnUgCGUMVgunQGVqu4E4e1qjFffMSZpKN5ZnUEo3eLDTonEgLXq3FQ+ted/UcOpwdqAQkU+UPD1gj2zYyg2hUS3oqYLu9Irx4zI77wZbQTcENyxsk4Z0aFisFcEUtrzGBscRRMp+ujksZIlKh1C3replEHK4Q2dSOh/TYBbBtsvDlYdFHK6YIvk9X1NbBu/7Sn0Y2BmOGXz/8q7RIIA7bS9QJGBjkRMA8IbzllHqn0M17qhExabZVrSk7bpzXvz1i3jsedcGW6ZfDOfrN0XJmAZgSGils+/kIp7gJp0qIFITqOXc9Bwxl3bhpbSpqafSxWnJGvBOd9ZG0aTYjD0QaNn/ltFZBZn2f4DWuCpBtMxWtRvM4rwFBz4lv18iyiSNoAuAvdZL7x2RmZXLr375ND5i1prs9c2Be+xNvyMgcWbO0pnrb2C0Q8liYOcqqsiYZ32p+0=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(19092799006)(23010399003)(366016)(1800799024)(376014)(11063799006)(18002099003)(261026140227099003)(261022105027099003)(261021121427099003)(261022075727099003)(22082099003)(3023799007)(56012099006)(261009223027099003)(261102123227099003)(261028144727099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Hw7JbaXbvQi+c0prbdz9XffK1qdjMy4tw8z/+a75NRKRCR/fYhhgI9DPaHku?=
+ =?us-ascii?Q?LIXwLpXVIH7Pd8eVDKE9jeKwW4T12o9nqjyiOHPf9+Zk9KifZv1dalL4tiMK?=
+ =?us-ascii?Q?0yVpLVUlAsPtzumUuf6E2Fxp9fGjmoAxmYetODuZikf8nLmYtSZ8eKUQZcpG?=
+ =?us-ascii?Q?i6Ck3AqEUDHQht3PPbQZBVpoLFZ5O0ybVfuT0c99F9i2+dlPsu3uG4CLKMUD?=
+ =?us-ascii?Q?8PefoF6EZEyDmBgemniocUtRClPO8LEh0A+PROZi0HeADQ0DXzJE31tJxpau?=
+ =?us-ascii?Q?3Ocqez8WEMj22gTFtc4VdgLzef+8QNrsfN8ZTSa238kY3YK9DxI3a16rYiWA?=
+ =?us-ascii?Q?RwhUWoCQ3ykQvrEV0Z8lSf8OZL0DxWS/ICvqjBLv9HcOzSEZ3a1LsoLIdeu3?=
+ =?us-ascii?Q?KKUcRgmXHJx9RmjNqya5cjf2iE9ye9G4DSNd3XMwn22MyRCi3DQ+84m1H3Qe?=
+ =?us-ascii?Q?TuofPEhH7PiSW47TVYjgy0SRYcS8PIPSvYOh6uVxi28NaNF7WawmxSS4rr9R?=
+ =?us-ascii?Q?aqB57o0NlHDwW5oTlVbGRco59wjUmCoWRZYEny35Y7aEuUVZxjPg3UwRxjH5?=
+ =?us-ascii?Q?TVErCsVbSUo539LFzqZzu7GToW7pVfww5tc8ZwN7dHfpqmGdmwavlUybZzsN?=
+ =?us-ascii?Q?5lrEnV7icup6agbWkdM2QVTjUTyo8nTP1t11MPCrjl+3R7gHHE79XUfT7uqw?=
+ =?us-ascii?Q?3tnB73zgIckIW4pInTnU1HrAS29u6RESCqG9f1sFzf1hGPFWakE5wxriLG4E?=
+ =?us-ascii?Q?+iGjze/svMa9gGkD/e6p4dQDveCv+UZXbUesCiQdwn7pN1WRAZ5L/8Kd+Fcm?=
+ =?us-ascii?Q?TV629ZNJDO+XjBlNSpcE7ef+Mn+OFURP3lfxkx7mcfcOAfjljm5jzCrRbpdf?=
+ =?us-ascii?Q?xQ8KMhxpjpapW9lujRdLUxYBfXpYATDn66QL+1kHXMZuI42DEgPmsL4hq0ZE?=
+ =?us-ascii?Q?XZmYXIa1ZBbFB3b1BYcGOFgg5TN1Mp+GbIkxgzltVQaNyn+LA3tRjl40uLsX?=
+ =?us-ascii?Q?D3QFE4X+Zhtfm0ROp7Y2MyPPAmRzhiWWYhPjDl47qoilTwblSkpelCUsrxY7?=
+ =?us-ascii?Q?lPyYF7wpBDiy67Sz6/S4fiz2Isp2naT7FaEH4khUyVyKiVGjqEd7DHLDTBv3?=
+ =?us-ascii?Q?Lz5vGhtvxr9JldmmnB3D8pI9mMrZ4Ft34r/novAnJhQbQT8ryoC2CQfrd5Hd?=
+ =?us-ascii?Q?ierHm5hnZD7LtWQUeA3oNyqEfeYbMYxMDGvjJoRbmiJrChcGDpXTPa198pCE?=
+ =?us-ascii?Q?5DgRpnkoXluXyMkTeL0zhWCsDDT8LKUxWM6UgIRQ9fqukoon/yQe3NGaYYft?=
+ =?us-ascii?Q?UQgAvT7bFZ7qPgjAquEqtgEVWba/Oxfs0YrKVbBDMgFGQvXyreuK2dxsp71H?=
+ =?us-ascii?Q?etYoIcG9GUSBtivKjzeC7xlL5E+0EYTyAfO9Yc6Lrf31YPnzeFF5C/rf+yX9?=
+ =?us-ascii?Q?0QVXzZvP6K0faIG0dnmhnDqpHTN8vjIzxHMyj7fgyLnS3L+dtxFBgBzH/Vol?=
+ =?us-ascii?Q?DEAUv/Ahtw1HDYvjWZVXFYlZHAgiNgjPue1CzrYzKqq2Bx8lNPCFnLIfqRIS?=
+ =?us-ascii?Q?Mq4irk9wE7oFnOm36iHx7UHedwHYvgnRGXCdjfIcv4SePQe4vcxi94l12/KK?=
+ =?us-ascii?Q?9QUes393B7xgooREFXmHGVmIuGuluf0djaRP2SbixEo9RtMzl0bvzNaCjUsJ?=
+ =?us-ascii?Q?cIxGQNovtI0qzR7FvtDEOKkZ/ytXkcLyp2+DMtiA6v7wV58oFtcREfaQlKDI?=
+ =?us-ascii?Q?Oi8Bsh2mpA=3D=3D?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2ec24573-829e-44bd-9ca2-08df5c210220
+X-MS-Exchange-CrossTenant-AuthSource: AS8PR04MB8484.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 09:34:55.0089 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 9BDWCS5JsKBMvWWlZVv9/6kWtaXwYIPaPnHYWSSn+M8X7OafLnF+r5NxuLVBeC1wf8Wfm/EaMs6P4a3MxsQyWg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR04MB11977
+Received-SPF: permerror client-ip=2a01:111:f403:c20f::7;
+ envelope-from=radu.pascale@nxp.com;
+ helo=OSPPR02CU001.outbound.protection.outlook.com
+X-Spam_score_int: -10
+X-Spam_score: -1.1
+X-Spam_bar: -
+X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FORGED_SPF_HELO=1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
+ T_SPF_PERMERROR=0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -75,322 +134,35 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mohamed,
+On Fri, 11 Dec 2026 04:23:16 -0600, Alejandro Lucero wrote:
 
-在 2026/12/17 0:32, Mohamed Mediouni 写道:
-> 
-> 
->> On 16. Dec 2026, at 08:28, Jinjie Ruan <ruanjinjie@huawei.com> wrote:
->>
->> From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
->>
->> Add the MPAM system registers for TCG: MPAMIDR_EL1 (RO) reporting 64
->> PARTIDs and 4 PMGs, and MPAM0_EL1/MPAM1_EL1.
->>
->> MPAM1_EL1.MPAMEN is the read-only copy of MPAM2_EL2.MPAMEN when EL2 is
->> implemented and EL3 is not, so an EL2 owner controls whether MPAM
->> is enabled for EL1. A write to MPAM1_EL1.MPAMEN does not change it.
->>
->> Advertise FEAT_MPAM via ID_AA64PFR0.MPAM, and MPAM v1.1 via
->> ID_AA64PFR1.MPAM_frac, for TCG CPUs.
->>
->> It is common to support MPAM on CPU cores, but not in the rest of the
->> system, so there is little disadvantage in always enabling these.
->>
->> Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
->> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
->> Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-> 
-> Oh nevermind, saw that the define_mpam_el1_regs call is conditional.
-> 
-> Given that,
-> 
-> Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+> Running test-hmp (/aarch64/hmp/imx95-evk) with LeakSanitizer enabled
+> fails with a 106-byte direct leak in print_type_str()
+> (qapi/string-output-visitor.c):
 
-Thanks for the review, guided by the below statement in the ARM manual,
-add the conditional support.
+> Direct leak of 106 byte(s) in 5 object(s) allocated from:
+> #0 in malloc
+> ...
+> #5 in print_type_str ../qapi/string-output-visitor.c:282
+> #6 in visit_type_str ../qapi/qapi-visit-core.c:349
+> #7 in get_link ../hw/core/qdev-properties.c:1108
+> #8 in get_prop_array ../hw/core/qdev-properties.c:835
 
-"This register is present only when FEAT_MPAM is implemented."
+> this happens when info qtree prints the 6-element
+> DEFINE_PROP_LINK_ARRAY("a55-platform", ...) property, hitting an
+> existing leak in StringOutputVisitor when visiting lists of strings.
+> Since ASan/LSan CI jobs run test-hmp, merging this before
+> StringOutputVisitor is fixed will break CI.
 
-Thanks,
-Jinjie
+I'll list the next series as depending on this, thanks.
 
->> ---
->> v3:
->> - Move MPAMIDR_EL1, MPAM0_EL1 and MPAM1_EL1 from v8_idregs[] into
->>  define_mpam_el1_regs(), and register them only when the CPU has
->>  FEAT_MPAM.
->> v2:
->> - MPAMIDR_EL1.HAS_TIDR is 1, so MPAM2_EL2.TIDR traps MPAMIDR_EL1 reads
->>  from EL1 to EL2; HAS_HCR stays 0 because the model does not
->>  implement MPAM virtualization.
->> - Report MPAM v1.1 via ID_AA64PFR1.MPAM_frac.
->> - MPAM1_EL1.MPAMEN is a read-only copy of MPAM2_EL2.MPAMEN when EL2 is
->>  implemented.
->> - Drop ARM_CP_ALIAS and give explicit reset values.
->> ---
->> target/arm/cpu-features.h |  17 ++++++
->> target/arm/cpu.c          |  25 ++++++++-
->> target/arm/cpu.h          |   5 ++
->> target/arm/helper.c       | 109 ++++++++++++++++++++++++++++++++++++--
->> 4 files changed, 149 insertions(+), 7 deletions(-)
->>
->> diff --git a/target/arm/cpu-features.h b/target/arm/cpu-features.h
->> index 9c53464051..fb8fa600ae 100644
->> --- a/target/arm/cpu-features.h
->> +++ b/target/arm/cpu-features.h
->> @@ -469,6 +469,23 @@ FIELD(MPAM2_EL2, PMG_I, 32, 8)
->> FIELD(MPAM2_EL2, PARTID_D, 16, 16)
->> FIELD(MPAM2_EL2, PARTID_I, 0, 16)
->>
->> +FIELD(MPAMIDR, PARTID_MAX, 0, 16)
->> +FIELD(MPAMIDR, HAS_HCR, 17, 1)
->> +FIELD(MPAMIDR, VPMR_MAX, 18, 3)
->> +FIELD(MPAMIDR, PMG_MAX, 32, 8)
->> +FIELD(MPAMIDR, HAS_ALTSP, 57, 1)
->> +FIELD(MPAMIDR, HAS_TIDR, 58, 1)
->> +FIELD(MPAMIDR, SP4, 59, 1)
->> +FIELD(MPAMIDR, HAS_FORCE_NS, 60, 1)
->> +FIELD(MPAMIDR, HAS_SDEFLT, 61, 1)
->> +FIELD(MPAM0_EL1, PARTID_D, 16, 16)
->> +FIELD(MPAM0_EL1, PMG_D, 40, 8)
->> +FIELD(MPAM1_EL1, PARTID_D, 16, 16)
->> +FIELD(MPAM1_EL1, PMG_D, 40, 8)
->> +FIELD(MPAM1_EL1, PARTID_I, 0, 16)
->> +FIELD(MPAM1_EL1, PMG_I, 32, 8)
->> +FIELD(MPAM1_EL1, MPAMEN, 63, 1)
->> +
->> FIELD(DBGDEVID1, PCSROFFSET, 0, 4)
->>
->> FIELD(MVFR0, SIMDREG, 0, 4)
->> diff --git a/target/arm/cpu.c b/target/arm/cpu.c
->> index dde03ffdd6..31a96c33d7 100644
->> --- a/target/arm/cpu.c
->> +++ b/target/arm/cpu.c
->> @@ -1329,6 +1329,9 @@ static const Property arm_cpu_has_el2_property =
->> static const Property arm_cpu_has_el3_property =
->>             DEFINE_PROP_BOOL("has_el3", ARMCPU, has_el3, true);
->>
->> +static const Property arm_cpu_has_mpam_property =
->> +            DEFINE_PROP_BOOL("has_mpam", ARMCPU, has_mpam, false);
->> +
->> static const Property arm_cpu_has_gcie_property =
->>             DEFINE_PROP_BOOL("has_gcie", ARMCPU, has_gcie, false);
->> #endif
->> @@ -1623,6 +1626,10 @@ static void arm_cpu_post_init(Object *obj)
->>     if (arm_feature(&cpu->env, ARM_FEATURE_EL2)) {
->>         qdev_property_add_static(DEVICE(obj), &arm_cpu_has_el2_property);
->>     }
->> +
->> +    if (arm_feature(&cpu->env, ARM_FEATURE_AARCH64)) {
->> +        qdev_property_add_static(DEVICE(obj), &arm_cpu_has_mpam_property);
->> +    }
->> #endif
->>
->>     if (arm_feature(&cpu->env, ARM_FEATURE_PMU)) {
->> @@ -2342,8 +2349,22 @@ static void arm_cpu_realizefn(DeviceState *dev, Error **errp)
->>         /* FEAT_AMU (Activity Monitors Extension) */
->>         FIELD_DP64_IDREG(isar, ID_AA64PFR0, AMU, 0);
->>         FIELD_DP32_IDREG(isar, ID_PFR0, AMU, 0);
->> -        /* FEAT_MPAM (Memory Partitioning and Monitoring Extension) */
->> -        FIELD_DP64_IDREG(isar, ID_AA64PFR0, MPAM, 0);
->> +        /*
->> +         * FEAT_MPAM (Memory Partitioning and Monitoring Extension).
->> +         * Only advertise it when the machine actually provides the MSCs:
->> +         * named CPU models must not gain the feature implicitly.
->> +         */
->> +        if (cpu->has_mpam) {
->> +            /* MPAM v1.1: major 1, minor 1. */
->> +            FIELD_DP64_IDREG(isar, ID_AA64PFR0, MPAM, 1);
->> +            FIELD_DP64_IDREG(isar, ID_AA64PFR1, MPAM_FRAC, 1);
->> +            cpu->isar.mpamidr_el1 =
->> +                FIELD_DP64(cpu->isar.mpamidr_el1, MPAMIDR, PARTID_MAX, 63);
->> +            cpu->isar.mpamidr_el1 =
->> +                FIELD_DP64(cpu->isar.mpamidr_el1, MPAMIDR, PMG_MAX, 3);
->> +            cpu->isar.mpamidr_el1 =
->> +                FIELD_DP64(cpu->isar.mpamidr_el1, MPAMIDR, HAS_TIDR, 1);
->> +        }
->>     }
->>
->>     /* MPU can be configured out of a PMSA CPU either by setting has-mpu
->> diff --git a/target/arm/cpu.h b/target/arm/cpu.h
->> index b485ae5150..c8b883b1dd 100644
->> --- a/target/arm/cpu.h
->> +++ b/target/arm/cpu.h
->> @@ -759,6 +759,8 @@ typedef struct CPUArchState {
->>     struct CPUBreakpoint *cpu_breakpoint[16];
->>     struct CPUWatchpoint *cpu_watchpoint[16];
->>
->> +    uint64_t mpam0_el1;
->> +    uint64_t mpam1_el1;
->>     uint64_t mpam2_el2;
->>
->>     /* Optional fault info across tlb lookup. */
->> @@ -1024,6 +1026,8 @@ struct ArchCPU {
->>     bool has_el2;
->>     /* CPU has security extension */
->>     bool has_el3;
->> +    /* CPU advertises FEAT_MPAM (machine must also provide the MSCs) */
->> +    bool has_mpam;
->>     /* CPU has PMU (Performance Monitor Unit) */
->>     bool has_pmu;
->>     /* CPU has VFP */
->> @@ -1128,6 +1132,7 @@ struct ArchCPU {
->>         uint32_t dbgdevid;
->>         uint32_t dbgdevid1;
->>         uint64_t reset_pmcr_el0;
->> +        uint64_t mpamidr_el1;
->>         uint64_t idregs[NUM_ID_IDX];
->>     } isar;
->>     uint32_t reset_fpsid;
->> diff --git a/target/arm/helper.c b/target/arm/helper.c
->> index b52eaf5da3..86564dc812 100644
->> --- a/target/arm/helper.c
->> +++ b/target/arm/helper.c
->> @@ -6554,13 +6554,14 @@ static const ARMCPRegInfo fgwte3_reginfo[] = {
->>
->> /*
->>  * The emulated PE implements MPAM v1.1 (ID_AA64PFR0_EL1.MPAM == 1 and
->> - * ID_AA64PFR1_EL1.MPAM_FRAC == 1).  The alternative PARTID spaces and
->> - * MPAM3_EL3 are not implemented (no RME, no EL3 in this model), so
->> - * MPAMIDR_EL1 reports HAS_ALTSP and HAS_FORCE_NS as zero and those
->> - * fields are RES0.
->> + * ID_AA64PFR1_EL1.MPAM_FRAC == 1).  MPAM2_EL2.TIDR is implemented and
->> + * traps MPAMIDR_EL1 reads from EL1 to EL2 (D24.12.3).  The alternative
->> + * PARTID spaces and MPAM3_EL3 are not implemented (no RME, no EL3 in
->> + * this model), so MPAMIDR_EL1 reports HAS_ALTSP and HAS_FORCE_NS as
->> + * zero and those fields are RES0.
->>  */
->> #define MPAM2_EL2_VALID_MASK \
->> -    (R_MPAM2_EL2_MPAMEN_MASK | \
->> +    (R_MPAM2_EL2_MPAMEN_MASK | R_MPAM2_EL2_TIDR_MASK | \
->>      R_MPAM2_EL2_EnMPAMSM_MASK | \
->>      R_MPAM2_EL2_TRAPMPAM0EL1_MASK | R_MPAM2_EL2_TRAPMPAM1EL1_MASK | \
->>      R_MPAM2_EL2_PMG_D_MASK | R_MPAM2_EL2_PMG_I_MASK | \
->> @@ -6581,6 +6582,103 @@ static const ARMCPRegInfo mpam2_el2_reginfo = {
->>     .writefn = mpam2_el2_write, .raw_writefn = raw_write,
->> };
->>
->> +#define MPAM0_EL1_VALID_MASK \
->> +    (R_MPAM0_EL1_PARTID_D_MASK | R_MPAM0_EL1_PMG_D_MASK)
->> +
->> +#define MPAM1_EL1_VALID_MASK \
->> +    (R_MPAM1_EL1_MPAMEN_MASK | R_MPAM1_EL1_PARTID_D_MASK | \
->> +     R_MPAM1_EL1_PMG_D_MASK | R_MPAM1_EL1_PARTID_I_MASK | \
->> +     R_MPAM1_EL1_PMG_I_MASK)
->> +
->> +static void mpam0_el1_write(CPUARMState *env, const ARMCPRegInfo *ri,
->> +                            uint64_t value)
->> +{
->> +    raw_write(env, ri, value & MPAM0_EL1_VALID_MASK);
->> +}
->> +
->> +/*
->> + * D24.12.2: when EL2 is implemented and EL3 is not, MPAM1_EL1 bit [63] is
->> + * architecturally mapped to MPAM2_EL2[63] and is read-only, reading
->> + * MPAM2_EL2.MPAMEN. MPAM2_EL2.MPAMEN is the writable MPAM enable control
->> + * in that case (D21.1.6).
->> + */
->> +static uint64_t mpam1_el1_read(CPUARMState *env, const ARMCPRegInfo *ri)
->> +{
->> +    uint64_t value = env->mpam1_el1;
->> +
->> +    if (arm_feature(env, ARM_FEATURE_EL2)) {
->> +        value = deposit64(value, 63, 1, extract64(env->mpam2_el2, 63, 1));
->> +    }
->> +    return value;
->> +}
->> +
->> +static void mpam1_el1_write(CPUARMState *env, const ARMCPRegInfo *ri,
->> +                            uint64_t value)
->> +{
->> +    if (arm_feature(env, ARM_FEATURE_EL2)) {
->> +        value = deposit64(value, 63, 1, extract64(env->mpam2_el2, 63, 1));
->> +    }
->> +    raw_write(env, ri, value & MPAM1_EL1_VALID_MASK);
->> +}
->> +
->> +static CPAccessResult access_mpamidr(CPUARMState *env,
->> +                                      const ARMCPRegInfo *ri, bool isread)
->> +{
->> +    /* MPAM2_EL2.TIDR: traps MPAMIDR_EL1 reads from EL1 to EL2. */
->> +    if (arm_current_el(env) < 2 && arm_is_el2_enabled(env) &&
->> +        (env->mpam2_el2 & R_MPAM2_EL2_TIDR_MASK)) {
->> +        return CP_ACCESS_TRAP_EL2;
->> +    }
->> +    return CP_ACCESS_OK;
->> +}
->> +
->> +static CPAccessResult access_mpam1(CPUARMState *env,
->> +                                   const ARMCPRegInfo *ri, bool isread)
->> +{
->> +    if (arm_current_el(env) < 2 && arm_is_el2_enabled(env) &&
->> +        (env->mpam2_el2 & R_MPAM2_EL2_TRAPMPAM1EL1_MASK)) {
->> +        return CP_ACCESS_TRAP_EL2;
->> +    }
->> +    return CP_ACCESS_OK;
->> +}
->> +
->> +static CPAccessResult access_mpam0(CPUARMState *env,
->> +                                   const ARMCPRegInfo *ri, bool isread)
->> +{
->> +    if (arm_current_el(env) < 2 && arm_is_el2_enabled(env) &&
->> +        (env->mpam2_el2 & R_MPAM2_EL2_TRAPMPAM0EL1_MASK)) {
->> +        return CP_ACCESS_TRAP_EL2;
->> +    }
->> +    return CP_ACCESS_OK;
->> +}
->> +
->> +static void define_mpam_el1_regs(ARMCPU *cpu)
->> +{
->> +    ARMCPRegInfo mpam_el1_reginfo[] = {
->> +        { .name = "MPAMIDR_EL1", .state = ARM_CP_STATE_AA64,
->> +          .opc0 = 3, .opc1 = 0, .crn = 0xa, .crm = 4, .opc2 = 4,
->> +          .access = PL1_R, .type = ARM_CP_CONST,
->> +          .accessfn = access_mpamidr,
->> +          .resetvalue = cpu->isar.mpamidr_el1 },
->> +        { .name = "MPAM0_EL1", .state = ARM_CP_STATE_AA64,
->> +          .opc0 = 3, .opc1 = 0, .crn = 0xa, .crm = 5, .opc2 = 1,
->> +          .access = PL1_RW, .accessfn = access_mpam0,
->> +          .fieldoffset = offsetof(CPUARMState, mpam0_el1),
->> +          .resetvalue = 0,
->> +          .writefn = mpam0_el1_write, .raw_writefn = raw_write },
->> +        { .name = "MPAM1_EL1", .state = ARM_CP_STATE_AA64,
->> +          .opc0 = 3, .opc1 = 0, .crn = 0xa, .crm = 5, .opc2 = 0,
->> +          .access = PL1_RW, .accessfn = access_mpam1,
->> +          .fieldoffset = offsetof(CPUARMState, mpam1_el1),
->> +          .resetvalue = R_MPAM1_EL1_MPAMEN_MASK,
->> +          .readfn = mpam1_el1_read,
->> +          .writefn = mpam1_el1_write, .raw_writefn = raw_write },
->> +    };
->> +
->> +    define_arm_cp_regs(cpu, mpam_el1_reginfo);
->> +}
->> +
->> +
->> void register_cp_regs_for_features(ARMCPU *cpu)
->> {
->>     /* Register all the coprocessor registers based on feature bits */
->> @@ -7809,6 +7907,7 @@ void register_cp_regs_for_features(ARMCPU *cpu)
->>
->>     if (cpu_isar_feature(aa64_mpam, cpu)) {
->>         define_one_arm_cp_reg(cpu, &mpam2_el2_reginfo);
->> +        define_mpam_el1_regs(cpu);
->>     }
->>
->>     if (cpu_isar_feature(aa64_sme, cpu)) {
->> -- 
->> 2.34.1
->>
->>
-> 
-
+Best regards,
+Radu
 

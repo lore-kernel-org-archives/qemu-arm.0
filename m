@@ -1,104 +1,94 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 125A1606A31D
-	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 14:57:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53685606A682
+	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 17:34:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VhWpM05F
+	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=XSWlvi1I
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xeCue-0002FJ-Kr; Thu, 17 Dec 2026 09:56:57 -0500
+	id 1xeFDj-0000db-CE; Thu, 17 Dec 2026 12:25:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeCuR-00029f-ID
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 09:56:50 -0500
-Received: from mail-yx1-xb131.google.com ([2607:f8b0:4864:20::b131])
+ (Exim 4.90_1) (envelope-from <alexander.hansen@9elements.com>)
+ id 1xeE72-0003TP-KS
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 11:14:14 -0500
+Received: from mail-lj1-x22f.google.com ([2a00:1450:4864:20::22f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeCuQ-0005ah-3E
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 09:56:43 -0500
-Received: by mail-yx1-xb131.google.com with SMTP id
- 956f58d0204a3-67da564d9f2so732868d50.1
- for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 06:56:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797519401; cv=none;
- d=google.com; s=arc-20260327;
- b=MeWUXoObiiMnvkvJ0F76pCCcI+7gZTZ0N1CpnyjAsVupJ4EZ9/az/PJ6NJYLonieLF
- 00ye0aHI3LwQu8pdORrFYgx03Cf9/CxKzL1mua9aBhKtJN4o9oAnBPz+EtpIszatkfQR
- GeWMuxkeb8bgkdqO4oa9WLZ7WuGWvDjM+9yLMyYE/91KCVkjqr77oU62Bu8QxEQ+tjHp
- EWqQLfAkw7Q30q1OwYfNAjrqIpErSc7Jmrss55LXD+q6pdy0MoSd/bNkPwpl+WvD/RPI
- JQvprzU486l0jZHSAEQjLUFIZOtBgxaLRbJ3n1XAcm+vIktZsyWBl9GhS/7f6wHL3o5d
- gONQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=fZdoOKPb/DR7kefAgwPGzaKxIt4qvLaaTHmTAu0FyLI=;
- fh=2ZT2om/mJrP3PVlv2MuW35JOgZ0bRRH7RAYjLRLBqHQ=;
- b=TXjdLduu+cyKkqNJbzQwLlMWIUwzLFfMBl/m9ctPMi6DRGk7tSdgjOQl458UJQ4mfC
- vG1Zcuukmz5OW66myMkS8shyh5dH/2OBtuf8iE+qxjwyL05MZFFdbUBYaQ1qpo8/mrK8
- ert5zOJGRnkyYFGVE3glTOhgEwpx7xoBIbaBKrzZ+pR7gAk1YueAHVlkA31z6H++hOSA
- OWtISk8NQn15Lohh69albfNbiUzWm/aUbNJUSVmQ4YIGnJ5r9IthdBMSeyD2VlfnZ8gW
- x24e7nkAZKnNnaKveTx/XmDV+JsCr1ALV3tOztSkTh+IsEM3cXnuIgi8f616vxZzJyRH
- icJA==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ (Exim 4.90_1) (envelope-from <alexander.hansen@9elements.com>)
+ id 1xeE6h-0007GK-Qk
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 11:13:38 -0500
+Received: by mail-lj1-x22f.google.com with SMTP id
+ 38308e7fff4ca-3afe9073bc3so7485051fa.0
+ for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 08:12:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797519401; x=1798124201; darn=nongnu.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=fZdoOKPb/DR7kefAgwPGzaKxIt4qvLaaTHmTAu0FyLI=;
- b=VhWpM05FTxHn77GsCYf4ElInzvv/eSKSnpDpyr1RPci/z93E8M5uC5I6TI/VP2BjrH
- sJsSD7Xi4lA0UgXlIRRxqTcgDFWXiw1oZraYTTo+xyrJ7lBBb0PfCdRq65f8L0MqmI++
- 5SuirW/eE9Pg0iWwmp5ymyIo8q2bR3LeNKbsXDpCEh57qxyBVsOxDo/ud7HV+/j4pycl
- YaxQR8EqmSAOpTHFUWDXezLcjwzJnnxcHlCWKg9vn+FTXD9uYqJgrhnZDjCDZ15En5f5
- FHZWDqXpOxb+EhG+NiBgRekwu1VZ1CZF1g0kSI0/MyFgkCPt8G/UGVYSmsUjfBXCcfIX
- gDZg==
+ d=9elements.com; s=google; t=1797523932; x=1798128732; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=VQ+mCy5BuCETdx3q0oDWpKKDpwoYeT99yU04B/xer28=;
+ b=XSWlvi1IsZ8tGrcxIRuzYQiPJHu9y6gXvK4ZZrUeI6YyJNwrMfubzMcapaeY+Zoer1
+ JnMoLbpCmMMGX672hEWktXebG5Z7xkZfJWseUxxPK0lSsDOTJxT2CROkz9ar1Vmw27SZ
+ MtmTX2mvyx+9Xuyo6OpK1AIPJrPiAuGkoWCKGSA7M0H29bhzmBw58d/g70t1hr0oBVuL
+ Iwne3DQYlaOXISAsZmDkbzp/XEiNM+C6L5PxyLbKwVdK25xRXiieAD/Xv5pDJe3ytVpA
+ eAhxXDIn7LFe1KekYUg0WObRC+pcIDFe7djj/1g0Z8WVBD+xQKs9g8xoQgrWVq8zEdj/
+ kiHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797519401; x=1798124201;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=fZdoOKPb/DR7kefAgwPGzaKxIt4qvLaaTHmTAu0FyLI=;
- b=QTJxrjZ/0AqdDri32Dsge8JXuholPKOkYxfPrwbrr44D4dTsFKY+xKt3+oC7nbASFr
- TxiJrzc/mFB1tr9fOEBay5LTF6+DwV+JiRuCe4ohfzNshj7b5AF+UUs0iDKksc0g9yTA
- oirl2fKuIgj+kKFlHK9b384k299eovECvwVFsmYsm4T4kxFFQJR+N36PGUAG/kQt74Yi
- xu9FI9u5/3QT41YGpfF4osxRftt2P1Mu+xqxENT0m4ecE3jmgmWKAnOx+ZxQ23Vu6E1P
- o31341bS2AnWv/upBItR/r8pecSGgfZ9CQ+f6YITTsyzkH2/J6mmi7sHsaDmeccq8o3X
- puKA==
+ d=1e100.net; s=20260707; t=1797523932; x=1798128732;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=VQ+mCy5BuCETdx3q0oDWpKKDpwoYeT99yU04B/xer28=;
+ b=rwONkF/rhGPsxj6oqMIP6sjP61986ZVWNGC/tnm8TDdhN1lFCFncDr0lxPnwHRrtGE
+ Y0kQVFuN7w67tqK7OAgBk8ay63znnRA9BTKdgmQ8B1ATWgpFY1ziZnxPgWDz+Elu9hJI
+ R4h6ja7G+YKdOa6PGJsw42BW0uRwb3IZO9KaXg4eB1j/M79G2ck4TnON8imqM7od6Whj
+ K5NFvWjJ66Gzru+ZT9Ct8HCc2RS7HIfJMsOWzKNUHQZFI2SMUhsAyw74J3KYiP7LQvig
+ OYSL8bagUyVi5zVHS5Mp1RtbPfBj1nF5rbs6AElLnnfyVzKrOWnHKYGLKVgw5xembsmR
+ xa3g==
 X-Forwarded-Encrypted: i=1;
- AL+hErErwjzS4H3T+NNz+0hkeLC5unhoZz0pY5b8nrtU/h3JiCP1LPABXWJw/5bJOB63aKH69Aya3h09vQ==@nongnu.org
-X-Gm-Message-State: AB4q+uG8Gti/N+nVmFoE7ojRLSsDHlHYN5OIARpcM0p/6jJqdM+gXye+
- NwaFosL3DJCHQp/YC8soneKl7CO0IN2TyKKNwwkgvPe7zFus/BZ+ZulMj6T101JEseskxj9s86C
- dPwqFv22p++AUDJLNLUfMOYArTUO7ToSHliacc6Rq7g==
-X-Gm-Gg: AZFdTZekNZQAIP6ZMv8iiK+G85Bv8gFjOTOjXPFuSKgKUwgMZvPKoyewL5SJIlxCYcM
- YUM4l20Krzhrn+cwTKFaCFaNQOYp8H/s/q7iWsiQViQQHqZ3LDWUmhpnjDhhAzYlPJmaew9Ib+f
- Fs0THOP6BUGlAAcxaBDp4eVdm+U53rf2d4GRcxL477jqtNAB3lMNXQGJSgZxf67Se/4RtR80BOW
- 5WhiuUO2MTo0C3quJJWh3pYSrbdrfmkWz9HtkXoUNaJW9Wtv0tTNA7dDYO0D3GSOvZdF59R5OsY
- iRSlF0Dzc/VHdexdfobo5apBHTCSeQQdTO1kW8va4dF00CwtQBRi7E5Wg+vUUEDhbmH3Dd63zqf
- pI2HILYOu2bD0T8+1FTXSTUSGZY13CDTDbQQdwmJ9pi0niYVgi/alEEOpWod3Vctre1VmRfWpOz
- Kqf3Yf52mHr4H/NJICUqaqt+wqxCP/ntM6a6ywcgibTg==
-X-Received: by 2002:a05:690e:4406:10b0:680:47e1:3253 with SMTP id
- 956f58d0204a3-680bd5c3938mr667991d50.51.1797519400701; Thu, 17 Dec 2026
- 06:56:40 -0800 (PST)
+ AL+hErF19hMl5VXkzsMxKI9hFYA9f9fCirpB0GbowcvlPdV+7kyFXdky2iVuuxT0h/CSNo2NLwM+FKK8AQ==@nongnu.org
+X-Gm-Message-State: AB4q+uHAz9O5mZ38TVqRbXk7K7E+RUF7UzJ7zlE0GHIOstIWOI5XwTvQ
+ 5pIuK0FH9If9A1flzx6CR1iUWCLqk0u/X+gUTMEHS9YEbfkue8BeT0laC/QyiUZj9U9qhn925m4
+ ZaAU5
+X-Gm-Gg: AZFdTZdJUjdAdtKyAy6oUwNndxWFiNijBfZTplubpiY9US1/meHqbz8zPTROZc70qX/
+ 43zcyptWAvPkQ4J2+Vj+K3mEJ8X7GNwfmx7X4OIILdEOqCZGwscIXWS2/u/ccfbFhJQ9+4EinSj
+ d1171jjL3lO0c8WW1NNDUcdyE03vP5xxXvhSRbz4bCbxgjSQHN0a2OPY2tk+vQBm6XPEoeZ7Q3/
+ Y8byP9mZ9W/bjtZsoOvKlAvZAVJOyuQJJYOC6ewudTs1mxL9csLn3mdlDY4l+XVQaGpA2k08amu
+ J9e6UxVD4dUilLHRY0Zod5i+o7j2ny8jGV5kYrNmG2bKgcaU4fiEEiZ00XvpQdR7rthzAM6bK5z
+ EwYqOKqF7AxlH47eh1mCM7yVdojf3A0behBn57p9Uc4Z4D7es7E8Uv/tidpWtrhHudeclzr+EOY
+ zLqAThXiOpomfgIbIIlWEx+tF0Lcq6cvKqE1k6ujXzOueBjEBYNeED+iKx8nSTynGTUa8c2buYK
+ RELrYRTcG5KP046Li8qvwna2+Heqi6esaGhvlq+dJ/Pw5Oh7m3CKi9Slkyh3V9Lw0xZSmu6hcFb
+ uTsNkYqG+3X1wOv0g7ga1jBKBlZ/7UrW1h9ycgpcER1CE4gdORSghcN3dNV/nug4oQbXsQed+fE
+ =
+X-Received: by 2002:a05:600c:871a:b0:4bd:8c0a:3193 with SMTP id
+ 5b1f17b1804b1-4bd9e0a5ed6mr42801235e9.9.1797522366519; 
+ Thu, 17 Dec 2026 07:46:06 -0800 (PST)
+Received: from localhost.localdomain ([188.111.3.154])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd8bd030cesm218347625e9.0.2026.12.17.07.46.05
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 17 Dec 2026 07:46:06 -0800 (PST)
+From: <alexander.hansen@9elements.com>
+To: qemu-devel@nongnu.org
+Cc: eblot@meta.com, titusr@google.com, clg@kaod.org,
+ Alexander Hansen <alexander.hansen@9elements.com>,
+ Patrick Leis <venture@google.com>, Fabiano Rosas <farosas@suse.de>,
+ Laurent Vivier <lvivier@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+ qemu-arm@nongnu.org
+Subject: [PATCH v9 2/2] hw/i2c: support PCA9544
+Date: Thu, 17 Dec 2026 16:45:34 +0100
+Message-ID: <20261217154534.641025-3-alexander.hansen@9elements.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217154534.641025-1-alexander.hansen@9elements.com>
+References: <20261217154534.641025-1-alexander.hansen@9elements.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261204-add-scobc-a1-board-v2-0-99f33808e2cb@spacecubics.com>
-In-Reply-To: <20261204-add-scobc-a1-board-v2-0-99f33808e2cb@spacecubics.com>
-From: Peter Maydell <peter.maydell@linaro.org>
-Date: Thu, 17 Dec 2026 14:56:28 +0000
-X-Gm-Features: Aa3M54qyYp5xMt12wjuW9EQKQk-Z7xI43LbQfGbn3anjAV3h5oMxDgkBliWbybs
-Message-ID: <CAFEAcA8MfjLHUwnomnGV+jotr3_v+ns47qsoCOx2YAabrRVTVw@mail.gmail.com>
-Subject: Re: [PATCH v2 0/3] hw/arm: Add Space Cubics SC-OBC Module A1 board
- support
-To: Maximilian Zimmermann <maxz@spacecubics.com>
-Cc: qemu-devel@nongnu.org,
- =?UTF-8?B?QWxleCBCZW5uw6ll?= <alex.bennee@linaro.org>, 
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Paolo Bonzini <pbonzini@redhat.com>, qemu-arm@nongnu.org
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b131;
- envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb131.google.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::22f;
+ envelope-from=alexander.hansen@9elements.com; helo=mail-lj1-x22f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -117,33 +107,360 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 4 Dec 2026 at 10:32, Maximilian Zimmermann <maxz@spacecubics.com> wrote:
->
-> The SC-OBC Module A1 is an on-board computer module for CubeSats made by
-> Space Cubics. Its processing system is implemented in an Artix-7 FPGA,
-> which hosts a Cortex-M3, 4 MiB of main memory (HRMEM) and a set of
-> peripherals. The module must be mounted on a base I/O board. This machine
-> only models Rev. 2 of the module and not the base I/O board.
->
-> The default FPGA image provided by Space Cubics contains so-called
-> mission bus peripherals, which are user definable via an FPGA image and
-> live in the range 0x5000_0000 to 0x6000_0000. This is the only image this
-> machine models.
->
-> The board is already commercially available and in upstream Zephyr
-> as scobc_a1. To make development and CI easier we want to add it to
-> upstream QEMU as well.
+From: Alexander Hansen <alexander.hansen@9elements.com>
 
+Who to explain it better than the manufacturer:
 
+```
+The PCA9544A is a 1-of-4 bidirectional translating multiplexer,
+controlled via the I2C-bus. The SCL/SDA upstream pair fans out to four
+SCx/SDx downstream pairs, or channels. Only one SCx/SDx channel is
+selected at a time, determined by the contents of the programmable
+control register.
+```
 
-Applied to target-arm.next, thanks.
+The difference to the previously supported devices in this family is
+that the PCA9544 is the first mux-type device while the others are
+switch-type devices. At most one downstream channel can be connected at
+the same time. [1]
 
--- PMM
+Tested:
+```
+QTEST_QEMU_BINARY=build/qemu-system-arm \
+    build/tests/qtest/qos-test -p /arm/imx25-pdk/imx.i2c/i2c-bus/pca9544/pca9544-tests/channel-select
+
+QTEST_QEMU_BINARY=build/qemu-system-arm \
+    build/tests/qtest/qos-test -p /arm/imx25-pdk/imx.i2c/i2c-bus/pca9544/pca9544-tests/last-byte-wins
+
+QTEST_QEMU_BINARY=build/qemu-system-arm \
+    build/tests/qtest/qos-test -p /arm/imx25-pdk/imx.i2c/i2c-bus/pca9544/pca9544-tests/interrupt-status
+
+QTEST_QEMU_BINARY=build/qemu-system-arm \
+    build/tests/qtest/qos-test -p /arm/imx25-pdk/imx.i2c/i2c-bus/pca9544/pca9544-tests/interrupt-output
+```
+
+References:
+[1] https://www.nxp.com/docs/en/data-sheet/PCA9544A.pdf
+
+Cc: Patrick Leis <venture@google.com> (maintainer:pca954x)
+Cc: Emmanuel Blot <eblot@meta.com>
+Cc: Titus Rwantare <titusr@google.com>
+Cc: "Cédric Le Goater" <clg@kaod.org> (maintainer:ASPEED BMCs)
+Cc: Fabiano Rosas <farosas@suse.de> (maintainer:qtest, gitlab:@farosas)
+Cc: Laurent Vivier <lvivier@redhat.com> (maintainer:qtest, gitlab:@lvivier)
+Cc: Paolo Bonzini <pbonzini@redhat.com> (reviewer:qtest, gitlab:@bonzini)
+Cc: qemu-arm@nongnu.org (open list:ASPEED BMCs)
+Cc: qemu-devel@nongnu.org (open list:All patches CC here)
+
+AI-used-for: code, tests
+Signed-off-by: Alexander Hansen <alexander.hansen@9elements.com>
+---
+ MAINTAINERS                      |   1 +
+ hw/i2c/i2c_mux_pca954x.c         |  49 +++++++++++-
+ include/hw/i2c/i2c_mux_pca954x.h |   1 +
+ tests/qtest/meson.build          |   1 +
+ tests/qtest/pca9544-test.c       | 131 +++++++++++++++++++++++++++++++
+ 5 files changed, 179 insertions(+), 4 deletions(-)
+ create mode 100644 tests/qtest/pca9544-test.c
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index e35c8d865a..2e5806e0eb 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -2887,6 +2887,7 @@ M: Patrick Leis <venture@google.com>
+ S: Maintained
+ F: hw/i2c/i2c_mux_pca954x.c
+ F: include/hw/i2c/i2c_mux_pca954x.h
++F: tests/qtest/pca9544-test.c
+ 
+ pcf8574
+ S: Orphan
+diff --git a/hw/i2c/i2c_mux_pca954x.c b/hw/i2c/i2c_mux_pca954x.c
+index bc50b7be0e..4e404e1488 100644
+--- a/hw/i2c/i2c_mux_pca954x.c
++++ b/hw/i2c/i2c_mux_pca954x.c
+@@ -37,6 +37,10 @@
+ #define PCA9548_CHANNEL_COUNT 8
+ #define PCA9545_CHANNEL_COUNT 4
+ #define PCA9546_CHANNEL_COUNT 4
++#define PCA9544_CHANNEL_COUNT 4
++
++#define PCA9544A_CONTROL_WRITABLE 0x07
++#define PCA9544A_CONTROL_ENABLE 0x4
+ 
+ /*
+  * struct Pca954xState - The pca954x state object.
+@@ -65,6 +69,7 @@ typedef struct Pca954xState {
+  * @nchans: The number of i2c channels this device has.
+  * @has_irq: Whether the part implements interrupt logic.
+  * @parent_event: Hook for our parent event handler.
++ * @is_mux: Whether it is a mux or switch device.
+  */
+ typedef struct Pca954xClass {
+     SMBusDeviceClass parent;
+@@ -72,6 +77,8 @@ typedef struct Pca954xClass {
+     uint8_t nchans;
+     bool has_irq;
+ 
++    bool is_mux;
++
+     int (*parent_event)(I2CSlave *s, enum i2c_event event);
+ } Pca954xClass;
+ 
+@@ -116,17 +123,27 @@ static bool pca954x_match(I2CSlave *candidate, uint8_t address,
+     return broadcast;
+ }
+ 
+-static void pca954x_enable_channel(Pca954xState *s, uint8_t enable_mask)
++static void pca954x_enable_channel(Pca954xState *s, uint8_t control)
+ {
+     Pca954xClass *mc = PCA954X_GET_CLASS(s);
+     int i;
+ 
++    if (mc->is_mux) {
++        uint8_t selected = control & (mc->nchans - 1);
++        bool enabled = control & PCA9544A_CONTROL_ENABLE;
++
++        for (i = 0; i < mc->nchans; i++) {
++            s->enabled[i] = enabled && i == selected;
++        }
++        return;
++    }
++
+     /*
+-     * For each channel, check if their bit is set in enable_mask and if yes,
++     * For each channel, check if their bit is set in control and if yes,
+      * enable it, otherwise disable, hide it.
+      */
+     for (i = 0; i < mc->nchans; i++) {
+-        s->enabled[i] = enable_mask & (1 << i);
++        s->enabled[i] = control & (1 << i);
+     }
+ }
+ 
+@@ -134,7 +151,17 @@ static void pca954x_write(Pca954xState *s, uint8_t data)
+ {
+     Pca954xClass *c = PCA954X_GET_CLASS(s);
+ 
+-    s->control = c->has_irq ? data & ((1 << c->nchans) - 1) : data;
++    uint8_t data_writable = data;
++
++    if (c->is_mux) {
++        data_writable = data & PCA9544A_CONTROL_WRITABLE;
++    }
++
++    if (c->has_irq) {
++        data_writable &= ((1 << c->nchans) - 1);
++    }
++
++    s->control = data_writable;
+ 
+     trace_pca954x_write_bytes(data);
+ }
+@@ -209,6 +236,7 @@ static void pca954x_enter_reset(Object *obj, ResetType type)
+     Pca954xState *s = PCA954X(obj);
+     /* Reset will disable all channels. */
+     pca954x_write(s, 0);
++
+     s->int_status = 0;
+     qemu_set_irq(s->int_out, 1); /* INT released */
+ 
+@@ -224,6 +252,14 @@ I2CBus *pca954x_i2c_get_bus(I2CSlave *mux, uint8_t channel)
+     return pca954x->bus[channel];
+ }
+ 
++static void pca9544_class_init(ObjectClass *klass, const void *data)
++{
++    Pca954xClass *s = PCA954X_CLASS(klass);
++    s->nchans = PCA9544_CHANNEL_COUNT;
++    s->has_irq = true;
++    s->is_mux = true;
++}
++
+ static void pca9545_class_init(ObjectClass *klass, const void *data)
+ {
+     Pca954xClass *s = PCA954X_CLASS(klass);
+@@ -340,6 +376,11 @@ static const TypeInfo pca954x_info[] = {
+         .class_init    = pca954x_class_init,
+         .abstract      = true,
+     },
++    {
++        .name          = TYPE_PCA9544,
++        .parent        = TYPE_PCA954X,
++        .class_init    = pca9544_class_init,
++    },
+     {
+         .name          = TYPE_PCA9545,
+         .parent        = TYPE_PCA954X,
+diff --git a/include/hw/i2c/i2c_mux_pca954x.h b/include/hw/i2c/i2c_mux_pca954x.h
+index 19a1050505..781823dc6f 100644
+--- a/include/hw/i2c/i2c_mux_pca954x.h
++++ b/include/hw/i2c/i2c_mux_pca954x.h
+@@ -3,6 +3,7 @@
+ 
+ #include "hw/i2c/i2c.h"
+ 
++#define TYPE_PCA9544 "pca9544"
+ #define TYPE_PCA9545 "pca9545"
+ #define TYPE_PCA9546 "pca9546"
+ #define TYPE_PCA9548 "pca9548"
+diff --git a/tests/qtest/meson.build b/tests/qtest/meson.build
+index 6e2938d913..a45ccc7934 100644
+--- a/tests/qtest/meson.build
++++ b/tests/qtest/meson.build
+@@ -349,6 +349,7 @@ qos_test_ss.add(
+   'ne2000-test.c',
+   'tulip-test.c',
+   'nvme-test.c',
++  'pca9544-test.c',
+   'pca9545-test.c',
+   'pca9552-test.c',
+   'pca9554-test.c',
+diff --git a/tests/qtest/pca9544-test.c b/tests/qtest/pca9544-test.c
+new file mode 100644
+index 0000000000..8209866b6b
+--- /dev/null
++++ b/tests/qtest/pca9544-test.c
+@@ -0,0 +1,131 @@
++/*
++ * QTest testcase for the PCA9544 4-channel I2C mux with interrupt logic
++ *
++ * Copyright (c) 2026 9elements
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#include "qemu/osdep.h"
++#include "libqtest-single.h"
++#include "libqos/qgraph.h"
++#include "libqos/i2c.h"
++
++#define PCA9544_TEST_ID   "pca9544-test"
++#define PCA9544_TEST_ADDR 0x70
++#define PCA9544_TEST_PATH "/machine/peripheral/" PCA9544_TEST_ID
++
++/* INTn and INT are active low: level 0 is asserted. */
++#define INT_ASSERTED   0
++#define INT_RELEASED   1
++
++/*
++ * The mux has no register pointer; reads return the control byte and writes use
++ * the last byte received.
++ */
++static uint8_t pca9544_get(QI2CDevice *dev)
++{
++    uint8_t val;
++
++    qi2c_recv(dev, &val, 1);
++    return val;
++}
++
++static void pca9544_set(QI2CDevice *dev, uint8_t val)
++{
++    qi2c_send(dev, &val, 1);
++}
++
++static void pca9544_set_int(unsigned chan, int level)
++{
++    qtest_set_irq_in(global_qtest, PCA9544_TEST_PATH, "interrupt", chan, level);
++}
++
++static void test_channel_select(void *obj, void *data, QGuestAllocator *alloc)
++{
++    QI2CDevice *dev = (QI2CDevice *)obj;
++
++    g_assert_cmphex(pca9544_get(dev), ==, 0x00);
++
++    pca9544_set(dev, 0x05); /* channel 1 */
++    g_assert_cmphex(pca9544_get(dev), ==, 0x05);
++
++    pca9544_set(dev, 0x07); /* channel 3 */
++    g_assert_cmphex(pca9544_get(dev), ==, 0x07);
++
++    pca9544_set(dev, 0xff); /* RO + reserved bits must read back as zero */
++    g_assert_cmphex(pca9544_get(dev), ==, 0x07);
++
++    pca9544_set(dev, 0x00);
++    g_assert_cmphex(pca9544_get(dev), ==, 0x00);
++}
++
++static void test_last_byte_wins(void *obj, void *data, QGuestAllocator *alloc)
++{
++    QI2CDevice *dev = (QI2CDevice *)obj;
++
++    uint8_t buf[] = { 0x04, 0x05, 0x07 };
++
++    qi2c_send(dev, buf, sizeof(buf));
++    g_assert_cmphex(pca9544_get(dev), ==, 0x07);
++}
++
++/*
++ * The interrupt status is reported in the upper nibble (INT3..INT0).
++ */
++static void test_interrupt_status(void *obj, void *data, QGuestAllocator *alloc)
++{
++    QI2CDevice *dev = (QI2CDevice *)obj;
++
++    pca9544_set_int(1, INT_ASSERTED);
++    g_assert_cmphex(pca9544_get(dev), ==, 0x20);
++
++    pca9544_set(dev, 0x04);
++    pca9544_set_int(3, INT_ASSERTED);
++    g_assert_cmphex(pca9544_get(dev), ==, 0xa4); /* INT3 | INT1 | channel 0 */
++
++    pca9544_set_int(1, INT_RELEASED);
++    g_assert_cmphex(pca9544_get(dev), ==, 0x84); /* INT3 | channel 0 */
++}
++
++/* The INT output is pulled low while any channel interrupt is active. */
++static void test_interrupt_output(void *obj, void *data, QGuestAllocator *alloc)
++{
++    qtest_irq_intercept_out_named(global_qtest, PCA9544_TEST_PATH,
++                                  "interrupt-out");
++
++    /*
++     * Interception starts with no recorded level, so drive an idle input
++     * first to make the mux publish the released state of its output.
++     */
++    pca9544_set_int(0, INT_RELEASED);
++    g_assert_true(get_irq(0));
++
++    pca9544_set_int(0, INT_ASSERTED);
++    g_assert_false(get_irq(0));
++
++    pca9544_set_int(2, INT_ASSERTED);
++    g_assert_false(get_irq(0));
++
++    pca9544_set_int(0, INT_RELEASED);
++    g_assert_false(get_irq(0));
++    pca9544_set_int(2, INT_RELEASED);
++    g_assert_true(get_irq(0));
++}
++
++static void pca9544_register_nodes(void)
++{
++    QOSGraphEdgeOptions opts = {
++        .extra_device_opts = "id=" PCA9544_TEST_ID ",address=0x70"
++    };
++    add_qi2c_address(&opts, &(QI2CAddress) { PCA9544_TEST_ADDR });
++
++    qos_node_create_driver("pca9544", i2c_device_create);
++    qos_node_consumes("pca9544", "i2c-bus", &opts);
++
++    qos_add_test("channel-select", "pca9544", test_channel_select, NULL);
++    qos_add_test("last-byte-wins", "pca9544", test_last_byte_wins, NULL);
++    qos_add_test("interrupt-status", "pca9544", test_interrupt_status, NULL);
++    qos_add_test("interrupt-output", "pca9544", test_interrupt_output, NULL);
++}
++libqos_init(pca9544_register_nodes);
+-- 
+2.56.1
+
 

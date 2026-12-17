@@ -1,72 +1,75 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F534606A31D
-	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 23:24:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E090F606A31D
+	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 23:24:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rAib0ALW
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=E6rVBBY7
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xeKnd-0003tk-Ft; Thu, 17 Dec 2026 18:22:13 -0500
+	id 1xeKnx-00045W-84; Thu, 17 Dec 2026 18:22:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xeKnb-0003sO-PB
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 18:22:11 -0500
-Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
+ id 1xeKnh-0003xH-6p
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 18:22:18 -0500
+Received: from mail-wm1-x334.google.com ([2a00:1450:4864:20::334])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xeKnX-0008ML-Ta
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 18:22:11 -0500
-Received: by mail-wr1-x42d.google.com with SMTP id
- ffacd0b85a97d-4ed5ab3b0bfso86165f8f.2
- for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 15:22:07 -0800 (PST)
+ id 1xeKnZ-0008Ra-9p
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 18:22:15 -0500
+Received: by mail-wm1-x334.google.com with SMTP id
+ 5b1f17b1804b1-4bc287e4799so13133735e9.3
+ for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 15:22:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797549726; x=1798154526; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=8omsdiuCEgrQSOB186SZT4Nbmtc7K0KTdgF9ngiumWY=;
- b=rAib0ALWfNuiIxK+HZkeX33lrj/TgMQO3KfnAI7Uf+YZOElOZolQNl0nrNtut7u2DQ
- n4mzkfQdwCiBhMndoYUKlctltLG/nlESzp2wkW/VGI86u4cbaBzQsk2n21uI+HySGrCV
- OFVBs6ckKijAN84GWdIZTzgKMP66rbSlf5ti3pRsiVj8Rnub6uFE45Z68+pJW1i7Ok17
- zYz/75WYPSIzxDhfMNgSZh2W/ju0BHRvARhNAv/BAiFuE3fD6jbBGp8V131PAE+2iCtk
- NXxh53oCspwDatynYax+vw7bR3kSj3IK0E0OrfOWr4A/XvBRODNOtYDe0HeVAB2U97af
- E0+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797549726; x=1798154526;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ d=linaro.org; s=google; t=1797549727; x=1798154527; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=8omsdiuCEgrQSOB186SZT4Nbmtc7K0KTdgF9ngiumWY=;
- b=nPI/l5Fq3vS5a4hLGCqHpjkTioTkgc13L1jCZX1c7/tcF8DRrERXGEgeH9ehEC1N8V
- ytf3FUmTR7wEaXX5opGibm4i7fuhqGWHddGbuZ8OmsXiRe8yJJLL98V6Uue294qXnV1y
- C3/bJ8a52VlDrg0xOeLmmN+3LW0DXJAA/ec6e9e8jQZOqFPqI5UvH22TeT90PsM6sBA5
- 1CO0lYK9UcOv+YcS3X0WKsLhSDkdD76Dp+6HeYXPS7kmni5JWkWIPglSgG/YCjojDT+I
- pzNaBJOEbyk1U/Vc4T6aZJSHW6C9gZIXYfcqwvW+DM/53wdJK8FQlBDmXKvN2lUWPXYB
- ZYoA==
+ bh=4VIP8UhO9R/7gCPUiy4sXocy092nQEVTDHMQi1rw8vE=;
+ b=E6rVBBY7Iz+5YqAmgDZeXSuiWxcDajPRHUhmC2IGUOL0/jHdZWyiD3c9QOvuzr6jne
+ apaZBe4aCCNgqrNmmJDOJ2yhGeILcNQHufEVUJ84FInt6rKL3MlTURoexCeEJnvFbnRe
+ yZshY8c8skeMLlhmUhAsCBtrzEb5+ns1tysyPkzQ+OM4mp8bJq9Ld+dUlAvtm65aFlkd
+ DrUDIrXJhIv7vi0bE/abve5d34Kz2CfvQnF/KuhvcQmQ3FNXcFNp4falO5ANqdTgsQi7
+ TxXI+gU8f4EL2Sr7CbDoDEKGwjGBhVQH/v1N5g0U31xTF08NwpdJ9RL5nszJ5jUiIc27
+ B/HA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797549727; x=1798154527;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=4VIP8UhO9R/7gCPUiy4sXocy092nQEVTDHMQi1rw8vE=;
+ b=kljtypS/c64flHuuepOsMuJtz9Q0N+64RemI94LXwihozVWT3D+jwswfwWYtbNwTBI
+ hi3Jjqrp6tal7/aKq81/IftkJ8VLiybdI1COjFi2lBrEyRLqK7gqqnocKLBPpod2DxMH
+ yP1t6KM4g3xfNHAmc0ebugvHvHsMruDXHJGXxCV5t//0rp71vrEkmS84yHvCpsxkx+1j
+ AZgwo8iY5cHXaOxvsocOt4DDBTBhq9MGd0zlYQHaUi/cfPhX9Pn3hvmzfqtuYEleOqr9
+ ocfC3WtUeUukXbkTR94HT6WscOrmUffdrkBYllFUDzc9ViBMvHFHcuKsZw9PfxzWgVJq
+ veNA==
 X-Forwarded-Encrypted: i=1;
- AL+hErEjABmdRj/hW/0CAvMZ/oh0iLQ5FzvININ+GOIXmMv9lR35hOQAwUxMuan+Z+Eg/6Padh+Sh695bg==@nongnu.org
-X-Gm-Message-State: AB4q+uFjIS11zRH3zIF+F5Qrnqh2czSS60NurQqaTwi3aQSJPaAJpbqd
- GOK9vnbC3JGJ4NR+IXBzFxHMouZQQmRBbho6n2qDUmND3uawlb7dtYVjVBGGcpYRyuw=
-X-Gm-Gg: AZFdTZeoTmeRmxLdKS+tQRP/VCorxqf0wdi0SVfRFAxxaNEfhQGmU8j/njO36XIc04c
- LrcmwmWTLiXqE8c9dqCQrWRxHb8K9XnAf2PrAuikwcV0B77DdOBKCOBSkpz0clJkVD7qJ1Kka2n
- gCCCotlpfa11MQaAs9L9lALznpBo2u2g4HjuRn9S9QTZem+PhIWg3AhV/SxdoO2IH6iJ4UFOeBW
- N2eTQIlMGNCmbZQk7lnh4KQunYIR9Kw8SV9IveCA8f0SLVliJr6suyAd0ENyRp98oWA7l2o5PyN
- MJd0gnILQj8pVufPPzfEkVWhtS/eFIsTH4vxmKe1+cepp0d+bmyUm3WUZA4+Lz+OdoAntsmOBYm
- qGs7eWTRJ8xr9HYId0vySCXTFygZ9frtXwP7tTh30G3UxEB1u15OpBv7hR9i14weh7irH2S+xKy
- 9IpT0FeuySWoYF2MNeKMiBQpgqMGGM14Xxtp9k+22J8ivYv0tsr4E5uwpIGmEWXr4oYS+OXi//y
- ScoTwoWVGzcOsxAjOS+Y7QoNU6VK/iu6A1SeBIAos0SqTKyAxZAjcjSKjmHC2UUqCbPvlozoI6P
- GSRpMzIktcirTDvbBPbJ70FKAuGhJEtS8C3zKMTOhBTHxQOSpcPCetcWkq/rNfTckwr9vQU=
-X-Received: by 2002:a05:6000:2887:b0:4a7:9630:7b5c with SMTP id
- ffacd0b85a97d-4ec1fa549acmr5549173f8f.29.1797549726435; 
- Thu, 17 Dec 2026 15:22:06 -0800 (PST)
+ AL+hErE2LFcoZutGJAk5KmvTA7JFALfh1Uskq3cvUv52/s9qDZIM5I7pNT4FAhCpVAw9k2dzpuVu2/lHgg==@nongnu.org
+X-Gm-Message-State: AB4q+uEQqy59Gz1AQkVzOeeYS7STs9C0oX7yoN+8ql1/lQpi1KzTDwpD
+ 2K9K5YTlWS5idIQRC1W47MFnUKLYOlh+PnuX+F17KdMv4S/T7EEOSeO16LEp+YaJ8M/XMyuioPy
+ gSZty
+X-Gm-Gg: AZFdTZcDbLNdmWdTw/5YPuehIqiTSyNKoPZqNz4Blrxn09tB3B9QwYM5cxDI9S14U54
+ NkfBfCT6rlTdrIXaobkTEsclvi+Wd5LBeLL05M5L/M3iXIHtJXyIZhZ8rV4Inppw0MHqMfB7ZTx
+ hlVaub20WNLy5IoTMRa+IQtNQAcUd1o7dDKUepf4WvtMbsndGRsC+lSfUOMxMpcD0c9FOXv8aP9
+ Nmc6JkTz+l3iJdr44wymw35kr36NuHmtNFmpXptwLzTbkDKFIW9re2VjBGYKZXTEKdmCz2MaFhz
+ yynJGWmJH5YgOrN0svGBgJadG/GC7gbvBy1ucgE1o6i1425VfidskcwUwVV0pWzD1myFkgw627+
+ mITeCFJhATYHhOxprGcQ2mswnwl+ZIhVE1rHvM5c2unt0z0V+yGpPF8KwcPhFZLHqqJ9GVc0gyl
+ p/XnTPH1nSsDo6l1KyDFlXMtuWPeHCW77lACHRIJ+DvwGudyl+V7avi4gEi+dEhSaYWp/fi0Cvr
+ Wp7QSZHQ/h+oJIj3aa6t852DM0IozFv9kwybEaoZHG6LyhVaScO3TXMKdAfPzzSdnBHRMhKCdZM
+ XnTEhUBURoyTHd7hz4PvwMpM665qOoKLvjNvqqaL0GeEyw0TOw==
+X-Received: by 2002:a05:600c:3146:b0:4bd:8ecf:55b1 with SMTP id
+ 5b1f17b1804b1-4bd9e0c02f9mr66153465e9.24.1797549727320; 
+ Thu, 17 Dec 2026 15:22:07 -0800 (PST)
 Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5b89e616sm17238697f8f.14.2026.12.17.15.22.04
+ ffacd0b85a97d-4ea5bf52882sm15730685f8f.32.2026.12.17.15.22.04
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 15:22:04 -0800 (PST)
+ Thu, 17 Dec 2026 15:22:05 -0800 (PST)
 Received: from draig.lan (localhost [IPv6:::1])
- by draig.lan (Postfix) with ESMTP id 9185E5F8BB;
+ by draig.lan (Postfix) with ESMTP id A9C435F913;
  Thu, 17 Dec 2026 23:22:03 +0000 (GMT)
 From: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
 To: qemu-devel@nongnu.org
@@ -87,16 +90,18 @@ Cc: Peter Maydell <peter.maydell@linaro.org>,
  Richard Henderson <richard.henderson@linaro.org>,
  Alistair Francis <alistair.francis@wdc.com>,
  =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
-Subject: [PATCH 0/9] accel/tcg: attempt to fix TB invalidation for #4669
-Date: Thu, 17 Dec 2026 23:21:53 +0000
-Message-ID: <20261217232203.679653-1-alex.bennee@linaro.org>
+Subject: [PATCH 1/9] accel/tcg: factor out allocation of page collection
+Date: Thu, 17 Dec 2026 23:21:54 +0000
+Message-ID: <20261217232203.679653-2-alex.bennee@linaro.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261217232203.679653-1-alex.bennee@linaro.org>
+References: <20261217232203.679653-1-alex.bennee@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::42d;
- envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x42d.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::334;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x334.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -115,86 +120,61 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Richard,
+We will soon want to allocate only if we don't already have a set.
 
-I dropped my attempt to keep everything in MMULookupLocals which was
-stymied by needing to also deal with holding the lock for atomics and
-I think for correctness potentially more helpers. The s390x case did
-make me wonder if it would just be worth hoisting the vector code into
-the helper anyway.
+Signed-off-by: Alex Bennée <alex.bennee@linaro.org>
+---
+ accel/tcg/tb-maint.c | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-This was aided by Claude but I consider it more a collaboration
-considering the iterations of the code between the first few attempts
-(I have tagged old branches if you want to see some of the horrors). I
-did get Google Neon to review the proposed patches and I broadly agree
-there are some issues left to resolve (certainly checking deadlocks)
-but some of the edge cases are definitely esoteric.
-
-Neon's Verdict bellow:
-
---8<---------------cut here---------------start------------->8---
-That leaves just the technical items (1–6), grouped by how self-contained they are:
-
-• Small / straightforward fixes:
-  ◦ #1 Cross-page mmu_lookup() watchpoint-before-notdirty ordering (accel/tcg/cputlb.c:1775-1779) — split the watchpoint loop and notdirty loop across page[0]/page[1] so both watchpoints run before either notdirty_write().
-  ◦ #4 Check store_guard.depth == 0 at exit/translation boundaries (not inside alloc_page_collection()).
-  ◦ #5 probe_access_check() / s390x probe_write_access() — restore user-mode pointer_wrap() (or s390x wrap_address()), check the int vs uint64_t / signedness details.
-  ◦ #6 Guard store_guard_lock/unlock in include/exec/cputlb.h on #if defined(CONFIG_TCG) && !defined(CONFIG_USER_ONLY) (plus wrapping the 81-char page_collection_lock signature if you want tb-maint.c checkpatch-clean).
-• Harder cross-page design choices:
-  ◦ #2 Cross-page RAM code page + MMIO (page_lock -> BQL inversion).
-  ◦ #3 page_collection_reset_and_relock() dropping an already-invalidated page[0] when page[1] has a lower physical index and contends.
---8<---------------cut here---------------end--------------->8---
-
-However the tests all pass and that is the most important thing ;-)
-
-Alex.
-
-Alex Bennée (9):
-  accel/tcg: factor out allocation of page collection
-  accel/tcg: move page lock fail out-of-line
-  accel/tcg: move tb lock cleanup code into tb-maint
-  accel/tcg: match WP/notdirty_write order in atomic_mmu_lookup
-  accel/tcg: introduce STORE_GUARD and use in cputlb
-  accel/tcg: always protect code pages before we translate
-  accel/tcg: introduce probe_access_check
-  target/s390x: use the new probe_write_check() mechanism
-  tests/tcg: add testcases for bug #4669
-
- accel/tcg/tb-internal.h                       |   9 +
- include/accel/tcg/probe.h                     |  44 +++
- include/exec/cputlb.h                         |  51 ++++
- accel/tcg/cpu-exec.c                          |  24 +-
- accel/tcg/cputlb.c                            |  57 +++-
- accel/tcg/tb-maint.c                          | 202 +++++++++++---
- accel/tcg/user-exec.c                         |  19 ++
- target/s390x/tcg/mem_helper.c                 |  11 +-
- tests/tcg/aarch64/system/smc-cross-modify.c   | 220 +++++++++++++++
- tests/tcg/arm/system/smc-cross-modify.c       | 206 +++++++++++++++
- .../tcg/loongarch64/system/smc-cross-modify.c | 195 ++++++++++++++
- tests/tcg/riscv64/smc-cross-modify.c          | 203 ++++++++++++++
- tests/tcg/s390x/smc-cross-modify.c            | 220 +++++++++++++++
- tests/tcg/x86_64/system/smc-cross-modify.c    | 250 ++++++++++++++++++
- tests/tcg/aarch64/system/meson.build          |   4 +
- tests/tcg/arm/system/meson.build              |   4 +
- tests/tcg/loongarch64/system/meson.build      |   9 +
- tests/tcg/riscv64/system/meson.build          |   9 +
- tests/tcg/s390x/system/meson.build            |   4 +
- tests/tcg/x86_64/system/meson.build           |   4 +
- 20 files changed, 1684 insertions(+), 61 deletions(-)
- create mode 100644 tests/tcg/aarch64/system/smc-cross-modify.c
- create mode 100644 tests/tcg/arm/system/smc-cross-modify.c
- create mode 100644 tests/tcg/loongarch64/system/smc-cross-modify.c
- create mode 100644 tests/tcg/riscv64/smc-cross-modify.c
- create mode 100644 tests/tcg/s390x/smc-cross-modify.c
- create mode 100644 tests/tcg/x86_64/system/smc-cross-modify.c
-
+diff --git a/accel/tcg/tb-maint.c b/accel/tcg/tb-maint.c
+index 4313864d2c5..2085cbe3580 100644
+--- a/accel/tcg/tb-maint.c
++++ b/accel/tcg/tb-maint.c
+@@ -606,10 +606,22 @@ static gint tb_page_addr_cmp(gconstpointer ap, gconstpointer bp, gpointer udata)
+  * intersecting TBs.
+  * Locking order: acquire locks in ascending order of page index.
+  */
++
++static struct page_collection *alloc_page_collection(void)
++{
++    struct page_collection *set = g_malloc(sizeof(*set));
++    set->tree = q_tree_new_full(tb_page_addr_cmp, NULL, NULL,
++                                page_entry_destroy);
++    set->max = NULL;
++    assert_no_pages_locked();
++
++    return set;
++}
++
+ static struct page_collection *page_collection_lock(tb_page_addr_t start,
+                                                     tb_page_addr_t last)
+ {
+-    struct page_collection *set = g_malloc(sizeof(*set));
++    struct page_collection *set = alloc_page_collection();
+     tb_page_addr_t index;
+     PageDesc *pd;
+ 
+@@ -617,11 +629,6 @@ static struct page_collection *page_collection_lock(tb_page_addr_t start,
+     last >>= TARGET_PAGE_BITS;
+     g_assert(start <= last);
+ 
+-    set->tree = q_tree_new_full(tb_page_addr_cmp, NULL, NULL,
+-                                page_entry_destroy);
+-    set->max = NULL;
+-    assert_no_pages_locked();
+-
+  retry:
+     q_tree_foreach(set->tree, page_entry_lock, NULL);
+ 
 -- 
 2.47.3
 

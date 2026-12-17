@@ -1,104 +1,101 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF71606A31D
-	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 14:10:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB708606A329
+	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 14:16:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dv9X3g+k
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IG/QltDi
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xeCB7-00022v-L9; Thu, 17 Dec 2026 09:09:58 -0500
+	id 1xeCHN-000488-LT; Thu, 17 Dec 2026 09:16:22 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeCB0-00022B-8W
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 09:09:49 -0500
-Received: from mail-yx1-xb12a.google.com ([2607:f8b0:4864:20::b12a])
+ id 1xeCHK-00046p-5N
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 09:16:18 -0500
+Received: from mail-yw1-x112b.google.com ([2607:f8b0:4864:20::112b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeCAy-0006XZ-3t
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 09:09:45 -0500
-Received: by mail-yx1-xb12a.google.com with SMTP id
- 956f58d0204a3-680c5f45206so230773d50.1
- for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 06:09:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797516583; cv=none;
+ id 1xeCHI-0001TG-Dz
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 09:16:17 -0500
+Received: by mail-yw1-x112b.google.com with SMTP id
+ 00721157ae682-8b7d5547177so7427287b3.0
+ for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 06:16:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797516975; cv=none;
  d=google.com; s=arc-20260327;
- b=nFHKDyybU3YUrsR3OhIUAiRjJp7xrAZWfCCU0ICvdmEbaU+iQS+CIzle9kDG8yQ08P
- ZF7hcrNGUpqi9c+OvwwgQfwSfwSli97uQ/PaaGJZHZ7biepC9OWmT3FiEmp5sxje4Phd
- dBYTWYuqI0/ItBp+Hd/twm2QUdUafzXbxMkQXH0E3dagP1MNQWM2KV8mi8u8HZC1+HJj
- WOVWP8nQg0ws4ce/qR9q9/q3Gq3zH0d7qpl2TiCWPyU3gX3QFpMkjhUPuIxFP3P4vEh8
- MBbd9k5jP+Twpd1kvblqm1zHO/JkRLKLRbMgnOZOd8pnrjA4s84qx+dVlp+K9olhIcXh
- FH/Q==
+ b=Xx41XKIOzfPYJCIIJvEOxPyZpZwpLBathC4HEExUjFZY2LdtCn68eC+zd8Hps6xsI0
+ uu+qjyft3xKiLm1qerQ4x2R/f/E2kBXhhlCdKC0yJKxilYk4dgOXnYTZ+QfQf3Jj+tbt
+ owzZ4queH1XLhSCwSxJGC7iX0l2qJt7sykY6yOweoquvPbN1Z03vhSN0SnvN1X2qadAf
+ k9fq5x7rT49KBgJFIjkLmn8TBh3XRKir4SXb1sPueQRBdz6Qv2pzgr83txGwUwLOY4Sk
+ o9EKgyXlMOYWcj00T+OKmug5Q+tSA81r5TkpEiGY0Qfy3xtI62/Pc0lB1YZz7/RtAo2y
+ c4CA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=9GUI5y5AHYRYnE/o4qDZ9yWg5Focjwy9NyDoZZWCAA0=;
- fh=22AZvnGyDYmSRN6ip57F10OCCxCowd7GVlhQRWsBvso=;
- b=O0iziF4+eolA7dX4hf2BZRQka2LjJ9brPwAIcX0rSuS8Nw7S4NWOBeSnQzyvS83qy2
- RY94AycRbZuOCyycVnCH4MIqMUmwq3sUs6yVX+NNsCoNwbQAJE1uA6gauDLX7zA3ObwM
- IM4LJiTWf909Dkmnx4mSvaL/03iewXJQtnxIYoJmQ5U2qfnaOTUmdQXGyZIEca0y2FE2
- BOc1n0pZ2DSfYGamtc1b9x5tVQ6MtnhsRiJ04VFq/UhTg7+5WYcelcJYqMS/BZUzaKPf
- QfL0AQ/7cPcmCb/8OvWvfixxy8fIdWB1RqTDWeijTWvBQ+glU797IAwWHcLKc4xpSOkS
- R2kg==; darn=nongnu.org
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=MRQp+p7A1y7AYpdOUxUq/17z7088o/Qs4vzP1+AM9io=;
+ fh=TI4wlVUlscb+EoB9D5isUf30zHvtiJh1hxDx58j1Srk=;
+ b=GMWo5uqsnGMWHqKrUX/DjJWZ7i9LCLFqkjL2cAhirLPEFWcvcSiOZiFXuPqKn5nCSp
+ CPzT7IkUHQe37AyMvx2gGPLZfVa48n7gJmn1NS21p2+bCQdyBKXivBU/dyizTeM960Tk
+ 35ae+PKSjJtoY+r8zxnshnbUcOlRNpxOazY2A8MEuBLV+miUWWUa/QukheEsRTr6d2CQ
+ ScFSCI38i4hRn4NAowsl4USCJhRbm6EFMjKNMCV5aHceklQEtQQEq2lCeFBoqP40rCd4
+ JXkFqhPZxg6u/F0VZJrfhrmgreSgk7UHFLVUDQpnzop8Ps6dUj20XSDNPjitiqD0TLYv
+ vczA==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797516583; x=1798121383; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=9GUI5y5AHYRYnE/o4qDZ9yWg5Focjwy9NyDoZZWCAA0=;
- b=dv9X3g+kamzlfZjwVi9c0YbgU56LrckdwX4RaFXqVpkWI5z8x3OddYeM9csJv8uftL
- GzfJ5LT+BqWZbg24n/ORexiRDrkEUyjy071Gmit7w0RYaipnoEQVR0ewTT2RfTJIgGRQ
- aRsfRqvQagQPKWN5sSeAjfe11nud71DOGnA2rDkVTkKE2207mjC8z3VezcaRmpeTRwlO
- Y8ul85eoSaOXsHB8gJSq/5fPVe2hLbqVO5PrLaEXIWPuLYDipwJ6FmKHdjn5KdmtGPeJ
- TfYplPgsIjZEoPq14whxvIrs1mzQGbrBHUyEGUsMbnTIbNYDjGrv6sCj+GC+Nuf4iC+O
- mVTA==
+ d=linaro.org; s=google; t=1797516975; x=1798121775; darn=nongnu.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=MRQp+p7A1y7AYpdOUxUq/17z7088o/Qs4vzP1+AM9io=;
+ b=IG/QltDiHD1SSrt5LIVGPwd1he2+3MrfgpFIQG90gDSCtkBgwoIqMlciko36A88pWq
+ FbyUM+iApoHnoKHdRUekBE7wYK9oaWTP39jcD8UJXCpVZe2t9uShrcRbrRdRcry3dnrT
+ VbmFff0FqpTjeGgvPjyo3vo012R4XjmPK1eUCAT2nmjlbCsOukzmUqjqOfzf7YfDHP8W
+ rSktH1wLnCkHYCRIkLiAGmgeoAEuvwo8yWYuPL4b8f+25pJ4MVOfQxA4NE6vMRvPwj3M
+ MW+M6gGtBEuLWl7FOr2g6X11CZJH+iEWeo70ikHRjum0XjXSXcgDg1PbylX1Nhj2PHvL
+ 2bEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797516583; x=1798121383;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=9GUI5y5AHYRYnE/o4qDZ9yWg5Focjwy9NyDoZZWCAA0=;
- b=c78iuQVKa/fcDSNkjC4ZV45loS8tbAjRkbgaoQhZdVWmlQaTHeZ5x0Yshcu4yF+GRQ
- Ft+QLEGeQw5HZy1O2/YUAJUYPHsYFw1zP9bqGENWsw3w6LDNiczNWTsq6rV1zXculfVf
- VDyu4wAnxw29Ef7rCWEHgItgj0Oe/SNWP549tdImIpjbqhfFPTJsDswLA4RDNMYs7ZeF
- QQFkqyOJVqD/9S3++4/JaQJQWUPEEFgQBgb4DdfDUq7p4rr3f2nGGx5QcPZyyymff9B/
- fHPpfnzoXkxv7RNwZ8acqgRjGfnPq9Avl0mKFIjgaS3HroiAEFoSHyEH+HXNtweq/xcZ
- L+nQ==
+ d=1e100.net; s=20260707; t=1797516975; x=1798121775;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=MRQp+p7A1y7AYpdOUxUq/17z7088o/Qs4vzP1+AM9io=;
+ b=0w7zISF+4osSI+zL85wX5E2xJPA8N6e2AnqTWFmTuNZeNxvZfEMy2LinANk8iiW68V
+ thbhL2SMDXOTHFWJxuqt5hMnolXOGuYZDnrflm7wdKvOQlGmpJxPoRoOvjN9AYHuv+yv
+ Se//5Pn/OwRoDk/C8dc9mWFy46k0JEHprNt0pi5UBFFWiDXAYnA+rdSC9ZgeH7sbZMAm
+ 1eXMGCE+A1QktDeQ+EmW2Z9klRo4/1jhslq/JVNtw4/10stcrj2u3lSujcRYFVcIqjUO
+ RillyJT+zixMSfqUSfB8ZQX0IJhts87cQzwWgN7lU3ZP4SE12Hm4n7fyLWnpml1J6Z2T
+ OR0w==
 X-Forwarded-Encrypted: i=1;
- AL+hErFOpIfgGJbzkdz5aj3EKX4L7T8Q2E6jWosx2b9kboDIbIHyetDNrCQW+s/CK09grYN6CWH+M5KZnA==@nongnu.org
-X-Gm-Message-State: AB4q+uEW8vWV95OxebPWyEiRg/sI4SO6/9Gv3Au00zvqX0eJCSk7JrQY
- LwFREMMzvzcxfCFhJTPI/yHTTL1gZXfuxz6H/YbLBwufOECdikYnfN1hvNgINRujJGQqN4QXMkO
- 5H+cf3LdHI79nJOeowsX1uTgmdCX7zux+tvaWcrelkg==
-X-Gm-Gg: AZFdTZegOgu2Shv4BNKs6xlyiiABic+OqEJpXksuZIiaI2AXWRKWtOJwnn40CsihUSw
- STL0Ho1X2ttyDvEotRcTLaip77cwxd2Cv1lKxC1WzbGw80/kZKnRvJLBkX1Wd9E3yzEnb+DfNOs
- VD9aSYft0LVZXWOpeJHMwALejcl99LG6Z/icifCkwknjxmAfWA5OY2NSPAAFGO5PZ0N+HF/j6Ax
- xcfGTFvFNDuVAWGXCw/HI+RVqkcKcHBr7l1qdQPFQP24UfP/ofAb5PB3sUjGtHX1ciSIJc7nmu7
- STSDOu4w2CyBjnSRJ9wHNXV4UA/50RCQrrdQN1fBFaqsEWe+Ovt5qqWDPNGYDI8z9k+EWhyCHbt
- 4WNZd3znCqWlRtXMekTqCxYDRLeMKXjdKRDtfqPNR8B3omVbwl2GZBF2MUAfsQX6mMpdzOMaKDA
- HkfrclbdRkfQ99QOB+Vdo2WcxCPSr+n2kp5YKytPyheA==
-X-Received: by 2002:a05:690e:138b:b0:67a:3678:e323 with SMTP id
- 956f58d0204a3-680bd5bf0d1mr687295d50.38.1797516582640; Thu, 17 Dec 2026
- 06:09:42 -0800 (PST)
+ AL+hErEDIAgINOTgukgNezakxRfz15kB45dVO49cPOlCy6PjTqMBqJU1yBzVsyTFZEtwh7p9gl0HgXQu+Q==@nongnu.org
+X-Gm-Message-State: AB4q+uFTnH/A4HluzyTZDaOElZWV76Ys2Xjvq077RS4htsUoIAS2wr/f
+ NIr7313AQ9V+/bP6tem6DOmlpiIhrlYogtOddwEPPMrE2qqeuyYUJkUZKJzjeLFA1AQZJp8hmqM
+ Ce7fzpFzTkn8y3FDS6ywgV9BkMkE1y8ETGgN0u66iHFqIWNOzJgaRNwTQ/w==
+X-Gm-Gg: AZFdTZeI7ThCoKp2r7HuUDS+HMc9QG3cBQl1ZUb67wJ+LoxPgb7N558jlnoiHgBSxiN
+ PO1Pof4+B53fntSVlBLazzgfdTp5ScftRQUxTl/ezmh4ToU/jjDQlq0SfkULZ/M6UbRbINJ+Ye8
+ zwcYbVPWEGzBMm4W9T0YWZ466e9YiqfwCkQnixgRnsHWgZrvF0cFmLg2/JKBw5vf1cycEYIQ7+f
+ MftVTUY16ynhc7+GmfmTcRzAIHtR9eb7tng81U40ZlMNtGZu7KpYPdOs9ymx6BI68A2QT34WkiX
+ lOvkf5P8h3OsyzYYn3dvOORMHkNlY52D3kbZyUjT3JK3gSZywptTqCPTPEF5QuSlq4AS+4SILiT
+ 2i9sPFHm1rb00b3TbEfzWY1GSO0VmFnukPTwTb1TSpDUVyjx7xMfTmty0D+C4PREqrWJXKmycki
+ y5YXHNb00K31XAWsUtqexhxQjqxwjQTzjwIAYQMdXWZA==
+X-Received: by 2002:a05:690c:8013:20b0:8b5:9d99:4ced with SMTP id
+ 00721157ae682-8b7d8a143a3mr3710047b3.76.1797516974869; Thu, 17 Dec 2026
+ 06:16:14 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261203174525.185374-1-boxzxd@gmail.com>
-In-Reply-To: <20261203174525.185374-1-boxzxd@gmail.com>
+References: <20261210094649.5121-1-q1969730106@gmail.com>
+In-Reply-To: <20261210094649.5121-1-q1969730106@gmail.com>
 From: Peter Maydell <peter.maydell@linaro.org>
-Date: Thu, 17 Dec 2026 14:09:30 +0000
-X-Gm-Features: Aa3M54rO66feyq0-O4toikFr5qHT2v4oxF19SKj0NtSOWgyk4OENxxW1hwZxSWE
-Message-ID: <CAFEAcA8rTxkgt-8M7KWpVGgu6M-NQoeUJ=m7cXZWCn-Q5s25YQ@mail.gmail.com>
-Subject: Re: [PATCH] target/arm: Fix AArch64 range TLBI granule check and
- 32-bit length shift overflow
-To: Xudong Zhang <boxzxd@gmail.com>
+Date: Thu, 17 Dec 2026 14:16:02 +0000
+X-Gm-Features: Aa3M54oJ5VHQUMNV81xP8ffF-APjSM_HpQ4L2k4f-9AgMyxdryo_iJGPhy0h4n8
+Message-ID: <CAFEAcA8hA+b83w1dMm9mocU2nsUc_OPeGbt8TdF3z+NshwpXfQ@mail.gmail.com>
+Subject: Re: [PATCH RESEND] hw/intc/arm_gicv3_redist: Fix LPI bounds check in
+ gicv3_redist_mov_lpi()
+To: Wei Zhang <q1969730106@gmail.com>
 Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b12a;
- envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb12a.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::112b;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x112b.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -117,52 +114,53 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 3 Dec 2026 at 17:45, Xudong Zhang <boxzxd@gmail.com> wrote:
+On Thu, 10 Dec 2026 at 13:19, Wei Zhang <q1969730106@gmail.com> wrote:
 >
-> Fix two `FEAT_TLBIRANGE` decoding defects in `tlbi_aa64_get_range()`
-
-Please don't do two things in one commit.
-
-> (`target/arm/tcg/tlb-insns.c`) per the Arm Architecture Reference Manual =
-for
-> A-profile architecture (Arm DDI 0487, =C2=A7C5.5.2 "TLBI RVAALE1IS, TLBI
-> RVAALE1ISNXS" / "TLBI RVAE1IS, TLBI RVAE1ISNXS" and =C2=A7D8.10, formerly=
- =C2=A7D5.10.2,
-> "TLB maintenance instructions"):
-> 1. Stop rejecting AArch64 range TLBI operations when the operand `TG` dif=
-fers
->    from the issuing PE's `TCR_ELx.TG` (reject only reserved `TG =3D=3D 0`=
- /
->    `GranInvalid`).
-
-The spec says (R_XKMMX):
-# For TLB instructions that apply to a range of addresses, if the translati=
-ons
-# use a different translation granule size than the one specified by the TG
-# field, then the architecture does not require that the instruction invali=
-date
-# those entries.
-
-We choose not to invalidate (and to note that the guest did something wrong=
-).
-
-> @@ -865,7 +869,7 @@ static TLBIRange tlbi_aa64_get_range(CPUARMState *env=
-, ARMMMUIdx mmuidx,
->      scale =3D extract64(value, 44, 2);
->      exponent =3D (5 * scale) + 1;
+> pendt_size in gicv3_redist_mov_lpi() is computed as 1ULL << (idbits + 1),
+> which is already the upper bound on supported LPI INTIDs rather than a
+> byte count. Dividing irq by 8 before comparing against pendt_size
+> accepts out-of-range LPI IDs up to 8 * pendt_size - 1, causing ITS MOVI
+> to read and modify guest memory past the source and destination LPI
+> pending tables and signal out-of-range LPIs.
 >
-> -    ret.length =3D (num + 1) << (exponent + page_shift);
-> +    ret.length =3D (uint64_t)(num + 1) << (exponent + page_shift);
->
+> Reject INTIDs below GICV3_LPI_INTID_START or >= pendt_size, matching
+> gicv3_redist_lpi_pending().
 
-This part looks like a correct fix.
+gicv3_redist_lpi_pending() does not have any check on the intid it is passed.
+
+> Fixes: 961b4912c133 ("hw/intc/arm_gicv3_its: Implement MOVI")
+> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5121
+> Signed-off-by: Wei Zhang <q1969730106@gmail.com>
+> ---
+> Note: Resending from Gmail because earlier attempts from 126.com timed
+> out against nongnu.org and never reached qemu-devel/qemu-arm.
+> Omitting direct maintainer Cc to avoid duplicate noise.
+>
+>  hw/intc/arm_gicv3_redist.c |    2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/hw/intc/arm_gicv3_redist.c b/hw/intc/arm_gicv3_redist.c
+> index 90b238f..0ec5a1f 100644
+> --- a/hw/intc/arm_gicv3_redist.c
+> +++ b/hw/intc/arm_gicv3_redist.c
+> @@ -946,7 +946,7 @@ void gicv3_redist_mov_lpi(GICv3CPUState *src, GICv3CPUState *dest, int irq)
+>                   idbits);
+>
+>      pendt_size = 1ULL << (idbits + 1);
+> -    if ((irq / 8) >= pendt_size) {
+> +    if (irq < GICV3_LPI_INTID_START || (uint32_t)irq >= pendt_size) {
+>          return;
+>      }
+
+The fix looks OK.
 
 -- PMM
 

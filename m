@@ -1,81 +1,82 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 034AD606A31D
-	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 18:57:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6D24606A32D
+	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 18:57:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H6xYEdsM
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zhRCjYIh
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xeGVR-0002O2-KH; Thu, 17 Dec 2026 13:47:17 -0500
+	id 1xeGWa-0002m0-Ib; Thu, 17 Dec 2026 13:48:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xeEPd-0007yz-Bd
+ (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xeEPY-0007yf-SO
  for qemu-arm@nongnu.org; Thu, 17 Dec 2026 11:33:21 -0500
-Received: from mail-dy1-x1331.google.com ([2607:f8b0:4864:20::1331])
+Received: from mail-dl1-x1230.google.com ([2607:f8b0:4864:20::1230])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xeEPO-0005rT-Ik
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 11:32:49 -0500
-Received: by mail-dy1-x1331.google.com with SMTP id
- 5a478bee46e88-3874cf7625cso1282473eec.0
- for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 08:32:43 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xeEPL-0004U3-Uf
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 11:32:48 -0500
+Received: by mail-dl1-x1230.google.com with SMTP id
+ a92af1059eb24-1b5cd9b3131so695851c88.1
+ for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 08:32:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797525162; x=1798129962; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797525158; x=1798129958; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=J+x4YyMSj341v5V/vW5vADeXjj23tHnWiA3Al7TvYJc=;
- b=H6xYEdsMz0TEvtQ/64VLQCdPvFxTDwUT0sv/zlGeBhdO8LlGmVM0BrLljd6gZKoAIE
- GorETdtJrntdSYNjI1n/29YnSabDipJSERjJz0KCeQsdORQgJRRxlZBi1gC700cuSUAv
- MFi1w93r/QhBSoyOkBrEr7Gp3aNsbLYG7mr7sL51VYCHTsDi63Vcq5HP+jVvu9CAjv/B
- TM7QSojUSuizzc6so94BDo+Hl7G3j0J1eA9bp6W0bdNdc6i4VyRbx37Den9a8+Ny4IcF
- BexxgZahpVLE5khSJ/w9cRiUtnu0iuyql2MBx654tIRD+mcvhjEdPhLmRQQtIWkVsvKG
- B47Q==
+ bh=SH5Qv9amWKhk1lfw5CNar6Kd4bfmzR6u41/MOObpRCQ=;
+ b=zhRCjYIh7JpbwdPwEtfoqUPCjgHYqyHq1uBwBQFjHC3Rx2gzF3uII2mdeRHfdsx3X8
+ /soYrz0nQy8tccWYbUmi0bNyzLis3qMdZLX4xu6NNZUvHTVQsJwMdaW+6x1bbDjErvd+
+ SNLePMJ4e+6g+2RbVdprN67jC7QhXQjXjRl4zKIppvkHa2hKk7dz0QBVarpGSWTvO/il
+ 7Tx+GqeJmFKaVzqJZL7nGyueCDBLWc+4PvTzcYrrOfuZ00GYvNq/scxRn36gbFCZbKsu
+ 4uF/LYiXFH32qT9jzg1gZyf/FFLXypbAwOBVu7Z07WUsU4iRfB0FoLOcsSNUH0e54PuV
+ 7KEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797525162; x=1798129962;
+ d=1e100.net; s=20260707; t=1797525158; x=1798129958;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=J+x4YyMSj341v5V/vW5vADeXjj23tHnWiA3Al7TvYJc=;
- b=iwyKoKr8oegCsuZIJgVIpY/oJZIIoKoHuhX9BzGnW7rd7sIdHgsDaV1FgG9Jea5YcN
- eLRbYLBBqhNS7obBjK4Ztm+BbQr6ugCTuDRImdJCYwZIs1DGH7Am28RgNreG9kXj6rq7
- KtDoIL7PoEiGeHEK0yXmmQt6AC74pO6NNvPID1Kf94/QOR1yNud+A1F5JT7AluvjxHXP
- 0g7uYrNLUbsFGhQMDryV1YdyOOKpzPoIL8M91rqEI5mzOJi0M6EI7R3JjRtVRxTTp3RU
- BttKe92kF1i3o+UoDPa/zWUhlHN53TQt1WLs/pu+Rp1/JELZ/jX2M8j9hGx6v90L1B/D
- 9rPw==
-X-Gm-Message-State: AB4q+uHjHOBPR/XDN8DxyAE05dAsq0xXw18DcyncbVJNInDf796n05Jj
- 1e//3veRKHtWFd8nQeFuJp0rpEr8K/SVB3XhL8Up7PBthlbUVlTKGKMk
-X-Gm-Gg: AZFdTZfnNppBTYvEHWAsH/L1ikOUpxoNT2WBy3+dYCDD1kDuBaOTlTmoRB+W6W+tkJO
- 1NEW6oomJpu73PfReEJXznYEsbPsfQ+t+6iS0JUbFG0OUcMejtnQTK0bw/mutVhoXP0FEk6swcB
- R8LLBAOuUWHDt/3mDY2HCukSgnDJnBLo4I3+NaRW23HFtbNRhjjU/XBGMKX4iVK9kmi9oHm30vZ
- p083ej049NkSkN5nn/HwBgvedGcfNtoLf5ccmBAzKpqmPH82Y54XGiaJ2DCsivFi8wMzqBMm5U0
- x2WP35rEEG1aBjUscy5MvuJq/+v9fNip9pY2l4c5VarmZx4avKsMAYxNVVooM9k6ptGgIrtM82E
- +hQPdxIJzIDVfLBG3VpHwEBDR5mt2+leaizhOVBeW4+JVkARM7kYok1YXAJfNduDOXNdr1ZHLWE
- m8mSqZlL3yob1HD3+ewS25GQsMAgC1bfkf/dCDJ9a9DKQMJ+v9vPG0j971UBgDEXratLxwdbuPQ
- hGyMdJ4qMVcz0CJg16KhMWQF61js1urx26UCMK37V2WQI4/5tJ+lUCwkppoyJUiokPu2GQeB9G5
- W9RaJWOLS3mvL5FZrdT8tIVSjZ2uXjxv0/J/XPn8RefulC/vFxqRzGIqcrmEqPvyEs/1
-X-Received: by 2002:a05:7300:6da6:b0:389:cc57:b225 with SMTP id
- 5a478bee46e88-38a725850b0mr2968517eec.10.1797525161871; 
- Thu, 17 Dec 2026 08:32:41 -0800 (PST)
+ bh=SH5Qv9amWKhk1lfw5CNar6Kd4bfmzR6u41/MOObpRCQ=;
+ b=K3Y94buN3mtb6lI3SjC02US3LKmfPQ2RfNEUUwxMcoUfp1E6pJkHeXIJag4zt4mjwh
+ 7VZybGSPRjCiaaAGiJH5sQtI1txBhkkjWbtmvbZZHK1xdxEdZ1RD7oIAb9k/upZ7e6ZV
+ DQi63G2OyND/6Kx1aDSvf9yiuN5itufxA04/hkpkxWkSxPbCa0LBGxZ05O0WdjldZYzU
+ al0Z1Y+ZUtkZ5IllEzT5f5jXiRSpnoJFKC6jnCQ+O7oELqxgd0eT71zZ4peJYc2Di52y
+ XQohaalAZZW//E2WP9gZ8pnyeX3YhGZAdoxUDbgAXHtoE7HIoAnKz9CiNTdciIZMl0BP
+ Z5tA==
+X-Gm-Message-State: AB4q+uHB83yayqnL5fcSYa7XqSQqoztn2xTbokroMdvDIUXxt122gq0x
+ skzJ1exU9mUFKqdL3vlaoWJQ5w+InOTgqN/QeJYrrP7mnwMBOfyTQfxz
+X-Gm-Gg: AZFdTZd3+abuJSHjcPBBbKUzkcWI2UmQfhvHWqMOT4zR02yHxRqvBV+ioL6sgeLnzMh
+ eEl7w/KhCF9RgqtN/49DyhGwXOgA7Bl/N5GAsM7kX8w+LL65I95p1iZVy8dcxcXZf04jXaQFT7Z
+ Xb7BegSO4C2W1hmt2x+m7AOHSH+bLqtDautf40zae20fDy9S2tUAwjjK0uJupyx/phDjYLmjbqm
+ LMeVq/P7S+2HNqCntdDAC76a76QpF0w0fliX009HHN9n1x+O6Y286UVDkoARTCIPNdHZve+MpVn
+ Jg6QTN7U5ec/9ObzzOLJvA1qLYomhnPoqjjPMpofpw7qk3r1a3NjwV/j8izt98SIx0vSPj5yzs1
+ XiZ7trj0xtBxRjjo/gaAx2RF0ZPDFEeyguRqPD6uFSVcNiHguVTl64+Dv8P0/krCZSQTM9mL9dX
+ Yxvmkt/zYNfTgz8kVn+FGXU43AXEPj2GbY9PHgwUktor88h3RJ8+8eR1SY15H2mENIPrlMUjl9G
+ QhecIK3jESpfMw+po07iw0XgFTdONRW2O22FOETxwd8DDrqJd50L68Ul6ySfxnFiTjrppPUlWjH
+ /82nFN2PkeJKWafnqurvxS3q+gaYoVTqYs8zZgE2rZfe+TP1rQS+jW/YBnr8WJ83gjRNykAd+4u
+ 28T/CdKs=
+X-Received: by 2002:a05:701a:ccde:20b0:13c:f65c:d5b5 with SMTP id
+ a92af1059eb24-1bacf5d8cfdmr3595387c88.3.1797525157522; 
+ Thu, 17 Dec 2026 08:32:37 -0800 (PST)
 Received: from canxin-Standard-PC-i440FX-PIIX-1996.lan ([144.225.124.35])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a41a9308esm20155239eec.28.2026.12.17.08.32.40
+ a92af1059eb24-1b7841c23f6sm19135586c88.11.2026.12.17.08.32.36
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 08:32:41 -0800 (PST)
+ Thu, 17 Dec 2026 08:32:37 -0800 (PST)
 From: Xudong Zhang <boxzxd@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org,
 	Peter Maydell <peter.maydell@linaro.org>
-Subject: [PATCH v2] hw/intc/arm_gic: Filter GICD_SGIR target CPUs by security
- group
-Date: Fri, 18 Dec 2026 00:32:38 +0800
-Message-ID: <20261217163238.393451-1-boxzxd@gmail.com>
+Subject: [PATCH v2] hw/intc/arm_gic: Only clear current CPU's PPI pending bit
+ in GICD_ICPENDR
+Date: Fri, 18 Dec 2026 00:32:33 +0800
+Message-ID: <20261217163233.393438-1-boxzxd@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1331;
- envelope-from=boxzxd@gmail.com; helo=mail-dy1-x1331.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1230;
+ envelope-from=boxzxd@gmail.com; helo=mail-dl1-x1230.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -102,56 +103,58 @@ X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the GIC implements the Security Extensions, writes to GICD_SGIR
-must only forward the SGI to target CPUs whose configured group for
-that SGI matches the write:
+In GICv1/GICv2, GICD_ICPENDR0 is banked per CPU for Private Peripheral
+Interrupts (PPIs, INTIDs 16..31), while writes to SGI bits (INTIDs 0..15)
+are ignored and Shared Peripheral Interrupts (SPIs, INTIDs 32+) are shared
+across all CPUs.
 
-- A Non-secure write ignores NSATT and only forwards to target CPUs
-  where the SGI is configured as Group 1.
-- A Secure write forwards only to target CPUs where the SGI is
-  configured as Group 0 when NSATT (bit 15) is 0, or Group 1 when
-  NSATT is 1.
+Previously, gic_dist_writeb() passed ALL_CPU_MASK to GIC_DIST_CLEAR_PENDING()
+for all interrupts, so clearing a pending PPI on one CPU cleared it for
+every CPU. Use (1 << cpu) for internal interrupts and ALL_CPU_MASK for SPIs,
+matching the structure of the GICD_ISPENDR handling directly above it, and
+remove the now-obsolete comment.
 
-Mask the target CPU bitmask directly against s->irq_state[irq].group
-(inverted when targeting Group 0) before setting pending state.
-
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5100
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5089
 Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
 ---
 Changes in v2:
-- Replace the per-CPU filtering loop with bit operations on
-  s->irq_state[irq].group as suggested by Peter Maydell.
+- Move the 'mask' variable declaration to the top of the 'if (value & (1 << i))'
+  block to comply with QEMU coding style (no mid-block declarations).
+- Restructure the loop to match GICD_ISPENDR (set-pending) directly above it
+  so the parallelism is obvious, and drop the obsolete '???' comment.
 
- hw/intc/arm_gic.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ hw/intc/arm_gic.c | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
 diff --git a/hw/intc/arm_gic.c b/hw/intc/arm_gic.c
-index 0236f45c3d..bd3ad819a3 100644
+index 0236f45c3d..be87b4b84a 100644
 --- a/hw/intc/arm_gic.c
 +++ b/hw/intc/arm_gic.c
-@@ -1522,6 +1522,22 @@ static void gic_dist_writel(void *opaque, hwaddr offset,
-             mask = ALL_CPU_MASK;
-             break;
+@@ -1334,16 +1334,15 @@ static void gic_dist_writeb(void *opaque, hwaddr offset,
          }
-+        if (s->security_extn) {
-+            /*
-+             * With the Security Extensions implemented, a Non-secure write
-+             * only forwards the SGI to target CPUs where it is configured as
-+             * Group 1, and a Secure write forwards it only to target CPUs
-+             * whose group matches GICD_SGIR.NSATT (bit 15).
-+             */
-+            bool nsatt = extract32(value, 15, 1);
-+            bool want_group0 = attrs.secure && !nsatt;
-+            int groupmask = s->irq_state[irq].group;
+ 
+         for (i = 0; i < 8; i++) {
+-            if (s->security_extn && !attrs.secure &&
+-                !GIC_DIST_TEST_GROUP(irq + i, 1 << cpu)) {
+-                continue; /* Ignore Non-secure access of Group0 IRQ */
+-            }
+-
+-            /* ??? This currently clears the pending bit for all CPUs, even
+-               for per-CPU interrupts.  It's unclear whether this is the
+-               correct behavior.  */
+             if (value & (1 << i)) {
+-                GIC_DIST_CLEAR_PENDING(irq + i, ALL_CPU_MASK);
++                int mask = (irq < GIC_INTERNAL) ? (1 << cpu) : ALL_CPU_MASK;
 +
-+            if (want_group0) {
-+                groupmask = ~groupmask;
-+            }
-+            mask &= groupmask;
-+        }
-         GIC_DIST_SET_PENDING(irq, mask);
-         target_cpu = ctz32(mask);
-         while (target_cpu < GIC_NCPU) {
++                if (s->security_extn && !attrs.secure &&
++                    !GIC_DIST_TEST_GROUP(irq + i, 1 << cpu)) {
++                    continue; /* Ignore Non-secure access of Group0 IRQ */
++                }
++
++                GIC_DIST_CLEAR_PENDING(irq + i, mask);
+             }
+         }
+     } else if (offset < 0x380) {
 -- 
 2.43.0
 

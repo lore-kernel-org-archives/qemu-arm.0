@@ -1,110 +1,111 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15BEA606A31D
-	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 14:53:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 125A1606A31D
+	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 14:57:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mZvBTIpN
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VhWpM05F
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xeCqx-00086I-3E; Thu, 17 Dec 2026 09:53:08 -0500
+	id 1xeCue-0002FJ-Kr; Thu, 17 Dec 2026 09:56:57 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeCqr-000838-9F
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 09:53:04 -0500
-Received: from mail-yx1-xb12b.google.com ([2607:f8b0:4864:20::b12b])
+ id 1xeCuR-00029f-ID
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 09:56:50 -0500
+Received: from mail-yx1-xb131.google.com ([2607:f8b0:4864:20::b131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeCqp-0001Jk-L2
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 09:53:01 -0500
-Received: by mail-yx1-xb12b.google.com with SMTP id
- 956f58d0204a3-680b7e35fc3so704439d50.0
- for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 06:52:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797519178; cv=none;
+ id 1xeCuQ-0005ah-3E
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 09:56:43 -0500
+Received: by mail-yx1-xb131.google.com with SMTP id
+ 956f58d0204a3-67da564d9f2so732868d50.1
+ for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 06:56:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797519401; cv=none;
  d=google.com; s=arc-20260327;
- b=GkNOo77Pc7/mdGDivEMxfoJ4qtJjTcPA/X6CVnUO0jZOm2hNf1zTVqnqKEoCmjjib8
- Ql/a9vcv2jHW2be6VF9OeGqliYDMi8VvV1f6Y5DlW9Ga3RB/Ze25b9nQJUT5GXowbngk
- +F/pV5gvvnBghsGK0dDLyC1vTDs7uHukZf918nArOTsWQp0fJwjlWDv0hFNwIm6KTevE
- r6NLNxUitVLo5smjOU7Wo1ZqmPnuzZar4cVqyasnVFjmo97MX6BDZ+EQgTKt6LmLKR1o
- dz574uqmTJOyZTayMpND3H849YxePFH8GLthX/GbNDdLkAjdlrGnZlUyOl8q8haGTttT
- We4w==
+ b=MeWUXoObiiMnvkvJ0F76pCCcI+7gZTZ0N1CpnyjAsVupJ4EZ9/az/PJ6NJYLonieLF
+ 00ye0aHI3LwQu8pdORrFYgx03Cf9/CxKzL1mua9aBhKtJN4o9oAnBPz+EtpIszatkfQR
+ GeWMuxkeb8bgkdqO4oa9WLZ7WuGWvDjM+9yLMyYE/91KCVkjqr77oU62Bu8QxEQ+tjHp
+ EWqQLfAkw7Q30q1OwYfNAjrqIpErSc7Jmrss55LXD+q6pdy0MoSd/bNkPwpl+WvD/RPI
+ JQvprzU486l0jZHSAEQjLUFIZOtBgxaLRbJ3n1XAcm+vIktZsyWBl9GhS/7f6wHL3o5d
+ gONQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=0e1Yo2G8QsYsln6hVwfAgH0s155fN4BtDbV00IjpSCk=;
- fh=U05WMkHQsZjITPnEYXLy62e/8UTysnpTaGF9DlgAa7I=;
- b=HvgsH/Y05sZjvtH+SyTy1nX2lrSLMgSIkV/P3ie4VBx3Jc7xNs8r9Bb+gEogrN+nlD
- QeJoKRWhM0/T5HhfwYWQXy8dGHn39jF2VmRmJ6YV1ylQ8s3bi5/u8TVB1W0ENiYyWiky
- 64q9l0iCK2MpKw1Q3BW18blGXW0ROk/ek2W7FZUpQ4zawo2nXtUyjEtgmrNGDJuhfGtM
- EW4DI2xiesgk3XMYKG6P1kOk44WLouGFcamYz8WmB0U8Ovg7Vc9d5OrVkEdHapTXf4Yx
- w6Y2yr2LY384GgKnL1lmCO39jMCeuPvqhj4M/qpV5fTspYdNwxlpdQkdclGT61zytmNx
- wVUQ==; darn=nongnu.org
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=fZdoOKPb/DR7kefAgwPGzaKxIt4qvLaaTHmTAu0FyLI=;
+ fh=2ZT2om/mJrP3PVlv2MuW35JOgZ0bRRH7RAYjLRLBqHQ=;
+ b=TXjdLduu+cyKkqNJbzQwLlMWIUwzLFfMBl/m9ctPMi6DRGk7tSdgjOQl458UJQ4mfC
+ vG1Zcuukmz5OW66myMkS8shyh5dH/2OBtuf8iE+qxjwyL05MZFFdbUBYaQ1qpo8/mrK8
+ ert5zOJGRnkyYFGVE3glTOhgEwpx7xoBIbaBKrzZ+pR7gAk1YueAHVlkA31z6H++hOSA
+ OWtISk8NQn15Lohh69albfNbiUzWm/aUbNJUSVmQ4YIGnJ5r9IthdBMSeyD2VlfnZ8gW
+ x24e7nkAZKnNnaKveTx/XmDV+JsCr1ALV3tOztSkTh+IsEM3cXnuIgi8f616vxZzJyRH
+ icJA==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797519178; x=1798123978; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=0e1Yo2G8QsYsln6hVwfAgH0s155fN4BtDbV00IjpSCk=;
- b=mZvBTIpNktMGncnfnGKsXvvMB+JBcMALpTypGGk3MQmAcv5S1lSM1Towhok3X3HAtn
- kQOayojFnbUQTLlBQFHMch3R0AYt6b44NpaXl/ZoElqF3VGKnZXowADPjA3ihBovNTMg
- aDMeYL5xzy1CFWUGIOq2nV/uuuYyQ9QupqazOSmC/eT/8OKldQPxg7Ll0iaQUL31Yezv
- VQjyc9/x0TGEunaPHMoRqFzZBCh4immi+yk/HgFiZkzjAqxb7KiGpDaEqBSGCQaoliyF
- uGMaNl81Hm0TGoRpO67O3uCkj0kV2Lgb3BztaGJDbmlO4DaFGihfhdWx97yO651hLnXb
- 3sJg==
+ d=linaro.org; s=google; t=1797519401; x=1798124201; darn=nongnu.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=fZdoOKPb/DR7kefAgwPGzaKxIt4qvLaaTHmTAu0FyLI=;
+ b=VhWpM05FTxHn77GsCYf4ElInzvv/eSKSnpDpyr1RPci/z93E8M5uC5I6TI/VP2BjrH
+ sJsSD7Xi4lA0UgXlIRRxqTcgDFWXiw1oZraYTTo+xyrJ7lBBb0PfCdRq65f8L0MqmI++
+ 5SuirW/eE9Pg0iWwmp5ymyIo8q2bR3LeNKbsXDpCEh57qxyBVsOxDo/ud7HV+/j4pycl
+ YaxQR8EqmSAOpTHFUWDXezLcjwzJnnxcHlCWKg9vn+FTXD9uYqJgrhnZDjCDZ15En5f5
+ FHZWDqXpOxb+EhG+NiBgRekwu1VZ1CZF1g0kSI0/MyFgkCPt8G/UGVYSmsUjfBXCcfIX
+ gDZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797519178; x=1798123978;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=0e1Yo2G8QsYsln6hVwfAgH0s155fN4BtDbV00IjpSCk=;
- b=I3npSzuxOa8Hf5EwOtphYdakdFQoJIOnElLHsrtPzUwPgWKI8QhnyVkja0jI638Bic
- /fP9vilA05gHX2CsCqXyImbUEdzqLKAUd2PqwTmt1Xesx/jF0F0hDqtfyk8wRY9NUEP4
- v/uOwgYuViLbxEdZkhTETWddos9niUZxJMOkN1lUFMczg50juuq+fJdUsOnAnMUrpIbp
- 7q3iBoXnq9FtWwFhRsuTKgz7DL7scf/KByz9z9DNfXOrZCf3LDW2PlSMzBXw5TTiV4Y7
- LWJSZ2ikDPUBMfe4NMyWxrg22s+mhfBIhKRdKQsiO36uD+I9rMPxmaGXKQbKC1AZ4xsA
- fzcg==
+ d=1e100.net; s=20260707; t=1797519401; x=1798124201;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=fZdoOKPb/DR7kefAgwPGzaKxIt4qvLaaTHmTAu0FyLI=;
+ b=QTJxrjZ/0AqdDri32Dsge8JXuholPKOkYxfPrwbrr44D4dTsFKY+xKt3+oC7nbASFr
+ TxiJrzc/mFB1tr9fOEBay5LTF6+DwV+JiRuCe4ohfzNshj7b5AF+UUs0iDKksc0g9yTA
+ oirl2fKuIgj+kKFlHK9b384k299eovECvwVFsmYsm4T4kxFFQJR+N36PGUAG/kQt74Yi
+ xu9FI9u5/3QT41YGpfF4osxRftt2P1Mu+xqxENT0m4ecE3jmgmWKAnOx+ZxQ23Vu6E1P
+ o31341bS2AnWv/upBItR/r8pecSGgfZ9CQ+f6YITTsyzkH2/J6mmi7sHsaDmeccq8o3X
+ puKA==
 X-Forwarded-Encrypted: i=1;
- AL+hErGaSOwouLe3ANAWmb0VyVxrYXEv60NoiAnkB7Dk8CCU/Jw9XDIzfslolCw76/EglAzwqcwHX8EC0A==@nongnu.org
-X-Gm-Message-State: AB4q+uGqy1/m/yBuVqm+ehVMNZhDtuPqJVKQ/+dgz0TpqxlEIU9XP2Xj
- HejxXbeluuCaKcR0jLl602jDIhutuLFyB4rcRrMwPtzpjSbY4vsdpGBB+3S2St9GYLq5eAzSquE
- FtSlzJ3AmmHswNoc6SYsyDNTWC7PO4y6wGzro/raedQ==
-X-Gm-Gg: AZFdTZcaTi1UJNLPGjGHHIR1voovdGAin7pHvip7kJly8cmZYWVjBBMVV6FaLajpEJD
- uE/FtSOf0vbrHXnweaXnMsObFFZLBrPRN6xkX9CIOEBZvMM/2BCPe045eA/LH6cT3qRltT8+XVp
- /FJAVWmALMU/i6ycFvoCC8+v36wsxi5S+tXeIjTlgY+K+kuJGkV6XvN81GY7WdH5kFI6UzqAoVW
- +p0mDdob6rX0d8WCusKyVV8/2nAS7CyJKJYmXoXBAMqDJ94y4y+YK9MTdtJmCKp78pTnaL0T7cM
- JreW1ntAHT1B/yZs+ZSJG5DGknkC0FDkbiYT0onFG6GM/LeYzrr7RnupMhNrCr5+DSFesJ6Uguo
- DyjQlkQqJPl/s+cv84Wyb/KIqQxPJatknTOFGUt36X3SbZUAnA2CjFan/LJYLU0dOCGUYqRjR4u
- uaG6esvp6VgmyqaduwN4JXyqn+Sy9DasDkYlvS3105+w==
-X-Received: by 2002:a05:690e:1288:b0:67d:e626:cb95 with SMTP id
- 956f58d0204a3-680bd5d3617mr756581d50.88.1797519178082; Thu, 17 Dec 2026
- 06:52:58 -0800 (PST)
+ AL+hErErwjzS4H3T+NNz+0hkeLC5unhoZz0pY5b8nrtU/h3JiCP1LPABXWJw/5bJOB63aKH69Aya3h09vQ==@nongnu.org
+X-Gm-Message-State: AB4q+uG8Gti/N+nVmFoE7ojRLSsDHlHYN5OIARpcM0p/6jJqdM+gXye+
+ NwaFosL3DJCHQp/YC8soneKl7CO0IN2TyKKNwwkgvPe7zFus/BZ+ZulMj6T101JEseskxj9s86C
+ dPwqFv22p++AUDJLNLUfMOYArTUO7ToSHliacc6Rq7g==
+X-Gm-Gg: AZFdTZekNZQAIP6ZMv8iiK+G85Bv8gFjOTOjXPFuSKgKUwgMZvPKoyewL5SJIlxCYcM
+ YUM4l20Krzhrn+cwTKFaCFaNQOYp8H/s/q7iWsiQViQQHqZ3LDWUmhpnjDhhAzYlPJmaew9Ib+f
+ Fs0THOP6BUGlAAcxaBDp4eVdm+U53rf2d4GRcxL477jqtNAB3lMNXQGJSgZxf67Se/4RtR80BOW
+ 5WhiuUO2MTo0C3quJJWh3pYSrbdrfmkWz9HtkXoUNaJW9Wtv0tTNA7dDYO0D3GSOvZdF59R5OsY
+ iRSlF0Dzc/VHdexdfobo5apBHTCSeQQdTO1kW8va4dF00CwtQBRi7E5Wg+vUUEDhbmH3Dd63zqf
+ pI2HILYOu2bD0T8+1FTXSTUSGZY13CDTDbQQdwmJ9pi0niYVgi/alEEOpWod3Vctre1VmRfWpOz
+ Kqf3Yf52mHr4H/NJICUqaqt+wqxCP/ntM6a6ywcgibTg==
+X-Received: by 2002:a05:690e:4406:10b0:680:47e1:3253 with SMTP id
+ 956f58d0204a3-680bd5c3938mr667991d50.51.1797519400701; Thu, 17 Dec 2026
+ 06:56:40 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261216142901.61930-1-philmd@oss.qualcomm.com>
-In-Reply-To: <20261216142901.61930-1-philmd@oss.qualcomm.com>
+References: <20261204-add-scobc-a1-board-v2-0-99f33808e2cb@spacecubics.com>
+In-Reply-To: <20261204-add-scobc-a1-board-v2-0-99f33808e2cb@spacecubics.com>
 From: Peter Maydell <peter.maydell@linaro.org>
-Date: Thu, 17 Dec 2026 14:52:46 +0000
-X-Gm-Features: Aa3M54q666cOfOuzAim1UGJrd9MNdD2LZzIEY9_ZSsUMVpcFePS-9rxwiNLOxMk
-Message-ID: <CAFEAcA9kj3qdLktM2uE4b+gZdD7di_WyDi3hrxg=0bpLwfPqBg@mail.gmail.com>
-Subject: Re: [PATCH 0/3] hw/arm: Remove OMAP1 dead code
-To: =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>
-Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org
+Date: Thu, 17 Dec 2026 14:56:28 +0000
+X-Gm-Features: Aa3M54qyYp5xMt12wjuW9EQKQk-Z7xI43LbQfGbn3anjAV3h5oMxDgkBliWbybs
+Message-ID: <CAFEAcA8MfjLHUwnomnGV+jotr3_v+ns47qsoCOx2YAabrRVTVw@mail.gmail.com>
+Subject: Re: [PATCH v2 0/3] hw/arm: Add Space Cubics SC-OBC Module A1 board
+ support
+To: Maximilian Zimmermann <maxz@spacecubics.com>
+Cc: qemu-devel@nongnu.org,
+ =?UTF-8?B?QWxleCBCZW5uw6ll?= <alex.bennee@linaro.org>, 
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, qemu-arm@nongnu.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b12b;
- envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb12b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b131;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb131.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -123,24 +124,24 @@ X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 16 Dec 2026 at 14:29, Philippe Mathieu-Daud=C3=A9
-<philmd@oss.qualcomm.com> wrote:
+On Fri, 4 Dec 2026 at 10:32, Maximilian Zimmermann <maxz@spacecubics.com> wrote:
 >
-> The unfortunateadjective surprise while reviewing pre-QDev code
-> in Pierrick's per-DMAC AddressSpace series [*] and realizing we
-> still "support" the SX1 board motivated a quick audit of unused
-> code we can remove.
+> The SC-OBC Module A1 is an on-board computer module for CubeSats made by
+> Space Cubics. Its processing system is implemented in an Artix-7 FPGA,
+> which hosts a Cortex-M3, 4 MiB of main memory (HRMEM) and a set of
+> peripherals. The module must be mounted on a base I/O board. This machine
+> only models Rev. 2 of the module and not the base I/O board.
 >
-> [*] https://lore.kernel.org/qemu-devel/20261208225801.1458801-16-pierrick=
-.bouvier@oss.qualcomm.com/
+> The default FPGA image provided by Space Cubics contains so-called
+> mission bus peripherals, which are user definable via an FPGA image and
+> live in the range 0x5000_0000 to 0x6000_0000. This is the only image this
+> machine models.
 >
-> Philippe Mathieu-Daud=C3=A9 (3):
->   hw/sd/omap_mmc: Remove omap_mmc_init() prototype leftover
->   hw/i2c/omap_i2c: Remove omap_i2c_bus() helper
->   hw/arm/omap1: Remove McBSP I2S codec support
+> The board is already commercially available and in upstream Zephyr
+> as scobc_a1. To make development and CI easier we want to add it to
+> upstream QEMU as well.
 
-Yeah, we still have the omap1 SoC for this one board; thanks
-for finding these bits of unused code.
+
 
 Applied to target-arm.next, thanks.
 

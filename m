@@ -1,139 +1,114 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0107D606A33A
-	for <qemu-arm@archiver.kernel.org>; Fri, 18 Dec 2026 09:08:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D735F606A32D
+	for <qemu-arm@archiver.kernel.org>; Fri, 18 Dec 2026 09:34:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nOqouVF2;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cs6Y23jH
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vkjupyR7
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xeTwY-000530-8z; Fri, 18 Dec 2026 04:08:02 -0500
+	id 1xeUMF-00044G-VG; Fri, 18 Dec 2026 04:34:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xeTwJ-00051u-Mo
- for qemu-arm@nongnu.org; Fri, 18 Dec 2026 04:07:47 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xeTw9-0000KA-TE
- for qemu-arm@nongnu.org; Fri, 18 Dec 2026 04:07:47 -0500
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BI7QEDw3126378
- for <qemu-arm@nongnu.org>; Fri, 18 Dec 2026 09:07:36 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:message-id
- :mime-version:subject:to; s=qcppdkim1; bh=w5Ri3e2akwCv9iZy2egk6f
- VgVJBZD4WvyKuYAbSy6eQ=; b=nOqouVF2je3WvDQJVAOMDdVqnqmhIGtXoeyZ2E
- 7HI6WxVfZ8TxRVBaeU54h5YUaqruMeQO08l2D0BUYF0R28et7isNdKHVwPyWpDkY
- ffVtkFPBVXuxEeXiDkwx5lEMTMVjYAnd8lCEyc/mMAY3oQnYPT1n1Am30T3DtqC8
- QrqSRxV8tqwsKHtw6nQAKkqbuoNfFRm4h/hkVYyXFsBv/VDWN9DcPC4kkNJ3By6U
- ZtgaBNFg7uv+FfeOxH0xb8uVOfUInCvTUlpB8YPBKIt5igkLgZb31nKduLlH8/SR
- InMsvuhTYKojKZcIPe0MkXof73h0ePpztgAKi6Yv1CXFhHug==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
- [209.85.222.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyea8mug-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-arm@nongnu.org>; Fri, 18 Dec 2026 09:07:35 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id
- af79cd13be357-93f33438950so398938685a.1
- for <qemu-arm@nongnu.org>; Fri, 18 Dec 2026 01:07:35 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xeUMB-00043l-QY
+ for qemu-arm@nongnu.org; Fri, 18 Dec 2026 04:34:32 -0500
+Received: from mail-ej1-x62d.google.com ([2a00:1450:4864:20::62d])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xeUMA-00026i-0f
+ for qemu-arm@nongnu.org; Fri, 18 Dec 2026 04:34:31 -0500
+Received: by mail-ej1-x62d.google.com with SMTP id
+ a640c23a62f3a-c56c646b924so53742666b.3
+ for <qemu-arm@nongnu.org>; Fri, 18 Dec 2026 01:34:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797586468; cv=none;
+ d=google.com; s=arc-20260327;
+ b=oLOH43CJjB2+/x1x1lkvawCiQJY6PHjWDybK1JTvABAoi4jVeMpdPz53CfRgwY1LgN
+ W+4v63ujwHbyerhEQhgyBn1f1UaQ7qAyc3tqTSWfTz0UTf6uzod9Fi6R8Gb3tlvKrunw
+ +feKCVwYxpjyLkf45Gx1R+IqaH6qPDFVV+cgf3lZmBWUsFdZ+Y0G5qwdGicr0d80lokZ
+ UjiM93SGg7h6i4JouNbUiznQECvgxtAL0YZtkR7AgMvaw+0ksJvAnA3mgnsA4F1uDtEC
+ XryIqgPDd71EV+X9SlWBs+XdD38TC+8bbBjTP3m4qPgQZAWN8Px0KKL9GSbNlB0BhEau
+ ljhQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=JxBhUucXQVYUzvoGYOpRd6ATkFdDbpH81Bvx3HPCwqg=;
+ fh=vBrOFv4JnWrCCBUn/iZrYTOCv1L3TE+MXqYt7IV83c4=;
+ b=ojWasc1BcpCsU/SCHryEjUDJZA6D+q0B56tbCcJeDWI6piFxMXQsNqWeYBiEHW/OBj
+ INOJx9zPPa3p7PDXc19VriN1riBGFEKfDQ2kJKZmJWpXuB8fePISH5U7Zg6cFjgF938Y
+ ogYcWtYyDXQ6fPoVDlDIlWhzN5yzv+PTfVdHkQDb5LoCdNqHSA/VNZRCz59V34xUxSP3
+ yaLt1vXFtxE5kHYmTTC4Wa1QQGers4xK7U/RZwE23btGmGo34xJkQPNdYcklptTzK05i
+ 11WVJhQmlYMcIo18NIiYEwC/OYP6sE5/cRkieRJyvSKQbszYTUktwNpxeqjsyb6OncPV
+ pEoA==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797584855; x=1798189655; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=w5Ri3e2akwCv9iZy2egk6fVgVJBZD4WvyKuYAbSy6eQ=;
- b=cs6Y23jHkj7ieliAy5AoT2LIjP3x7f5CA2FeuppI64IYmKq0YbV9mL4HKtUwR6fdOO
- DDrEzeSXSEl/6iNle3L6pq3pjzxH4RC7svEO/KPpTvJDRVTvbEd2tebkZ+BxG20jLxDZ
- thea/LJtRfigLMNUudvJNA2RxhJpAGFTeAabYziWmO5NLrpnvgxAzKUQPvAE1eAkcAgV
- 9eJeXlr8o4GsPQ0BssJ1W4DTFNCoWS/ygjF0USy4sRqnujlNPVKCr+tXUeXx5NLlQ7f+
- buastMNzJ04b9b2hboTMm6ONd5ZmrKxQo/KVrUucSnNtQ1RV+esRbSJzI8PkGG801tDw
- RBNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797584855; x=1798189655;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ d=gmail.com; s=20260707; t=1797586468; x=1798191268; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=w5Ri3e2akwCv9iZy2egk6fVgVJBZD4WvyKuYAbSy6eQ=;
- b=oyUQV5AGjDanPUEiIuHgJ2LX0KrVGT8+WZ1hwkRK25cizmo1B2NLrIWStkjTOPbmWA
- jjbePrpczw3XRHVXrNdvszZwzEEMtrgeJ7ENuY7CikEORC/Ri6oGkEWizh6UYSEcVpJq
- h6z1bNVfyTsK2qJUgc98R1re+/6/aB0RLIPiAZnTZkQjH1nHHfqFIrU3lVl4vY0MIQXW
- cAymqjgE2kk+Pe06tzAGxh0rQF31vRZsTPyeGujsxYsdLMoN1rXqeVX55ZrH6nHf/KyD
- wjqJzCT82woXPwd7GCmWEqeg5HEBYmSiNuMCsDqJmM1JUXWW0b7Bs46YJchvbGwypQPJ
- ZjfA==
-X-Gm-Message-State: AB4q+uEK1o12n6G+4pm309+/a9/qzBv01Vi53r5a+fBojtbDl8MsbAjn
- 8eGwxRwboa68clGNi645bOeDA/upuZzJ8Gara5bJtOlTPFRqPwh7l0MPGMFhUefJ4hGCciATx6B
- h/n5IAygZOd+Z+zsTbRwyT0M64nTjNflyBSffKG09ECIrjg6439ICsq0ad5+YaQHR7Q==
-X-Gm-Gg: AZFdTZcdV0ZSQ06nRL/aHwzvLTIFnPJ0mY7OZLpGbXjyNk7+F1nfjMMA8b1oENTTioJ
- 7/H8wtsAUGcG5ocfU91B5u8S3tXDGu4mTQnFHzX97ffVlc0GlDyEehX47XIVAr9oIE8oeMJeNXg
- 8+AnCwOC4KFXrJYwC1mytwoPsfrX725UmlaBEnAjZS4ec+E0eQQxxcnukmPHf5ln3odKx1Ra9nf
- Tdngpg2389Z0EqnpoNRTxqxQOyhwiulnxYFi7BOlOwhMxWXvtbu62AMFyopKQJ6/l+Ub3GFgRSX
- JboN99MUS0E1pstZBY4UjBMkuEwvwrsf1tE4vynzLfk8+KFg/o3aXxUt8cS2IAQG4ErUyKBNUNJ
- cMnxtzeIGOKItI/brNCQ7CEh1wIdxLNLC49yncO61aNP35D6jBSnVsRmUkSx2IsnqHA+A5xmi7o
- /hqpTNOy8QknPQHB234sKupNhb
-X-Received: by 2002:a05:620a:458d:b0:94c:226b:ad60 with SMTP id
- af79cd13be357-94f0e97912cmr907908985a.2.1797584854834; 
- Fri, 18 Dec 2026 01:07:34 -0800 (PST)
-X-Received: by 2002:a05:620a:458d:b0:94c:226b:ad60 with SMTP id
- af79cd13be357-94f0e97912cmr907904885a.2.1797584854274; 
- Fri, 18 Dec 2026 01:07:34 -0800 (PST)
-Received: from localhost.localdomain (pmd666.hd.free.fr. [82.67.153.177])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bda4ad9a82sm25713115e9.3.2026.12.18.01.07.33
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Fri, 18 Dec 2026 01:07:33 -0800 (PST)
-From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-To: qemu-devel@nongnu.org
-Cc: qemu-arm@nongnu.org, Samuel Tardieu <sam@rfc1149.net>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Subject: [PATCH] hw/gpio/stm32l4x5_gpio: Keep external pin levels across reset
-Date: Fri, 18 Dec 2026 10:07:32 +0100
-Message-ID: <20261218090732.91321-1-philmd@oss.qualcomm.com>
-X-Mailer: git-send-email 2.55.0
+ bh=JxBhUucXQVYUzvoGYOpRd6ATkFdDbpH81Bvx3HPCwqg=;
+ b=vkjupyR7N2A19tz+Xk8ZD4G79Pq1In6gXxS7/P5uICNfRGrF3S5rIq6OBL1wZxdilu
+ T3EK7r132lghP/tDkf4vozuMniqjeGXQCOKlYpPwp88QeWv+S7S5uh6fQKt1GL3b8cQN
+ onEUEpnUA0+UKELGfzoAjewB8++OM9EHxKZQH8Ln8BqEPvcl8zyDU8UUBJb+KMRW/dnA
+ oTObTVKrpksgUwWckm6oaQijhMwNxFyx0hETGr/CZ05j3w9DMGcAFHBfAWnJytf5R8Ib
+ 1ghuzgwFKQttAqp5llFa+EeHOqH6AnFTLxyVrfggsXqYhfsSaiyjh6Cd6+TZ/vGesupe
+ SUjw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797586468; x=1798191268;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=JxBhUucXQVYUzvoGYOpRd6ATkFdDbpH81Bvx3HPCwqg=;
+ b=okHVDMacfjUE6FdMgLI02Te8sAJEp/w85RLTCvUbsYoKly4smC7aWxMmsp/BBodbIU
+ 6VCt5xrUMC9I5sJZpl8x2TiPqL+BFxO7z/Wa6UBbQtGH8cp8AWabeSq0baofcSndPum8
+ Uh3UZGWJgvfDX2T5hi3akIwMfAqInpLhrrYeaq0CE4Io1750Lt8omY34wF2a86nWKFg3
+ dJ9wJOynoty/x5+dZZihThdWzFFSN7eMVcE0j4CDzQdj1iemt3Qzsu5mBHUEmKbaITWw
+ WlCvvGco5gwQ66Zx/MeWX3EL6NGndbOczt7YboLMXW1LbNvULSk7oRNR43wQbIrxTQyI
+ 5buQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGTmlXH/MA4sb+K75XgMsNf3pEwk4sltNiOSVzUHRlRguc37/tBfCwXjEKfcs2KSZkvUyx/dvV4HQ==@nongnu.org
+X-Gm-Message-State: AB4q+uFDOokhqNqnU8V8pJnzsRoZ+lRold7B7mo2TzbcUSC56vfVUo7n
+ XrQJsvwBllfd8MZLc+AvuSIO6nZ19u+s6YZv8rrgR9RnEDlUKyDrRWk2lHCFGvhtR5NDxlIEu/w
+ m+anJXzpmxk5R0x2xEMK90H8LSAFlfBc=
+X-Gm-Gg: AZFdTZdSfk2TgpAK0IMRqlXNhmTzUAaIhhxmSIE9tZcXIGO7JD1wzs2i6iMRtM/iK0e
+ 5cyQ8ReUCHafQVc/sGEw/zQRTTayG2xUXq3DVHyOGtoJ/ffq02LWYVuFVdctHQ04ULkFYKB0kQF
+ nWTAl4BumNvbvyY0ipk/FnxJbkRoTSdYOeJJ18zJlbH+5hA9pttfhIHAwxJVTcGbNXJeSpV8FEl
+ Nn/dtuZl3oj/GU1Z1biTAlconPNa7eoF4SkDhHndjlcV2BKfQZXfarIXk9Zw1xhx9WChRgRoci0
+ pE4NzLKlvHmbHli0+mTHC0U6Ks18bNAPOMWB0djW4HNv5GN59rK7p1LlD9cMZK7RdB/cbWsKajY
+ dyJ0k3ypy5ZYjMizfz6BYp32u1YJhVUeAC9Ftx/F+KBHHtb5sZyYmZRkBf4+gKkRCPE3s/Zt8BD
+ IpUujP32Y0hCJCfGDjYBvAL7GvZqQrFNc=
+X-Received: by 2002:a17:907:2d91:b0:c55:854c:3742 with SMTP id
+ a640c23a62f3a-c56a3700bc2mr322378166b.22.1797586468045; Fri, 18 Dec 2026
+ 01:34:28 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzNiBTYWx0ZWRfX3gLvf5b/jLC+
- fv4Hnw0Fb0kcANPcz7FKJ7LGTqZty7nd/TG6nWeFEpBKpHv7hHZ4jy97tbAJM0JgNImqwZngWAP
- xexXQaXHVpvGwvjOdq6wB3DawRv6qowr4Rq7E7fuWg3JvT9EK0r/NslKs2/rH6ZSjXtRGLWMWsh
- 6zvv9a4EIDcLlE7baJrS1hr1Y8DUys9BOtkV/b2Ynar8Hy4TpaTsPHwzpWMXdBrYeiqFLztZ9pQ
- SLIDJZUgK6IT3ktIWGxuVAcTWm3sH5GL2ki2mG7UMl/rg3w4fBRT3nkC509uhJzqqg0WsVtVqSD
- yVFQz06lIsqKPPc3H511YJ8AY+AQTdWabPzAiRs912dw7IiyH1jUQDfNktMIG+IbMQ7n15PFS9W
- pQGZ9B2e+7rcZD8ZUa8/QhZwVBs6Gqjq9Ov/SN6xv/7swz48IvKuDK7jX5S1+6ohoU0yVrR9vo3
- J6uIBQrvMBOE8MYRxmg==
-X-Authority-Analysis: v=2.4 cv=TrVzFzXh c=1 sm=1 tr=0 ts=6b24f7d7 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=bl5qtmukoZmhcwP_mcUA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-ORIG-GUID: OaEKTIs6i0UYJET-i-ErslGGk_tHeTsw
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzNiBTYWx0ZWRfXyw2YeYlKnYm3
- gUAQje/L3mB+qeX2xHefKzBl/APSSdnp5WDNs7lzno1AX+q+fJVvdWTrW9Uj78pNmlZJ/YizYNx
- KqQqw2U0+ryUbLtf/02OVcSpnl+7pd4=
-X-Proofpoint-GUID: OaEKTIs6i0UYJET-i-ErslGGk_tHeTsw
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 spamscore=0 clxscore=1015 bulkscore=0
- lowpriorityscore=0 priorityscore=1501 impostorscore=0 phishscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180036
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+References: <20261218083956.76462-1-philmd@oss.qualcomm.com>
+In-Reply-To: <20261218083956.76462-1-philmd@oss.qualcomm.com>
+From: Alejandro Lucero <aleszlucero@gmail.com>
+Date: Fri, 18 Dec 2026 03:34:15 -0600
+X-Gm-Features: Aa3M54r0UjrUClzW0-OPoYC1PO7To4vRv4xl_Xc14SOfL4lDmp8MLuO5fYYGnOM
+Message-ID: <CAHDi9tqJ3qJi2=aFw+AeK6D-mc3suD40GPjPLKkp_Odr6Zo63w@mail.gmail.com>
+Subject: Re: [PATCH] hw/arm/xlnx-versal: Connect versal2 CRL to the SDMA and
+ CANFD devices
+To: =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org, 
+ Alistair Francis <alistair@alistair23.me>,
+ "Edgar E. Iglesias" <edgar.iglesias@gmail.com>, 
+ Peter Maydell <peter.maydell@linaro.org>, Luc Michel <luc.michel@amd.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::62d;
+ envelope-from=aleszlucero@gmail.com; helo=mail-ej1-x62d.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -145,46 +120,94 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The pins are driven from outside: a reset of the GPIO
-block does not disconnect them.
+Hi,
 
-Fixes: 1cdcfb6e936c ("hw/gpio: Implement STM32L4x5 GPIO")
-Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
----
- hw/gpio/stm32l4x5_gpio.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Checked the QOM links and reset dispatch at runtime on amd-versal2-virt
 
-diff --git a/hw/gpio/stm32l4x5_gpio.c b/hw/gpio/stm32l4x5_gpio.c
-index e3e5bc46e77d..e0254ec79064 100644
---- a/hw/gpio/stm32l4x5_gpio.c
-+++ b/hw/gpio/stm32l4x5_gpio.c
-@@ -87,8 +87,6 @@ static void stm32l4x5_gpio_reset_hold(Object *obj, ResetType type)
-     s->afrh = 0x00000000;
-     s->ascr = 0x00000000;
- 
--    s->disconnected_pins = 0xFFFF;
--    s->pins_connected_high = 0x0000;
-     update_gpio_idr(s);
- }
- 
-@@ -424,6 +422,8 @@ static void stm32l4x5_gpio_realize(DeviceState *dev, Error **errp)
-         error_setg(errp, "GPIO: clk input must be connected");
-         return;
-     }
-+    s->pins_connected_high = 0x0000;
-+    s->disconnected_pins = 0xFFFF;
- }
- 
- static const VMStateDescription vmstate_stm32l4x5_gpio = {
--- 
-2.55.0
+All eight sdma 0 to 7 and four canfd 0 to 3 links under
+/machine/xlnx-versal/crl
+resolve to /machine/xlnx-versal/sdma 0 to 7 and
+/machine/xlnx-versal/canfd 0 to 3
 
+Writing 0 to clear the default reset value of 1 in RST_SDMA at 0xeb5e0338
+ triggers device_cold_reset on /machine/xlnx-versal/sdma 0 to 7
+
+Writing 0 to RST_CAN0 through RST_CAN3 at contiguous 32-bit offsets
+0xeb5e0360 through
+0xeb5e036c triggers device_cold_reset on /machine/xlnx-versal/canfd 0
+to 3 respectively
+
+The hardware mapping against AM028 itself was not verified
+
+Best regards
+Alejandro
+
+Tested-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com>
+
+El vie, 18 dic 2026 a la(s) 2:41=E2=80=AFa.m., Philippe Mathieu-Daud=C3=A9
+(philmd@oss.qualcomm.com) escribi=C3=B3:
+>
+> The versal2 CRL has RST_SDMA and RST_CAN0..3 registers, but the
+> SoC never linked the SDMA and CANFD devices to it, so their
+> resets did nothing.
+>
+> Link the sdma[*] and canfd[*] children, and rename the CRL
+> "can[*]" link to "canfd[*]" to match the SoC device names.
+>
+> Offsets are from AM028 (CRL Module). Mapping RST_CAN2/3 to
+> canfd[2]/[3] and RST_SDMA to all eight sdma[*] is unconfirmed.
+>
+> CAN registers are register-API devices (mr->dev is NULL), so
+> accesses while held in reset are not discarded.
+>
+> Fixes: 9401022bcddf ("hw/arm/xlnx-versal: reconnect the CRL to the other =
+devices")
+> Signed-off-by: Philippe Mathieu-Daud=C3=A9 <philmd@oss.qualcomm.com>
+> ---
+>  hw/arm/xlnx-versal.c      | 5 +++++
+>  hw/misc/xlnx-versal-crl.c | 2 +-
+>  2 files changed, 6 insertions(+), 1 deletion(-)
+>
+> diff --git a/hw/arm/xlnx-versal.c b/hw/arm/xlnx-versal.c
+> index facf92b45cc6..59f1eb416590 100644
+> --- a/hw/arm/xlnx-versal.c
+> +++ b/hw/arm/xlnx-versal.c
+> @@ -1693,6 +1693,11 @@ static inline void versal_create_crl(Versal *s)
+>      crl_connect_dev_by_name(s, obj, "uart", map->num_uart);
+>      crl_connect_dev_by_name(s, obj, "gem", num_gem);
+>      crl_connect_dev_by_name(s, obj, "usb", map->num_usb);
+> +    if (ver =3D=3D VERSAL_VER_VERSAL2) {
+> +        crl_connect_dev_by_name(s, obj, map->zdma[1].name,
+> +                                map->zdma[1].num_chan);
+> +        crl_connect_dev_by_name(s, obj, "canfd", map->num_canfd);
+> +    }
+>
+>      sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_abort);
+>
+> diff --git a/hw/misc/xlnx-versal-crl.c b/hw/misc/xlnx-versal-crl.c
+> index af6bf912ad48..bf7befbabe1b 100644
+> --- a/hw/misc/xlnx-versal-crl.c
+> +++ b/hw/misc/xlnx-versal-crl.c
+> @@ -746,7 +746,7 @@ static void versal2_crl_init(Object *obj)
+>      }
+>
+>      for (i =3D 0; i < ARRAY_SIZE(s->cfg.can); ++i) {
+> -        object_property_add_link(obj, "can[*]", TYPE_DEVICE,
+> +        object_property_add_link(obj, "canfd[*]", TYPE_DEVICE,
+>                                   (Object **)&s->cfg.can[i],
+>                                   qdev_prop_allow_set_link_before_realize=
+,
+>                                   OBJ_PROP_LINK_STRONG);
+> --
+> 2.55.0
+>
+>
 

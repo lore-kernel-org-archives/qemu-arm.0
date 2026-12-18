@@ -1,114 +1,104 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6BD2606A32D
-	for <qemu-arm@archiver.kernel.org>; Fri, 18 Dec 2026 14:47:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ABAA606A32D
+	for <qemu-arm@archiver.kernel.org>; Fri, 18 Dec 2026 15:07:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qpZPZdl3
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=h3wnjEMg
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xeZEE-0005Fp-1F; Fri, 18 Dec 2026 09:46:39 -0500
+	id 1xeZXt-0001vz-Kr; Fri, 18 Dec 2026 10:07:00 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kmehltretter@gmail.com>)
- id 1xeZE2-0005CX-Vd
- for qemu-arm@nongnu.org; Fri, 18 Dec 2026 09:46:28 -0500
-Received: from mail-ed1-x535.google.com ([2a00:1450:4864:20::535])
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xeZXl-0001vF-JL
+ for qemu-arm@nongnu.org; Fri, 18 Dec 2026 10:06:49 -0500
+Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <kmehltretter@gmail.com>)
- id 1xeZE0-0007nH-Az
- for qemu-arm@nongnu.org; Fri, 18 Dec 2026 09:46:26 -0500
-Received: by mail-ed1-x535.google.com with SMTP id
- 4fb4d7f45d1cf-6ba12b00c76so2262733a12.0
- for <qemu-arm@nongnu.org>; Fri, 18 Dec 2026 06:46:23 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xeZXj-0001DN-Rv
+ for qemu-arm@nongnu.org; Fri, 18 Dec 2026 10:06:49 -0500
+Received: by mail-wr1-x433.google.com with SMTP id
+ ffacd0b85a97d-4ed5ab3b0bfso750548f8f.2
+ for <qemu-arm@nongnu.org>; Fri, 18 Dec 2026 07:06:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797605182; x=1798209982; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=WdZvUkW3wbCg1itlalLcXJJaQJMXeZrM327peQjxerE=;
- b=qpZPZdl30/IOZP+P33u33TAaU5Yx8wlHgBNUz9Wdn0ys6gQAcg42iD4xa3RcOo5fqy
- mSYzJW1D9HU80OK7KYunaQEAMgZz2OfQQfpgihHZLu5yoinhITJq4cHUmuHBUSl/4a1t
- 9ou7Qc90gw8agEk4bvJJvBk9mgvy7GvHDexzo4Z0lkyJi/PcrlMIgt6mMHv9gHKc4tPc
- 5w12C1lAwlg26kiAPNkLvd58I9c1GCLocJQquMS4WeI0GJO55I2k5413aluedYTeQTmH
- N/RFdJPtUYmm8OCjYvsZM+N+DfHH4XBWVrAr48D92ud1CUTYxMXl7W6B+S7KBQeUHY1d
- 21LQ==
+ d=linaro.org; s=google; t=1797606405; x=1798211205; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=3BvlQxF9NDxDpz4/dHBLEuf2N722mJm6/0S4gLGFqs4=;
+ b=h3wnjEMgf8TBAl2x31dC4TkdFW1Onc4t7WONdTHAcaOIGHjGsMmTt5IAx0THtf8+i/
+ jw3bEmrjfgcwVHexkmKngtB1t+b3VKD3X1h2XQnlQNZCKPCl5vf8facg7HvV5FNwBi0F
+ 0YMD5Gxsc7W2lSstiqj9YYfIhd0q0s23kG5IW9SmK2xLmeoO8pVcz4bMdxSfpE82LEBQ
+ SgIQCfRAefY2LvEJ/EZA7ECOQWoiUXF4zpYzndSzcMMR3Xzdnkulzq9Py55Xo406INSB
+ qR8udLGCqJRv6XrBmt5pTdh5+YzB+7nfomY3UN+rIkuIuTGRr6hLE5RfgNuFZmDQ9a9C
+ xLkQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797605182; x=1798209982;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ d=1e100.net; s=20260707; t=1797606405; x=1798211205;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=WdZvUkW3wbCg1itlalLcXJJaQJMXeZrM327peQjxerE=;
- b=LjnIrpFlSZ7+23wON9UfgapSycUcjd0VYLrqqN/42gdpRr/o5L9yry++bQTK11+vNH
- sk69f05mwapl5S4cb9vDBjQD2U7n05L6EW+dpehsU6wwUge4YEPH6ROHizY6BvUcnSBs
- IGsV5IstPlHv6ZIPgY9G50lpCePkeolBBgWbe3+v+J8VKwDV6xWjHJziD3nzdJtktdQH
- hBoC5UkXsq+FAimCjoI7xE+6kgzMuz/6FBc8q/f0At3eYz4DLond/n0u9eFhpoU8c5os
- RD4VtwAnHgwzsRXipHxY67FKOxiwtNbLQwoIOu/zGPn9pFBUYU2E9kGhJZYYYB+E24Ho
- fIrg==
+ bh=3BvlQxF9NDxDpz4/dHBLEuf2N722mJm6/0S4gLGFqs4=;
+ b=ee8rUAr6/UofV8vFCpTSLEq7so5imSaQDoIKulJMUrNlD9B9YzT1k+M5/XYJRuaoQI
+ hHBWcOZfABQJfbeejD31huBYcvHBZvdcOgXVCqiKYxV7rzKdi1rhCDN9N3VeOddiTmz2
+ HDN3kBpsNLSBDWGF8VlV85EXXzoMcGrgoU56DhQWlfNpjujavg1KCM7935/AknqNiEpv
+ si3hCb2hJKXTMiFMVAWdLpi3MM5KIwhm5n6Htzq59dCGbqcvHvVnEAek2E0zyjuReEWa
+ 0YeJjV0Kz34Bm/LhyuncsagV+Meg8seAoycRosuulwgRR9ml0nYpTKDXdckZuljNzlh8
+ 45Pw==
 X-Forwarded-Encrypted: i=1;
- AL+hErG52zlkAYwgnC0w2jUzLXg12zoIeuDPoSkHHB+h0uss5vvvYN7xXWqpBySPlAS8P/fe27nw008CIw==@nongnu.org
-X-Gm-Message-State: AB4q+uFhtcb7LZ1RYLVB5V1H+Mi3Q5vrjcL1akwN9Zbf4qYC1q4kr+zV
- vv3cED+FcPQ/g1vF0pS9eNTDns1j+HhMLfCHmcXq/e8OQGg/68EGRn/K
-X-Gm-Gg: AZFdTZdPNQPCzM0mmyXoe/UAhPLyWkDmm3voZzBuhNq2Z67gPbwizcZqOHpMExoKfsu
- Ta12DnEkqpFQpbE5r0yBTGIlTb/WUDj/lf8In7xp3S51asFi6s+5akk0q1SKvikusbwKMUngsAb
- D8G7Stz4CHCEZU9MXDoadhilvig+cOSqp6lORo7VhNE9kDZs1t20P6TcqaVUnv08m0YlvDPV0/o
- zHnbajcpUPHdyLznnV+ONSYF/p2801H2fmUBQeE3sWgxbFeuJJViLDFB9VKmPBiTWfH0aIffAOa
- G65k2pJIq+qGL2kZ08lceYA2FCI9DloELjChKb6m92EgE4D1dwToNg2lzNV2Xhlg+/O15WXXZMW
- /GUnc+kfs7Au8NdIEKbHa6MMZeD8JiLaYwdgY2S3t+0L3LLlwLNd28kGgQKP9TOitoIbaT1tawk
- WdrTOZEGU3DhLQbwfirB35sK1Mw4bvQ2vCO+Ea6GKc2YdtrcNXmFfZX4ZiQF/LPWhaauueINgJp
- O/zsiys536HX7wb6p+smMiJ5hOxiCDIpO7Ztc41hwlHbxwRe6gb6AzFWEBM68cHwlxAqSzn98i0
- SJaDx5Dvz86H3JnFgoTdMI0zWsODXCk1CckD3/gkRA/QuPf9061MHsajcU1GiXBYzd9WIu+mUQD
- SEGYXO0NNotBTGWoDASbR6TK1IfDJRrdfXzBWQ5Bp9AKfBwnpgfBsCwEPHEnw0dgk4Fc27B8KR8
- 7jbvvd1lfMe9GrOeTjSONIDRvkg2gD6S74XkGd+CxF1DJdwNOGdMmicOPObxU=
-X-Received: by 2002:a17:907:c64d:20b0:c58:f229:4522 with SMTP id
- a640c23a62f3a-c58f2294883mr114750266b.35.1797605182176; 
- Fri, 18 Dec 2026 06:46:22 -0800 (PST)
-Received: from localhost.localdomain
- (dynamic-2a02-3100-b03a-9601-50b2-6cdf-b5da-2866.310.pool.telefonica.de.
- [2a02:3100:b03a:9601:50b2:6cdf:b5da:2866])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ec0ebf1e36sm9463637f8f.59.2026.12.18.06.46.19
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Fri, 18 Dec 2026 06:46:21 -0800 (PST)
-From: Karl Mehltretter <kmehltretter@gmail.com>
-To: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
-Cc: Karl Mehltretter <kmehltretter@gmail.com>, qemu-devel@nongnu.org,
- Richard Henderson <richard.henderson@linaro.org>,
- Paolo Bonzini <pbonzini@redhat.com>,
- Peter Maydell <peter.maydell@linaro.org>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- David Hildenbrand <david@kernel.org>, Eric Farman <farman@linux.ibm.com>,
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>, Bibo Mao <maobibo@loongson.cn>,
- Palmer Dabbelt <palmer@dabbelt.com>, Cornelia Huck <cohuck@redhat.com>,
- Weiwei Li <liwei1518@gmail.com>, Ilya Leoshkevich <iii@linux.ibm.com>,
- Chao Liu <chao.liu@processmission.com>, qemu-s390x@nongnu.org,
- qemu-riscv@nongnu.org, Matthew Rosato <mjrosato@linux.ibm.com>,
- Xianglai Li <lixianglai@loongson.cn>, qemu-arm@nongnu.org,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Xudong Zhang <boxzxd@gmail.com>,
- =?UTF-8?q?Ole=20Andr=C3=A9=20Vadla=20Ravn=C3=A5s?= <oleavr@frida.re>,
- Song Gao <17746591750@163.com>, Alistair Francis <alistair.francis@wdc.com>
-Subject: Re: [PATCH 0/9] accel/tcg: attempt to fix TB invalidation for #4669
-Date: Fri, 18 Dec 2026 15:46:13 +0100
-Message-Id: <20261218144613.4022-1-kmehltretter@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-In-Reply-To: <20261217232203.679653-1-alex.bennee@linaro.org>
-References: <20261217232203.679653-1-alex.bennee@linaro.org>
+ AL+hErGoXWtbPKlHRIzcWO+vP4U+vuyBrfmhl8Xg8Ong9A+rPnLHsSDRZ5JpcWIDWyuXRfD6pkJpm/wY0g==@nongnu.org
+X-Gm-Message-State: AB4q+uFUTBKkH+VlzAv9AyKnw77wlSZmT68Ih98UhU8HRCFtoubORXBW
+ /sn5DGkqp7BONvhuulkUHt8j7PUoo4kHgM1ap6k/gPfMrcmH7y3sOnaqrO3Bkv2phMw=
+X-Gm-Gg: AZFdTZcCotYzqmB7QNxKLZG0I3Ln52nAd0jrKaKRwIDHYtaop76XQAVfKNOPryAv9Xe
+ zfv2ncTNFBEnVsBZXMl/R9yq4non8jPnSZ2Bb+OvQ8ncV9Jy9wU0JNkoqi8KZOrxvbHBXGjJQ3d
+ GqjeTpaVMYhbHrJGQ8qPCD9jhsDsOLHl1wTeEJk9pmVSBR3Y6sdhTqaAgQDq/v7Wppgx/3s5Kxm
+ lYAJCboIoZs3rmpc9mxy3f/0z9jiDiUfUKT69qNCcbQ658AuIFR3QTnGH5N/uGpQ73GNjeZFFLd
+ DFJx0tz0s7bgZhkLlQFS1BGVJPj+D8WravG7hdvp+2b7LmJCVidu5Fwa4TgR0B0SG6uHyKBalFR
+ ugziaBzsezmf/259u2lRdZqyQ1E30kIvWkLO4tCzduPcQd/iq+Yq1HxS9oAt2H79NqTHO1XqO10
+ Guockc7vmfBWhvvgRLPL9VyGczRkLAmbTutk4LVpoF7+HXpQrm9nywB6bIQ8JayhPdJvpdrhdWr
+ AymjUy7DevWK4Sy2VTKMHGUdFUK3N/c6gyEjjISK7URad3K56mXRrQ/urdz1LkZt0laI7bgRCdT
+ PhQsgycD9eaM+9d0rHbVCAch66UKSKR0PTK6DdTwqDCDegb8m8hMuxOCuDRnIbUOlstpRd8=
+X-Received: by 2002:a05:6000:454f:b0:485:8cc8:1f5f with SMTP id
+ ffacd0b85a97d-4ec2001b6fbmr7036486f8f.42.1797606404877; 
+ Fri, 18 Dec 2026 07:06:44 -0800 (PST)
+Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ecc78fd833sm8101901f8f.28.2026.12.18.07.06.43
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 18 Dec 2026 07:06:44 -0800 (PST)
+Received: from draig (localhost [IPv6:::1])
+ by draig.lan (Postfix) with ESMTP id EA8755F87C;
+ Fri, 18 Dec 2026 15:06:42 +0000 (GMT)
+From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: Peter Maydell <peter.maydell@linaro.org>
+Cc: Fuad Tabba <fuad.tabba@linux.dev>,  qemu-arm@nongnu.org,
+ qemu-devel@nongnu.org,  qemu-stable@nongnu.org,  Marc Zyngier
+ <maz@kernel.org>,  Xuheng Li <xuheng@cs.columbia.edu>,  Fuad Tabba
+ <tabba@google.com>
+Subject: Re: [PATCH 2/2] tests/tcg/aarch64: Add a test for the GICv3 running
+ priority
+In-Reply-To: <CAFEAcA8c8H5aWNLOxQTj6+1t2em_Z5h7CTrpDQXw-Msa36RK_g@mail.gmail.com>
+ (Peter Maydell's message of "Fri, 18 Dec 2026 13:49:44 +0000")
+References: <20261215161930.243705-1-fuad.tabba@linux.dev>
+ <20261215161930.243705-3-fuad.tabba@linux.dev>
+ <CAFEAcA8c8H5aWNLOxQTj6+1t2em_Z5h7CTrpDQXw-Msa36RK_g@mail.gmail.com>
+User-Agent: mu4e 1.14.5-pre3; emacs 30.1
+Date: Fri, 18 Dec 2026 15:06:42 +0000
+Message-ID: <87o6aiaarh.fsf@draig.linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::535;
- envelope-from=kmehltretter@gmail.com; helo=mail-ed1-x535.google.com
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::433;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x433.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -121,46 +111,73 @@ List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 17 Dec 2026 at 23:21, Alex Bennée <alex.bennee@linaro.org> wrote:
-[...]
->   accel/tcg: introduce STORE_GUARD and use in cputlb
->   accel/tcg: always protect code pages before we translate
-[...]
->   tests/tcg: add testcases for bug #4669
+Peter Maydell <peter.maydell@linaro.org> writes:
 
-With this series (tip fba0e962f1a1), a two-writer variant of the
-riscv64 smc-cross-modify test from patch 9 still executes stale code,
-in about 1% of runs on an arm64 host (also seen on x86_64).
+> On Tue, 15 Dec 2026 at 16:19, Fuad Tabba <fuad.tabba@linux.dev> wrote:
+>>
+>> Add a test checking that ICC_RPR_EL1 reads the priority of an interrupt
+>> acknowledged with the binary point set to its maximum, on the physical
+>> and the virtual CPU interface.
+>>
+>> AI-used-for: tests
+>> Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+>
+>
+>> +static int check_rpr(const char *name, const struct ack_eoi *res,
+>> +                     uint64_t intid)
+>> +{
+>> +    ml_printf("%s: INTID=3D%ld RPR=3D%lx, after EOI RPR=3D%lx\n", name,
+>> +              res->intid, res->rpr_active, res->rpr_idle);
+>
+> Using %ld and %lx for uint64_t variables is bad practice, though
+> we get away with it here given this code is only built for aarch64.
+> (In QEMU proper it will be a compile failure on some platforms.)
+>
+> Better to use the correct format specifier for the type (PRIx64
+> in this case).
+>
+>
+>> +int main(void)
+>
+> This main() function takes no arguments...
+>
+>> +  'gicv3-cpuif.c': {
+>> +    'cflags': cflags,
+>> +    'qemu_args': ['-M', 'virt,virtualization=3Don,gic-version=3D3',
+>> +                  '-cpu', 'max', '-smp', '1',
+>> +                  '-semihosting-config', 'enable=3Don,arg=3D2',
+>> +                  qemu_base_args]
+>> +  },
+>
+> ...so why are we passing it an argument in meson.build ?
 
-Diagnostic builds and a TLA+ model (not traced in QEMU) point to a
-store that checks the code protection without the page lock and lands
-after another vCPU has protected and translated the page. There are two
-ways in:
+The arg is the argument taken from boot.S to specify what EL we are
+aiming for:
 
-1. The TLB fast path: this is what fails with the series as posted.
-   With every RAM store forced through notdirty_write() and the
-   DIRTY_MEMORY_CODE test done under the page lock, 0 of 1200 runs went
-   stale, against 16 of 1200 with only the locked test.
-2. The DIRTY_MEMORY_CODE test in notdirty_write() runs without the page
-   lock: when it says "not code", STORE_GUARD has nothing to hold. It
-   fails in 179 of 400 runs once every store goes through
-   notdirty_write().
+	/*
+	 * The test can set the semihosting command line to the target
+	 * EL needed for the test. However if no semihosting args are set we will
+	 * end up with -kernel/-append data (see semihosting_arg_fallback).
+	 * Keep the normalised target in w11.
+	 */
+	mov	x0, SYS_GET_CMDLINE
+	adr	x1, .get_cmd
+	semihosting_call
+	adrp	x10, cmdline
+	add	x10, x10, :lo12:cmdline
+	ldrb	w11, [x10]
 
-Daniil Shushkov's skip-unprotect-code.patch from #4669 also removes the
-failures in this test (0 of 400 vs 9 of 400 with the flag off), at
-nearly twice the median run time here.
 
-The test, the diagnostic diffs, the run data and the details:
+>
+> -- PMM
 
-https://github.com/kmehltretter82/qemu-formal/tree/4669-store-guard-h4-x86/4669-store-guard
-
-Regards,
-Karl
+--=20
+Alex Benn=C3=A9e
+Virtualisation Tech Lead @ Linaro
 

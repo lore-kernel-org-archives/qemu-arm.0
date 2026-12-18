@@ -1,114 +1,141 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64807606A31D
-	for <qemu-arm@archiver.kernel.org>; Fri, 18 Dec 2026 02:57:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1AFC606A688
+	for <qemu-arm@archiver.kernel.org>; Fri, 18 Dec 2026 08:40:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CPLygbDg
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lrVy/xmA;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VRRMmPl2
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xeOAD-0003l0-VA; Thu, 17 Dec 2026 21:57:46 -0500
+	id 1xeTVU-0005Ph-Re; Fri, 18 Dec 2026 03:40:04 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kmehltretter@gmail.com>)
- id 1xeOAC-0003jn-Pj
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 21:57:44 -0500
-Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <kmehltretter@gmail.com>)
- id 1xeOA9-0005TA-JI
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 21:57:44 -0500
-Received: by mail-wm1-x331.google.com with SMTP id
- 5b1f17b1804b1-4bc287e4799so14262565e9.3
- for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 18:57:40 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xeTVT-0005P9-EO
+ for qemu-arm@nongnu.org; Fri, 18 Dec 2026 03:40:03 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xeTVR-0002wx-Fl
+ for qemu-arm@nongnu.org; Fri, 18 Dec 2026 03:40:03 -0500
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BI7Q0bn1844612
+ for <qemu-arm@nongnu.org>; Fri, 18 Dec 2026 08:39:59 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=qcppdkim1; bh=UQLpDemjyUsQZ5yTBEQfev
+ khzGcjxHdM3gM/QeRXUaI=; b=lrVy/xmANbzjuj5zHMOv9qF8CNN6rEps53a9zj
+ vABYKIuN2Ci2cQ2ZEqX6tKd3SvsDN3qQHoEXFL5GEBZ+naMe6LpcxVDPEMdyb0jS
+ 3aZ4cuIxW5cR8J02O0hop9cz13maOwMBnHVxxR4ieaY0s5G11wzLaNFhaVntU0ql
+ wwdWjkJg5TAfmdbiM311D7NRdaJ8cS1Hdgjs0LQH5Y/jkS5H9mCr0oIT8ffvobL1
+ HftJiHp6MQpT2yOP+CeRafS32lZCqZSZtQWgCNvDenOP+IQ9d2vEFSZ2hXrBMtZo
+ E0tYzdLOsE8D+dZm8JSbPYsJUFrZ8wP21qDNsdyqUUsUnd+A==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfp0jfp-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-arm@nongnu.org>; Fri, 18 Dec 2026 08:39:59 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id
+ af79cd13be357-93f26dd2165so545152785a.3
+ for <qemu-arm@nongnu.org>; Fri, 18 Dec 2026 00:39:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797562659; x=1798167459; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=w+3uceMQurNNzg39T2wSAoBtsZWNGNFQTdRpIgQgY1k=;
- b=CPLygbDgeUimrSpf3n0MPimDCZGLeecBd0EKpCAvgHex8s+Es6tDAvSJOreJdfco/8
- 8Z7ly7fYwN02EA0ZFpfYlGgkQHuCpuw5XYCQFgHUxH7wZXIVK/VGJn9WzZcU9g1k2oe6
- vHPHqIpVQXPU5+Lgl1f1xQXGk5E39X9BptPW5V7Dok32GS1V9WVKRgRYe3Sdam4VsCr3
- nuk3avmW4Wajyof+C7vGncw43jRMyU9cLQ/CoA65uT0N1FP9uVbsE98p5ou93vmq5P0X
- erNKYinDvkNvMb5EwHnEFAbQHuQj5NZ1kP730+itzj07wYFx5wOwcji/RuEWgftXStsv
- EYng==
+ d=oss.qualcomm.com; s=google; t=1797583199; x=1798187999; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=UQLpDemjyUsQZ5yTBEQfevkhzGcjxHdM3gM/QeRXUaI=;
+ b=VRRMmPl2yVwDhWNgIBx4EPR3z7OjdLYMuftjBuUzjQzT7VeCLvHMM89NHyE6FkZrXF
+ ate8QP0TYbAGSQrtDAQPXcbPcJ0u+ms2QO423zbPDjomQfOTX5mb2E6wNnW3R2IeaKsn
+ 7riUb3wWB2g9DvxEc/zZD4kNZJyIngTluPrhgsRCSJNFn/tlnAcrOseINO2AefgVb0P9
+ 94HfMBvl+OiyBI1kbjk9gSRt5Dbc68ZrPRXP9cOZB9Of+WMHg/W33tU0WibbZ1XaGhRi
+ xbEEidjO2MScZM9CPVxUBuYwaedovDjTTtlcFZjRIB9FEXVNtDnIkL9z8f4X4DMLqN/z
+ Zjaw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797562659; x=1798167459;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=w+3uceMQurNNzg39T2wSAoBtsZWNGNFQTdRpIgQgY1k=;
- b=b31ejrddRlh/jvnbycpLj4I+uci2w/PjPV7jXYUI72lBSFctnbJ8dxU7//Zh54xn4L
- CaBcT2RmHSgomJ4AitTjmHs16SYDM9HqSO+1VX6Eyc6gE4UqrXYize9EXMp7r0LhJa56
- Hrm5A3PGpNvTfcM3bBPQcBO11PXWI1yoXwbHfgiIFVtjDF4cMV1Jeh3JF816nxi2YNim
- 0Wijl1ojA78LkpiytAqI6UBN6skL5YvTiEMOUw370O0YPKzzZazhD2p0a2PzDzT6uKLe
- 7unylzHW/O8GQa5adru4kQ9Wdza9KsGV+8KGH+rRCeheiutUIQkN1PZMjCEcFVa+hI6O
- 8fjg==
-X-Forwarded-Encrypted: i=1;
- AL+hErENZt7LvL6AWqE1/LXx4fMWeYGrSEd80LjXBobyH8EVtOmB+kiAK3DqgHp2f4griyPt5RzJHv9Cfg==@nongnu.org
-X-Gm-Message-State: AB4q+uECz4alIEH4JQwDbHD5ode8uuBxWbhD9l4BKPw+fy0Y+QUuZzOt
- F5Eg89J/MJQ809KJwx9+Zj7EQkHXWXGFecmQrMo7oJxvTqJnMD6mpg5Y
-X-Gm-Gg: AZFdTZc+ALtixLXP49JxNrN8YYuV2NCyUFt/pvmh+DDyudctrBTI1oOya1PSB62b858
- F3iqNLuX4vcNOOEMNjfwL+AA24hgHWfnwx4ea0ph+ecCYd8a3i7H/Ef/al28n/C3Fjz42WWDXLg
- bdspoQ3WnE6hHxxyBnwB/Gy52goAgrMKUDPH9/BTr12lLb6iz5LkRdYIh1KLzawt8qEdjuYN0WW
- oviILBuUTDokTZa0JL6rJUxYIWlpmZNU+3Yyqvi2xuAlT+Nvn/+RZvTDMvmech9uS7jXXh/qQcP
- ssX53sNBokm9Tp2VWl4sC3q/zHjuYhMv7iGupKYP8w3uNQ99PBoyK0WNzzIbfUizRvI3rq1qEGp
- jKondR8S4PpN+oWC3gk4FbmYJ056O5+1bATtBuwsEBt6MC10HkYzjD4UhWeV69FJej3o+ImVnfF
- W8KQtP+6jfrrbmIG97et2ZF4FWROdNSGYVNKjGozSmPUn5DSCV9KtaKTnv8fNzMiCV6LqAHfV9E
- NTlT5b52bQmpJF2YHPUfXWpQJh6h/gWNO2TzsqRCD9IsVIdwRlLjDlDXvBC4DSV/SWwsNRv2QEo
- 5I0MNRJruQ5Khaloug70GXiUoP3BcZ2e0kkw86xItbAFgWhgc5MJkiKrSXWzYcI/EXmRPQaMQ3j
- SHu+6P7tcec5Gbmsa2la8Beg4hJoPiK3z+5KdEzQt358nqcRYVGNiAcqcGOabNr04VGowSfYEDz
- 8MNo9VdMNsHYKJEIlXHBupMn2F9xl24W7xxiPXjmhWi7GQGn7fOHvP9QENfrU=
-X-Received: by 2002:a05:600c:468d:b0:4bb:8711:fcb9 with SMTP id
- 5b1f17b1804b1-4bd9e0df273mr62464955e9.33.1797562658564; 
- Thu, 17 Dec 2026 18:57:38 -0800 (PST)
-Received: from localhost.localdomain
- (dynamic-2a02-3100-a1e4-7f01-2809-be6d-6308-2bf4.310.pool.telefonica.de.
- [2a02:3100:a1e4:7f01:2809:be6d:6308:2bf4])
+ d=1e100.net; s=20260707; t=1797583199; x=1798187999;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=UQLpDemjyUsQZ5yTBEQfevkhzGcjxHdM3gM/QeRXUaI=;
+ b=ufnxLEx9aeSnicyYgg9ZGUAdfOXlHRRqvYsDQZH4No2qkjWFknABlr2OgqDAe+o3Sa
+ jh50ppmeoFbhXkUMxLLIld0usGemWODnNYKNU7CsIUuW6Bm7757gMPF6Pda8WZJi1sNd
+ 4dwVWXK2MV/VIjOYODfuzAciqgYOpVmXPII8UJU77vQccMdAZBfMe5EcwHV1hOkgoeH7
+ n9jHvzmVdkWHqhrgLDDJDtub+4IIa4GyD/wQ3jhg/xBnkQn/Tz4EB5R3CiJCl5a0/xfQ
+ DS+m+kol5TaOOqVPN3VywzWAVPbsxpr/l2Yx0SaLChQ6QAxPlNJYfSeNsDdwmRcrW4L7
+ OT4Q==
+X-Gm-Message-State: AB4q+uHMGSKW3+ac1jEOwbwdSwTL+GlnoRplCzzWLgl+McduIkWj9NYx
+ dAh+D0Nacl1MI/t4x4QLijEYFLwXg1QfQHboDWym8ftYXq/SiSrk4m8ql6eWWl5/PpE+KcRpGpq
+ fNE9nQ3FIQ89bZef1F2Wp3A27G2hve+y5IOw7wcV38cUy29FThECQvCg=
+X-Gm-Gg: AZFdTZfdrs2iKH5fSOf4AJaETpBNLNYntWZI4640qsUMWsPex2QxAI/qRsGRGXzOm4o
+ XCSiXRMVXljRzX7oCyvGR6WAKR5saZzaYsgwhfHbIHSkNwQyM/7UbAyAlZ3znMlMjcyaS/tq9N1
+ Atvdn3yHPfmxjF4TMhZIV4FAX8ompgZCqN7s1hUvoYlIreYDVYl4UMs3jA6DtYR/yiSwHthaWPX
+ tolWKGAAvxF8FXqxqokbtPMtWcIW/+zMn66Ymiwl415kkM8KQnGvN/yPHicxKqx6+7kWi1MWOr1
+ LXay+jYdnnP240s0HqV3bAzBi9ZhZlru22GIKCyM5hTXYKa2XwmeNodSRsvad4uN+WxcYTs2cc9
+ ayRslF+gO+9y80vF7zBVK+vIRolsap41UghYwRzcnFT7zqYLWxWvUUN4rXCK4IObikrapRNFH1U
+ MElTuLX5pCjFpzZKL1irLBGT8y
+X-Received: by 2002:a05:620a:2808:b0:94c:9233:ed53 with SMTP id
+ af79cd13be357-94f0f7fbadcmr935451085a.3.1797583198795; 
+ Fri, 18 Dec 2026 00:39:58 -0800 (PST)
+X-Received: by 2002:a05:620a:2808:b0:94c:9233:ed53 with SMTP id
+ af79cd13be357-94f0f7fbadcmr935449285a.3.1797583198417; 
+ Fri, 18 Dec 2026 00:39:58 -0800 (PST)
+Received: from localhost.localdomain (pmd666.hd.free.fr. [82.67.153.177])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5ccbf3b0sm16701469f8f.58.2026.12.17.18.57.35
+ ffacd0b85a97d-4ea5be5c673sm17084374f8f.26.2026.12.18.00.39.57
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Thu, 17 Dec 2026 18:57:37 -0800 (PST)
-From: Karl Mehltretter <kmehltretter@gmail.com>
-To: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
-Cc: Karl Mehltretter <kmehltretter@gmail.com>, qemu-devel@nongnu.org,
- Richard Henderson <richard.henderson@linaro.org>,
- Paolo Bonzini <pbonzini@redhat.com>,
- Peter Maydell <peter.maydell@linaro.org>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- David Hildenbrand <david@kernel.org>, Eric Farman <farman@linux.ibm.com>,
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>, Bibo Mao <maobibo@loongson.cn>,
- Palmer Dabbelt <palmer@dabbelt.com>, Cornelia Huck <cohuck@redhat.com>,
- Weiwei Li <liwei1518@gmail.com>, Ilya Leoshkevich <iii@linux.ibm.com>,
- Chao Liu <chao.liu@processmission.com>, qemu-s390x@nongnu.org,
- qemu-riscv@nongnu.org, Matthew Rosato <mjrosato@linux.ibm.com>,
- Xianglai Li <lixianglai@loongson.cn>, qemu-arm@nongnu.org,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Xudong Zhang <boxzxd@gmail.com>,
- =?UTF-8?q?Ole=20Andr=C3=A9=20Vadla=20Ravn=C3=A5s?= <oleavr@frida.re>,
- Song Gao <17746591750@163.com>, Alistair Francis <alistair.francis@wdc.com>
-Subject: Re: [PATCH 5/9] accel/tcg: introduce STORE_GUARD and use in cputlb
-Date: Fri, 18 Dec 2026 03:56:50 +0100
-Message-Id: <20261218025650.52198-1-kmehltretter@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-In-Reply-To: <20261217232203.679653-6-alex.bennee@linaro.org>
-References: <20261217232203.679653-1-alex.bennee@linaro.org>
- <20261217232203.679653-6-alex.bennee@linaro.org>
+ Fri, 18 Dec 2026 00:39:57 -0800 (PST)
+From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+To: qemu-devel@nongnu.org
+Cc: qemu-arm@nongnu.org, Alistair Francis <alistair@alistair23.me>,
+ "Edgar E. Iglesias" <edgar.iglesias@gmail.com>,
+ Peter Maydell <peter.maydell@linaro.org>, Luc Michel <luc.michel@amd.com>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+Subject: [PATCH] hw/arm/xlnx-versal: Connect versal2 CRL to the SDMA and CANFD
+ devices
+Date: Fri, 18 Dec 2026 09:39:56 +0100
+Message-ID: <20261218083956.76462-1-philmd@oss.qualcomm.com>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::331;
- envelope-from=kmehltretter@gmail.com; helo=mail-wm1-x331.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+X-Proofpoint-GUID: rhxoDnfpdOtw1oIcszU4zOCTqAugg46I
+X-Proofpoint-ORIG-GUID: rhxoDnfpdOtw1oIcszU4zOCTqAugg46I
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzNCBTYWx0ZWRfX15hD7ekA1iGt
+ fvPnkh1OmqupJn191m4YWtdjU0mENvaN+79Zxd5dJct0E5cYQRzNuR5ki0xJqW5pHkDyqMOEy3r
+ qfsjPxHMS8KE78fXdDon8zVQoow8fSYAGj6tZPXrKV6ZybzuoGRcPgHgoLpafD6UPwyqf1iHsm8
+ jEbFiT0uiam8TBkPtgyN1BdHOLeFmNjLzg+KXpqCTam50l1iBaVizW24dj3zg04jDY73Tc8zuPq
+ RE8agBw3Z/8xahP694aPhSEH8Sq6RyP/KFGmwKMy53Jlu+A2ycMXeYMg3P3BoJaMNHh09KTsYAQ
+ Hwm2/ADjpqCBUJYpPwXqYxldCoTxesipAV/cqxe9zjudQdUh4M5f5SwqTrasMaKpSLN/wa2YZKu
+ DoRKvmklkD8PtAwKBDk3T0OpHG1kN6vgk8zDT5dqGc+Wz4aa/D/Ze+b8Eta525l1CQeqBVryZ2n
+ 6aeEOIUpWh3jh7gwuCA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzNCBTYWx0ZWRfXxLBIfLevfhzU
+ N3ZHzPmzoRb3/yosJdjzQDZq+kBOlRvuH2Bi4w6SLjNw0ns2TGJII45SyZyH4bbqo2CC3RUog7r
+ 31HG/lBs5G4k7f/QtImcwwmJMMlXalI=
+X-Authority-Analysis: v=2.4 cv=U60Hnuru c=1 sm=1 tr=0 ts=6b24f15f cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=GAG2nbxnuASmArLokisA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 phishscore=0 priorityscore=1501 spamscore=0
+ impostorscore=0 suspectscore=0 bulkscore=0 adultscore=0 clxscore=1015
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180034
+Received-SPF: pass client-ip=205.220.180.131;
+ envelope-from=philmd@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -121,71 +148,63 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 17 Dec 2026 at 23:21, Alex Bennée <alex.bennee@linaro.org> wrote:
-> + * Mark the scope of a helper which stores to guest memory, whether via
-> + * cpu_st*, atomics, or through a host address from a probe for
-> + * MMU_DATA_STORE. Any code pages invalidated by those stores stay
-> + * locked against new translations until the guard goes out of scope,
-> + * so a stale TB can't be generated before the stores have landed.
+The versal2 CRL has RST_SDMA and RST_CAN0..3 registers, but the
+SoC never linked the SDMA and CANFD devices to it, so their
+resets did nothing.
 
-The guard in this patch can deadlock QEMU because the page lock and
-the BQL can be taken in opposite orders:
+Link the sdma[*] and canfd[*] children, and rename the CRL
+"can[*]" link to "canfd[*]" to match the SoC device names.
 
-- On a vCPU: a store crosses from a RAM page with TBs into MMIO. The
-  guard keeps the page lock from the RAM part, then do_st_mmio_leN()
-  takes the BQL for the MMIO part.
-- On a device: its I/O handler holds the BQL and does DMA into the
-  same RAM page. tb_invalidate_phys_range() then waits for the page
-  lock.
+Offsets are from AM028 (CRL Module). Mapping RST_CAN2/3 to
+canfd[2]/[3] and RST_SDMA to all eight sdma[*] is unconfirmed.
 
-It needs both at once: one store from a RAM page that has TBs into
-MMIO, and concurrent DMA into that page.
+CAN registers are register-API devices (mr->dev is NULL), so
+accesses while held in reset are not discarded.
 
-I tested this with an x86_64 system test on the pc machine (-smp 4):
-- CPU 3 keeps running code at 0x9f000.
-- CPU 1 stores 8 bytes at 0x9fffc: 4 into RAM, 4 into the VGA window
-  at 0xa0000.
-- CPU 2 loops fw_cfg DMA reads into 0x9f800.
+Fixes: 9401022bcddf ("hw/arm/xlnx-versal: reconnect the CRL to the other devices")
+Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+---
+ hw/arm/xlnx-versal.c      | 5 +++++
+ hw/misc/xlnx-versal-crl.c | 2 +-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
-Results:
-- base: 20 of 20 runs pass, about 5 s each;
-- patches 1-5 only: 5 of 5 hang;
-- whole series: 20 of 20 hang.
+diff --git a/hw/arm/xlnx-versal.c b/hw/arm/xlnx-versal.c
+index facf92b45cc6..59f1eb416590 100644
+--- a/hw/arm/xlnx-versal.c
++++ b/hw/arm/xlnx-versal.c
+@@ -1693,6 +1693,11 @@ static inline void versal_create_crl(Versal *s)
+     crl_connect_dev_by_name(s, obj, "uart", map->num_uart);
+     crl_connect_dev_by_name(s, obj, "gem", num_gem);
+     crl_connect_dev_by_name(s, obj, "usb", map->num_usb);
++    if (ver == VERSAL_VER_VERSAL2) {
++        crl_connect_dev_by_name(s, obj, map->zdma[1].name,
++                                map->zdma[1].num_chan);
++        crl_connect_dev_by_name(s, obj, "canfd", map->num_canfd);
++    }
+ 
+     sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_abort);
+ 
+diff --git a/hw/misc/xlnx-versal-crl.c b/hw/misc/xlnx-versal-crl.c
+index af6bf912ad48..bf7befbabe1b 100644
+--- a/hw/misc/xlnx-versal-crl.c
++++ b/hw/misc/xlnx-versal-crl.c
+@@ -746,7 +746,7 @@ static void versal2_crl_init(Object *obj)
+     }
+ 
+     for (i = 0; i < ARRAY_SIZE(s->cfg.can); ++i) {
+-        object_property_add_link(obj, "can[*]", TYPE_DEVICE,
++        object_property_add_link(obj, "canfd[*]", TYPE_DEVICE,
+                                  (Object **)&s->cfg.can[i],
+                                  qdev_prop_allow_set_link_before_realize,
+                                  OBJ_PROP_LINK_STRONG);
+-- 
+2.55.0
 
-Stacks of a hung run, trimmed (655356 = 0x9fffc, 655360 = 0xa0000):
-
-  Thread 4 "CPU 1/TCG":
-  #2  qemu_mutex_lock_impl (mutex=<bql>)
-  #4  do_st_mmio_leN (addr=655360, size=4) at cputlb.c:2497
-  #6  do_st8_mmu (addr=655356)
-  Thread 3 "CPU 2/TCG":
-  #0  qemu_spin_lock
-  #1  page_lock
-  #3  page_trylock_add (addr=651264)
-  #5  tb_invalidate_phys_range (start=653312, last=653315)
-  #15 fw_cfg_dma_transfer
-  Thread 1 "qemu-system-x86":
-  #2  qemu_mutex_lock_impl (mutex=<bql>)
-  #3  os_host_main_loop_wait
-
-When it hits, QEMU hangs with one host CPU spinning. SIGTERM doesn't
-end it because the main loop is waiting for the BQL; only SIGKILL
-does.
-
-This was found during an LLM-assisted review with a TLA+ model of the
-locking, which predicted the deadlock before the test showed it. The
-model and reproducer are here:
-
-https://github.com/kmehltretter82/qemu-formal/tree/4669-store-guard-h1/4669-store-guard
-
-Thanks,
-Karl
 

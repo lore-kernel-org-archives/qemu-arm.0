@@ -1,111 +1,108 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 569AF606A6B3
-	for <qemu-arm@archiver.kernel.org>; Fri, 18 Dec 2026 11:05:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3675606A32D
+	for <qemu-arm@archiver.kernel.org>; Fri, 18 Dec 2026 11:10:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Op69cBoY
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=o2O0jXLn
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xeVmH-0003dz-Qs; Fri, 18 Dec 2026 06:05:35 -0500
+	id 1xeVqO-0004VZ-UI; Fri, 18 Dec 2026 06:09:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeVlr-0003WS-88
- for qemu-arm@nongnu.org; Fri, 18 Dec 2026 06:05:14 -0500
-Received: from mail-yx1-xb12c.google.com ([2607:f8b0:4864:20::b12c])
+ id 1xeVqO-0004VH-4f
+ for qemu-arm@nongnu.org; Fri, 18 Dec 2026 06:09:48 -0500
+Received: from mail-yx1-xb12b.google.com ([2607:f8b0:4864:20::b12b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeVll-0002zZ-5C
- for qemu-arm@nongnu.org; Fri, 18 Dec 2026 06:05:03 -0500
-Received: by mail-yx1-xb12c.google.com with SMTP id
- 956f58d0204a3-67ea52372f7so491160d50.1
- for <qemu-arm@nongnu.org>; Fri, 18 Dec 2026 03:05:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797591900; cv=none;
+ id 1xeVqM-0007jT-GN
+ for qemu-arm@nongnu.org; Fri, 18 Dec 2026 06:09:47 -0500
+Received: by mail-yx1-xb12b.google.com with SMTP id
+ 956f58d0204a3-6806c12999fso1729707d50.1
+ for <qemu-arm@nongnu.org>; Fri, 18 Dec 2026 03:09:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797592185; cv=none;
  d=google.com; s=arc-20260327;
- b=j7r2tikFA/sxNh7M0jSnvOwZ3OvYhQYBPjE9essn3yUmFl5I5IaVPYknESxbCVpZUo
- skSc1nmHsXZpEcFnEN+YHFaoTsHTEQd/2uxOCHY9HIGSoVA9jn6m2AIO+RcbDPRHboGR
- OO8Tr9aOcdbgn5Dh8uU2pAwwQk3paCU4cYlNfrNj/hGl6PWY9kngxxmTe6gcZAxK0u1n
- ZHd6TedK6U+aNsizJgT8bi1WVqYULw5uzdiY4yxfutw2+DC/fmb/X2SYMp2b8Eq1BLrd
- 4i+yukilsz8bW8i7Xf1A2u9XGCZmn0iaUEds6uP2YWI1qFTEjCF9SfsEGjwD45SdyeSE
- CqAg==
+ b=QpKSIuqIXxzXq4uZfpOAGU6Q3r3wMKiBTUnsW4jxrqUOmsRAP+pt8Wkmf5Elffz09a
+ xzsSO+6WYU79efvrrIAjfdJR782V7Pgq/Yks76ZQ9V7JZNQrkxrDEpBGdwZ2OdxHiQKK
+ 3rY3ixvPo8tXk+sXNooIn0R51GQPnPXZFsA2V4+n8IhCanQjLblKUDZ8KJTN8qrYixx3
+ Psch41DCzNu/ln04KOkjVZy+7bCt/ouRZ/9GFEU1x//zEGnsUwb4SiVXAW+0HGWDRsoR
+ pQoCbphvg/KJN2gtvOgd/u3tfXVZpnxLM/CpHGRG3uY8rVSb4EeTP7Gtsn2ovNMkjfxh
+ 1mbA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:in-reply-to:references
  :mime-version:dkim-signature;
- bh=Xt8C2Vn7qT05xzuReiaVz+UoXfz9nQBOdRAxZE6n8TM=;
- fh=7QbUvo9pMFQ722FxWtZ0OYwOOTLu1BeHMNqYbxAxiew=;
- b=TASZIy6V3a2DBnXS+21uNfRUpW3Q4aM3jo9e0SfCPlFJEWVm2XrIra+Sc+ySQYkalZ
- bkPzHYj/8xJ2g23v01hBXtkjkDVgfaNgREkc/kNoKw2wyb6bBa/y3JNN69RmIkRnoq+4
- pGAEgxEzPF/aG7XdG3kkj69GBDTtZlJq0qdefstNVQdGWa5GFk4UfbeaQuB+FhzGDSb7
- dfuSwRZb0ILSPtF5auNN7VwQrWseH3KL1jjk70xOl2RXMWdnj002FtxQ8gsUDigzUJSU
- 6fKJHOqBdej4AdlZ5k1fQD03e+uoj/cOfJThwKMS45qTKlSq0FpH/XDCZZRZv/xn/8qo
- X8Wg==; darn=nongnu.org
+ bh=7wpPTRORpc3sg+K8mbGHHZ+C/0TBT5wdwg+Iz4/Xsys=;
+ fh=i7vhAaavegq2er6wC1a8MnlUr/jjc5U0deBk7vzG7zI=;
+ b=o1ap6M0Qsck45qZ/3h/QU0Lrk3/fnZ5kIVZamkKao27x1eAIGkMGBieXTobmee3z0m
+ RkVatr6cMyMPU03QeSFFWdOhm0FElzq+zczaXIqB/zEomCMbBPju/ke2ssJYcc7UV+CZ
+ 47molEZOZ9/BZwwTA9txrEM18PITM+qEbnBx5I/awFyDOqkF0YmxCdWp5GmB1ziEx7lm
+ eyhI34AmaUO0svWe/zu6blLv1DW5fkIbBTt7xgTjOQTYcIMxaDNwhtHreiB7s8hz4NO6
+ VSMQgEOePY8IppUaRIgbbMf+ZACecMJs+AIGl+FcOLx9FTa5f6/qMwcE2jSDxyG/4IWb
+ O5pw==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797591900; x=1798196700; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797592185; x=1798196985; darn=nongnu.org;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=Xt8C2Vn7qT05xzuReiaVz+UoXfz9nQBOdRAxZE6n8TM=;
- b=Op69cBoYtuHqbcUHZ41huUh8KPArADk9R0g89GVMrzz3dMU1Zy2BNxJOIokq506KSs
- WBfyjQ1EQbeuVv8RuBb5EeWb3ZbjavnYtmXqvrIvwbnY0mvuL/eTUy+9VMfakRUcp/Rh
- wiLG+jGpdxsXH5f4ch3RWA3eDU3H6hwrZQTBpakIVWsO29nsiVl9Lzp01FglwyWGHVI0
- tI7ZtEcM+5MEmQhOOi+6Xq2zhmpUFWfMpYG3vFPTqSOPGzlgME+8TOvP6GJkTCnpVpql
- 24v9LuK/rdD1T4vfAPv0tfcUjDN4V7LCCJppGq7sr+zVvFV8wwHYyOAH1ctQejJoXhXh
- 1FKw==
+ :content-type; bh=7wpPTRORpc3sg+K8mbGHHZ+C/0TBT5wdwg+Iz4/Xsys=;
+ b=o2O0jXLnp7zivSIhLQaYVxrtWq7rvK4bE7Z1hf+130PS8K2/NBtyGeU/vZSVl6mV+K
+ rb5EE4Nk4EbS/6+3yKlODdbkBpjpP7Cko3teImQKquEIY7ctdWCldCTA8ngWc+vRyMu2
+ eyk6PzmHiAQHRgzdR8lQTMX1uZjQ823ZezNddCBLAGR8xGNaw+fSUasFfIwGDod7xdxt
+ RO6zwVKho2rWC5IPGyNmfNM5Rp3ztbYrXgG27H6qgxPIb3v1k6sdC9zBUJ+cSZScY/w2
+ 8URd/UTj9FJjXV1CpEAyPV98DkMujpsoUU1NGDWoVCy2CthK+s3u/YHtrzm5OtQJSMVi
+ JxNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797591900; x=1798196700;
+ d=1e100.net; s=20260707; t=1797592185; x=1798196985;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=Xt8C2Vn7qT05xzuReiaVz+UoXfz9nQBOdRAxZE6n8TM=;
- b=pusQ2LW4sFUIRZWZ3kllrSthQI7adGOPiZ3BuFoZiz3qvaupy7k09vixvWvoCWiLBu
- fx/5wvgGcrBwXYzOEtvozaN3Zz7wXnaJyqJEDgVCv67G5DfZdXuYSCBrYShhl7GhPQC+
- 81f4utdf8hWg5tcRqX2YkcMQ5x5WsofkQoV+zfvHEu/rYte0d5w/LMS//kZkcP9HTMPy
- 7gb8WwbwrmP19uQUojy+C/waSKj5vi9HG7Jy6/CnEKuODo/XGVk11RY7nVo/xHTcScLq
- AHAsTh4wx2/GN3rW2ztwXDmzcFughVjuFS771f/3q7+uxv9mOddEp4wc56hu09Q8E2u4
- 5Ccg==
+ bh=7wpPTRORpc3sg+K8mbGHHZ+C/0TBT5wdwg+Iz4/Xsys=;
+ b=YME/v4o/+/89iM+awoqDcjKH5eVUyIObwarHSYzBoG/j0Mc7QrNiV/YMsGyrOkY1lk
+ mLu5krwNRN2fUbNjdZdwfDqrVfzeDb0q8AZFpuvQqctccQ0VQpEYFzn1nnaEhfqBgMvH
+ 2LRubc4tHmVepUgNUzM5Nt9L49hHyCTKy4CKVujGX/9/z7ywKcUzSplTXDgx2Ra62fP9
+ LbejxFdQf7YqlCx0hHUDmsmfxMme3Ogza3i9NfJG7/mq9+rp3VXGl7Vs+TZHoNGp5MFw
+ cx/qiYUb5k5YCIoHE1u1+RS/Pw/Ae6Wcwg2F9WVc/Yy2slT/Osbt1SkHLlFw6pmFEfXM
+ Q9Mg==
 X-Forwarded-Encrypted: i=1;
- AL+hErFCgaPcc+UMkCN5YtlkEeD/J59no1G6mjUg5qHldVq0kPGT4jm+vdDuZ3SYyQMRocw9mzqZGGfwpA==@nongnu.org
-X-Gm-Message-State: AB4q+uFIIqpOqwpk8bmgiRASKmY8TIw8autaN7ezAvNz00pGF50Wp4p3
- xGUmdZ3ebaZ7HjO8bSkanvOZsJtfDfqA+K1Q99OVRo3OSu+GlaIPHPRDcKfH23gy5aqg+dH+1cP
- JKT9Bt5anRLvZv8wg/46oKEQ3JVM2dkYrZowdXgPXPw==
-X-Gm-Gg: AZFdTZf+qz76yAnCc5ZsnLbyhpb/zfUrUJK2M/8BXRQiB8gsHQUXlpgcAfwGcMzkTbu
- lZ4nwYV2ME1xNCTzYwt0Hmi9BGSYNb4pisvDxmNbds2iqVezHnpzmvi9rWS5c5ZiBcyDMztb3Zy
- XJ9dQj/mwK0HEFrcXJhGvpcYVFo4zJY/r9c1ePhqZos63vga3Am/a9StRLU8+FmpqoMPWMksRRS
- ne56jYwC01GXemJKZc45HwI8z1qtxWroo0iiKECFfnMKszHGscbrezKIQsiEOwUPpZs0OTVGt/V
- 5bS+TW/l0LbBt3je8HQB6C2e+GQHQP1Y9WqK8hPfklrmjlGLvWAX7zS5xeHwHbrWRVsb48ZxQEG
- oC9WXEssyZ7RM2EoSEKr/NLo/stdEkAFeqtraQ/MBWm8Y4kv9EgNNFHQs7HnsZV9NbnswKHf4X2
- +u3FlhFgxJOB/0zL8fdddWghJ9E6yncrzOZ6iefz3UvA==
-X-Received: by 2002:a05:690e:488d:10b0:680:73d8:5885 with SMTP id
- 956f58d0204a3-680bd4b1934mr1469819d50.11.1797591899675; Fri, 18 Dec 2026
- 03:04:59 -0800 (PST)
+ AL+hErFt6N1GhPb8IXi3cdettpbAsacty82D5GbGYhBKTx6+8hVeEuGLDDXDYx5Ba63uexZmFIRuPbHCWQ==@nongnu.org
+X-Gm-Message-State: AB4q+uEkiiv+ymUFtVjkUvk+KnDQ5A4M5vimWZ1xcPhbGMnFY5Xli4Gz
+ FG8QNd/tQfL/g/0SVU+8C6KCv8OlnA86013CE/e/zLM8umnANuLkb3leiV/IraERvqkAgxRT85u
+ O43WvGL3A5keWE8q6gIMSwKZEJgluucrIuIEjltA9/w==
+X-Gm-Gg: AZFdTZfRohmxAfGGYYmsRneklPXySUNFhIQdGnNBf9zKGCTa5q0zWoBvW7HodFv+Yx/
+ JWgWXCBAWshQ9Yz2FAsUpvRMNmYpgO6pd4/mPwET6gCRNJRyyaFpl0+iuLnuF1fKH1FoMImQBiX
+ lDGq8Hq6eu+Pxt6/BYedQAlAX4NcYq/lNQCFwDgwW5d6vyPl1H0eLa9eu9ehGI5Sdw2C+E2s92n
+ bPrq1187o4GYtSB582nddGh/Wlg188xjReUsV4P/6gW+oO4z44wEcJclcRiODwW9TvaK0xkytkG
+ IKaajbURJfAf3zyoyEQ3sdXGs/J3PwGts74uY49QiVuZFTiywemmd/9ldBCDZn4D12nAeO5alGx
+ dwgP06IufQuAwpLk6lSg2TDZ2Fsyw1VbNAqQcvH4VS7OCvoOTdHzANuyU6w1wKsDkZnl5ls7v+M
+ QL8U2SnV5kUjKeRtc4LpxwLVus3t8pL1BMaJ0Evh+tOA==
+X-Received: by 2002:a05:690e:168e:b0:680:490a:47b with SMTP id
+ 956f58d0204a3-680bd375140mr2096247d50.15.1797592185049; Fri, 18 Dec 2026
+ 03:09:45 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261118135631.3563037-1-rdondi@axiado.com>
- <BY3PR18MB461002AF05C1E42E741C0AF3B55F2@BY3PR18MB4610.namprd18.prod.outlook.com>
-In-Reply-To: <BY3PR18MB461002AF05C1E42E741C0AF3B55F2@BY3PR18MB4610.namprd18.prod.outlook.com>
+References: <20261217163242.393469-1-boxzxd@gmail.com>
+In-Reply-To: <20261217163242.393469-1-boxzxd@gmail.com>
 From: Peter Maydell <peter.maydell@linaro.org>
-Date: Fri, 18 Dec 2026 11:04:48 +0000
-X-Gm-Features: Aa3M54qkRkSFHhoAWYfiZSPEbvUCFMz9wDg98HpoH1_5x4HMcrBKA97pSQ_OOf4
-Message-ID: <CAFEAcA9Y4Eo7tajoOaC=1XEf3uP3MOiXoKUW54XKbT5Z5uQS1w@mail.gmail.com>
-Subject: Re: [PATCH v2 0/2] hw/net: Add Axiado HCP network model for SOC
-To: Ratan Lal Dondi <rdondi@axiado.com>
-Cc: "jasowangio@gmail.com" <jasowangio@gmail.com>,
- "pbonzini@redhat.com" <pbonzini@redhat.com>, 
- Kuan-Jui Chiu <kchiu@axiado.com>, "qemu-arm@nongnu.org" <qemu-arm@nongnu.org>, 
- "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>
+Date: Fri, 18 Dec 2026 11:09:33 +0000
+X-Gm-Features: Aa3M54onpLxwWA0SrqM73O-aYs_Pk17YqfJrK4xeCUYKv6YHtfEAdvoPBYzTbQo
+Message-ID: <CAFEAcA_wPJvmwD7DLjNZZZ7D=Y2iYZUOV0jeDmMSRoSZ_n6k8g@mail.gmail.com>
+Subject: Re: [PATCH v2] target/arm: Avoid 32-bit shift overflow in
+ tlbi_aa64_get_range()
+To: Xudong Zhang <boxzxd@gmail.com>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org
 Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b12c;
- envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb12c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b12b;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb12b.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -117,24 +114,45 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 15 Dec 2026 at 07:30, Ratan Lal Dondi <rdondi@axiado.com> wrote:
+On Thu, 17 Dec 2026 at 16:32, Xudong Zhang <boxzxd@gmail.com> wrote:
 >
-> Hi Jason, Peter,
-> Gentle ping on this v2 series.
-> Could you please take a look when you have a time?
+> In tlbi_aa64_get_range(), num, exponent, and page_shift are all
+> 32-bit unsigned ints, so:
 >
+>     ret.length = (num + 1) << (exponent + page_shift);
+>
+> performs the shift in 32-bit arithmetic before widening to uint64_t.
+> With FEAT_TLBIRANGE, num is in [0, 31], scale is in [0, 3]
+> (exponent = 5 * scale + 1 in {1, 6, 11, 16}), and page_shift is in
+> {12, 14, 16}:
+>
+> - For 4 KiB granule (page_shift = 12) and scale = 3 (exponent = 16),
+>   num = 15 yields 16U << 28 which wraps modulo 2^32 to 0 instead of
+>   4 GiB (and any num >= 15 truncates).
+> - For 16 KiB granule (page_shift = 14) and scale = 3 (exponent = 16),
+>   any num >= 3 overflows 32 bits.
+> - For 64 KiB granule (page_shift = 16), scale = 2 with num = 31 wraps
+>   32U << 27 to 0, and scale = 3 shifts a 32-bit unsigned int by 32,
+>   which is undefined behavior in C.
+>
+> Cast (num + 1) to uint64_t so the shift is evaluated in 64-bit
+> arithmetic (maximum shift count 32, maximum length 32 << 32 = 128 GiB).
+>
+> Fixes: ab1cdb47bf89 ("target/arm: Introduce tlbi_aa64_get_range")
+> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5101
+> Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
+> ---
 
-I do not at this time have enough bandwidth to review any
-patches in the "add new Arm board or new device to an Arm
-board" category. Where patches are reviewed by some other
-established QEMU developer I can merge them via target-arm.
+
+
+Applied to target-arm.next, thanks.
 
 -- PMM
 

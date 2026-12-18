@@ -1,112 +1,111 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D735F606A32D
-	for <qemu-arm@archiver.kernel.org>; Fri, 18 Dec 2026 09:34:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2A07606A32E
+	for <qemu-arm@archiver.kernel.org>; Fri, 18 Dec 2026 09:48:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vkjupyR7
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yFSVqLmq
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xeUMF-00044G-VG; Fri, 18 Dec 2026 04:34:36 -0500
+	id 1xeUZ4-00012e-Mt; Fri, 18 Dec 2026 04:47:50 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xeUMB-00043l-QY
- for qemu-arm@nongnu.org; Fri, 18 Dec 2026 04:34:32 -0500
-Received: from mail-ej1-x62d.google.com ([2a00:1450:4864:20::62d])
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xeUZ3-00012M-E4
+ for qemu-arm@nongnu.org; Fri, 18 Dec 2026 04:47:49 -0500
+Received: from mail-yx1-xb133.google.com ([2607:f8b0:4864:20::b133])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xeUMA-00026i-0f
- for qemu-arm@nongnu.org; Fri, 18 Dec 2026 04:34:31 -0500
-Received: by mail-ej1-x62d.google.com with SMTP id
- a640c23a62f3a-c56c646b924so53742666b.3
- for <qemu-arm@nongnu.org>; Fri, 18 Dec 2026 01:34:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797586468; cv=none;
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xeUYz-0003ZM-DC
+ for qemu-arm@nongnu.org; Fri, 18 Dec 2026 04:47:47 -0500
+Received: by mail-yx1-xb133.google.com with SMTP id
+ 956f58d0204a3-6806ed4e83aso444557d50.1
+ for <qemu-arm@nongnu.org>; Fri, 18 Dec 2026 01:47:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797587262; cv=none;
  d=google.com; s=arc-20260327;
- b=oLOH43CJjB2+/x1x1lkvawCiQJY6PHjWDybK1JTvABAoi4jVeMpdPz53CfRgwY1LgN
- W+4v63ujwHbyerhEQhgyBn1f1UaQ7qAyc3tqTSWfTz0UTf6uzod9Fi6R8Gb3tlvKrunw
- +feKCVwYxpjyLkf45Gx1R+IqaH6qPDFVV+cgf3lZmBWUsFdZ+Y0G5qwdGicr0d80lokZ
- UjiM93SGg7h6i4JouNbUiznQECvgxtAL0YZtkR7AgMvaw+0ksJvAnA3mgnsA4F1uDtEC
- XryIqgPDd71EV+X9SlWBs+XdD38TC+8bbBjTP3m4qPgQZAWN8Px0KKL9GSbNlB0BhEau
- ljhQ==
+ b=V7cvzE6g/XFW3rspfEn5WU60WKMGXyuafNzAjMDm0Jee7Lk5wJzlbOksqJWLczGDne
+ eIo00+hjkcQ9wK5R9mL7Px7Jhn45SfEsKMt3pHP+DRp0iLN3wrxyxNr0AH16YfvJ8R6T
+ cdqRC+NfwwYqpoqwCg550lVEu9qgrvcnS/1EK2+Z6zwr/Wu99AQtzHR5cO3QgGx3GfHe
+ wNkxcrJ2V/FZqDM2b1LBurnWjyy3Wc/3QqzPE2bu7/dpBn3jqoV3dqogEeZYeBZ0CJBR
+ iY+0B7YPizQ6GzEeYEIZDGB6DuGaKwgEVuIv39pDqWEBDIZOcbFOnCj8nlFVXPljzmDR
+ 7sCw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=JxBhUucXQVYUzvoGYOpRd6ATkFdDbpH81Bvx3HPCwqg=;
- fh=vBrOFv4JnWrCCBUn/iZrYTOCv1L3TE+MXqYt7IV83c4=;
- b=ojWasc1BcpCsU/SCHryEjUDJZA6D+q0B56tbCcJeDWI6piFxMXQsNqWeYBiEHW/OBj
- INOJx9zPPa3p7PDXc19VriN1riBGFEKfDQ2kJKZmJWpXuB8fePISH5U7Zg6cFjgF938Y
- ogYcWtYyDXQ6fPoVDlDIlWhzN5yzv+PTfVdHkQDb5LoCdNqHSA/VNZRCz59V34xUxSP3
- yaLt1vXFtxE5kHYmTTC4Wa1QQGers4xK7U/RZwE23btGmGo34xJkQPNdYcklptTzK05i
- 11WVJhQmlYMcIo18NIiYEwC/OYP6sE5/cRkieRJyvSKQbszYTUktwNpxeqjsyb6OncPV
- pEoA==; darn=nongnu.org
+ bh=tS0dWgA6uETfPUeibPfH72I1aMhRzA88Y0LkvuHyy20=;
+ fh=SEV+XkvZ9NqIlrs+6/yxiBNuhxHA5VaErXxDGfOZ3g0=;
+ b=dmX+IpzVvBjAHnFUpejzhunJfHXQuGKCo/w4978e+k6wAglioAW6V4EcH+9TQA2VHW
+ ejWetePeIOqER8ShAmk7pvPPJiz4snyVOIsbjoRyyxLysJ0jI1RpsW8lzIv5HPi+W+YI
+ kjwdia/nyslSzhRPeRWMH8XA2FBXbJ+nZduc/IMA9AriAbBv/9PqUnmaEClyNb3SlPCL
+ +hgA23UMbbUdS7Qi4yMuPG1epIJDU7IZa4s5dwdcFVj1Klhs06seu4brQ6vZuZ9tJsXW
+ ow9De24/dqRvJfS5yGU71HzNDkfeilocJimmQdT4Y/kllc5j2whFt98Kba4kccvKPYrB
+ WvTg==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797586468; x=1798191268; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797587262; x=1798192062; darn=nongnu.org;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=JxBhUucXQVYUzvoGYOpRd6ATkFdDbpH81Bvx3HPCwqg=;
- b=vkjupyR7N2A19tz+Xk8ZD4G79Pq1In6gXxS7/P5uICNfRGrF3S5rIq6OBL1wZxdilu
- T3EK7r132lghP/tDkf4vozuMniqjeGXQCOKlYpPwp88QeWv+S7S5uh6fQKt1GL3b8cQN
- onEUEpnUA0+UKELGfzoAjewB8++OM9EHxKZQH8Ln8BqEPvcl8zyDU8UUBJb+KMRW/dnA
- oTObTVKrpksgUwWckm6oaQijhMwNxFyx0hETGr/CZ05j3w9DMGcAFHBfAWnJytf5R8Ib
- 1ghuzgwFKQttAqp5llFa+EeHOqH6AnFTLxyVrfggsXqYhfsSaiyjh6Cd6+TZ/vGesupe
- SUjw==
+ bh=tS0dWgA6uETfPUeibPfH72I1aMhRzA88Y0LkvuHyy20=;
+ b=yFSVqLmqSX/MIm3ZcaVVm1TdXWD9WVsTQlN/DtC1MQb1uvF4CJMmxRttpyQymkPawK
+ cQ5/BWgrcW5MBrYNaEsfJIsDTJoKpnRhodBxCah5E+ylDDdxYBVJ+tUhlA2/1fJH0tQK
+ om0uILzJIbHok1VymrSc1Ktbfh5zE4eEqFQhz3S1Tkc2pea+wq88iOawSTDDYGGqxZp/
+ 97XDOg9tTqNbTbs6aBbU5rDgy2NTyMs1WOPAkelUr+SglLqrNLXuWnZ3KVE7oZFawVhL
+ V/ccKnumx4YmR+VJCe1uFxtI/LhySQffkkg7tfpUQSTetbUnxHDb5K6aNf2kAFHD+PyL
+ npbw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797586468; x=1798191268;
+ d=1e100.net; s=20260707; t=1797587262; x=1798192062;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=JxBhUucXQVYUzvoGYOpRd6ATkFdDbpH81Bvx3HPCwqg=;
- b=okHVDMacfjUE6FdMgLI02Te8sAJEp/w85RLTCvUbsYoKly4smC7aWxMmsp/BBodbIU
- 6VCt5xrUMC9I5sJZpl8x2TiPqL+BFxO7z/Wa6UBbQtGH8cp8AWabeSq0baofcSndPum8
- Uh3UZGWJgvfDX2T5hi3akIwMfAqInpLhrrYeaq0CE4Io1750Lt8omY34wF2a86nWKFg3
- dJ9wJOynoty/x5+dZZihThdWzFFSN7eMVcE0j4CDzQdj1iemt3Qzsu5mBHUEmKbaITWw
- WlCvvGco5gwQ66Zx/MeWX3EL6NGndbOczt7YboLMXW1LbNvULSk7oRNR43wQbIrxTQyI
- 5buQ==
+ bh=tS0dWgA6uETfPUeibPfH72I1aMhRzA88Y0LkvuHyy20=;
+ b=PUfhfIX8pCpY9cLFdw0GaqthF2lCbvumsvtymfwrRVF6AhPitSaV08UeN1T7ECderj
+ 4+xQtGDFPsllHILqDpJ50J4uLY8gWWKPmouY6FVAWRojYGi+nvyhiFY8PdVoSIkxTHiu
+ ldQ08WlP/FJTEPC7SXr72NpLmgU3aqb7VudNN/rZuWmSVYJYpc2Xiwa4pdGyZNHwAZyQ
+ 2X1P1WfSKQhJHF+Hilno+C9p27SqOiq7cLl5TEArB46673aEjKXO7QczdasIkOY2H4LW
+ BHykLSzRPFkGtA5SDFuNgTzBIy/szd3ljO2orPZvAae7r6ceEAFDgM2dh8Jc/OC38LMT
+ Kg9A==
 X-Forwarded-Encrypted: i=1;
- AL+hErGTmlXH/MA4sb+K75XgMsNf3pEwk4sltNiOSVzUHRlRguc37/tBfCwXjEKfcs2KSZkvUyx/dvV4HQ==@nongnu.org
-X-Gm-Message-State: AB4q+uFDOokhqNqnU8V8pJnzsRoZ+lRold7B7mo2TzbcUSC56vfVUo7n
- XrQJsvwBllfd8MZLc+AvuSIO6nZ19u+s6YZv8rrgR9RnEDlUKyDrRWk2lHCFGvhtR5NDxlIEu/w
- m+anJXzpmxk5R0x2xEMK90H8LSAFlfBc=
-X-Gm-Gg: AZFdTZdSfk2TgpAK0IMRqlXNhmTzUAaIhhxmSIE9tZcXIGO7JD1wzs2i6iMRtM/iK0e
- 5cyQ8ReUCHafQVc/sGEw/zQRTTayG2xUXq3DVHyOGtoJ/ffq02LWYVuFVdctHQ04ULkFYKB0kQF
- nWTAl4BumNvbvyY0ipk/FnxJbkRoTSdYOeJJ18zJlbH+5hA9pttfhIHAwxJVTcGbNXJeSpV8FEl
- Nn/dtuZl3oj/GU1Z1biTAlconPNa7eoF4SkDhHndjlcV2BKfQZXfarIXk9Zw1xhx9WChRgRoci0
- pE4NzLKlvHmbHli0+mTHC0U6Ks18bNAPOMWB0djW4HNv5GN59rK7p1LlD9cMZK7RdB/cbWsKajY
- dyJ0k3ypy5ZYjMizfz6BYp32u1YJhVUeAC9Ftx/F+KBHHtb5sZyYmZRkBf4+gKkRCPE3s/Zt8BD
- IpUujP32Y0hCJCfGDjYBvAL7GvZqQrFNc=
-X-Received: by 2002:a17:907:2d91:b0:c55:854c:3742 with SMTP id
- a640c23a62f3a-c56a3700bc2mr322378166b.22.1797586468045; Fri, 18 Dec 2026
- 01:34:28 -0800 (PST)
+ AL+hErH9fv/zoL4cUwcwa0gMleMIEPbUCZyHR5pZGk5zIaErAcps6LlnDaaXu8OmN1ZuwRg/KM3Pc5JnFg==@nongnu.org
+X-Gm-Message-State: AB4q+uE2CmN2uENCeWXQozyO8Q6hgnlNL1DjGUzoj/BtVX/0j68cpNSz
+ KnXu8ivGMcP/YvIXOFrYZxkHeFBSTsDsuzsiCvkNeYIS15VPTT+63wZZwzPvTwYHRQjYZr8ThLE
+ CY7a/2KFqtGh5Z0c7KWnE5ZIzj/dZDmBQ6PR2PxHwMw==
+X-Gm-Gg: AZFdTZcw47Ztng8Wht8GcLQzP8pUqWuTVixfhUnsWd6eYz6A3C575W7DxzWehdgTbDo
+ H0tzOGZZTZ6KWnT5q4mu+agYgWvEySnoARzh52toOp5zFSeTCu8m1VfXsEeNz9kqdx654jqk9dy
+ S5yzdeFx13iFisFl8n4vhIyCtTUkENRnKBmIY+3fE7e7EtZd0F7KE2k3DGwnzZO/09KnckZ7B3G
+ 3tsbtITIH82dqp4pSmzsJXeTGZimvQGOKthOq755kGN7Fz9dNGOdMnDXdWQdz2vb3LDekH9reJ7
+ VRP2kBjPd0GyZU1aVJqWSwzCicSKjAIb41F3l6OTmBXOEAhxDvl9w9sZZeFvmczQonAH6wuQxET
+ LTeQzwBbZjw5dsssizJ/upuoNpKNawj2tH0N2TR+4ASWRd+GprEeaIF+WR9fjDXPcPLxyzjjrYJ
+ LISLJ+rjoeOp/63fitGNBVrsHtXZ0bWb3vAIuQYRmFDQ==
+X-Received: by 2002:a05:690e:80c:10b0:680:ca4f:9f14 with SMTP id
+ 956f58d0204a3-680ca4fba9emr887574d50.44.1797587262017; Fri, 18 Dec 2026
+ 01:47:42 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261218083956.76462-1-philmd@oss.qualcomm.com>
-In-Reply-To: <20261218083956.76462-1-philmd@oss.qualcomm.com>
-From: Alejandro Lucero <aleszlucero@gmail.com>
-Date: Fri, 18 Dec 2026 03:34:15 -0600
-X-Gm-Features: Aa3M54r0UjrUClzW0-OPoYC1PO7To4vRv4xl_Xc14SOfL4lDmp8MLuO5fYYGnOM
-Message-ID: <CAHDi9tqJ3qJi2=aFw+AeK6D-mc3suD40GPjPLKkp_Odr6Zo63w@mail.gmail.com>
-Subject: Re: [PATCH] hw/arm/xlnx-versal: Connect versal2 CRL to the SDMA and
- CANFD devices
-To: =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>
-Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org, 
- Alistair Francis <alistair@alistair23.me>,
- "Edgar E. Iglesias" <edgar.iglesias@gmail.com>, 
- Peter Maydell <peter.maydell@linaro.org>, Luc Michel <luc.michel@amd.com>
+References: <20261012165840.99050-1-gilles.grimaud@univ-lille.fr>
+ <20261012165840.99050-2-gilles.grimaud@univ-lille.fr>
+ <87zeu3a2nh.fsf@draig.linaro.org>
+In-Reply-To: <87zeu3a2nh.fsf@draig.linaro.org>
+From: Peter Maydell <peter.maydell@linaro.org>
+Date: Fri, 18 Dec 2026 09:47:30 +0000
+X-Gm-Features: Aa3M54oMB-wSTldGeAWtF_zVVjGwBg81d2VFC8_mLN3AdjXXkO_XOsZFvE-Bvmg
+Message-ID: <CAFEAcA9sTy2ch+9X_iVu10r0JYy6zZqnGbovLsDgmmH1xGHYLg@mail.gmail.com>
+Subject: Re: [RFC PATCH 1/9] target/arm: add Cortex-M0+ CPU type
+To: =?UTF-8?B?QWxleCBCZW5uw6ll?= <alex.bennee@linaro.org>
+Cc: Gilles Grimaud <gilles.grimaud@univ-lille.fr>, qemu-devel@nongnu.org, 
+ "open list:ARM TCG CPUs" <qemu-arm@nongnu.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::62d;
- envelope-from=aleszlucero@gmail.com; helo=mail-ej1-x62d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b133;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb133.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -120,94 +119,111 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+On Thu, 17 Dec 2026 at 23:49, Alex Benn=C3=A9e <alex.bennee@linaro.org> wro=
+te:
+>
+> Gilles Grimaud <gilles.grimaud@univ-lille.fr> writes:
+>
+> > The Armv6-M Unprivileged/Privileged Extension is optional. While the
+> > Cortex-M0 does not implement it, the Cortex-M0+ may - and the RP2040
+> > Cortex-M0+ configuration in particular provides this extension.
+> >
+> > Add the cortex-m0plus CPU type, with explicit initialization of all
+> > architectural state. Enable ARM_FEATURE_M_UNPRIV (introduced by commit
+> > 285e929908) and set the MIDR used by the RP2040. All ID registers are
+> > initialized explicitly, and their values inherited from Cortex-M0 have
+> > been verified to be appropriate for Cortex-M0+.
+> >
+> > Note: The MPU is optional on Cortex-M0+, so we do not configure the
+> > default 8 regions in the CPU type. The RP2040 machine correctly sets
+> > mpu-ns-regions =3D 8.
+> >
+> > Signed-off-by: Gilles Grimaud <gilles.grimaud@univ-lille.fr>
+> > ---
+> >  target/arm/tcg/cpu-v7m.c | 33 +++++++++++++++++++++++++++++++++
+> >  1 file changed, 33 insertions(+)
+> >
+> > diff --git a/target/arm/tcg/cpu-v7m.c b/target/arm/tcg/cpu-v7m.c
+> > index 48b31d5eac..975c712b61 100644
+> > --- a/target/arm/tcg/cpu-v7m.c
+> > +++ b/target/arm/tcg/cpu-v7m.c
+> > @@ -76,6 +76,37 @@ static void cortex_m0_initfn(Object *obj)
+> >      SET_IDREG(isar, ID_ISAR6, 0x00000000);
+> >  }
+> >
+> > +static void cortex_m0plus_initfn(Object *obj)
+> > +{
+> > +    ARMCPU *cpu =3D ARM_CPU(obj);
+> > +    ARMISARegisters *isar =3D &cpu->isar;
+> > +
+> > +    /* Architectural state: M-profile, v6-M, with unprivileged extensi=
+on */
+> > +    set_feature(&cpu->env, ARM_FEATURE_V6);
+> > +    set_feature(&cpu->env, ARM_FEATURE_M);
+> > +    set_feature(&cpu->env, ARM_FEATURE_M_UNPRIV);
+> > +
+> > +    /* MIDR for Cortex-M0+, RP2040 variant */
+> > +    cpu->midr =3D 0x410cc601;
+>
+> Hmm I'm seeing:
+>
+> FAILED: libsystem_arm.a.p/target_arm_tcg_cpu-v7m.c.o
+> cc -m64 -Ilibsystem_arm.a.p -I. -I../.. -I../../common-user/host/x86_64 -=
+I../../linux-user/include/host/x86_64 -I../../linux-user/include -Itarget/a=
+rm -I../../target/arm -Isubprojects/libvduse -I../../subprojects/libvduse -=
+Iqapi -Itrace -Iui -Iui/shader -I/usr/include/capstone -I/usr/include/p11-k=
+it-1 -I/usr/include/libpng16 -I/usr/include/pixman-1 -I/usr/include/spice-1=
+ -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/us=
+r/include/sysprof-6 -I/usr/include/libmount -I/usr/include/blkid -I/usr/inc=
+lude/gio-unix-2.0 -I/usr/include/spice-server -I/usr/include/slirp -I/usr/i=
+nclude/SDL2 -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr/include/=
+harfbuzz -I/usr/include/freetype2 -I/usr/include/fribidi -I/usr/include/cai=
+ro -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/x86_64-linux-gnu -I/usr/inc=
+lude/webp -I/usr/include/cloudproviders -I/usr/include/atk-1.0 -I/usr/inclu=
+de/at-spi2-atk/2.0 -I/usr/include/at-spi-2.0 -I/usr/include/dbus-1.0 -I/usr=
+/lib/x86_64-linux-gnu/dbus-1.0/include -I/usr/include/vte-2.91 -I/usr/inclu=
+de/virgl -I/usr/include/cacard -I/usr/include/nss -I/usr/include/nspr -I/us=
+r/include/PCSC -I/usr/include/libusb-1.0 -I/usr/include/fuse3 -I/usr/includ=
+e/pipewire-0.3 -I/usr/include/spa-0.2 -fdiagnostics-color=3Dauto -Wall -Win=
+valid-pch -Werror -std=3Dgnu11 -O2 -g -mcx16 -msse2 -D_GNU_SOURCE -D_FILE_O=
+FFSET_BITS=3D64 -D_LARGEFILE_SOURCE -fno-strict-aliasing -fno-common -fwrap=
+v -ftrivial-auto-var-init=3Dzero -fzero-call-used-regs=3Dused-gpr -fstack-p=
+rotector-strong -Wempty-body -Wendif-labels -Wexpansion-to-defined -Wformat=
+-overflow=3D2 -Wformat-security -Wformat-y2k -Wignored-qualifiers -Wimplici=
+t-fallthrough=3D2 -Winit-self -Wmissing-format-attribute -Wmissing-prototyp=
+es -Wnested-externs -Wold-style-declaration -Wold-style-definition -Wredund=
+ant-decls -Wshadow=3Dlocal -Wstrict-prototypes -Wtype-limits -Wundef -Wvla =
+-Wwrite-strings -Wno-missing-include-dirs -Wno-psabi -Wno-shift-negative-va=
+lue -isystem /home/alex/lsrc/qemu.git/linux-headers -isystem linux-headers =
+-iquote . -iquote /home/alex/lsrc/qemu.git -iquote /home/alex/lsrc/qemu.git=
+/include -iquote /home/alex/lsrc/qemu.git/host/include/x86_64 -iquote /home=
+/alex/lsrc/qemu.git/host/include/generic -iquote /home/alex/lsrc/qemu.git/t=
+cg/x86_64 -pthread -gsplit-dwarf -fno-omit-frame-pointer -fPIE -isystem /us=
+r/include/mit-krb5 -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=3D600 -DNCURSES_WIDECH=
+AR=3D1 -D_REENTRANT -DSTRUCT_IOVEC_DEFINED -DCPU_DEFS_H -DTARGET_ARCH_PREFI=
+X=3Dtarget_arm -DCOMPILING_SYSTEM_VS_USER -DCONFIG_SOFTMMU -MD -MQ libsyste=
+m_arm.a.p/target_arm_tcg_cpu-v7m.c.o -MF libsystem_arm.a.p/target_arm_tcg_c=
+pu-v7m.c.o.d -o libsystem_arm.a.p/target_arm_tcg_cpu-v7m.c.o -c ../../targe=
+t/arm/tcg/cpu-v7m.c
+> ../../target/arm/tcg/cpu-v7m.c: In function =E2=80=98cortex_m0plus_initfn=
+=E2=80=99:
+> ../../target/arm/tcg/cpu-v7m.c:90:8: error: =E2=80=98ARMCPU=E2=80=99 {aka=
+ =E2=80=98struct ArchCPU=E2=80=99} has no member named =E2=80=98midr=E2=80=
+=99
+>    90 |     cpu->midr =3D 0x410cc601;
+>       |        ^~
+>
+> when this arrives. Is there an ordering issue?
 
-Checked the QOM links and reset dispatch at runtime on amd-versal2-virt
+commit e96b5ebbdf changed midr handling -- it needs to use the
+SET_IDREG(isar, MIDR, ...) macro now.
 
-All eight sdma 0 to 7 and four canfd 0 to 3 links under
-/machine/xlnx-versal/crl
-resolve to /machine/xlnx-versal/sdma 0 to 7 and
-/machine/xlnx-versal/canfd 0 to 3
-
-Writing 0 to clear the default reset value of 1 in RST_SDMA at 0xeb5e0338
- triggers device_cold_reset on /machine/xlnx-versal/sdma 0 to 7
-
-Writing 0 to RST_CAN0 through RST_CAN3 at contiguous 32-bit offsets
-0xeb5e0360 through
-0xeb5e036c triggers device_cold_reset on /machine/xlnx-versal/canfd 0
-to 3 respectively
-
-The hardware mapping against AM028 itself was not verified
-
-Best regards
-Alejandro
-
-Tested-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com>
-
-El vie, 18 dic 2026 a la(s) 2:41=E2=80=AFa.m., Philippe Mathieu-Daud=C3=A9
-(philmd@oss.qualcomm.com) escribi=C3=B3:
->
-> The versal2 CRL has RST_SDMA and RST_CAN0..3 registers, but the
-> SoC never linked the SDMA and CANFD devices to it, so their
-> resets did nothing.
->
-> Link the sdma[*] and canfd[*] children, and rename the CRL
-> "can[*]" link to "canfd[*]" to match the SoC device names.
->
-> Offsets are from AM028 (CRL Module). Mapping RST_CAN2/3 to
-> canfd[2]/[3] and RST_SDMA to all eight sdma[*] is unconfirmed.
->
-> CAN registers are register-API devices (mr->dev is NULL), so
-> accesses while held in reset are not discarded.
->
-> Fixes: 9401022bcddf ("hw/arm/xlnx-versal: reconnect the CRL to the other =
-devices")
-> Signed-off-by: Philippe Mathieu-Daud=C3=A9 <philmd@oss.qualcomm.com>
-> ---
->  hw/arm/xlnx-versal.c      | 5 +++++
->  hw/misc/xlnx-versal-crl.c | 2 +-
->  2 files changed, 6 insertions(+), 1 deletion(-)
->
-> diff --git a/hw/arm/xlnx-versal.c b/hw/arm/xlnx-versal.c
-> index facf92b45cc6..59f1eb416590 100644
-> --- a/hw/arm/xlnx-versal.c
-> +++ b/hw/arm/xlnx-versal.c
-> @@ -1693,6 +1693,11 @@ static inline void versal_create_crl(Versal *s)
->      crl_connect_dev_by_name(s, obj, "uart", map->num_uart);
->      crl_connect_dev_by_name(s, obj, "gem", num_gem);
->      crl_connect_dev_by_name(s, obj, "usb", map->num_usb);
-> +    if (ver =3D=3D VERSAL_VER_VERSAL2) {
-> +        crl_connect_dev_by_name(s, obj, map->zdma[1].name,
-> +                                map->zdma[1].num_chan);
-> +        crl_connect_dev_by_name(s, obj, "canfd", map->num_canfd);
-> +    }
->
->      sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_abort);
->
-> diff --git a/hw/misc/xlnx-versal-crl.c b/hw/misc/xlnx-versal-crl.c
-> index af6bf912ad48..bf7befbabe1b 100644
-> --- a/hw/misc/xlnx-versal-crl.c
-> +++ b/hw/misc/xlnx-versal-crl.c
-> @@ -746,7 +746,7 @@ static void versal2_crl_init(Object *obj)
->      }
->
->      for (i =3D 0; i < ARRAY_SIZE(s->cfg.can); ++i) {
-> -        object_property_add_link(obj, "can[*]", TYPE_DEVICE,
-> +        object_property_add_link(obj, "canfd[*]", TYPE_DEVICE,
->                                   (Object **)&s->cfg.can[i],
->                                   qdev_prop_allow_set_link_before_realize=
-,
->                                   OBJ_PROP_LINK_STRONG);
-> --
-> 2.55.0
->
->
+-- PMM
 

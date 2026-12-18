@@ -1,101 +1,93 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E40B606A31D
-	for <qemu-arm@archiver.kernel.org>; Thu, 17 Dec 2026 23:49:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E85BA606A31D
+	for <qemu-arm@archiver.kernel.org>; Fri, 18 Dec 2026 00:38:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AmWmMsOZ
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fvaD4EhJ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xeLEK-000314-Mh; Thu, 17 Dec 2026 18:49:49 -0500
+	id 1xeLyy-000497-9G; Thu, 17 Dec 2026 19:38:01 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xeLEF-0002zI-Iw
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 18:49:44 -0500
-Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
+ (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
+ id 1xeLys-00048e-JT
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 19:37:56 -0500
+Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xeLED-0001C1-IE
- for qemu-arm@nongnu.org; Thu, 17 Dec 2026 18:49:43 -0500
-Received: by mail-wm1-x32b.google.com with SMTP id
- 5b1f17b1804b1-4bb64ef5a14so13650935e9.1
- for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 15:49:41 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
+ id 1xeLyq-0001I5-Ck
+ for qemu-arm@nongnu.org; Thu, 17 Dec 2026 19:37:54 -0500
+Received: by mail-wm1-x333.google.com with SMTP id
+ 5b1f17b1804b1-4bc2532ec42so13719445e9.1
+ for <qemu-arm@nongnu.org>; Thu, 17 Dec 2026 16:37:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797551380; x=1798156180; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=wVBhCk9KoB6zPbIYH6Cp78J9F2aFnC8YLn6bDtAubP4=;
- b=AmWmMsOZgrlWT31BWvDx0vs3bH4XRiTaj7B1VTxm7N50Qx/m3UsCIUbqaCPAhbaLxP
- Yj8C+REfpYZCKWiy/ymwX9YABPSDXr/jesdZAytma/9azUXkaf68YyQBtL7W5kn868Tq
- QIm68LWdcYNTYTVlMMrbQhX8ZAVVAJlFoRmWCNbL5e0p9lO/DAhqqWntWMicqOS93OYK
- mxr3aVtoExE6xaevOQKZPJjiH+buPh9G+OQx8bViQt8Q8L23vDt5vxTJxwaqKmkjFxdk
- mHhhnKRM1/yFuAVSo3NnXzmmU82OAASQX7WVmEYtJGUWRniyYJdqWL/rBTZimwv+6SF3
- qDJQ==
+ d=linaro.org; s=google; t=1797554271; x=1798159071; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=uVvXWwDZh/1NyvVUxaPP5a/2xGJdyk1LWTc0M8CMkU8=;
+ b=fvaD4EhJUQwml0z9IO/pccYUxdTKfFJnKOb4SQVU17xMUXgAY+ao3H01QetNoso2aA
+ +KS+lqYr2d3iNj2+0ZRlDNM+BC9JTKqJxOPTD505xqDIFHaDFaj42+mNeqfDyAAOt8Hl
+ +RcVZkfZ0i/HeqYcOHlRyyY9lw6jBYYBrGDG1d/3G1BkngkxA4rEtAx5kwTzSLmK3FVz
+ VFmPPbfNalfkrEGoI7FWS3yE3ogiUfQC0YZ1qw3SZWw1y6yWJAMWrCeOE12tqVasnHcp
+ fiI+t9t8iRk5mUWpH1B0wg5lQKEfkMzLHq3k3nnPAm4qU18JHeX4+0oEKpKBWbdTorNN
+ cKJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797551380; x=1798156180;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=wVBhCk9KoB6zPbIYH6Cp78J9F2aFnC8YLn6bDtAubP4=;
- b=uPSG9p/GmEN8KRnggrCpsWXCef8OTcoTXExnt7izoETkyT5n5NS2L0agpqTunvURqP
- mDMRXDq+LqWL+IyyzJnDTImjG5JA2aKLOwx70rmFBK1cE6gjZbVq1D+cHcL34jOmupcK
- fukpetimctu6C2Fykc9H6Kl1S6CS5TcRWTD5D0x0P2sAKUVVzQbAHBtSkGRd5fmbHLsJ
- K8ERTue2IzpWG7dsATep9bs5AiY8G3vgEI8bQUfvuE7QyjVRZvTYh0RX1IpQGjNyX0lz
- mxMgzhRuMYeM9lkQra3KCgOKqcnfLTjFfLJW6paU4R3IhljxS05WEsRoizd4Xyruzs23
- Uw8A==
+ d=1e100.net; s=20260707; t=1797554271; x=1798159071;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=uVvXWwDZh/1NyvVUxaPP5a/2xGJdyk1LWTc0M8CMkU8=;
+ b=CZWTM5UcMUOSNNBnpT1GpBqBEjRLvPfmEgHLKCGbBetVtACRLTZPiZwt782mjLnPpn
+ gM3+ZslJibxhZe+5T0aSE5yMXR/+BUSMJTMXJ0txjUadFdq1X4v7eGBkh0uszyDqlDE1
+ 9Nx8BxXEPEAwXrZejELkuS7Ch9Unop9GZYPnEnAo1hJuslklqNUm8bEvKuBnEv665q83
+ 2U8hHZB07QwUjcXdFlcWLB6P8VRJ8bdSUBoKLbGQa/niikXFGEVSh1x2zv27q0vp3Yfl
+ 4rmGP9mPKYW8lFH8ZyhRq4sEpGb6H5nK3yNDVkHq02hxHvd8wwGidbtViVo3JhKqODxU
+ Anpg==
 X-Forwarded-Encrypted: i=1;
- AL+hErGwYrMW9HkQbeL7PkKASbTVosZ2r8sr0G1Wu5QAVgj9y/vTZ/rLrWbh+lPrpsvKApc/VZDFGq0lwA==@nongnu.org
-X-Gm-Message-State: AB4q+uE5nAL3PLpQrLCE/JffdYuH4Ip06Vq5Ru0FT4FBfXdm0qyYxq+k
- 7tkkORLGDZjvhWgXEHocuEOzGlcmN2ySvV6TuFeWvBVZyGTSJ5xWswwhXx5h/283FzSlb/oKqag
- 4gQmP
-X-Gm-Gg: AZFdTZdO59pl/1cagExEsD4m6ux3hgI8ZH7MclzFwsKuvUHO3/PbkkaBPS+c40TWzuc
- N3xYkPpiUpXCReWupJeJNH/ri50NGRMYKcZ57zBPL6CBrQn4gSekxwOgBXi2FRZQ4Jrk6qF9jS9
- MalGIBmeRvhV/sENm1Kais0LeTCQXVCNMEL+uBQVonBT9cmnWFiNtw0uKFDHwXBKxEljx7O0jLO
- 9/4R3yD73QtEPQB3s9AR52WY2UPDP3L9D+ImJpj/1WP1rVntBBig6TWbEvz7bnmWo5rL7ax1azT
- SSA+Qj6CH8RKclW8eESXMBSSMb47D2SnBjTEKlBEC2nXd/cE8YDaiYv6+J0Ehky6EY7S6RH6sSC
- vsP+q8XjhJIbz1tZinSKnpohE9S3Q+JRRbeHP8TcZOpF5/T7srZ0PBjhxmhnKq4gtEuVzhZlLF8
- i1YmbBCuz3+IM+ry+EEVe0Cl1zBTxXuuRTIty9jb1iJwcSA8RkIHCHzPqGVihaj+pbcofdUG715
- AFjDelv0jWZg/3gfdbrl3siXweHQIVOfm2ec0j3Ji4avINvHMvM7UIwB9u5MGB0uNxmWpk74kC6
- +PuzB65OWZufqKrEYH+PWbyYDpMZ9lp+8htWhkn/wwjA36saaw==
-X-Received: by 2002:a05:600c:4f4f:b0:4bd:8192:6e4c with SMTP id
- 5b1f17b1804b1-4bd9e0b458fmr62326885e9.13.1797551379713; 
- Thu, 17 Dec 2026 15:49:39 -0800 (PST)
-Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd8bd7ec72sm313474545e9.2.2026.12.17.15.49.38
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 15:49:39 -0800 (PST)
-Received: from draig (localhost [IPv6:::1])
- by draig.lan (Postfix) with ESMTP id 3A6025F8BB;
- Thu, 17 Dec 2026 23:49:38 +0000 (GMT)
-From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
-To: Gilles Grimaud <gilles.grimaud@univ-lille.fr>
-Cc: qemu-devel@nongnu.org,  Peter Maydell <peter.maydell@linaro.org>,
- qemu-arm@nongnu.org (open list:ARM TCG CPUs)
-Subject: Re: [RFC PATCH 1/9] target/arm: add Cortex-M0+ CPU type
-In-Reply-To: <20261012165840.99050-2-gilles.grimaud@univ-lille.fr> (Gilles
- Grimaud's message of "Mon, 12 Oct 2026 18:58:31 +0200")
-References: <20261012165840.99050-1-gilles.grimaud@univ-lille.fr>
- <20261012165840.99050-2-gilles.grimaud@univ-lille.fr>
-User-Agent: mu4e 1.14.5-pre3; emacs 30.1
-Date: Thu, 17 Dec 2026 23:49:38 +0000
-Message-ID: <87zeu3a2nh.fsf@draig.linaro.org>
+ AL+hErGVhiASqLeyiXT4hmRysKT54xGA4XQW3KbLmCtiJcOA24lqsrC85YqwcAu1KaxeXQkbKS+/efBVdw==@nongnu.org
+X-Gm-Message-State: AB4q+uF6i/VuqWWeoG02dT+vhY9HN0opAQXSrcB2wUKjotTg3RY3FhhA
+ pTii8WRolCw5Sh9MesYTTr4Axm2F8Axkx6pJDq/UWVn7p0yw2XsdYNrTpSsu1G0Vlpo=
+X-Gm-Gg: AZFdTZd8P1QIB/3S3jzC5rbxGxuoJY/WxT8rCviiZliC9lwwGkIcxPdOMCKw3gKEx0Q
+ IpR0lCMydcnOAYTHd/PZinxg3T7RjePfFogWbRUTyMEu9/my2LRwzjc6Nbubb5h/v5HSAzzO4mY
+ /zmEBvpC8naHafdytGovJL0NZ6QmFwnBki8x1RN34JJMZ8iy1Gw6fZ9TAR6mqdY35putJRJM/xi
+ fzeXEV9xjTcciR3L5rIoz1aEsidahabrZftredW1u02re5vvD2mwo7ksUci4aeaCqG7S0MeJ8ss
+ 3LeDnugtw66O0NsOl5vLb4FP98z5rXKnrklFJK5l10POFWiPN2yrb3ILzj5Ow43gEyhdJaOSznQ
+ otY2MSrB5sA/O4Hq1Bgv9TncE0lzxKSgGvxbN7lMXdtCKwXtqeTDT6M0mTHIYw0QNPE6pN21AAO
+ 2L7EsxervNaT2kkxsmPXPRZDCrjrK0GRejvqdrPWqs7sCeI2ZDOZuYcpF3iFHhBO4FlnevrmSkm
+ X6LmNNTuTbder2Yn5mR4H0Hfa5I0tXvO/MfmTIyacHlsq/NCIrpEkveghkQKWl4Irru7HyCj53U
+ xAnvYCXk3wRw+XXpNn0bdhlpxbdH7NVXLvqYQgODoSAQ3UvTxknvXskhlRSxFWRIbs0nIjBNm2m
+ ZjBFekYSWNosbsKhv9LsaFPObi0iP4M3iP3LcjV8biqJWLJVKVFNj4GPJWopDJ/zxLWyWfn9uuA
+ Qjg6eHWPsnN5w8fANiSA/PmJnakgitrcHOZ8gYuZT1vZNQZ7X3Nw6W
+X-Received: by 2002:a05:600c:6303:b0:4bc:2bf9:ed2c with SMTP id
+ 5b1f17b1804b1-4bd9df4bde6mr63252865e9.4.1797554270636; 
+ Thu, 17 Dec 2026 16:37:50 -0800 (PST)
+Received: from localhost.localdomain ([46.189.47.18])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ea5c32805bsm15683192f8f.41.2026.12.17.16.37.47
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Thu, 17 Dec 2026 16:37:49 -0800 (PST)
+From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+To: qemu-devel@nongnu.org
+Cc: Alexander Graf <agraf@csgraf.de>, Peter Maydell <peter.maydell@linaro.org>,
+ qemu-arm@nongnu.org, Mohamed Mediouni <mohamed.mediouni@linaro.org>
+Subject: [PATCH] hvf: arm: sync pstate on system register access
+Date: Fri, 18 Dec 2026 01:37:45 +0100
+Message-ID: <20261218003745.85944-1-mohamed.mediouni@linaro.org>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::32b;
- envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x32b.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::333;
+ envelope-from=mohamed.mediouni@linaro.org; helo=mail-wm1-x333.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -107,139 +99,75 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Gilles Grimaud <gilles.grimaud@univ-lille.fr> writes:
+We didn't do this, and it turns out that stale accesses
+did matter for ptimer emulation.
 
-> The Armv6-M Unprivileged/Privileged Extension is optional. While the
-> Cortex-M0 does not implement it, the Cortex-M0+ may - and the RP2040
-> Cortex-M0+ configuration in particular provides this extension.
->
-> Add the cortex-m0plus CPU type, with explicit initialization of all
-> architectural state. Enable ARM_FEATURE_M_UNPRIV (introduced by commit
-> 285e929908) and set the MIDR used by the RP2040. All ID registers are
-> initialized explicitly, and their values inherited from Cortex-M0 have
-> been verified to be appropriate for Cortex-M0+.
->
-> Note: The MPU is optional on Cortex-M0+, so we do not configure the
-> default 8 regions in the CPU type. The RP2040 machine correctly sets
-> mpu-ns-regions =3D 8.
->
-> Signed-off-by: Gilles Grimaud <gilles.grimaud@univ-lille.fr>
-> ---
->  target/arm/tcg/cpu-v7m.c | 33 +++++++++++++++++++++++++++++++++
->  1 file changed, 33 insertions(+)
->
-> diff --git a/target/arm/tcg/cpu-v7m.c b/target/arm/tcg/cpu-v7m.c
-> index 48b31d5eac..975c712b61 100644
-> --- a/target/arm/tcg/cpu-v7m.c
-> +++ b/target/arm/tcg/cpu-v7m.c
-> @@ -76,6 +76,37 @@ static void cortex_m0_initfn(Object *obj)
->      SET_IDREG(isar, ID_ISAR6, 0x00000000);
->  }
->=20=20
-> +static void cortex_m0plus_initfn(Object *obj)
-> +{
-> +    ARMCPU *cpu =3D ARM_CPU(obj);
-> +    ARMISARegisters *isar =3D &cpu->isar;
-> +
-> +    /* Architectural state: M-profile, v6-M, with unprivileged extension=
- */
-> +    set_feature(&cpu->env, ARM_FEATURE_V6);
-> +    set_feature(&cpu->env, ARM_FEATURE_M);
-> +    set_feature(&cpu->env, ARM_FEATURE_M_UNPRIV);
-> +
-> +    /* MIDR for Cortex-M0+, RP2040 variant */
-> +    cpu->midr =3D 0x410cc601;
+Given the performance impact of syncing all state,
+only load pstate for now. This is an unidirectional
+sync assuming that the system register access
+will not modify guest state.
 
-Hmm I'm seeing:
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5179
+Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+---
+ target/arm/hvf/hvf.c | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-FAILED: libsystem_arm.a.p/target_arm_tcg_cpu-v7m.c.o=20
-cc -m64 -Ilibsystem_arm.a.p -I. -I../.. -I../../common-user/host/x86_64 -I.=
-./../linux-user/include/host/x86_64 -I../../linux-user/include -Itarget/arm=
- -I../../target/arm -Isubprojects/libvduse -I../../subprojects/libvduse -Iq=
-api -Itrace -Iui -Iui/shader -I/usr/include/capstone -I/usr/include/p11-kit=
--1 -I/usr/include/libpng16 -I/usr/include/pixman-1 -I/usr/include/spice-1 -=
-I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/=
-include/sysprof-6 -I/usr/include/libmount -I/usr/include/blkid -I/usr/inclu=
-de/gio-unix-2.0 -I/usr/include/spice-server -I/usr/include/slirp -I/usr/inc=
-lude/SDL2 -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr/include/ha=
-rfbuzz -I/usr/include/freetype2 -I/usr/include/fribidi -I/usr/include/cairo=
- -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/x86_64-linux-gnu -I/usr/inclu=
-de/webp -I/usr/include/cloudproviders -I/usr/include/atk-1.0 -I/usr/include=
-/at-spi2-atk/2.0 -I/usr/include/at-spi-2.0 -I/usr/include/dbus-1.0 -I/usr/l=
-ib/x86_64-linux-gnu/dbus-1.0/include -I/usr/include/vte-2.91 -I/usr/include=
-/virgl -I/usr/include/cacard -I/usr/include/nss -I/usr/include/nspr -I/usr/=
-include/PCSC -I/usr/include/libusb-1.0 -I/usr/include/fuse3 -I/usr/include/=
-pipewire-0.3 -I/usr/include/spa-0.2 -fdiagnostics-color=3Dauto -Wall -Winva=
-lid-pch -Werror -std=3Dgnu11 -O2 -g -mcx16 -msse2 -D_GNU_SOURCE -D_FILE_OFF=
-SET_BITS=3D64 -D_LARGEFILE_SOURCE -fno-strict-aliasing -fno-common -fwrapv =
--ftrivial-auto-var-init=3Dzero -fzero-call-used-regs=3Dused-gpr -fstack-pro=
-tector-strong -Wempty-body -Wendif-labels -Wexpansion-to-defined -Wformat-o=
-verflow=3D2 -Wformat-security -Wformat-y2k -Wignored-qualifiers -Wimplicit-=
-fallthrough=3D2 -Winit-self -Wmissing-format-attribute -Wmissing-prototypes=
- -Wnested-externs -Wold-style-declaration -Wold-style-definition -Wredundan=
-t-decls -Wshadow=3Dlocal -Wstrict-prototypes -Wtype-limits -Wundef -Wvla -W=
-write-strings -Wno-missing-include-dirs -Wno-psabi -Wno-shift-negative-valu=
-e -isystem /home/alex/lsrc/qemu.git/linux-headers -isystem linux-headers -i=
-quote . -iquote /home/alex/lsrc/qemu.git -iquote /home/alex/lsrc/qemu.git/i=
-nclude -iquote /home/alex/lsrc/qemu.git/host/include/x86_64 -iquote /home/a=
-lex/lsrc/qemu.git/host/include/generic -iquote /home/alex/lsrc/qemu.git/tcg=
-/x86_64 -pthread -gsplit-dwarf -fno-omit-frame-pointer -fPIE -isystem /usr/=
-include/mit-krb5 -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=3D600 -DNCURSES_WIDECHAR=
-=3D1 -D_REENTRANT -DSTRUCT_IOVEC_DEFINED -DCPU_DEFS_H -DTARGET_ARCH_PREFIX=
-=3Dtarget_arm -DCOMPILING_SYSTEM_VS_USER -DCONFIG_SOFTMMU -MD -MQ libsystem=
-_arm.a.p/target_arm_tcg_cpu-v7m.c.o -MF libsystem_arm.a.p/target_arm_tcg_cp=
-u-v7m.c.o.d -o libsystem_arm.a.p/target_arm_tcg_cpu-v7m.c.o -c ../../target=
-/arm/tcg/cpu-v7m.c
-../../target/arm/tcg/cpu-v7m.c: In function =E2=80=98cortex_m0plus_initfn=
-=E2=80=99:
-../../target/arm/tcg/cpu-v7m.c:90:8: error: =E2=80=98ARMCPU=E2=80=99 {aka =
-=E2=80=98struct ArchCPU=E2=80=99} has no member named =E2=80=98midr=E2=80=99
-   90 |     cpu->midr =3D 0x410cc601;
-      |        ^~
+diff --git a/target/arm/hvf/hvf.c b/target/arm/hvf/hvf.c
+index 4334ff866d..3b1eae5e2e 100644
+--- a/target/arm/hvf/hvf.c
++++ b/target/arm/hvf/hvf.c
+@@ -1700,10 +1700,33 @@ static bool is_id_sysreg(uint32_t reg)
+            SYSREG_CRM(reg) < 8;
+ }
+ 
++/*
++ * Syncing minimal set of registers for system register accesses
++ * by the guest. This assumes that guest state will not be modified
++ * by that access.
++ *
++ * For now, only read pstate. We might want to sync more state but
++ * we should avoid anything that needs a syscall instead of being
++ * covered by the shared register page.
++ */
++
++static void hvf_get_regs_sysreg_access(CPUState* cpu)
++{
++    ARMCPU *arm_cpu = ARM_CPU(cpu);
++    CPUARMState *env = &arm_cpu->env;
++    hv_return_t r;
++    uint64_t val;
++
++    r = hv_vcpu_get_reg(cpu->accel->fd, HV_REG_CPSR, &val);
++    assert_hvf_ok(r);
++    pstate_write(env, val);
++}
++
+ static int hvf_sysreg_read(CPUState *cpu, uint32_t reg, uint64_t *val)
+ {
+     ARMCPU *arm_cpu = ARM_CPU(cpu);
+     CPUARMState *env = &arm_cpu->env;
++    hvf_get_regs_sysreg_access(cpu);
+ 
+     if (!hvf_irqchip_in_kernel() && arm_feature(env, ARM_FEATURE_PMU)) {
+         switch (reg) {
+@@ -1981,6 +2004,7 @@ static int hvf_sysreg_write(CPUState *cpu, uint32_t reg, uint64_t val)
+ {
+     ARMCPU *arm_cpu = ARM_CPU(cpu);
+     CPUARMState *env = &arm_cpu->env;
++    hvf_get_regs_sysreg_access(cpu);
+ 
+     trace_hvf_sysreg_write(reg,
+                            SYSREG_OP0(reg),
+-- 
+2.54.0 (Apple Git-157)
 
-when this arrives. Is there an ordering issue?
-
-> +
-> +    /* ID registers: same as Cortex-M0, verified to be appropriate */
-> +    SET_IDREG(isar, ID_PFR0, 0x00000030);
-> +    SET_IDREG(isar, ID_PFR1, 0x00000200);
-> +    SET_IDREG(isar, ID_DFR0, 0x00100000);
-> +    SET_IDREG(isar, ID_AFR0, 0x00000000);
-> +    SET_IDREG(isar, ID_MMFR0, 0x00000030);
-> +    SET_IDREG(isar, ID_MMFR1, 0x00000000);
-> +    SET_IDREG(isar, ID_MMFR2, 0x00000000);
-> +    SET_IDREG(isar, ID_MMFR3, 0x00000000);
-> +    SET_IDREG(isar, ID_ISAR0, 0x01141110);
-> +    SET_IDREG(isar, ID_ISAR1, 0x02111000);
-> +    SET_IDREG(isar, ID_ISAR2, 0x21112231);
-> +    SET_IDREG(isar, ID_ISAR3, 0x01111110);
-> +    SET_IDREG(isar, ID_ISAR4, 0x01310102);
-> +    SET_IDREG(isar, ID_ISAR5, 0x00000000);
-> +    SET_IDREG(isar, ID_ISAR6, 0x00000000);
-> +}
-> +
->  static void cortex_m3_initfn(Object *obj)
->  {
->      ARMCPU *cpu =3D ARM_CPU(obj);
-> @@ -325,6 +356,8 @@ static void arm_v7m_class_init(ObjectClass *oc, const=
- void *data)
->  static const ARMCPUInfo arm_v7m_cpus[] =3D {
->      { .name =3D "cortex-m0",   .initfn =3D cortex_m0_initfn,
->                               .class_init =3D arm_v7m_class_init },
-> +    { .name =3D "cortex-m0plus", .initfn =3D cortex_m0plus_initfn,
-> +                             .class_init =3D arm_v7m_class_init },
->      { .name =3D "cortex-m3",   .initfn =3D cortex_m3_initfn,
->                               .class_init =3D arm_v7m_class_init },
->      { .name =3D "cortex-m4",   .initfn =3D cortex_m4_initfn,
-
---=20
-Alex Benn=C3=A9e
-Virtualisation Tech Lead @ Linaro
 

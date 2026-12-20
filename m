@@ -1,92 +1,107 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D797D606A31A
-	for <qemu-arm@archiver.kernel.org>; Sun, 20 Dec 2026 07:39:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 978A7606A31A
+	for <qemu-arm@archiver.kernel.org>; Sun, 20 Dec 2026 08:02:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FP42/V8s
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XmJZmiYi
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xfBVI-0008VH-4E; Sun, 20 Dec 2026 02:38:48 -0500
+	id 1xfBrm-0003uK-Lm; Sun, 20 Dec 2026 03:02:02 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <agarwaljayesh03@gmail.com>)
- id 1xfBVG-0008UW-5d
- for qemu-arm@nongnu.org; Sun, 20 Dec 2026 02:38:46 -0500
-Received: from mail-pf1-x433.google.com ([2607:f8b0:4864:20::433])
+ id 1xfBrk-0003s2-B4
+ for qemu-arm@nongnu.org; Sun, 20 Dec 2026 03:02:00 -0500
+Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <agarwaljayesh03@gmail.com>)
- id 1xfBVE-0002z2-0s
- for qemu-arm@nongnu.org; Sun, 20 Dec 2026 02:38:45 -0500
-Received: by mail-pf1-x433.google.com with SMTP id
- d2e1a72fcca58-8f24950ad78so347535b3a.0
- for <qemu-arm@nongnu.org>; Sat, 19 Dec 2026 23:38:43 -0800 (PST)
+ id 1xfBri-00044W-IF
+ for qemu-arm@nongnu.org; Sun, 20 Dec 2026 03:01:59 -0500
+Received: by mail-wr1-x433.google.com with SMTP id
+ ffacd0b85a97d-4ec2f1f8ebcso1997565f8f.1
+ for <qemu-arm@nongnu.org>; Sun, 20 Dec 2026 00:01:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797753716; cv=none;
+ d=google.com; s=arc-20260327;
+ b=gt4InmRGIs+WT5cI2+4FN4Gd8oRc5+0Hc5CTHsLcJU/65Fn6Jav/bdwINZfYgKH+tx
+ fK4PfR+Q07aMrPjWh5ZCtcoSZOd/VtUh9rf5e6hkFx03CzqkDe1f/9IBYI3bG/yQ20Np
+ fPqbaToyaUVPLErZJ4taBU41HRD/8T775zmuaWAA8LlAQ+cf5iXl2VyxoPgja4S7AIsR
+ xxdnSp0pcQ7EDsyPfglSh+skZGvm0NFiRH6memSD+neA3RPMy0K4Iub6yd4qWFUmuLDN
+ 8qsGZKPs/RhN5t2Col9EccilAI7pPuAU8QNZOtjW/jVTYAPxTIy/+D9V/JTQxkbZ8AuS
+ ngNQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=bKiFdNirE6aRBpDEmFlWDkdpGWn9GVW34OGx3olP1Dc=;
+ fh=qzcrimLpjKWPZr7XtXn3axBVRRDWyEJRzbfD52CFYb4=;
+ b=Q9zNSyeNUv2YmlRQQbug3T66GdaR9FCmGY/ZQjjWb03evV2giv5hGJK/5Djt7UIxW0
+ 30XGF23+EbO9q0SszH9yHm59EezrmDo3Y8D2Tmyq7tCD3RE6VejG6R3ymVbeEKPJacrZ
+ Sg3haKuFaygQg9naSO+P5bN96rnh9+k8cfrgICXUmssk8Q7fNIyR/UBw2qeXbkryezGA
+ RaaxOpbAPe0+MRMANyl6kiVlx0uwOVGpsFCQ0BuN4q50SMlG7pP+X3uX0tlW2rh3VFN4
+ 8wqnjI0imvaz4e/d6sj2Pdvf7z+Z20DK7WT4n2VnJfIwhp5+PjJp5OvasshWI9cRRpMx
+ D5fQ==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797752322; x=1798357122; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=pBygDPpuuDOGMm0SNuCaRJiSUoW8dSBuf+XnhWq4byI=;
- b=FP42/V8sDuihN8eM3T7qjpd09ec6M9pNmK2enbGqmYKSIs4zo/MQGJAuaotv9cKAes
- gBk0ygzRpyOcVEYF4JW1BZ9jPk5shuIcHcKy6nrTIuithzCPWdosRf8KaskyvIuKPU/2
- YKuMkctYI2xJ3s/Z8ZOX7XL86cJiHNvMX8q8mljlpj0zH7m9T1S+aWR25WlMCmtH5doQ
- a1GJ0qYD7YUJbrSYEfArLZfYBxnIgF4jqHMpmPM6JfQ6U1wApUSPcEpmAoQ01Lmf9K3f
- BqfeeR5K2OM0nCLyx1tS7oKhPLqY4XPAtyge+qdRFZFnACuiabW6nmj7V90uIa7jX4qh
- RlSw==
+ d=gmail.com; s=20260707; t=1797753716; x=1798358516; darn=nongnu.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=bKiFdNirE6aRBpDEmFlWDkdpGWn9GVW34OGx3olP1Dc=;
+ b=XmJZmiYiPjyQsCtPK4JkFXS/wEFJ0I/Qsymaca/I0PSR2gyP8Tf3vcJCAXI5mkY8Pr
+ fyBWlFHGIbzcqyWTocGBbJzvPKHMHu8Fb+csbJPPc7/fbjJ9wo0gMW8UQYzlMi5miZcb
+ YtdJ+784j0xfERoAIJ3M4Qf5TEAej0tm6Jk1ytRjigv7LEmhSny/40ViqOES6BkHVLrN
+ nnoViOHD5GKLT/4qFA0Qn4Jz7lLCeWb6MI0y6u9shZ8Ox1p1U9NzpQiGxUHZ6wGKvi9/
+ nBZceM5s9EVMVCyApjA8n17x5iSqr3GwjU8p4pp5csFj6A0vJSJxjbmHIZ5dL5z1asuh
+ NX/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797752322; x=1798357122;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=pBygDPpuuDOGMm0SNuCaRJiSUoW8dSBuf+XnhWq4byI=;
- b=lmxgoiCF6FwICj8tp6f51n41q8hw0Hm9r0KyjRdKAsNo3Kvcpb4lv2drE/0/MQm3bn
- s02M02MQdrEFaGk51MTf684dTJnjt63GO1vBGAk7NO/cNscDZPXeq6i6kf7jY1gdgrHv
- 8Ns4fD1Zefa1/GeYP/yNbuMEPCd/Ll380Al9nKDdSK/Yp/GLwH/kra2rw/7Sf7FtwNaV
- zHI+inotWp2iDrfdIa2NFyR9UB80xtblovjBkBr1Ja6tkXKdVdSiN5aH8qbJw66ktkks
- u4wL/HdKMIG/lGFuXpdfo0AQ63h5og2yFYp39oksnl0mbV0E5VpWYvWgxbeBoMD/fdfa
- N8Mg==
-X-Gm-Message-State: AB4q+uGkDAlHbQDFAbNPD4SpFXAnJjufFZ2YFjZOGiik2HpwPYlky/Eo
- OKQNp7SBO+x0v8JW1SIQdyEsKJx5mQ+QaAwbbxroRK7ZVAbBhpqAHMA2
-X-Gm-Gg: AZFdTZc6d7o0QlbrqWYpKJ9rz7jwygRD7+WspWuUvGnU+HuFjs0IeCaZfwv1tLnd9X/
- 7Vs+chTZ7H+dKZSwPmiowHI04mIttF4aH+wrAtQkuq98+Ad80RuCBLMQGqxGSwmY3vxFkDu1DSI
- 2GZ4I2tRITy6oNcaZfHr1d3IGRCfFPWiCTan85RhmJN2rGJdgWxTV66WyVbO+gsE83o9at2fI2Y
- uSt9ZP0pJs34kn5nimNgiq8Og0ScdCQRet1awmkrgg9UGpRW930rgpXSNVE+j7JCBpyeZliRL3C
- 1hMz6m5EA64tgv4hhCn8Qkj38U+qJ1h1cARua1sEyAXQlsYRfSZbyw5eYlNZdO9AZb0oPQ2SgFH
- Gd7nHIJuB7M5U0bSj+F79HRsNwAv4/0bY7VtmTxZwXCnmNnQneABATnglK70PXO7NQ9NCCVjXZ1
- 6d5MnsjYnoCba++JfY32odfbr+VnK65YAowkscmvSIsOAwK+XKuxYtz7pbOAm5+ck41kYhwlwoe
- 6ydXf8IGUWQrqcD0JHNcaBNxA7maYXATj89jrSrppT0Hob8ual9vfZbMiboc6zx+LY0LuJ80Nqo
- cJFNwftOGsGtyibsBn158xzsSRo7ZiRYCzZIEl5h1B38qUqacHDRlXt1CyVrX1iulHG9TIm8Fp7
- kRRXw77WQUU1jjZkr5disDgV5fJ//yg==
-X-Received: by 2002:a05:6a00:13a9:b0:8e9:301c:89d1 with SMTP id
- d2e1a72fcca58-8f245ecbd3amr2488445b3a.1.1797752321786; 
- Sat, 19 Dec 2026 23:38:41 -0800 (PST)
-Received: from LinuxMachine.. ([103.181.174.53])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f24623b244sm2633411b3a.12.2026.12.19.23.38.38
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Dec 2026 23:38:41 -0800 (PST)
-From: Jayesh Agarwal <agarwaljayesh03@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: qemu-arm@nongnu.org, peter.maydell@linaro.org, philmd@oss.qualcomm.com,
- Jayesh Agarwal <agarwaljayesh03@gmail.com>
-Subject: [RFC PATCH] hw/arm/bcm2838: Route UART0 and mboxes interrupts to
- legacy controller
-Date: Sun, 20 Dec 2026 13:08:33 +0530
-Message-ID: <20261220073834.11619-1-agarwaljayesh03@gmail.com>
-X-Mailer: git-send-email 2.43.0
+ d=1e100.net; s=20260707; t=1797753716; x=1798358516;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=bKiFdNirE6aRBpDEmFlWDkdpGWn9GVW34OGx3olP1Dc=;
+ b=rcR4fy2C0ycSvBTm+m1QybafPA9vziJvFvgGVX8YMX+hHgHZbQ8IuL9xs6iX/BvGQb
+ ErkeY4VXfKfalahdUhFVDxj9ndHEYoBQNVG0o9BE+7Md5N3E0jhyzhZ03ertZNi1pIq0
+ KL8ID7+Syo6VKxnKkoksPIy9iRVKWbIT8VzbLjqQ/00qOBTMgBn941YBv94lDCMPvP6h
+ iAprrjzNNnqWE0sdCHeNB6XmnkomyV999Lfbr5j5oaK3YZpwzJhv1+O7NY40qvwGZDUc
+ 0KjXbDfHkXf4WI6Le5sy0wyXrP5O5OcjFhT2sIpladv80eTByTFp1vWRgO+xeIp0KaWF
+ x78A==
+X-Gm-Message-State: AB4q+uGKQ/nnQ/bC+RV7BnNxvotLUMY2h7kgbRnZcSH8ZCtCoVCPwTUK
+ CTITjTp6546wN8fPMZje3/LSFL/huFsM4EK7WgQwMoTlJx4suZFSvd8ot4jSOq79st0G2HejZxC
+ fFkn8tQpmVBsi5SRMpuXOoxTEteyOoJ8=
+X-Gm-Gg: AZFdTZf+Cz4oyvUdsSd7CSW8+UKRa5pNhUj/6OU4z7RjxXiOWMuWIRxUZtFkKkC7YxS
+ qTDQP7jzu0+XxnMJuJ/0GmEFPy3KG8WVVQJ2utvalWwUTg6i2VChxvHDXKe2IiU/qPibF4Xz0Ii
+ YyWaOdy7R3lJS1Xo/L3DmEwAUb0LnSwMtfsgZ82km54UHfPIGJeF71XB3HRoXR4cHNERvkf/MTt
+ A5427yZDVuWlHgi/yaZd5y2YuUfDfDCEjTflVOnt5DaixfkRebeeKhTE4pJSBB2aeNSnmPAN9iy
+ KbprPgJYMgEjunmOhb8JwvMV9zSLsWF0irL1DhlTgBmJNfAe0XF1UkuJY/Y/fsOLx3e8gcH6Bx/
+ t7vTwj02HtsMxYXxxRa3a0FphU02HPBbg1TFwwV0cdJ85OoiGZPSHQnPkXVVvTTJiWA9VjzjbCT
+ paXDiZ
+X-Received: by 2002:a05:600c:6308:b0:4bd:b775:74e8 with SMTP id
+ 5b1f17b1804b1-4bdb7757795mr34792985e9.12.1797753715531; Sun, 20 Dec 2026
+ 00:01:55 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::433;
- envelope-from=agarwaljayesh03@gmail.com; helo=mail-pf1-x433.google.com
-X-Spam_score_int: -16
-X-Spam_score: -1.7
+References: <20261220073834.11619-1-agarwaljayesh03@gmail.com>
+In-Reply-To: <20261220073834.11619-1-agarwaljayesh03@gmail.com>
+From: Jayesh Agarwal <agarwaljayesh03@gmail.com>
+Date: Sun, 20 Dec 2026 13:31:43 +0530
+X-Gm-Features: Aa3M54qgQvq-dv5RnWwSVVEccROTvxDKgLyeLfu25tsgv6Am-AUwmJV2Q-Q2n8M
+Message-ID: <CAKUa1oEqLWpip-i9-TwX3xwi_Z+3=Rx+jMOdj_gyES9-y9ZKpQ@mail.gmail.com>
+Subject: Re: [RFC PATCH] hw/arm/bcm2838: Route UART0 and mboxes interrupts to
+ legacy controller
+To: qemu-devel@nongnu.org
+Cc: qemu-arm@nongnu.org, peter.maydell@linaro.org, philmd@oss.qualcomm.com
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2a00:1450:4864:20::433;
+ envelope-from=agarwaljayesh03@gmail.com; helo=mail-wr1-x433.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
 X-Spam_bar: -
-X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_SBL=0.141, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -98,279 +113,26 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For the raspi4b, the UART0 and mboxes interrupts are only routed to the
-GIC and not to the legacy interrupt controller. Hence the model doesn't
-match the hardware as the real BCM2711 routes these interrupts to both
-controllers.
+On Sun, 20 Dec 2026 at 13:08, Jayesh Agarwal <agarwaljayesh03@gmail.com> wrote:
+> This RFC patch does that for uart0 and the mailbox only.
+> Is it what you meant by an array of splitter objects and a
+> data driven loop? If the design is approved, I will apply
+> this method to fix other devices as well, which are
+> aux/uart1, sd host, mphi, usb otg(dwc2).
 
-A qemu_irq connection follows one output, one input. So also wiring
-these to the GIC replaces their connection to the legacy controller.
-Note that bcm2835_peripherals.c is common code for all raspi SoCs and
-bcm2838.c is Pi4 specific. That is why this problem happens only on
-raspi4b.
+This list was incomplete. The devices RNG200,
+EMMC/EMMC2 and DMA channels 0-10 also
+have the same issue. Their legacy wiring is in
+bcm2838_peripherals_realize(), and I will
+convert them too if the approach is fine.
 
-Add an irq_splitter[] array that is indexed by an enum with one entry
-for uart0, one for the mailbox and the count at the end. Each device
-gets one splitter. A table in bcm2835_peripherals.c gives each
-splitter its device, its legacy bank and the line number. A helper
-loops over the splitters, realizes them and connects the device to the
-splitter input and connects output 0 to the legacy controller. In
-bcm2838.c, a second table holds the GIC SPI numbers and a loop connects
-each splitter's output 1 to the GIC. The old direct connections to
-legacy and GIC are both removed. For the raspi0-3, output 1 isn't
-connected so they behave as before.
-
-Testing:
-The raspi4b machine started in the qtest mode:
-	qemu-system-aarch64 -M raspi4b -display none -accel qtest -qtest stdio \
-		-trace 'bcm2835_ic_*'
-
-Ran following commands:
-	irq_intercept_in /machine/soc/peripherals
-	writel 0xfe201030 0x101
-	writel 0xfe201038 0x20
-	writel 0xfe201000 0x41
-	writel 0xfe00b89c 0x1
-	writel 0xfe00b8a0 0x1008
-
-Before the fix:
-    writel 0xfe201000 0x41
-    IRQ raise 121
-    OK
-    writel 0xfe00b8a0 0x1008
-    IRQ raise 33
-    OK
-The GIC gets both the interrupts but the legacy controller gets neither.
-
-After the fix:
-    writel 0xfe201000 0x41
-    bcm2835_ic_set_gpu_irq GPU irq #57 level 1
-    IRQ raise 121
-    OK
-    writel 0xfe00b8a0 0x1008
-    bcm2835_ic_set_cpu_irq CPU irq #1 level 1
-    IRQ raise 33
-    OK
-Both controllers get the interrupts.
-Raspi0-3 still reach the legacy controller, and qom-test passes on all
-six raspi machines.
-
-Suggested-by: Peter Maydell <peter.maydell@linaro.org>
-Signed-off-by: Jayesh Agarwal <agarwaljayesh03@gmail.com>
----
-Patch 1 link:
-https://lore.kernel.org/qemu-devel/20261117193205.8236-1-agarwaljayesh03@gmail.com/
-
-The earlier patch was merged with the commit id a7de87e9.
-I asked Peter if I should apply the same fix to the other devices,
-to which he suggested an approach with an array of splitter
-objects and data driven loop instead of open coding a splitter
-per device.
-
-This RFC patch does that for uart0 and the mailbox only.
-Is it what you meant by an array of splitter objects and a
-data driven loop? If the design is approved, I will apply
-this method to fix other devices as well, which are
-aux/uart1, sd host, mphi, usb otg(dwc2).
-
-I noticed another thing while testing: the legacy IC and
-mphi are mapped to the same address 0xfe00b200-0xfe00b3ff.
-Hence even after I have fixed the wiring of uart0, the guest
-won't see a difference since it can't reach the IC's registers,
-so it can't enable interrupts. Is it a bug or some intentional choice?
-
- hw/arm/bcm2835_peripherals.c         | 60 +++++++++++++++++++++++++---
- hw/arm/bcm2838.c                     | 17 ++++----
- include/hw/arm/bcm2835_peripherals.h | 12 ++++++
- 3 files changed, 76 insertions(+), 13 deletions(-)
-
-diff --git a/hw/arm/bcm2835_peripherals.c b/hw/arm/bcm2835_peripherals.c
-index 5ab2bac4b1..d8be77e154 100644
---- a/hw/arm/bcm2835_peripherals.c
-+++ b/hw/arm/bcm2835_peripherals.c
-@@ -33,6 +33,12 @@
- /* All three I2C controllers share the same IRQ */
- #define ORGATED_I2C_IRQ_COUNT 3
- 
-+typedef struct BCM2835IrqSplitterInfo {
-+    SysBusDevice *dev;
-+    const char *ic_bank;
-+    int ic_irq;
-+} BCM2835IrqSplitterInfo;
-+
- void create_unimp(BCMSocPeripheralBaseState *ps,
-                   UnimplementedDeviceState *uds,
-                   const char *name, hwaddr ofs, hwaddr size)
-@@ -104,6 +110,15 @@ static void raspi_peripherals_base_init(Object *obj)
-                                 &s->systmr_irq_splitter[n], TYPE_SPLIT_IRQ);
-     }
- 
-+    /*
-+     * Splitters that divide the device interrupts to both the legacy
-+     * controller and the GIC. For raspi0-3, output 1 is not connected.
-+     */
-+    for (int i = 0; i < BCM2835_IRQ_SPLITTER_COUNT; i++) {
-+        object_initialize_child(obj, "irq-splitter[*]", &s->irq_splitter[i],
-+                                TYPE_SPLIT_IRQ);
-+    }
-+
-     /* UART0 */
-     object_initialize_child(obj, "uart0", &s->uart0, TYPE_PL011);
- 
-@@ -193,6 +208,41 @@ static void raspi_peripherals_base_init(Object *obj)
-                             &s->orgated_i2c_irq_splitter, TYPE_SPLIT_IRQ);
- }
- 
-+static bool bcm_soc_realize_irq_splitters(BCMSocPeripheralBaseState *s,
-+                                          Error **errp)
-+{
-+    const BCM2835IrqSplitterInfo splitter_info[BCM2835_IRQ_SPLITTER_COUNT] = {
-+        [BCM2835_IRQ_SPLITTER_UART0] = {
-+            .dev = SYS_BUS_DEVICE(&s->uart0),
-+            .ic_bank = BCM2835_IC_GPU_IRQ,
-+            .ic_irq = INTERRUPT_UART0,
-+        },
-+        [BCM2835_IRQ_SPLITTER_MBOX] = {
-+            .dev = SYS_BUS_DEVICE(&s->mboxes),
-+            .ic_bank = BCM2835_IC_ARM_IRQ,
-+            .ic_irq = INTERRUPT_ARM_MAILBOX,
-+        },
-+    };
-+
-+    /*
-+     * The device's output 0 is connected to the splitter input
-+     * and output 0 of the splitter goes to the legacy controller.
-+     */
-+    for (int i = 0; i < BCM2835_IRQ_SPLITTER_COUNT; i++) {
-+        qdev_prop_set_uint32(DEVICE(&s->irq_splitter[i]), "num-lines", 2);
-+        if (!qdev_realize(DEVICE(&s->irq_splitter[i]), NULL, errp)) {
-+            return false;
-+        }
-+        sysbus_connect_irq(splitter_info[i].dev, 0,
-+                           qdev_get_gpio_in(DEVICE(&s->irq_splitter[i]), 0));
-+        qdev_connect_gpio_out(DEVICE(&s->irq_splitter[i]), 0,
-+                              qdev_get_gpio_in_named(DEVICE(&s->ic),
-+                                                     splitter_info[i].ic_bank,
-+                                                     splitter_info[i].ic_irq));
-+    }
-+    return true;
-+}
-+
- static void bcm2835_peripherals_realize(DeviceState *dev, Error **errp)
- {
-     MemoryRegion *mphi_mr;
-@@ -334,9 +384,6 @@ void bcm_soc_peripherals_common_realize(DeviceState *dev, Error **errp)
- 
-     memory_region_add_subregion(&s->peri_mr, UART0_OFFSET,
-                 sysbus_mmio_get_region(SYS_BUS_DEVICE(&s->uart0), 0));
--    sysbus_connect_irq(SYS_BUS_DEVICE(&s->uart0), 0,
--        qdev_get_gpio_in_named(DEVICE(&s->ic), BCM2835_IC_GPU_IRQ,
--                               INTERRUPT_UART0));
- 
-     /* AUX / UART1 */
-     qdev_prop_set_chr(DEVICE(&s->aux), "chardev", serial_hd(1));
-@@ -358,9 +405,6 @@ void bcm_soc_peripherals_common_realize(DeviceState *dev, Error **errp)
- 
-     memory_region_add_subregion(&s->peri_mr, ARMCTRL_0_SBM_OFFSET,
-                 sysbus_mmio_get_region(SYS_BUS_DEVICE(&s->mboxes), 0));
--    sysbus_connect_irq(SYS_BUS_DEVICE(&s->mboxes), 0,
--        qdev_get_gpio_in_named(DEVICE(&s->ic), BCM2835_IC_ARM_IRQ,
--                               INTERRUPT_ARM_MAILBOX));
- 
-     /* Framebuffer */
-     vcram_size = object_property_get_uint(OBJECT(s), "vcram-size", &err);
-@@ -535,6 +579,10 @@ void bcm_soc_peripherals_common_realize(DeviceState *dev, Error **errp)
-                                                  BCM2835_IC_GPU_IRQ,
-                                                  INTERRUPT_I2C));
- 
-+    if (!bcm_soc_realize_irq_splitters(s, errp)) {
-+        return;
-+    }
-+
-     create_unimp(s, &s->txp, "bcm2835-txp", TXP_OFFSET, 0x1000);
-     create_unimp(s, &s->armtmr, "bcm2835-sp804", ARMCTRL_TIMER0_1_OFFSET, 0x40);
-     create_unimp(s, &s->i2s, "bcm2835-i2s", I2S_OFFSET, 0x100);
-diff --git a/hw/arm/bcm2838.c b/hw/arm/bcm2838.c
-index a88d750f76..7b03042310 100644
---- a/hw/arm/bcm2838.c
-+++ b/hw/arm/bcm2838.c
-@@ -36,6 +36,11 @@
- 
- #define VIRTUAL_PMU_IRQ 7
- 
-+static const int irq_splitter_spi[BCM2835_IRQ_SPLITTER_COUNT] = {
-+    [BCM2835_IRQ_SPLITTER_UART0] = GIC_SPI_INTERRUPT_UART0,
-+    [BCM2835_IRQ_SPLITTER_MBOX] = GIC_SPI_INTERRUPT_MBOX,
-+};
-+
- static void bcm2838_gic_set_irq(void *opaque, int irq, int level)
- {
-     BCM2838State *s = (BCM2838State *)opaque;
-@@ -176,9 +181,11 @@ static void bcm2838_realize(DeviceState *dev, Error **errp)
-                     qdev_get_gpio_in(gicdev, PPI(n, VIRTUAL_PMU_IRQ)));
-     }
- 
--    /* Connect UART0 to the interrupt controller */
--    sysbus_connect_irq(SYS_BUS_DEVICE(&ps_base->uart0), 0,
--                       qdev_get_gpio_in(gicdev, GIC_SPI_INTERRUPT_UART0));
-+    /* Each splitter's output 1 is connected to the GIC */
-+    for (int i = 0; i < BCM2835_IRQ_SPLITTER_COUNT; i++) {
-+        qdev_connect_gpio_out(DEVICE(&ps_base->irq_splitter[i]), 1,
-+                              qdev_get_gpio_in(gicdev, irq_splitter_spi[i]));
-+    }
- 
-     /* Connect AUX / UART1 to the interrupt controller */
-     sysbus_connect_irq(SYS_BUS_DEVICE(&ps_base->aux), 0,
-@@ -199,10 +206,6 @@ static void bcm2838_realize(DeviceState *dev, Error **errp)
-                               qdev_get_gpio_in(gicdev, int_n));
-     }
- 
--    /* Connect VC mailbox to the interrupt controller */
--    sysbus_connect_irq(SYS_BUS_DEVICE(&ps_base->mboxes), 0,
--                       qdev_get_gpio_in(gicdev, GIC_SPI_INTERRUPT_MBOX));
--
-     /* Connect SD host to the interrupt controller */
-     sysbus_connect_irq(SYS_BUS_DEVICE(&ps_base->sdhost), 0,
-                        qdev_get_gpio_in(gicdev, GIC_SPI_INTERRUPT_SDHOST));
-diff --git a/include/hw/arm/bcm2835_peripherals.h b/include/hw/arm/bcm2835_peripherals.h
-index b262bdccb7..00cb10bc71 100644
---- a/include/hw/arm/bcm2835_peripherals.h
-+++ b/include/hw/arm/bcm2835_peripherals.h
-@@ -44,6 +44,17 @@ OBJECT_DECLARE_TYPE(BCMSocPeripheralBaseState, BCMSocPeripheralBaseClass,
- #define TYPE_BCM2835_PERIPHERALS "bcm2835-peripherals"
- OBJECT_DECLARE_SIMPLE_TYPE(BCM2835PeripheralState, BCM2835_PERIPHERALS)
- 
-+/*
-+ * The enum names one entry per device whose interrupt goes to
-+ * both controllers (only to legacy in case of raspi0-3), and its last
-+ * entry is the count.
-+ */
-+enum {
-+    BCM2835_IRQ_SPLITTER_UART0,
-+    BCM2835_IRQ_SPLITTER_MBOX,
-+    BCM2835_IRQ_SPLITTER_COUNT,
-+};
-+
- struct BCMSocPeripheralBaseState {
-     /*< private >*/
-     SysBusDevice parent_obj;
-@@ -55,6 +66,7 @@ struct BCMSocPeripheralBaseState {
- 
-     BCM2835SystemTimerState systmr;
-     SplitIRQ systmr_irq_splitter[BCM2835_SYSTIMER_COUNT];
-+    SplitIRQ irq_splitter[BCM2835_IRQ_SPLITTER_COUNT];
-     BCM2835MphiState mphi;
-     UnimplementedDeviceState txp;
-     UnimplementedDeviceState armtmr;
--- 
-2.43.0
-
+Thanks
+-- Jayesh
 

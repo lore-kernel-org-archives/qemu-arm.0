@@ -1,113 +1,64 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF91A606A31A
-	for <qemu-arm@archiver.kernel.org>; Sun, 20 Dec 2026 11:54:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE9EC606A31A
+	for <qemu-arm@archiver.kernel.org>; Sun, 20 Dec 2026 13:26:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pYjol9uq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PRcGzUc3
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xfFUW-0005Ux-JY; Sun, 20 Dec 2026 06:54:16 -0500
+	id 1xfGvX-0006e3-7K; Sun, 20 Dec 2026 08:26:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xfFUT-0005PD-U3
- for qemu-arm@nongnu.org; Sun, 20 Dec 2026 06:54:14 -0500
-Received: from mail-yx1-xb135.google.com ([2607:f8b0:4864:20::b135])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xfFUQ-0006TJ-5Z
- for qemu-arm@nongnu.org; Sun, 20 Dec 2026 06:54:13 -0500
-Received: by mail-yx1-xb135.google.com with SMTP id
- 956f58d0204a3-680bbcc9b6dso2553848d50.2
- for <qemu-arm@nongnu.org>; Sun, 20 Dec 2026 03:54:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797767647; cv=none;
- d=google.com; s=arc-20260327;
- b=r3L3bkOnI7ULAKPm8VHVm6TKnpFbnkkSXZocCR+9Ai5md2djAhh/GrsYU2w5xp41/I
- SAuixNjvyHkNgwiGfaNOtp6mv4U1ASLf2wObm+YGzYPtJ3+Om1ahPyyqohHbWSCRCjST
- dV0gtNsqBiFmq1wwRccK5QVwG+LEv/EGwmngjil6HXi3r2zWjUfSdw+xTcv65n3eP6eX
- 5yEc6XXOugrffLXdWxRBsBZBrSKUmboZDN3Hpsuo7sJBjhQXvXT+yxUWhjniU1BqOuSe
- zTrOs3YxXAbJnb/nxWQO6qOjRiZC564E+GBSFfsuylkHCqygDMsRHom6h4pWUAX0gg7C
- HfuA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=Mm0p4ljhtlIAfdO1GEQkNdPQw2aKdoYgEv5AHRvO/FE=;
- fh=oAd66VRueAWBMzqHKmC5YVqnwj8FkjBSXGeTTdV3R8k=;
- b=sTFuO0UOHxyhDpo3S28tD33UPlzjw5sBgT9MO9egAMupVE1x/09ryoT6B4yvGGkAWw
- vIqYIZI3LkU0rG6NrgYT3aENBh5Tk9awzwLM3cenY3N/DzUHG7AVWIoG/Pg9ZbM6L4+n
- JNK+JpYYyBrJG9uz0/3ictuF53pN36Y8uRWKgHywOHkHs2W7rfiopiYXB5nYaqF61tJc
- uTavFdus7ATM7uK4vtgO5P7O5CxToSDkewixmnnPBiX72FqSQypfadZWA/5IzvoeSXtP
- sp5RsuBCPVhY8K/tmBv6no3pK6wPzpZf+RptNEGLsfSszNQ90PkJKcNjqHcZQJgaZjA2
- pRwg==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797767647; x=1798372447; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=Mm0p4ljhtlIAfdO1GEQkNdPQw2aKdoYgEv5AHRvO/FE=;
- b=pYjol9uqkTpEOL4ial22KAD9XXkLZsqY3dTMvkp+OQbQde1EMewWOt2w045dHuy5kS
- d/Ru1sxvtMRKcJQPYRhcJJN7wFeS1tRGnWyY5gM+G6mw49bFYnMVV20c6rbAH6d9rYWv
- OeoTujD7DwqGsj9f6BkosyfXO5XuMfXQ5HdIWKWNCqU33J/hVAyS1JC0h+HQSD2vHHry
- 8CElT6DwDnw9A2nM59lBUd2KeBr23JBXYVu1PSnG4hz/k1KMTi3ubC1Y5CHdvow3bsnA
- fvffOU+qKwj47top8XM4mPvVxrjul7nzFAj+wnKAovSRuYExu0gnB5yecTbx0iwbwcYR
- uHjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797767647; x=1798372447;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=Mm0p4ljhtlIAfdO1GEQkNdPQw2aKdoYgEv5AHRvO/FE=;
- b=XVpcWNojrf1J5I+i+gHTPsxoRsZbbMNpO58rqwDqzMtcTPhbl3LUjdGTR7UljVLDi9
- jt+nHqNDaJxP8lEoslIhyOvMncYl19NON+4d4RVEWBU/EheJM4raj0rWWpiIBa4CfJfQ
- GnylteThEx8h4jN6T/NvU9GP56c7Y+mDvQKdg9Vi5QANUbeyUtKu6EdXfnOwELE27e52
- DTcGBTWGJFfIWjEJrw7cQz44mDPlbH4Bo0lSUTU+Tir27Dz0bCv4kFoc7vfCKDMDapN/
- tczpfon1PU83R03yhHGH81wXe8oYKBlS2DA7pxY1F3ePY42lr6zOZ3rszddVZI1265rW
- 0oQw==
-X-Forwarded-Encrypted: i=1;
- AL+hErHGvj0YBS8lHLdIEDnc1mbonYl+5lS7c/rpM6H5yPMGuJhD7+96YQ5exFXsf1Cyuo/greQQcj3HuQ==@nongnu.org
-X-Gm-Message-State: AB4q+uH6YIwzxRn2IQhWkV99PiHTJWCqUBA2b21DtKeCG+G6Q/IsXHIc
- E8/jVx7z+SDO+xz3CgQVDUVYc3CcZqRHkgwjqOn363aSMPmOwCiJYA1h1MjAquRw8FkFCpxHI83
- EklzeUeHufHigaDce3ZQCczhbBpoBstkxIOt9aTu0aA==
-X-Gm-Gg: AZFdTZfyjjLnomYJow/qXW0jadgif5BV5TZO9KNF6AKY17oPkOtG5CDUH5RGIIIumEn
- 2r6/tBqSQPunph/Z1oL9Wh5sQRF6d9mY00LgZYyDYfzqnfQ1Sqz5X6MBvZG7w8VTwSmO1eSnf1s
- ktQ5+y/Q+dTXv6KnUXbyLqi1inIpoEjBc+w/UqaoqiN4LWQZF14caJ8WQxmcXTBq3o0BMGl2GkT
- aviyOQJI9/k3x8pW9Qd08xGt2W47IzcMxRG3tWS62oLAY3rvONP9Dgp0PzCahO3K8XRrpUEPGG0
- IHXcaCvJniECUjO0zzHo51aQLi/zAvbUQD5hf1B4AUAp/vqY0oQr5+BCpR+aPSp53yxPWDy4Rf6
- aQ/UWtc6VOOp5G5RtX7Mh31yC5X94/KdFbAGWRQUKMmn0dK+stdS479TKW8vqNsYuQjjvkWpdcY
- vYSnVCLEVSkiMX2MTjDQgYsTYvDq7CR1pcYgfazWaak6Y=
-X-Received: by 2002:a05:690e:1289:b0:680:3741:9731 with SMTP id
- 956f58d0204a3-681da608fbbmr1279493d50.48.1797767647146; Sun, 20 Dec 2026
- 03:54:07 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <mani@kernel.org>)
+ id 1xfGvW-0006dm-5i; Sun, 20 Dec 2026 08:26:14 -0500
+Received: from sea.source.kernel.org ([172.234.252.31])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <mani@kernel.org>)
+ id 1xfGvQ-0004vO-Hw; Sun, 20 Dec 2026 08:26:12 -0500
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 99BE6432B1;
+ Sun, 20 Dec 2026 13:26:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 013F71F000D9;
+ Sun, 20 Dec 2026 13:26:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797773165;
+ bh=BinIY6zsKGM2+eNUde04S+/lHMHjZ9Wg7JBjRofZteA=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=PRcGzUc3t8mMb9QstMOHRW3vFgbbnNQswZ380J2wM8AedRf6sCTpT1YDsg5JuDeVG
+ kPM0DW2Tu2b1j5B58Tj+RFRILbxz0KK/+lZxHLQQ1Ki0RJomyGhc7xQ7WZulJ/o5hJ
+ geev+gp3wZ8U86UrUbZDqqJfch/FsNRoloPepQMaVuxGU4iARZ1aKdkOIJ0c3eQiI0
+ 1HnFdSoxBqAoSccxGv5i2UyksPjpXVg8oxW7nn4IVHsXbfbxGRrhs/8V4JdpvWpAwN
+ F1p4mrDwZKsesjN4hQeLqTvEQ9jQ3r68IdPys9lnNEX0W8qrVeE0Kc0aAbrSZwsR1A
+ e2ERf7bHPPicg==
+Date: Sun, 20 Dec 2026 18:55:58 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Cc: qemu-devel@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>, 
+ "Michael S. Tsirkin" <mst@redhat.com>, Peter Maydell <peter.maydell@linaro.org>,
+ qemu-arm@nongnu.org
+Subject: Re: [PATCH v2 2/5] hw/pci: Add PCIe Endpoint Function device
+ (pcie-ep-generic)
+Message-ID: <ayfUS-sRpd_bWHrQ@debian>
+References: <20261204-pcie-ep-emulation-v2-0-ce3b3a393e7f@kernel.org>
+ <20261204-pcie-ep-emulation-v2-2-ce3b3a393e7f@kernel.org>
+ <2f6350e4-cee3-40e2-8c48-0ecca4a6a9e3@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261203174507.165714-1-boxzxd@gmail.com>
- <3fe2e1c9-a0e4-4336-834f-8590255f518d@tls.msk.ru>
-In-Reply-To: <3fe2e1c9-a0e4-4336-834f-8590255f518d@tls.msk.ru>
-From: Peter Maydell <peter.maydell@linaro.org>
-Date: Sun, 20 Dec 2026 11:53:55 +0000
-X-Gm-Features: Aa3M54rbFAvi2qrPbdn3VsKyAf0LppxgasSpPokGvQjpQFiIO2h2PsjauF3eeFs
-Message-ID: <CAFEAcA_xLCMFpuxzV7=5_=h47ZM7MFuSyPCBA=mbOD_aqHqZoQ@mail.gmail.com>
-Subject: Re: [PATCH] hw/intc/arm_gicv3: Enforce RAZ/WI on Non-secure
- GICR_WAKER accesses when DS=0
-To: Michael Tokarev <mjt@tls.msk.ru>
-Cc: Xudong Zhang <boxzxd@gmail.com>, qemu-devel@nongnu.org, qemu-arm@nongnu.org,
- QEMU Stable <qemu-stable@nongnu.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b135;
- envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb135.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <2f6350e4-cee3-40e2-8c48-0ecca4a6a9e3@oss.qualcomm.com>
+Received-SPF: pass client-ip=172.234.252.31; envelope-from=mani@kernel.org;
+ helo=sea.source.kernel.org
+X-Spam_score_int: -34
+X-Spam_score: -3.5
+X-Spam_bar: ---
+X-Spam_report: (-3.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.359,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -119,35 +70,354 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 19 Dec 2026 at 21:47, Michael Tokarev <mjt@tls.msk.ru> wrote:
->
-> On 12/3/26 20:45, Xudong Zhang wrote:
-> > Guard `GICR_WAKER` reads and writes in `hw/intc/arm_gicv3_redist.c` so
-> > Non-secure accesses are RAZ/WI when `GICD_CTLR.DS =3D=3D 0`, as require=
-d by Arm
-> > IHI 0069B =C2=A78.11.26 (Arm IHI 0069H.b =C2=A712.11.42).
+On Wed, Dec 09, 2026 at 03:32:33PM -0800, Pierrick Bouvier wrote:
+> On 12/4/2026 5:02 AM, Manivannan Sadhasivam wrote:
+> > From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+> > 
+> > Add the PCIe Endpoint Function device driven by the pcie-ep-ctrl
+> > Endpoint Controller.
+> > 
+> > The device is created programmatically by the controller and hotplugged
+> > onto a PCIe Root Port when the Link comes up. It is not instantiable
+> > with -device.
+> > 
+> > Its PCI identity, BAR layout and interrupt capabilities all come from
+> > the controller, which programs them from the register writes issued by
+> > the pci-ep-generic Linux EPC driver.
+> > 
+> > Each enabled BAR is a memory region alias onto guest RAM at the address
+> > the controller was given. This way, the Endpoint Function and the host
+> > share the same backing memory without any copying.
+> > 
+> > Interrupts raised by the controller are delivered to the host through
+> > msi_notify(), msix_notify() or a legacy INTx toggle.
 > >
-> > Reproducer: https://gist.github.com/canxin121/dfd77677accc15c852d8e8a69=
-c03919c
-> > Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5098
-> > Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
->
-> Is this qemu-stable material or "don't bother" one?
->
-> Picking up for the stable series, please let me know if
-> I shoudln't.
+> 
+> From cover letter, and code, msix is not implemented. Is the commit
+> message incorrect?
+> 
 
-It's a bug fix but it's fixing up a niche corner of the spec
-that guest code shouldn't be trying to do. Fine for stable,
-also fine to not bother picking up.
+Yes, indeed. This seems outdated. Will fix it.
 
--- PMM
+> > Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+> > ---
+> >  MAINTAINERS                      |   2 +
+> >  hw/pci/Kconfig                   |   4 +
+> >  hw/pci/meson.build               |   1 +
+> >  hw/pci/pcie-ep-generic.c         | 236 +++++++++++++++++++++++++++++++++++++++
+> >  include/hw/pci/pcie-ep-generic.h |  64 +++++++++++
+> >  5 files changed, 307 insertions(+)
+> > 
+> > diff --git a/MAINTAINERS b/MAINTAINERS
+> > index 87921e7dba..106319f72d 100644
+> > --- a/MAINTAINERS
+> > +++ b/MAINTAINERS
+> > @@ -2319,6 +2319,8 @@ PCIe Endpoint Emulation
+> >  M: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+> >  S: Maintained
+> >  F: docs/system/devices/pcie-ep.rst
+> > +F: hw/pci/pcie-ep-generic.c
+> > +F: include/hw/pci/pcie-ep-generic.h
+> >  
+> >  ARM PCI Hotplug
+> >  M: Gustavo Romero <gromero@redhat.com>
+> > diff --git a/hw/pci/Kconfig b/hw/pci/Kconfig
+> > index fe70902cd8..c5719ec937 100644
+> > --- a/hw/pci/Kconfig
+> > +++ b/hw/pci/Kconfig
+> > @@ -11,6 +11,10 @@ config PCI_DEVICES
+> >  config PCIE_DEVICES
+> >      bool
+> >  
+> > +config PCIE_EP_GENERIC
+> > +    bool
+> > +    select PCI_EXPRESS
+> > +
+> 
+> PCIE_EP_GENERIC is enabled in next commit, maybe reorder commits to add
+> Endpoint after controller (or keep both PCIE_EP_* KConfig separate and
+> enabled in hw/arm/Kconfig at the end) ?
+> 
+
+Ack.
+
+> >  config MSI_NONBROKEN
+> >      # selected by interrupt controllers that do not support MSI,
+> >      # or support it and have a good implementation. See commit
+> > diff --git a/hw/pci/meson.build b/hw/pci/meson.build
+> > index 984c7327e5..c6b9f2e2a2 100644
+> > --- a/hw/pci/meson.build
+> > +++ b/hw/pci/meson.build
+> > @@ -19,6 +19,7 @@ endif
+> >  pci_ss.add(files('pcie.c', 'pcie_aer.c'))
+> >  pci_ss.add(files('pcie_doe.c'))
+> >  system_ss.add(when: 'CONFIG_PCI_EXPRESS', if_true: files('pcie_port.c', 'pcie_host.c'))
+> > +system_ss.add(when: 'CONFIG_PCIE_EP_GENERIC', if_true: files('pcie-ep-generic.c'))
+> >  system_ss.add_all(when: 'CONFIG_PCI', if_true: pci_ss)
+> >  
+> >  stub_ss.add(files('pci-stub.c'))
+> > diff --git a/hw/pci/pcie-ep-generic.c b/hw/pci/pcie-ep-generic.c
+> > new file mode 100644
+> > index 0000000000..cc7afb0a88
+> > --- /dev/null
+> > +++ b/hw/pci/pcie-ep-generic.c
+> > @@ -0,0 +1,236 @@
+> > +/*
+> > + * SPDX-License-Identifier: GPL-2.0-or-later
+> > + *
+> > + * PCIe Endpoint Function device (pcie-ep-generic).
+> > + *
+> > + * Created programmatically by pcie-ep-ctrl and hotplugged onto a PCIe Root
+> > + * Port when the EP driver brings the Link up. Its PCI identity, BAR layout
+> > + * and interrupt capabilities come from a PCIeEPConfig handed over
+> > + * before realize. Because it is realised after machine initialisation,
+> > + * dev->hotplugged is true and pcie_cap_slot_plug_cb() fires the PDC interrupt
+> > + * so pciehp on the RC guest enumerates it.
+> > + *
+> > + * Each BAR aliases normal guest RAM at the address the Endpoint Controller
+> > + * programmed (the Function's dma_alloc_coherent buffer), so the RC host and
+> > + * the Endpoint Function share one address space with no copying. The BAR is
+> > + * a small container holding a low-priority RAM alias, so a capability that
+> > + * owns part of a BAR can overlay its own subregions on top.
+> > + */
+> > +
+> > +#include "qemu/osdep.h"
+> > +#include "qapi/error.h"
+> > +#include "qemu/log.h"
+> > +#include "hw/pci/pci.h"
+> > +#include "hw/pci/pci_device.h"
+> > +#include "hw/pci/pcie.h"
+> > +#include "hw/pci/msi.h"
+> > +#include "hw/pci/pcie-ep-generic.h"
+> > +#include "system/address-spaces.h"
+> > +#include "migration/vmstate.h"
+> > +
+> > +/* PCIe / MSI capability offsets in the Endpoint's Configuration Space. */
+> > +#define EP_PCIE_CAP_OFFSET  0x80
+> > +#define EP_MSI_CAP_OFFSET   0x60
+> > +
+> > +OBJECT_DECLARE_SIMPLE_TYPE(PCIeEPState, PCIE_EP_ENDPOINT)
+> > +
+> > +struct PCIeEPState {
+> > +    PCIDevice parent_obj;
+> > +
+> > +    PCIeEPConfig cfg;
+> > +
+> > +    MemoryRegion bar_mr[PCI_STD_NUM_BARS];
+> > +    MemoryRegion bar_alias[PCI_STD_NUM_BARS];
+> > +};
+> > +
+> > +void pcie_ep_endpoint_set_config(DeviceState *dev,
+> > +                                 const PCIeEPConfig *cfg)
+> > +{
+> > +    PCIeEPState *ep = PCIE_EP_ENDPOINT(dev);
+> > +
+> > +    ep->cfg = *cfg;
+> > +}
+> > +
+> > +void pcie_ep_endpoint_raise_irq(DeviceState *dev, uint32_t irq_type,
+> > +                                uint32_t irq_num)
+> > +{
+> > +    PCIDevice *pdev = PCI_DEVICE(dev);
+> > +    unsigned nr_vectors;
+> > +    unsigned vector;
+> > +
+> > +    /* The Endpoint framework numbers interrupts from 1 */
+> > +    if (!irq_num) {
+> > +        qemu_log_mask(LOG_GUEST_ERROR,
+> > +                      "pcie-ep-generic: IRQ number 0 is not valid\n");
+> > +        return;
+> > +    }
+> > +    vector = irq_num - 1;
+> > +
+> > +    switch (irq_type) {
+> > +    case PCIE_EP_IRQ_INTX:
+> > +        pci_set_irq(pdev, 1);
+> > +        pci_set_irq(pdev, 0);
+> 
+> You mentioned that it's not routed on virt, maybe do not implement and
+> advertise support for INTx for now?
+> 
+
+Yeah, like commit message, this is also outdated. I'll drop it.
+
+> Could the problem be that the two set_irq are set directly, without
+> coming back to host meanwhile?
+> 
+
+That's true. Since INTx is a level triggered interrupt, QEMU can't just set and
+clear instantaneously. Will implement it properly later if required.
+
+> > +        break;
+> > +    case PCIE_EP_IRQ_MSI:
+> > +        if (!msi_enabled(pdev)) {
+> > +            break;
+> > +        }
+> > +        nr_vectors = msi_nr_vectors_allocated(pdev);
+> > +        if (vector >= nr_vectors) {
+> > +            qemu_log_mask(LOG_GUEST_ERROR,
+> > +                          "pcie-ep-generic: MSI %u is beyond the %u vectors "
+> > +                          "the RC enabled\n", irq_num, nr_vectors);
+> > +            break;
+> > +        }
+> > +        msi_notify(pdev, vector);
+> > +        break;
+> > +    case PCIE_EP_IRQ_MSIX:
+> > +        qemu_log_mask(LOG_UNIMP, "pcie-ep-generic: MSI-X is not implemented\n");
+> > +        break;
+> > +    default:
+> > +        qemu_log_mask(LOG_GUEST_ERROR,
+> > +                      "pcie-ep-generic: unknown IRQ type %u\n", irq_type);
+> > +        break;
+> > +    }
+> > +}
+> > +
+> > +void pcie_ep_endpoint_get_msi_state(DeviceState *dev, PCIeEPMsiState *out)
+> > +{
+> > +    PCIDevice *pdev = PCI_DEVICE(dev);
+> > +
+> > +    memset(out, 0, sizeof(*out));
+> > +
+> > +    if (msi_enabled(pdev) && pdev->msi_cap) {
+> > +        uint16_t ctl = pci_get_word(pdev->config + pdev->msi_cap +
+> > +                                    PCI_MSI_FLAGS);
+> > +        uint8_t mme = (ctl & PCI_MSI_FLAGS_QSIZE) >> 4;
+> > +        MSIMessage m = msi_get_message(pdev, 0);
+> > +
+> > +        out->msi_vectors = 1u << mme;
+> > +        out->msi_addr_lo = (uint32_t)m.address;
+> > +        out->msi_addr_hi = (uint32_t)(m.address >> 32);
+> > +        out->msi_data = m.data;
+> > +    }
+> > +}
+> > +
+> > +static void pcie_ep_endpoint_realize(PCIDevice *pdev, Error **errp)
+> > +{
+> > +    PCIeEPState *ep = PCIE_EP_ENDPOINT(pdev);
+> > +    PCIeEPConfig *cfg = &ep->cfg;
+> > +    int i;
+> > +
+> > +    /* Apply PCI identity from the staged Header. */
+> > +    pci_config_set_vendor_id(pdev->config, cfg->vendor_id);
+> > +    pci_config_set_device_id(pdev->config, cfg->device_id);
+> > +    pci_config_set_revision(pdev->config, cfg->rev_id);
+> > +    pci_config_set_class(pdev->config, (uint16_t)(cfg->base_class << 8) |
+> > +                                                   cfg->sub_class);
+> > +    pci_config_set_prog_interface(pdev->config, cfg->progif);
+> > +    pci_set_word(pdev->config + PCI_SUBSYSTEM_VENDOR_ID, cfg->subsys_vendor_id);
+> > +    pci_set_word(pdev->config + PCI_SUBSYSTEM_ID, cfg->subsys_id);
+> > +    pci_config_set_interrupt_pin(pdev->config,
+> > +                                 cfg->interrupt_pin ? cfg->interrupt_pin : 1);
+> > +
+> 
+> Check that interrupt_pin is <= 4.
+> 
+
+Since INTx is going to be dropped, I'll hardcode it to 0.
+
+> > +    if (pcie_endpoint_cap_init(pdev, EP_PCIE_CAP_OFFSET) < 0) {
+> > +        error_setg(errp, "pcie-ep-generic: failed to init PCIe capability");
+> > +        return;
+> > +    }
+> > +
+> > +    if (cfg->num_msi > 0) {
+> > +        if (msi_init(pdev, EP_MSI_CAP_OFFSET, cfg->num_msi,
+> > +                     true, false, errp) < 0) {
+> > +            goto err_pcie_cap;
+> > +        }
+> > +    }
+> > +
+> > +    /*
+> > +     * BARs alias guest RAM at the controller-programmed address. The alias
+> > +     * goes into a container at low priority, leaving room for a capability
+> > +     * that owns part of a BAR to overlay its own subregions.
+> > +     */
+> > +    for (i = 0; i < PCI_STD_NUM_BARS; i++) {
+> > +        char name[32];
+> > +
+> > +        if (!cfg->bar[i].enabled || cfg->bar[i].size == 0) {
+> > +            continue;
+> > +        }
+> > +
+> > +        snprintf(name, sizeof(name), "pcie-ep-bar%d", i);
+> > +        memory_region_init(&ep->bar_mr[i], OBJECT(ep), name, cfg->bar[i].size);
+> > +
+> > +        snprintf(name, sizeof(name), "pcie-ep-bar%d-ram", i);
+> > +        memory_region_init_alias(&ep->bar_alias[i], OBJECT(ep), name,
+> > +                                 get_system_memory(), cfg->bar[i].phys,
+> > +                                 cfg->bar[i].size);
+> 
+> The config is accepted without any further check. Even though it's set
+> by controller, the endpoint should check it's correct.
+> 
+> In particular, check that the entire physical region [phys,phys+size[ is
+> mapped and in RAM (memory_region_find + memory_region_is_ram).
+> 
+
+Ack.
+
+> > +        memory_region_add_subregion_overlap(&ep->bar_mr[i], 0,
+> > +                                            &ep->bar_alias[i], -1);
+> > +
+> > +        pci_register_bar(pdev, i,
+> > +                         cfg->bar[i].flags & (PCI_BASE_ADDRESS_MEM_TYPE_64  |
+> > +                                              PCI_BASE_ADDRESS_MEM_PREFETCH |
+> > +                                              PCI_BASE_ADDRESS_SPACE),
+> > +                         &ep->bar_mr[i]);
+> > +    }
+> 
+> 
+> 
+> > +
+> > +    return;
+> > +
+> > +    /*
+> > +     * QEMU does not call ->exit on realize failure, so undo the capabilities
+> > +     * here. BAR regions are owned by this object and freed on finalise.
+> > +     */
+> > +err_pcie_cap:
+> > +    pcie_cap_exit(pdev);
+> > +}
+> > +
+> > +static void pcie_ep_endpoint_exit(PCIDevice *pdev)
+> > +{
+> > +    msi_uninit(pdev);
+> > +    pcie_cap_exit(pdev);
+> > +}
+> > +
+> > +/*
+> > + * The Endpoint is created programmatically at runtime and mirrors live EP
+> > + * state, so it is not migratable.
+> > + */
+> > +static const VMStateDescription vmstate_pcie_ep_endpoint = {
+> > +    .name = "pcie-ep-generic",
+> > +    .unmigratable = 1,
+> > +};
+> > +
+> > +static void pcie_ep_endpoint_class_init(ObjectClass *oc, const void *data)
+> > +{
+> > +    DeviceClass *dc = DEVICE_CLASS(oc);
+> > +    PCIDeviceClass *k = PCI_DEVICE_CLASS(oc);
+> > +
+> > +    k->realize = pcie_ep_endpoint_realize;
+> > +    k->exit = pcie_ep_endpoint_exit;
+> > +    /* Placeholder identity, overwritten in realize() from staged config */
+> > +    k->vendor_id = PCI_VENDOR_ID_REDHAT;
+> 
+> Probably better to leave this as zero by default.
+> 
+
+Ack.
+
+- Mani
+
+-- 
+மணிவண்ணன் சதாசிவம்
 

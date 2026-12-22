@@ -1,76 +1,76 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97149606A68B
-	for <qemu-arm@archiver.kernel.org>; Tue, 22 Dec 2026 11:11:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 734D3606A31A
+	for <qemu-arm@archiver.kernel.org>; Tue, 22 Dec 2026 11:11:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=uTQysLLF
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=C/JP7P2z
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xfxfO-0006J6-6k; Tue, 22 Dec 2026 06:04:26 -0500
+	id 1xfxfP-0006QD-RT; Tue, 22 Dec 2026 06:04:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxej-0004kc-BT
- for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:03:48 -0500
+ id 1xfxfA-0005bS-D4
+ for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:04:15 -0500
 Received: from mail-dy1-x1331.google.com ([2607:f8b0:4864:20::1331])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxeh-0001uC-Do
- for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:03:44 -0500
+ id 1xfxf7-00021h-Dv
+ for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:04:11 -0500
 Received: by mail-dy1-x1331.google.com with SMTP id
- 5a478bee46e88-38ab58f2d41so1564364eec.0
- for <qemu-arm@nongnu.org>; Tue, 22 Dec 2026 03:03:42 -0800 (PST)
+ 5a478bee46e88-38ab58f2d41so1565007eec.0
+ for <qemu-arm@nongnu.org>; Tue, 22 Dec 2026 03:04:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797937422; x=1798542222; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797937448; x=1798542248; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=5XGIv5qSQXP/AE711szrQgrJnf+cgamW5vU6CQ0rMcU=;
- b=uTQysLLFd9Bp/XSD5mK7F7wkA2phJsr+VliO+mCiYbPlEZgHtOMK/dpqoJR5O5SgOM
- 1EH0pu0K9hsOkTkTSKC+dMYSVtmswD7K9Ewjznw9B1zHzW9EAeeXDyM8AmIeDnmjpHAj
- 0S7i1iISWT/jGkL6dmflzOZ/hjWwVZvRkn5KiKa6H1oG3C0Agd57sIr/EqMtCqWjbEhR
- i5wrC4opYnZR0COCojEjXvjk25GoJk0P7qHJP8esYR5kJ6C4EEaqQuXh3ys6ONVTd2z+
- RcFFDPyjQAJUE+Qm6uKlqMEV4bFOjDSYzj4rPkJqfvDQBUsFD25JT9IK7TMTBMdJ3swU
- j7Mw==
+ bh=Mxi5wIO92MAXA2ehzW5NgkwWYDmIAKZXA+GIXDXSGiE=;
+ b=C/JP7P2zfF1eqgGc76GBTnL742U/sCukVqmz1UfcqSixOsByknvwyxIf9TI31dIOji
+ 7MEo2nbMOUOnkF99eD452d1A+gY9D2wT6vZ4z+LKJr9akEJ+vH8j81IqR8wtTQsq7pJS
+ LvP2VXzjamyMktSUip2B2vnXvCtv6u9koodLLTaBEGLaLr5M3Zc56QnEtoX4+u+13i+E
+ ap5+NSN/tgPEDrMIWygWfTl+ekxga8aiUJIkFaxDtlIuIZbdQm873SkrRVCQ9pLCLKkG
+ dPhqBoS3C69/h5kNPfwah0WTJdSFT/CBqMgoUBF37Gc94ef9ua0jPnRkcpaD6szuDXsv
+ WSGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797937422; x=1798542222;
+ d=1e100.net; s=20260707; t=1797937448; x=1798542248;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=5XGIv5qSQXP/AE711szrQgrJnf+cgamW5vU6CQ0rMcU=;
- b=lmBGcNgkiHtPEJ08CbbanCsRWcURVu705L2ZBTsA9wy+upOtOwQ93ujsaAdA+mznRs
- 6svE+8vP5YXUIG+LagHhu4RUrGj678QTP40LYyvrHyjlsSkNl+tf3t/c5cza+Jlp4AtT
- Vf0qzmvTYyi/7Zj4xzOzsSGuwVUzR7Dyir+6e7VMv/VOLRzT283epF5cA0e5OSxfeKok
- xRGidu3GtzVEsm/OCI9ZSlxk1zMdYXtNb8+W+xgMSdgp1OY7Nx6Y8ZYsIYT6ddf2T7Bl
- mHjhuHBmkfFfl+zVlc83aCXRqPLJablg/pU+RDn+QsPii8UluYX0BWUQCEmhwwqzEhoG
- VDaQ==
-X-Gm-Message-State: AB4q+uHUrPDUkiRj6b4ckuuclCeI+0jOuO5ULVQSHXxTFyFeR3elI1cm
- NBX0Xww7x/JwVcI0u5F1N3DPmHa85+Z9Hhem0JcqcDKOBjmhskEHIXRJdM9yWmJtuM4=
-X-Gm-Gg: AZFdTZfYWoyGxJks9G84ZFAjCXsOY8d7T+O9QQc/aFLgccZwtP+W7W13hwvHnCHpNtI
- rEoZR/81H7QgudYS01n4gnTO0uHDEhCNo/EmeDGV1mShTAD8qU8u1Cyo2GGh5nklko7pENn74Ei
- ZUJqFAdzXsjd+slZTauloYSDSZGtrVNC/CPgi2nRGRkD+RfFFoX/N8/bA7//bwH6Q0ckhgZTKxX
- kfEoLcvWTIFbOZD2IDzGDpbKcbHp5ZWuivbiXQT/9hMz48uL1sYneHtxXAgwtgy1qOPUU9zRM3N
- uI6lP2RcV7mw+CO0x3fGDdTw7yBVQ4Y79HEQFWwq73JYOCNpAiAfjirRI+7vX+6jt81YDxzU95g
- eK8hZ4lvyOh6y5msuvX7eiXxqU+Ns0Ynm9JEEYDKscFphsQXuRZBY8KCHeBDHd53hrFVz6ngLbW
- GYBA2f93JXKFVBh4lVuD15LV6eTtmeEuKrK1rjtvmzCkJE3y/qrTd/TTLzmpHXTcdBMtdhuqD+m
- PRktJgTlfGlqhCYbYFLZbmPsBLWQ8wCu5as2xGF4whtYKCTcXWnlrlaaJTN2mZ5yanvtQY9Ikp5
- WZMBFLTEJiBrmgMoWsj84zmlXtoSeTqc2e4NzWOcjFyEKT2t+g2xBrGu
-X-Received: by 2002:a05:7300:6d21:b0:389:d450:8e4d with SMTP id
- 5a478bee46e88-38b27896b12mr2255276eec.7.1797937421926; 
- Tue, 22 Dec 2026 03:03:41 -0800 (PST)
+ bh=Mxi5wIO92MAXA2ehzW5NgkwWYDmIAKZXA+GIXDXSGiE=;
+ b=wu96r02khFpi8CdE1rVxbgCAqooOGUdFcxbuBN0CLsaEoAC0OPF7unAh5TuAv/ia/k
+ kok2I8A+iiUW+GI+jbbXVxfW3O1Dk5qNsBSiMSuFIgaUaD7Z04m9f+O48mDkJXzm9D6u
+ wwQvj/bQFypNNjIqj5tcJ4yWQQq70AcpZkv0TnUPakSJXCgEicmSQkZoFlOhuudviEtc
+ FSZoetA6fmubY34cR40MVSpoo9ypd/u28J8GNst+WS4rQLThhVr6OxM3D/01tsnkvftW
+ 9jfy6aH8xC4/ayHQVXTb2fgtRgCdBNDhRuahYE+1OAZOhRLY9X1pkDDUBeoahgJlYGHr
+ Sszw==
+X-Gm-Message-State: AB4q+uEqXKYnyZO+eF6svB+JHHvjCyWuV0iAhFhs2IzHawbLTSdAfp+X
+ mOJ25ltlYr6mPMIZUPgPQvMPig2fXbAWrq0ZI1xwXiS2ERJ2+0FEp3GSyoSr8hW85Qc=
+X-Gm-Gg: AZFdTZfE8hlHybdxpeLdmVZXjDJB2IQfcuzqFiuWwLUKpEGLM+WBjVecVg59axGeQZy
+ XNAEWlYyI2/tbEIVVFPYCIv8D3W/+oHgQ8N06oVPzwfn/9+NDyFyzGsajyU13BaWAOaR+A2vkme
+ W3AuRcIbF3S3FB88aSnMwVVph6RrQns/ohHLt3do4qJyVQoNTP86Vo56+LoELxU9kz6XnNDBAmw
+ pyVehKwZZk4gR0hq3MPp7aG84qJOBotifw6c9Ytiwx6iMMdU0gpo+QzWyHxIprq9RsaQkgRcVA0
+ 60Zo4PofKF23NkBNVCCyK61a07VU6YP9gu7pyujMAP6WBJytmcPt22zLZoZt902LmxX5eXq9QMx
+ k/D+2oRW2UOJPTutaOHPU4nKyiOlEc72DO/SV3SpLuAJvrEpe51OWh6v23Athwx9VKCz9k0jKaU
+ a9HYbCe1LJyEV+waPbq3+Mh9Cd2DXeNuNMykhQkclLeURg/KYZh4H0GKyLTEIpe/mh3xTm49lFh
+ OAAe8DYCykPfnUo5YodsbTVPYngl0WsQaQ+JHYmFOJ7O+PsXHkg5n+jarNhtybY0KeywbL9fQtj
+ KTuzf/Z01pLA5t93xdFoCsw8tcdAGY0HElQfxUNmX9pNiGqbZJ5qyac=
+X-Received: by 2002:a05:7300:fd13:b0:386:9b9c:ef1b with SMTP id
+ 5a478bee46e88-38b181e8086mr2844718eec.3.1797937447849; 
+ Tue, 22 Dec 2026 03:04:07 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.03.38
+ 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.04.04
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 03:03:41 -0800 (PST)
+ Tue, 22 Dec 2026 03:04:07 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, qemu-ppc@nongnu.org, qemu-riscv@nongnu.org,
  qemu-s390x@nongnu.org, jcmvbkbc@gmail.com
-Subject: [PATCH v4 30/52] target/i386: Improve debug_check_{break,watch}point
-Date: Tue, 22 Dec 2026 22:01:13 +1100
-Message-ID: <20261222110135.3769238-31-richard.henderson@linaro.org>
+Subject: [PATCH v4 37/52] target/riscv: Simplify riscv_cpu_debug_excp_handler
+Date: Tue, 22 Dec 2026 22:01:20 +1100
+Message-ID: <20261222110135.3769238-38-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222110135.3769238-1-richard.henderson@linaro.org>
 References: <20261222110135.3769238-1-richard.henderson@linaro.org>
@@ -105,79 +105,34 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Test hw_breakpoint_enabled as part of the check.
-Use the same test for both breakpoints and watchpoints.
+We no longer need to test for BP_CPU.
 
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- target/i386/tcg/helper-tcg.h        |  1 +
- target/i386/tcg/system/bpt_helper.c | 10 ++++++++++
- target/i386/tcg/tcg-cpu.c           | 12 ++----------
- 3 files changed, 13 insertions(+), 10 deletions(-)
+ target/riscv/tcg/debug.c | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
-diff --git a/target/i386/tcg/helper-tcg.h b/target/i386/tcg/helper-tcg.h
-index 680c737c63..1e30ad01b9 100644
---- a/target/i386/tcg/helper-tcg.h
-+++ b/target/i386/tcg/helper-tcg.h
-@@ -44,6 +44,7 @@ bool x86_cpu_exec_interrupt(CPUState *cpu, int int_req);
- #endif
+diff --git a/target/riscv/tcg/debug.c b/target/riscv/tcg/debug.c
+index d5d2ad90de..4f29be571a 100644
+--- a/target/riscv/tcg/debug.c
++++ b/target/riscv/tcg/debug.c
+@@ -1018,15 +1018,7 @@ void riscv_cpu_debug_excp_handler(CPUState *cs, CPUBreakpoint *hit)
+     RISCVCPU *cpu = RISCV_CPU(cs);
+     CPURISCVState *env = &cpu->env;
  
- void breakpoint_handler(CPUState *cs, CPUBreakpoint *hit);
-+bool x86_debug_check_bp_wp(CPUState *cs, CPUBreakpoint *hit);
- 
- /* n must be a constant to be efficient */
- static inline target_long lshift(target_long x, int n)
-diff --git a/target/i386/tcg/system/bpt_helper.c b/target/i386/tcg/system/bpt_helper.c
-index 637b12152a..f145e35f50 100644
---- a/target/i386/tcg/system/bpt_helper.c
-+++ b/target/i386/tcg/system/bpt_helper.c
-@@ -202,6 +202,16 @@ bool check_hw_breakpoints(CPUX86State *env, bool force_dr6_update)
-     return hit_enabled;
+-    if (cs->watchpoint_hit) {
+-        if (cs->watchpoint_hit->flags & BP_CPU) {
+-            do_trigger_action(env, DBG_ACTION_BP);
+-        }
+-    } else {
+-        if (cpu_breakpoint_test(cs, env->pc, BP_CPU)) {
+-            do_trigger_action(env, DBG_ACTION_BP);
+-        }
+-    }
++    do_trigger_action(env, DBG_ACTION_BP);
  }
  
-+bool x86_debug_check_bp_wp(CPUState *cs, CPUBreakpoint *hit)
-+{
-+    X86CPU *cpu = X86_CPU(cs);
-+    CPUX86State *env = &cpu->env;
-+
-+    /* RF disables all architectural breakpoints. */
-+    return (!(env->eflags & RF_MASK) &&
-+            hw_breakpoint_enabled(env->dr[7], hit->id));
-+}
-+
- void breakpoint_handler(CPUState *cs, CPUBreakpoint *hit)
- {
-     X86CPU *cpu = X86_CPU(cs);
-diff --git a/target/i386/tcg/tcg-cpu.c b/target/i386/tcg/tcg-cpu.c
-index 7c92a29ca4..0170ce0188 100644
---- a/target/i386/tcg/tcg-cpu.c
-+++ b/target/i386/tcg/tcg-cpu.c
-@@ -134,15 +134,6 @@ static int x86_cpu_mmu_index(CPUState *cs, bool ifetch)
- }
- 
- #ifndef CONFIG_USER_ONLY
--static bool x86_debug_check_breakpoint(CPUState *cs, CPUBreakpoint *bp)
--{
--    X86CPU *cpu = X86_CPU(cs);
--    CPUX86State *env = &cpu->env;
--
--    /* RF disables all architectural breakpoints. */
--    return !(env->eflags & RF_MASK);
--}
--
- static void x86_cpu_exec_reset(CPUState *cs)
- {
-     CPUArchState *env = cpu_env(cs);
-@@ -188,7 +179,8 @@ const TCGCPUOps x86_tcg_ops = {
-     .cpu_exec_reset = x86_cpu_exec_reset,
-     .do_unaligned_access = x86_cpu_do_unaligned_access,
-     .debug_excp_handler = breakpoint_handler,
--    .debug_check_breakpoint = x86_debug_check_breakpoint,
-+    .debug_check_breakpoint = x86_debug_check_bp_wp,
-+    .debug_check_watchpoint = x86_debug_check_bp_wp,
-     .need_replay_interrupt = x86_need_replay_interrupt,
- #endif /* !CONFIG_USER_ONLY */
- };
+ bool riscv_cpu_debug_check_breakpoint(CPUState *cs, CPUBreakpoint *bp)
 -- 
 2.53.0
 

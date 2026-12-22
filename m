@@ -1,85 +1,84 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89A26606A333
-	for <qemu-arm@archiver.kernel.org>; Tue, 22 Dec 2026 11:08:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 505AA606A31A
+	for <qemu-arm@archiver.kernel.org>; Tue, 22 Dec 2026 11:08:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZrcqZOlA
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cXfNJm+g
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xfxdx-0002v5-Fk; Tue, 22 Dec 2026 06:02:57 -0500
+	id 1xfxfi-00007k-6s; Tue, 22 Dec 2026 06:04:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxdN-00028v-AP
- for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:02:27 -0500
-Received: from mail-dy1-x1333.google.com ([2607:f8b0:4864:20::1333])
+ id 1xfxex-0005LT-7j
+ for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:04:02 -0500
+Received: from mail-dy1-x1332.google.com ([2607:f8b0:4864:20::1332])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxdB-00060K-2l
- for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:02:14 -0500
-Received: by mail-dy1-x1333.google.com with SMTP id
- 5a478bee46e88-38a3a7cb097so1324153eec.0
- for <qemu-arm@nongnu.org>; Tue, 22 Dec 2026 03:02:07 -0800 (PST)
+ id 1xfxev-0001yT-Ng
+ for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:03:58 -0500
+Received: by mail-dy1-x1332.google.com with SMTP id
+ 5a478bee46e88-386bd881d39so1330304eec.1
+ for <qemu-arm@nongnu.org>; Tue, 22 Dec 2026 03:03:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797937327; x=1798542127; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797937436; x=1798542236; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=15XO8vX7PvNqVSy0KExcH4fIY2N12u7StcBDx6RFre0=;
- b=ZrcqZOlAJpb8tYYjnEl5/qBrBBRtjGGaZtr8dWeP64D5MJJBauWTi+f30Q8v7u0tcD
- 7ROQAGRJAOvmN9MSpo7C4e8HFsgzJhwQLeiGNW7xU5aQjrRNS+PFXfSaj9vKdmKszNAM
- 82nCC/Ls/lHrMGRt6UV4uV+b7+7VejdR5Aim9kmL1AByuB2Juq5NLgMGzaG5DlWgImeB
- 9HiW6q31XVKtDX2rsp7gpq9E4g0ulfk5VLveWHpMo3FZkCMK2XmE4rOeGM3e/fe0Xsxa
- y774xmsQuUz8b410hGskyRMh00B2eLAZGYpRbaXSWxVz9Jx/cH+PKQ0QtrmrgoXY6Deh
- Fm0g==
+ bh=qrLGqKtfpEBxagMa8VozVy/Ssy8jg00jWxqY6VTYogU=;
+ b=cXfNJm+g0d/f9Kz5+HAPUKWl0VUsigoVpQeIuQCM3xPClyeY/wX+W0+YBJCtVDKhYK
+ FUGT/1baouUZYxKtw2KHAX4x//5q4zyj4XFY8lAdCOagMd/W5YZYHfGYOhjoJPwJNYRu
+ F+Uiy2t7cAgxjH8DJSlGVawrffCzCYmbIlJg/d8psvzZcx/7G1TQSJDjS2mrQHRCgCp9
+ T0Vy9Ts8G05fKxWEqa26Pqpn9yY9RdzGlw06jxw18qNQoIImNbdfyVtQ2OUT5pbrkZmq
+ psZZgIaUl8yhM5DAyLJVJqIVk2FCphVwXnYeyDcR0cznKhvovAFkZFhQ/UdKAe66/Le3
+ tyUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797937327; x=1798542127;
+ d=1e100.net; s=20260707; t=1797937436; x=1798542236;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=15XO8vX7PvNqVSy0KExcH4fIY2N12u7StcBDx6RFre0=;
- b=Nyq8Q0IbsGmDBBPdsMPGsMhsR1ZQKz5mZgwbSR6QxQKeH3/Yg8FnSdBhWZ58yfnDG0
- gARxHU40ZXeCb6j9uExoxUE5Z0fpXBJ1V03vTH+DZ2IHI9HVBVQUQ5l2t8FayvSPAOuJ
- QnTQiVPX6oubx1LmoRluElRvIEICABwlBjIPvUtInCFt33fx5pNYY9kDS5ULvhXljI10
- Qzegc9H4SxvtAdsZZxLcYlBZSJU0z8kYR85EtckL52ovU/WEtToLjtCKtLx91hS53R9N
- u3w+9IPvGqaZ0pOxM5guA6LlnbJ//pURhbqwjKlFggOmYlGCFEOzpwmAetdYQIWCU68z
- BzTQ==
-X-Gm-Message-State: AB4q+uEA5P29W+c6u+ONoqakhTLjhkpLsxNTzFFt+Eqpm21STMiPsP1a
- 7O4o2a/ostr+2RK62dNuntP5CaeIEX6rVJXUkqr9M0PLWaQ0ybBiRwPuFOZXR4eq/a8=
-X-Gm-Gg: AZFdTZcsgM40LjlOlhGa8QS592oBBsSJJ45ruJigxtM6lAIgkM0kjaWlWEbtG3+HmJR
- PMVg8hK4F1XPG5YrW59WybX/5fPyASP6lFQl7dbxTcr0RTerX05sBkhva0PqqPxb1rF2gqA3Wux
- zpIqhbTTJzRbkeDDSAtL+s4VeA+dBmSgk5324aIj5hh/lkh7A9D8XqTXSYthtn8ZuDPIPzBtNkN
- kENJvhmAdbz00BwUfYAfCF69qTz85CSxvASTHzFM7B/AFy4Z9NhC07iLoTxi6VPjP6lTbsQXC5D
- jIeh6FmElfhhV2Cv0ndGAb2JfxI/XkB+wMNU+AdUMeMKG7PTOTcW5jrixxq2y05KvC5W+Z0i1b1
- GnxPNUGx17Sk9iYfDzWr256G2ohqwTT9x9NcsUXndolQSH7ZZQtIXHOxSLNY5pEmUvIk+aBNUmx
- TawtIG+w0vYYWQIUUP90qExts2jVf9971YYFtYjFTFWEDgltloGsweD7ZSPxH89iS3cpgy3Lo5Q
- 6tpPXSqGxb3ZJw04dMPY05FUNc57ibmObBbW0Y0tvE2A/9mTZpnCrcAkfvqV4G1ef1El1d1GT1D
- gLSgMS0UgObm1LQgHqOYqG+MB76rtTl2CNL0P0OzWt0t9x7DYOm+wIg=
-X-Received: by 2002:a05:7301:1691:b0:38a:a854:b6fb with SMTP id
- 5a478bee46e88-38b2787ec1bmr2180139eec.10.1797937326458; 
- Tue, 22 Dec 2026 03:02:06 -0800 (PST)
+ bh=qrLGqKtfpEBxagMa8VozVy/Ssy8jg00jWxqY6VTYogU=;
+ b=kdmV4qD17cpgVrrRnKcuosyS9KDgi7jP7iNGo1VmREVTnkQCA7eykRZlBzSWvMon14
+ RYvAgCSabEhZ1ainQJDHJF2MXfyk8lTlIFR/vbDU95BDe+vHbwYrpYoWMi7ATWPw5a5s
+ 7ZdqDkWP1I7bQZQk7mMW7tOjIhA8hcX7bfRKbeK+qRZrnc0EPV49bGCvagmE++DdpwBm
+ u9lkVq/XYSX+erZHOXjgATa/U5D0k/8pFqtOdE1xO44hEJnGUF+HUHkNghz+Fbv3206m
+ sLtBPUR6wtL7R2uo0fOveVYaC4w/WQN53drOnZ51PVIdW/VtYXoYnIHYHrK8AI7MJGg6
+ kbjw==
+X-Gm-Message-State: AB4q+uFJbLxKCy+O1HU8WDbXwzpEuTRSALStAc/eoPaEcOFDQz7hrXSo
+ +FmblOHO0AkQpJ+zeiy43bELofDFcOdPTY/2YZ3pM7kg6DO1ioneZk1NQGLTaVRUu3A=
+X-Gm-Gg: AZFdTZf1ui3Cfo1ur3q+g3XlCtiAAFnSt20etbohZFXVTP0wmV2j+L/6UlerMSVIpA6
+ 5fXcm5JtColIqRcyUsQLUH2OOGyniRGAO28FpxxIb4/VuuKCruLTQVBPb42roj2g1wFKLdwt0qU
+ CoJdXKEccu8NlWFbmb9cd74h9nRdK/4TUlnnr6PbIzAtyrNUvhrVOdfljOjexC/kccA77dpiehz
+ 2KYUqvVIBJ2IZC4KTJYD/D5JDyAjtDylj4qPkGsxD4gg2dbbz0aWb/m2EqqY3da0lIsWEoB8ddw
+ n3x8pa+pNPHT53SlC2NiQ4rMbLgqCwAr84EaPVId1Nrjs75ZsfeoSMM3BEyh2KCx0vh5PVnmTvF
+ aPDgK8kKWYQkRAVMr3Zwj71ktyQDZ6R05gDolEY2EnQuLC2WHNCp0p2i37wjEB8StbtkZrneFAy
+ 0ebimykiNmOE5oxD7VxR8lcrB4AUVTQW5etf6qPGlT+mC3ARuqXeLc1fsgEAMT+DiNQDLbKurjH
+ 5W/5y6RqZtyuE9OKjHZ4lOQj38G+VBME92Nn+fWZ/rnpwLeZdeiIphcfwaC1jiDv2WtQj7Q/i2o
+ msd1LXn9se23U7gUwey4Z4KGIKU7ZGuJtUdnIbBaHPMA3TIUNMbt8MY=
+X-Received: by 2002:a05:7300:3084:b0:386:b3e6:e741 with SMTP id
+ 5a478bee46e88-38b27906c26mr2187673eec.26.1797937436122; 
+ Tue, 22 Dec 2026 03:03:56 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.02.02
+ 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.03.53
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 03:02:06 -0800 (PST)
+ Tue, 22 Dec 2026 03:03:55 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, qemu-ppc@nongnu.org, qemu-riscv@nongnu.org,
  qemu-s390x@nongnu.org, jcmvbkbc@gmail.com
-Subject: [PATCH v4 06/52] accel/tcg: Restrict cpu_handle_debug_exception to
- system mode
-Date: Tue, 22 Dec 2026 22:00:49 +1100
-Message-ID: <20261222110135.3769238-7-richard.henderson@linaro.org>
+Subject: [PATCH v4 34/52] target/ppc: Simplify ppc_cpu_debug_check_watchpoint
+Date: Tue, 22 Dec 2026 22:01:17 +1100
+Message-ID: <20261222110135.3769238-35-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222110135.3769238-1-richard.henderson@linaro.org>
 References: <20261222110135.3769238-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1333;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1333.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1332;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1332.google.com
 X-Spam_score_int: 4
 X-Spam_score: 0.4
 X-Spam_bar: /
@@ -101,71 +100,68 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Also document usage in hw/core/cpu.h of the members
-within CPUState.
+We don't need to check either ISA bit, because that's already
+done starting with SPR registration.  Replace target_ulong with
+uint64_t, as we're under TARGET_PPC64.
 
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- include/hw/core/cpu.h | 3 ++-
- accel/tcg/cpu-exec.c  | 6 ++++--
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ target/ppc/tcg-excp_helper.c | 30 +++++++++---------------------
+ 1 file changed, 9 insertions(+), 21 deletions(-)
 
-diff --git a/include/hw/core/cpu.h b/include/hw/core/cpu.h
-index cb869595ca..a3c00de9f4 100644
---- a/include/hw/core/cpu.h
-+++ b/include/hw/core/cpu.h
-@@ -532,9 +532,10 @@ struct CPUState {
-     int gdb_num_g_regs;
-     QTAILQ_ENTRY(CPUState) node;
- 
--    /* ice debug support */
-+    /* gdbstub (user & system) and target (system) breakpoints */
-     QTAILQ_HEAD(, CPUBreakpoint) breakpoints;
- 
-+    /* gdbstub and target (both system only) watchpoints */
-     QTAILQ_HEAD(, CPUWatchpoint) watchpoints;
-     CPUWatchpoint *watchpoint_hit;
- 
-diff --git a/accel/tcg/cpu-exec.c b/accel/tcg/cpu-exec.c
-index 4497701486..74f724ec5d 100644
---- a/accel/tcg/cpu-exec.c
-+++ b/accel/tcg/cpu-exec.c
-@@ -676,9 +676,8 @@ static bool cpu_poll_while_halted(CPUState *cpu)
- 
-     return true;
- }
--#endif /* !CONFIG_USER_ONLY */
- 
--static inline void cpu_handle_debug_exception(CPUState *cpu)
-+static void cpu_handle_debug_exception(CPUState *cpu)
+diff --git a/target/ppc/tcg-excp_helper.c b/target/ppc/tcg-excp_helper.c
+index b7cb813348..a2288bb625 100644
+--- a/target/ppc/tcg-excp_helper.c
++++ b/target/ppc/tcg-excp_helper.c
+@@ -354,35 +354,23 @@ bool ppc_cpu_debug_check_watchpoint(CPUState *cs, CPUBreakpoint *wp)
  {
-     const TCGCPUOps *tcg_ops = cpu->cc->tcg_ops;
-     CPUWatchpoint *wp;
-@@ -693,6 +692,7 @@ static inline void cpu_handle_debug_exception(CPUState *cpu)
-         tcg_ops->debug_excp_handler(cpu);
-     }
- }
-+#endif /* !CONFIG_USER_ONLY */
+ #if defined(TARGET_PPC64)
+     CPUPPCState *env = cpu_env(cs);
+-    bool wt, wti, hv, sv, pr;
+-    uint32_t dawrx;
++    uint32_t dawrx = env->spr[wp->id ? SPR_DAWRX1 : SPR_DAWRX0];
++    bool wt = extract32(dawrx, PPC_BIT_NR(59), 1);
++    bool wti = extract32(dawrx, PPC_BIT_NR(60), 1);
++    bool hv = extract32(dawrx, PPC_BIT_NR(61), 1);
++    bool sv = extract32(dawrx, PPC_BIT_NR(62), 1);
++    bool pr = extract32(dawrx, PPC_BIT_NR(62), 1);
  
- static inline bool cpu_handle_exception(CPUState *cpu, int *excp)
- {
-@@ -711,9 +711,11 @@ static inline bool cpu_handle_exception(CPUState *cpu, int *excp)
-     if (cpu->exception_index >= EXCP_INTERRUPT) {
-         /* exit request from the cpu execution loop */
-         *excp = cpu->exception_index;
-+#ifndef CONFIG_USER_ONLY
-         if (*excp == EXCP_DEBUG) {
-             cpu_handle_debug_exception(cpu);
-         }
-+#endif
-         cpu->exception_index = -1;
-         return true;
+-    if ((env->insns_flags2 & PPC2_ISA207) &&
+-        (wp == env->dawr_watchpoint[0])) {
+-        dawrx = env->spr[SPR_DAWRX0];
+-    } else if ((env->insns_flags2 & PPC2_ISA310) &&
+-               (wp == env->dawr_watchpoint[1])) {
+-        dawrx = env->spr[SPR_DAWRX1];
+-    } else {
++    if ((env->msr & (1ull << MSR_PR)) && !pr) {
+         return false;
+-    }
+-
+-    wt = extract32(dawrx, PPC_BIT_NR(59), 1);
+-    wti = extract32(dawrx, PPC_BIT_NR(60), 1);
+-    hv = extract32(dawrx, PPC_BIT_NR(61), 1);
+-    sv = extract32(dawrx, PPC_BIT_NR(62), 1);
+-    pr = extract32(dawrx, PPC_BIT_NR(62), 1);
+-
+-    if ((env->msr & ((target_ulong)1 << MSR_PR)) && !pr) {
+-        return false;
+-    } else if ((env->msr & ((target_ulong)1 << MSR_HV)) && !hv) {
++    } else if ((env->msr & (1ull << MSR_HV)) && !hv) {
+         return false;
+     } else if (!sv) {
+         return false;
      }
+ 
+     if (!wti) {
+-        if (env->msr & ((target_ulong)1 << MSR_DR)) {
++        if (env->msr & (1ull << MSR_DR)) {
+             return wt;
+         } else {
+             return !wt;
 -- 
 2.53.0
 

@@ -1,85 +1,85 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5895A606A31A
-	for <qemu-arm@archiver.kernel.org>; Tue, 22 Dec 2026 11:09:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D479606A31A
+	for <qemu-arm@archiver.kernel.org>; Tue, 22 Dec 2026 11:09:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WVmbI/HN
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hQoMGyFm
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xfxiz-00075H-13; Tue, 22 Dec 2026 06:08:09 -0500
+	id 1xfxio-000644-18; Tue, 22 Dec 2026 06:07:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxic-0005eL-Gt
- for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:07:47 -0500
-Received: from mail-dy1-x1330.google.com ([2607:f8b0:4864:20::1330])
+ id 1xfxiM-000502-MA
+ for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:07:32 -0500
+Received: from mail-dy1-x132b.google.com ([2607:f8b0:4864:20::132b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxiY-00018p-9f
- for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:07:46 -0500
-Received: by mail-dy1-x1330.google.com with SMTP id
- 5a478bee46e88-386bd881d39so1336082eec.1
- for <qemu-arm@nongnu.org>; Tue, 22 Dec 2026 03:07:41 -0800 (PST)
+ id 1xfxiK-0006v4-5g
+ for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:07:29 -0500
+Received: by mail-dy1-x132b.google.com with SMTP id
+ 5a478bee46e88-38ab58f2d41so1570258eec.0
+ for <qemu-arm@nongnu.org>; Tue, 22 Dec 2026 03:07:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797937661; x=1798542461; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797937647; x=1798542447; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Vp6N7kbI6/SCLtIaieo9FIWyw07e5GGtiAoKxRLlzC0=;
- b=WVmbI/HNNDJCdyyVFJrxc4jLGoQHlZnMp27vlMPzLbm8jNXUwZbJpelxRlhbhYJ+UA
- Si1WBd91SOUJXxh8qbJf7LMHVtAiZYNwV+20iMKjQmwaTypxzyqZ/rmwbTtSgaXbWbcD
- Z8TwyGXWE9MXz4SZsXj45MbQzsMRRSlZBZnH1WugEtxg+ioHXVabZ4Tqb6tf/RtGqcez
- A/FlNQaei93SNFK94U6rs/DIzgbv4xsda1RwhqGWlI22FWumneNSKzu4muNkboDptvBN
- ningEKM5lHWNAbtOU3VCysqEuIYZWX9UlWU6kv5ke6Dd4tkoaeUN2JoZrNOFqP3SqyHC
- oQlg==
+ bh=rPr+mA0p3ru+/SvSV8QMq1YHQb8Ak3yJ1NewKxcHKUs=;
+ b=hQoMGyFmHT/AKZlQLdDgv9ZW4IufWzAU8JrUNuKLLe38CWbmh2qEmTjtADn35NvBVp
+ /EG0OnE0e9Wp6EMVLyCMb/nSxeKMrL8gtVqPjpArpwG++F4qewpoEnkG7F+qD8sEecD+
+ pg9ip2sU2/vsGIHJG6Vf2564Q2p/2Edbxp8KxVtV5Lt9hAQhMzOaWasBv5/jI14GBAyh
+ h9BH1IcMBOgroy6KT+qT7atyrepcJGki8eUB3eArIswzzHntAbLg51ulsisBImE5M+d7
+ zj7SftEuRwOfBH04nqLOvmHpvVxeT8ACLm7LHZB6Ay6pR2DZe0E29+68li9A72C/pw+1
+ 00sQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797937661; x=1798542461;
+ d=1e100.net; s=20260707; t=1797937647; x=1798542447;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Vp6N7kbI6/SCLtIaieo9FIWyw07e5GGtiAoKxRLlzC0=;
- b=AC4EH/N0noD1eAE5IZkrl/5vth5fKgCXQXcS5E3jnPnvkGGxMrHBJX3N0l2A7LBwMJ
- 0M/piC9OQkMv+dc8+I9LlB6h4AIGDe5FuRTHnZdzmdwELNbBubjVPjF3Ztvb8SrI/i9R
- ldbdnfigKrmERWvOISZe5gSOpFbHZaFbBTFdlqymG3olITHCbjX6DiiOkqjAd2AM4pWe
- zJ/etwAQxRFT9NTKri7/lPWe1X9Rh3abwTFDqbwRAMwW2DGAuF0o+EntDwH5+F7QzyJ4
- bBGwBdnFz4S0ndeV5YHlPLLzpksEiKnbcmgLqPGR1WXmyA+3toneLKpsvSu1/Ex2iOEf
- KDaQ==
-X-Gm-Message-State: AB4q+uGoZnCyAHpEMIepjBaDR4AbZHLIkZOFf3aKusOcAePY8iKUHD7U
- +/bD5NI5O+kVzcq6YiQ0Ap9urxeNIys3x7s0HKbUjhMlJj+HPO0gqXzRbU0fEiK0UOM=
-X-Gm-Gg: AZFdTZdBWB5QWBjuqJnmQ+euG83ZlKbF0wyY/V0QHmLDV1qpYRQ+gvOPDwv7lil5BLQ
- l+pE3TVII6GfnySda+fEn+BWcREPx40KYJDSh14NEGIs7Rw3V3DMWvxOjb/kKLnRqJ1afkkcov4
- o7EYAVwx921HmGvt+jxxZOwSihB9/4JkRLwPbO2tcZIineHh/8kxSU5/V3GVdHswWuwdK5ED/YK
- 5k4TGPyeFys8c5nd9usfgixKJ3qd9HTgvNbv02VjCs1aIQYMU4VxElQU9KwoIkOX9/T8GHZt7Z4
- 5Y4s0/M4lkdzJZK4b8usQZTtOPZ9YSUnyMdViNY/s9zWN8x9oVs+DRPKWwRm0F872m+NKgyqW8o
- ojPxzBGh6l4jZJVdfmfy2FHnN7WveF1F+ckXXQjjEPnkrDJRMgr1L5hP6VLE8F0+/6Yt4pkyn7C
- obkS/wWVLQ4ksIMwSNHAkkNKqT3aqVbM+THbxXG61LkbLHMB3J1BTtC3zR4nfnp/laAwxxgd/VQ
- o2xzTtr6Lt5mULimblTOYSw6c8UCQoSv0JhT7NyuO/52u9gkh0NrsHAuzGY+CBIeZcUn9R95MQn
- Zi3a34ULOwPXyqVLBvEbc/0t/Ak1IPlVr6yvTwOv4TuNeAh4TyzqSFD8cWZBtqtGc7hyvEgHGVM
- w
-X-Received: by 2002:a05:7301:1e48:b0:389:9cff:a14 with SMTP id
- 5a478bee46e88-38b145b4d1bmr2582451eec.0.1797937660575; 
- Tue, 22 Dec 2026 03:07:40 -0800 (PST)
+ bh=rPr+mA0p3ru+/SvSV8QMq1YHQb8Ak3yJ1NewKxcHKUs=;
+ b=MtwbMLeMdRTQRjxciDOJKLXPhXFA6dv19BzTKQ1vPYLFe+rhIOffRtw8JpSVOQ5dl2
+ 9spO5kHRxZYKgH4D/RWUFgt5/iyupA99A5wKzVXHi3Wf+EkI43+d/FOKHv93zq9nocYF
+ DCaIEjX6XrgPxWTkHeM+Gq1Lh355hl8ATOTlCBhw4BGk603pxmgC8s/pIVd1iixxGPUN
+ mpDgIRde5oAtZdf3CsjsSWlBEcGlXrwN9FgXBn/nKy7C3xkiH6CJJI5WQz2+HzVPcBVP
+ 0EDs5ad+b//83unvRA5TzNNk7yAWckQYQ9yaAmkL67NklPx1lf1EkaQin5+HyGjFx1VI
+ 8Mpw==
+X-Gm-Message-State: AB4q+uE8NoPujpZ+LGt5Ai3n4LmLBZcMEIdoMjyvlAk5hLWhBvm3u9wU
+ MiVW2e0caigjTe6pfFm8yLHht5dp4KLjB3/kb2Um1kExjmEpSTB8t+1NCTQK6Z3DZfk=
+X-Gm-Gg: AZFdTZdtlkWQbUQcVRPmf6ZeC6/Lt9iadSliWyz+D4IkGpY0hWaZ7c++MMVxBeZcYPh
+ 2Wpus6oneDopVcXS9iMMEwCVBdMalpm4G9OFySMZBHTo3KW69hQuW7yIJvi743TLfatGOemXMpx
+ WOq9EYMnlwceVDZDBeH7tv1vwHFa1akoWAW+YFMxtk1SL+oncFAp9e+7F0Ahu9prP+6QhSB5EC7
+ qp1eIJld0sF9ZL6u4rdeDJWcVT4MOAaJ2vRwhG0fl0VrDcxJagc2Cc8y60vhyFPckB76X7KCRNC
+ qwP0jXOc7Ob2FadA53FiQa9PSzqZO6nMDBb6NQL6mYwUgFXwwADXeDyFbwsg4WybljAa3CX0cgX
+ Qf5X5qbl1ySPx8etpFc5qNV2VlLWPHfawvuKzp+6t0MGG2a6VNWpGzNlvIHm4FgdObYUzpiJG7h
+ +D/o3/l5KXDEVtzsX09w0bGR7B+RqK4m6LDRV9AugDEjXiHDjCan7pXr3MMvNZXkMqRIOLuQ/Ha
+ LqwXvvnWuEhMMdn6Ojou8RkTGqQA3q73t7LOcWSP6BFBDGIHRThBawD455eATE2ZGv+wYXRzu55
+ jIamU2JSicFSaC2O9woDZD1UejPefF/HXDe2NVoKwI6aBq42H2pdLoJEqoCiguAnoG1R0xcAnIP
+ x
+X-Received: by 2002:a05:7301:5f07:b0:36f:202c:48 with SMTP id
+ 5a478bee46e88-38b278d05d0mr2173791eec.14.1797937646721; 
+ Tue, 22 Dec 2026 03:07:26 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a36687fsm32552070eec.20.2026.12.22.03.07.37
+ 5a478bee46e88-38a9a36687fsm32552070eec.20.2026.12.22.03.07.23
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 03:07:40 -0800 (PST)
+ Tue, 22 Dec 2026 03:07:26 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, qemu-ppc@nongnu.org, qemu-riscv@nongnu.org,
  qemu-s390x@nongnu.org, jcmvbkbc@gmail.com
-Subject: [PATCH v4 45/52] target/arm: Simplify v6 watchpoints
-Date: Tue, 22 Dec 2026 22:01:28 +1100
-Message-ID: <20261222110135.3769238-46-richard.henderson@linaro.org>
+Subject: [PATCH v4 41/52] target/xtensa: Rename xtensa_breakpoint_handler
+Date: Tue, 22 Dec 2026 22:01:24 +1100
+Message-ID: <20261222110135.3769238-42-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222110135.3769238-1-richard.henderson@linaro.org>
 References: <20261222110135.3769238-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1330;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1330.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132b;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x132b.google.com
 X-Spam_score_int: 4
 X-Spam_score: 0.4
 X-Spam_bar: /
@@ -101,292 +101,60 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Rather than use arm_adjust_watchpoint_address, delay the
-interpretation of BAS until the check_watchpoint hook so
-that we use the current value of SCTLR.B.
+Rename to xtensa_cpu_debug_excp_handler, since it also handles
+watchpoints, and that's the name of the tcg_ops cpu hook.
 
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- target/arm/internals.h    |   5 --
- target/arm/cpu.c          |   1 -
- target/arm/debug_helper.c |  12 +++
- target/arm/tcg/cpu-v7m.c  |   1 -
- target/arm/tcg/debug.c    | 159 ++++++++++++++++++++++++--------------
- 5 files changed, 114 insertions(+), 64 deletions(-)
+ target/xtensa/cpu.h    | 2 +-
+ target/xtensa/cpu.c    | 2 +-
+ target/xtensa/helper.c | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/target/arm/internals.h b/target/arm/internals.h
-index c364947aea..ac12b0c472 100644
---- a/target/arm/internals.h
-+++ b/target/arm/internals.h
-@@ -697,11 +697,6 @@ bool arm_debug_check_breakpoint(CPUState *cs, CPUBreakpoint *bp);
- /* Callback function for checking if a watchpoint should trigger. */
- bool arm_debug_check_watchpoint(CPUState *cs, CPUBreakpoint *wp);
- 
--/* Adjust addresses (in BE32 mode) before testing against watchpoint
-- * addresses.
-- */
--vaddr arm_adjust_watchpoint_address(CPUState *cs, vaddr addr, int len);
--
- /* Callback function for when a watchpoint or breakpoint triggers. */
- void arm_debug_excp_handler(CPUState *cs, CPUBreakpoint *hit);
- 
-diff --git a/target/arm/cpu.c b/target/arm/cpu.c
-index dde03ffdd6..8326262dfc 100644
---- a/target/arm/cpu.c
-+++ b/target/arm/cpu.c
-@@ -2636,7 +2636,6 @@ static const TCGCPUOps arm_tcg_ops = {
-     .do_interrupt = arm_cpu_do_interrupt,
-     .do_transaction_failed = arm_cpu_do_transaction_failed,
-     .do_unaligned_access = arm_cpu_do_unaligned_access,
--    .adjust_watchpoint_address = arm_adjust_watchpoint_address,
-     .debug_check_watchpoint = arm_debug_check_watchpoint,
-     .debug_check_breakpoint = arm_debug_check_breakpoint,
+diff --git a/target/xtensa/cpu.h b/target/xtensa/cpu.h
+index 5ed070657b..e8a623dac2 100644
+--- a/target/xtensa/cpu.h
++++ b/target/xtensa/cpu.h
+@@ -594,7 +594,7 @@ void xtensa_cpu_do_transaction_failed(CPUState *cs, hwaddr physaddr, vaddr addr,
+                                       MemTxResult response, uintptr_t retaddr);
+ hwaddr xtensa_cpu_get_phys_addr_debug(CPUState *cpu, vaddr addr);
+ bool xtensa_debug_check_breakpoint(CPUState *cs, CPUBreakpoint *bp);
+-void xtensa_breakpoint_handler(CPUState *cs, CPUBreakpoint *hit);
++void xtensa_cpu_debug_excp_handler(CPUState *cs, CPUBreakpoint *hit);
+ #endif
+ void xtensa_cpu_dump_state(CPUState *cpu, FILE *f, int flags);
+ void xtensa_count_regs(const XtensaConfig *config,
+diff --git a/target/xtensa/cpu.c b/target/xtensa/cpu.c
+index ba8ed91e6d..82fe9b28c0 100644
+--- a/target/xtensa/cpu.c
++++ b/target/xtensa/cpu.c
+@@ -352,7 +352,7 @@ static const TCGCPUOps xtensa_tcg_ops = {
+     .do_transaction_failed = xtensa_cpu_do_transaction_failed,
+     .do_unaligned_access = xtensa_cpu_do_unaligned_access,
+     .debug_check_breakpoint = xtensa_debug_check_breakpoint,
+-    .debug_excp_handler = xtensa_breakpoint_handler,
++    .debug_excp_handler = xtensa_cpu_debug_excp_handler,
  #endif /* !CONFIG_USER_ONLY */
-diff --git a/target/arm/debug_helper.c b/target/arm/debug_helper.c
-index 2c3a56c7d5..086043cf5e 100644
---- a/target/arm/debug_helper.c
-+++ b/target/arm/debug_helper.c
-@@ -362,6 +362,18 @@ static void dbgwcr_write(CPUARMState *env, const ARMCPRegInfo *ri,
-     ARMCPU *cpu = env_archcpu(env);
-     int i = ri->crm;
+ };
  
-+    /*
-+     * Bits [7:4] of BAS are RAZ/WI if an 8-bit field is not supported.
-+     * This is always true of v6 debug.
-+     * As an IMPLEMENTATION DEFINED choice, we always implement the 8-bit
-+     * field with ARMv7 cpus.
-+     * This is never true of v8 debug.
-+     * The Linux kernel will probe for 4 or 8-bit by writing all 1's.
-+     */
-+    if (!arm_feature(env, ARM_FEATURE_V7)) {
-+        value &= ~FIELD_DP64(0, DBGWCR, BAS, 0xf0);
-+    }
-+
-     raw_write(env, ri, value);
-     if (tcg_enabled()) {
-         hw_watchpoint_update(cpu, i);
-diff --git a/target/arm/tcg/cpu-v7m.c b/target/arm/tcg/cpu-v7m.c
-index 3da2a2a5f7..580cc384ba 100644
---- a/target/arm/tcg/cpu-v7m.c
-+++ b/target/arm/tcg/cpu-v7m.c
-@@ -306,7 +306,6 @@ static const TCGCPUOps arm_v7m_tcg_ops = {
-     .do_interrupt = arm_v7m_cpu_do_interrupt,
-     .do_transaction_failed = arm_cpu_do_transaction_failed,
-     .do_unaligned_access = arm_cpu_do_unaligned_access,
--    .adjust_watchpoint_address = arm_adjust_watchpoint_address,
-     .debug_check_watchpoint = arm_debug_check_watchpoint,
-     .debug_check_breakpoint = arm_debug_check_breakpoint,
- #endif /* !CONFIG_USER_ONLY */
-diff --git a/target/arm/tcg/debug.c b/target/arm/tcg/debug.c
-index d705f7aef2..1dec39c0bf 100644
---- a/target/arm/tcg/debug.c
-+++ b/target/arm/tcg/debug.c
-@@ -365,6 +365,31 @@ bool arm_debug_check_breakpoint(CPUState *cs, CPUBreakpoint *bp)
-     return bp_wp_matches(cpu, env->cp15.dbgbcr[bp->id], arm_current_el(env));
+diff --git a/target/xtensa/helper.c b/target/xtensa/helper.c
+index aa012068de..7643e97b2c 100644
+--- a/target/xtensa/helper.c
++++ b/target/xtensa/helper.c
+@@ -220,7 +220,7 @@ static uint32_t check_hw_breakpoints(CPUXtensaState *env)
+     return 0;
  }
  
-+static bool arm_debug_check_watchpoint_v6(CPUARMState *env, CPUBreakpoint *wp)
-+{
-+    uint32_t wcr = env->cp15.dbgwcr[wp->id];
-+    uint32_t bas = FIELD_EX64(wcr, DBGWCR, BAS) & 0xf;
-+
-+    /* Create a mask of the bytes touched by the access. */
-+    uint32_t hitlen = wp->hitlast - wp->hitaddr + 1;
-+    uint32_t hitmask = MAKE_64BIT_MASK(wp->hitaddr & 3, hitlen);
-+
-+    /* With BE-32, the interpretation of BAS is inverted.  */
-+    if (arm_sctlr_b(env)) {
-+        bas = revbit8(bas) >> 4;
-+    }
-+
-+    hitmask &= bas;
-+    if (!hitmask) {
-+        return false;
-+    }
-+
-+    /* Update hit to the first byte matched. */
-+    wp->hitaddr = wp->itree.start + ctz32(hitmask);
-+    wp->hitlast = wp->hitaddr;
-+    return true;
-+}
-+
- bool arm_debug_check_watchpoint(CPUState *cs, CPUBreakpoint *wp)
+-void xtensa_breakpoint_handler(CPUState *cs, CPUBreakpoint *hit)
++void xtensa_cpu_debug_excp_handler(CPUState *cs, CPUBreakpoint *hit)
  {
-     /*
-@@ -380,7 +405,13 @@ bool arm_debug_check_watchpoint(CPUState *cs, CPUBreakpoint *wp)
-      */
-     int access_el = wp->hitattrs.user ? 0 : arm_current_el(env);
+     CPUXtensaState *env = cpu_env(cs);
  
--    return bp_wp_matches(cpu, env->cp15.dbgwcr[wp->id], access_el);
-+    /*
-+     * For ARM v6, we need to validate the address match.
-+     * After that, everyone needs to validate linked watchpoints.
-+     */
-+    return ((arm_feature(env, ARM_FEATURE_V7) ||
-+             arm_debug_check_watchpoint_v6(env, wp)) &&
-+            bp_wp_matches(cpu, env->cp15.dbgwcr[wp->id], access_el));
- }
- 
- /*
-@@ -481,46 +512,44 @@ void HELPER(exception_swstep)(CPUARMState *env, uint32_t syndrome)
-     raise_exception_debug(env, EXCP_UDEF, syndrome);
- }
- 
--void hw_watchpoint_update(ARMCPU *cpu, int n)
-+static void hw_watchpoint_update_v6(ARMCPU *cpu, int n, BreakpointFlags flags)
-+{
-+    /*
-+     * With v6:
-+     * - MASK does not exist,
-+     * - BAS is 4 bits,
-+     * - non-consecutive BAS bits are not yet deprecated,
-+     * - BE-32 is supported, affecting interpretation of BAS.
-+     * Install a 4 byte aligned watchpoint now and defer checking
-+     * of the BAS bits until breakpoint hit.
-+     */
-+    CPUARMState *env = &cpu->env;
-+    uint32_t wvr = env->cp15.dbgwvr[n] & ~3;
-+    uint32_t wcr = env->cp15.dbgwcr[n];
-+    uint32_t bas = FIELD_EX64(wcr, DBGWCR, BAS) & 0xf;
-+
-+    if (bas == 0) {
-+        /* This must act as if the watchpoint is disabled */
-+        return;
-+    }
-+
-+    env->cpu_watchpoint[n] = cpu_watchpoint_insert(CPU(cpu), wvr, 4,
-+                                                   flags, n);
-+}
-+
-+static void hw_watchpoint_update_v7(ARMCPU *cpu, int n, BreakpointFlags flags)
- {
-     CPUARMState *env = &cpu->env;
-     vaddr len = 0;
-     vaddr wvr = env->cp15.dbgwvr[n];
-     uint64_t wcr = env->cp15.dbgwcr[n];
--    int mask;
--    BreakpointFlags flags = BP_CPU | BP_STOP_BEFORE_ACCESS;
--
--    if (env->cpu_watchpoint[n]) {
--        cpu_watchpoint_remove_by_ref(CPU(cpu), env->cpu_watchpoint[n]);
--        env->cpu_watchpoint[n] = NULL;
--    }
--
--    if (!FIELD_EX64(wcr, DBGWCR, E)) {
--        /* E bit clear : watchpoint disabled */
--        return;
--    }
--
--    switch (FIELD_EX64(wcr, DBGWCR, LSC)) {
--    case 0:
--        /* LSC 00 is reserved and must behave as if the wp is disabled */
--        return;
--    case 1:
--        flags |= BP_MEM_READ;
--        break;
--    case 2:
--        flags |= BP_MEM_WRITE;
--        break;
--    case 3:
--        flags |= BP_MEM_ACCESS;
--        break;
--    }
-+    int mask = FIELD_EX64(wcr, DBGWCR, MASK);
- 
-     /*
-      * Attempts to use both MASK and BAS fields simultaneously are
-      * CONSTRAINED UNPREDICTABLE; we opt to ignore BAS in this case,
-      * thus generating a watchpoint for every byte in the masked region.
-      */
--    mask = FIELD_EX64(wcr, DBGWCR, MASK);
-     if (mask == 1 || mask == 2) {
-         /*
-          * Reserved values of MASK; we must act as if the mask value was
-@@ -570,6 +599,49 @@ void hw_watchpoint_update(ARMCPU *cpu, int n)
-                                                    flags, n);
- }
- 
-+void hw_watchpoint_update(ARMCPU *cpu, int n)
-+{
-+    CPUARMState *env = &cpu->env;
-+    uint64_t wcr = env->cp15.dbgwcr[n];
-+    int flags = BP_CPU | BP_STOP_BEFORE_ACCESS;
-+
-+    if (env->cpu_watchpoint[n]) {
-+        cpu_watchpoint_remove_by_ref(CPU(cpu), env->cpu_watchpoint[n]);
-+        env->cpu_watchpoint[n] = NULL;
-+    }
-+
-+    if (!FIELD_EX64(wcr, DBGWCR, E)) {
-+        /* E bit clear : watchpoint disabled */
-+        return;
-+    }
-+
-+    switch (FIELD_EX64(wcr, DBGWCR, LSC)) {
-+    case 0:
-+        /* LSC 00 is reserved and must behave as if the wp is disabled */
-+        return;
-+    case 1:
-+        flags |= BP_MEM_READ;
-+        break;
-+    case 2:
-+        flags |= BP_MEM_WRITE;
-+        break;
-+    case 3:
-+        flags |= BP_MEM_ACCESS;
-+        break;
-+    }
-+
-+    /*
-+     * ARM v6 debug.  The AArch32 DBGDIDR register is deprecated
-+     * under certain v8 conditions, and ID_DFR0 doesn't exist pre-v7.
-+     * Cut the proverbial knot by checking cpu features.
-+     */
-+    if (arm_feature(env, ARM_FEATURE_V7)) {
-+        hw_watchpoint_update_v7(cpu, n, flags);
-+    } else {
-+        hw_watchpoint_update_v6(cpu, n, flags);
-+    }
-+}
-+
- void hw_watchpoint_update_all(ARMCPU *cpu)
- {
-     int i;
-@@ -689,30 +761,3 @@ void hw_breakpoint_update_all(ARMCPU *cpu)
-         hw_breakpoint_update(cpu, i);
-     }
- }
--
--#if !defined(CONFIG_USER_ONLY)
--
--vaddr arm_adjust_watchpoint_address(CPUState *cs, vaddr addr, int len)
--{
--    ARMCPU *cpu = ARM_CPU(cs);
--    CPUARMState *env = &cpu->env;
--
--    /*
--     * In BE32 system mode, target memory is stored byteswapped (on a
--     * little-endian host system), and by the time we reach here (via an
--     * opcode helper) the addresses of subword accesses have been adjusted
--     * to account for that, which means that watchpoints will not match.
--     * Undo the adjustment here.
--     */
--    if (arm_sctlr_b(env)) {
--        if (len == 1) {
--            addr ^= 3;
--        } else if (len == 2) {
--            addr ^= 2;
--        }
--    }
--
--    return addr;
--}
--
--#endif /* !CONFIG_USER_ONLY */
 -- 
 2.53.0
 

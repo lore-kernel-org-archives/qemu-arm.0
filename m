@@ -1,85 +1,85 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 194EB606A68C
-	for <qemu-arm@archiver.kernel.org>; Tue, 22 Dec 2026 11:06:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4829B606A31A
+	for <qemu-arm@archiver.kernel.org>; Tue, 22 Dec 2026 11:07:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=k+etw5br
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=f1U+NSRK
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xfxfY-0007U4-D2; Tue, 22 Dec 2026 06:04:36 -0500
+	id 1xfxff-0008Cb-4W; Tue, 22 Dec 2026 06:04:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxep-0004ng-OU
- for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:03:53 -0500
-Received: from mail-dy1-x1331.google.com ([2607:f8b0:4864:20::1331])
+ id 1xfxeq-0004nr-SP
+ for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:03:54 -0500
+Received: from mail-dy1-x1334.google.com ([2607:f8b0:4864:20::1334])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxem-0001vP-JP
- for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:03:51 -0500
-Received: by mail-dy1-x1331.google.com with SMTP id
- 5a478bee46e88-38431138772so834720eec.1
- for <qemu-arm@nongnu.org>; Tue, 22 Dec 2026 03:03:46 -0800 (PST)
+ id 1xfxeo-0001vr-Nc
+ for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:03:52 -0500
+Received: by mail-dy1-x1334.google.com with SMTP id
+ 5a478bee46e88-38ab8092b33so1068077eec.1
+ for <qemu-arm@nongnu.org>; Tue, 22 Dec 2026 03:03:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797937426; x=1798542226; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797937429; x=1798542229; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=b3qw151murTePYS3zBvE2iEdLZoHyg8IHbrJEFFPkDo=;
- b=k+etw5brv9ym/M++NOh8aw1tQgqqQaCgkothCjJLS5IcWmHQR5x7tja5KZPV1t187K
- 4lM4FJ3sYzmE1+tfoLmX+7YPEuhdckZ0i0pdpmWubnNrxNcaSkmTVQp27uG1aaZI6rSX
- ECQ9GkQPKLTnx2QRSXBWq+ry46sE3cGrTZ+2ka9C8HdQx34621cft2PASbfjncR7hl7a
- waaVkmDgg2ND3DRroHB8VV6Fx74gFcANEXf/oN3qsY4HQHwEeM9+g5X+TeUQcgu01RXl
- iNOW1EwPwbnvAzB+bLdmTfC97kyF3jTy7aHRRR9eY6X3t6+tIVEWuGQE7ohgOXsMTfN7
- dZ9A==
+ bh=kwt/vqbaja4c9nmCdoUFtIkChgZw1AxTXuqyw7HOi8I=;
+ b=f1U+NSRKQnk2jC24rlP9NMKS1eRJmdN7f/X5j7EPF45j9rUnHC8g+888gD27qrSqbq
+ V88YuqjlwJbgPf6yVAQ1roNMq/4X9sW3r7DxpyDf5TqsZQ4nKyk2b6uqHZJnrcPia3P7
+ 4pPO7GLow4/dLM4uokZE+kAH8sYcm3bOJ7U0bFuHMWyZVblS8RnhtQVp0GaXtOvWsKxt
+ ILwlQ/0/B9vgkU7QfI1dNfGjqFImOE4gPOpJkuFKabUtzSt81xxWhdavnY2fwd1d+0aX
+ YhAnXYPVRBqqoN2PXeq4RpAPf9yyBebXZ+Qa0jnTfPnmeH3TiQXoGqVrFe0BcfifmmbU
+ qlow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797937426; x=1798542226;
+ d=1e100.net; s=20260707; t=1797937429; x=1798542229;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=b3qw151murTePYS3zBvE2iEdLZoHyg8IHbrJEFFPkDo=;
- b=Ib0XhLISYaQ4+aJmJNR1ceGhQNm01Mh+58snEuASNJ7Gh63aiSPqUjIhq5AFbEGkpJ
- tXFMegD7w9T4UC/mpghAL8CtIBfxO/6oiYxIR6Z3OJN8D7eCl8JFksx6QRg4wCh+bmiq
- jIBBjk0+DaksjgHU4NdGbzK/dqSeSQVAbvEXtXyCM98oWMTUfoEEJCN165b9LW4U1oV4
- q9p9Oldb8Z80+/M/h1+z/s6l3Hh8nHznmyB624VkJQ+bfBQRxKabAvFogGsmHXqmvhUM
- s3hMjHby4NhyDGFrEPK5PXLofVHTDLqUxgGwmLmlWSv8woRmGfB9P4V/azFVsTu2ZEB1
- GGFw==
-X-Gm-Message-State: AB4q+uFS9pjq3ynt+mVKLKoA+YOVkvi9303EXUtDeSmSuE0eZ+fzQQjQ
- 6aOTD35z4XzEvMHFdZvMFuoY6GnZCHMfHa2zcxDvFIYdWvSJTw/QpVxnC3CiC+fahmI=
-X-Gm-Gg: AZFdTZexOrUrtq8/0vsQ343/s+xZlDDSHBiSWDiZwX4qkXjQ+iNC7Ib0GZ0bDVcbZE5
- 8fnpCPsS1wr/GeKGQKs81+xZKUfWCeH+2yuihMFasQcY95KA95IQCHA9xhy/WKUNhhAmZpgWY4n
- 8ydESOeH8Ya3eS114Jq7WcvbQGjTh02ZycBrH+9NX0RjEoO529nBCFKE9h3hYiyILVlku2s2ddM
- bmAkePXC2BZrMkzkErJgw59bC8plMOqaYCT7S/ouxqyd4EyAL2VrJVoEuPCBFbsrctZ6kZnjov1
- 11fBkceSeVJFz4P1HQZxSTynwFjNTB1USyZVjdnHAMWfjT6ZDXglferHTSJYpBCaogT4IMJ3mzO
- nzhVyl8NEXbICqKuBIMVDJTQsyJyZToilrDS52VbjURcUSabZZ7l9PXYvEH50WO244wDYDUHAYK
- 2MiGvb/I2dDNBmsaz+cCXmaSRILkDK47PVees0vF3KiFd+9F1dTLFFO8aqr6hrHzNXcjQIjPTTP
- ettNeF36YTCFAjwI486uyyYpILXxYp0VhKmpt+u+Vmjb6bwzaQi7iOnJyrz9vHSyN5vpjwBr1SG
- hS7h9InZEPMI5K9FaQBjrx0CIry7VYqgU0LiVOO9EtnjsKICMpDsLw0=
-X-Received: by 2002:a05:7301:3f16:b0:387:cb1:2214 with SMTP id
- 5a478bee46e88-38b2790d954mr2193085eec.22.1797937425473; 
- Tue, 22 Dec 2026 03:03:45 -0800 (PST)
+ bh=kwt/vqbaja4c9nmCdoUFtIkChgZw1AxTXuqyw7HOi8I=;
+ b=L4+6x3FDI96kRJtDEi7h8MdbtL0AK8t9e5m0eS8n2yiWyOYA4zZ/Ynx6ZDNRB8039p
+ m2dGUw7HmlZFrdo34rSsWLLLIBUATZluw1ngN8ZhtERp/zwonH4Si3c3/CeaYqz+WJgY
+ KVz/4IxvQ5Y7GubXhKjW8GS0/fXggu+VItT9M8W6WxcypQ/+JYF/FqS35CWHjoRcRmLQ
+ 6yJoTaJ9Y73eqULASVlI4Ybqk4iqH/X6Q0DQi9ZeKEfy92ruqrYy13aomJLXrAlnl6I1
+ 20r6o4O9a1OUN6wnVBoavPVgZlT6hdLeyA9YAFYTPJRHTWKKgU4DcOcwd0c2IRCS3Bd7
+ DqtA==
+X-Gm-Message-State: AB4q+uFvn1/5tecnR600VKhTuHLd+7n+XJi9nCyP4nUH4iJMstvBhkY2
+ 5AYgSpIgt0ShK6HGCJ9BaIUFasHX2sKk0NJTVcUx0MJNLjRdywROL270HYgm7/mIWJ4=
+X-Gm-Gg: AZFdTZcYjYg8G8rBgcRmmKJsf/9YgBOPBegrTVlFPqEdA+Y3gkfFUoA1y556+V4npaM
+ m9S9CtapjSSprvHIYwyASQzwnzYoSnZZ3DSeZ9Dfkm9kjImhruJhOuB2F+vsJTFt6zW/Cn4iYTc
+ O4+1Yi7cSKJebUS8gOm4vBnBVXYa5FMnbVjPTV1iyDWRKYXfOXfBh7lWhC/cayHdnpPFl3eUPcb
+ I5Pka+R1Vw4kg5+IEQEp+8I2Idt6MfWh/+3X+6jvUeG97pJPUngEhkoajm9EN0a4meoHFpsoJQ7
+ kpreJ3wQsPubFU8abTst8yfvcCgD9l0/y86I/d4LQChQjjSmvl+6VH+FeN8C31qtAJ6kapxGZVE
+ zORnc8wK7ZwS3xxSdkn/JYXbftCEeW2Faon/dYhO3chcZJmwuXqMDZs0gIBluxqwD+T8obox6Ef
+ yyXNtPvaQaYpnUBGT+iutjSoJUfcgGw1uw8pUbjvgy3wpyAGYTIRSm+Q5QoNM2RqJbkAG6glOYJ
+ BjWXpEUPRXDfBFfYeYjkj7SPOKgBAM8+/xLaZ8qeS2M8Wi05Y0IC2RYv1c7J02nP3G0qW7BEGYN
+ zfdxpP/KW5p4Pv/HIT4V1hgT1W85I1wX4hEqgkcAfoFVlA/5hpqnDvY=
+X-Received: by 2002:a05:7300:80d5:b0:386:548e:e533 with SMTP id
+ 5a478bee46e88-38b278b7c7emr2218793eec.18.1797937429126; 
+ Tue, 22 Dec 2026 03:03:49 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.03.42
+ 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.03.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 03:03:45 -0800 (PST)
+ Tue, 22 Dec 2026 03:03:48 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, qemu-ppc@nongnu.org, qemu-riscv@nongnu.org,
  qemu-s390x@nongnu.org, jcmvbkbc@gmail.com
-Subject: [PATCH v4 31/52] target/i386: Use CPUBreakpoint arg in
+Subject: [PATCH v4 32/52] target/ppc: Use CPUBreakpoint arg in
  breakpoint_handler
-Date: Tue, 22 Dec 2026 22:01:14 +1100
-Message-ID: <20261222110135.3769238-32-richard.henderson@linaro.org>
+Date: Tue, 22 Dec 2026 22:01:15 +1100
+Message-ID: <20261222110135.3769238-33-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222110135.3769238-1-richard.henderson@linaro.org>
 References: <20261222110135.3769238-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1331;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1331.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1334;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1334.google.com
 X-Spam_score_int: 4
 X-Spam_score: 0.4
 X-Spam_bar: /
@@ -101,149 +101,53 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-We no longer need to test for BP_CPU.
-Simplify check_hw_breakpoints to return dr6 updated with
-all matched hw breakpoints.
+We don't need to check PPC2_ISA207, because that's already
+done starting with register_book3s_207_dbg_sprs().
+We no longer need to check BP_CPU.
 
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- target/i386/tcg/helper-tcg.h        |  2 +-
- target/i386/tcg/bpt_helper.c        |  3 +-
- target/i386/tcg/system/bpt_helper.c | 68 ++++++++++-------------------
- 3 files changed, 24 insertions(+), 49 deletions(-)
+ target/ppc/tcg-excp_helper.c | 22 +++++++++-------------
+ 1 file changed, 9 insertions(+), 13 deletions(-)
 
-diff --git a/target/i386/tcg/helper-tcg.h b/target/i386/tcg/helper-tcg.h
-index 1e30ad01b9..f599b74e7b 100644
---- a/target/i386/tcg/helper-tcg.h
-+++ b/target/i386/tcg/helper-tcg.h
-@@ -116,7 +116,7 @@ int exception_has_error_code(int intno);
- void do_smm_enter(X86CPU *cpu);
+diff --git a/target/ppc/tcg-excp_helper.c b/target/ppc/tcg-excp_helper.c
+index 0d0d8b9f29..02289889ac 100644
+--- a/target/ppc/tcg-excp_helper.c
++++ b/target/ppc/tcg-excp_helper.c
+@@ -314,19 +314,15 @@ void ppc_cpu_debug_excp_handler(CPUState *cs, CPUBreakpoint *hit)
+ #if defined(TARGET_PPC64)
+     CPUPPCState *env = cpu_env(cs);
  
- /* system/bpt_helper.c */
--bool check_hw_breakpoints(CPUX86State *env, bool force_dr6_update);
-+target_ulong check_hw_breakpoints(CPUX86State *env, CPUBreakpoint *wp_hit);
- 
- /*
-  * Do the tasks usually performed by gen_eob().  Callers of this function
-diff --git a/target/i386/tcg/bpt_helper.c b/target/i386/tcg/bpt_helper.c
-index 573f74bcb4..9d351127f0 100644
---- a/target/i386/tcg/bpt_helper.c
-+++ b/target/i386/tcg/bpt_helper.c
-@@ -25,8 +25,7 @@
- G_NORETURN void HELPER(single_step)(CPUX86State *env)
- {
- #ifndef CONFIG_USER_ONLY
--    check_hw_breakpoints(env, true);
--    env->dr[6] |= DR6_BS;
-+    env->dr[6] = DR6_BS | check_hw_breakpoints(env, NULL);
- #endif
-     raise_exception(env, EXCP01_DB);
- }
-diff --git a/target/i386/tcg/system/bpt_helper.c b/target/i386/tcg/system/bpt_helper.c
-index f145e35f50..aa1c4a1031 100644
---- a/target/i386/tcg/system/bpt_helper.c
-+++ b/target/i386/tcg/system/bpt_helper.c
-@@ -160,46 +160,28 @@ void cpu_x86_update_dr7(CPUX86State *env, uint32_t new_dr7)
-     env->hflags = (env->hflags & ~HF_IOBPT_MASK) | iobpt;
- }
- 
--bool check_hw_breakpoints(CPUX86State *env, bool force_dr6_update)
-+target_ulong check_hw_breakpoints(CPUX86State *env, CPUBreakpoint *wp_hit)
- {
--    target_ulong dr6;
--    int reg;
--    bool hit_enabled = false;
-+    target_ulong dr6 = env->dr[6] & ~0xf;
- 
--    dr6 = env->dr[6] & ~0xf;
--    for (reg = 0; reg < DR7_MAX_BP; reg++) {
--        bool bp_match = false;
--        bool wp_match = false;
-+    for (int reg = 0; reg < DR7_MAX_BP; reg++) {
-+        bool match = false;
- 
-         switch (hw_breakpoint_type(env->dr[7], reg)) {
-         case DR7_TYPE_BP_INST:
--            if (env->dr[reg] == env->eip) {
--                bp_match = true;
+-    if (env->insns_flags2 & PPC2_ISA207) {
+-        if (cs->watchpoint_hit) {
+-            if (cs->watchpoint_hit->flags & BP_CPU) {
+-                env->spr[SPR_DAR] = cs->watchpoint_hit->hitaddr;
+-                env->spr[SPR_DSISR] = PPC_BIT(41);
+-                cs->watchpoint_hit = NULL;
+-                raise_exception(env, POWERPC_EXCP_DSI);
 -            }
-+            match = env->dr[reg] == env->eip;
-             break;
-         case DR7_TYPE_DATA_WR:
-         case DR7_TYPE_DATA_RW:
--            if (env->cpu_watchpoint[reg] &&
--                env->cpu_watchpoint[reg]->flags & BP_WATCHPOINT_HIT) {
--                wp_match = true;
--            }
-+            match = wp_hit == env->cpu_watchpoint[reg];
-             break;
-         case DR7_TYPE_IO_RW:
-             break;
-         }
--        if (bp_match || wp_match) {
--            dr6 |= 1 << reg;
--            if (hw_breakpoint_enabled(env->dr[7], reg)) {
--                hit_enabled = true;
--            }
--        }
-+        dr6 |= match << reg;
-     }
- 
--    if (hit_enabled || force_dr6_update) {
--        env->dr[6] = dr6;
--    }
--
--    return hit_enabled;
-+    return dr6;
- }
- 
- bool x86_debug_check_bp_wp(CPUState *cs, CPUBreakpoint *hit)
-@@ -217,27 +199,21 @@ void breakpoint_handler(CPUState *cs, CPUBreakpoint *hit)
-     X86CPU *cpu = X86_CPU(cs);
-     CPUX86State *env = &cpu->env;
- 
--    if (cs->watchpoint_hit) {
--        if (cs->watchpoint_hit->flags & BP_CPU) {
 -            cs->watchpoint_hit = NULL;
--            if (check_hw_breakpoints(env, false)) {
--                /*
--                 * FIXME: #DB should be delayed by one instruction if
--                 * INHIBIT_IRQ is set (STI cannot trigger a watchpoint).
--                 * The delayed #DB should also fuse with one generated
--                 * by ICEBP (aka INT1).
--                 */
--                raise_exception(env, EXCP01_DB);
--            } else {
--                cpu_loop_exit_noexc(cs);
--            }
--        }
--    } else {
--        if (cpu_breakpoint_test(cs, env->eip, BP_CPU)) {
--            check_hw_breakpoints(env, true);
--            raise_exception(env, EXCP01_DB);
+-        } else if (cpu_breakpoint_test(cs, env->nip, BP_CPU)) {
+-            raise_exception_err(env, POWERPC_EXCP_TRACE,
+-                                PPC_BIT(33) | PPC_BIT(43));
 -        }
 +    if (hit->flags & BP_MEM_ACCESS) {
 +        /* watchpoint */
++        env->spr[SPR_DAR] = hit->hitaddr;
++        env->spr[SPR_DSISR] = PPC_BIT(41);
 +        cs->watchpoint_hit = NULL;
-+
-+        /*
-+         * FIXME: #DB should be delayed by one instruction if
-+         * INHIBIT_IRQ is set (STI cannot trigger a watchpoint).
-+         * The delayed #DB should also fuse with one generated
-+         * by ICEBP (aka INT1).
-+         */
++        raise_exception(env, POWERPC_EXCP_DSI);
++    } else {
++        /* breakpoint */
++        raise_exception_err(env, POWERPC_EXCP_TRACE, PPC_BIT(33) | PPC_BIT(43));
      }
-+    /* else breakpoint */
-+
-+    env->dr[6] = check_hw_breakpoints(env, hit);
-+    raise_exception(env, EXCP01_DB);
+ #endif
  }
- 
- target_ulong HELPER(get_dr)(CPUX86State *env, int reg)
 -- 
 2.53.0
 

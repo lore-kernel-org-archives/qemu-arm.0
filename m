@@ -1,105 +1,106 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD067606A31A
-	for <qemu-arm@archiver.kernel.org>; Tue, 22 Dec 2026 12:04:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B9D5606A31A
+	for <qemu-arm@archiver.kernel.org>; Tue, 22 Dec 2026 12:05:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NLyWCk1f
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uoTlKnsl
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xfyaN-0000R4-7g; Tue, 22 Dec 2026 07:03:19 -0500
+	id 1xfyc3-0001wX-KK; Tue, 22 Dec 2026 07:05:03 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xfyaF-0000NN-SC
- for qemu-arm@nongnu.org; Tue, 22 Dec 2026 07:03:13 -0500
-Received: from mail-ej1-x630.google.com ([2a00:1450:4864:20::630])
+ id 1xfyc2-0001vI-9P
+ for qemu-arm@nongnu.org; Tue, 22 Dec 2026 07:05:02 -0500
+Received: from mail-ej1-x633.google.com ([2a00:1450:4864:20::633])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xfyaC-00004y-Jh
- for qemu-arm@nongnu.org; Tue, 22 Dec 2026 07:03:11 -0500
-Received: by mail-ej1-x630.google.com with SMTP id
- a640c23a62f3a-c55ca0025c1so126599766b.0
- for <qemu-arm@nongnu.org>; Tue, 22 Dec 2026 04:03:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797940987; cv=none;
+ id 1xfybx-0000wD-9K
+ for qemu-arm@nongnu.org; Tue, 22 Dec 2026 07:05:01 -0500
+Received: by mail-ej1-x633.google.com with SMTP id
+ a640c23a62f3a-c59a3761303so119524166b.3
+ for <qemu-arm@nongnu.org>; Tue, 22 Dec 2026 04:04:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797941096; cv=none;
  d=google.com; s=arc-20260327;
- b=MJsvaUobOQfoEG4atBfXj5VcIW6Serk7JjoVEZt3HegpBv9LRJPO+nISxqIy8aa7ut
- wNYkvJAjmZhhem8Ewu5NQyIZSM2iMDB55tzTSWz+fX6s8BtPRZCkre+XKhYTSZDGu2tJ
- DORJPVBPW5bdIiRPZts9u0EBFVDXvR+T9dswFMydy+H46gv9hnQu67AMQnhMjsHCYmDD
- 3CdBgbfNOpEhCOJM3L/4nWjuPAobx8OWY6fFuExHVnz3Y8atRds/JObeZzytdTznL+oI
- d3MIE6JqlrwB1KI/KhcG53eeBuTVO389CcE10yHMaUbj6wR6wW9FKwZHW223VFYs8yJ/
- Ewqg==
+ b=WjRPfO5InKoY90st+pv9XAAwUwN2lu/RrbeQ1fIimv7xXTtW4dWt+1wIOXkEqpAXaX
+ Ovob+D4vAwQ7tpKPPJzUL+nkc1LXW430w0mBkcxYEblbtsG9+bL7vv9Pee0ihyN1hvHA
+ mAclROsyFNrn6H9DaQYxx3IcY6r03PT9fagBwE029zFj5bzm7ka+KXgAM4B3kYr5zSbg
+ ieyh6zN3ELfXfeOzrOcONoyEoJMt3EDz+1LjCI9Gwl45vIZromgMKv2fvO4lne8fMcTM
+ D3qGPvfoHm55zdfZEMkdANjCseFMaYaMYML1/De8x5WcjeLMeI52mFLrvCBKzq9/mBZu
+ RDgg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=L90tyBxnWxSxWaWoHRPHDiYSB8FBN2NP0qY+NQwBPgs=;
- fh=Clmp3NCtKhV8g2EAFO4bnoG4wDFynI+Ci9DC1VXwDiY=;
- b=BxuQthSM0aIaCVIyg8Sy9HCfdjI2yanuyFd8O5Y11m+kPc08Z8QQesBwqpOlXW01mB
- b+HssecEvfhfZMfzvCkMvjoUBwsikFMGRv2avXVuJTa50GIPE933Oo+V1PyS9xiv7yjA
- 17wkgfEhs3JxKFZXDT2yyqpqben7PQ7bEHqmG630TGhsrxCvC7g4RvTv4qmBRjdPHwkT
- SXWuCrgAHicpS6Xs6FHuqYQxcyu/zMlYmKsq4vW2MTSsLr2lLt8rUezvQ8dGIB/N3+51
- OM0kMnclOzqkOjjJWO9lUqZ2MX2F6ZqYp30aktzhnAqIFYjJ4fJijsh23+lt9BBUUXdL
- dWYA==; darn=nongnu.org
+ bh=bWXdDnH57IQP98iOpRTDCM1ja5bUEq6lG064CHXBfkU=;
+ fh=2w0INMd2L8iLhrWl9YCX6Es3wuHaeBUOCTkmm4xZQVI=;
+ b=j23X5IydqsrymGy8Ib1Ghm4QhedgZ6g8XqyfjTn23jIRMXAYvkuMkv1osmGcS9vOjh
+ 5qHuo0gffyBaKmxj8Du+YtAd5YoXz9VzGlNhbqri3IJwdRei4pfx9tdQyIj3KNSyt97h
+ CmflzrWh5TTlneaQ4t2/P2OGTZeGacEQvq30JH1Kl8m87Eo3Uj8aN4Pq09cBhfL87de7
+ rE9+QTnHIqWhM0cMpSXY4+J/2IWB8/tufhR3dwQnaJWQ1GMDO3aic3b0JwRQOfgRd5kH
+ 8ZF+e6rjTgZKB+5CEjmH0/PdwuWQ+A2wwcJWQZx0UAOemAQZ8Vu8jRJQDhjUSpJnmFdT
+ h4RQ==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797940987; x=1798545787; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797941096; x=1798545896; darn=nongnu.org;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=L90tyBxnWxSxWaWoHRPHDiYSB8FBN2NP0qY+NQwBPgs=;
- b=NLyWCk1fJ4FN4jkDG7jtxQeKVnNznTHIpNxm34dkVUjWXWcRHkgLLN0BC740Lgg/uM
- p6piJxaZ0fCUyS3KZNl6fTjPdR7uLVXGTYIf2UT/8eqZPTnxp6N5Vg/2XYzSP7CrMFg0
- W068Y1Ce3Lldyy50Kdtr8IJpHV+Zw2v086HTE3ncw2BtH/qgFYgyRng+U5zLPV3yu7sZ
- 5taD4B18T8gpNgBI8OtW6+/PWSNRnT30OR35TubE4OygXOGqrwPVzxez+MDd339WXMpu
- +4/5zv5X9gXv4HRcrZC0T9LiP6Lg8MjLSuz7saLcaC9l4Kyyi900XmBQ2gJ+mStzp9pX
- r1/A==
+ bh=bWXdDnH57IQP98iOpRTDCM1ja5bUEq6lG064CHXBfkU=;
+ b=uoTlKnslZ/xKk03ChbYicX+2eR/wAbO3Bt25ebpy5jQ6eSuvDBhWXQEswGJyw6ayS+
+ qW643oUPM81kQxZUy4TUtxWIimnkMNiW8CB+pqpxNjAndmUwJ6akjSjPz51Jo+F3WBbZ
+ YFhuVogDzKBKWCCohHdrx3K1/OQGQRGCea3p5xpbtidrw3Man8G5MhcEBHSDfxf3LLsQ
+ aVnx31YmPBNEXNoZELbJ0vQvOQHHKIWvqGDSfaDJMbHzPGDr7PWmSErlpps0GdXtu5Sp
+ TvGV1Y+qPObi1M5skSHGkWwoLyzucKczJTPnnr+ffimKj8BSJ8DE3XRwJPBesMFpsT57
+ NyHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797940987; x=1798545787;
+ d=1e100.net; s=20260707; t=1797941096; x=1798545896;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=L90tyBxnWxSxWaWoHRPHDiYSB8FBN2NP0qY+NQwBPgs=;
- b=OvR/3RqZZlY8z1eROasBcy1w9JQzboReo1hEPjMQ3i/Z/eMKuthapa3S0KnN42IZVl
- X7yMEZfWNgig4AUEwtGoPPiduANpZ7rvxeSZlfdomQaQBKY8MaTqLEy689V/gNQ7qUGJ
- LC2HinbiZrN47kb07du27bswE9wCTF8VuDg074GtblKs+2nf1UiBmLav2zLlcJJqiZzb
- G4kj4BOC2GEkhiAoJw1kpMT/gyjjRVgNRVC2XAha+H2fncFMbsdbv9e3cnLJxcKnaydP
- 1a9WXbZFYHnzqYnt2u09ZF5jJzYEcxt0k3X3U6Ph7nfXJJINAWlGJ+8J80MnDakIwm5G
- Zy+g==
+ bh=bWXdDnH57IQP98iOpRTDCM1ja5bUEq6lG064CHXBfkU=;
+ b=tgwJrOe5k6osFJMz9Ej+Y98gmuUSK8dQNe03+WZ6bAPZMROmM8nqTFDbkHKl6LMMEU
+ jNr0/Ay0IfQjyeOuIDHn0qU3kW777hwytZhEOQO6EE4xpObq5n082azR3z1ZKonNBMiO
+ JaiupI8XoD/m6a5UPZOlvAVVYYdBOa/WSZr2q/+EGsxUSukuEdlJB8gr9m0CmZnyadNS
+ xSl7xRdITooc2iPLoWNJxnlf+HDsVNXAP5U4xf+8GWncf4Y3ZGnn/gpn3YZFvP+lYrZ9
+ qx4eGukj57xnI7us/Kx0EMokqEjL7rQxutzGClRHWDuOQ0uqMn28wimAyg4gG3+IZ7EA
+ SLUQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGpco9aMOXDhvieh5oG/3M3OGa+449vWEwTdVVs+CCRgN6g+xyF12TVfuc6Plq2blhpAfa6ef5zxA==@nongnu.org
-X-Gm-Message-State: AB4q+uFr1SiPNEN2D3+meS+KexppwnAmUIDkoEzx0RnvBAkWh1o4jiFi
- F8xln2CvQOuszSG9e2C9t+UzVmoiVfdugAeX5/hQ7P26RJ/ks1/skzYk/gxsoh2FuyU51mOkhUg
- H+3KlSc7GCwb+pbfKVwsNnew5jhbIBxg=
-X-Gm-Gg: AZFdTZdGn343QMqTIeXeLW6S5YHB7Dx/68eYcTsJDQDN7L393ALyVoov0fQmagr2Qvu
- HYNBOwjMjvv1eiDPZQKlRxoHBYdDBURHVlkF5ay9rYXsZQS8yuH2ja5vO9yoHqeEQ0jJh+mQTwr
- JHfTSLlEgfZeM0srheliiSXchakaXblqS+VdJko6rgXTvQToDgxM0XTe45lWKCbEB+qYaz0mwTK
- Xm58ZN3XpKiYExoI2zbzFk62OBh6GY/Ms1XjB3JHDKUNSngztEKCmmjp/FuNvuxbeXwKM/CwaE7
- z2WCFeKzwt9XU5YK2cZy7aINseOt71bJVfuQ+eejhsYSvMlU5CVgiVskly2Q5UGN5ZiD/V735GD
- yqGGUNw3yxqZV38Kg6imwHG+IzGZvzmDoGyc0Feu8oQWCy/ULXXFpA/Fe4RmpR3NkE5XNg/skoj
- 00B1HYhecoJ56oPAbH5cwNQp8fCFN1+BmbNokgTfd2+yftpq5Opv5T
-X-Received: by 2002:a17:907:86a1:b0:c51:5589:355f with SMTP id
- a640c23a62f3a-c59ea5e33f7mr134245766b.5.1797940986580; Tue, 22 Dec 2026
- 04:03:06 -0800 (PST)
+ AL+hErGZcESG1avhteWxABNJ64zcrdhuG7uRIQ8qr7tFkkPH7obgDiALkJup40wgOkGZFF1XqOEx76jBUg==@nongnu.org
+X-Gm-Message-State: AB4q+uGnstrlXcsjHJCR9wW2qhHZ2GScjZPrNh+LqJXOQjy7Z+kHFbJd
+ cm8YTOtrY3/57CZPvfjzittlw4LA3lixMH2Cq9jvHEoiK5HLa4zKfJ1d7EhIur7fNejinFvqp+e
+ ul1830qLkoClaWI67mnS20IfsX20Wusgyvr4Fpxk=
+X-Gm-Gg: AZFdTZcM4zTzrT8YNkuDtPJdjzLVvWtd1BkOav0tcV8zm0MZmNyZxSHevmDvEwXZcch
+ FLBw8TErshqEhIjwscfFhyIezscvDBWxls+Bb4gpP1t0wgNJJMNdFpDfmPwRVs18Ack2dQPHMX1
+ OroIWrbIQmJ/nO71qRQ1hSDFGdE0fs79oZEqGJk/Sp8yB5N/0SJzEsUn1hWIKpfgfKA0lCT+N8d
+ MOOIeeaH7NXzfndU46FlXrP7yhPs4A0MpKtG9Pcn8I+6SvVJqP7obeKes7NXoHyk8gHxxq6MWLA
+ XzE9orzyuVOy1PiQW2SZd2HGrUiMgk7A5WvQ6RA4uzk7aeIzyomwaO2YfEii8BwJRaqoGy010tC
+ jQqpyURbdTGZFdHJk9qXMA2othhwMbEtyGsCTv2dW9BhuTxpis2MyhisFW7sVtELQ9Zsrqn2KRA
+ YfNB7cNCtIFXdmACY6T52e03vakwcQ6Ck=
+X-Received: by 2002:a17:907:3f1b:b0:c56:b7ff:10ac with SMTP id
+ a640c23a62f3a-c59ea7d0c4fmr127413266b.14.1797941095555; Tue, 22 Dec 2026
+ 04:04:55 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261217100117.2401617-1-radu.pascale@nxp.com>
- <20261217100117.2401617-3-radu.pascale@nxp.com>
-In-Reply-To: <20261217100117.2401617-3-radu.pascale@nxp.com>
+ <20261217100117.2401617-5-radu.pascale@nxp.com>
+In-Reply-To: <20261217100117.2401617-5-radu.pascale@nxp.com>
 From: =?UTF-8?Q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Tue, 22 Dec 2026 06:02:54 -0600
-X-Gm-Features: Aa3M54p1aMpr8Zel94LiNuMvhUBgCNd89EI16QEec9TXkitgL27sjQ5hqlqeLg4
-Message-ID: <CAHDi9tobg-YQwbfUje=xDnEiCKhFB2wr9LzZO2MvNBx02mM1Cw@mail.gmail.com>
-Subject: Re: [PATCH v2 2/7] hw/misc: Add i.MX95 CCM implementation
+Date: Tue, 22 Dec 2026 06:04:43 -0600
+X-Gm-Features: Aa3M54pH22Ltshn7EKNMStPtaEtrA4eiIqhWGIBl6NjI78GwbFNQ7dnprkkFfPo
+Message-ID: <CAHDi9trcEDdv1KBqgsjm5AQdFw4eKOa7F9Xvw=2=64cBEvC8sQ@mail.gmail.com>
+Subject: Re: [PATCH v2 4/7] hw/misc: Add i.MX MU implementation
 To: Radu Pascale <radu.pascale@nxp.com>
 Cc: qemu-devel@nongnu.org, Simona Toaca <simona.toaca@nxp.com>, 
- Paolo Bonzini <pbonzini@redhat.com>, qemu-arm@nongnu.org
+ Paolo Bonzini <pbonzini@redhat.com>, Peter Maydell <peter.maydell@linaro.org>,
+ qemu-arm@nongnu.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::630;
- envelope-from=aleszlucero@gmail.com; helo=mail-ej1-x630.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::633;
+ envelope-from=aleszlucero@gmail.com; helo=mail-ej1-x633.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -133,597 +134,561 @@ El jue, 17 dic 2026 a la(s) 4:03=E2=80=AFa.m., Radu Pascale
 >
 > From: Simona Toaca <simona.toaca@nxp.com>
 >
-> The Clock Control Module implementation provides the needed register
-> interface for the software to set/read clock frequencies and other
-> settings with which this module is concerned. Internally, no clock
-> frequencies are computed yet, since there is no need.
+> The Messaging Unit enables communication between cores on
+> i.MX platforms, usually to serve the SCMI protocol. It has
+> 2 sides, each exposed to a different core (for example, an M33
+> and an A55 core). The communication itself is done via 1K of
+> shared memory, receiver/transmitter registers and optional
+> triggering of interrupts.
 >
 > Signed-off-by: Simona Toaca <simona.toaca@nxp.com>
 > Signed-off-by: Radu Pascale <radu.pascale@nxp.com>
 > ---
->  hw/misc/Kconfig             |   4 +
->  hw/misc/imx95_ccm.c         | 475 ++++++++++++++++++++++++++++++++++++
->  hw/misc/meson.build         |   1 +
->  hw/misc/trace-events        |  10 +
->  include/hw/misc/imx95_ccm.h |  87 +++++++
->  5 files changed, 577 insertions(+)
->  create mode 100644 hw/misc/imx95_ccm.c
->  create mode 100644 include/hw/misc/imx95_ccm.h
+>  hw/misc/Kconfig          |   3 +
+>  hw/misc/imx_mu.c         | 458 +++++++++++++++++++++++++++++++++++++++
+>  hw/misc/meson.build      |   1 +
+>  hw/misc/trace-events     |   8 +
+>  include/hw/misc/imx_mu.h |  99 +++++++++
+>  5 files changed, 569 insertions(+)
+>  create mode 100644 hw/misc/imx_mu.c
+>  create mode 100644 include/hw/misc/imx_mu.h
 >
 > diff --git a/hw/misc/Kconfig b/hw/misc/Kconfig
-> index b9f95bc5ba..cadfcac789 100644
+> index 9fed7c6ba4..7f89529260 100644
 > --- a/hw/misc/Kconfig
 > +++ b/hw/misc/Kconfig
-> @@ -137,6 +137,10 @@ config FSL_IMX8MP_CCM
->  config FSL_IMX95_ANALOG
+> @@ -95,6 +95,9 @@ config IMX_CCM
+>  config IMX_RNG
 >      bool
 >
-> +config FSL_IMX95_CCM
+> +config IMX_MU
 > +    bool
-> +    select IMX_CCM
 > +
->  config STM32_RCC
+>  config FSL_IMX25_CCM
 >      bool
->
-> diff --git a/hw/misc/imx95_ccm.c b/hw/misc/imx95_ccm.c
+>      select IMX_CCM
+> diff --git a/hw/misc/imx_mu.c b/hw/misc/imx_mu.c
 > new file mode 100644
-> index 0000000000..3ffb074ce7
+> index 0000000000..f6d762e08e
 > --- /dev/null
-> +++ b/hw/misc/imx95_ccm.c
-> @@ -0,0 +1,475 @@
+> +++ b/hw/misc/imx_mu.c
+> @@ -0,0 +1,458 @@
 > +/*
-> + * i.MX 95 CCM IP block emulation code
+> + * i.MX Messaging Unit (Mailbox)
 > + *
 > + * Copyright 2025 NXP
 > + *
 > + * Author: Simona Toaca, <simona.toaca@nxp.com>
 > + *
-> + * Based on hw/misc/imx8mp_ccm.c
-> + *
 > + * SPDX-License-Identifier: GPL-2.0-or-later
 > + */
 > +
 > +#include "qemu/osdep.h"
-> +#include "qemu/log.h"
-> +
-> +#include "hw/misc/imx95_ccm.h"
+> +#include "hw/misc/imx_mu.h"
+> +#include "hw/core/irq.h"
+> +#include "hw/core/qdev-properties.h"
+> +#include "hw/core/qdev-properties-system.h"
+> +#include "target/arm/arm-powerctl.h"
 > +#include "migration/vmstate.h"
-> +#include "qapi/error.h"
+> +#include "qemu/log.h"
+> +#include "qemu/module.h"
+> +#include "qemu/bswap.h"
+> +#include "qemu/fifo32.h"
 > +#include "trace.h"
 > +
-> +#define CLOCK_ROOT_INDEX(offset)   ((offset) / 0x80)
-> +#define CLOCK_ROOT_BITOP(offset)   ((offset) % 0x80)
+> +#define GET_OTHER_SIDE(curr_side) (IMX_MU_N_SIDES - curr_side - 1)
 > +
-> +#define GPR_INDEX(offset)   ((offset) >> 4)
-> +#define GPR_BITOP(offset)   ((offset) & (hwaddr)0xF)
-> +
-> +#define OSCPLL_LPCG_INDEX(offset)   ((offset) / 0x40)
-> +#define OSCPLL_LPCG_REG(offset)     (((offset) % 0x40) >> 2)
-> +
-> +#define CCM_AUTHEN_RESET        (0xFFFF0000)
-> +#define CCM_STATUS1_RESET       (0x0000FFFF)
-> +#define OSCPLL_DIRECT_RESET     (0x00000001)
-> +#define LPCG_DIRECT_RESET       (0x000F0001)
-> +#define CCM_DIRECT_ON           BIT(0)
-> +#define CCM_STATUS0_ON          BIT(0)
-> +
-> +static void imx95_ccm_reset_hold(Object *obj, ResetType type)
-> +{
-> +    IMX95CCMState *s =3D IMX95_CCM(obj);
-> +    int i;
-> +
-> +    memset(s->clk_root, 0, sizeof(s->clk_root));
-> +    memset(s->gpr, 0, sizeof(s->gpr));
-> +    memset(s->oscpll, 0, sizeof(s->oscpll));
-> +    memset(s->lpcg, 0, sizeof(s->lpcg));
-> +
-> +    for (i =3D 0; i < IMX95_CCM_CLK_ROOTS_MAX; i++) {
-> +        s->clk_root[IMX95_CLOCK_ROOT_AUTHEN][i] =3D CCM_AUTHEN_RESET;
-> +    }
-> +
-> +    /* Odd columns hold the GPR AUTHEN registers */
-> +    for (i =3D 1; i < IMX95_CCM_GPR_MAX; i +=3D 2) {
-> +        s->gpr[IMX95_GPR_SHARED][i] =3D CCM_AUTHEN_RESET;
-> +        s->gpr[IMX95_GPR_PRIVATE][i] =3D CCM_AUTHEN_RESET;
-> +    }
-> +
-> +    for (i =3D 0; i < IMX95_CCM_OSCPLL_MAX; i++) {
-> +        s->oscpll[IMX95_OSCPLL_DIRECT][i] =3D OSCPLL_DIRECT_RESET;
-> +        s->oscpll[IMX95_OSCPLL_STATUS0][i] =3D CCM_STATUS0_ON;
-> +        s->oscpll[IMX95_OSCPLL_STATUS1][i] =3D CCM_STATUS1_RESET;
-> +        s->oscpll[IMX95_OSCPLL_AUTHEN][i] =3D CCM_AUTHEN_RESET;
-> +    }
-> +
-> +    for (i =3D 0; i < IMX95_CCM_LPCG_MAX; i++) {
-> +        s->lpcg[IMX95_LPCG_DIRECT][i] =3D LPCG_DIRECT_RESET;
-> +        s->lpcg[IMX95_LPCG_STATUS0][i] =3D CCM_STATUS0_ON;
-> +        s->lpcg[IMX95_LPCG_STATUS1][i] =3D CCM_STATUS1_RESET;
-> +        s->lpcg[IMX95_LPCG_AUTHEN][i] =3D CCM_AUTHEN_RESET;
-> +    }
-> +}
-> +
-> +enum {
-> +    CLOCK_ROOT_BITOP_NONE   =3D 0x00,
-> +    CLOCK_ROOT_BITOP_SET    =3D 0x04,
-> +    CLOCK_ROOT_BITOP_CLR    =3D 0x08,
-> +    CLOCK_ROOT_BITOP_TOG    =3D 0x0C,
-> +    CLOCK_ROOT_BITOP_STATUS =3D 0x20,
-> +    CLOCK_ROOT_BITOP_AUTHEN =3D 0x30
+> +struct scmi_shared_mem {
+> +    uint32_t reserved;
+> +#define CHAN_FREE BIT(0)
+> +#define CHAN_BUSY (0)
+> +    uint32_t channel_status;
+> +    uint32_t reserved_2[2];
+> +    uint32_t flags;
+> +    uint32_t length;
+> +    uint32_t msg_header;
+> +    uint32_t msg_payload[SHMEM_PAYLOAD_BYTES / 4];
 > +};
 > +
-> +enum {
-> +    GPR_BITOP_NONE   =3D 0x00,
-> +    GPR_BITOP_SET    =3D 0x04,
-> +    GPR_BITOP_CLR    =3D 0x08,
-> +    GPR_BITOP_TOG    =3D 0x0C,
-> +};
-> +
-> +static const char *clk_root_regs[] =3D {
-> +    [CLOCK_ROOT_BITOP_NONE]    =3D "CTRL",
-> +    [CLOCK_ROOT_BITOP_SET]     =3D "CTRL SET",
-> +    [CLOCK_ROOT_BITOP_CLR]     =3D "CTRL CLR",
-> +    [CLOCK_ROOT_BITOP_TOG]     =3D "CTRL TOG",
-> +    [CLOCK_ROOT_BITOP_STATUS]  =3D "STATUS",
-> +    [CLOCK_ROOT_BITOP_AUTHEN]  =3D "AUTHEN",
-> +};
-> +
-> +static const char *oscpll_lpcg_regs[IMX95_OSCPLL_MAX_REGS] =3D {
-> +    [IMX95_OSCPLL_DIRECT]      =3D "DIRECT",
-> +    [IMX95_OSCPLL_LPM_STATUS0] =3D "LPM_STATUS0",
-> +    [IMX95_OSCPLL_LPM_STATUS1] =3D "LPM_STATUS1",
-> +    [IMX95_OSCPLL_LPM0]        =3D "LPM0",
-> +    [IMX95_OSCPLL_LPM1]        =3D "LPM1",
-> +    [IMX95_OSCPLL_LPM_CUR]     =3D "LPM_CUR",
-> +    [IMX95_OSCPLL_STATUS0]     =3D "STATUS0",
-> +    [IMX95_OSCPLL_STATUS1]     =3D "STATUS1",
-> +    [IMX95_OSCPLL_AUTHEN]      =3D "AUTHEN",
-> +};
-> +
-> +static uint64_t imx95_clk_root_read(void *opaque, hwaddr offset,
-> +                                    unsigned size)
-> +{
-> +    IMX95CCMState *s =3D IMX95_CCM(opaque);
-> +    const uint32_t bitop =3D CLOCK_ROOT_BITOP(offset);
-> +    const uint32_t index =3D CLOCK_ROOT_INDEX(offset);
-> +    uint64_t value =3D 0;
-> +
-> +    switch (bitop) {
-> +    case CLOCK_ROOT_BITOP_NONE:
-> +    case CLOCK_ROOT_BITOP_SET:
-> +    case CLOCK_ROOT_BITOP_CLR:
-> +    case CLOCK_ROOT_BITOP_TOG:
-> +        value =3D s->clk_root[IMX95_CLOCK_ROOT_CONTROL][index];
-> +        break;
-> +    case CLOCK_ROOT_BITOP_STATUS:
-> +        value =3D s->clk_root[IMX95_CLOCK_ROOT_STATUS][index];
-> +        break;
-> +    case CLOCK_ROOT_BITOP_AUTHEN:
-> +        value =3D s->clk_root[IMX95_CLOCK_ROOT_AUTHEN][index];
-> +        break;
-> +    default:
-> +        qemu_log_mask(LOG_GUEST_ERROR, "%s: Bad offset 0x%" HWADDR_PRIx =
-"\n",
-> +                      __func__, offset);
-> +        return 0;
-> +    }
-> +
-> +    trace_imx95_ccm_clk_root_read(index, clk_root_regs[bitop], value);
-> +
-> +    return value;
-> +}
-> +
-> +static void imx95_clk_root_write(void *opaque, hwaddr offset,
-> +                                 uint64_t value, unsigned size)
-> +{
-> +    IMX95CCMState *s =3D IMX95_CCM(opaque);
-> +    const uint32_t bitop =3D CLOCK_ROOT_BITOP(offset);
-> +    const uint32_t index =3D CLOCK_ROOT_INDEX(offset);
-> +
-> +    switch (bitop) {
-> +    case CLOCK_ROOT_BITOP_NONE:
-> +        s->clk_root[IMX95_CLOCK_ROOT_CONTROL][index] =3D value;
-> +        break;
-> +    case CLOCK_ROOT_BITOP_SET:
-> +        s->clk_root[IMX95_CLOCK_ROOT_CONTROL][index] |=3D value;
-> +        break;
-> +    case CLOCK_ROOT_BITOP_CLR:
-> +        s->clk_root[IMX95_CLOCK_ROOT_CONTROL][index] &=3D ~value;
-> +        break;
-> +    case CLOCK_ROOT_BITOP_TOG:
-> +        s->clk_root[IMX95_CLOCK_ROOT_CONTROL][index] ^=3D value;
-> +        break;
-> +    case CLOCK_ROOT_BITOP_STATUS:
-> +        qemu_log_mask(LOG_GUEST_ERROR,
-> +                      "%s: write to read-only offset 0x%" HWADDR_PRIx "\=
-n",
-> +                      __func__, offset);
-> +        return;
-> +    case CLOCK_ROOT_BITOP_AUTHEN:
-> +        s->clk_root[IMX95_CLOCK_ROOT_AUTHEN][index] =3D value;
-> +        break;
-> +    default:
-> +        qemu_log_mask(LOG_GUEST_ERROR, "%s: Bad offset 0x%" HWADDR_PRIx =
-"\n",
-> +                      __func__, offset);
-> +        return;
-> +    }
-> +
-> +    trace_imx95_ccm_clk_root_write(index, clk_root_regs[bitop], value);
-> +}
-> +
-> +static uint64_t imx95_gpr_read(void *opaque, hwaddr offset, unsigned siz=
-e)
-> +{
-> +    IMX95CCMState *s =3D IMX95_CCM(opaque);
-> +    const uint32_t row =3D offset / GPR_PRIVATE_BASE_OFFSET;
-> +    const uint32_t col =3D GPR_INDEX(offset % GPR_PRIVATE_BASE_OFFSET);
-> +    uint64_t value;
-> +
-> +    if (col >=3D IMX95_CCM_GPR_MAX) {
-> +        qemu_log_mask(LOG_GUEST_ERROR, "%s: Bad offset %" HWADDR_PRIx "\=
-n",
-> +                      __func__, offset);
-> +        return 0;
-> +    }
-> +
-> +    value =3D s->gpr[row][col];
-> +
-> +    trace_imx95_ccm_gpr_read(row =3D=3D IMX95_GPR_PRIVATE ? "PRIVATE" : =
-"SHARED",
-> +                             col / 2, col % 2 ? "_AUTHEN" : "", value);
-> +
-> +    return value;
-> +}
-> +
-> +static void imx95_gpr_write(void *opaque, hwaddr offset,
-> +                            uint64_t value, unsigned size)
-> +{
-> +    IMX95CCMState *s =3D IMX95_CCM(opaque);
-> +    const uint32_t row =3D offset / GPR_PRIVATE_BASE_OFFSET;
-> +    const uint32_t col =3D GPR_INDEX(offset % GPR_PRIVATE_BASE_OFFSET);
-> +    const uint32_t bitop =3D GPR_BITOP(offset);
-> +
-> +    if (col >=3D IMX95_CCM_GPR_MAX) {
-> +        qemu_log_mask(LOG_GUEST_ERROR, "%s: Bad offset %" HWADDR_PRIx "\=
-n",
-> +                      __func__, offset);
-> +        return;
-> +    }
-> +
-> +    switch (bitop) {
-> +    case GPR_BITOP_NONE:
-> +        s->gpr[row][col] =3D value;
-> +        break;
-> +    case GPR_BITOP_SET:
-> +        s->gpr[row][col] |=3D value;
-> +        break;
-> +    case GPR_BITOP_CLR:
-> +        s->gpr[row][col] &=3D ~value;
-> +        break;
-> +    case GPR_BITOP_TOG:
-> +        s->gpr[row][col] ^=3D value;
-> +        break;
-> +    }
-> +
-> +    trace_imx95_ccm_gpr_write(row =3D=3D IMX95_GPR_PRIVATE ? "PRIVATE" :=
- "SHARED",
-> +                              col / 2, col % 2 ? "_AUTHEN" : "", value);
-> +}
-> +
-> +static uint64_t imx95_oscpll_read(void *opaque, hwaddr offset,
-> +                                  unsigned size)
-> +{
-> +    IMX95CCMState *s =3D IMX95_CCM(opaque);
-> +    const uint32_t reg =3D OSCPLL_LPCG_REG(offset);
-> +    const uint32_t index =3D OSCPLL_LPCG_INDEX(offset);
-> +    uint64_t value;
-> +
-> +    if (reg >=3D IMX95_OSCPLL_MAX_REGS || index >=3D IMX95_CCM_OSCPLL_MA=
-X) {
-> +        qemu_log_mask(LOG_GUEST_ERROR, "%s: Bad offset %" HWADDR_PRIx "\=
-n",
-> +                      __func__, offset);
-> +        return 0;
-> +    }
-> +
-> +    value =3D s->oscpll[reg][index];
-> +
-> +    trace_imx95_ccm_oscpll_read(index, oscpll_lpcg_regs[reg], value);
-> +
-> +    return value;
-> +}
-> +
-> +static void imx95_oscpll_write(void *opaque, hwaddr offset,
-> +                               uint64_t value, unsigned size)
-> +{
-> +    IMX95CCMState *s =3D IMX95_CCM(opaque);
-> +    const uint32_t reg =3D OSCPLL_LPCG_REG(offset);
-> +    const uint32_t index =3D OSCPLL_LPCG_INDEX(offset);
-> +
-> +    if (reg >=3D IMX95_OSCPLL_MAX_REGS || index >=3D IMX95_CCM_OSCPLL_MA=
-X) {
-> +        qemu_log_mask(LOG_GUEST_ERROR, "%s: Bad offset %" HWADDR_PRIx "\=
-n",
-> +                      __func__, offset);
-> +        return;
-> +    }
-> +
-> +    switch (reg) {
-> +    case IMX95_OSCPLL_DIRECT:
-> +    case IMX95_OSCPLL_LPM0:
-> +    case IMX95_OSCPLL_LPM1:
-> +    case IMX95_OSCPLL_AUTHEN:
-> +        s->oscpll[reg][index] =3D value;
-> +        break;
-> +    default:
-> +        qemu_log_mask(LOG_GUEST_ERROR,
-> +                      "%s: Write to read-only %s at 0x%" HWADDR_PRIx "\n=
-",
-> +                      __func__, oscpll_lpcg_regs[reg], offset);
-> +        break;
-> +    }
-> +
-> +    trace_imx95_ccm_oscpll_write(index, oscpll_lpcg_regs[reg], value);
-> +}
-> +
-> +static uint64_t imx95_lpcg_read(void *opaque, hwaddr offset,
-> +                                unsigned size)
-> +{
-> +    IMX95CCMState *s =3D IMX95_CCM(opaque);
-> +    const uint32_t reg =3D OSCPLL_LPCG_REG(offset);
-> +    const uint32_t index =3D OSCPLL_LPCG_INDEX(offset);
-> +    uint64_t value;
-> +
-> +    if (reg >=3D IMX95_LPCG_MAX_REGS || index >=3D IMX95_CCM_LPCG_MAX) {
-> +        qemu_log_mask(LOG_GUEST_ERROR, "%s: Bad offset %" HWADDR_PRIx "\=
-n",
-> +                      __func__, offset);
-> +        return 0;
-> +    }
-> +
-> +    value =3D s->lpcg[reg][index];
-> +
-> +    trace_imx95_ccm_lpcg_read(index, oscpll_lpcg_regs[reg], value);
-> +
-> +    return value;
-> +}
-> +
-> +static void imx95_lpcg_write(void *opaque, hwaddr offset,
-> +                             uint64_t value, unsigned size)
-> +{
-> +    IMX95CCMState *s =3D IMX95_CCM(opaque);
-> +    const uint32_t reg =3D OSCPLL_LPCG_REG(offset);
-> +    const uint32_t index =3D OSCPLL_LPCG_INDEX(offset);
-> +
-> +    if (reg >=3D IMX95_LPCG_MAX_REGS || index >=3D IMX95_CCM_LPCG_MAX) {
-> +        qemu_log_mask(LOG_GUEST_ERROR, "%s: Bad offset %" HWADDR_PRIx "\=
-n",
-> +                      __func__, offset);
-> +        return;
-> +    }
-> +
-> +    trace_imx95_ccm_lpcg_write(index, oscpll_lpcg_regs[reg], value);
-> +
-> +    switch (reg) {
-> +    case IMX95_LPCG_DIRECT:
-> +        s->lpcg[reg][index] =3D value;
-> +        if (value & CCM_DIRECT_ON) {
-> +            s->lpcg[IMX95_LPCG_STATUS0][index] |=3D CCM_STATUS0_ON;
-> +        } else {
-> +            s->lpcg[IMX95_LPCG_STATUS0][index] &=3D ~CCM_STATUS0_ON;
-> +        }
-> +        break;
-> +    case IMX95_LPCG_LPM0:
-> +    case IMX95_LPCG_LPM1:
-> +    case IMX95_LPCG_LPM_CUR:
-> +    case IMX95_LPCG_AUTHEN:
-> +        s->lpcg[reg][index] =3D value;
-> +        break;
-> +    default:
-> +        qemu_log_mask(LOG_GUEST_ERROR,
-> +                      "%s: write to read-only %s at 0x%" HWADDR_PRIx "\n=
-",
-> +                      __func__, oscpll_lpcg_regs[reg], offset);
-> +        break;
-> +    }
-> +}
-> +
-> +#define IMX95_CCM_VALID_ACCESS \
-> +    .valid =3D {                 \
-> +        .min_access_size =3D 4,  \
-> +        .max_access_size =3D 4,  \
-> +        .unaligned =3D false,    \
-> +    }
-> +
-> +static const struct MemoryRegionOps imx95_ccm_ops[] =3D {
-> +    {
-> +        .read =3D imx95_clk_root_read,
-> +        .write =3D imx95_clk_root_write,
-> +        .endianness =3D DEVICE_LITTLE_ENDIAN,
-> +        .impl =3D {
-> +            .min_access_size =3D 4,
-> +            .max_access_size =3D 4,
-> +            .unaligned =3D false,
-> +        },
-> +        IMX95_CCM_VALID_ACCESS,
-> +    },
-> +    {
-> +        .read =3D imx95_gpr_read,
-> +        .write =3D imx95_gpr_write,
-> +        .endianness =3D DEVICE_LITTLE_ENDIAN,
-> +        .impl =3D {
-> +            .min_access_size =3D 4,
-> +            .max_access_size =3D 4,
-> +            .unaligned =3D false,
-> +        },
-> +        IMX95_CCM_VALID_ACCESS,
-> +    },
-> +    {
-> +        .read =3D imx95_oscpll_read,
-> +        .write =3D imx95_oscpll_write,
-> +        .endianness =3D DEVICE_LITTLE_ENDIAN,
-> +        .impl =3D {
-> +            .min_access_size =3D 4,
-> +            .max_access_size =3D 4,
-> +            .unaligned =3D false,
-> +        },
-> +        IMX95_CCM_VALID_ACCESS,
-> +    },
-> +    {
-> +        .read =3D imx95_lpcg_read,
-> +        .write =3D imx95_lpcg_write,
-> +        .endianness =3D DEVICE_LITTLE_ENDIAN,
-> +        .impl =3D {
-> +            .min_access_size =3D 4,
-> +            .max_access_size =3D 4,
-> +            .unaligned =3D false,
-> +        },
-> +        IMX95_CCM_VALID_ACCESS,
-> +    },
-> +};
-> +
-> +static void imx95_ccm_init(Object *obj)
-> +{
-> +    SysBusDevice *sd =3D SYS_BUS_DEVICE(obj);
-> +    IMX95CCMState *s =3D IMX95_CCM(obj);
-> +    int i;
-> +
-> +    struct {
-> +        MemoryRegion *region;
-> +        hwaddr offset;
-> +        uint64_t size;
-> +        const char *name;
-> +    } imx95_ccm_mem_regs[] =3D {
-> +        { &s->clk_root_mem, 0x0,
-> +          IMX95_CCM_CLK_ROOTS_MEM_SIZE, TYPE_IMX95_CCM ".clkroot" },
-> +        { &s->gpr_mem, 0x4800,
-> +          IMX95_CCM_GPR_MEM_SIZE, TYPE_IMX95_CCM ".gpr" },
-> +        { &s->oscpll_mem, 0x5000,
-> +          IMX95_CCM_OSCPLL_MEM_SIZE, TYPE_IMX95_CCM ".oscpll" },
-> +        { &s->lpcg_mem, 0x8000,
-> +          IMX95_CCM_LPCG_MEM_SIZE, TYPE_IMX95_CCM ".lpcg" },
-> +    };
-> +
-> +    memory_region_init(&s->iomem, obj, TYPE_IMX95_CCM, IMX95_CCM_MEM_SIZ=
-E);
-> +
-> +    for (i =3D 0; i < ARRAY_SIZE(imx95_ccm_mem_regs); i++) {
-> +        memory_region_init_io(imx95_ccm_mem_regs[i].region,
-> +                              obj,
-> +                              &imx95_ccm_ops[i],
-> +                              s,
-> +                              imx95_ccm_mem_regs[i].name,
-> +                              imx95_ccm_mem_regs[i].size);
-> +        memory_region_add_subregion(&s->iomem, imx95_ccm_mem_regs[i].off=
-set,
-> +                                    imx95_ccm_mem_regs[i].region);
-> +    }
-> +
-> +    sysbus_init_mmio(sd, &s->iomem);
-> +}
-> +
-> +static const VMStateDescription imx95_ccm_vmstate =3D {
-> +    .name =3D TYPE_IMX95_CCM,
+> +static const VMStateDescription vmstate_imx_mu_regs =3D {
+> +    .name =3D TYPE_IMX_MU "/regs",
 > +    .version_id =3D 1,
 > +    .minimum_version_id =3D 1,
 > +    .fields =3D (const VMStateField[]) {
-> +        VMSTATE_UINT32_2DARRAY(clk_root, IMX95CCMState,
-> +                               IMX95_CLOCK_ROOT_MAX_REGS,
-> +                               IMX95_CCM_CLK_ROOTS_MAX),
-> +        VMSTATE_UINT32_2DARRAY(gpr, IMX95CCMState,
-> +                               IMX95_GPR_MAX_REGS,
-> +                               IMX95_CCM_GPR_MAX),
-> +        VMSTATE_UINT32_2DARRAY(oscpll, IMX95CCMState,
-> +                               IMX95_OSCPLL_MAX_REGS,
-> +                               IMX95_CCM_OSCPLL_MAX),
-> +        VMSTATE_UINT32_2DARRAY(lpcg, IMX95CCMState,
-> +                               IMX95_LPCG_MAX_REGS,
-> +                               IMX95_CCM_LPCG_MAX),
+> +        VMSTATE_UINT32(VER, struct mu_regs),
+> +        VMSTATE_UINT32(PAR, struct mu_regs),
+> +        VMSTATE_UINT32(CCR0, struct mu_regs),
+> +        VMSTATE_UINT32(CIER0, struct mu_regs),
+> +        VMSTATE_UINT32(CSSR0, struct mu_regs),
+> +        VMSTATE_UINT32(CSR0, struct mu_regs),
+> +        VMSTATE_UINT32(FCR, struct mu_regs),
+> +        VMSTATE_UINT32(FSR, struct mu_regs),
+> +        VMSTATE_UINT32_ARRAY(xTR, struct mu_regs, IMX_MU_xTR_MAX),
+> +        VMSTATE_UINT32_ARRAY(xRR, struct mu_regs, IMX_MU_xRR_MAX),
+> +        VMSTATE_UINT32_ARRAY(xSR, struct mu_regs, IMX_MU_xSR_MAX),
+> +        VMSTATE_UINT32_ARRAY(xCR, struct mu_regs, IMX_MU_xCR_MAX),
+> +        VMSTATE_UINT32(xBUF, struct mu_regs),
 > +        VMSTATE_END_OF_LIST()
 > +    },
 > +};
 > +
-> +static void imx95_ccm_class_init(ObjectClass *klass, const void *data)
+> +static const VMStateDescription vmstate_imx_mu =3D {
+> +    .name =3D TYPE_IMX_MU,
+> +    .version_id =3D 1,
+> +    .minimum_version_id =3D 1,
+> +    .fields =3D (const VMStateField[]) {
+> +        VMSTATE_STRUCT_ARRAY(regs, IMXMUState, IMX_MU_N_SIDES, 1,
+> +                             vmstate_imx_mu_regs, struct mu_regs),
+> +        VMSTATE_UINT8_ARRAY(byte_shmem, IMXMUState, SHMEM_BYTES),
+> +        VMSTATE_END_OF_LIST()
+> +    },
+> +};
+> +
+> +static void generate_irq(IMXMUState *s, enum imx_mu_side side)
+> +{
+> +    enum imx_mu_side other_side =3D GET_OTHER_SIDE(side);
+> +
+> +    /* Keep only the enabled irqs for this side */
+> +    s->regs[other_side].xCR[IMX_MU_GCR] &=3D s->regs[side].xCR[IMX_MU_GI=
+ER];
+> +    s->regs[side].xSR[IMX_MU_RSR] &=3D s->regs[side].xCR[IMX_MU_RCR];
+> +    s->regs[side].xSR[IMX_MU_TSR] &=3D s->regs[side].xCR[IMX_MU_TCR];
+> +
+> +    /* Mark the pending interrupts */
+> +    s->regs[side].xSR[IMX_MU_GSR] =3D s->regs[other_side].xCR[IMX_MU_GCR=
+];
+> +
+> +    /* No irqs pending */
+> +    if (!s->regs[side].xSR[IMX_MU_GSR] &&
+> +        !(s->regs[side].xSR[IMX_MU_RSR] & IMX_MU_RSR_RFn) &&
+> +        !(s->regs[side].xSR[IMX_MU_TSR] & IMX_MU_TSR_TEn) &&
+> +        !(s->regs[other_side].CCR0 & IMX_MU_CCR0_NMI)) {
+> +        return;
+> +    }
+> +
+> +    trace_imx_mu_irq_raise(side ? "B" : "A");
+> +    qemu_set_irq(s->irq[side], 1);
+> +}
+> +
+> +static void lower_irq(IMXMUState *s, enum imx_mu_side side)
+> +{
+> +    enum imx_mu_side other_side =3D GET_OTHER_SIDE(side);
+> +
+> +    /* Clear interrupt request from the other side */
+> +    s->regs[other_side].xCR[IMX_MU_GCR] &=3D ~(s->regs[side].xSR[IMX_MU_=
+GSR]);
+> +
+> +    /* GSR mirrors the other side's GCR */
+> +    s->regs[side].xSR[IMX_MU_GSR] =3D s->regs[other_side].xCR[IMX_MU_GCR=
+];
+> +
+> +    /* There are still irqs pending on this side */
+> +    if (s->regs[side].xSR[IMX_MU_GSR] ||
+> +        s->regs[side].xSR[IMX_MU_RSR] ||
+> +        s->regs[side].xSR[IMX_MU_TSR] ||
+> +        (s->regs[other_side].CCR0 & IMX_MU_CCR0_NMI)) {
+> +        return;
+> +    }
+> +
+> +    trace_imx_mu_irq_lower(side ? "B" : "A");
+> +    qemu_set_irq(s->irq[side], 0);
+> +}
+> +
+> +static void imx_mu_regs_reset_side(IMXMUState *s, enum imx_mu_side side)
+> +{
+> +    int i;
+> +
+> +    s->regs[side].VER =3D 0x0309000F;
+> +    s->regs[side].PAR =3D 0x03040404;
+> +
+> +    for (i =3D 0; i < IMX_MU_xTR_MAX; i++) {
+> +        s->regs[side].xTR[i] =3D 0x0;
+> +    }
+> +
+> +    for (i =3D 0; i < IMX_MU_xRR_MAX; i++) {
+> +        s->regs[side].xRR[i] =3D 0x0;
+> +    }
+> +
+> +    s->regs[side].xSR[IMX_MU_SR] =3D 0x0;
+> +    s->regs[side].CCR0 =3D 0x14;
+> +    s->regs[side].CIER0 =3D 0x0;
+> +    s->regs[side].CSSR0 =3D 0x0;
+> +    s->regs[side].CSR0 =3D 0x0;
+> +    s->regs[side].xSR[IMX_MU_GSR] =3D 0x0;
+> +    s->regs[side].xSR[IMX_MU_TSR] =3D 0xF;
+> +    s->regs[side].xSR[IMX_MU_RSR] =3D 0x0;
+> +    s->regs[side].xCR[IMX_MU_CR] =3D 0x0;
+> +    s->regs[side].xCR[IMX_MU_GIER] =3D 0x0;
+> +    s->regs[side].xCR[IMX_MU_GCR] =3D 0x0;
+> +    s->regs[side].xCR[IMX_MU_TCR] =3D 0x0;
+> +    s->regs[side].xCR[IMX_MU_RCR] =3D 0x0;
+> +}
+> +
+> +static void imx_mu_regs_reset(IMXMUState *s)
+> +{
+> +    int i;
+> +
+> +    for (i =3D IMX_MU_SIDE_A; i < IMX_MU_N_SIDES; i++) {
+> +        imx_mu_regs_reset_side(s, i);
+> +    }
+> +
+> +    memset(s->byte_shmem, 0x0, sizeof(s->byte_shmem));
+> +}
+> +
+> +static void imx_mu_reset(IMXMUState *s)
+> +{
+> +    imx_mu_regs_reset(s);
+> +
+> +    ((struct scmi_shared_mem *)s->byte_shmem)->channel_status =3D CHAN_F=
+REE;
+> +}
+> +
+> +static void imx_mu_reset_hold(Object *obj, ResetType type)
+> +{
+> +    IMXMUState *s =3D IMX_MU(obj);
+> +
+> +    imx_mu_reset(s);
+> +}
+> +
+> +static uint32_t *imx_mu_reg_ptr(IMXMUState *s, hwaddr offset,
+> +                                enum imx_mu_side side, bool is_write)
+> +{
+> +    struct mu_regs *r =3D &s->regs[side];
+> +
+> +    /* Read/write registers */
+> +    switch (offset) {
+> +    case 0x8:
+> +        return &r->xCR[IMX_MU_CR];
+> +    case 0xC:
+> +        return &r->xSR[IMX_MU_SR];
+> +    case 0x10:
+> +        return &r->CCR0;
+> +    case 0x14:
+> +        return &r->CIER0;
+> +    case 0x18:
+> +        return &r->CSSR0;
+> +    case 0x100:
+> +        return &r->FCR;
+> +    case 0x110:
+> +        return &r->xCR[IMX_MU_GIER];
+> +    case 0x114:
+> +        return &r->xCR[IMX_MU_GCR];
+> +    case 0x118:
+> +        return &r->xSR[IMX_MU_GSR];
+> +    case 0x120:
+> +        return &r->xCR[IMX_MU_TCR];
+> +    case 0x128:
+> +        return &r->xCR[IMX_MU_RCR];
+> +    case 0x200 ... 0x20C:
+> +        return &r->xTR[(offset - 0x200) >> 2];
+> +    case 0x8000:
+> +        return &r->xBUF;
+> +    }
+> +
+> +    if (is_write) {
+> +        return NULL;
+> +    }
+> +
+> +    /* Read-only registers */
+> +    switch (offset) {
+> +    case 0x0:
+> +        return &r->VER;
+> +    case 0x4:
+> +        return &r->PAR;
+> +    case 0x1C:
+> +        return &r->CSR0;
+> +    case 0x104:
+> +        return &r->FSR;
+> +    case 0x124:
+> +        return &r->xSR[IMX_MU_TSR];
+> +    case 0x12C:
+> +        return &r->xSR[IMX_MU_RSR];
+> +    case 0x280 ... 0x28C:
+> +        return &r->xRR[(offset - 0x280) >> 2];
+> +    default:
+> +        return NULL;
+> +    }
+> +}
+> +
+> +static uint64_t imx_mu_reg_read_common(void *opaque, hwaddr offset,
+> +                                       unsigned size, enum imx_mu_side s=
+ide)
+> +{
+> +    IMXMUState *s =3D (IMXMUState *)opaque;
+> +    enum imx_mu_side other_side =3D GET_OTHER_SIDE(side);
+> +    uint64_t value =3D 0;
+> +    const uint32_t *ptr;
+> +
+> +    ptr =3D imx_mu_reg_ptr(s, offset, side, false);
+> +
+> +    if (ptr) {
+> +        value =3D *ptr;
+> +    }
+> +
+> +    /* RRn registers */
+> +    if ((offset & 0xfff0) =3D=3D 0x280) {
+> +        uint8_t idx =3D (offset & 0xf) >> 2;
+> +
+> +        s->regs[other_side].xSR[IMX_MU_TSR] |=3D BIT(idx);
+> +        s->regs[side].xSR[IMX_MU_RSR] &=3D ~BIT(idx);
+> +        generate_irq(s, other_side);
+> +    }
+> +
+> +    trace_imx_mu_reg_read(side ? "B" : "A", offset, value);
+> +
+> +    return value;
+> +}
+> +
+> +static void imx_mu_reg_write_common(void *opaque, hwaddr offset,
+> +                                    uint64_t value, unsigned size,
+> +                                    enum imx_mu_side side)
+> +{
+> +    IMXMUState *s =3D (IMXMUState *)opaque;
+> +    enum imx_mu_side other_side =3D GET_OTHER_SIDE(side);
+> +    uint32_t *ptr;
+> +
+> +    trace_imx_mu_reg_write(side ? "B" : "A", offset, value);
+> +
+> +    ptr =3D imx_mu_reg_ptr(s, offset, side, true);
+> +
+> +    if (!ptr) {
+> +        return;
+> +    }
+> +
+> +    *ptr =3D value & UINT32_MAX;
+> +
+> +    s->regs[other_side].FSR =3D s->regs[side].FCR;
+> +
+> +    /* Check for reset */
+> +    if (s->regs[side].xCR[IMX_MU_CR] & IMX_MU_CR_MUR) {
+> +        imx_mu_reset(s);
+> +        return;
+> +    }
+> +
+> +    /* TRn registers */
+> +    if ((offset & 0xff00) =3D=3D 0x200) {
+> +        uint8_t idx =3D (offset & 0xf) >> 2;
+> +        s->regs[other_side].xRR[idx] =3D s->regs[side].xTR[idx];
+> +
+> +        s->regs[side].xSR[IMX_MU_TSR] &=3D ~BIT(idx);
+> +        s->regs[other_side].xSR[IMX_MU_RSR] |=3D BIT(idx);
+> +        generate_irq(s, other_side);
+> +        return;
+> +    }
+> +
+> +    /* Setting GIPn clears the interrupt */
+> +    if (s->regs[side].xSR[IMX_MU_GSR] & IMX_MU_GSR_GIRn) {
+> +        lower_irq(s, side);
+> +        return;
+> +    }
+> +
+> +    /* Raise interrupt */
+> +    if (s->regs[side].xCR[IMX_MU_GCR] & IMX_MU_GCR_GIRn) {
+> +        generate_irq(s, other_side);
+> +        return;
+> +    }
+> +
+> +    /* Clear NMI on current side */
+> +    if (s->regs[side].CSSR0 & IMX_MU_CSSR0_NMIC) {
+> +        s->regs[other_side].CCR0 &=3D ~IMX_MU_CCR0_NMI;
+> +        s->regs[side].CSSR0 &=3D ~IMX_MU_CSSR0_NMIC;
+> +        lower_irq(s, side);
+> +        return;
+> +    }
+> +
+> +    /* Issue NMI to other side */
+> +    if (s->regs[side].CCR0 & IMX_MU_CCR0_NMI) {
+> +        generate_irq(s, other_side);
+> +        return;
+> +    }
+> +}
+> +
+> +
+> +static uint64_t imx_mu_a_reg_read(void *opaque, hwaddr offset,
+> +                                  unsigned size)
+> +{
+> +    return imx_mu_reg_read_common(opaque, offset, size, IMX_MU_SIDE_A);
+> +}
+> +
+> +static uint64_t imx_mu_b_reg_read(void *opaque, hwaddr offset,
+> +                                  unsigned size)
+> +{
+> +    return imx_mu_reg_read_common(opaque, offset, size, IMX_MU_SIDE_B);
+> +}
+> +
+> +static void imx_mu_a_reg_write(void *opaque, hwaddr offset,
+> +                               uint64_t value, unsigned size)
+> +{
+> +    imx_mu_reg_write_common(opaque, offset, value, size, IMX_MU_SIDE_A);
+> +}
+> +
+> +static void imx_mu_b_reg_write(void *opaque, hwaddr offset,
+> +                               uint64_t value, unsigned size)
+> +{
+> +    imx_mu_reg_write_common(opaque, offset, value, size, IMX_MU_SIDE_B);
+> +}
+> +
+> +static uint64_t imx_mu_shmem_read(void *opaque, hwaddr offset,
+> +                                  unsigned size)
+> +{
+> +    IMXMUState *s =3D (IMXMUState *)opaque;
+> +    uint64_t value =3D ldn_le_p(&s->byte_shmem[offset], size);
+> +
+> +    trace_imx_mu_shmem_read(offset, value);
+> +
+> +    return value;
+> +}
+> +
+> +static void imx_mu_shmem_write(void *opaque, hwaddr offset,
+> +                               uint64_t value, unsigned size)
+> +{
+> +    IMXMUState *s =3D (IMXMUState *)opaque;
+> +    trace_imx_mu_shmem_write(offset, value);
+> +
+> +    stn_le_p(&s->byte_shmem[offset], size, value);
+> +}
+> +
+> +#define IMX_MU_REG_ACCESS          \
+> +    .valid =3D {                     \
+> +        .min_access_size =3D 4,      \
+> +        .max_access_size =3D 4,      \
+> +        .unaligned =3D false,        \
+> +    },                             \
+> +    .impl =3D {                      \
+> +        .min_access_size =3D 4,      \
+> +        .max_access_size =3D 4,      \
+> +    }
+> +
+> +static const struct MemoryRegionOps imx_mu_ops[] =3D {
+> +    {
+> +        .read =3D imx_mu_a_reg_read,
+> +        .write =3D imx_mu_a_reg_write,
+> +        .endianness =3D DEVICE_LITTLE_ENDIAN,
+> +        IMX_MU_REG_ACCESS,
+> +    },
+> +    {
+> +        .read =3D imx_mu_b_reg_read,
+> +        .write =3D imx_mu_b_reg_write,
+> +        .endianness =3D DEVICE_LITTLE_ENDIAN,
+> +        IMX_MU_REG_ACCESS,
+> +    },
+> +    {
+> +        .read =3D imx_mu_shmem_read,
+> +        .write =3D imx_mu_shmem_write,
+> +        .endianness =3D DEVICE_LITTLE_ENDIAN,
+> +        .valid =3D {
+> +            .min_access_size =3D 1,
+> +            .max_access_size =3D 8,
+> +            .unaligned =3D false,
+> +        },
+> +        .impl =3D {
+> +            .min_access_size =3D 1,
+> +            .max_access_size =3D 8,
+> +        },
+> +    },
+> +};
+> +
+> +static void imx_mu_init(Object *obj)
+> +{
+> +    SysBusDevice *sbd =3D SYS_BUS_DEVICE(obj);
+> +    IMXMUState *s =3D IMX_MU(obj);
+> +    int i;
+> +
+> +    for (i =3D IMX_MU_SIDE_A; i < IMX_MU_N_SIDES; i++) {
+> +        memory_region_init(&s->iomem[i], obj, TYPE_IMX_MU, 0x1400);
+> +        memory_region_init_io(&s->reg_mem[i], obj, &imx_mu_ops[i], s,
+> +                              TYPE_IMX_MU, 0x1000);
+> +        memory_region_init_io(&s->shmem[i], obj, &imx_mu_ops[2], s,
+> +                              TYPE_IMX_MU, 0x400);
+> +
+> +        memory_region_add_subregion(&s->iomem[i], 0x0, &s->reg_mem[i]);
+> +        memory_region_add_subregion(&s->iomem[i], 0x1000, &s->shmem[i]);
+> +        sysbus_init_mmio(sbd, &s->iomem[i]);
+> +    }
+> +
+> +    /* Setup irqs for both MU sides */
+> +    for (i =3D IMX_MU_SIDE_A; i < IMX_MU_N_SIDES; i++) {
+> +        sysbus_init_irq(sbd, &s->irq[i]);
+> +    }
+> +}
+> +
+> +static void imx_mu_class_init(ObjectClass *klass, const void *data)
 > +{
 > +    DeviceClass *dc =3D DEVICE_CLASS(klass);
 > +    ResettableClass *rc =3D RESETTABLE_CLASS(klass);
 > +
-> +    rc->phases.hold =3D imx95_ccm_reset_hold;
-> +    dc->vmsd  =3D &imx95_ccm_vmstate;
-> +    dc->desc  =3D "i.MX 95 Clock Control Module";
+> +    dc->vmsd =3D &vmstate_imx_mu;
+> +    rc->phases.hold =3D imx_mu_reset_hold;
+> +    set_bit(DEVICE_CATEGORY_MISC, dc->categories);
+> +    dc->desc =3D "i.MX series Messaging Unit";
 > +}
 > +
-> +static const TypeInfo imx95_ccm_types[] =3D {
-> +    {
-> +        .name          =3D TYPE_IMX95_CCM,
-> +        .parent        =3D TYPE_IMX_CCM,
-> +        .instance_size =3D sizeof(IMX95CCMState),
-> +        .instance_init =3D imx95_ccm_init,
-> +        .class_init    =3D imx95_ccm_class_init,
-> +    },
+> +static const TypeInfo imx_mu_info =3D {
+> +    .name           =3D TYPE_IMX_MU,
+> +    .parent         =3D TYPE_SYS_BUS_DEVICE,
+> +    .instance_size  =3D sizeof(IMXMUState),
+> +    .instance_init  =3D imx_mu_init,
+> +    .class_init     =3D imx_mu_class_init,
 > +};
 > +
-> +DEFINE_TYPES(imx95_ccm_types);
+> +static void imx_mu_register_types(void)
+> +{
+> +    type_register_static(&imx_mu_info);
+> +}
+> +
+> +type_init(imx_mu_register_types)
 > diff --git a/hw/misc/meson.build b/hw/misc/meson.build
-> index 5b3cf8ae4a..e5b8735f22 100644
+> index f2dd6e8f4a..6e4061ff9b 100644
 > --- a/hw/misc/meson.build
 > +++ b/hw/misc/meson.build
-> @@ -74,6 +74,7 @@ system_ss.add(when: 'CONFIG_FSL_IMX7_SRC', if_true: fil=
-es('imx7_src.c'))
->  system_ss.add(when: 'CONFIG_FSL_IMX8MP_ANALOG', if_true: files('imx8mp_a=
-nalog.c'))
->  system_ss.add(when: 'CONFIG_FSL_IMX8MP_CCM', if_true: files('imx8mp_ccm.=
-c'))
->  system_ss.add(when: 'CONFIG_FSL_IMX95_ANALOG', if_true: files('imx95_ana=
-log.c'))
-> +system_ss.add(when: 'CONFIG_FSL_IMX95_CCM', if_true: files('imx95_ccm.c'=
+> @@ -77,6 +77,7 @@ system_ss.add(when: 'CONFIG_FSL_IMX95_ANALOG', if_true:=
+ files('imx95_analog.c'))
+>  system_ss.add(when: 'CONFIG_FSL_IMX95_CCM', if_true: files('imx95_ccm.c'=
+))
+>  system_ss.add(when: 'CONFIG_FSL_IMX95_SRC', if_true: files('imx95_src.c'=
 ))
 >  system_ss.add(when: 'CONFIG_IMX_CCM', if_true: files('imx_ccm.c'))
+> +system_ss.add(when: 'CONFIG_IMX_MU', if_true: files('imx_mu.c'))
 >  system_ss.add(when: 'CONFIG_IMX_RNG', if_true: files('imx_rngc.c'))
 >  system_ss.add(when: 'CONFIG_MAX78000_AES', if_true: files('max78000_aes.=
 c'))
+>  system_ss.add(when: 'CONFIG_MAX78000_GCR', if_true: files('max78000_gcr.=
+c'))
 > diff --git a/hw/misc/trace-events b/hw/misc/trace-events
-> index 962997a05d..cb1e72da55 100644
+> index b95e119d81..1d843d143f 100644
 > --- a/hw/misc/trace-events
 > +++ b/hw/misc/trace-events
-> @@ -300,6 +300,16 @@ imx31_ccm_write(const char *reg, uint32_t value) "re=
-g[%s] <=3D 0x%" PRIx32
->  imx95_analog_pll_read(int pll, uint64_t reg, uint32_t value)   "pll %d r=
-eg 0x%"PRIx64" value 0x%"PRIx32
->  imx95_analog_pll_write(int pll, uint64_t reg, uint32_t value)  "pll %d r=
-eg 0x%"PRIx64" value 0x%"PRIx32
+> @@ -320,6 +320,14 @@ imx95_src_mem_write(int mem, uint64_t offset, uint32=
+_t value) "mem %d reg 0x%"PR
+>  imx95_src_pwr_dom(int pd, const char *pwr) "Power Domain %d, %s"
+>  imx95_src_pwr_cpu(int cpu, const char *pwr, uint64_t addr) "CPU %d, %s (=
+addr 0x%"PRIx64")"
 >
-> +# imx95_ccm.c
-> +imx95_ccm_clk_root_read(uint32_t idx, const char *reg, uint64_t value) "=
-clk_root[%u][%s] =3D 0x%"PRIx64
-> +imx95_ccm_clk_root_write(uint32_t idx, const char *reg, uint64_t value) =
-"clk_root[%u][%s] <- 0x%"PRIx64
-> +imx95_ccm_gpr_read(const char *type, uint32_t idx, const char *reg, uint=
-64_t value) "GPR_%s%u%s =3D 0x%"PRIx64
-> +imx95_ccm_gpr_write(const char *type, uint32_t idx, const char *reg, uin=
-t64_t value) "GPR_%s%u%s <- 0x%"PRIx64
-> +imx95_ccm_oscpll_read(uint32_t idx, const char *reg, uint64_t value) "os=
-cpll[%u][%s] =3D 0x%"PRIx64
-> +imx95_ccm_oscpll_write(uint32_t idx, const char *reg, uint64_t value) "o=
-scpll[%u][%s] <- 0x%"PRIx64
-> +imx95_ccm_lpcg_read(uint32_t idx, const char *reg, uint64_t value) "lpcg=
-[%u][%s] =3D 0x%"PRIx64
-> +imx95_ccm_lpcg_write(uint32_t idx, const char *reg, uint64_t value) "lpc=
-g[%u][%s] <- 0x%"PRIx64
+> +# imx_mu.c
+> +imx_mu_reg_read(const char *side, uint64_t offset, uint32_t value) "side=
+ %s offset: 0x%"PRIx64" value 0x%"PRIx32
+> +imx_mu_reg_write(const char *side, uint64_t offset, uint64_t value) "sid=
+e %s offset: 0x%"PRIx64" value 0x%"PRIx64
+> +imx_mu_shmem_read(uint64_t offset, uint32_t value) "offset: 0x%"PRIx64" =
+value 0x%"PRIx32
+> +imx_mu_shmem_write(uint64_t offset, uint64_t value) "offset: 0x%"PRIx64"=
+ value 0x%"PRIx64
+> +imx_mu_irq_raise(const char *side) "Raising irq on side %s"
+> +imx_mu_irq_lower(const char *side) "Lowering irq on side %s"
 > +
 >  # iotkit-sysinfo.c
 >  iotkit_sysinfo_read(uint64_t offset, uint64_t data, unsigned size) "IoTK=
 it SysInfo read: offset 0x%" PRIx64 " data 0x%" PRIx64 " size %u"
 >  iotkit_sysinfo_write(uint64_t offset, uint64_t data, unsigned size) "IoT=
 Kit SysInfo write: offset 0x%" PRIx64 " data 0x%" PRIx64 " size %u"
-> diff --git a/include/hw/misc/imx95_ccm.h b/include/hw/misc/imx95_ccm.h
+> diff --git a/include/hw/misc/imx_mu.h b/include/hw/misc/imx_mu.h
 > new file mode 100644
-> index 0000000000..c0db4f8e64
+> index 0000000000..0286e3b925
 > --- /dev/null
-> +++ b/include/hw/misc/imx95_ccm.h
-> @@ -0,0 +1,87 @@
+> +++ b/include/hw/misc/imx_mu.h
+> @@ -0,0 +1,99 @@
 > +/*
-> + * i.MX 95 CCM IP block emulation code
+> + * i.MX Messaging Unit (Mailbox)
 > + *
 > + * Copyright 2025 NXP
 > + *
@@ -732,84 +697,95 @@ Kit SysInfo write: offset 0x%" PRIx64 " data 0x%" PRIx64 " size %u"
 > + * SPDX-License-Identifier: GPL-2.0-or-later
 > + */
 > +
-> +#ifndef IMX95_CCM_H
-> +#define IMX95_CCM_H
+> +#ifndef IMX_MU_H
+> +#define IMX_MU_H
 > +
-> +#include "hw/misc/imx_ccm.h"
+> +#include "hw/core/sysbus.h"
+> +#include "chardev/char-fe.h"
 > +#include "qom/object.h"
+> +#include "qemu/fifo32.h"
 > +
-> +#define IMX95_CCM_MEM_SIZE (0xbff4)
-> +#define IMX95_CCM_CLK_ROOTS_MEM_SIZE (0x3d30 + 0x4)
-> +#define IMX95_CCM_GPR_MEM_SIZE       (0x4cfc - 0x4800 + 0x4)
-> +#define IMX95_CCM_OSCPLL_MEM_SIZE    (0x59b0 - 0x5000 + 0x4)
-> +#define IMX95_CCM_LPCG_MEM_SIZE      (0xbff0 - 0x8000 + 0x4)
+> +#define TYPE_IMX_MU "imx.mu"
+> +OBJECT_DECLARE_SIMPLE_TYPE(IMXMUState, IMX_MU)
 > +
-> +#define IMX95_CCM_CLK_ROOTS_MAX (123)
-> +#define IMX95_CCM_GPR_MAX (16)
-> +#define IMX95_CCM_OSCPLL_MAX (39)
-> +#define IMX95_CCM_LPCG_MAX (256)
+> +#define SHMEM_BYTES            (0x400)
+> +#define SHMEM_PAYLOAD_BYTES    (0x400 - 7 * 4)
+> +#define IMX_MU_xTR_MAX (4)
+> +#define IMX_MU_xRR_MAX (4)
 > +
-> +#define GPR_PRIVATE_BASE_OFFSET (0x400)
+> +#define IMX_MU_CCR0_NMI BIT(0)
+> +#define IMX_MU_CSSR0_NMIC BIT(0)
 > +
-> +#define TYPE_IMX95_CCM "imx95.ccm"
-> +OBJECT_DECLARE_SIMPLE_TYPE(IMX95CCMState, IMX95_CCM)
+> +#define IMX_MU_CR_MUR   BIT(0)
+> +#define IMX_MU_CR_MURIE BIT(1)
 > +
-> +enum IMX95ClockRootRegisters {
-> +    IMX95_CLOCK_ROOT_CONTROL =3D 0,
-> +    IMX95_CLOCK_ROOT_STATUS  =3D 1,
-> +    IMX95_CLOCK_ROOT_AUTHEN  =3D 2,
-> +    IMX95_CLOCK_ROOT_MAX_REGS
+> +#define IMX_MU_SR_MURS  BIT(0)
+> +
+> +#define IMX_MU_GCR_GIRn (0xf)
+> +#define IMX_MU_GSR_GIRn (0xf)
+> +
+> +#define IMX_MU_TSR_TEn  (0xf)
+> +#define IMX_MU_RSR_RFn  (0xf)
+> +
+> +enum imx_mu_xcr {
+> +    IMX_MU_CR,
+> +    IMX_MU_GIER,
+> +    IMX_MU_GCR,
+> +    IMX_MU_TCR,
+> +    IMX_MU_RCR,
+> +    IMX_MU_xCR_MAX
 > +};
 > +
-> +enum IMX95GPRRegisters {
-> +    IMX95_GPR_SHARED  =3D 0,
-> +    IMX95_GPR_PRIVATE =3D 1,
-> +    IMX95_GPR_MAX_REGS
+> +enum imx_mu_xsr {
+> +    IMX_MU_SR,
+> +    IMX_MU_GSR,
+> +    IMX_MU_TSR,
+> +    IMX_MU_RSR,
+> +    IMX_MU_xSR_MAX
 > +};
 > +
-> +enum IMX95OscPllRegisters {
-> +    IMX95_OSCPLL_DIRECT      =3D 0,
-> +    IMX95_OSCPLL_LPM_STATUS0 =3D 1,
-> +    IMX95_OSCPLL_LPM_STATUS1 =3D 2,
-> +    IMX95_OSCPLL_LPM0        =3D 4,
-> +    IMX95_OSCPLL_LPM1        =3D 5,
-> +    IMX95_OSCPLL_LPM_CUR     =3D 7,
-> +    IMX95_OSCPLL_STATUS0     =3D 8,
-> +    IMX95_OSCPLL_STATUS1     =3D 9,
-> +    IMX95_OSCPLL_AUTHEN      =3D 12,
-> +    IMX95_OSCPLL_MAX_REGS
+> +enum imx_mu_side {
+> +    IMX_MU_SIDE_A,
+> +    IMX_MU_SIDE_B,
+> +    IMX_MU_N_SIDES
 > +};
 > +
-> +enum IMX95LPCGRegisters {
-> +    IMX95_LPCG_DIRECT      =3D 0,
-> +    IMX95_LPCG_LPM_STATUS0 =3D 1,
-> +    IMX95_LPCG_LPM_STATUS1 =3D 2,
-> +    IMX95_LPCG_LPM0        =3D 4,
-> +    IMX95_LPCG_LPM1        =3D 5,
-> +    IMX95_LPCG_LPM_CUR     =3D 7,
-> +    IMX95_LPCG_STATUS0     =3D 8,
-> +    IMX95_LPCG_STATUS1     =3D 9,
-> +    IMX95_LPCG_AUTHEN      =3D 12,
-> +    IMX95_LPCG_MAX_REGS
+> +struct IMXMUState {
+> +    /*< private >*/
+> +    SysBusDevice parent_obj;
+> +
+> +    /*< public >*/
+> +
+> +    /* Container memory */
+> +    MemoryRegion iomem[IMX_MU_N_SIDES];
+> +
+> +    MemoryRegion reg_mem[IMX_MU_N_SIDES];
+> +
+> +    /* 0x1000 shared between MUA and MUB */
+> +    MemoryRegion shmem[IMX_MU_N_SIDES];
+> +
+> +    struct mu_regs {
+> +        uint32_t VER;
+> +        uint32_t PAR;
+> +        uint32_t CCR0;
+> +        uint32_t CIER0;
+> +        uint32_t CSSR0;
+> +        uint32_t CSR0;
+> +        uint32_t FCR;
+> +        uint32_t FSR;
+> +        uint32_t xTR[IMX_MU_xTR_MAX];
+> +        uint32_t xRR[IMX_MU_xRR_MAX];
+> +        uint32_t xSR[IMX_MU_xSR_MAX];
+> +        uint32_t xCR[IMX_MU_xCR_MAX];
+> +        uint32_t xBUF;
+> +    } regs[IMX_MU_N_SIDES];
+> +
+> +    uint8_t byte_shmem[SHMEM_BYTES];
+> +
+> +    qemu_irq irq[IMX_MU_N_SIDES];
 > +};
 > +
-> +struct IMX95CCMState {
-> +    IMXCCMState parent_obj;
-> +
-> +    MemoryRegion iomem;
-> +    MemoryRegion clk_root_mem;
-> +    MemoryRegion gpr_mem;
-> +    MemoryRegion oscpll_mem;
-> +    MemoryRegion lpcg_mem;
-> +
-> +    uint32_t clk_root[IMX95_CLOCK_ROOT_MAX_REGS][IMX95_CCM_CLK_ROOTS_MAX=
-];
-> +    uint32_t gpr[IMX95_GPR_MAX_REGS][IMX95_CCM_GPR_MAX];
-> +    uint32_t oscpll[IMX95_OSCPLL_MAX_REGS][IMX95_CCM_OSCPLL_MAX];
-> +    uint32_t lpcg[IMX95_LPCG_MAX_REGS][IMX95_CCM_LPCG_MAX];
-> +};
-> +
-> +#endif /* IMX95_CCM_H */
+> +#endif
 > --
 > 2.53.0
 >

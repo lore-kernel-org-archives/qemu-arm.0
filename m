@@ -1,167 +1,63 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4DA6606A68D
-	for <qemu-arm@archiver.kernel.org>; Tue, 22 Dec 2026 11:53:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3818E606A336
+	for <qemu-arm@archiver.kernel.org>; Tue, 22 Dec 2026 11:56:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ME07NOkz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hEtMu8PN
+	dkim=pass (1024-bit key) header.d=pond.sub.org header.i=@pond.sub.org header.a=rsa-sha256 header.s=mail header.b=C9vzuFxE
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xfyPy-0005qD-Ca; Tue, 22 Dec 2026 06:52:34 -0500
+	id 1xfyTX-0006nb-Km; Tue, 22 Dec 2026 06:56:17 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xfyPp-0005nq-GL
- for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:52:26 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
+ id 1xfyTU-0006nE-O8; Tue, 22 Dec 2026 06:56:13 -0500
+Received: from oxygen.pond.sub.org ([2a01:4f8:13b:3ad0:1::3])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xfyPn-0001Rj-5h
- for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:52:24 -0500
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BM9BEUn2023099
- for <qemu-arm@nongnu.org>; Tue, 22 Dec 2026 11:52:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- DzjWU35+4WvDZb9Oyl/46klcuedFXxqa14xqoF0LJK0=; b=ME07NOkzrqKJCAmg
- 6RxNgdQCkaFgFG7yWl9jirFTvpgHJHMsLL15D/8jwxFWzISkKytumDhDB7pM5WO5
- CBTneZx7XYEe4l6s/TPz2tE63tdxSua7Y8GKb9IOPN3HKKyCjx+CRQKE2i77mhoH
- 7U2qd1HmKgb1vWxBs/QMnnQK+s0kO/qSA63ZssbzHvfeSYLT8Nqf1/ZJuBqMsRXH
- 6tD+uxuSOzWqJfMb1IpTNilbJXIZ02oYyrh5wJMu/0jkSEXb8bDTYdNo4rf2CUvT
- q8HbtpabZBRPqOxv5xoH5qjGqMSdRaS3WCCfXB2uuRfJoK/EJfHQkawmarf/V/DU
- mb5yAQ==
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
- [209.85.219.70])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqbvatmum-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-arm@nongnu.org>; Tue, 22 Dec 2026 11:52:21 +0000 (GMT)
-Received: by mail-qv1-f70.google.com with SMTP id
- 6a1803df08f44-91b937ecbb4so11701646d6.2
- for <qemu-arm@nongnu.org>; Tue, 22 Dec 2026 03:52:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797940341; x=1798545141; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=DzjWU35+4WvDZb9Oyl/46klcuedFXxqa14xqoF0LJK0=;
- b=hEtMu8PNrFd5NazqSLMJeEDMSjE82OrhOwaJiYPVcFzQyVKRbuYMEB0DkzGxB9Hb/J
- 92LsmaF6cbqAGc8pjiqQBf9lSzsX9rt7ciO99fQVQRhv/VAWJg1xa2i/GbdbjYvrHJTY
- PKyjUHHQLANSP9pBMrw7uG9mS8qq+sUCPsUzr9rVFPad1QPxMSzMvLyezz5+j7MLlasZ
- vo5sQXYX3r6HxqemP6Y44uXo7TotuOPpRjvx2hQi0TGTkUd4f3D41VOaPih9ablQHvua
- fqvoo8s2rR3f1npOz00Z2fA3nYKVgxFIjdGZpfKswcXO2HDj/QUwrHKWOaBtpXcBmEqu
- wc9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797940341; x=1798545141;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=DzjWU35+4WvDZb9Oyl/46klcuedFXxqa14xqoF0LJK0=;
- b=YtiPNArDHlmbkRi4b/n7FsGRRXIIjQcmOC2IdcFohYR1jE+7lAwrzCcVhzMsk9qkaK
- 8BEXalcCgUCZ5B5aND0JIrJzYNig8QoziW9ah9rSrJUTo5m5GVqW14ir1eZ2YuinfI0n
- +nMrYGV+eZW/jqaBdK0F9JBLUo9og6oIAIDuOofjnxm0+Ezq3ytiqNvbru4GAHiucVWc
- XO4yaqolVU4VVpmvyUp69FB/AWH0lJjXscKPOW/UO/D8Gf+zX/miElXcyDnfjSmJpEB7
- ksCmTRjrBstR7WzScze1C8YRZe9cFk1EWXtjQwoUw2RFb59o4GmQOnOTM7sFPqsGhiwW
- J1wg==
-X-Forwarded-Encrypted: i=1;
- AL+hErEjl8oEpgvTVpbUq7YkJ42PXsKOQYTMBrq36WS8AtQwy/w3Gj8m0/au67xWZI6y4fk4V0n3iSTWKw==@nongnu.org
-X-Gm-Message-State: AB4q+uELft81FWnvenYbW6xJNFQJUFoAAdlHxokA+FchJceDppbssTix
- N1nbLw9QRJMbydizi5xpMrszLZSWOshXcXv+Cz6K62ahM0Q4IvlnRahc5JFLoEWx62zsh4ldvpw
- bEH6QsbasR6hodcX+wHmMUfrjZ3k1+VjrXKcmyFjOxI/6cEP5APbH81A=
-X-Gm-Gg: AZFdTZc/amSNqmN0tCVPvjW3VZd9mlV7JcxqPX8xlfSRI6aWLXetf7tfb34lFyGzOBm
- F+EU5BOxunxwUJm2pliccjaaNwgNlMAy5onCItr2OY4amlnXDjYl712/X4lx1nzGdLrUIDT4Hvo
- /bYJWccwtVhgWkn3Ih9LuiRxbVQhjisw/P2G+JQ5Y8tDfT9iOt4BoUVYcT10zz1yYT/HZZwDAcZ
- Wk1b8YwtHF30tzGoPHP5FExO72CEW6eQKxbeP+KennzNu/iGAzcnxSwYeJsh9WxEmfr4aXNx7fC
- n0dgrybrLr5o6N3Xoh4zRX907L1/Kdjg/7U3V0fYSfP8o6k777253RMKTik15s1/yLasId/smga
- VItS0+CD55gUyFdy+prpW7DCRmNxaQk69dQTuAmnzE5zE5j6kyjoaX05Wi3gVITg5oHyYslI4Qd
- DnCJMbgpNykVh/PjDEBg==
-X-Received: by 2002:a05:6214:ac4:b0:924:8508:be8e with SMTP id
- 6a1803df08f44-9249fc8428dmr37114656d6.21.1797940340515; 
- Tue, 22 Dec 2026 03:52:20 -0800 (PST)
-X-Received: by 2002:a05:6214:ac4:b0:924:8508:be8e with SMTP id
- 6a1803df08f44-9249fc8428dmr37114336d6.21.1797940340020; 
- Tue, 22 Dec 2026 03:52:20 -0800 (PST)
-Received: from [192.168.68.102] ([191.8.109.223])
- by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-9246ef2206bsm78234316d6.22.2026.12.22.03.52.14
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 22 Dec 2026 03:52:19 -0800 (PST)
-Message-ID: <29cbcd63-e708-4919-af58-f6ce2df3fd7b@oss.qualcomm.com>
-Date: Tue, 22 Dec 2026 08:52:12 -0300
+ (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
+ id 1xfyTS-0001Hs-0e; Tue, 22 Dec 2026 06:56:12 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=pond.sub.org; s=mail;
+ t=1797940546; bh=tO0gEYZuWRt8Y8VFm3OqKd+E6Hd02FHK1Md46KxDDoY=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+ b=C9vzuFxEfKA3w+5t3qJDTJlDgXJMZMPjEo9g0tLZhWxgICJabGSLIDkbhfsBwrzNh
+ CjxWrbeLII6vqioqcwoAzsgVMBLRPfRV1Jl4dWZTe/D1frJQaIKQcL5/vVERkoumEc
+ +3h0B7p0VwHRZNprDRGxt2p0lTvtRCrpp5MW9J58=
+Received: from blackfin.pond.sub.org
+ (p200300d36f48e600030f207ad144a0d1.dip0.t-ipconnect.de
+ [IPv6:2003:d3:6f48:e600:30f:207a:d144:a0d1])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest
+ SHA256) (Client did not present a certificate)
+ by oxygen.pond.sub.org (Postfix) with ESMTPSA id 3B84520599;
+ Tue, 22 Dec 2026 12:55:46 +0100 (CET)
+Received: by blackfin.pond.sub.org (Postfix, from userid 1000)
+ id 1EBD821E6756; Tue, 22 Dec 2026 12:56:00 +0100 (CET)
+From: Markus Armbruster <armbru@pond.sub.org>
+To: Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: berrange@redhat.com,  kchamart@redhat.com,
+ pierrick.bouvier@oss.qualcomm.com,  peter.maydell@linaro.org,
+ mst@redhat.com,  cohuck@redhat.com,  pbonzini@redhat.com,
+ eblake@redhat.com,  enju.kohei@fujitsu.com,
+ lorenzo.pieralisi@linaro.org,  gshan@redhat.com,  michael.roth@amd.com,
+ qemu-devel@nongnu.org,  qemu-arm@nongnu.org,  kvm@vger.kernel.org
+Subject: Re: [PATCH v8 02/24] target/arm: Add confidential guest support
+In-Reply-To: <20261217213757.2945959-3-mathieu.poirier@linaro.org>
+References: <20261217213757.2945959-1-mathieu.poirier@linaro.org>
+ <20261217213757.2945959-3-mathieu.poirier@linaro.org>
+Date: Tue, 22 Dec 2026 12:56:00 +0100
+Message-ID: <87wlp1ttpr.fsf@pond.sub.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: Assignments to DeviceState @id considered suspicious
-To: Markus Armbruster <armbru@pond.sub.org>, qemu-devel@nongnu.org
-Cc: Patrick Leis <venture@google.com>, emmanuel.blot@free.fr,
- =?UTF-8?Q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>,
- "Michael S. Tsirkin" <mst@redhat.com>,
- Peter Maydell <peter.maydell@linaro.org>,
- Tyrone Ting <kfting@nuvoton.com>, Hao Wu <wuhaotsh@google.com>,
- Song Gao <17746591750@163.com>, Bibo Mao <maobibo@loongson.cn>,
- Xianglai Li <lixianglai@loongson.cn>,
- Jiaxun Yang <jiaxun.yang@flygoat.com>,
- Richard Henderson <richard.henderson@linaro.org>,
- Helge Deller <deller@gmx.de>, Bernhard Beschow <shentey@gmail.com>,
- Palmer Dabbelt <palmer@dabbelt.com>,
- Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
- <liwei1518@gmail.com>, LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>,
- Yoshinori Sato <yoshinori.sato@nifty.com>,
- Nicholas Piggin <npiggin@gmail.com>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>,
- Amit Machhiwal <amachhiw@linux.ibm.com>,
- Matthew Rosato <mjrosato@linux.ibm.com>,
- Farhan Ali <alifm@linux.ibm.com>, Eric Farman <farman@linux.ibm.com>,
- Ilya Leoshkevich <iii@linux.ibm.com>, David Hildenbrand <david@kernel.org>,
- Cornelia Huck <cohuck@redhat.com>, Halil Pasic <pasic@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>, qemu-arm@nongnu.org,
- qemu-ppc@nongnu.org, qemu-riscv@nongnu.org, qemu-s390x@nongnu.org
-References: <20261222-pca954x-id-leak-v1-1-23a982a0e96b@gmail.com>
- <87zetxwuar.fsf@pond.sub.org>
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <87zetxwuar.fsf@pond.sub.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=NZtzRGD4 c=1 sm=1 tr=0 ts=6b2a6475 cx=c_pps
- a=oc9J++0uMp73DTRD5QyR2A==:117 a=qIIKOz99e4yQwZhHQXdaRw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=k5NdHsm921QHBBVJmJkA:9 a=QEXdDO2ut3YA:10 a=iYH6xdkBrDN1Jqds4HTS:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAzMSBTYWx0ZWRfX6Z19HVizwXHl
- EOrdtp1xvki1siZ3izQBckBRubPcLejgHCamIH/YcnBnJmw6AuyT9VY9IcPOoLVFaH4wS7MWLfV
- fMN/fnhZionNvi0cUrJNZBfoC+3Rn42AScnw9xUijRLRjI4juZFU2OxHwE3zQiMBKVgPlV2RFFf
- Hal/W+be21CWcScRT9qAAnM82rBso6fw4yWklXb8bVG9J6YJvVsnDGPomRoyY3VnQnTPdcV3OGN
- LAeKyqyKrdDHWnhcCE1whPxv5Gw2TqA80SmwkEGBNfjwTKDWKEiokiS6ZhQA0ssMeRf9rkNudzP
- AQGImS5Ea5QZc93Yj73Lo+kMvAAKwmZGLO3xdC5a9agMtR2Ml0q1HSGIl75RjF1ncXXSTZXd5iv
- sGxW9bc+oKSMJm4e3575ZG2EcduAsjBm8S2719QBLXXKroGbZvpHuRYCLYZzTiQq4azrQ+GLyZG
- IeznpZGzjcsoY4jQ7mQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAzMSBTYWx0ZWRfX4ZIFw7oqAHs5
- uMqBwTa2BKLRtEdEHWAZMQefq/jPPvkrubm4BgCu5rWOSIiwEgaYYOFEL117jIUyGrA3k3GEf9M
- QRQm+V36EvfPK9Ftmyv+TcsVRfDAy+0=
-X-Proofpoint-GUID: fqjOPckf1XaOolplxxI-jpVtVvBujudw
-X-Proofpoint-ORIG-GUID: fqjOPckf1XaOolplxxI-jpVtVvBujudw
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 lowpriorityscore=0 adultscore=0 spamscore=0 bulkscore=0
- malwarescore=0 clxscore=1011 priorityscore=1501 suspectscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220031
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Content-Type: text/plain
+Received-SPF: pass client-ip=2a01:4f8:13b:3ad0:1::3;
+ envelope-from=armbru@pond.sub.org; helo=oxygen.pond.sub.org
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -174,234 +70,143 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Mathieu Poirier <mathieu.poirier@linaro.org> writes:
 
+> From: Jean-Philippe Brucker <jean-philippe@linaro.org>
+>
+> Add a new RmeGuest object, inheriting from ConfidentialGuestSupport, to
+> support the Arm Realm Management Extension (RME). It is instantiated by
+> passing on the command-line:
+>
+>   -M virt,confidential-guest-support=<id>
+>   -object rme-guest,id=<id>
+>
+> This is only the skeleton. Support will be added in following patches.
+>
+> Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
+> Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
+> ---
+>  docs/system/confidential-guest-support.rst |  1 +
+>  qapi/qom.json                              |  1 +
+>  target/arm/kvm-rme.c                       | 42 ++++++++++++++++++++++
+>  target/arm/meson.build                     |  5 ++-
+>  4 files changed, 48 insertions(+), 1 deletion(-)
+>  create mode 100644 target/arm/kvm-rme.c
+>
+> diff --git a/docs/system/confidential-guest-support.rst b/docs/system/confidential-guest-support.rst
+> index 58732d658f95..2d0b5c1b2654 100644
+> --- a/docs/system/confidential-guest-support.rst
+> +++ b/docs/system/confidential-guest-support.rst
+> @@ -44,5 +44,6 @@ Currently supported confidential guest mechanisms are:
+>  * POWER Protected Execution Facility (PEF) (see :ref:`power-papr-protected-execution-facility-pef`)
+>  * s390x Protected Virtualization (PV) (see :doc:`s390x/protvirt`)
+>  * AWS Nitro Enclaves (see :doc:`nitro`)
+> +* Arm Realm Management Extension (RME)
+>  
+>  Other mechanisms may be supported in future.
+> diff --git a/qapi/qom.json b/qapi/qom.json
+> index 47fb6306a427..491fa2d98bbe 100644
+> --- a/qapi/qom.json
+> +++ b/qapi/qom.json
+> @@ -1304,6 +1304,7 @@
+>      { 'name': 'pr-manager-helper',
+>        'if': 'CONFIG_LINUX' },
+>      'qtest',
+> +    'rme-guest',
+>      'rng-builtin',
+>      'rng-egd',
+>      { 'name': 'rng-random',
 
-On 12/22/2026 6:15 AM, Markus Armbruster wrote:
-> Oscar's patch removes an assignment to DeviceState member @id because it
-> overwrites the user's ID, if any, and leaks it for good measure.
+Note for later: the QAPI object type is unconditional.
 
-I suppose you're talking about:
+> diff --git a/target/arm/kvm-rme.c b/target/arm/kvm-rme.c
+> new file mode 100644
+> index 000000000000..42e1d1e7b859
+> --- /dev/null
+> +++ b/target/arm/kvm-rme.c
+> @@ -0,0 +1,42 @@
+> +/*
+> + * QEMU Arm RME support
+> + *
+> + * SPDX-License-Identifier: GPL-2.0-or-later
+> + *
+> + * Copyright Linaro 2026
+> + */
+> +
+> +#include "qemu/osdep.h"
+> +
+> +#include "hw/core/boards.h"
+> +#include "hw/core/cpu.h"
+> +#include "kvm_arm.h"
+> +#include "migration/blocker.h"
+> +#include "qapi/error.h"
+> +#include "qom/object_interfaces.h"
+> +#include "system/confidential-guest-support.h"
+> +#include "system/kvm.h"
+> +#include "system/runstate.h"
+> +
+> +#define TYPE_RME_GUEST "rme-guest"
+> +OBJECT_DECLARE_SIMPLE_TYPE(RmeGuest, RME_GUEST)
+> +
+> +struct RmeGuest {
+> +    ConfidentialGuestSupport parent_obj;
+> +};
+> +
+> +OBJECT_DEFINE_SIMPLE_TYPE_WITH_INTERFACES(RmeGuest, rme_guest, RME_GUEST,
+> +                                          CONFIDENTIAL_GUEST_SUPPORT,
+> +                                          { TYPE_USER_CREATABLE }, { })
+> +
+> +static void rme_guest_class_init(ObjectClass *oc, const void *data)
+> +{
+> +}
+> +
+> +static void rme_guest_init(Object *obj)
+> +{
+> +}
+> +
+> +static void rme_guest_finalize(Object *obj)
+> +{
+> +}
+> diff --git a/target/arm/meson.build b/target/arm/meson.build
+> index 0369f96b4cc6..9d322a7aad28 100644
+> --- a/target/arm/meson.build
+> +++ b/target/arm/meson.build
+> @@ -31,7 +31,10 @@ arm_common_user_system_ss.add(when: 'TARGET_AARCH64', if_true: files(
+>  arm_common_system_ss.add(files(
+>    'arm-qmp-cmds.c',
+>  ))
+> -arm_system_ss.add(when: 'CONFIG_KVM', if_true: files('hyp_gdbstub.c', 'kvm.c'))
+> +arm_system_ss.add(when: 'CONFIG_KVM', if_true: files(
+> +  'hyp_gdbstub.c',
+> +  'kvm.c',
+> +  'kvm-rme.c'))
 
-"[PATCH] hw/i2c: pca954x: do not overwrite DeviceState::id in realize"
+The QOM type exists only if arm_system_ss is linked and KVM is enabled.
 
+Because we support only target-independent conditionals in the  QAPI
+schema (since merge commit d2e9b78162e), the QAPI object type needs to
+be unconditional.  Okay.
 
-> 
-> Silently overwriting the user's configuration is always wrong.  But even
-> when there is no overwrite, there is still a name space issue: an ID set
-> by the code can clash with one set by the user.  This makes any
-> assignment to DeviceState ID highly suspicious.
+Aside: because of cases like this one, management applications should
+use QOM introspection to find out whether the a QOM type exists, not
+query-qmp-schema.
 
-IIUC we have at least two possible ways:
+When the QOM type doesn't exist, attempts to use it fail like "invalid
+object type: rme-guest".  Okay.
 
+What happens when the QOM type exists, but we're not using KVM?  At this
+point in the series, nothing, because the methods are still empty.  At
+the end of the series?
 
-(1) set a default dev->id value during init time.  Either directly via dev->id,
-maybe a new qdev_new() parameter, maybe an object_property_set_default() thing.
-Users then will override it (or not) and, during this process, we can't leak stuff.
-During realize() we'll re-read dev->id and use it, accepting that it can be
-something the user set;
-
-(2) never set dev->id during init, i.e. assume that users will most likely set it via
-command line.  During realize() check if dev->id is already set before clobbering it.
-This looks like is already being done in the spapr/s390x examples you mentioned below.
-
-
-(2) is easier to implement but (1) seems like a better long term solution that is
-more robust than having to remember to always check dev->id before setting it.
-
-
-As for the potential duplicate id instances we have, I've noticed a few of them
-myself throughout the years.  Would be nice if we could avoid that but I don't
-know how much effort would take to purge all these existing duplicated instances.
-
-
-Thanks,
-Daniel
-
-> 
-> We have quite a few of these.
-> 
-> Here's the one in hw/pci-bridge/pci_expander_bridge.c:
-> 
->      const char *dev_name = NULL;
->      [...]
->      if (dev->qdev.id && *dev->qdev.id) {
->          dev_name = dev->qdev.id;
->      }
-> 
->      ds = qdev_new(type == CXL ? TYPE_PXB_CXL_HOST : TYPE_PXB_HOST);
->      if (type == PCIE) {
->          [...]
->      } else if (type == CXL) {
->          [...]
->      } else {
->          bus = pci_root_bus_new(ds, "pxb-internal", NULL, NULL, 0, TYPE_PXB_BUS);
->          bds = qdev_new("pci-bridge");
->          bds->id = g_strdup(dev_name);
->          qdev_prop_set_uint8(bds, PCI_BRIDGE_DEV_PROP_CHASSIS_NR, pxb->bus_nr);
->          qdev_prop_set_bit(bds, PCI_BRIDGE_DEV_PROP_SHPC, false);
-> 
-> No leak, because bds->id is still null: @bds is freshly initialzied, and
-> @id is not settable with -global.
-> 
-> However, this results in two devices with the same ID!  info qtree shows
-> them:
-> 
->      $ qemu-system-x86_64 -nodefaults -display none -S -monitor stdio -device pxb,id=DUPLICATE_ID,bus_nr=1
->      QEMU 11.2.50 monitor - type 'help' for more information
->      (qemu) info qtree
->      bus: main-system-bus
->        type System
->        dev: pxb-host, id ""
->          x-config-reg-migration-enabled = true
->          bypass-iommu = false
->          bus: pxb-internal
->            type pxb-bus
-> --->      dev: pci-bridge, id "DUPLICATE_ID"
->              chassis_nr = 1 (0x1)
->              [...]
->              busnr = 1 (0x1)
->              class PCI bridge, addr 01:00.0, pci id 1b36:0001 (sub 0000:0000)
->              bus: DUPLICATE_ID
->                type PCI
->        [...]
->        dev: i440FX-pcihost, id ""
->          pci-hole64-size = 2147483648 (2 GiB)
->          below-4g-mem-size = 134217728 (128 MiB)
->          above-4g-mem-size = 0 (0 B)
->          x-pci-hole64-fix = true
->          pci-type = "i440FX"
->          x-config-reg-migration-enabled = true
->          bypass-iommu = false
->          bus: pci.0
->            type PCI
-> --->      dev: pxb, id "DUPLICATE_ID"
->              bus_nr = 1 (0x1)
->              [...]
->              busnr = 0 (0x0)
->              class Host bridge, addr 00:02.0, pci id 1b36:0009 (sub 1af4:1100)
->            [...]
->        [...]
-> 
-> There's also a qbus with this same ID, which I don't like, but that
-> isn't wrong.
-> 
-> Here's the one in hw/arm/virt.c:
-> 
->      dev = qdev_new(TYPE_PLATFORM_BUS_DEVICE);
->      dev->id = g_strdup(TYPE_PLATFORM_BUS_DEVICE);
-> 
-> Again no leak, because dev->id is still null.
-> 
-> However, if the user picks the same ID somehow, we again get two devices
-> with the same ID:
-> 
->      $ qemu-system-aarch64 -nodefaults -display none -S -M virt -monitor stdio -device edu,id=platform-bus-device
->      QEMU 11.2.50 monitor - type 'help' for more information
->      (qemu) info qtree
->      bus: main-system-bus
->        type System
-> --->  dev: platform-bus-device, id "platform-bus-device"
->          gpio-out "sysbus-irq" 64
->          num_irqs = 64 (0x40)
->          mmio_size = 33554432 (0x2000000)
->          mmio ffffffffffffffff/0000000002000000
->        [...]
->        dev: gpex-pcihost, id ""
->          [...]
->          bus: pcie.0
->            type PCIE
-> --->      dev: edu, id "platform-bus-device"
->              addr = 01.0
->              [...]
->            [...]
->        [...]
-> 
-> Another one in hw/arm/npcm8xx.c:
-> 
->      for (i = 0; i < ARRAY_SIZE(s->smbus); i++) {
->          object_initialize_child(obj, "smbus[*]", &s->smbus[i],
->                                  TYPE_NPCM7XX_SMBUS);
->          DEVICE(&s->smbus[i])->id = g_strdup_printf("smbus[%d]", i);
->      }
-> 
-> Likewise.
-> 
-> And another one in hw/loongarch/virt.c:
-> 
->      dev = qdev_new(TYPE_PLATFORM_BUS_DEVICE);
->      dev->id = g_strdup(TYPE_PLATFORM_BUS_DEVICE);
-> 
-> Likewise.
-> 
-> And another one in hw/pci-host/astro.c:
-> 
->      dev = qdev_new(TYPE_ELROY_PCI_HOST_BRIDGE);
->      dev->id = g_strdup_printf("elroy%d", num);
-> 
-> Likewise.
-> 
-> And another one in hw/ppc/e500.c:
-> 
->      dev = qdev_new(TYPE_PLATFORM_BUS_DEVICE);
->      dev->id = g_strdup(TYPE_PLATFORM_BUS_DEVICE);
-> 
-> Likewise.
-> 
-> And another one in hw/riscv/device-common.c:
-> 
->      dev = qdev_new(TYPE_PLATFORM_BUS_DEVICE);
->      dev->id = g_strdup(TYPE_PLATFORM_BUS_DEVICE);
-> 
-> Likewise.
-> 
-> And another two in hw/sh4/sh7750.c:
-> 
->      dev = qdev_new(TYPE_SH_SERIAL);
->      dev->id = g_strdup("sci");
->      [...]
->      dev = qdev_new(TYPE_SH_SERIAL);
->      dev->id = g_strdup("scif");
-> 
-> Likewise.
-> 
-> And another one in hw/ppc/spapr_vio.c:
-> 
->      if (!dev->qdev.id) {
->          id = spapr_vio_get_dev_name(DEVICE(dev));
->          dev->qdev.id = id;
->      }
-> 
-> No leak, because of the guard.
-> 
-> And another one in hw/s390x/s390-pci-bus.c:
-> 
->          if (!dev->id) {
->              /* In the case the PCI device does not define an id */
->              /* we generate one based on the PCI address         */
->              dev->id = g_strdup_printf("auto_%02x:%02x.%01x",
->                                        pci_dev_bus_num(pdev),
->                                        PCI_SLOT(pdev->devfn),
->                                        PCI_FUNC(pdev->devfn));
->          }
-> 
-> Likewise.
-> 
-> And another one in hw/riscv/riscv-iommu-pci.c:
-> 
->      /* Set device id for trace / debug */
->      DEVICE(iommu)->id = g_strdup_printf("%02x:%02x.%01x",
->          pci_dev_bus_num(dev), PCI_SLOT(dev->devfn), PCI_FUNC(dev->devfn));
-> 
-> I think s->iommu.parent_obj.id is still null here, so no leak, only name
-> space intrusion.
-> 
-> Thoughts?
-
+>  arm_system_ss.add(when: 'CONFIG_HVF', if_true: files('hyp_gdbstub.c'))
+>  
+>  arm_user_ss.add(files('cpu.c'))
 

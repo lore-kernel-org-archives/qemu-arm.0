@@ -1,85 +1,84 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA91606A333
-	for <qemu-arm@archiver.kernel.org>; Tue, 22 Dec 2026 11:10:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C5A4606A31A
+	for <qemu-arm@archiver.kernel.org>; Tue, 22 Dec 2026 11:10:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VDdROsSF
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XsvtxUPc
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xfxfV-00075B-FR; Tue, 22 Dec 2026 06:04:33 -0500
+	id 1xfxj8-00080e-31; Tue, 22 Dec 2026 06:08:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxej-0004jI-1f
- for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:03:48 -0500
-Received: from mail-dy1-x1330.google.com ([2607:f8b0:4864:20::1330])
+ id 1xfxir-0006Le-3p
+ for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:08:01 -0500
+Received: from mail-dy1-x1329.google.com ([2607:f8b0:4864:20::1329])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxef-0001tQ-1l
- for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:03:43 -0500
-Received: by mail-dy1-x1330.google.com with SMTP id
- 5a478bee46e88-386bd881d39so1329810eec.1
- for <qemu-arm@nongnu.org>; Tue, 22 Dec 2026 03:03:39 -0800 (PST)
+ id 1xfxin-00044l-1t
+ for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:08:00 -0500
+Received: by mail-dy1-x1329.google.com with SMTP id
+ 5a478bee46e88-38acbc73b74so1060654eec.0
+ for <qemu-arm@nongnu.org>; Tue, 22 Dec 2026 03:07:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797937419; x=1798542219; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797937675; x=1798542475; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=22UyXJOsDRY+LxKL6tCdWL+6sSHktlyta45xhMwHiFI=;
- b=VDdROsSF1DTwouK6w3sPImEoLt8KbmvJqrbUhrdkHA+59muvIPMyn7skXrzYOE0XbB
- Nlt3hKxiXuQAX51G3TWPVoMOr6zC+1iUunwhZf3X/nSFO+mpy7IdweQu+URhtif4tTxd
- 4UuWL/0zjo0W47r0RmPEwi2r/Xbpfcp7zRBPiOH1tqW1InhE6edo5G+l0v32LWRRBXvm
- o+0ZZG6MxAvPyEHzExeTWCNoRl9V78gZuEaXAKiFsZkKivjzXRiuua4E6dWtoyDGgar2
- dlmBzGm6pPYALECxRTM3MApk39mIn4EhJ9+N27shkiUeePtRIPf/upRqAd6B2WtkqPFF
- lgAA==
+ bh=Fopbu7a9VuwjxCxYhHHR4eo3dySPnrCxTTz7Q/7tGGM=;
+ b=XsvtxUPcm7kSqoL0hsltGt+B6lDGaXg0yRykcHXmQBVev3raHpZWjhIw7XHJYYTnmD
+ isIPRxcRTEwADmbQUrP5Zp3ywiteg8XUbfJJ6QUmSNhJXJHvfhYrjQaNkWfnEgtyVE7d
+ gb69/xkVHfbJBc1g08E0i2CHcFNemSt7jS+B+XxInDbaBpmXGHV9Vv2zwQP2deyHZ2yQ
+ lR+8YlzBG7N0mN7fsEqyGpp6+kh0bHWPXIpTWAgVSjOvReGQHGjXiBNgZoRlGp4O6PSF
+ 2+/QKVLlxnmjLuvOvYjt0FXv6fSPD5VFEi4TUVuEMQoBJsnG1WIaZxSf0UX2I7ik46Fc
+ D6JA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797937419; x=1798542219;
+ d=1e100.net; s=20260707; t=1797937675; x=1798542475;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=22UyXJOsDRY+LxKL6tCdWL+6sSHktlyta45xhMwHiFI=;
- b=uGhbuAkXnqn1UuqQM0PngnuZ7snrilzTkvAyJYJcLKFlRw+sEB2FI5A8xcerB+rIe8
- srzoJ2y1h5hPd6+XzEv9PM4Y9U+gyAfvTE4zKTsvRZPhTovEwm5BAmnJFHxtk3uk5cw2
- oMGPdVlLqGQb6RhYa0UIo4qwJ3eMFzBGw2wxIZqv77/I3zBLz1hx+lUrFKbcFrNvQpSW
- aAT/qTtPMkewF/R4env9dKaDztCSk5T9dYhf5x8E5RvQV0VDYdLCaEP4L0Sj17MD8dHC
- TlddE6JJJvU01UjEoTIO2jvqROxeR0SBh9EJqZ2ab4q1UO6h+RzieOVaAD+ZyaiO+NuD
- RhbQ==
-X-Gm-Message-State: AB4q+uGKsogIFddAkv1SB0T9fcPFJl+LJrIei2j+jR9KmEgdPAMDaKNj
- 1I2Bs7dFr+6ZDHI2J7xpobUfxhTqxJiXI4uGXTVyYgW4DIbniGqH5tKuTCrM5cKHAUQ=
-X-Gm-Gg: AZFdTZddtZEXvf5YU5KZ8WG1m6Mn6mPz3bsuZLFb4+GkrIXmUPm1NiumewJjPafHsrj
- 4jXVbApnyeLPE9dk2iduY/KxAtfM4Z/xDk3UPz8Em5YQKPTwF3gVgvkYOGmmeYlcqiYopekGcN9
- xW2hZygo0lubLUSq2lWEnO2tgzl5lPw+PgchvSD5SCJa0dbsA9dwcHLvSJ9coJjMx6sjhf27+ib
- tRhWTJ/lwQp58FBPB2A1t6sSVcbbO4UMDLo+qsE9Fn/nUG1AI3Xm3XlXIo+wA0KBqb6cBJIC9ti
- b5cUyV2W9vs1EnWDbXbStZ0bG68GOH8eWQGOjE1BUkBYbo+1bJZv02kQx/lBRhiLcIrj2ZmCSBB
- pgbOZh0t5td3sPWgQ5UhHBcIHdcCp4KvAhhCifNwHC4fvJRK8nxA7/e5+dkC7Rcu6Sr2feYkQL5
- KsNY5Y+P7GURuropyQFwFFYENHRr0zOk+kxEsVzkwslyD8uqzedIC4I0CU++5CDvKmEszyiP667
- Mbdln/CStfBrM4McdXigd/bh7yj0AvY3hmTLSMABadN+nQNmfCuw7moCbUe3+pMJud5kbHlWLlL
- JTJsFYE9vTJEsmas73KUZTpOfK08yu7/1lsW6D1tg0LoexkWA51hArJY
-X-Received: by 2002:a05:7300:a947:b0:387:4d80:eebf with SMTP id
- 5a478bee46e88-38b2785aaaamr2613129eec.5.1797937418397; 
- Tue, 22 Dec 2026 03:03:38 -0800 (PST)
+ bh=Fopbu7a9VuwjxCxYhHHR4eo3dySPnrCxTTz7Q/7tGGM=;
+ b=SrcrMU0MyeLSP4czIU2t5M1/8nvTyT+wYEUgUx3Ov6U0+WZxF4R7RMaZR0D1ANGEuE
+ m0AFnagxie3iAUJEVtOnd/YIHtKuAkPw0m+N4krwdEjmqTnkT4dSgewLKNH5Se7hvy0W
+ EuOhvwbRkehrCJp6bPel6REl7lrwzg35I0UY3qkrp6Ge0Nqko9bwZz7Lr9U+hrlz0HZg
+ S2elpydJv8x1xeup1/EGx+Zpu50ecaHoT16+9RqXZMmYgBfuzZ/Jp4RBe1XcW/Fx25V6
+ wqWLZdZgzj8eE6TCKYgvP2+mlAkZDwA7HBa8Tf5uTjEZsSTRVa5YaHMAkWQ3TnLuNy9K
+ FjEw==
+X-Gm-Message-State: AB4q+uFWsgLsGT/rvBdhcZZPSRx/qGENFY9wGIcDDzpqMFgGmaWP1MPN
+ tH9pcM+u9Cdwh3Hh9kVWUt0wSNl7nLDmKPVIS2uJo/jCDP864SY9Rt43rF6DFtZytN8=
+X-Gm-Gg: AZFdTZdVLZI31qxpCWnfWDpGMEoT/+JtibxP49jjXWRo9w1eRNmSiDdslhkri2khRsw
+ jh4+9p8u4RczHGMUzEe4PSRHj0o/5Q2wTgYVM67wzIaAP95vySEAeG+dHSXvzJvN9AG1ME2Wtq3
+ Q0IcD4T77GSEb4MK/kaKCtyzGBcFA8VVgtEiPqTNZ9CyGWc7LwIIcW1fd6Ni9gAD0Gav2QEfrOt
+ c9s4q4P2qL8sZStDX9AWr7+PZhlImmPcVcc+ZDx4uXZ6JMJe/LvDQxa58nlFGXyneICP8qyIUMp
+ OygMzz7W14ByEvCs5Ld8K0gbBhxs2q2UJm4P70qyycUN+dYydWtlVRLfX2kS7ZfJBRbsOfCTWFe
+ IzeDtf/WQIOSVj1paM1KYyfeoQEIp4Xh/qS4D47CTE6zzWFS6shsM01Ppj/j5al+zjfT1J6AG7d
+ 2sFPLHph+QAHpKqK1aFtYGqjb2n/DdHq07/NOUdV7mLQ+bUdmFh1wcF6cpJCBrgJ7tp32mcBz/P
+ yGlhBz/6nNZfcgSF5VkpCMJ3inbPLKW8RS+xh0G9/AWNkOTJlfWLSW32Lh65nF0srtary+LSw1x
+ 0u3UBIWCN+UCebxaCtCqFJl37+5ceLr1Sv9UjCmMyFgqO4icbEqfWmQ=
+X-Received: by 2002:a05:7300:b597:b0:38a:adc5:4053 with SMTP id
+ 5a478bee46e88-38b27a7cd2dmr2517117eec.12.1797937675295; 
+ Tue, 22 Dec 2026 03:07:55 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.03.35
+ 5a478bee46e88-38a9a36687fsm32552070eec.20.2026.12.22.03.07.52
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 03:03:38 -0800 (PST)
+ Tue, 22 Dec 2026 03:07:54 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, qemu-ppc@nongnu.org, qemu-riscv@nongnu.org,
  qemu-s390x@nongnu.org, jcmvbkbc@gmail.com
-Subject: [PATCH v4 29/52] target/arm: Use CPUBreakpoint arg in
- arm_debug_excp_handler
-Date: Tue, 22 Dec 2026 22:01:12 +1100
-Message-ID: <20261222110135.3769238-30-richard.henderson@linaro.org>
+Subject: [PATCH v4 49/52] accel/tcg: Use start/last in tlb_flush_range_locked
+Date: Tue, 22 Dec 2026 22:01:32 +1100
+Message-ID: <20261222110135.3769238-50-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222110135.3769238-1-richard.henderson@linaro.org>
 References: <20261222110135.3769238-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1330;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1330.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1329;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1329.google.com
 X-Spam_score_int: 4
 X-Spam_score: 0.4
 X-Spam_bar: /
@@ -106,71 +105,189 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-We no longer need to search for a matched breakpoint or test for BP_CPU.
+Change from addr/len to start/last in the implementation.
 
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- target/arm/tcg/debug.c | 35 +++++++++++------------------------
- 1 file changed, 11 insertions(+), 24 deletions(-)
+ accel/tcg/cputlb.c | 70 +++++++++++++++++++++++++---------------------
+ 1 file changed, 38 insertions(+), 32 deletions(-)
 
-diff --git a/target/arm/tcg/debug.c b/target/arm/tcg/debug.c
-index fe8513a5de..ca9380e395 100644
---- a/target/arm/tcg/debug.c
-+++ b/target/arm/tcg/debug.c
-@@ -422,42 +422,29 @@ void arm_debug_excp_handler(CPUState *cs, CPUBreakpoint *hit)
+diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
+index 83a3004530..8829d363b4 100644
+--- a/accel/tcg/cputlb.c
++++ b/accel/tcg/cputlb.c
+@@ -626,7 +626,7 @@ void tlb_flush_page_all_cpus_synced(CPUState *src, vaddr addr)
+ 
+ /* Return true if the entire tlb was flushed. */
+ static bool tlb_flush_range_locked(CPUState *cpu, int midx,
+-                                   vaddr addr, vaddr len,
++                                   vaddr start, vaddr last,
+                                    unsigned bits)
+ {
+     CPUTLBDesc *d = &cpu->neg.tlb.d[midx];
+@@ -640,10 +640,10 @@ static bool tlb_flush_range_locked(CPUState *cpu, int midx,
+      * TODO: Perhaps allow bits to be a few bits less than the size.
+      * For now, just flush the entire TLB.
+      *
+-     * If @len is larger than the tlb size, then it will take longer to
+-     * test all of the entries in the TLB than it will to flush it all.
++     * If [start:last] is larger than the tlb size, then it will take longer
++     * to test all of the entries in the TLB than it will to flush it all.
       */
-     ARMCPU *cpu = ARM_CPU(cs);
-     CPUARMState *env = &cpu->env;
--    CPUBreakpoint *wp_hit = cs->watchpoint_hit;
-+    uint32_t excp, syndrome;
- 
--    if (wp_hit) {
--        if (wp_hit->flags & BP_CPU) {
--            bool wnr = (wp_hit->flags & BP_WATCHPOINT_HIT_WRITE) != 0;
-+    if (hit->flags & BP_MEM_ACCESS) {
-+        bool wnr = hit->flags & BP_WATCHPOINT_HIT_WRITE;
-+        syndrome = syn_watchpoint(0, 0, wnr);
-+        excp = EXCP_DATA_ABORT;
- 
--            cs->watchpoint_hit = NULL;
-+        cs->watchpoint_hit = NULL;
- 
--            env->exception.fsr = arm_debug_exception_fsr(env);
--            env->exception.vaddress = wp_hit->hitaddr;
--            raise_exception_debug(env, EXCP_DATA_ABORT,
--                                  syn_watchpoint(0, 0, wnr));
--        }
-+        env->exception.vaddress = hit->hitaddr;
-     } else {
--        uint64_t pc = is_a64(env) ? env->pc : env->regs[15];
-+        syndrome = syn_breakpoint(0);
-+        excp = EXCP_PREFETCH_ABORT;
- 
--        /*
--         * (1) GDB breakpoints should be handled first.
--         * (2) Do not raise a CPU exception if no CPU breakpoint has fired,
--         * since singlestep is also done by generating a debug internal
--         * exception.
--         */
--        if (cpu_breakpoint_test(cs, pc, BP_GDB)
--            || !cpu_breakpoint_test(cs, pc, BP_CPU)) {
--            return;
--        }
--
--        env->exception.fsr = arm_debug_exception_fsr(env);
-         /*
-          * FAR is UNKNOWN: clear vaddress to avoid potentially exposing
-          * values to the guest that it shouldn't be able to see at its
-          * exception/security level.
-          */
-         env->exception.vaddress = 0;
--        raise_exception_debug(env, EXCP_PREFETCH_ABORT, syn_breakpoint(0));
+-    if (mask < f->mask || len > f->mask) {
++    if (mask < f->mask || ((start ^ last) & ~f->mask) != 0) {
+         tlb_flush_one_mmuidx_locked(cpu, midx, get_clock_realtime());
+         return true;
      }
-+    env->exception.fsr = arm_debug_exception_fsr(env);
-+    raise_exception_debug(env, excp, syndrome);
+@@ -653,26 +653,29 @@ static bool tlb_flush_range_locked(CPUState *cpu, int midx,
+      * Because large_page_mask contains all 1's from the msb,
+      * we only need to test the end of the range.
+      */
+-    if (((addr + len - 1) & d->large_page_mask) == d->large_page_addr) {
++    if ((last & d->large_page_mask) == d->large_page_addr) {
+         tlb_flush_one_mmuidx_locked(cpu, midx, get_clock_realtime());
+         return true;
+     }
+ 
+-    for (vaddr i = 0; i < len; i += TARGET_PAGE_SIZE) {
+-        vaddr page = addr + i;
++    for (vaddr page = start; ; page += TARGET_PAGE_SIZE) {
+         CPUTLBEntry *entry = tlb_entry(cpu, midx, page);
+ 
+         if (tlb_flush_entry_mask_locked(entry, page, mask)) {
+             tlb_n_used_entries_dec(cpu, midx);
+         }
+         tlb_flush_vtlb_page_mask_locked(cpu, midx, page, mask);
++
++        if (page == last) {
++            break;
++        }
+     }
+     return false;
  }
  
- /*
+ typedef struct {
+-    vaddr addr;
+-    vaddr len;
++    vaddr start;
++    vaddr last;
+     MMUIdxMap idxmap;
+     unsigned bits;
+ } TLBFlushRangeData;
+@@ -688,8 +691,8 @@ static void tlb_flush_range_by_mmuidx_async_0(CPUState *cpu,
+     qemu_spin_lock(&cpu->neg.tlb.c.lock);
+     for (mmu_idx = 0; mmu_idx < NB_MMU_MODES; mmu_idx++) {
+         if ((d.idxmap >> mmu_idx) & 1) {
+-            flush_all |= tlb_flush_range_locked(cpu, mmu_idx, d.addr,
+-                                                d.len, d.bits);
++            flush_all |= tlb_flush_range_locked(cpu, mmu_idx, d.start,
++                                                d.last, d.bits);
+         }
+     }
+     qemu_spin_unlock(&cpu->neg.tlb.c.lock);
+@@ -698,7 +701,8 @@ static void tlb_flush_range_by_mmuidx_async_0(CPUState *cpu,
+      * If the length is larger than the jump cache size, then it will take
+      * longer to clear each entry individually than it will to clear it all.
+      */
+-    if (flush_all || d.len >= (TARGET_PAGE_SIZE * TB_JMP_CACHE_SIZE)) {
++    if (flush_all ||
++        ((d.last - d.start) >> TARGET_PAGE_BITS) + 1 >= TB_JMP_CACHE_SIZE) {
+         tcg_flush_jmp_cache(cpu);
+         return;
+     }
+@@ -707,10 +711,11 @@ static void tlb_flush_range_by_mmuidx_async_0(CPUState *cpu,
+      * Discard jump cache entries for any tb which might potentially
+      * overlap the flushed pages, which includes the previous.
+      */
+-    d.addr -= TARGET_PAGE_SIZE;
+-    for (vaddr i = 0, n = d.len / TARGET_PAGE_SIZE + 1; i < n; i++) {
+-        tb_jmp_cache_clear_page(cpu, d.addr);
+-        d.addr += TARGET_PAGE_SIZE;
++    tb_jmp_cache_clear_page(cpu, d.start - TARGET_PAGE_SIZE);
++    for (vaddr page = d.start; ; page += TARGET_PAGE_SIZE) {
++        if (page == d.last) {
++            break;
++        }
+     }
+ }
+ 
+@@ -726,7 +731,12 @@ void tlb_flush_range_by_mmuidx(CPUState *cpu, vaddr addr,
+                                vaddr len, MMUIdxMap idxmap,
+                                unsigned bits)
+ {
+-    TLBFlushRangeData d;
++    TLBFlushRangeData d = {
++        .start = addr & TARGET_PAGE_MASK,
++        .last = (addr + len - 1) & TARGET_PAGE_MASK,
++        .idxmap = idxmap,
++        .bits = bits,
++    };
+ 
+     assert_cpu_is_self_or_stopped(cpu);
+ 
+@@ -735,21 +745,16 @@ void tlb_flush_range_by_mmuidx(CPUState *cpu, vaddr addr,
+         tlb_flush_by_mmuidx(cpu, idxmap);
+         return;
+     }
++
+     /*
+      * If all bits are significant, and len is small,
+      * this devolves to tlb_flush_page.
+      */
+-    if (len <= TARGET_PAGE_SIZE && bits >= target_long_bits()) {
++    if (d.start == d.last && bits >= target_long_bits()) {
+         tlb_flush_page_by_mmuidx(cpu, addr, idxmap);
+         return;
+     }
+ 
+-    /* This should already be page aligned */
+-    d.addr = addr & TARGET_PAGE_MASK;
+-    d.len = len;
+-    d.idxmap = idxmap;
+-    d.bits = bits;
+-
+     tlb_flush_range_by_mmuidx_async_0(cpu, d);
+ }
+ 
+@@ -765,7 +770,13 @@ void tlb_flush_range_by_mmuidx_all_cpus_synced(CPUState *src_cpu,
+                                                MMUIdxMap idxmap,
+                                                unsigned bits)
+ {
+-    TLBFlushRangeData d, *p;
++    TLBFlushRangeData d = {
++        .start = addr & TARGET_PAGE_MASK,
++        .last = (addr + len - 1) & TARGET_PAGE_MASK,
++        .idxmap = idxmap,
++        .bits = bits,
++    };
++    TLBFlushRangeData *p;
+     CPUState *dst_cpu;
+ 
+     /* If no page bits are significant, this devolves to tlb_flush. */
+@@ -773,21 +784,16 @@ void tlb_flush_range_by_mmuidx_all_cpus_synced(CPUState *src_cpu,
+         tlb_flush_by_mmuidx_all_cpus_synced(src_cpu, idxmap);
+         return;
+     }
++
+     /*
+      * If all bits are significant, and len is small,
+      * this devolves to tlb_flush_page.
+      */
+-    if (len <= TARGET_PAGE_SIZE && bits >= target_long_bits()) {
++    if (d.start == d.last && bits >= target_long_bits()) {
+         tlb_flush_page_by_mmuidx_all_cpus_synced(src_cpu, addr, idxmap);
+         return;
+     }
+ 
+-    /* This should already be page aligned */
+-    d.addr = addr & TARGET_PAGE_MASK;
+-    d.len = len;
+-    d.idxmap = idxmap;
+-    d.bits = bits;
+-
+     /* Allocate a separate data block for each destination cpu.  */
+     CPU_FOREACH(dst_cpu) {
+         if (dst_cpu != src_cpu) {
 -- 
 2.53.0
 

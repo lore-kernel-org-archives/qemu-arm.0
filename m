@@ -1,64 +1,92 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330A7606A31A
-	for <qemu-arm@archiver.kernel.org>; Tue, 22 Dec 2026 10:09:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E006606A31A
+	for <qemu-arm@archiver.kernel.org>; Tue, 22 Dec 2026 11:03:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=pond.sub.org header.i=@pond.sub.org header.a=rsa-sha256 header.s=mail header.b=liLcgtxv
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=X/3cZlJ7
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xfwnh-0005fd-Uw; Tue, 22 Dec 2026 05:08:58 -0500
+	id 1xfxdu-0002pe-Ua; Tue, 22 Dec 2026 06:02:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
- id 1xfwnf-0005f3-VZ; Tue, 22 Dec 2026 05:08:55 -0500
-Received: from oxygen.pond.sub.org ([94.130.129.15])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
- id 1xfwnd-0003YB-SC; Tue, 22 Dec 2026 05:08:55 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=pond.sub.org; s=mail;
- t=1797934111; bh=jl/ERQMrd4MdkNpfMrMI/SxVIP+/SVKaAfT+sdu1cU0=;
- h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
- b=liLcgtxvuYIldbICsbDXN++rOiKyYcn/pSkNJpt2NjMJIReAQ2+9SMEd7/vpe8oDC
- qe/bCxtfAzOMWuXCOk2hU2h5nTajBqdQv0gGVbomEB+27nJq8WKK/B8GhI2/2NmcG+
- KdYIS2N5PBDRdQR9L3tYf68ews0Ab1twN6D2mWZU=
-Received: from blackfin.pond.sub.org (p4fd04b0d.dip0.t-ipconnect.de
- [79.208.75.13])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest
- SHA256) (Client did not present a certificate)
- by oxygen.pond.sub.org (Postfix) with ESMTPSA id DAE0D20490;
- Tue, 22 Dec 2026 11:08:30 +0100 (CET)
-Received: by blackfin.pond.sub.org (Postfix, from userid 1000)
- id ADD5A21E6756; Tue, 22 Dec 2026 11:08:49 +0100 (CET)
-From: Markus Armbruster <armbru@pond.sub.org>
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: <peter.maydell@linaro.org>,  <pierrick.bouvier@oss.qualcomm.com>,
- <mst@redhat.com>,  <imammedo@redhat.com>,  <anisinha@redhat.com>,
- <pbonzini@redhat.com>,  <jonathan.cameron@oss.qualcomm.com>,
- <michael.roth@amd.com>,  <eblake@redhat.com>,  <farosas@suse.de>,
- <lvivier@redhat.com>,  <qemu-arm@nongnu.org>,  <qemu-devel@nongnu.org>,
- <fustini@kernel.org>
-Subject: Re: [PATCH v3 31/31] qapi: Add MPAM cache introspection schema and
- stub
-In-Reply-To: <20261216072917.1129052-32-ruanjinjie@huawei.com>
-References: <20261216072917.1129052-1-ruanjinjie@huawei.com>
- <20261216072917.1129052-32-ruanjinjie@huawei.com>
-Date: Tue, 22 Dec 2026 11:08:49 +0100
-Message-ID: <87qzf9vd8u.fsf@pond.sub.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xfxdN-000297-MO
+ for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:02:27 -0500
+Received: from mail-dy1-x1332.google.com ([2607:f8b0:4864:20::1332])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xfxdB-0005g6-80
+ for qemu-arm@nongnu.org; Tue, 22 Dec 2026 06:02:17 -0500
+Received: by mail-dy1-x1332.google.com with SMTP id
+ 5a478bee46e88-3282db206d3so1407836eec.0
+ for <qemu-arm@nongnu.org>; Tue, 22 Dec 2026 03:02:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1797937323; x=1798542123; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=80y5PTjWhpH38x/tPP8zCp9Uzv/6MiqbXaxip8fLDyg=;
+ b=X/3cZlJ7+UOFELE/OUkGqtgRhGElAzmnxQtM8Snc88v3WJtxN0bpsQXIPYPZkPVYEW
+ GCjko+t8bt4obYQjczSeTllyIkQ3E/3S5ZyasNVlYEotbb1FV8GXNTC2H9HcMBlUUvAD
+ /gXooOzzWQa+8t6AvmpWKWN/2CDeOubvZ1b0T/eMOboOoN9X3VZbu7XtLDq1C4wFpd6k
+ c6WRw3QEcNXmwxTVsA3M+whpgRRCC9AKoX84P5Vhoc2AAnHCvZfu56GfIpTqNYAHnN7z
+ 8PUirGTm6hSg90thmFIbmqeqZpVbbi6+l7BmrIbd09A3Rnnavm70ePgn4DI8b0WSGK65
+ QIGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797937323; x=1798542123;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=80y5PTjWhpH38x/tPP8zCp9Uzv/6MiqbXaxip8fLDyg=;
+ b=XTWoaErZT3YapYV2Qh8Mc88BAovMNHW+haU8skv90Y1kEOFQKdDwSWvk/mLdN7l/Q5
+ 6DXLFD6sU6J6OxzY9DN66BtlKKQdoyIo6xx4Ag0sWTzQFLjLfOqC88Rhv2Tqlm269J+Q
+ VzJs6b5Q+pfzAki7G79TLeQHsZ2NWHcK28QS5CHdUJdY4nSH597Mb8u2yWvaeziexQbD
+ //7CXgxsUQAMQpVCNt6eUEpdt9mLzqcev/r8aiW9upBMzwILAJg9vmgSJ2db2bQwR3Yw
+ H00jFjy3na2wPjOZqyxvAVngqkiBWNpjDlWGA5Ni4fgQPWGnzQdyCDuYf7TJbST2IGE1
+ /EGg==
+X-Gm-Message-State: AB4q+uHiLy0LfzXknnXKOdSLjac8kAMI9Cpa5tALDz+2TeGug82Zc5vZ
+ rt2Q16qDTfqtc9Dhrxdi04bPAm/KYlz50MS9Du3bxIIBD8P8YJwk0PudsNbGG2tpSDk=
+X-Gm-Gg: AZFdTZfzatzDvQVncVBbCmLL6VYJysDPM1pEiJXwcotueHO4k/5foI7evsJ8op2ADMg
+ wYq4bulcTyYhBxwuwbj75yJ7hAZvFPxebnF2XcCPG6+xV9kRmq0CoP8vsM0gkbYxOHLHVLz8tLq
+ hlIEKsKTkFI6eiMb/7xC1yfx7SUoswV9C9NsQbnfjBmYaiPNSsTdaGXN4SGxuYMGAc/lJUTAmoA
+ wrvHulZykD+T9Z3DENL30YWtO5ZcAMUpQlNZgvSkEtNKQjiro7gmBXFN2HZlvfHiKKNBq4yLHbV
+ LuKviRhv99LrE147fpZnPfD2PH9tvewPXOIL+thZ5sUU4DnhgpWx1HzosaTAHuYf7HW/b0RgN61
+ QguzWTXoDW9WAWbSQB7gHv3SbA1e41S5nBCy6aTtFSNsSVDW/iLl3bLRiVMJMtumpCJYYl+lzmk
+ +qzTklqtw6x3SxmIBe+1hsuP8CW5UamEkeQQOdha6uBjBXhV0StmHU4v+62Dm7FQRC+AYJeF/rm
+ 7kl2fo0RiEphvS7gajrtpgUgwJ6w3QN+rysmC08FsxX8wNCR00ZpK//C64DGLdBVKQ+3XCz7fzG
+ l0JrA+l8hAIfHsrQzIwwZYriwWdV/weZR2PHHPHLiJ5OC+sVBFxodmI=
+X-Received: by 2002:a05:7300:6c2b:b0:389:cbb7:257f with SMTP id
+ 5a478bee46e88-38b27aa668cmr2350343eec.26.1797937322542; 
+ Tue, 22 Dec 2026 03:02:02 -0800 (PST)
+Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.01.58
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 22 Dec 2026 03:02:02 -0800 (PST)
+From: Richard Henderson <richard.henderson@linaro.org>
+To: qemu-devel@nongnu.org
+Cc: qemu-arm@nongnu.org, qemu-ppc@nongnu.org, qemu-riscv@nongnu.org,
+ qemu-s390x@nongnu.org, jcmvbkbc@gmail.com,
+ Ilya Leoskevich <iii@linux.ibm.com>
+Subject: [PATCH v4 05/52] hw/core/cpu: Remove exec/breakpoint.h include
+Date: Tue, 22 Dec 2026 22:00:48 +1100
+Message-ID: <20261222110135.3769238-6-richard.henderson@linaro.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261222110135.3769238-1-richard.henderson@linaro.org>
+References: <20261222110135.3769238-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-Received-SPF: pass client-ip=94.130.129.15; envelope-from=armbru@pond.sub.org;
- helo=oxygen.pond.sub.org
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1332;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1332.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -70,26 +98,139 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Jinjie Ruan <ruanjinjie@huawei.com> writes:
+This is no longer required in the generic header.  Add includes
+where required elsewhere in the code base.
 
-> From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
->
-> Add the query-mpam-cache QMP command: the MpamBm bitmap type, the
-> per-RIS MpamRegs register state and the MpamCacheInfo summary of a
-> cache MSC.  The stub keeps non-system targets linking; the
-> implementation walks the QOM tree for the board-created cache MSCs.
->
-> Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
-> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Reviewed-by: Ilya Leoskevich <iii@linux.ibm.com>
+Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
+---
+ include/hw/core/cpu.h     | 1 -
+ accel/tcg/tcg-accel-ops.c | 1 +
+ cpu-common.c              | 1 +
+ gdbstub/system.c          | 1 +
+ gdbstub/user.c            | 1 +
+ target/i386/kvm/kvm.c     | 1 +
+ target/ppc/kvm.c          | 1 +
+ target/s390x/kvm/kvm.c    | 1 +
+ target/xtensa/helper.c    | 1 +
+ 9 files changed, 8 insertions(+), 1 deletion(-)
 
-QAPI schema
-Acked-by: Markus Armbruster <armbru@redhat.com>
+diff --git a/include/hw/core/cpu.h b/include/hw/core/cpu.h
+index dd0648d67b..cb869595ca 100644
+--- a/include/hw/core/cpu.h
++++ b/include/hw/core/cpu.h
+@@ -22,7 +22,6 @@
+ 
+ #include "hw/core/qdev.h"
+ #include "disas/dis-asm.h"
+-#include "exec/breakpoint.h"
+ #include "exec/hwaddr.h"
+ #include "exec/vaddr.h"
+ #include "exec/memattrs.h"
+diff --git a/accel/tcg/tcg-accel-ops.c b/accel/tcg/tcg-accel-ops.c
+index f952a7e289..c78fba3dad 100644
+--- a/accel/tcg/tcg-accel-ops.c
++++ b/accel/tcg/tcg-accel-ops.c
+@@ -31,6 +31,7 @@
+ #include "accel/tcg/cpu-loop.h"
+ #include "system/tcg.h"
+ #include "system/replay.h"
++#include "exec/breakpoint.h"
+ #include "exec/icount.h"
+ #include "qemu/main-loop.h"
+ #include "qemu/guest-random.h"
+diff --git a/cpu-common.c b/cpu-common.c
+index ba2676cbad..af64bb1126 100644
+--- a/cpu-common.c
++++ b/cpu-common.c
+@@ -20,6 +20,7 @@
+ #include "qemu/osdep.h"
+ #include "qemu/main-loop.h"
+ #include "exec/cpu-common.h"
++#include "exec/breakpoint.h"
+ #include "hw/core/cpu.h"
+ #include "qemu/lockable.h"
+ #include "trace/trace-root.h"
+diff --git a/gdbstub/system.c b/gdbstub/system.c
+index 8a1cdb11db..15484dee0b 100644
+--- a/gdbstub/system.c
++++ b/gdbstub/system.c
+@@ -15,6 +15,7 @@
+ #include "qemu/error-report.h"
+ #include "qemu/cutils.h"
+ #include "exec/gdbstub.h"
++#include "exec/breakpoint.h"
+ #include "gdbstub/syscalls.h"
+ #include "gdbstub/commands.h"
+ #include "exec/hwaddr.h"
+diff --git a/gdbstub/user.c b/gdbstub/user.c
+index 6526200a36..62dffa74ba 100644
+--- a/gdbstub/user.c
++++ b/gdbstub/user.c
+@@ -14,6 +14,7 @@
+ #include "qemu/cutils.h"
+ #include "qemu/sockets.h"
+ #include "qapi/error.h"
++#include "exec/breakpoint.h"
+ #include "exec/hwaddr.h"
+ #include "exec/gdbstub.h"
+ #include "gdbstub/commands.h"
+diff --git a/target/i386/kvm/kvm.c b/target/i386/kvm/kvm.c
+index 302621f30a..4963e83e41 100644
+--- a/target/i386/kvm/kvm.c
++++ b/target/i386/kvm/kvm.c
+@@ -70,6 +70,7 @@
+ #include "hw/pci/msi.h"
+ #include "hw/pci/msix.h"
+ #include "migration/blocker.h"
++#include "exec/breakpoint.h"
+ #include "exec/memattrs.h"
+ #include "exec/target_page.h"
+ #include "trace.h"
+diff --git a/target/ppc/kvm.c b/target/ppc/kvm.c
+index 626175ec77..d30c91ac2d 100644
+--- a/target/ppc/kvm.c
++++ b/target/ppc/kvm.c
+@@ -40,6 +40,7 @@
+ #include "system/watchdog.h"
+ #include "trace.h"
+ #include "gdbstub/enums.h"
++#include "exec/breakpoint.h"
+ #include "exec/memattrs.h"
+ #include "system/ramblock.h"
+ #include "system/hostmem.h"
+diff --git a/target/s390x/kvm/kvm.c b/target/s390x/kvm/kvm.c
+index 76dd1e67c0..f2917b9007 100644
+--- a/target/s390x/kvm/kvm.c
++++ b/target/s390x/kvm/kvm.c
+@@ -48,6 +48,7 @@
+ #include "hw/s390x/s390-pci-bus.h"
+ #include "hw/s390x/ipl.h"
+ #include "hw/s390x/ebcdic.h"
++#include "exec/breakpoint.h"
+ #include "exec/memattrs.h"
+ #include "hw/s390x/s390-virtio-ccw.h"
+ #include "hw/s390x/s390-hypercall.h"
+diff --git a/target/xtensa/helper.c b/target/xtensa/helper.c
+index 5a0e865514..0db5502287 100644
+--- a/target/xtensa/helper.c
++++ b/target/xtensa/helper.c
+@@ -30,6 +30,7 @@
+ #include "cpu.h"
+ #include "exec/cputlb.h"
+ #include "exec/target_page.h"
++#include "exec/breakpoint.h"
+ #include "gdbstub/helpers.h"
+ #include "exec/helper-proto.h"
+ #include "accel/tcg/cpu-loop.h"
+-- 
+2.53.0
+
 

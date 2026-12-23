@@ -1,109 +1,101 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAB30606A31A
-	for <qemu-arm@archiver.kernel.org>; Wed, 23 Dec 2026 13:33:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2EFB606A31A
+	for <qemu-arm@archiver.kernel.org>; Wed, 23 Dec 2026 15:08:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=S9Ktuoq2
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Vby5GRUJ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xgMT8-0000Xq-RC; Wed, 23 Dec 2026 08:33:27 -0500
+	id 1xgNx8-00043G-F1; Wed, 23 Dec 2026 10:08:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xgMT1-0000X7-OS
- for qemu-arm@nongnu.org; Wed, 23 Dec 2026 08:33:19 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xgMSz-0008Fr-EL
- for qemu-arm@nongnu.org; Wed, 23 Dec 2026 08:33:19 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1798032796;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=rezDNvaM3c70x9jUt+UmjxMVYybRnnMFgVMi1h8Do4o=;
- b=S9Ktuoq2HZt6RF7R+eGg8IBdVdsM/J3f4dUe+Y2FqvW4RXn8xgI9+nkgjnPp4y/Sy3NHZN
- RFEFwjiLRDNTfwB+FUM1oUn4LTGVYREGuycwyrqUlH84Lagr1HOY6g4yJrXehBweYoKkRM
- Bh8BDbcHck23NDE1QqdkycfFQoqxNLI=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-328-CP1cd8lXOZuteSykzTnzXg-1; Wed, 23 Dec 2026 13:33:14 +0000
-X-MC-Unique: CP1cd8lXOZuteSykzTnzXg-1
-X-Mimecast-MFC-AGG-ID: CP1cd8lXOZuteSykzTnzXg_1798032794
-Received: by mail-wm1-f70.google.com with SMTP id
- 5b1f17b1804b1-4a204f135ffso12549065e9.1
- for <qemu-arm@nongnu.org>; Wed, 23 Dec 2026 05:33:14 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <jim.macarthur@linaro.org>)
+ id 1xgNx5-00042N-SZ
+ for qemu-arm@nongnu.org; Wed, 23 Dec 2026 10:08:27 -0500
+Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <jim.macarthur@linaro.org>)
+ id 1xgNx4-00047N-23
+ for qemu-arm@nongnu.org; Wed, 23 Dec 2026 10:08:27 -0500
+Received: by mail-wm1-x32a.google.com with SMTP id
+ 5b1f17b1804b1-4bba60271d7so19202125e9.2
+ for <qemu-arm@nongnu.org>; Wed, 23 Dec 2026 07:08:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1798038503; x=1798643303; darn=nongnu.org;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=nsQed1Zc4ONI79QdOlFRxjjWuKMnl5dvp/qAf4VamUA=;
+ b=Vby5GRUJwvx37hWtV1julw1PFmnvmy6LlNxc5U+KH9ug3o5LWb9doT1WJyEzQnvu9I
+ oixace6dB7Pbq0zGcZmvRthaFALYEPJFq4m/HdkJ2RLydKaA9BbYVoRABQDVoxwncmxh
+ 9SQL0p5EEDZ1LXm8Fs9bu49mTAD3pCJM3pw8Noj6Bv9uy6u4PGPqQ3/41EVC932FUA2H
+ svFF6Rc2+1QZ28EdhXsSQK0nruscg4YucE9Gulqo9cx9xCD6SucUncNJz8LI0tpL/wGP
+ aGTTYyVwp5APcxFnrJTYKmzX6w4Hgl2ROTETnJ3S6Jm1xumQmVPqcCeMP/QWn60g0TRz
+ 7yuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798032793; x=1798637593;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=rezDNvaM3c70x9jUt+UmjxMVYybRnnMFgVMi1h8Do4o=;
- b=Z9cMAlj8Q7XJ+yN3Yt/5Gm1f4L6IK6hIJFo2N/WF7S9gF5ttjA8YTHQo4Ff68J97sG
- Gop7djqKsX9ATuXDbAITY5s3B3uHCJPSzIRcCxs4f8TmrhunxMwLCjKR7e+JTDb9TsGg
- 7P8Rgqc/J39hi+YWDDkDyXhXhHKwfAfhhFZjVpIMzy8Ywtl5APcyHdt48l7ECbEyQUVO
- q5adoT4EcMKh+Zrk97aFKlN2L3kA+cBK7qtCeYwFFM+JkQnUVTHGmqEkI83BdEGIGPgV
- 8X80jEC0Jl/01osEXf/T4XH2dbup6uX/Qdm3+DoowdKo87qOBr1R7LyrMZyQtn2RASqv
- fxgg==
+ d=1e100.net; s=20260707; t=1798038503; x=1798643303;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=nsQed1Zc4ONI79QdOlFRxjjWuKMnl5dvp/qAf4VamUA=;
+ b=oxsm/XtTzeFwobrpGf4MXFn5LehOw2Dxn5lQApvQUpXbrVg1Bsb+N33hH0kg3EqjDY
+ pmwzxrJ31gH4XOSZwnmuRyiYv2YWtP/bgxEpeFyfecQXE7QH9MhtFDpOAc0ehFX0M/9L
+ ECd9lCIODHghC2ezvm+R15NUwGCPeq/TFBN6f6Zoel2nl0ifcedqGSs0KgTdOSvIUw+H
+ BQklFqCeB69ziWBgqRKkrDIaLUCeKFXsB49XwUPBsUTv/PaPeye59wLOyjNJskc+cs4g
+ h9ZCFXX35xITKNXzqD05wVj5TmYznI/eXs0g+jwUl2dZs+Mc2Pc9xUaN1ARd782R8Mld
+ jwaw==
 X-Forwarded-Encrypted: i=1;
- AL+hErGgbrThH1vC9NCFhaPiEBR09YqpBhcs3W0dB9rfgqerUWdmHtqR9IkxjO6FSNelZmD02/vnVNAtrQ==@nongnu.org
-X-Gm-Message-State: AB4q+uHZjeaiFpy8FjfWsHNA10u7urW/E1ddMWsunuNhvF3kMgPm80sp
- tgbW+puq2KTezAt1O6dn73ld+548/2ud5R4CPZXt/s8KmgUOR6p9MM2yjiXH+Qa+quFOflyMFaG
- U0Bef5Unfz+mGuZzhCi0NgNOjySwlGIWNaybxrWMz1Yei7Zuvk2ciyg==
-X-Gm-Gg: AZFdTZeh4JcVJRHbfjlGBr8ognR3trAKOqGV/i996QgZ97BNjkhUEll0PCWfkcdo8Wk
- zpgJVHKXx3dbFaWl8MrQV4fvIkNRzuM3bLanTmk5LMMi3ERit2esSvXQIEazXA/yr1enLLf9y6y
- E3xp1X2GgQX7czLxL3ybZdebBuLCoqTUVPUnKYCOfIaUpMSZd9HoGI3fBAnhMI2+3xATapMYus+
- ftoFOzMEEpDwF0hqsc+ldPLsieLB9u0VaD5KwQ76tj3HjLKCxKdAWTnsW6AGND+gyXcr/9F6IRV
- ijCzeZXtUHWqBrb43IGMYkddqfU1qR7v/odiOUYB8+IMnifRm1kuqBvcBCldTQVDlnzsUhDdFm7
- LsApqg9LRIHwnTmCNv7idPu9lFxJSmn0hJziRsI1tqne3Rb26QXnKcL+yQARYoPEyhdYiYmjLOx
- Szs9b2YJT+NB/AKQd97dqm/xA+yA==
-X-Received: by 2002:a05:600c:37cd:b0:4bd:d20f:7996 with SMTP id
- 5b1f17b1804b1-4bdd20f7c6cmr96351975e9.7.1798032793570; 
- Wed, 23 Dec 2026 05:33:13 -0800 (PST)
-X-Received: by 2002:a05:600c:37cd:b0:4bd:d20f:7996 with SMTP id
- 5b1f17b1804b1-4bdd20f7c6cmr96351465e9.7.1798032793118; 
- Wed, 23 Dec 2026 05:33:13 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
- ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
+ AL+hErGHthOPMdT9+8JxIiFnLDdhCqEo5jZWyk2OaA7eirPZUbF+QOfoOYccr51dP/qbPtGf+EK/XKLmEA==@nongnu.org
+X-Gm-Message-State: AB4q+uEoR7a+qsXroLP2F1qsPTMguuGUImV7iNWdcN+Z48sfMzy4D5Qv
+ ezrtqLHxdOqBWOJVkhDaZVrVJmxZm9nxuYnSYLn/m3B7mnoWlEBNAQXzFiVmU2VEI1Q=
+X-Gm-Gg: AZFdTZdjULYas1XPOR8uRfbd2mf3ADCvwVTmCHPpzijMHpsV6r+tsCyXO+mIXUj1iFM
+ MRhJfdan5KwZLem7OyP7xXN2VCQ+0LvH4CH19OF4th7YwMDPAGd9YtrH5SLhla97/SRVChBhbLS
+ ojbJh+R41sSojMI6Vo01+sf2mZKiaQ49ifIAfB/hdYhZIlC1NKc1d6H9eM6A4Rts3C25rbOBqit
+ S5Z8amS29kbZBAKId595zDya5HCywzLCv3+rLBzWXSCzGFUK3BBhkpgDDnVvBIe4nmoVTZhARMs
+ Sxe6AF0mjBoyLH+gQbVsLCfEFAT82BaImB+1Erbqa8BAnaQPcvcoxSwPvLxRcY6r2ZCZzTXaeiX
+ 3YOq0Loyq/Gz3Zv1SCqRQKvrfHrTcvUsrH8MDRbcdgbgOis+858qqvJwbmxb3flmyRq60tRm6sT
+ ckY7aH5jaYTxhSJvz53w0zkr1zuZtTFgNMpyfpI+lO08XmfHV5073dqnJs4PMFyGJt04ZukBbNy
+ 91MuxRVDnPONZwSLsQcDnmbFUJqsRDF/HH0FSNd/31/ULf2V0aB9u6/J4O11d4uad1h9Xv2q+ze
+ H2+W0+z4o85E9fDIsBZ+ddklkrD5D4AfiUteKZXASyrtiHd9la5dgg==
+X-Received: by 2002:a05:600d:8:b0:4bd:b2e4:9892 with SMTP id
+ 5b1f17b1804b1-4bdcf85ea62mr89050435e9.2.1798038502848; 
+ Wed, 23 Dec 2026 07:08:22 -0800 (PST)
+Received: from linaro.org ([2a10:d582:31e:0:66d4:a5ec:4a17:de30])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eff4c22bf5sm14569681f8f.54.2026.12.23.05.33.11
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 23 Dec 2026 05:33:12 -0800 (PST)
-Message-ID: <b6b8a2cf-eaf8-4b56-aa50-eee2eb17505c@redhat.com>
-Date: Wed, 23 Dec 2026 14:33:10 +0100
+ 5b1f17b1804b1-4bdae4f6307sm389376095e9.13.2026.12.23.07.08.22
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 23 Dec 2026 07:08:22 -0800 (PST)
+Date: Wed, 23 Dec 2026 15:08:20 +0000
+From: Jim MacArthur <jim.macarthur@linaro.org>
+To: Eric Auger <eauger@redhat.com>
+Cc: qemu-devel@nongnu.org, Eric Auger <eric.auger@redhat.com>,
+ Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
+ Leif Lindholm <leif.lindholm@oss.qualcomm.com>,
+ Gustavo Romero <gromero@redhat.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Subject: Re: [PATCH v3 1/2] hw/arm/smmuv3: define Root registers and x-root
+ flag
+Message-ID: <ayvj5GL1dCNjQSIH@linaro.org>
+References: <20261126-jmac-smmu-root-registers-v3-0-b46a8ac59b6d@linaro.org>
+ <20261126-jmac-smmu-root-registers-v3-1-b46a8ac59b6d@linaro.org>
+ <18b5aaf4-e6bb-4622-899a-bc0c7984e7d5@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v5 00/21] named CPU models on Arm64/KVM
-To: Khushit Shah <khushit.shah@nutanix.com>, qemu-devel@nongnu.org,
- qemu-arm@nongnu.org, peter.maydell@linaro.org, eric.auger@redhat.com
-Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
- pbonzini@redhat.com, philmd@oss.qualcomm.com, armbru@redhat.com,
- eblake@redhat.com, zhao1.liu@intel.com, cohuck@redhat.com,
- skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
- jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org
-References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
-From: Eric Auger <eauger@redhat.com>
-In-Reply-To: <20261208153936.1773531-1-khushit.shah@nutanix.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: OcMiuFhub2EUyX2KzJ-PI45jO8AOLk3EUyP0jAAgJ3I_1798032794
-X-Mimecast-Originator: redhat.com
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=eauger@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -38
-X-Spam_score: -3.9
-X-Spam_bar: ---
-X-Spam_report: (-3.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.106,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <18b5aaf4-e6bb-4622-899a-bc0c7984e7d5@redhat.com>
+Received-SPF: pass client-ip=2a00:1450:4864:20::32a;
+ envelope-from=jim.macarthur@linaro.org; helo=mail-wm1-x32a.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -115,174 +107,124 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Khushit, 
+On Thu, Nov 26, 2026 at 04:22:38PM +0100, Eric Auger wrote:
+> > +static MemTxResult smmu_root_writel(SMMUv3State *s, hwaddr offset,
+> > +                                    uint64_t data, MemTxAttrs attrs)
+> > +{
+> For 64b registers don't you want to handle + 4 offsets too? Same for read? Looks strange you don't have any.
 
-On 12/8/26 4:39 PM, Khushit Shah wrote:
-> Hi All,
-> 
-> Here is v5 of the RFC for named CPU models on Arm64/KVM.
-> 
-> Based on Eric Auger's customizable host-model series:
-> v11: https://lore.kernel.org/qemu-devel/20261203171020.2594683-1-eric.auger@redhat.com/
-> 
-> Previous v4: https://lore.kernel.org/qemu-devel/20260921123249.1708067-1-khushit.shah@nutanix.com/
-> 
-> branch: https://github.com/khushit-shah-nx/qemu/tree/rfc-v5
-> 
-> Background:
-> =============================================================
-> Currently QEMU only supports -cpu host/max for KVM on Arm64. This blocks
-> live migration of VMs between hosts that differ in CPU features.
-> 
-> This RFC proposes hierarchical named models for Arm64 under KVM. A named
-> model is a strict contract of the CPU features exposed to the guest, so
-> the same model resolves to the same guest-visible ID registers on any
-> capable host. Models can be customized further by overriding individual
-> ID-register fields (e.g. SYSREG_ID_AA64ISAR0_EL1_SHA1=0).
-Looks in a pretty good shape to me. What needs to be clarified is the mix of legacy composite options and SYSREG options. It is not crystal clear what is allowed in terms of combination and sometimes, the line is blurred between both. 
+While a full implementation is required to support 32-bit reads and 
+writes to 64-bit registers, this isn't a full implementation, only being 
+accessible if an x-prefix option is supplied. This is why the LOG_UNIMP
+message says unhandled rather than unexpected. There are other rules for
+accessing these which we don't implement (such as the _FAR registers 
+having writes ignored unless FAULT is cleared) which make a complete 
+implementation a lot more complicated.
+
+> > +    case A_ROOT_IDR0:
+> > +    case A_ROOT_IIDR:
+> > +    case A_ROOT_CR0ACK:
+> > +        /* RO registers, write ignored */
+> > +        return MEMTX_OK;
+> > +    case A_ROOT_TLBI_CTRL:
+> > +        /* Optional, not implemented. Present if IDR0.RGPTM == 1 */
+
+...
+
+> > diff --git a/include/hw/arm/smmuv3-common.h b/include/hw/arm/smmuv3-common.h
+> > index 4609975edf..a8919d5be6 100644
+> > --- a/include/hw/arm/smmuv3-common.h
+> > +++ b/include/hw/arm/smmuv3-common.h
+> > @@ -411,6 +411,36 @@ REG32(EVENTQ_IRQ_CFG2,     0xbc)
+> >  
+> >  #define A_IDREGS           0xfd0
+> >  
+> > +/*
+> > + * SMMUV3_ROOT_REG_OFFSET is implementation dependent. QEMU fixes this at one
+> implementation defined
+> it is named Root Control Page in the spec, right? In the prositive can we use the same terminology here?> + * address for now, but this may need to vary at some point to suit actual
+> > + * hardware implementations.
+> Shouldn't be SMMUV3_ROOT_REG_OFFSET a property then. Why is it set to 0x20000
+> Don't we have other pages inbetwee, optional pages, realm?> + */
+> > +#define SMMUV3_PAGE_SIZE        0x10000
+> > +#define SMMUV3_REGS_SIZE        (2 * SMMUV3_PAGE_SIZE) /* Page 0 and Page 1 */
+> I would add mandatory pages> +#define SMMUV3_ROOT_REG_OFFSET  0x20000
+> so you decide to put the root ctrl page at 0x20000. This is an arbitrary choice for the layout.
+
+Fair point; SMMUV3_ROOT_REG_OFFSET will be removed and replaced with a 
+property for the SMMUv3 in the next patch.
+
+It is, I think, fine to put the Root Control page at offset 0x20000 
+though, and this is what sbsa-ref will do. While the Realm pages are 
+listed before Root in 6.1, O_REALM can be anything before or after the 
+Root Control page by my reading.
 
 > 
-> On top of the models, this series adds the QMP introspection support on
-> Arm that the management layer already depends on for x86:
-> `query-cpu-definitions` lists the models a host can run and reports
-> blockers for the ones it cannot, `query-cpu-model-expansion` resolves a
-> model to its full set of properties, and the new `query-cpu-props-info`
-> reports the values the host supports for each property. The aim is feature
-> parity with x86 so existing tooling can consume Arm named models with
-> little change.
-> 
-> TL;DR examples:
-> =============================================================
->   # Boot a named model
->   qemu-system-aarch64 -cpu grace-v1 -machine virt,accel=kvm ...
-> 
->   # Named model with ID-register field override
->   qemu-system-aarch64 -cpu grace-v1,SYSREG_ID_AA64ISAR0_EL1_SHA1=0 ...
-> 
->   # -cpu host with ID-register field override
->   qemu-system-aarch64 -cpu host,SYSREG_ID_AA64ISAR0_EL1_AES=1 ...
-> 
->   # query-cpu-model-expansion
->         "model": {
->             "name": "graviton4-v1",
->             "props": {
->                 "SYSREG_ID_AA64ISAR0_EL1_AES": 2,
->                 "SYSREG_ID_AA64ISAR0_EL1_SHA1": 1,
->                 "SYSREG_ID_AA64ISAR0_EL1_SHA2": 2,
->                 "SYSREG_ID_AA64ISAR1_EL1_APA": 3,
->                 "SYSREG_ID_AA64PFR0_EL1_SVE": 1,
->                 "sve": true,
->                 "sve128": true,
->                 ...
->             }
->         }
-> 
->   # query-cpu-definitions: blockers reporting
->         {
->             "name": "graviton4-v1",
->             "typename": "graviton4-v1-arm-cpu",
->             "unavailable-features": [
->                 "SYSREG_ID_AA64ISAR0_EL1_SM3",
->                 "SYSREG_ID_AA64ISAR0_EL1_SM4"
->             ],
->             "static": false,
->             "deprecated": false
->         }
-> 
->   # new query-cpu-props-info: supported values per property
->         {
->             "name": "SYSREG_ID_AA64ISAR0_EL1_AES",
->             "supported-values": [
->                 { "min": 2, "max": 2 },
->                 { "min": 1, "max": 1 },
->                 { "min": 0, "max": 0 }
-looks unexpected 
+> > +#define SMMUV3_ROOT_PAGE_SIZE   SMMUV3_PAGE_SIZE
+> ROOT_CTRL_PAGE_SIZE would be clearer I think
 
->             ],
->             "type": "number"
->         },
->         {
->             "name": "sve",
->             "supported-values": [ true, false ],
->             "type": "boolean"
->         }
-> 
-> Changes from v4 -> v5:
->     - Rebased on top of Eric's v11 (hashtable based SYSREG_ props)
->     - Added support for SYSREG_ props to drive vCPU init flags.
->     - Incorporated feedback of v10 review.
->     - Removed neoverse-v2-v2 model.
->     - QMP commands now respects machine options.
-> 
-> TODOs:
->     - Documentation and qtests.
+Done.
 
-potentially there are also functional tests:
+> +
+> > +REG32(ROOT_IDR0,            0x0)
+> > +    FIELD(ROOT_IDR0, ROOT_IMPL,   0,  1)
+> > +    FIELD(ROOT_IDR0, BGTPM,       1,  1)
+> > +    FIELD(ROOT_IDR0, RGPTM,       2,  1)
+> > +    FIELD(ROOT_IDR0, REALM_IMPL,  3,  1)
+> > +    FIELD(ROOT_IDR0, BA_REALM,   22, 10)
+> > +
+> > +REG32(ROOT_IIDR,             0x8)
+> > +REG32(ROOT_CR0,             0x20)
+> > +REG32(ROOT_CR0ACK,          0x24)
+> > +REG64(ROOT_GPT_BASE,        0x28)
+> > +REG64(ROOT_GPT_BASE_CFG,    0x30)
+> > +REG64(ROOT_GPF_FAR,         0x38)
+> > +REG64(ROOT_GPT_CFG_FAR,     0x40)
+> > +REG64(ROOT_TLBI,            0x50)
+> > +REG32(ROOT_TLBI_CTRL,       0x58)
+> > +REG64(ROOT_GPT_BASE2,       0x60)
+> > +REG32(ROOT_GPT_BASE_UPDATE, 0x68)
+> > +REG32(ROOT_GPCBW,           0x70)
+> this one is 64-bit> +
 
-tests/functional/x86_64/test_cpu_model_versions.py
-> 
-> Thanks,
-> Khushit
-> 
-> Khushit Shah (21):
->   target/arm: expose SYSREG_ props for REVIDR_EL1 and AIDR_EL1
->   target/arm/kvm: enable writable implementation ID registers
->   target/arm/kvm: read all ID registers from KVM
->   target/arm: expose all ID register fields as properties
->   target/arm: let SYSREG_ props drive KVM vCPU init features
->   target/arm: skip creating SYSREG_ properties for few ID registers
->   target/arm/kvm: handle writeback to DCZID_EL0
->   target/arm: introduce named CPU model infrastructure
->   target/arm: fix SVE finalize for named CPU models
->   target/arm: disable PMU support for named CPU models
->   target/arm: add arm-v9.0-a-v1 named CPU model
->   target/arm: add neoverse-v2-v1 named CPU model
->   target/arm: add graviton4-v1 named CPU model
->   target/arm: add grace-v1 named CPU model
->   target/arm: fail named CPU models on unknown non-zero feature ID regs
->   target/arm/qmp: allow named CPU models on cpu-model-expansion
->   target/arm/kvm: compute host-supported values for ID register fields
->   target/arm: report 0 as supported for ID fields gated by vCPU init
->     flags
->   qmp: add query-cpu-props-info command
->   target/arm/qmp: implement query-cpu-props-info for KVM
->   target/arm/qmp: hook blockers in query-cpu-definitions
-> 
->  hw/arm/virt.c                                 |   6 +
->  qapi/machine.json                             |  86 +++
->  .../update-aarch64-cpu-sysreg-properties.py   |   9 +
->  stubs/meson.build                             |   1 +
->  stubs/qmp-cpu-props-info.c                    |  12 +
->  target/arm/arm-qmp-cmds.c                     | 185 +++++-
->  target/arm/cpu-idregs.h.inc                   |   2 +
->  target/arm/cpu-models-stubs.c                 |  19 +
->  target/arm/cpu-models.c                       | 604 ++++++++++++++++++
->  target/arm/cpu-models.h                       |  40 ++
->  target/arm/cpu-sysregs.h                      |   2 +-
->  target/arm/cpu.c                              |  16 +
->  target/arm/cpu32-stubs.c                      |  10 +
->  target/arm/cpu64.c                            | 258 ++++++--
->  target/arm/internals.h                        |   4 +
->  target/arm/kvm-stub.c                         |  13 +
->  target/arm/kvm.c                              | 242 ++++++-
->  target/arm/kvm_arm.h                          |  41 ++
->  target/arm/meson.build                        |   2 +
->  tests/qtest/qmp-cmd-test.c                    |   1 +
->  20 files changed, 1473 insertions(+), 80 deletions(-)
->  create mode 100644 stubs/qmp-cpu-props-info.c
->  create mode 100644 target/arm/cpu-models-stubs.c
->  create mode 100644 target/arm/cpu-models.c
->  create mode 100644 target/arm/cpu-models.h
-> 
-Thanks
+Good spot, thank you!
 
-Eric
+> >  /* Commands */
+> >  
+> >  typedef enum SMMUCommandType {
+> > diff --git a/include/hw/arm/smmuv3.h b/include/hw/arm/smmuv3.h
+> > index d39fe8850b..a8b354438c 100644
+> > --- a/include/hw/arm/smmuv3.h
+> > +++ b/include/hw/arm/smmuv3.h
+> > @@ -34,6 +34,18 @@ typedef struct SMMUQueue {
+> >       uint8_t log2size;
+> >  } SMMUQueue;
+> >  
+> > +typedef struct SMMUv3RootRegBank {
+> > +    uint32_t idr0;
+> > +    uint32_t iidr;
+> > +    uint32_t cr0;
+> > +    uint32_t cr0ack;
+> > +    uint64_t gpt_base;
+> > +    uint64_t gpt_base_cfg;
+> > +    uint64_t gpf_far;
+> > +    uint64_t gpt_cfg_far;
+> > +    uint64_t gpt_base2;
+> > +} SMMUv3RootRegBank;
+> > +
+> so we add some regs in the state but we don't update VMStateDescription. What about migration?>  struct SMMUv3State {
+
+As per the previous email, I've now done migration support and this will 
+be in the next patch series.
+
+Thanks again for the review.
+
+Jim
 

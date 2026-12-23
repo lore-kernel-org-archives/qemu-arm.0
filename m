@@ -1,104 +1,111 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56390606A31A
-	for <qemu-arm@archiver.kernel.org>; Wed, 23 Dec 2026 15:45:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F06D7606A33F
+	for <qemu-arm@archiver.kernel.org>; Wed, 23 Dec 2026 16:26:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yothKpCK
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EB4+kOkY
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xgOWX-0002pO-Ls; Wed, 23 Dec 2026 10:45:06 -0500
+	id 1xgPAN-0003uC-R4; Wed, 23 Dec 2026 11:26:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jim.macarthur@linaro.org>)
- id 1xgOWR-0002o4-T1
- for qemu-arm@nongnu.org; Wed, 23 Dec 2026 10:45:01 -0500
-Received: from mail-wr1-x42e.google.com ([2a00:1450:4864:20::42e])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <jim.macarthur@linaro.org>)
- id 1xgOWP-0006DS-RQ
- for qemu-arm@nongnu.org; Wed, 23 Dec 2026 10:44:59 -0500
-Received: by mail-wr1-x42e.google.com with SMTP id
- ffacd0b85a97d-4f06b3122d6so1416056f8f.1
- for <qemu-arm@nongnu.org>; Wed, 23 Dec 2026 07:44:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1798040696; x=1798645496; darn=nongnu.org;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=iDNVWvFWX/IdqbIFvcLOk55hgQB8xUGuiQS140Mhd4g=;
- b=yothKpCKJbSGG0eKrvuHmVy1ujeREfajIMLFHyESHSTKwlpXh1v/oU/m6OEmhKjSMD
- oRJa+nXKMCIYDQS7u2R7bw7GVB/JZ/d7A24ORCWarktlQ11XPRYhCPoi/Gn0jZuOqo1U
- RGhJ4PjvwsxZ9CUqCKoao29bYXQVH0n6kqyGXNQItJbTxR40MjnylnVWBgEYkSa5x3FO
- MRRyegkh0rVM8IuKVk4LztdwqAOx/6f/nYbROc8ADa3yeDH03Tp7+++snNBGQ/4IgWCu
- AVbi0u743kODTE7NjN7p2v33L7f+7TpjxAndGeUD4fy8Zbz/NzX7Nr/0/qTixl0RWCF7
- c0vA==
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xgP9x-0003ru-EF
+ for qemu-arm@nongnu.org; Wed, 23 Dec 2026 11:25:56 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xgP9t-00081s-Qu
+ for qemu-arm@nongnu.org; Wed, 23 Dec 2026 11:25:47 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1798043136;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=V4hbzhmcTdvF1vVJBDH3yS0HdipEn4HviKcz94RFlJ0=;
+ b=EB4+kOkY1o9V21NO20s03hKvYv+OGod/aP+j2FHY7FmLKuNjb2ZBwzKQ7Kgns81ycGA8pE
+ Q/j9nE+qQVNFi4+bMUAXcB5j4i1h2V8ZxWuzjJ3omk7yrtIAGMK8od2BB4qiHIsq/2KAXB
+ SBjwIZyroxE3wWXfV9OWux6i/NmYYjQ=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-414-0AdocbS4N7yRuihgF2Lvfw-1; Wed, 23 Dec 2026 16:25:34 +0000
+X-MC-Unique: 0AdocbS4N7yRuihgF2Lvfw-1
+X-Mimecast-MFC-AGG-ID: 0AdocbS4N7yRuihgF2Lvfw_1798043133
+Received: by mail-wm1-f71.google.com with SMTP id
+ 5b1f17b1804b1-4bdb51e27f4so16226845e9.0
+ for <qemu-arm@nongnu.org>; Wed, 23 Dec 2026 08:25:34 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798040696; x=1798645496;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=iDNVWvFWX/IdqbIFvcLOk55hgQB8xUGuiQS140Mhd4g=;
- b=hILuYYTVs+aRlgIfDOdwzDsGE5WJ5GpiMxI4tCH9chrVcog/gNJ6jqI9Lf1KQkxaTQ
- mnsEvGsowK1R7aiKukV7jFcaiGLKi/N5/rdmPVKS6L+9+b+sNtBVxUwove71eUzxWrOW
- syDIL+rWQQmgXk5TzRvY6WM8Ar5H4DH1erEeLE0AbwnbTqUc0/UMA2UJE25dyxhSZNbx
- QLSn2hNXMUYoNcYieZi7dYNdlrzHB5LoFGp5N9VXwr6uzasblzVTDE4koxZXC8CaSHZi
- F7keSXHApPpRHcAiuQAmudkl67jp1ZyvsLMfTgYzITAhM+/6/9jqXhzFJwZ2Wf+Ro71l
- t2wA==
+ d=1e100.net; s=20260707; t=1798043133; x=1798647933;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=V4hbzhmcTdvF1vVJBDH3yS0HdipEn4HviKcz94RFlJ0=;
+ b=YYplqBjCC+fKDy1EeayGyvXrLe6/A6w0YuTPMmruACKSlK9qBKyJoz5t4zxz3UaK8z
+ nt5RuRZkP6i3/xUy4nSDl0QBytryVup+Fq2P/R3VYmyueb54wQSi2NGfUOrNuCW+lgJg
+ Hl743SaDaG6vUFH169aq6RsQ9EQ1eHbd8FCRK1zXPR3+Chdx2Sj2GrfZ0SHL0WGlpB0X
+ +4VvTLE568AdkOSkmJEdD5y41Y3qKR+RZbIAwdLXDz62wgAb4GHrZIMfqUyWeOifwL/6
+ 7P8mk3rDFYp2TXO9yQbVS7hCAZNxu36cCXMnBBUFlklH3ehRsJ4li0sL57RxqfWN6fOX
+ IhTg==
 X-Forwarded-Encrypted: i=1;
- AL+hErGJHodlhNuc+muf9mUlfl7COP/wPi9F65AG037u/HSr2MpE15CDt3Hj50cxHGK8YlhthvnjzT+L4g==@nongnu.org
-X-Gm-Message-State: AB4q+uG3raGwFlMKF3byWvLCjL4IQoVb+lj12kvbsyc+6ylRHzQlAzUi
- oy2Gj3nr4Z+fKw/7b9EP+ysNa14wIXAIIiZjLTJwwrmwRNMUL6kbi9EY5aBIxffDfEA=
-X-Gm-Gg: AZFdTZdb9k7fBJtmFLpASbKCNdMQ0QOb2POMvZswyla3mItWh/0sZdc+riXQNlMcvKY
- FeLUNE1P+eYsHBFlU/cSnaYDLHTt10JFDIZOaPlxfb0KBih/SHPHqavJu1pvxZRydgUdE/VcGAz
- WVEqx16cerzDLygHe8W63DaGdvAzPqIPvH1FOTRk2KQtVSFvZcUa7dfkblin+jbFh7sXadsS7Hi
- BO03OFF6OvG+1N+kEKXVYi5EW7+7VYjvRx1SCia/7nLFSP0VLuUZCv+uOd8b5ogtVW6PtBxKGy8
- YH0fxnNR36ZOmuhw0Mf6yUxzb3lMO7NzMyjE0TT03FOr58+ylrS33oXk1JfcyK9TK+jv7QzT2JM
- XDebcsylkU9TQ8fGNCIo5Ut9Xt8h834yR4bDEpqElU2Df7bGW6tXHCKfMGrA5XXEsWqJgxdFDuz
- fN+IqM3GP0Yitaxc3FIgUSwfMjzmv8aKq5MqsRP+jM5RUo0Ncrthp+ynirOi9ooGUgv5xL9q2Ev
- fE5KzjIs7vp0fwfLDXytczVdMUmcPgahsNaLoZQpsGz0jEeAmddJAxWNXZ16ibPweQ/orWf+MPS
- Fny3l9WY7tttnok1iVkGUhTMcs2WOm+psmO05KRemECBuOUDWj0H2ZA=
-X-Received: by 2002:a05:6000:2382:b0:4ef:dad9:5848 with SMTP id
- ffacd0b85a97d-4f00dee9fbdmr11965512f8f.35.1798040695116; 
- Wed, 23 Dec 2026 07:44:55 -0800 (PST)
-Received: from [127.0.1.1] ([2a10:d582:31e:0:66d4:a5ec:4a17:de30])
+ AL+hErHVKZQbCBLLcLcuCofmECYCct1xHqSXs2g8FQJtNAoCfd67ffomDzpzZsYirsNblPUYR9MxJVTEqA==@nongnu.org
+X-Gm-Message-State: AB4q+uGJT1vQbH2Dhy865z9CzEh6JI4vCU5tPKkpa6AEpk/cINYgN1hz
+ CPCY5D4LeC/u/+IoQf0hb1C+YXEtxqSy7OoPZAgQj9XWPj0LWNIwAxmVQGPsMMz8DkiKjy6vIAx
+ VpJTX7TSqyPMUZZGMUPKLuDAS+D6grYYfEFL22iPWRQ3J8qXjm7RM5g==
+X-Gm-Gg: AZFdTZfL1Ubry1/lyQ+UPt4P0LYk8rc3yI1v1GmptEiAdz7TNTil2EKxt2PQCVxDrHo
+ bfUfpwqn8+U8xf5AQ31CJAWaAdiJMbUJaBRcOPI7bRXK5EBJF4I3kgHtAz3SWUuclZAnQ7hrlpE
+ cVkjCHgXrK7uL9CFxUwqWiu2KEcyDYf2tDVl57AXUNoInE7szJQ0O4gJDcl/lzDUzngX6xSjrnp
+ G1+0tkKxk85aErmaD6zO2BRrWKkeBl9Gl3qpXXXAh56zXGzcm/gyG12tz+AvZ3QzkIEBAoqZV6L
+ g05FiwO/e3ezCSOdQxPlBahRYrDB7EhOvTPuDtmJeTi8k8g+IhabJxRo46erBtLdaB/M56CLof+
+ Id/FC4BdkXThLkYvFP/etdaEHBJVAAGn1+3F9Hh6IeIH9UFzOyMo42/vju/BieEfUPaGEmom+pD
+ MwgW3TIMH1PmojcWNOvCYJvaqGEg==
+X-Received: by 2002:a05:600c:8692:b0:4bd:d4b4:caf with SMTP id
+ 5b1f17b1804b1-4bdd522ffa5mr53645015e9.11.1798043133359; 
+ Wed, 23 Dec 2026 08:25:33 -0800 (PST)
+X-Received: by 2002:a05:600c:8692:b0:4bd:d4b4:caf with SMTP id
+ 5b1f17b1804b1-4bdd522ffa5mr53644675e9.11.1798043132818; 
+ Wed, 23 Dec 2026 08:25:32 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
+ ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4efd74898d5sm24616626f8f.25.2026.12.23.07.44.54
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 07:44:54 -0800 (PST)
-From: Jim MacArthur <jim.macarthur@linaro.org>
-Subject: [PATCH v4 0/2] Add partial support for SMMUv3 Root registers
-Date: Wed, 23 Dec 2026 15:44:48 +0000
-Message-Id: <20261223-jmac-smmu-root-registers-v4-0-8bde347fe9e6@linaro.org>
+ 5b1f17b1804b1-4bda46c0163sm275671575e9.3.2026.12.23.08.25.31
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 23 Dec 2026 08:25:32 -0800 (PST)
+Message-ID: <17625ecc-5638-4227-88fc-2ab2c8633e1d@redhat.com>
+Date: Wed, 23 Dec 2026 17:25:30 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAHDsK2sC/32Oyw6CMBREf8V0bU0fUMCV/2FclHKBGqHmFhqN4
- d8tGqPGyHKSmXPmRjygBU+2qxtBCNZb18eQrFfEtLpvgNoqZiKYUJzxlB47bajvupGicwNFaKw
- fAD2tTFJzEFrJMiVxfkao7eWB3h+e2Y/lEcww8+ZGG5cOrw934HPvpVH/NYFTRiHLIc+zopJJt
- jvZXqPbOGzI7AniTeJi4XAQkVQYYLXSOmXFL0l+kpY+yUgqE6VzbdKiVNUXaZqmO1fa5ZFnAQA
- A
-X-Change-ID: 20261015-jmac-smmu-root-registers-dc4f1e2a63b5
-To: qemu-devel@nongnu.org
-Cc: Eric Auger <eric.auger@redhat.com>, 
- Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org, 
- Leif Lindholm <leif.lindholm@oss.qualcomm.com>, 
- Gustavo Romero <gromero@redhat.com>, 
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
- Jim MacArthur <jim.macarthur@linaro.org>, 
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 21/28] hw/pci: Add sec-sid property to PCIDevice
+To: Tao Tang <tangtao1634@phytium.com.cn>,
+ Peter Maydell <peter.maydell@linaro.org>, Eric Auger <eric.auger@redhat.com>
+Cc: "Michael S . Tsirkin" <mst@redhat.com>, qemu-devel@nongnu.org,
+ qemu-arm@nongnu.org, =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?=
+ <philmd@oss.qualcomm.com>, Mostafa Saleh <smostafa@google.com>,
+ Chao Liu <chao.liu@processmission.com>, Chen Baozi
+ <chenbaozi@phytium.com.cn>, Jim MacArthur <jim.macarthur@linaro.org>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-X-Mailer: b4 0.17-dev-6be7c
-Received-SPF: pass client-ip=2a00:1450:4864:20::42e;
- envelope-from=jim.macarthur@linaro.org; helo=mail-wr1-x42e.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+References: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
+ <20261215100056.3409411-1-tangtao1634@phytium.com.cn>
+From: Eric Auger <eauger@redhat.com>
+In-Reply-To: <20261215100056.3409411-1-tangtao1634@phytium.com.cn>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: mDRrKmnDBNuIFxi2GeFLF7fmJ1f2A0OhS1kczshz2lU_1798043133
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=eauger@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -38
+X-Spam_score: -3.9
+X-Spam_bar: ---
+X-Spam_report: (-3.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.106,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -110,69 +117,91 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is preparatory work for further SMMUv3.3 features including RME-DA.
-We are adding in patches originally authored by Pierrick Bouvier 
-<pierrick.bouvier@linaro.org> and Gustavo Romero <gustavo.romero@linaro.org>
-in a way that will avoid conflicts with Tao Tang's current SMMUv3 Secure
-state patches. Since Root registers do not use the banking system, this
-should only conflict around the offset check near smmu_write_mmio and
-smmu_read_mmio.
 
-Signed-off-by: Jim MacArthur <jim.macarthur@linaro.org>
----
-Changes in v4:
-- Migration state added for new SMMUv3 Root Control registers
-- Offset of the Root Control page is now a property of the SMMUv3,
-  set by x-root-control-offset. The previous x-root flag is removed.
-- Specific trace functions have been added for Root Control page
-  reads and writes.
-- Correction of ROOT_GPCBW to 64 bit.
-- Offsets into the Root Control page for smmu_read_* and smmu_write_*
-  now correctly have the RCP offset subtracted.
-- Link to v3: https://lore.kernel.org/qemu-devel/20261126-jmac-smmu-root-registers-v3-0-b46a8ac59b6d@linaro.org
 
-Changes in v3:
-- Added missing header to sbsa-ref.c.
-- Link to v2: https://lore.kernel.org/qemu-devel/20261125-jmac-smmu-root-registers-v2-0-9ce0f6aa5097@linaro.org
+On 12/15/26 11:00 AM, Tao Tang wrote:
+> Arm SMMUv3 uses a SEC_SID (StreamID Security state) to determine the
+> security state of the programming interface that controls a transaction.
+> The architecture explicitly states that the association between a device
+> and its SEC_SID is a system-defined property, not something derived from
+> the physical address space.
+> 
+> We need a way to represent this system-defined SEC_SID for PCI devices
+> if we want to implement SMMU's Secure state. So that SMMUv3 can select
+> the correct register bank and configuration when handling their streams.
+> 
+> This patch adds a new char *sec_sid field to PCIDevice, together with
+> a "sec-sid" QOM property. The property is intended to carry the
+> platform-defined SEC_SID for the device; for now only Non-secure and
+> Secure security states are supported.
+> 
+> Use a string property and validate it in pci_qdev_realize() before
+> registering the device. Accept only the case-sensitive strings
+> "non-secure" and "secure" when the property is set.
+> 
+> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
+> Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
+> Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
+Reviewed-by: Eric Auger <eric.auger@redhat.com>
 
-Changes in v2:
-- More named constants for SMMUv3 register layout.
-- x-root flag for Root registers; off by default, forced on for sbsa-ref
-  machine.
-  This controls the allocation of the extra 64KB page for Root registers.
-  (Thanks to gromero@redhat.com for the example code)
-- Root registers are cleared on SMMU reset.
-- smmu_read_mmio_root renamed to smmu_read_root, similar for write.
-- A couple of other typos raised by the review of V1.
-- Link to v1: https://lore.kernel.org/qemu-devel/20261016-jmac-smmu-root-registers-v1-0-e78e8879d347@linaro.org
-
----
-Jim MacArthur (1):
-      hw/arm/sbsa-ref.c: Increase SMMU space for Root registers
-
-Pierrick Bouvier (1):
-      hw/arm/smmuv3: define Root registers and x-root-offset flag
-
- hw/arm/sbsa-ref.c              |   4 +-
- hw/arm/smmuv3.c                | 303 ++++++++++++++++++++++++++++++++++++++++-
- hw/arm/trace-events            |   2 +
- include/hw/arm/smmuv3-common.h |  26 ++++
- include/hw/arm/smmuv3.h        |  14 ++
- 5 files changed, 347 insertions(+), 2 deletions(-)
----
-base-commit: 096b0687e608d8b29fb16768af27c46bb4a44da1
-change-id: 20261015-jmac-smmu-root-registers-dc4f1e2a63b5
-
-Best regards,
---  
-Jim MacArthur <jim.macarthur@linaro.org>
+Eric> ---
+>  include/hw/pci/pci_device.h |  3 +++
+>  hw/pci/pci.c                | 14 ++++++++++++++
+>  2 files changed, 17 insertions(+)
+> 
+> diff --git a/include/hw/pci/pci_device.h b/include/hw/pci/pci_device.h
+> index 5cac6e16886..6e6c49fdd19 100644
+> --- a/include/hw/pci/pci_device.h
+> +++ b/include/hw/pci/pci_device.h
+> @@ -187,6 +187,9 @@ struct PCIDevice {
+>      uint32_t max_bounce_buffer_size;
+>  
+>      char *sriov_pf;
+> +
+> +    /* Arm SMMU SEC_SID */
+> +    char *sec_sid;
+>  };
+>  
+>  static inline int pci_intx(PCIDevice *pci_dev)
+> diff --git a/hw/pci/pci.c b/hw/pci/pci.c
+> index 57072590b11..7b6b4509e5f 100644
+> --- a/hw/pci/pci.c
+> +++ b/hw/pci/pci.c
+> @@ -107,6 +107,13 @@ static const Property pci_props[] = {
+>      DEFINE_PROP_STRING("sriov-pf", PCIDevice, sriov_pf),
+>      DEFINE_PROP_BIT("x-pcie-ext-tag", PCIDevice, cap_present,
+>                      QEMU_PCIE_EXT_TAG_BITNR, true),
+> +
+> +    /*
+> +     * System-defined, statically configured SEC_SID for this PCI device, used
+> +     * by Arm SMMU. Only support "non-secure" and "secure" security states.
+> +     */
+> +    DEFINE_PROP_STRING("sec-sid", PCIDevice, sec_sid),
+> +
+>      { .name = "busnr", .info = &prop_pci_busnr },
+>  };
+>  
+> @@ -2287,6 +2294,13 @@ static void pci_qdev_realize(DeviceState *qdev, Error **errp)
+>      bool is_default_rom;
+>      uint16_t class_id;
+>  
+> +    if (pci_dev->sec_sid && strcmp(pci_dev->sec_sid, "non-secure") &&
+> +        strcmp(pci_dev->sec_sid, "secure")) {
+> +        error_setg(errp, "Invalid sec-sid value '%s'; "
+> +                   "expected 'non-secure' or 'secure'", pci_dev->sec_sid);
+> +        return;
+> +    }
+> +
+>      /*
+>       * capped by systemd (see: udev-builtin-net_id.c)
+>       * as it's the only known user honor it to avoid users
 
 

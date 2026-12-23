@@ -1,100 +1,117 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC5B606A333
-	for <qemu-arm@archiver.kernel.org>; Tue, 22 Dec 2026 22:16:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EF9B606A31A
+	for <qemu-arm@archiver.kernel.org>; Wed, 23 Dec 2026 06:53:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=YthX1Bkq
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=m7rZtWXf
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xg89B-0002VY-00; Tue, 22 Dec 2026 17:15:53 -0500
+	id 1xgGEA-0002w5-M2; Wed, 23 Dec 2026 01:53:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xg895-0002TA-ME
- for qemu-arm@nongnu.org; Tue, 22 Dec 2026 17:15:47 -0500
-Received: from mail-pf1-x435.google.com ([2607:f8b0:4864:20::435])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xg894-00073E-21
- for qemu-arm@nongnu.org; Tue, 22 Dec 2026 17:15:47 -0500
-Received: by mail-pf1-x435.google.com with SMTP id
- d2e1a72fcca58-8f23e273f34so603492b3a.1
- for <qemu-arm@nongnu.org>; Tue, 22 Dec 2026 14:15:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797977744; x=1798582544; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=M2dK5REcEgsemA65DJvktC+l7hz0TqVD/l6dySiz1dY=;
- b=YthX1Bkqr3fPdgd4zVslA4m6p8o0My4BVgvc2pkoAK0qDgxvqAbNUIwwilNE3voMFJ
- CQ18MDwGJFJVjPsrybyaHN3AZlYQoYL/5ec9ViVTNcnFnWlrYtad9sh4cQP2bznif5Li
- /bzhcptyK9FyI5XVubgA/atyCFvIjdAHtFXsPuohZtyYYYTZomnamiWYC4GvenHkgmY/
- 9zi2QckuL4n86+J5fnYzyf4nG3Qwb8Y4HBNp4Z2kBzXvJaoC5/6Wl8w/E5gpz0OvJxG0
- GvyYXPXcvzj5gKFUmMzLPc8PAtRzpcqMgxXDeqYfxfHT/epRN7NqzFAHnuPb3ggzXP2D
- UmKg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797977744; x=1798582544;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=M2dK5REcEgsemA65DJvktC+l7hz0TqVD/l6dySiz1dY=;
- b=eXH+/LnS152padQ4/jLtkrsq0i9MYY9u8iA1Ynh6Y73xuv6Id/ICKdPqOb3HzzYDCd
- qN+BpDL/teUqSMm3RDg5CXYv8JjRmfjzH6PEx1QMisxQ4SnCuBZjaLn51d/TguOkRypW
- OLGYteHqn+tSJe1gfTZv4Y3MtImf3AmDw6s3UwUrNQ85vEUqfi0c20FxxBhI6a/oc+YG
- eeXTgGmRU0N9DxJxoK+05vSh6imDuMqv8R+jhrpoO197z14ovnxq8q4JAClP7aROWa81
- n4vz13RoqJwB9d51HBCg9QX+bQsldCP1Sh/syQvfUTfQ6uSn09Bqt+KSjxuf8qx++A89
- nR4Q==
-X-Forwarded-Encrypted: i=1;
- AL+hErHEDqUnEDW07P+gXY7jJXQx+yv+Uj/gQPO8JyrRLEddp6dYfInKJcwNjIH+O7efa0FnqgVb3QD/Hw==@nongnu.org
-X-Gm-Message-State: AB4q+uFQJcXNYzLeGEOKeaPaWYnh+XmyrZXO8qzxWdiAXoX7TmZYnvHB
- IoCuDIyi2XHg4rEmLpGodxVIhcg6t4p1O8dxediDsjuB802J7ydP8R67gU0HGgSHhGo=
-X-Gm-Gg: AZFdTZe94PRvGNAE2YF5sTiCNPYNl/T/JqW+t6Za1TFDBzFt056UU1xZb76QKVuLK4M
- ryHUDu5vTJD5vQLSYuCCt09ofqYxlxDBifrlvHO1Uqo50MDt/CgpcEEFEDgbK0fFleabZsfKBC+
- 7jeJ142SuegpFxBBR5hKZCiTdsbqvqWVFdq4+19jAalbdfaR2IGTkkxSJ1XK9fb9IvQV2cGGP/7
- mcHvbpTxDiciFj1fkh/TzOgoy7M/cd+dqSI5p+uXpNeymSM2ShvmQml8iCsJy0rtMKKKNlPa7VK
- EX+8d1oRIJlTG6/kxycBP+q04cSQ9hmm6NKYWiozsQ7oqWS9rsewimrMseJtYDfC3EPOnFTtb+K
- 2tH3++w9EfZHqxOZAQmlpsuTWuT4tWqd2BLOQSoBF6MxIFRwzlL0wDY6Rn3/ixi3Pt2Wf4W5c99
- gVFZCitjHsg/JeMMN9Vkb4mqjDVM+QUBiI3v6F2/h0v6OPsoAEnl6+f8uIxq12Er+EV2yGHt0Sd
- OhW/+PdPkI5A5J+KHx9dmfCR/mI75kZEMyl1DkQ5AEazjt6vi/ZOsSDkxba+koLsMHSnIlyYu/C
- nxa7YP3n1B9ZXtgAIRwRVq089GrxL4MFge9B93pRULq9V/zmzCg44/bGBQsENSWBQ+UWnUH14aZ
- wr1lQoCQE5JMmaWU=
-X-Received: by 2002:a17:90b:4cc4:b0:3bb:7615:16ad with SMTP id
- 98e67ed59e1d1-3bbbb7c3c37mr3277499a91.38.1797977744058; 
- Tue, 22 Dec 2026 14:15:44 -0800 (PST)
-Received: from [192.168.10.140] ([180.233.125.199])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9b086e607sm18701990a91.7.2026.12.22.14.15.40
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 22 Dec 2026 14:15:43 -0800 (PST)
-Message-ID: <83dc388b-a1e7-49fc-bd05-bede8a4555a9@linaro.org>
-Date: Wed, 23 Dec 2026 09:15:37 +1100
+ (Exim 4.90_1) (envelope-from <tong.ho@amd.com>)
+ id 1xgGE8-0002vH-8c; Wed, 23 Dec 2026 01:53:32 -0500
+Received: from mail-westus3azlp170120001.outbound.protection.outlook.com
+ ([2a01:111:f403:c107::1] helo=PH8PR06CU001.outbound.protection.outlook.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <tong.ho@amd.com>)
+ id 1xgGE5-0001oA-GH; Wed, 23 Dec 2026 01:53:31 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ooRdlwXgOYwDJd6fd5cP/rjp/nWXuXm3j9EMTlTYuNw8iWX7AT9stYTd9DpN9U+5Rr6QeP7A5yd7UBLIL5o42CUnb3rcntNGMjVXQEeku/C+N796yVHmMUArrPRCET1i4qbMyYsvYpNJvHDoRCp6ziiZ3K5gPxBEbvuacdPLZbQur6kA/ZlFe820EOIeSW0XtAyC6FDD0d9zdmZNuKVxPOSWBu9LTQsCeM/SRZ83fB/bd45jdvhU5DvYlwbq6tSGTVHTx3Acylv5YBP6fXWEFDeev99b48EqljNOZ444Ax5vV994eSV80GE8lSKHtNExQNiEEM7Z76mEGjA9JMquMg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=flAEEaK4XQNLHwytWUX+r4JYOchpvmns7fG9ihVGgcg=;
+ b=hJc4/GVvGqqkehGbEvhs7rZY0gXnS82ewA/MFIj7JFDVU5Mk0Gu0C30oSkXBARw0l8iHEpzWFCc4h97kb++hF+qcSyA8cY31fAhmzH4NNloFnQ6D1D+bJYfGKEZ7vqoNeXQ633fjpb4mqYOVI50jJOpJC8blHRqQR7RdqK1B61NnbE3rc9S3w5kZPBRg0Rc22Ggvrilaertkz8I/mBN0aKSNCchOQpQ129UmVApgXtgLTxsveRfB1qclDFgm3FtNmIlAV1E+VnDvc/xbxrS3pmLaciSpc7MkABELalc29rzeXCX3es/DXzYgpe2/zOoTTEZLpip4+IwlOwSgItCdbg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=nongnu.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=flAEEaK4XQNLHwytWUX+r4JYOchpvmns7fG9ihVGgcg=;
+ b=m7rZtWXfcNsD5l/Ps6ZFc5F/2Jk+4XDKvlK+lqMLIx9Axx8OFDTcWCTN3Vr+5h4zYCXXXUklcohESbyjZxGKiwCEA4lu1q9a0pZV5722XZvgwNu/50HPu5pSyxhSWP1BwuU+ESJUcooby/zvT5mvhGNRsNVzssuW96rTF9k2D44=
+Received: from CH0P223CA0025.NAMP223.PROD.OUTLOOK.COM (2603:10b6:610:116::23)
+ by BN7PPF39B20C1D8.namprd12.prod.outlook.com
+ (2603:10b6:40f:fc02::6cc) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Wed, 23 Dec
+ 2026 06:53:23 +0000
+Received: from CH3PEPF00024581.namprd04.prod.outlook.com
+ (2603:10b6:610:116:cafe::2b) by CH0P223CA0025.outlook.office365.com
+ (2603:10b6:610:116::23) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Wed,
+ 23 Dec 2026 06:53:23 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ CH3PEPF00024581.mail.protection.outlook.com (10.167.252.27) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.13 via Frontend Transport; Wed, 23 Dec 2026 06:53:22 +0000
+Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 23 Dec
+ 2026 00:53:22 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
+ (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 22 Dec
+ 2026 22:53:22 -0800
+Received: from xhdtongh40x.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Wed, 23 Dec 2026 00:53:20 -0600
+From: Tong Ho <tong.ho@amd.com>
+To: <qemu-devel@nongnu.org>
+CC: Tong Ho <tong.ho@amd.com>, Niraj Gandhi <niraj.gandhi@amd.com>, "Peter
+ Maydell" <peter.maydell@linaro.org>, <qemu-arm@nongnu.org>
+Subject: [PATCH] target/arm: Fix AT S1E*W + HD to permit writes to clean DBM
+ pages
+Date: Wed, 23 Dec 2026 06:52:33 +0000
+Message-ID: <20261223065233.2571085-1-tong.ho@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/24] accel/tcg: Widen TranslationBlock::flags to 64 bits
-To: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, qemu-s390x@nongnu.org, qemu-arm@nongnu.org,
- qemu-ppc@nongnu.org, Anton Johansson <anjo@rev.ng>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-References: <20261126233604.67722-1-philmd@oss.qualcomm.com>
-From: Richard Henderson <richard.henderson@linaro.org>
-Content-Language: en-US
-In-Reply-To: <20261126233604.67722-1-philmd@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::435;
- envelope-from=richard.henderson@linaro.org; helo=mail-pf1-x435.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PEPF00024581:EE_|BN7PPF39B20C1D8:EE_
+X-MS-Office365-Filtering-Correlation-Id: af9ede22-9a87-416e-fd88-08df60c16fc6
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|56012099006|11063799006|6133799003|18002099003|261102123227099003|261009223027099003|261021123027099003|261021121427099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info: ytYn2DWIPnx38mX0jKhA26nozRgT84BXhM4cIbpPSyqk85tWrQAs2Om6OoZ+wTzilxlHHsDJi0QRnEavCS9E9c2QgPOIFFHdb+hTRme5rysxgXPjj0FRuAh1iLTA9GjyUK2KmctfNss+rgrJalJUiMkE/lil2TeV0sJ954bXgP2Ky6LHPVTCa5YJmQKTZ/zIjz1jxAYcvbyyFEFwVMKs7APZlCoGZ4PoeqtzWaaWvM/+gPuor23UnIqp9pvJxeOqXjEfsSqEVhKqvJlVaplv1v/seya3IRCwQoJY0qF4n3G2J+ZSa+SgeSLqYUd3WxLU9lGTwkFSJ79gyzF+iXKi8vQ/kitrl1l23jK3VOFMkMdErJ09NK0/xnuC7nw4AlEH0soPgTNQzfNSsWF9qaQdHZfUEkKTcpjdqMDjNXuWMaLHkvlQLxdFjdfm/+iAzEMf+FGjk7U29tiWtNQ+8b8tSpoAdORlzcu/AvUc22jTMrCnlJu9H17/MHnhCYtVIw4/tsBIhy6AsH9saKzVO6Kjhr5LnKRuQeQCCha+rKNLOcXh1UPzzaHklxs0Unrdy1DnFDASdfhuu9u1apEkojzpCPvnFusq2Q3F1qgOY0xUU2hjfQoX5jiLqL79Le09t+gcVgeDhj8Yc8Ltw25J3cxWtWnCWbiGKMaW2YEZdkbHtuT1rhtPG8mrBZ3P0exRs6/ZGllWdYuWExhJ5CFF67drBw==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(56012099006)(11063799006)(6133799003)(18002099003)(261102123227099003)(261009223027099003)(261021123027099003)(261021121427099003)(261026121527099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: ckirBm/2uwYym6UB7SXpONcd2X+yk3MXmKcu+BJ5TOZXstZO5Hw23td2BqKEaYFHFpRXRVN+PEgEIfdRqEcFbeqG6FziheyWks8zxBoxpqslpeHgb/DmAXH7lyU6GP7Syu75RmUQFulEXRIDMiHF1DSVw58wgMOHHiYDVNtwYHB95fTVVx+UlOEmwj1RggM9hv2rr3feLPhNZ3hLbxX+h5y4tkjeo8GQAhSYbAs+pAazMe80UTNMshB9pHGatVM6IuYBd0KktvPwPrTsND89C95+t7lRsU9jscqHYgnejfSN2pe7Aww2QbajNRkTfe389u5HPIaSLNSsDuoRreHFcyjU7m+wTXJTkuoNe4nggvtvEnkI5odKG3KYgSwuSXcydHffao/C3Xbt/ejpvHGrhEY5sn0QoFcM+gsVqygYNFPxxp99iek0KgBxoRoa+Gf3
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 06:53:22.9591 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: af9ede22-9a87-416e-fd88-08df60c16fc6
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: CH3PEPF00024581.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN7PPF39B20C1D8
+Received-SPF: pass client-ip=2a01:111:f403:c107::1;
+ envelope-from=tong.ho@amd.com;
+ helo=PH8PR06CU001.outbound.protection.outlook.com
+X-Spam_score_int: -31
+X-Spam_score: -3.2
+X-Spam_bar: ---
+X-Spam_report: (-3.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.106,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -106,51 +123,74 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/27/26 10:35, Philippe Mathieu-Daudé wrote:
-> Wanting to support another MIPS ISA I realized all the target
-> flags are occupied. When that happen we use @cs_base as extra
-> jocker, but then I remembered we aren't restricted to 32-bits
-> anymore and can convert TranslationBlock::flags to uint64.
-> Hence this series. Doing so I noticed RISCV MISA handling
-> could be a bit simplified using full cs_base jocker card.
-> Notes taken while auditing uses also committed.
-> 
-> Philippe Mathieu-Daudé (24):
->    target/arm: Widen CPUARMTBFlags::flags to 64 bits
->    accel/tcg: Update stale TranslationBlock::jmp_lock comment
->    accel/tcg: Widen TranslationBlock::flags to 64 bits
->    target/arm: Update TB flags split comment for 64-bit tb->flags
->    target/alpha: Use 64-bit TB flags
->    target/avr: Use 64-bit TB flags
->    target/hexagon: Use 64-bit TB flags
->    target/hppa: Use 64-bit TB flags
->    target/i386: Use 64-bit TB flags
->    target/loongarch: Use 64-bit TB flags
->    target/m68k: Use 64-bit TB flags
->    target/microblaze: Use 64-bit TB flags
->    target/mips: Use 64-bit TB flags
->    target/or1k: Use 64-bit TB flags
->    target/ppc: Use 64-bit TB flags
->    target/riscv: Use 64-bit TB flags
->    target/riscv: Partially revert use of tb->cs_base
->    target/rx: Use 64-bit TB flags
->    target/s390x: Use 64-bit TB flags
->    target/sh4: Use 64-bit TB flags
->    target/sparc: Use 64-bit TB flags
->    target/tricore: Use 64-bit TB flags
->    target/xtensa: Use 64-bit TB flags
->    accel/tcg: Update TranslationBlock::cs_base description
+In FEAT_HAFDBS with HD (TCR_ELx [40] or VTCR_EL2 [40]) enabled, insn
+AT S1E*W/S12E*W should report write permitted (PAR_EL1.F = 0) when
+translating a clean DBM page marked as read-only, but skipping PTE
+update.
 
-This patch set now has conflicts with master.
-Would you refresh please?
+Until now, this "promotion on write-check" is only handled when the
+check is triggered by an actual store operation, which is required
+to also update PTE.
 
+Signed-off-by: Niraj Gandhi <niraj.gandhi@amd.com>
+Signed-off-by: Tong Ho <tong.ho@amd.com>
+---
+ target/arm/ptw.c | 28 +++++++++++++++++++++++++---
+ 1 file changed, 25 insertions(+), 3 deletions(-)
 
-r~
+diff --git a/target/arm/ptw.c b/target/arm/ptw.c
+index d6ccc86113..64d3d52801 100644
+--- a/target/arm/ptw.c
++++ b/target/arm/ptw.c
+@@ -2290,15 +2290,37 @@ static bool get_phys_addr_lpae(CPUARMState *env, S1Translate *ptw,
+                 new_descriptor &= ~(1ull << 7); /* clear AP[2] */
+             }
+         }
++
++        /* Extract attributes from the (modified) descriptor */
++        attrs = new_descriptor
++                & (MAKE_64BIT_MASK(2, 10) | MAKE_64BIT_MASK(50, 14));
++    } else {
++        /*
++         * For AccessType_AT, the same HD-qualified pre-emptive set/clear
++         * of AP/S2AP bit (ARM DDI 0487N.a, section J1.2.702,
++         * AArch64_S1DirectBasePermission) is still needed, but only
++         * for calculating and reporting of access permissions to
++         * PAR_EL1 and not for updating the PTE.
++         *
++         * So modify 'attrs', not 'new_descriptor'.
++         */
++        attrs = new_descriptor
++                & (MAKE_64BIT_MASK(2, 10) | MAKE_64BIT_MASK(50, 14));
++        if (param.hd
++            && extract64(descriptor, 51, 1)) { /* DBM */
++            if (regime_is_stage2(mmu_idx)) {
++                attrs |= 1ull << 7;    /* set S2AP[1] */
++            } else {
++                attrs &= ~(1ull << 7); /* clear AP[2] */
++            }
++        }
+     }
+ 
+     /*
+-     * Extract attributes from the (modified) descriptor, and apply
+-     * table descriptors. Stage 2 table descriptors do not include
++     * Apply table descriptors. Stage 2 table descriptors do not include
+      * any attribute fields. HPD disables all the table attributes
+      * except NSTable (which we have already handled).
+      */
+-    attrs = new_descriptor & (MAKE_64BIT_MASK(2, 10) | MAKE_64BIT_MASK(50, 14));
+     if (!param.hpd) {
+         attrs |= extract64(tableattrs, 0, 2) << 53;     /* XN, PXN */
+         /*
+-- 
+2.43.0
+
 

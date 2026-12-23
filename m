@@ -1,80 +1,80 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA296606A339
-	for <qemu-arm@archiver.kernel.org>; Wed, 23 Dec 2026 13:25:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7993E606A31A
+	for <qemu-arm@archiver.kernel.org>; Wed, 23 Dec 2026 13:28:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ejo8eqEq
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RE4+4tlv
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xgML5-00071R-43; Wed, 23 Dec 2026 08:25:08 -0500
+	id 1xgMOT-00081B-Tx; Wed, 23 Dec 2026 08:28:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xgMKz-0006xZ-I5
- for qemu-arm@nongnu.org; Wed, 23 Dec 2026 08:25:02 -0500
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xgMOR-00080N-Ot
+ for qemu-arm@nongnu.org; Wed, 23 Dec 2026 08:28:35 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xgMKx-0006UC-16
- for qemu-arm@nongnu.org; Wed, 23 Dec 2026 08:25:01 -0500
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xgMOP-0007xe-I7
+ for qemu-arm@nongnu.org; Wed, 23 Dec 2026 08:28:35 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1798032297;
+ s=mimecast20190719; t=1798032512;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=3EPLYGIGEQxGeYveoDut2IX1kxzOZCX1Qpuvpk25S8k=;
- b=Ejo8eqEqRjanP38QprrxtVbHOjaLSFV7T4VFCI+34DnphcC++8Z7a6YULaeOipxUSc3Nw+
- Vy7fYx/4bLTmssdoqhFVtM/wY7NP56pWkFlkFqQxLRZNBpXOSmvHC0a3j3y3g8GhAHKN91
- rjjjv2ztlk/vHMZ6BKFkn2Knsc4HuR0=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=E3suChIJBaglyVQ7gVKMBjywyu9VY+D2rRSJtYVifMw=;
+ b=RE4+4tlvb6MAKe8Mz8zzuNIJbr7LhMLgm3WHfYfyYZeWu0DlxfI6Qm/RuRPiHCB5JBPZpL
+ h/5XfbFPdtgr8AtOTnjt5SJ54K881zEgt8iKs8ay8Bki0ay2Au73oUpsRq9hN2A2ujNF1K
+ wEWlZtvs6E8VfJDOQ0AmykAz35PPqRk=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-168-8reEmT5lNtmIZhC0db7jYA-1; Wed, 23 Dec 2026 13:24:56 +0000
-X-MC-Unique: 8reEmT5lNtmIZhC0db7jYA-1
-X-Mimecast-MFC-AGG-ID: 8reEmT5lNtmIZhC0db7jYA_1798032295
-Received: by mail-wr1-f69.google.com with SMTP id
- ffacd0b85a97d-4ef907d580bso1482993f8f.1
- for <qemu-arm@nongnu.org>; Wed, 23 Dec 2026 05:24:55 -0800 (PST)
+ us-mta-296-nzbv-LZTP86ySxGAA8xWqQ-1; Wed, 23 Dec 2026 13:28:31 +0000
+X-MC-Unique: nzbv-LZTP86ySxGAA8xWqQ-1
+X-Mimecast-MFC-AGG-ID: nzbv-LZTP86ySxGAA8xWqQ_1798032510
+Received: by mail-wm1-f69.google.com with SMTP id
+ 5b1f17b1804b1-4994d67d0e3so15385525e9.2
+ for <qemu-arm@nongnu.org>; Wed, 23 Dec 2026 05:28:30 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798032295; x=1798637095;
+ d=1e100.net; s=20260707; t=1798032509; x=1798637309;
  h=content-transfer-encoding:content-type:in-reply-to:from
  :content-language:references:cc:to:subject:user-agent:mime-version
  :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=3EPLYGIGEQxGeYveoDut2IX1kxzOZCX1Qpuvpk25S8k=;
- b=gUBpDvo01iFkNn7vVz7dKyRI7ZWr0vh2phnVutF3uwPqsOA2JPd2/TJxyT9eMloLhz
- IVL/AFNEifdaDTHyGHvcCdW7Dq81TgEncjbB1GqYV6kVVXTRhkvPgFqkT3Rc470FxnYe
- nMrQO0LCux+MvtNcxSkNY6bGtkLoAsaNAFhBTOew94KUzpC9FtI8NXkghlFmawT2y8D3
- HLGKW8Jo0TXNpnZZTpcCU7nPFgVGKccmiVTq9hDrkclAcAuP/8MbzguIoziv1Be6gvIw
- Mb2q6Gpc2BwhLnwAbejffByEIAeTX29cxsk01GcL8/6ecUSDQ4FMWI8EDvfZadw1+2Jq
- 5DSg==
+ bh=E3suChIJBaglyVQ7gVKMBjywyu9VY+D2rRSJtYVifMw=;
+ b=fpUVan7LHlJFD161cYGQzreNXtwvKg8myBy0O9x1wqNaVYMtBCnHSwevsitu/liJwU
+ ciw/w5HaVoRBJauivR7B2AcygYvGej3kTqExkJ6X1LT8IIRHJRQFkYd08Sx3WXnJsSzP
+ TRpLESXL88rU8nDBdHN0qr/nD2AM8WejZa3aN4P0fd4fRDSgyK7A83DxM7LwIL/3l8C0
+ Ye1Ce+6RzUBmin7RVWiiWdWru+Jc0mg6Db0Tesa2ePeK9LdAtyhnddFkRFIXeT1AGfWk
+ ScqYB2asn6pR2enorML1S5W1pGqx8q2oxVq5jCdvIm1hN+u4Ag70DIG2dootgcyiKIso
+ D6vw==
 X-Forwarded-Encrypted: i=1;
- AL+hErHXjb3VXQ/53a3JMshiGZytI6Y9cR246U6GrAGh3XEKS7C/4ejkytiPUMDJFWZBIq5h8SCVTDEFZA==@nongnu.org
-X-Gm-Message-State: AB4q+uGrOv4yF8z0ejcHc5fRY7/fJxRE+sTgzHks79Q1J6bqCDlEAyxt
- IvaBe3T/QvZM2QWE2Fz9nuF5rJZlKN3sBi4lx2DOHE61U0jAe1pyEJOHd8uInR7VBFWJwc+wPbd
- s13rLNbJK2RU8ZhBCDFpZFD7Vn8qWaPOSgALtUxpNVtJy18Hrg6uv3Q==
-X-Gm-Gg: AZFdTZeWEy5M2AnmTLpB+V4NpaeNlLCeStW5QN6YevckQD9tAhfAE28Z/EvNWYkorIz
- +lJOstcxsNJFJLPdoZhLG0Uh+5s1/2LbMsKpMPv5pf1/NSU2KYW5rm+Pelxeq7JKBqiatwDZn0w
- iebKk9d5/5nR7SPo0X13wj/4ttaJgPPJ36IWWygOPSZuZcsOEVnKKI3cS5mHnXgre5l0maGzLEC
- u1G6/g6q/XTNOVJZCEWoBrLvm8Ido69aDGkTyowBsElu/R3ZWBx/ntDnxuBO3cEQbgiqqOlFY5h
- rkcd4DeJR3Afh7DsPLx9IGx51MAIP5TNWMOz0cf+OxtfHDlInp7ui2nosxvZQ5c0IKmT9tMMe4z
- CFL4I+2Df1CBX+F5AqiGZfx7lq0c6HvgGCVui6uyQ5LpuFkUmZUewel3IkLRnyYa4T+PJ4Wcc0z
- D1VpgovlnLYWiOAYxJhXDz9HtyJA==
-X-Received: by 2002:a05:600c:4e91:b0:4bd:b6b5:6a33 with SMTP id
- 5b1f17b1804b1-4bdcf8bd5f0mr101876055e9.7.1798032294811; 
- Wed, 23 Dec 2026 05:24:54 -0800 (PST)
-X-Received: by 2002:a05:600c:4e91:b0:4bd:b6b5:6a33 with SMTP id
- 5b1f17b1804b1-4bdcf8bd5f0mr101875725e9.7.1798032294416; 
- Wed, 23 Dec 2026 05:24:54 -0800 (PST)
+ AL+hErGw5ywXCztQLqOUA2DWJSWauIIcqP812hgRwVlwnGzpVOu5VllxjMT6J75+v4/7+aVDprodA/m6hA==@nongnu.org
+X-Gm-Message-State: AB4q+uGjvlXtCJvG4pJ504KdBwEqEBsfyNvO3/ulJy3VEFlPFKpzoHV3
+ Zp2xyYE9GG+WHS5tWHgG/PwpU5eD6diIljMgsuVFHCrsQuQ82/QAk/g31hTzBqiynrtd7O5utwa
+ aTIX6S56oBmz27XZ0Ex+F6uY4J5weZnKZ/ECfPIe7MgN9MjR9sCl+xw==
+X-Gm-Gg: AZFdTZfHBrVdPe50oU82TjUEPIuNkteo4qFSv1ARs9f5TKRPrEwfCZB9ljFxDQE0u3Q
+ o/WweHqGJAgzmJkjSGyo5NAUG6EkfLoBu8TBRtR5SQvAGSKXJxkd5CwKfmmEA000cXCRLa0gr23
+ Kkz3a7/PFynEBgTwuiobiofnpYa/td+0fAuYnmi7QPF/achqFHLDLqHxsF4uLMsI3m33v7wYpc9
+ xa5K6UZn2oXXn82J3+FU3ZDabVDD2mYM+PZQS1fIxPY25qtSQESAIRvyJOJUhLpsjqdLcn6dxhD
+ OlUEvMAZ4Sl8mhAmk0t3aGbLWCei6sQEqbqMfczTYjxqMqqwKbukCQEk772AuVQ0gt7QtFkwEk1
+ mreLoAFqRw5Yfh+mC8sVUSyT7qzBAYXpaOV4NyJvzNv5MQDzBBqPW1G6AH8XjyFxDqnibKY1Ou8
+ NdjHOvhEgtcwaF5voSz0lXbxACRQ==
+X-Received: by 2002:a05:600c:4746:b0:4bd:cc5a:d91 with SMTP id
+ 5b1f17b1804b1-4bdcf8ce812mr109018495e9.24.1798032509528; 
+ Wed, 23 Dec 2026 05:28:29 -0800 (PST)
+X-Received: by 2002:a05:600c:4746:b0:4bd:cc5a:d91 with SMTP id
+ 5b1f17b1804b1-4bdcf8ce812mr109017795e9.24.1798032509052; 
+ Wed, 23 Dec 2026 05:28:29 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
  ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ef02241455sm30969341f8f.23.2026.12.23.05.24.52
+ ffacd0b85a97d-4efbba2373fsm23595846f8f.27.2026.12.23.05.28.27
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 23 Dec 2026 05:24:53 -0800 (PST)
-Message-ID: <5647aca6-0775-48d7-a19a-896793583dcb@redhat.com>
-Date: Wed, 23 Dec 2026 14:24:52 +0100
+ Wed, 23 Dec 2026 05:28:28 -0800 (PST)
+Message-ID: <97ad58a5-a32e-4fc1-9443-ad3602fe5b2c@redhat.com>
+Date: Wed, 23 Dec 2026 14:28:27 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
@@ -92,7 +92,7 @@ References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
 From: Eric Auger <eauger@redhat.com>
 In-Reply-To: <20261208153936.1773531-22-khushit.shah@nutanix.com>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: Ezqshlfa25mwLkfXb-Ux3T8Aj2YVkTTn5vnPxjL4cyE_1798032295
+X-Mimecast-MFC-PROC-ID: oFbxSzMYdXNy7CQdPsBTeR2WTLfLWTrT7TfAQ7OlFBA_1798032510
 X-Mimecast-Originator: redhat.com
 Content-Language: en-US
 Content-Type: text/plain; charset=UTF-8
@@ -125,7 +125,7 @@ X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Khushit,
+
 
 On 12/8/26 4:39 PM, Khushit Shah wrote:
 > Report blockers for named CPU models in query-cpu-definitions.
@@ -152,7 +152,9 @@ On 12/8/26 4:39 PM, Khushit Shah wrote:
 >             "name": "graviton4-v1",
 >             "typename": "graviton4-v1-arm-cpu",
 >             "unavailable-features": [
-this is not necessarily features. I would rather use blockers or incompatible-idregs
+hum sorry this is part of the legacy and you cannot change the name. At least document that an ID reg incompatibility does not necessarily match with a feature.
+
+Eric
 
 >                 "SYSREG_ID_AA64ISAR0_EL1_RNDR",
 >                 "SYSREG_ID_AA64MMFR1_EL1_ECBHB"
@@ -210,9 +212,6 @@ this is not necessarily features. I would rather use blockers or incompatible-id
 > +         * ID regs synced to the check function so we only need
 > +         * to create it once.
 > +         */
-
-The sequence below is now repeated several times. See qmp_query_cpu_props_info in 20/21. Might be worth introducing an helper
-
 > +        oc_host = cpu_class_by_name(TYPE_ARM_CPU, "host");
 > +        if (!oc_host) {
 > +            goto finish;
@@ -231,8 +230,6 @@ The sequence below is now repeated several times. See qmp_query_cpu_props_info i
 > +        if (fd < 0) {
 > +            goto finish;
 > +        }
-end of seq
-
 > +
 > +        arm_cpu_class_check_missing_features(ARM_CPU_CLASS(oc), host_obj,
 > +                                             &info->unavailable_features);
@@ -262,8 +259,6 @@ end of seq
 >  }
 > +
 > +void arm_cpu_class_check_missing_features(ARMCPUClass *acc,
-same here, not necessarily features
-
 > +                                          Object *host_obj,
 > +                                          strList **blockers)
 > +{
@@ -297,8 +292,6 @@ same here, not necessarily features
 > +
 > +        /* check sveNNNN properties */
 > +        if (g_str_has_prefix(prop->name, "sve") &&
-what if sve is off. In that case we do not need to care
-
 > +            !g_str_equal(prop->name, "sve") &&
 > +            g_ascii_isdigit(prop->name[3])) {
 > +            bool model_on = object_property_get_bool(obj, prop->name,
@@ -416,7 +409,5 @@ what if sve is off. In that case we do not need to care
 >  /**
 >   * kvm_arm_steal_time_finalize:
 >   * @cpu: ARMCPU for which to finalize kvm-steal-time
-Thanks
 
-Eric
 

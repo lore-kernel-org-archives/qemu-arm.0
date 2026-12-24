@@ -1,71 +1,71 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47116606A31A
-	for <qemu-arm@archiver.kernel.org>; Thu, 24 Dec 2026 03:13:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85444606A31A
+	for <qemu-arm@archiver.kernel.org>; Thu, 24 Dec 2026 03:13:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JXdev4L/
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=frtq89yA
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xgZFD-0004Fp-5o; Wed, 23 Dec 2026 22:11:55 -0500
+	id 1xgZG2-0004ku-2K; Wed, 23 Dec 2026 22:12:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruslichenko.r@gmail.com>)
- id 1xgZF6-0004Df-T3
- for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:11:50 -0500
-Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
+ id 1xgZFe-0004OV-Dy
+ for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:12:28 -0500
+Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <ruslichenko.r@gmail.com>)
- id 1xgZF4-00073C-2H
- for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:11:48 -0500
-Received: by mail-wr1-x431.google.com with SMTP id
- ffacd0b85a97d-4ecce8cff9aso1707159f8f.1
- for <qemu-arm@nongnu.org>; Wed, 23 Dec 2026 19:11:45 -0800 (PST)
+ id 1xgZFb-0003qW-5Q
+ for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:12:20 -0500
+Received: by mail-wm1-x32c.google.com with SMTP id
+ 5b1f17b1804b1-4bdbf05de88so18051765e9.2
+ for <qemu-arm@nongnu.org>; Wed, 23 Dec 2026 19:12:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798081904; x=1798686704; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1798081937; x=1798686737; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=POkW6ptxt2mV84p4Qp/ZX9Bkyw5A5BzCKBMv4Q1wrO8=;
- b=JXdev4L/qXH9cNOVJm6tAXP33HT+khsBrDE2HCgyFfSZGxPmTmYo2QkhsHVukYxGDA
- hSTjm/PfCkgR7p7J/385y416JYTHJktqjXDQramvpE3wNgcwfytmgr0ZPzeZX/0h+m2+
- YeUMAywJIDALbuBxPMOKiAu36BC9MlXHV23VK4zQkZ4+5MZMI/AEC2VV+QpfOlsL5TF5
- I3Frqp6HQ82qmnD5V/j1spO1D8OlJku9atPqURA0eYEB5zkcpibGi+UGU7MfeJXn1rwz
- 4OdIxu7ZroQhW0NkkiUB2E3Acu955LtCXFv5cEuxo0LhZBGHvJwjD832ZWjuA7NP9i3f
- 2ojA==
+ bh=+kgQLEVN7Gua8TL5Mf8TmPnxK1h8IWKW6oLz1lZoSpI=;
+ b=frtq89yAPuZ9VZHjvfFGnM0ssA21MIZzDqaTRVQ3UDA8McuS6DO8A69Fl86w3LZGzF
+ 4audSIl3kiUssDrU5DUPL4q1+M8TOB8JvyZDXiEQicxGrQcgQ8wzLqeBGyK97uhk5+Ya
+ +TCxHGrYaHa+sxj+hzw7oaeBEGjKH0a3dmnCmeFD/kW9rweOZDj0cLA7rkHpul7U+QIw
+ AR5UXcknZwg/WGBwH4zV0wSCaAZ5Um/HpxPj1GY8u2FY7EyibI4JY7+IHSw/qxot22Hs
+ H+QxZfiVxscb4dM4xF4jTQVa+PeZolHgs8M2IVspPFIUZKxsH4f6Vf2YzixJqM4pCEcV
+ dK/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798081904; x=1798686704;
+ d=1e100.net; s=20260707; t=1798081937; x=1798686737;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=POkW6ptxt2mV84p4Qp/ZX9Bkyw5A5BzCKBMv4Q1wrO8=;
- b=dCRi+eCLAyG2KGD/wJ0J6lgpBOKZm/6stutIf/fZzQ3NuIprKQzxEKnxi7EUGoMR70
- ZyDIC5enFrGW8Jlt6gmPRY/Liuny3cYY3ovEHdcKNMDRaJqjbzBYiFBGOPNHLG1MhlHk
- aD7oc0HuI2Kel/dRrNB7aL6G81Pih5vVy/FYJQOyebr2X80shr5VLdFnzApcAS9bE7lK
- /qMi4EPe3Mg6SKsyNVrj/cFcRKuuOqoAS/YXqmD/+vJbjG4PPhlIdPIZ88H3347WYfiS
- toDtzcWZNqaEldzTZ/SOidRuKutBgO/DYi9+ycd3Y9QH5DidpKEXh8ajoXwenqpM0XFV
- MIkQ==
-X-Gm-Message-State: AB4q+uFCB12pYb1VJkYYhczCG0n6REZtxW9A/uDLUCrcN4aAzAp1nZIJ
- 53M+RJaEPTtR3btiN5bCAvN9IDgQGWOlmGUFHtAkq58zXfju+94au3dD
-X-Gm-Gg: AZFdTZcTw49LhztoKl9HSnvZa00y1D2uyA92LKqxzuopvbexedDsDHJS0UWgqeyhBmT
- WS05gQnGVzaaTbeP8IuGI0T3/9VnecvTSE7iKOex0BdDol8+OPFVJiBYW4OL7rRA2qcOf2pIpl4
- XyGsi0b+I4zn0m0Tyo9CRWNFP8kdYuRfaKuLRgl/B2WkMBup0gV0/YHq5ByafQP9nx1NN53+M6q
- I5NEFvpTsQ6UNV4+8EMuWLOBj8nNdoVt2tAi6GFBYnelSSt1rldlffP9vL423AZWowZKcQ8TpKz
- SzBPGiK9Q+KaypQ9NX5rzi2DPXUgyVJ4VzU7vTVqQJgNZCNAtNc05+FfaB1qANNG2xZMdxmEUd2
- Zuavakxp5wBbQ1OvSRt3vGobMvRHKPdvxvRDbAE86V6VA4btnb/fvn/CH5vzAHTCAUYLBMtK4og
- 1RdULeHW72lYnaHgZsJ5iheIsTPs8xUk4FIDA15GamvUWFw/N5+SDW2GTuCK94+Rnndq7g6CrJ7
- 3riPaf4XuWqWKgxjibjuYvxdmKLIlZC/2ZU3ygSnAl+y692VknrKG1ij7FuFpnV4Si7dHY9lM9H
- BuACSBbUtZzRdGNp2MdqQVCFs40uZgZKD8TVcdYtY/UVOH2sbsf00thKPIvYWlB/zTL1Tf7VEmb
- 9DV6dGE4hDuRpgVpvgLCr
-X-Received: by 2002:a05:6000:26ca:b0:4ef:a2fa:44ec with SMTP id
- ffacd0b85a97d-4f00e0e0c94mr13299217f8f.39.1798081904552; 
- Wed, 23 Dec 2026 19:11:44 -0800 (PST)
+ bh=+kgQLEVN7Gua8TL5Mf8TmPnxK1h8IWKW6oLz1lZoSpI=;
+ b=lOGRD/qw+E74+VchD4bDyc9ePmGoFZSJUlo9GGG0Yopa4npdioO3QMmPSBcaTj1zEm
+ F4i7y2bH2WZy+Nc1OVAF9lCxncZ1qrPN318nFeOzda20TrY2LXJ14RNgcw+qMK3CjqI3
+ ksP/GyhhxOwNDRwIFvoo/8NqQVVCcWNsAeyfGkQ7iMWpXn9eChxFEULBb6iFxAiJDf0J
+ c8mycYDyh9R8ALEL2vrGBjopgAkHI+0VQ7tDrnPYFVc31XxPxCbd+iIR9pobE5tz1t59
+ sDutvEafNjfTiGTr7tCUAN2na4SvNY1W90Rv+ordbt1//OJhq8N4KqvrwKEVdQ12REMw
+ 7HIQ==
+X-Gm-Message-State: AB4q+uFZhqba3dtUKFK13VZFm0i0rXOJ555giU7GU3w7xmWwB9pxUbRK
+ ga1jQDHBRMU2MDZEkI5PJb5CdpntEky/AnJssSVl1G/zlYnAdk1d9hAM
+X-Gm-Gg: AZFdTZeLTeNJ5408lwxB1jLwhDwmZzXRyzFi1PBOl2lL9HfCve4b+l6T47rE5FnEd+Q
+ /fplkUWkN1gWusGNDCwFTubhM9lNJrX6D16EMffRfs45BGIrDy3KCoCfWoV9ziHp5sM3Gqnliay
+ Z3ctKLdTPtipEfybnSwhMtOTi9pYoYOWc883iYPZLNuvW3/ilnz870KNKQAlYoNKqoN5j04Whse
+ nHdjAL8k2zYXGiZ8ZedWP17gQu+zjqGK3d4AcsH49ANZSkiQrmuWu7xcr4yFsCERWOtFE0S/4nf
+ cDEY9JMp4R5lprNGdlwRZKvgpor/cLv1BsjBF4wRikfNwS4PFwmr/B1SaO//4WsX+teleUxKiuG
+ BnLmPGvIPx1sILSIHNk5Rnq4j3JtJOZPFHtVZ+sDXCSDumW6+2d1BGixH94o63T+AVIUrS4pUcl
+ w/XPKx7GvhpJ9kCwIDURBtoMw2uEyJpfDk7q48En7jhHMgmPu8Yq6B0FPGky85m8xSRNv6XU9VM
+ Saoy5Id3wts/5BDoiJylQ76eBlhxojcxKPA6p6H7PwM1exRu/apWuPgLIgjMZhYLCQPxBkIn0oy
+ Xxg8Lv1ZBrBcedivY4s3Kh+Fu75ZivefxLgnXDU5KKWkgZktWjZDzxtcK890usNdEVyPR6hyVuw
+ mybDZiI1xlX94aFqzbj/Tww==
+X-Received: by 2002:a05:600c:c4a7:b0:4bc:3081:996 with SMTP id
+ 5b1f17b1804b1-4bdcf8b9130mr129082845e9.25.1798081937235; 
+ Wed, 23 Dec 2026 19:12:17 -0800 (PST)
 Received: from thinkpad-t470s.. (93-138-233-189.adsl.net.t-com.hr.
  [93.138.233.189]) by smtp.googlemail.com with ESMTPSA id
- ffacd0b85a97d-4ef02241455sm34503511f8f.23.2026.12.23.19.11.40
+ ffacd0b85a97d-4ef02241455sm34503511f8f.23.2026.12.23.19.12.14
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 19:11:43 -0800 (PST)
+ Wed, 23 Dec 2026 19:12:16 -0800 (PST)
 From: Ruslan Ruslichenko <ruslichenko.r@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, artem_mygaiev@epam.com, volodymyr_babchuk@epam.com,
@@ -76,17 +76,17 @@ Cc: qemu-arm@nongnu.org, artem_mygaiev@epam.com, volodymyr_babchuk@epam.com,
  philmd@oss.qualcomm.com, mburton@qti.qualcomm.com,
  clement.mathieu--drif@bull.com, pbonzini@redhat.com,
  "Edgar E . Iglesias" <edgar.iglesias@amd.com>
-Subject: [PATCH v3 04/15] hw/core: Implement Remote Port bus access helpers
-Date: Thu, 24 Dec 2026 04:11:09 +0100
-Message-ID: <20261224031120.1124583-5-ruslichenko.r@gmail.com>
+Subject: [PATCH v3 14/15] hw/core: Add Remote Port files to build
+Date: Thu, 24 Dec 2026 04:11:19 +0100
+Message-ID: <20261224031120.1124583-15-ruslichenko.r@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261224031120.1124583-1-ruslichenko.r@gmail.com>
 References: <20261224031120.1124583-1-ruslichenko.r@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::431;
- envelope-from=ruslichenko.r@gmail.com; helo=mail-wr1-x431.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::32c;
+ envelope-from=ruslichenko.r@gmail.com; helo=mail-wm1-x32c.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -115,355 +115,48 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ruslan Ruslichenko <Ruslan_Ruslichenko@epam.com>
 
-Add bus access logic for Remote Port memory transactions.
-The patch add support for read and write commands, which
-enables data communication via the protocol.
-
-This includes support for both legacy and extended packet
-formats (such as 64-bit Master IDs) based on peer's
-capabilities.
+Add the Remote Port subsystem source files to the build system.
+These files are compiled when CONFIG_REMOTE_PORT is enabled.
 
 Signed-off-by: Edgar E. Iglesias <edgar.iglesias@amd.com>
 Signed-off-by: Takahiro Nakata <takahiro.nakata.wr@renesas.com>
 Signed-off-by: Ruslan Ruslichenko <Ruslan_Ruslichenko@epam.com>
 ---
- hw/core/remote-port-proto.c         | 152 ++++++++++++++++++++++++++++
- include/hw/core/remote-port-proto.h | 133 ++++++++++++++++++++++++
- 2 files changed, 285 insertions(+)
+ hw/core/Kconfig     | 4 ++++
+ hw/core/meson.build | 8 ++++++++
+ 2 files changed, 12 insertions(+)
 
-diff --git a/hw/core/remote-port-proto.c b/hw/core/remote-port-proto.c
-index 1dee10ef56..270a6d8bbb 100644
---- a/hw/core/remote-port-proto.c
-+++ b/hw/core/remote-port-proto.c
-@@ -61,6 +61,8 @@ int rp_decode_hdr(struct rp_pkt *pkt)
- int rp_decode_payload(struct rp_pkt *pkt)
- {
-     int used = 0;
-+    /* Master_id has an odd decoding due to historical reasons.  */
-+    uint64_t master_id;
- 
-     switch (pkt->hdr.cmd) {
-     case RP_CMD_hello:
-@@ -100,6 +102,34 @@ int rp_decode_payload(struct rp_pkt *pkt)
-          */
-         used = pkt->hdr.len;
-         break;
-+    case RP_CMD_write:
-+    case RP_CMD_read:
-+        assert(pkt->hdr.len >= sizeof pkt->busaccess - sizeof pkt->hdr);
-+        pkt->busaccess.timestamp = be64_to_cpu(pkt->busaccess.timestamp);
-+        pkt->busaccess.addr = be64_to_cpu(pkt->busaccess.addr);
-+        pkt->busaccess.attributes = be64_to_cpu(pkt->busaccess.attributes);
-+        pkt->busaccess.len = be32_to_cpu(pkt->busaccess.len);
-+        pkt->busaccess.width = be32_to_cpu(pkt->busaccess.width);
-+        pkt->busaccess.stream_width = be32_to_cpu(pkt->busaccess.stream_width);
-+        master_id = be16_to_cpu(pkt->busaccess.master_id);
+diff --git a/hw/core/Kconfig b/hw/core/Kconfig
+index d1bdf765ee..20e701395b 100644
+--- a/hw/core/Kconfig
++++ b/hw/core/Kconfig
+@@ -38,3 +38,7 @@ config SPLIT_IRQ
+ config EIF
+     bool
+     depends on LIBCBOR && GNUTLS
 +
-+        used += sizeof pkt->busaccess - sizeof pkt->hdr;
++config REMOTE_PORT
++    bool
++    select PTIMER
+diff --git a/hw/core/meson.build b/hw/core/meson.build
+index 8fe776d2c8..8cfbff9ed2 100644
+--- a/hw/core/meson.build
++++ b/hw/core/meson.build
+@@ -26,6 +26,14 @@ system_ss.add(when: 'CONFIG_SPLIT_IRQ', if_true: files('split-irq.c'))
+ system_ss.add(when: 'CONFIG_XILINX_AXI', if_true: files('stream.c'))
+ system_ss.add(when: 'CONFIG_PLATFORM_BUS', if_true: files('sysbus-fdt.c'))
+ system_ss.add(when: 'CONFIG_EIF', if_true: [files('eif.c'), zlib, libcbor, gnutls])
++system_ss.add(when: 'CONFIG_REMOTE_PORT', if_true: files(
++  'remote-port-proto.c',
++  'remote-port.c',
++  'remote-port-memory-master.c',
++  'remote-port-memory-slave.c',
++  'remote-port-gpio.c',
++))
 +
-+        if (pkt->busaccess.attributes & RP_BUS_ATTR_EXT_BASE) {
-+            struct rp_pkt_busaccess_ext_base *pext = &pkt->busaccess_ext_base;
-+
-+            assert(pkt->hdr.len >= sizeof *pext - sizeof pkt->hdr);
-+            master_id |= (uint64_t)be16_to_cpu(pext->master_id_31_16) << 16;
-+            master_id |= (uint64_t)be32_to_cpu(pext->master_id_63_32) << 32;
-+            pext->data_offset = be32_to_cpu(pext->data_offset);
-+            pext->next_offset = be32_to_cpu(pext->next_offset);
-+            pext->byte_enable_offset = be32_to_cpu(pext->byte_enable_offset);
-+            pext->byte_enable_len = be32_to_cpu(pext->byte_enable_len);
-+
-+            used += sizeof *pext - sizeof pkt->busaccess;
-+        }
-+        pkt->busaccess.master_id = master_id;
-+        break;
-     default:
-         break;
-     }
-@@ -142,6 +172,127 @@ size_t rp_encode_hello_caps(uint32_t id, uint32_t dev, struct rp_pkt_hello *pkt,
-     return sizeof *pkt;
- }
- 
-+static void rp_encode_busaccess_common(struct rp_pkt_busaccess *pkt,
-+                                  int64_t clk, uint16_t master_id,
-+                                  uint64_t addr, uint64_t attr, uint32_t size,
-+                                  uint32_t width, uint32_t stream_width)
-+{
-+    pkt->timestamp = cpu_to_be64(clk);
-+    pkt->master_id = cpu_to_be16(master_id);
-+    pkt->addr = cpu_to_be64(addr);
-+    pkt->attributes = cpu_to_be64(attr);
-+    pkt->len = cpu_to_be32(size);
-+    pkt->width = cpu_to_be32(width);
-+    pkt->stream_width = cpu_to_be32(stream_width);
-+}
-+
-+size_t rp_encode_read(uint32_t id, uint32_t dev,
-+                      struct rp_pkt_busaccess *pkt,
-+                      int64_t clk, uint16_t master_id,
-+                      uint64_t addr, uint64_t attr, uint32_t size,
-+                      uint32_t width, uint32_t stream_width)
-+{
-+    rp_encode_hdr(&pkt->hdr, RP_CMD_read, id, dev,
-+                  sizeof *pkt - sizeof pkt->hdr, 0);
-+    rp_encode_busaccess_common(pkt, clk, master_id, addr, attr,
-+                               size, width, stream_width);
-+    return sizeof *pkt;
-+}
-+
-+size_t rp_encode_read_resp(uint32_t id, uint32_t dev,
-+                           struct rp_pkt_busaccess *pkt,
-+                           int64_t clk, uint16_t master_id,
-+                           uint64_t addr, uint64_t attr, uint32_t size,
-+                           uint32_t width, uint32_t stream_width)
-+{
-+    rp_encode_hdr(&pkt->hdr, RP_CMD_read, id, dev,
-+                  sizeof *pkt - sizeof pkt->hdr + size, RP_PKT_FLAGS_response);
-+    rp_encode_busaccess_common(pkt, clk, master_id, addr, attr,
-+                               size, width, stream_width);
-+    return sizeof *pkt + size;
-+}
-+
-+size_t rp_encode_write(uint32_t id, uint32_t dev,
-+                       struct rp_pkt_busaccess *pkt,
-+                       int64_t clk, uint16_t master_id,
-+                       uint64_t addr, uint64_t attr, uint32_t size,
-+                       uint32_t width, uint32_t stream_width)
-+{
-+    rp_encode_hdr(&pkt->hdr, RP_CMD_write, id, dev,
-+                  sizeof *pkt - sizeof pkt->hdr + size, 0);
-+    rp_encode_busaccess_common(pkt, clk, master_id, addr, attr,
-+                               size, width, stream_width);
-+    return sizeof *pkt;
-+}
-+
-+size_t rp_encode_write_resp(uint32_t id, uint32_t dev,
-+                       struct rp_pkt_busaccess *pkt,
-+                       int64_t clk, uint16_t master_id,
-+                       uint64_t addr, uint64_t attr, uint32_t size,
-+                       uint32_t width, uint32_t stream_width)
-+{
-+    rp_encode_hdr(&pkt->hdr, RP_CMD_write, id, dev,
-+                  sizeof *pkt - sizeof pkt->hdr, RP_PKT_FLAGS_response);
-+    rp_encode_busaccess_common(pkt, clk, master_id, addr, attr,
-+                               size, width, stream_width);
-+    return sizeof *pkt;
-+}
-+
-+/* New API for extended header.  */
-+size_t rp_encode_busaccess(struct rp_peer_state *peer,
-+                           struct rp_pkt_busaccess_ext_base *pkt,
-+                           struct rp_encode_busaccess_in *in) {
-+    struct rp_pkt_busaccess *pkt_v4_0 = (void *) pkt;
-+    uint32_t hsize = 0;
-+    uint32_t ret_size = 0;
-+
-+    /* Allocate packet space.  */
-+    if (in->cmd == RP_CMD_write && !(in->flags & RP_PKT_FLAGS_response)) {
-+        hsize = in->size;
-+    }
-+    if (in->cmd == RP_CMD_read && (in->flags & RP_PKT_FLAGS_response)) {
-+        hsize = in->size;
-+        ret_size = in->size;
-+    }
-+
-+    /*
-+     * If peer does not support the busaccess base extensions, use the
-+     * old layout. For responses, what matters is if we're responding
-+     * to a packet with the extensions.
-+     */
-+    if (!peer->caps.busaccess_ext_base && !(in->attr & RP_BUS_ATTR_EXT_BASE)) {
-+        /* Old layout.  */
-+        assert(in->master_id < UINT16_MAX);
-+
-+        rp_encode_hdr(&pkt->hdr, in->cmd, in->id, in->dev,
-+                  sizeof *pkt_v4_0 - sizeof pkt->hdr + hsize, in->flags);
-+        rp_encode_busaccess_common(pkt_v4_0, in->clk, in->master_id,
-+                                   in->addr, in->attr,
-+                                   in->size, in->width, in->stream_width);
-+        return sizeof *pkt_v4_0 + ret_size;
-+    }
-+
-+    /* Encode the extended fields.  */
-+    pkt->master_id_31_16 = cpu_to_be16(in->master_id >> 16);
-+    pkt->master_id_63_32 = cpu_to_be32(in->master_id >> 32);
-+
-+    /* We always put data right after the header.  */
-+    pkt->data_offset = cpu_to_be32(sizeof *pkt);
-+    pkt->next_offset = 0;
-+
-+    pkt->byte_enable_offset = cpu_to_be32(sizeof *pkt + hsize);
-+    pkt->byte_enable_len = cpu_to_be32(in->byte_enable_len);
-+    hsize += in->byte_enable_len;
-+
-+    rp_encode_hdr(&pkt->hdr, in->cmd, in->id, in->dev,
-+                  sizeof *pkt - sizeof pkt->hdr + hsize, in->flags);
-+    rp_encode_busaccess_common(pkt_v4_0, in->clk, in->master_id, in->addr,
-+                               in->attr | RP_BUS_ATTR_EXT_BASE,
-+                               in->size, in->width, in->stream_width);
-+
-+    return sizeof *pkt + ret_size;
-+}
-+
- void rp_process_caps(struct rp_peer_state *peer,
-                      void *caps, size_t caps_len)
- {
-@@ -168,6 +319,7 @@ void rp_process_caps(struct rp_peer_state *peer,
-     }
- }
- 
-+
- void rp_dpkt_alloc(RemotePortDynPkt *dpkt, size_t size)
- {
-     if (dpkt->size < size) {
-diff --git a/include/hw/core/remote-port-proto.h b/include/hw/core/remote-port-proto.h
-index 9c5d951b10..029652a03d 100644
---- a/include/hw/core/remote-port-proto.h
-+++ b/include/hw/core/remote-port-proto.h
-@@ -314,6 +314,134 @@ rp_encode_hello(uint32_t id, uint32_t dev, struct rp_pkt_hello *pkt,
-                                 NULL, NULL, 0);
- }
- 
-+static inline void *__attribute__ ((deprecated))
-+rp_busaccess_dataptr(struct rp_pkt_busaccess *pkt)
-+{
-+    /* Right after the packet.  */
-+    return pkt + 1;
-+}
-+
-+/*
-+ * rp_busaccess_rx_dataptr
-+ *
-+ * Predicts the dataptr for a packet to be transmitted.
-+ * This should only be used if you are trying to keep
-+ * the entire packet in a linear buffer.
-+ */
-+static inline unsigned char *
-+rp_busaccess_tx_dataptr(struct rp_peer_state *peer,
-+                        struct rp_pkt_busaccess_ext_base *pkt)
-+{
-+    unsigned char *p = (unsigned char *) pkt;
-+
-+    if (peer->caps.busaccess_ext_base) {
-+        /* We always put our data right after the header.  */
-+        return p + sizeof *pkt;
-+    } else {
-+        /* Right after the old packet layout.  */
-+        return p + sizeof(struct rp_pkt_busaccess);
-+    }
-+}
-+
-+/*
-+ * rp_busaccess_rx_dataptr
-+ *
-+ * Extracts the dataptr from a received packet.
-+ */
-+static inline unsigned char *
-+rp_busaccess_rx_dataptr(struct rp_peer_state *peer,
-+                        struct rp_pkt_busaccess_ext_base *pkt)
-+{
-+    unsigned char *p = (unsigned char *) pkt;
-+
-+    if (pkt->attributes & RP_BUS_ATTR_EXT_BASE) {
-+        return p + pkt->data_offset;
-+    } else {
-+        /* Right after the old packet layout.  */
-+        return p + sizeof(struct rp_pkt_busaccess);
-+    }
-+}
-+
-+static inline unsigned char *
-+rp_busaccess_byte_en_ptr(struct rp_peer_state *peer,
-+                         struct rp_pkt_busaccess_ext_base *pkt)
-+{
-+    unsigned char *p = (unsigned char *) pkt;
-+
-+    if ((pkt->attributes & RP_BUS_ATTR_EXT_BASE)
-+        && pkt->byte_enable_len) {
-+        assert(pkt->byte_enable_offset >= sizeof *pkt);
-+        assert(pkt->byte_enable_offset + pkt->byte_enable_len
-+               <= pkt->hdr.len + sizeof pkt->hdr);
-+        return p + pkt->byte_enable_offset;
-+    }
-+    return NULL;
-+}
-+
-+size_t __attribute__ ((deprecated))
-+rp_encode_read(uint32_t id, uint32_t dev,
-+               struct rp_pkt_busaccess *pkt,
-+               int64_t clk, uint16_t master_id,
-+               uint64_t addr, uint64_t attr, uint32_t size,
-+               uint32_t width, uint32_t stream_width);
-+
-+size_t __attribute__ ((deprecated))
-+rp_encode_read_resp(uint32_t id, uint32_t dev,
-+                    struct rp_pkt_busaccess *pkt,
-+                    int64_t clk, uint16_t master_id,
-+                    uint64_t addr, uint64_t attr, uint32_t size,
-+                    uint32_t width, uint32_t stream_width);
-+
-+size_t __attribute__ ((deprecated))
-+rp_encode_write(uint32_t id, uint32_t dev,
-+                struct rp_pkt_busaccess *pkt,
-+                int64_t clk, uint16_t master_id,
-+                uint64_t addr, uint64_t attr, uint32_t size,
-+                uint32_t width, uint32_t stream_width);
-+
-+size_t __attribute__ ((deprecated))
-+rp_encode_write_resp(uint32_t id, uint32_t dev,
-+                     struct rp_pkt_busaccess *pkt,
-+                     int64_t clk, uint16_t master_id,
-+                     uint64_t addr, uint64_t attr, uint32_t size,
-+                     uint32_t width, uint32_t stream_width);
-+
-+struct rp_encode_busaccess_in {
-+    uint32_t cmd;
-+    uint32_t id;
-+    uint32_t flags;
-+    uint32_t dev;
-+    int64_t clk;
-+    uint64_t master_id;
-+    uint64_t addr;
-+    uint64_t attr;
-+    uint32_t size;
-+    uint32_t width;
-+    uint32_t stream_width;
-+    uint32_t byte_enable_len;
-+};
-+
-+/* Prepare encode_busaccess input parameters for a packet response.  */
-+static inline void
-+rp_encode_busaccess_in_rsp_init(struct rp_encode_busaccess_in *in,
-+                                struct rp_pkt *pkt) {
-+    memset(in, 0, sizeof *in);
-+    in->cmd = pkt->hdr.cmd;
-+    in->id = pkt->hdr.id;
-+    in->flags = pkt->hdr.flags | RP_PKT_FLAGS_response;
-+    in->dev = pkt->hdr.dev;
-+    /* FIXME: Propagate all master_id fields?  */
-+    in->master_id = pkt->busaccess.master_id;
-+    in->addr = pkt->busaccess.addr;
-+    in->size = pkt->busaccess.len;
-+    in->width = pkt->busaccess.width;
-+    in->stream_width = pkt->busaccess.stream_width;
-+    in->byte_enable_len = 0;
-+}
-+size_t rp_encode_busaccess(struct rp_peer_state *peer,
-+                           struct rp_pkt_busaccess_ext_base *pkt,
-+                           struct rp_encode_busaccess_in *in);
-+
- void rp_process_caps(struct rp_peer_state *peer,
-                      void *caps, size_t caps_len);
- 
-@@ -346,4 +474,9 @@ void rp_dpkt_invalidate(RemotePortDynPkt *dpkt);
- 
- void rp_dpkt_free(RemotePortDynPkt *dpkt);
- 
-+static inline int rp_get_busaccess_response(struct rp_pkt *pkt)
-+{
-+    return (pkt->busaccess_ext_base.attributes & RP_BUS_RESP_MASK) >>
-+                                                            RP_BUS_RESP_SHIFT;
-+}
- #endif
+ system_ss.add(files(
+   'cpu-system.c',
+   'fw-path-provider.c',
 -- 
 2.43.0
 

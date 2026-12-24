@@ -1,71 +1,71 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85444606A31A
-	for <qemu-arm@archiver.kernel.org>; Thu, 24 Dec 2026 03:13:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEFED606A31A
+	for <qemu-arm@archiver.kernel.org>; Thu, 24 Dec 2026 03:14:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=frtq89yA
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fWkscToR
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xgZG2-0004ku-2K; Wed, 23 Dec 2026 22:12:46 -0500
+	id 1xgZG5-0004xc-61; Wed, 23 Dec 2026 22:12:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruslichenko.r@gmail.com>)
- id 1xgZFe-0004OV-Dy
- for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:12:28 -0500
-Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
+ id 1xgZFN-0004HM-W7
+ for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:12:10 -0500
+Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <ruslichenko.r@gmail.com>)
- id 1xgZFb-0003qW-5Q
- for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:12:20 -0500
-Received: by mail-wm1-x32c.google.com with SMTP id
- 5b1f17b1804b1-4bdbf05de88so18051765e9.2
- for <qemu-arm@nongnu.org>; Wed, 23 Dec 2026 19:12:18 -0800 (PST)
+ id 1xgZFK-0001G3-Tt
+ for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:12:05 -0500
+Received: by mail-wr1-x42d.google.com with SMTP id
+ ffacd0b85a97d-4ef78b685b8so1910956f8f.3
+ for <qemu-arm@nongnu.org>; Wed, 23 Dec 2026 19:12:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798081937; x=1798686737; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1798081921; x=1798686721; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=+kgQLEVN7Gua8TL5Mf8TmPnxK1h8IWKW6oLz1lZoSpI=;
- b=frtq89yAPuZ9VZHjvfFGnM0ssA21MIZzDqaTRVQ3UDA8McuS6DO8A69Fl86w3LZGzF
- 4audSIl3kiUssDrU5DUPL4q1+M8TOB8JvyZDXiEQicxGrQcgQ8wzLqeBGyK97uhk5+Ya
- +TCxHGrYaHa+sxj+hzw7oaeBEGjKH0a3dmnCmeFD/kW9rweOZDj0cLA7rkHpul7U+QIw
- AR5UXcknZwg/WGBwH4zV0wSCaAZ5Um/HpxPj1GY8u2FY7EyibI4JY7+IHSw/qxot22Hs
- H+QxZfiVxscb4dM4xF4jTQVa+PeZolHgs8M2IVspPFIUZKxsH4f6Vf2YzixJqM4pCEcV
- dK/Q==
+ bh=t/F0StNtYmrDl6H73X+woenSzFHhTNn9l/AZWV8Phic=;
+ b=fWkscToRk5O1DxYzxF7+zRvsVxnPevipCF801x3SbmIbu7h+/TwprWpgORHpLKFjAK
+ qQa5gU5FPrOBtVbbqXQjI8Cfd+QEJqqMf5XukZvywr+GREKtmx5wWyzxlSChaeBF6Nbt
+ OEFZO5W5v6bqZkqBLdHQ8MlqmNjL/vaPa5x+kt93KYevND/euS9WzxSGTq43L/d8eCeh
+ 5vFDOZitvdbKkV7UTtEgjsp6XA17MSwQGC4m5ALYSLQJccMDIYCe8YIQTM/vl3hG6tc3
+ KqoxzNara2LTFNVhZ1AJ6/NeJ0BXJcbZgS5v1TWuIro3HOrDSkOIneRRzG4w7x2toX5W
+ Lb2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798081937; x=1798686737;
+ d=1e100.net; s=20260707; t=1798081921; x=1798686721;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=+kgQLEVN7Gua8TL5Mf8TmPnxK1h8IWKW6oLz1lZoSpI=;
- b=lOGRD/qw+E74+VchD4bDyc9ePmGoFZSJUlo9GGG0Yopa4npdioO3QMmPSBcaTj1zEm
- F4i7y2bH2WZy+Nc1OVAF9lCxncZ1qrPN318nFeOzda20TrY2LXJ14RNgcw+qMK3CjqI3
- ksP/GyhhxOwNDRwIFvoo/8NqQVVCcWNsAeyfGkQ7iMWpXn9eChxFEULBb6iFxAiJDf0J
- c8mycYDyh9R8ALEL2vrGBjopgAkHI+0VQ7tDrnPYFVc31XxPxCbd+iIR9pobE5tz1t59
- sDutvEafNjfTiGTr7tCUAN2na4SvNY1W90Rv+ordbt1//OJhq8N4KqvrwKEVdQ12REMw
- 7HIQ==
-X-Gm-Message-State: AB4q+uFZhqba3dtUKFK13VZFm0i0rXOJ555giU7GU3w7xmWwB9pxUbRK
- ga1jQDHBRMU2MDZEkI5PJb5CdpntEky/AnJssSVl1G/zlYnAdk1d9hAM
-X-Gm-Gg: AZFdTZeLTeNJ5408lwxB1jLwhDwmZzXRyzFi1PBOl2lL9HfCve4b+l6T47rE5FnEd+Q
- /fplkUWkN1gWusGNDCwFTubhM9lNJrX6D16EMffRfs45BGIrDy3KCoCfWoV9ziHp5sM3Gqnliay
- Z3ctKLdTPtipEfybnSwhMtOTi9pYoYOWc883iYPZLNuvW3/ilnz870KNKQAlYoNKqoN5j04Whse
- nHdjAL8k2zYXGiZ8ZedWP17gQu+zjqGK3d4AcsH49ANZSkiQrmuWu7xcr4yFsCERWOtFE0S/4nf
- cDEY9JMp4R5lprNGdlwRZKvgpor/cLv1BsjBF4wRikfNwS4PFwmr/B1SaO//4WsX+teleUxKiuG
- BnLmPGvIPx1sILSIHNk5Rnq4j3JtJOZPFHtVZ+sDXCSDumW6+2d1BGixH94o63T+AVIUrS4pUcl
- w/XPKx7GvhpJ9kCwIDURBtoMw2uEyJpfDk7q48En7jhHMgmPu8Yq6B0FPGky85m8xSRNv6XU9VM
- Saoy5Id3wts/5BDoiJylQ76eBlhxojcxKPA6p6H7PwM1exRu/apWuPgLIgjMZhYLCQPxBkIn0oy
- Xxg8Lv1ZBrBcedivY4s3Kh+Fu75ZivefxLgnXDU5KKWkgZktWjZDzxtcK890usNdEVyPR6hyVuw
- mybDZiI1xlX94aFqzbj/Tww==
-X-Received: by 2002:a05:600c:c4a7:b0:4bc:3081:996 with SMTP id
- 5b1f17b1804b1-4bdcf8b9130mr129082845e9.25.1798081937235; 
- Wed, 23 Dec 2026 19:12:17 -0800 (PST)
+ bh=t/F0StNtYmrDl6H73X+woenSzFHhTNn9l/AZWV8Phic=;
+ b=LGYjgP+w6Llcqxibq/dwHV1amg0e3T7Q8S+D0z5ufEfow51iCDPQwUJNu8q+W8xLZt
+ hVGPS+VVVDaLXRVGBdidTjUc/Yp5pxnMzz0ErP92KTTgkaS9+Mb/mXCeEJ7kCacsVNQn
+ s98kbTqEZY70RbYnwSnPF6BfbIxMK1wl9yAPCCLubNhd0elee3qsW9oQrg9aYIr0T7UT
+ ADYXnZgzdgKDgCOfZra0AeQpNjINerVyRrK9HZNa90n/dneLJyKURaPQySGNYdRHUcej
+ wStrx/H4gNSkRGXAym1+9ZGwVMfY2nz2kOyh8/GMH4zP9JoLanx7ex/jRrGg9AKvUtaL
+ oUAA==
+X-Gm-Message-State: AB4q+uHZRpcrTHUwrQ/WMLbsVaCznw5gdfI2QoAUxkT8O6nstmr7zfa9
+ pS/43OI7Un1eI2o59WsQFwHtk7+AtjH5Mvcnw7Fi/V6IGLskSt7BHRvI
+X-Gm-Gg: AZFdTZdDTkQMIzuoYoLh2AKu1Higr3AMh1ZI6IP9fQrFiHSNgPuwcdq2bzsm6xyNSrz
+ 3TD0FsSolCfmy4UMVn84bfC1sJr7dejZhomnGo0vmZ0/Dve3htYb+rf6VtaFaGmEUgsqeBL+LJb
+ WGKQRFsfaCeYU2eIjc9+ybD2n7/QxVS8ayFOkttTzS23IxLrG6oN8oEZAbNAWAYQCjBRr38A2St
+ hX3Na85uLiwXxseMaa5KS3T/qeWDd4UP/ElEZSMhIjAK997fQwpr9/ysuz9SEfrKtGLVh11ZOAg
+ +tXbku2eiL5A7t60KbVKB82h5uLT5GisfNHKICavvaGhipiaraIerl4jX6Y26AFt0axzcm8M9Mp
+ bEnH01UxGBaLNkXE1yFYmr8cUqGQS7kD2hZAhQeu/asagtI79lIR1f9yallQHtDnsR4dXMSFDr9
+ +Cl7kt6XAC6s50xmW/m4mS3ZgdvhEyLA/UcQ6m3NJDUJnf0WOSYD5aML4clAkxXfdIzYSlRlJ+B
+ DPr5FrssOZ2NarkiH9ocR93zqVZEBuA0DxjQW1n1ZLEQtjbxIssEFAIozdjKHSZQjrObaJpKJVL
+ ovrvhw9JfWkFfu5ru2luMfSje93+jkzIOt1bq2C6XxcOBLI6EZ5xJwi50MWk4t0QARg+4qfm6Ru
+ oXldMAWzXbaLD6FhSPuJ+
+X-Received: by 2002:a05:6000:4382:b0:4ef:50eb:ef00 with SMTP id
+ ffacd0b85a97d-4f00def258dmr15270690f8f.55.1798081921291; 
+ Wed, 23 Dec 2026 19:12:01 -0800 (PST)
 Received: from thinkpad-t470s.. (93-138-233-189.adsl.net.t-com.hr.
  [93.138.233.189]) by smtp.googlemail.com with ESMTPSA id
- ffacd0b85a97d-4ef02241455sm34503511f8f.23.2026.12.23.19.12.14
+ ffacd0b85a97d-4ef02241455sm34503511f8f.23.2026.12.23.19.11.58
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 19:12:16 -0800 (PST)
+ Wed, 23 Dec 2026 19:12:00 -0800 (PST)
 From: Ruslan Ruslichenko <ruslichenko.r@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, artem_mygaiev@epam.com, volodymyr_babchuk@epam.com,
@@ -76,24 +76,24 @@ Cc: qemu-arm@nongnu.org, artem_mygaiev@epam.com, volodymyr_babchuk@epam.com,
  philmd@oss.qualcomm.com, mburton@qti.qualcomm.com,
  clement.mathieu--drif@bull.com, pbonzini@redhat.com,
  "Edgar E . Iglesias" <edgar.iglesias@amd.com>
-Subject: [PATCH v3 14/15] hw/core: Add Remote Port files to build
-Date: Thu, 24 Dec 2026 04:11:19 +0100
-Message-ID: <20261224031120.1124583-15-ruslichenko.r@gmail.com>
+Subject: [PATCH v3 09/15] hw/core: Implement Remote Port time synchronization
+Date: Thu, 24 Dec 2026 04:11:14 +0100
+Message-ID: <20261224031120.1124583-10-ruslichenko.r@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261224031120.1124583-1-ruslichenko.r@gmail.com>
 References: <20261224031120.1124583-1-ruslichenko.r@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::32c;
- envelope-from=ruslichenko.r@gmail.com; helo=mail-wm1-x32c.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::42d;
+ envelope-from=ruslichenko.r@gmail.com; helo=mail-wr1-x42d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -108,55 +108,343 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Ruslan Ruslichenko <Ruslan_Ruslichenko@epam.com>
 
-Add the Remote Port subsystem source files to the build system.
-These files are compiled when CONFIG_REMOTE_PORT is enabled.
+Add logic to synchronize QEMU's virtual time with the remote peer.
+
+The patch uses timers to periodically send sync requests to the peer
+and handle incoming sync requests to defer the response if the peer
+is ahead of QEMU's current time.
+
+This also adds the 'sync' and 'sync-quantum' QOM properties to
+configure this behavior.
 
 Signed-off-by: Edgar E. Iglesias <edgar.iglesias@amd.com>
 Signed-off-by: Takahiro Nakata <takahiro.nakata.wr@renesas.com>
 Signed-off-by: Ruslan Ruslichenko <Ruslan_Ruslichenko@epam.com>
 ---
- hw/core/Kconfig     | 4 ++++
- hw/core/meson.build | 8 ++++++++
- 2 files changed, 12 insertions(+)
+ hw/core/remote-port.c         | 176 +++++++++++++++++++++++++++++++++-
+ include/hw/core/remote-port.h |  15 +++
+ 2 files changed, 189 insertions(+), 2 deletions(-)
 
-diff --git a/hw/core/Kconfig b/hw/core/Kconfig
-index d1bdf765ee..20e701395b 100644
---- a/hw/core/Kconfig
-+++ b/hw/core/Kconfig
-@@ -38,3 +38,7 @@ config SPLIT_IRQ
- config EIF
-     bool
-     depends on LIBCBOR && GNUTLS
+diff --git a/hw/core/remote-port.c b/hw/core/remote-port.c
+index 3c3a398093..bc75cec540 100644
+--- a/hw/core/remote-port.c
++++ b/hw/core/remote-port.c
+@@ -14,6 +14,7 @@
+ #include "chardev/char.h"
+ #include "system/cpus.h"
+ #include "system/cpu-timers.h"
++#include "exec/icount.h"
+ #include "system/reset.h"
+ #include "hw/core/sysbus.h"
+ #include "hw/core/hw-error.h"
+@@ -35,6 +36,9 @@
+ 
+ static void rp_event_read_and_process(RemotePort *s);
+ 
++static void sync_timer_hit(void *opaque);
++static void syncresp_timer_hit(void *opaque);
 +
-+config REMOTE_PORT
-+    bool
-+    select PTIMER
-diff --git a/hw/core/meson.build b/hw/core/meson.build
-index 8fe776d2c8..8cfbff9ed2 100644
---- a/hw/core/meson.build
-+++ b/hw/core/meson.build
-@@ -26,6 +26,14 @@ system_ss.add(when: 'CONFIG_SPLIT_IRQ', if_true: files('split-irq.c'))
- system_ss.add(when: 'CONFIG_XILINX_AXI', if_true: files('stream.c'))
- system_ss.add(when: 'CONFIG_PLATFORM_BUS', if_true: files('sysbus-fdt.c'))
- system_ss.add(when: 'CONFIG_EIF', if_true: [files('eif.c'), zlib, libcbor, gnutls])
-+system_ss.add(when: 'CONFIG_REMOTE_PORT', if_true: files(
-+  'remote-port-proto.c',
-+  'remote-port.c',
-+  'remote-port-memory-master.c',
-+  'remote-port-memory-slave.c',
-+  'remote-port-gpio.c',
-+))
+ void rp_rsp_mutex_lock(RemotePort *s)
+ {
+     qemu_mutex_lock(&s->rsp_mutex);
+@@ -45,9 +49,42 @@ void rp_rsp_mutex_unlock(RemotePort *s)
+     qemu_mutex_unlock(&s->rsp_mutex);
+ }
+ 
++int64_t rp_normalized_vmclk(RemotePort *s)
++{
++    int64_t clk;
 +
- system_ss.add(files(
-   'cpu-system.c',
-   'fw-path-provider.c',
++    clk = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
++    clk -= s->peer.clk_base;
++    return clk;
++}
++
++static void rp_restart_sync_timer_bare(RemotePort *s)
++{
++    if (!s->do_sync) {
++        return;
++    }
++
++    if (s->sync.quantum) {
++        ptimer_stop(s->sync.ptimer);
++        ptimer_set_limit(s->sync.ptimer, s->sync.quantum, 1);
++        ptimer_run(s->sync.ptimer, 1);
++    }
++}
++
++void rp_restart_sync_timer(RemotePort *s)
++{
++    if (s->doing_sync) {
++        return;
++    }
++    ptimer_transaction_begin(s->sync.ptimer);
++    rp_restart_sync_timer_bare(s);
++    ptimer_transaction_commit(s->sync.ptimer);
++}
++
+ static void rp_fatal_error(RemotePort *s, const char *reason)
+ {
+-    error_report("%s: %s", s->prefix, reason);
++    int64_t clk = rp_normalized_vmclk(s);
++    error_report("%s: %s clk=%" PRIu64 " ns", s->prefix, reason, clk);
+     exit(EXIT_FAILURE);
+ }
+ 
+@@ -181,6 +218,35 @@ static void rp_cmd_hello(RemotePort *s, struct rp_pkt *pkt)
+     }
+ }
+ 
++static void rp_cmd_sync(RemotePort *s, struct rp_pkt *pkt)
++{
++    size_t enclen;
++    int64_t clk;
++    int64_t diff;
++
++    assert(!(pkt->hdr.flags & RP_PKT_FLAGS_response));
++
++    clk = rp_normalized_vmclk(s);
++    diff = pkt->sync.timestamp - clk;
++
++    enclen = rp_encode_sync_resp(pkt->hdr.id, pkt->hdr.dev, &s->sync.rsp.sync,
++                                 pkt->sync.timestamp);
++    assert(enclen == sizeof s->sync.rsp.sync);
++
++    /* We have temporarily disabled blocking syncs into QEMU.  */
++    if (diff <= 0LL || true) {
++        /* We are already a head of time. Respond and issue a sync.  */
++        rp_write(s, (void *) &s->sync.rsp, enclen);
++        return;
++    }
++
++    ptimer_transaction_begin(s->sync.ptimer_resp);
++    ptimer_set_limit(s->sync.ptimer_resp, diff, 1);
++    ptimer_run(s->sync.ptimer_resp, 1);
++    s->sync.resp_timer_enabled = true;
++    ptimer_transaction_commit(s->sync.ptimer_resp);
++}
++
+ static void rp_say_hello(RemotePort *s)
+ {
+     struct rp_pkt_hello pkt;
+@@ -201,6 +267,52 @@ static void rp_say_hello(RemotePort *s)
+     }
+ }
+ 
++static void rp_say_sync(RemotePort *s, int64_t clk)
++{
++    struct rp_pkt_sync pkt;
++    size_t len;
++
++    len = rp_encode_sync(s->current_id++, 0, &pkt, clk);
++    rp_write(s, (void *) &pkt, len);
++}
++
++static void syncresp_timer_hit(void *opaque)
++{
++    RemotePort *s = REMOTE_PORT(opaque);
++
++    s->sync.resp_timer_enabled = false;
++    rp_write(s, (void *) &s->sync.rsp, sizeof s->sync.rsp.sync);
++    memset(&s->sync.rsp, 0, sizeof s->sync.rsp);
++}
++
++static void sync_timer_hit(void *opaque)
++{
++    RemotePort *s = REMOTE_PORT(opaque);
++    int64_t clk;
++    RemotePortDynPkt rsp;
++
++    clk = rp_normalized_vmclk(s);
++    if (s->sync.resp_timer_enabled) {
++        s->sync.need_sync = true;
++        rp_restart_sync_timer_bare(s);
++        return;
++    }
++
++    /* Sync.  */
++    s->doing_sync = true;
++    s->sync.need_sync = false;
++    qemu_mutex_lock(&s->rsp_mutex);
++    /* Send the sync.  */
++    rp_say_sync(s, clk);
++
++    rsp = rp_wait_resp(s);
++    rp_dpkt_invalidate(&rsp);
++    qemu_mutex_unlock(&s->rsp_mutex);
++    s->doing_sync = false;
++
++    rp_restart_sync_timer_bare(s);
++}
++
+ void rp_process(RemotePort *s)
+ {
+     while (true) {
+@@ -239,7 +351,9 @@ void rp_process(RemotePort *s)
+         }
+ 
+         switch (pkt->hdr.cmd) {
+-        /* TBD */
++        case RP_CMD_sync:
++            rp_cmd_sync(s, pkt);
++            break;
+         default:
+             assert(actioned);
+         }
+@@ -299,6 +413,33 @@ static void rp_pt_handover_pkt(RemotePort *s, RemotePortDynPkt *dpkt)
+     } while (full);
+ }
+ 
++static bool rp_pt_cmd_sync(RemotePort *s, struct rp_pkt *pkt)
++{
++    size_t enclen;
++    int64_t clk;
++    int64_t diff = 0;
++    struct rp_pkt rsp;
++
++    assert(!(pkt->hdr.flags & RP_PKT_FLAGS_response));
++
++    if (use_icount) {
++        clk = rp_normalized_vmclk(s);
++        diff = pkt->sync.timestamp - clk;
++    }
++    enclen = rp_encode_sync_resp(pkt->hdr.id, pkt->hdr.dev, &rsp.sync,
++                                 pkt->sync.timestamp);
++    assert(enclen == sizeof rsp.sync);
++
++    if (!use_icount || diff < s->sync.quantum) {
++        /* We are still OK.  */
++        rp_write(s, (void *) &rsp, enclen);
++        return true;
++    }
++
++    /* We need IO or CPU thread sync.  */
++    return false;
++}
++
+ static bool rp_pt_process_pkt(RemotePort *s, RemotePortDynPkt *dpkt)
+ {
+     struct rp_pkt *pkt = dpkt->pkt;
+@@ -351,6 +492,11 @@ static bool rp_pt_process_pkt(RemotePort *s, RemotePortDynPkt *dpkt)
+     case RP_CMD_hello:
+         rp_cmd_hello(s, pkt);
+         break;
++    case RP_CMD_sync:
++        if (rp_pt_cmd_sync(s, pkt)) {
++            return true;
++        }
++        /* Fall-through.  */
+     case RP_CMD_read:
+     case RP_CMD_write:
+     case RP_CMD_interrupt:
+@@ -444,6 +590,7 @@ static void rp_reset(void *opaque)
+     qemu_thread_create(&s->thread, "remote-port", rp_protocol_thread, s,
+                        QEMU_THREAD_JOINABLE);
+ 
++    rp_restart_sync_timer(s);
+     s->reset_done = true;
+ }
+ 
+@@ -452,6 +599,8 @@ static void rp_realize(DeviceState *dev, Error **errp)
+     RemotePort *s = REMOTE_PORT(dev);
+     Chardev *chr = NULL;
+ 
++    s->peer.clk_base = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
++
+     qemu_mutex_init(&s->write_mutex);
+     qemu_mutex_init(&s->rsp_mutex);
+     qemu_cond_init(&s->progress_cond);
+@@ -483,6 +632,26 @@ static void rp_realize(DeviceState *dev, Error **errp)
+                            rp_event_read_cb,
+                            NULL, NULL);
+ 
++    /*
++     * Pick up the quantum from the local property setup.
++     * After config negotiation with the peer, sync.quantum value might
++     * change.
++     */
++    s->sync.quantum = s->peer.local_cfg.quantum;
++
++    s->sync.ptimer = ptimer_init(sync_timer_hit, s, PTIMER_POLICY_LEGACY);
++    s->sync.ptimer_resp = ptimer_init(syncresp_timer_hit, s,
++                                      PTIMER_POLICY_LEGACY);
++
++    /* The Sync-quantum is expressed in nano-seconds.  */
++    ptimer_transaction_begin(s->sync.ptimer);
++    ptimer_set_freq(s->sync.ptimer, 1000 * 1000 * 1000);
++    ptimer_transaction_commit(s->sync.ptimer);
++
++    ptimer_transaction_begin(s->sync.ptimer_resp);
++    ptimer_set_freq(s->sync.ptimer_resp, 1000 * 1000 * 1000);
++    ptimer_transaction_commit(s->sync.ptimer_resp);
++
+     qemu_sem_init(&s->rx_queue.sem, ARRAY_SIZE(s->rx_queue.pkt) - 1);
+ 
+     qemu_register_reset(rp_reset, dev);
+@@ -520,6 +689,9 @@ static const VMStateDescription vmstate_rp = {
+ 
+ static Property rp_properties[] = {
+     DEFINE_PROP_STRING("chrdev-id", RemotePort, chrdev_id),
++    DEFINE_PROP_BOOL("sync", RemotePort, do_sync, false),
++    DEFINE_PROP_UINT64("sync-quantum", RemotePort, peer.local_cfg.quantum,
++                       1000000),
+ };
+ 
+ static void rp_prop_allow_set_link(const Object *obj, const char *name,
+diff --git a/include/hw/core/remote-port.h b/include/hw/core/remote-port.h
+index 2cb070158f..e16661af03 100644
+--- a/include/hw/core/remote-port.h
++++ b/include/hw/core/remote-port.h
+@@ -17,6 +17,7 @@
+ #include "chardev/char-fe.h"
+ #include "qobject/qdict.h"
+ #include "qemu/event_notifier.h"
++#include "hw/core/ptimer.h"
+ 
+ #define TYPE_REMOTE_PORT_DEVICE "remote-port-device"
+ 
+@@ -69,6 +70,8 @@ struct RemotePort {
+     EventNotifier event_notifier;
+     Chardev *chrdev;
+     CharFrontend chr;
++    bool do_sync;
++    bool doing_sync;
+     bool finalizing;
+     /* To serialize writes to fd.  */
+     QemuMutex write_mutex;
+@@ -76,6 +79,15 @@ struct RemotePort {
+     char *chrdev_id;
+     struct rp_peer_state peer;
+ 
++    struct {
++        ptimer_state *ptimer;
++        ptimer_state *ptimer_resp;
++        bool resp_timer_enabled;
++        bool need_sync;
++        struct rp_pkt rsp;
++        uint64_t quantum;
++    } sync;
++
+     QemuMutex rsp_mutex;
+     QemuCond progress_cond;
+ 
+@@ -126,6 +138,9 @@ RemotePortDynPkt rp_wait_resp(RemotePort *s);
+ RemotePortRespSlot *rp_dev_wait_resp(RemotePort *s, uint32_t dev, uint32_t id);
+ RemotePortRespSlot *rp_dev_timed_wait_resp(RemotePort *s, uint32_t dev,
+                                            uint32_t id, int timems);
++void rp_restart_sync_timer(RemotePort *s);
++
++int64_t rp_normalized_vmclk(RemotePort *s);
+ 
+ void rp_process(RemotePort *s);
+ 
 -- 
 2.43.0
 

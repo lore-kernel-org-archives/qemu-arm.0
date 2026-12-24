@@ -1,100 +1,112 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2132A606A31A
-	for <qemu-arm@archiver.kernel.org>; Thu, 24 Dec 2026 03:14:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA93606A31A
+	for <qemu-arm@archiver.kernel.org>; Thu, 24 Dec 2026 10:38:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cOR5nI49
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ijfkc/CD
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xgZG1-0004hl-FS; Wed, 23 Dec 2026 22:12:45 -0500
+	id 1xggDH-0000on-WD; Thu, 24 Dec 2026 05:38:24 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ruslichenko.r@gmail.com>)
- id 1xgZFJ-0004Gi-2L
- for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:12:02 -0500
-Received: from mail-wr1-x434.google.com ([2a00:1450:4864:20::434])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <ruslichenko.r@gmail.com>)
- id 1xgZFF-0000ML-Ef
- for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:11:59 -0500
-Received: by mail-wr1-x434.google.com with SMTP id
- ffacd0b85a97d-4ee39ea767aso1968276f8f.1
- for <qemu-arm@nongnu.org>; Wed, 23 Dec 2026 19:11:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798081916; x=1798686716; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=flhhpZlEmjdDY3eYjq4+xdAmtHO/zT2SaeTByfw1WN8=;
- b=cOR5nI49u5eRYBp4+GaLNSJqd2s+pOA8MDv9ejub5gbkkVx8bERRwugnM5u1FL/tuv
- 7dQcmJqYCPwHilOApYIlfREgzSBUtFq8kT7ISOQD7TXVkq0JTYrLspb8sS/3Z8HUpcCC
- rQZYvgASVHpjO+ajavKJATojCUhilhpFvUC9L1ZMlI/azAKq2S/60uBcZ0XXHiVXf1bM
- 9ZH3h6Ea8jUpbsHL8L1WvwmTmgHzQg7qG8zfO63X8KVggLHAQjdAcc1twEChctP5RZpL
- r7XHKtSLxlnEFb0HlY0Cm4pnd/YmsLkcXgU1rhjShCzG8HscSvlGgSt3iRGnWp7rfsmy
- gC1g==
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xggDG-0000oD-32
+ for qemu-arm@nongnu.org; Thu, 24 Dec 2026 05:38:22 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xggDE-00069n-6P
+ for qemu-arm@nongnu.org; Thu, 24 Dec 2026 05:38:21 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1798108698;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=3HvrQHK+8/Y7zHUnyCMO6ZRLQXQ/AMzzL4vi6brLEyM=;
+ b=ijfkc/CDn8LKnK6Y7K4kz/ier+hIgwcZ4UnS5j+I7taZO4FTBFsQKSQK7BeBr0yJDWnU6b
+ zc0bZKZbgZY5RMb2IVVuWrKvKIZIZi4U3dEw8iRFidAAksfASycBM3C8RdXkzTfzoFI3O0
+ UiKlu/NEXXKiKnPr/B6Rhg/YX5lnM7w=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-212-qKfWZ_I4OPSNhuk9wXencg-1; Thu, 24 Dec 2026 10:38:14 +0000
+X-MC-Unique: qKfWZ_I4OPSNhuk9wXencg-1
+X-Mimecast-MFC-AGG-ID: qKfWZ_I4OPSNhuk9wXencg_1798108693
+Received: by mail-wm1-f70.google.com with SMTP id
+ 5b1f17b1804b1-4bde266c90aso8143935e9.2
+ for <qemu-arm@nongnu.org>; Thu, 24 Dec 2026 02:38:14 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798081916; x=1798686716;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=flhhpZlEmjdDY3eYjq4+xdAmtHO/zT2SaeTByfw1WN8=;
- b=yp87JaJfDSR3gMBY9bH/y60gJZBrXTQeOT5+7j58M2Y69/gQKBr2QtRm947UvBdS66
- B17yIKEDG+7CnZKwnBnCCjDRDw1TePDlYFLvzberwzVZ7XJH76q2BpOPLpf8gJEBRqvm
- Dqd1NvU0VdBnFTo207pKr7UIdKOduOF3LBJ2TKN4hQV3hwTVJoOtoPZh+0q6wIh9v5Bp
- ky3XpPbPTego2ef7xqoipf2eOxFjwCcEFv6CI7wJYm4zog2k30TbGDTmYP+QjWSFhEFw
- Ga4Qe6HQFNc7Pfo1/sQVPMcgiFMW6BCB1+0ApR/dgO3ZdxCObhiGnOJ+K/cldwZxnbbK
- H/1A==
-X-Gm-Message-State: AB4q+uFRUeln+6eogBeg2T7n89BUgo5c1qhLpKOb6GXZRzfmDPLujdzI
- K9b4395reGTWbMVre7NX0llBNWYSScxSuUIZGUrgZUSnGU2LcRLX0k5n
-X-Gm-Gg: AZFdTZfnfKLDV7G3zjWYkUlbxxHSfTwFIKkc/JiSPKzH0ia8vUcuQQ2WNxVvNqkt8lM
- 64OnXh0MLXEwpQ9zKf01o978a6fR83/CkuaRYX9WYtINyHsZP2Xf2C3wrwpINo9DfGJxH8K7EnX
- nChPMOMSKKdKYrKFg4KeIZnMV3NIVA/4wb+uQRLRgTmtrN0Zyjb2AYEBuBfbNZqqHRGpPB3a0gk
- 2ea8kZZHlp1vJ6aZmUazc1KAHuocJoqtNEQJpVX31PzoNCGfk0wNHS8QqSJVcYWvfB89bSqaUc4
- TUlZxrVyn1/Dd1DeSObUxXDYl+r4veF8u3TemcMY2LrCzTtqxKxvoxSEiEXb4i7jj28rGcg0gEo
- e+e6LxBuJv69qkrRRDAbbwixtUcCx6WYcY6+oxDm/JRko0G+zXYlyMxxUwgsp+7VzBUenLF0Pa/
- Ld+zD55qAb4ztrGqeS9PCZOYlpeNGVToiXCDpDDiDBwU6P9Er/ng5ahYw7Uv1DU+OyuUQ/9WpFl
- ky2Hh9apv+liy0aTO/JwDTIiiXbfIp4adNEPlBc1CT5bISJJPeCsTp3XLhqUaKinMG4Oa3OJh7G
- sxTs3dcHoy5cIVP7INCfdumC8osp7NM52pkiqCDs2P/hv/BAWCcfW6U3HARVFtd1EA4af99lplr
- OfKd7xGSE+HbUpMmLnu5i
-X-Received: by 2002:a05:6000:2904:b0:4e7:6093:3f33 with SMTP id
- ffacd0b85a97d-4effb7ab4cdmr13312256f8f.8.1798081915838; 
- Wed, 23 Dec 2026 19:11:55 -0800 (PST)
-Received: from thinkpad-t470s.. (93-138-233-189.adsl.net.t-com.hr.
- [93.138.233.189]) by smtp.googlemail.com with ESMTPSA id
- ffacd0b85a97d-4ef02241455sm34503511f8f.23.2026.12.23.19.11.52
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 19:11:55 -0800 (PST)
-From: Ruslan Ruslichenko <ruslichenko.r@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: qemu-arm@nongnu.org, artem_mygaiev@epam.com, volodymyr_babchuk@epam.com,
- alex.bennee@linaro.org, peter.maydell@linaro.org,
- francisco.iglesias@amd.com, edgar.iglesias@gmail.com, berrange@redhat.com,
- eugene@nuvacore.ai, Ruslan_Ruslichenko@epam.com,
- takahiro.nakata.wr@renesas.com, itai.handler@gmail.com,
- philmd@oss.qualcomm.com, mburton@qti.qualcomm.com,
- clement.mathieu--drif@bull.com, pbonzini@redhat.com,
- "Edgar E . Iglesias" <edgar.iglesias@amd.com>
-Subject: [PATCH v3 07/15] hw/core: Add Remote Port protocol thread and
- handshake
-Date: Thu, 24 Dec 2026 04:11:12 +0100
-Message-ID: <20261224031120.1124583-8-ruslichenko.r@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261224031120.1124583-1-ruslichenko.r@gmail.com>
-References: <20261224031120.1124583-1-ruslichenko.r@gmail.com>
+ d=1e100.net; s=20260707; t=1798108693; x=1798713493;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=3HvrQHK+8/Y7zHUnyCMO6ZRLQXQ/AMzzL4vi6brLEyM=;
+ b=rd5tUW9UU652SloNe6F02IWot4lL6xCyCYqZHFB6jUIZ9R0RzIUwvA5JtnIKbZ/Zv0
+ Ov7CkKBEuE+vumEoPkcUH8uy2/mH7qso8+Ug2uy+deR7wR7Nzn5TUAmiRZR+E07fur76
+ LadpfAEQ8Z6MYyFDFWq6GMCLXBey6Sa8QaYvzevU7LhlvhjX7DCkgt5Rkc6dPhUP2oai
+ wtxiMdRAFGgyVYwYCSXtQsdph7khF/rNxsvBBqI7jKq1j36oEzRsK/aM7Bt2W9TRLx3G
+ J3G5N4RnYTEUSPLohOEPko7eaqi8Z/K1aw0FrU9jQgvA84gcTofpTPtnZ1WcBMcJ7aQ2
+ 03Sw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGLoNhyK9vhZyAPKuQtiMErOQ2j0slFz5jx6aGFZUz3bipYVIBF6Ykv3+fd7viMSWnm8SHcZnMaYg==@nongnu.org
+X-Gm-Message-State: AB4q+uHkHPi1swYgAtbuG6JaYduYkuj8Otn9UyX9nlX1EuFlkMeekx3O
+ u+C3mXy6O2GLQ+DItcTTy0LJyThcpWWaKm3Zx/O+Ezqz9kItWYuwKWb6kRJnD17mH1ligmc3ImH
+ zDjpBIREgO64k3jNzYlA9pygu9KhPXeEINJhJpX9NtYIyA/8Tcfkn4g==
+X-Gm-Gg: AZFdTZcBvGO2acMmjwTf7EnIuN2jLodvjiy+1Lem6rncSYsEWsBVHdzVBjjzX2dA/H4
+ YpY4FnCIPGY23SXDTcmL/Rn1eVHr5KlGmxlukloMARFhPBCqmvDGwuwK9NejyHqyKQNAxg7xrfk
+ udjsr1Zrg78K1DgKwlIgwUpm8a9VkvTGTIajwG00mMY5KfZ+zgxaOOGTK5uIoXWYEkVNslizFkk
+ 1+o36Sn210X4CCEYihwpoRpH89jAQloJmT3KMq+bPHXZdXA16pbmOioSedr0KqluwK8F6aReruc
+ iHMzf2mP0AWmn3piZrzvh2BX9c+lybs5LrTfIzqYs7kZnUCutC2DlsSwmvod//B/cs4HZ/2ALfJ
+ +2WVq7tNKiockp2HzcKNqbnxL60dgkla2iplcSobDY7khIRMddrFaJCvUb1Lem7xuDbkxQ+vxNY
+ PjRQcSLV/VDE6miD3sLp0f67TPOQ==
+X-Received: by 2002:a05:600c:4e0c:b0:4bd:d38b:41fb with SMTP id
+ 5b1f17b1804b1-4bdd38b448cmr142382385e9.30.1798108693489; 
+ Thu, 24 Dec 2026 02:38:13 -0800 (PST)
+X-Received: by 2002:a05:600c:4e0c:b0:4bd:d38b:41fb with SMTP id
+ 5b1f17b1804b1-4bdd38b448cmr142382045e9.30.1798108693083; 
+ Thu, 24 Dec 2026 02:38:13 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
+ ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4f134464036sm15022891f8f.10.2026.12.24.02.38.12
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Thu, 24 Dec 2026 02:38:12 -0800 (PST)
+Message-ID: <60289c3c-6001-4ec8-a9d3-04898aa4f5a5@redhat.com>
+Date: Thu, 24 Dec 2026 11:38:11 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::434;
- envelope-from=ruslichenko.r@gmail.com; helo=mail-wr1-x434.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 22/28] hw/pci: Validate existing devices when attaching
+ an IOMMU
+To: Tao Tang <tangtao1634@phytium.com.cn>,
+ Peter Maydell <peter.maydell@linaro.org>, Eric Auger <eric.auger@redhat.com>
+Cc: "Michael S . Tsirkin" <mst@redhat.com>, qemu-devel@nongnu.org,
+ qemu-arm@nongnu.org, =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?=
+ <philmd@oss.qualcomm.com>, Mostafa Saleh <smostafa@google.com>,
+ Chao Liu <chao.liu@processmission.com>, Chen Baozi
+ <chenbaozi@phytium.com.cn>, Jim MacArthur <jim.macarthur@linaro.org>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+References: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
+ <20261215100144.3410560-1-tangtao1634@phytium.com.cn>
+From: Eric Auger <eauger@redhat.com>
+In-Reply-To: <20261215100144.3410560-1-tangtao1634@phytium.com.cn>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: PSBkRPQ5P5D00HemvDO6b7iPbcRBCkQZHoBBipmJtBk_1798108693
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=eauger@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -38
+X-Spam_score: -3.9
+X-Spam_bar: ---
+X-Spam_report: (-3.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.106,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -106,458 +118,165 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ruslan Ruslichenko <Ruslan_Ruslichenko@epam.com>
+Hi Tao,
 
-Introduce main execution loop for the Remote Port protocol.
-Creates a dedicated thread to manage the communication lifecycle.
-This includes logic to read packets and manage RX queue.
+On 12/15/26 11:01 AM, Tao Tang wrote:
+> A PCI device registered before the IOMMU skips supports_address_space().
+Pls add this can happen with arm-smmuv3 user created devices
 
-Patch also implements handshake logic to verify protocol
-versions and negotiate capabilities with remote peer.
+> Check the devices routed to the new IOMMU, including those on child
+> buses, and restore the old routing if the association fails.
+> 
+> Keep the existing per-bus entry point and apply its routing boundary
+> before checking devices. Let other users opt in to the same checks.
+> 
+> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
+> ---
+>  include/hw/pci/pci.h | 14 ++++++++++++
+>  hw/pci/pci.c         | 52 ++++++++++++++++++++++++++++++++++++++++----
+>  2 files changed, 62 insertions(+), 4 deletions(-)
+> 
+> diff --git a/include/hw/pci/pci.h b/include/hw/pci/pci.h
+> index 359331102fd..e80c867dfa3 100644
+> --- a/include/hw/pci/pci.h
+> +++ b/include/hw/pci/pci.h
+> @@ -877,6 +877,20 @@ int pci_iommu_unregister_iotlb_notifier(PCIDevice *dev, uint32_t pasid,
+>   */
+>  void pci_setup_iommu(PCIBus *bus, const PCIIOMMUOps *ops, void *opaque);
+>  
+> +/**
+> + * pci_setup_iommu_checked: Attach an IOMMU and check existing devices
+> + *
+> + * @bus: the #PCIBus being updated
+> + * @ops: the #PCIIOMMUOps
+> + * @opaque: passed to callbacks of the @ops structure
+> + * @errp: error handle
+> + *
+> + * Return true on success. On failure, restore the previous routing,
+> + * set @errp and return false.
+> + */
+> +bool pci_setup_iommu_checked(PCIBus *bus, const PCIIOMMUOps *ops,
+> +                             void *opaque, Error **errp);
+> +
+>  /**
+>   * pci_setup_iommu_per_bus: Initialize specific IOMMU handlers for a PCIBus
+>   *
+> diff --git a/hw/pci/pci.c b/hw/pci/pci.c
+> index 7b6b4509e5f..a835cc05b2a 100644
+> --- a/hw/pci/pci.c
+> +++ b/hw/pci/pci.c
+> @@ -151,14 +151,19 @@ static void pci_set_master(PCIDevice *d, bool enable)
+>      d->is_master = enable; /* cache the status */
+>  }
+>  
+> -static bool
+> -pci_device_supports_iommu_address_space(PCIDevice *dev, Error **errp)
+> +static bool pci_device_supports_iommu_address_space(PCIDevice *dev,
+> +                                                    PCIBus *target,
+> +                                                    Error **errp)
+>  {
+>      PCIBus *bus;
+>      PCIBus *iommu_bus;
+>      int devfn;
+>  
+>      pci_device_get_iommu_bus_devfn(dev, &iommu_bus, &bus, &devfn);
+> +    /* During attachment, check only devices routed to the new IOMMU. */
+I would prefer you add some doc comment before the function. This new @target parameter must be explained. Also it looks to be optional. 
+Anyway the "check only devices routed to the new IOMMU" is not really understandable to me outside of this specific context. 
 
-Signed-off-by: Edgar E. Iglesias <edgar.iglesias@amd.com>
-Signed-off-by: Takahiro Nakata <takahiro.nakata.wr@renesas.com>
-Signed-off-by: Ruslan Ruslichenko <Ruslan_Ruslichenko@epam.com>
----
- hw/core/remote-port.c         | 305 +++++++++++++++++++++++++++++++++-
- hw/core/trace-events          |   5 +
- include/hw/core/remote-port.h |  29 ++++
- 3 files changed, 338 insertions(+), 1 deletion(-)
+If I understand correctly this new param allows to restrict the check devices that belong to the specific @target bus. 
 
-diff --git a/hw/core/remote-port.c b/hw/core/remote-port.c
-index 2b0f606d38..6cd6d6a896 100644
---- a/hw/core/remote-port.c
-+++ b/hw/core/remote-port.c
-@@ -25,6 +25,7 @@
- #include "hw/core/qdev-properties.h"
- #include "hw/core/qdev-properties-system.h"
- #include "qemu/cutils.h"
-+#include "trace.h"
- 
- #include "hw/core/remote-port-proto.h"
- #include "hw/core/remote-port.h"
-@@ -32,6 +33,283 @@
- #define REMOTE_PORT_CLASS(klass)    \
-      OBJECT_CLASS_CHECK(RemotePortClass, (klass), TYPE_REMOTE_PORT)
- 
-+static void rp_event_read_and_process(RemotePort *s);
-+
-+static void rp_fatal_error(RemotePort *s, const char *reason)
-+{
-+    error_report("%s: %s", s->prefix, reason);
-+    exit(EXIT_FAILURE);
-+}
-+
-+static ssize_t rp_recv(RemotePort *s, void *buf, size_t count)
-+{
-+    ssize_t r;
-+
-+    r = qemu_chr_fe_read_all(&s->chr, buf, count);
-+    if (r <= 0) {
-+        return r;
-+    }
-+    if (r != count) {
-+        error_report("%s: Bad read, expected %zd but got %zd",
-+                     s->prefix, count, r);
-+        rp_fatal_error(s, "Bad read");
-+    }
-+
-+    return r;
-+}
-+
-+ssize_t rp_write(RemotePort *s, const void *buf, size_t count)
-+{
-+    ssize_t r;
-+
-+    qemu_mutex_lock(&s->write_mutex);
-+    r = qemu_chr_fe_write_all(&s->chr, buf, count);
-+    qemu_mutex_unlock(&s->write_mutex);
-+    assert(r == count);
-+    if (r <= 0) {
-+        error_report("%s: Disconnected r=%zd buf=%p count=%zd",
-+                     s->prefix, r, buf, count);
-+        rp_fatal_error(s, "Bad write");
-+    }
-+    return r;
-+}
-+
-+static unsigned int rp_has_work(RemotePort *s)
-+{
-+    unsigned int work = s->rx_queue.wpos - s->rx_queue.rpos;
-+    return work;
-+}
-+
-+static void rp_cmd_hello(RemotePort *s, struct rp_pkt *pkt)
-+{
-+    s->peer.version = pkt->hello.version;
-+    if (pkt->hello.version.major != RP_VERSION_MAJOR) {
-+        error_report("remote-port version missmatch remote=%d.%d local=%d.%d",
-+                      pkt->hello.version.major, pkt->hello.version.minor,
-+                      RP_VERSION_MAJOR, RP_VERSION_MINOR);
-+        rp_fatal_error(s, "Bad version");
-+    }
-+
-+    if (pkt->hello.caps.len) {
-+        void *caps = (char *) pkt + pkt->hello.caps.offset;
-+
-+        rp_process_caps(&s->peer, caps, pkt->hello.caps.len);
-+    }
-+}
-+
-+static void rp_say_hello(RemotePort *s)
-+{
-+    struct rp_pkt_hello pkt;
-+    uint32_t caps[] = {
-+        CAP_BUSACCESS_EXT_BASE,
-+        CAP_BUSACCESS_EXT_BYTE_EN,
-+        CAP_WIRE_POSTED_UPDATES,
-+    };
-+    size_t len;
-+
-+    len = rp_encode_hello_caps(s->current_id++, 0, &pkt, RP_VERSION_MAJOR,
-+                               RP_VERSION_MINOR,
-+                               caps, caps, sizeof caps / sizeof caps[0]);
-+    rp_write(s, (void *) &pkt, len);
-+
-+    if (sizeof caps) {
-+        rp_write(s, caps, sizeof caps);
-+    }
-+}
-+
-+void rp_process(RemotePort *s)
-+{
-+    while (true) {
-+        struct rp_pkt *pkt;
-+        unsigned int rpos;
-+        bool actioned = false;
-+        RemotePortDevice *dev;
-+        RemotePortDeviceClass *rpdc;
-+
-+        qemu_mutex_lock(&s->rsp_mutex);
-+        if (!rp_has_work(s)) {
-+            qemu_mutex_unlock(&s->rsp_mutex);
-+            break;
-+        }
-+        rpos = s->rx_queue.rpos;
-+
-+        pkt = s->rx_queue.pkt[rpos].pkt;
-+        trace_rp_process(s->prefix, s->rx_queue.rpos, s->rx_queue.wpos,
-+                         pkt->hdr.cmd, pkt->hdr.dev);
-+
-+        /*
-+         * To handle recursiveness, we need to advance the index
-+         * index before processing the packet.
-+         */
-+        s->rx_queue.rpos++;
-+        s->rx_queue.rpos %= ARRAY_SIZE(s->rx_queue.pkt);
-+        qemu_mutex_unlock(&s->rsp_mutex);
-+
-+        dev = s->devs[pkt->hdr.dev];
-+        if (dev) {
-+            rpdc = REMOTE_PORT_DEVICE_GET_CLASS(dev);
-+            if (rpdc->ops[pkt->hdr.cmd]) {
-+                rpdc->ops[pkt->hdr.cmd](dev, pkt);
-+                actioned = true;
-+            }
-+        }
-+
-+        switch (pkt->hdr.cmd) {
-+        /* TBD */
-+        default:
-+            assert(actioned);
-+        }
-+
-+        s->rx_queue.inuse[rpos] = false;
-+        qemu_sem_post(&s->rx_queue.sem);
-+    }
-+}
-+
-+static void rp_event_read_and_process(RemotePort *s)
-+{
-+    event_notifier_test_and_clear(&s->event_notifier);
-+
-+    rp_process(s);
-+}
-+
-+static void rp_event_read_cb(EventNotifier *n)
-+{
-+    RemotePort *s = container_of(n, RemotePort, event_notifier);
-+
-+    rp_event_read_and_process(s);
-+}
-+
-+static void rp_event_notify(RemotePort *s)
-+{
-+    event_notifier_set(&s->event_notifier);
-+}
-+
-+/* Handover a pkt to CPU or IO-thread context.  */
-+static void rp_pt_handover_pkt(RemotePort *s, RemotePortDynPkt *dpkt)
-+{
-+    bool full;
-+
-+    /*
-+     * Take the rsp lock around the wpos update, otherwise
-+     * rp_wait_resp will race with us.
-+     */
-+    qemu_mutex_lock(&s->rsp_mutex);
-+    s->rx_queue.wpos++;
-+    s->rx_queue.wpos %= ARRAY_SIZE(s->rx_queue.pkt);
-+    /*
-+     * Ensure rx_queue index update is visible to consumer
-+     * before signaling event, to prevent lost wakeup
-+     */
-+    smp_mb();
-+    rp_event_notify(s);
-+    qemu_cond_signal(&s->progress_cond);
-+    qemu_mutex_unlock(&s->rsp_mutex);
-+
-+    do {
-+        full = s->rx_queue.inuse[s->rx_queue.wpos];
-+        if (full) {
-+            trace_rp_pt_rx_queue_full(s->prefix, s->rx_queue.rpos,
-+                                      s->rx_queue.wpos);
-+            qemu_sem_timedwait(&s->rx_queue.sem, 2 * 1000);
-+        }
-+    } while (full);
-+}
-+
-+static bool rp_pt_process_pkt(RemotePort *s, RemotePortDynPkt *dpkt)
-+{
-+    struct rp_pkt *pkt = dpkt->pkt;
-+
-+    trace_rp_pt_process_pkt(s->prefix, pkt->hdr.cmd, pkt->hdr.id, pkt->hdr.dev);
-+
-+    if (pkt->hdr.dev >= ARRAY_SIZE(s->devs)) {
-+        /* FIXME: Respond with an error.  */
-+        return true;
-+    }
-+
-+    switch (pkt->hdr.cmd) {
-+    case RP_CMD_hello:
-+        rp_cmd_hello(s, pkt);
-+        break;
-+    case RP_CMD_read:
-+    case RP_CMD_write:
-+    case RP_CMD_interrupt:
-+        rp_pt_handover_pkt(s, dpkt);
-+        break;
-+    default:
-+        g_assert_not_reached();
-+        break;
-+    }
-+    return false;
-+}
-+
-+static int rp_read_pkt(RemotePort *s, RemotePortDynPkt *dpkt)
-+{
-+    struct rp_pkt *pkt = dpkt->pkt;
-+    int used;
-+    int r;
-+
-+    r = rp_recv(s, pkt, sizeof pkt->hdr);
-+    if (r <= 0) {
-+        return r;
-+    }
-+    used = rp_decode_hdr((void *) &pkt->hdr);
-+    assert(used == sizeof pkt->hdr);
-+
-+    if (pkt->hdr.len) {
-+        rp_dpkt_alloc(dpkt, sizeof pkt->hdr + pkt->hdr.len);
-+        /* pkt may move due to realloc.  */
-+        pkt = dpkt->pkt;
-+        r = rp_recv(s, &pkt->hdr + 1, pkt->hdr.len);
-+        if (r <= 0) {
-+            return r;
-+        }
-+        rp_decode_payload(pkt);
-+    }
-+
-+    return used + r;
-+}
-+
-+static void *rp_protocol_thread(void *arg)
-+{
-+    RemotePort *s = REMOTE_PORT(arg);
-+    unsigned int i;
-+    int r;
-+
-+    /* Make sure we have a decent bufsize to start with.  */
-+    rp_dpkt_alloc(&s->rsp, sizeof s->rsp.pkt->busaccess + 1024);
-+    for (i = 0; i < ARRAY_SIZE(s->rx_queue.pkt); i++) {
-+        rp_dpkt_alloc(&s->rx_queue.pkt[i],
-+                      sizeof s->rx_queue.pkt[i].pkt->busaccess + 1024);
-+        s->rx_queue.inuse[i] = false;
-+    }
-+
-+    rp_say_hello(s);
-+
-+    while (1) {
-+        RemotePortDynPkt *dpkt;
-+        unsigned int wpos = s->rx_queue.wpos;
-+        bool handled;
-+
-+        dpkt = &s->rx_queue.pkt[wpos];
-+        s->rx_queue.inuse[wpos] = true;
-+
-+        r = rp_read_pkt(s, dpkt);
-+        if (r <= 0) {
-+            /* Disconnected.  */
-+            break;
-+        }
-+        handled = rp_pt_process_pkt(s, dpkt);
-+        if (handled) {
-+            s->rx_queue.inuse[wpos] = false;
-+        }
-+    }
-+
-+    if (!s->finalizing) {
-+        rp_fatal_error(s, "Disconnected");
-+    }
-+    return NULL;
-+}
-+
- static void rp_reset(void *opaque)
- {
-     DeviceState *dev = opaque;
-@@ -41,6 +319,9 @@ static void rp_reset(void *opaque)
-         return;
-     }
- 
-+    qemu_thread_create(&s->thread, "remote-port", rp_protocol_thread, s,
-+                       QEMU_THREAD_JOINABLE);
-+
-     s->reset_done = true;
- }
- 
-@@ -49,6 +330,10 @@ static void rp_realize(DeviceState *dev, Error **errp)
-     RemotePort *s = REMOTE_PORT(dev);
-     Chardev *chr = NULL;
- 
-+    qemu_mutex_init(&s->write_mutex);
-+    qemu_mutex_init(&s->rsp_mutex);
-+    qemu_cond_init(&s->progress_cond);
-+
-     s->prefix = object_get_canonical_path(OBJECT(dev));
- 
-     if (s->chrdev_id) {
-@@ -66,6 +351,18 @@ static void rp_realize(DeviceState *dev, Error **errp)
- 
-     s->chrdev = chr;
- 
-+    if (event_notifier_init(&s->event_notifier, 0) < 0) {
-+        error_setg(errp,
-+                   "Unable to initialize event notifier for remote port");
-+        return;
-+    }
-+
-+    aio_set_event_notifier(qemu_get_aio_context(), &s->event_notifier,
-+                           rp_event_read_cb,
-+                           NULL, NULL);
-+
-+    qemu_sem_init(&s->rx_queue.sem, ARRAY_SIZE(s->rx_queue.pkt) - 1);
-+
-     qemu_register_reset(rp_reset, dev);
- }
- 
-@@ -77,11 +374,17 @@ static void rp_unrealize(DeviceState *dev)
- 
-     qemu_unregister_reset(rp_reset, dev);
- 
-+    aio_set_event_notifier(qemu_get_aio_context(), &s->event_notifier,
-+                            NULL, NULL, NULL);
-+
-     info_report("%s: Wait for remote-port to disconnect", s->prefix);
-     qemu_chr_fe_disconnect(&s->chr);
-+    if (s->reset_done) {
-+        qemu_thread_join(&s->thread);
-+    }
-     qemu_chr_fe_deinit(&s->chr, false);
- 
--    object_unparent(OBJECT(s->chrdev));
-+    event_notifier_cleanup(&s->event_notifier);
- }
- 
- static const VMStateDescription vmstate_rp = {
-diff --git a/hw/core/trace-events b/hw/core/trace-events
-index 2cf085ac66..612d5730b9 100644
---- a/hw/core/trace-events
-+++ b/hw/core/trace-events
-@@ -32,3 +32,8 @@ clock_set_mul_div(const char *clk, uint32_t oldmul, uint32_t mul, uint32_t olddi
- 
- # cpu-common.c
- cpu_reset(int cpu_index) "%d"
-+
-+# remote-port.c
-+rp_pt_process_pkt(const char *rp, uint32_t cmd, uint32_t id, uint32_t dev) "%s: cmd=0x%"PRIx32" id=0x%"PRIx32" dev=0x%"PRIx32
-+rp_process(const char *rp, unsigned int rpos, unsigned int wpos, uint32_t cmd, uint32_t dev) "%s: io-thread rpos=%u wpos=%u cmd=0x%"PRIx32" dev=0x%"PRIx32
-+rp_pt_rx_queue_full(const char *rp, unsigned int rpos, unsigned int wpos) "%s: rpos=%u wpos=%u"
-diff --git a/include/hw/core/remote-port.h b/include/hw/core/remote-port.h
-index dde54a40d9..2d8a191bce 100644
---- a/include/hw/core/remote-port.h
-+++ b/include/hw/core/remote-port.h
-@@ -16,6 +16,7 @@
- #include "chardev/char.h"
- #include "chardev/char-fe.h"
- #include "qobject/qdict.h"
-+#include "qemu/event_notifier.h"
- 
- #define TYPE_REMOTE_PORT_DEVICE "remote-port-device"
- 
-@@ -57,11 +58,35 @@ typedef struct RemotePortDeviceClass {
- struct RemotePort {
-     DeviceState parent;
- 
-+    QemuThread thread;
-+    EventNotifier event_notifier;
-     Chardev *chrdev;
-     CharFrontend chr;
-     bool finalizing;
-+    /* To serialize writes to fd.  */
-+    QemuMutex write_mutex;
- 
-     char *chrdev_id;
-+    struct rp_peer_state peer;
-+
-+    QemuMutex rsp_mutex;
-+    QemuCond progress_cond;
-+
-+#define RX_QUEUE_SIZE 1024
-+    struct {
-+        /* This array must be sized minimum 2 and always a power of 2.  */
-+        RemotePortDynPkt pkt[RX_QUEUE_SIZE];
-+        bool inuse[RX_QUEUE_SIZE];
-+        QemuSemaphore sem;
-+        unsigned int wpos;
-+        unsigned int rpos;
-+    } rx_queue;
-+
-+    /*
-+     * rsp holds responses for the remote side.
-+     * Used by the slave.
-+     */
-+    RemotePortDynPkt rsp;
- 
-     const char *prefix;
-     const char *remote_prefix;
-@@ -73,4 +98,8 @@ struct RemotePort {
-     RemotePortDevice *devs[REMOTE_PORT_MAX_DEVS];
- };
- 
-+void rp_process(RemotePort *s);
-+
-+ssize_t rp_write(RemotePort *s, const void *buf, size_t count);
-+
- #endif
--- 
-2.43.0
+But since the IOMMU is attached to a root bus, all of them should be attached to that IOMMU, so I don't think this extra param is needed.
 
+> +    if (target && iommu_bus != target) {
+> +        return true;
+> +    }
+>      if (iommu_bus && iommu_bus->iommu_ops->supports_address_space) {
+>          return iommu_bus->iommu_ops->supports_address_space(bus,
+>                                  iommu_bus->iommu_opaque, devfn, errp);
+> @@ -1487,7 +1492,7 @@ static PCIDevice *do_pci_register_device(PCIDevice *pci_dev,
+>      pci_dev->config_write = config_write;
+>      bus->devices[devfn] = pci_dev;
+>      pci_dev->version_id = 2; /* Current pci device vmstate version */
+> -    if (!pci_device_supports_iommu_address_space(pci_dev, errp)) {
+> +    if (!pci_device_supports_iommu_address_space(pci_dev, NULL, errp)) {
+>          do_pci_unregister_device(pci_dev);
+>          bus->devices[devfn] = NULL;
+>          return NULL;
+> @@ -3349,6 +3354,42 @@ void pci_setup_iommu(PCIBus *bus, const PCIIOMMUOps *ops, void *opaque)
+>      bus->iommu_opaque = opaque;
+>  }
+>  
+> +static bool pci_check_iommu_devices(PCIBus *bus, PCIBus *target, Error **errp)
+> +{
+> +    PCIBus *child;
+> +
+> +    for (int i = 0; i < ARRAY_SIZE(bus->devices); i++) {
+> +        PCIDevice *dev = bus->devices[i];
+> +
+> +        if (dev &&
+> +            !pci_device_supports_iommu_address_space(dev, target, errp)) {
+> +            return false;
+> +        }
+> +    }
+> +    QLIST_FOREACH(child, &bus->child, sibling) {
+> +        if (!pci_check_iommu_devices(child, target, errp)) {
+> +            return false;
+> +        }
+> +    }
+> +    return true;
+> +}
+> +
+> +bool pci_setup_iommu_checked(PCIBus *bus, const PCIIOMMUOps *ops,
+> +                             void *opaque, Error **errp)
+why do you need to expose it in the header?
+
+> +{
+> +    const PCIIOMMUOps *old_ops = bus->iommu_ops;
+> +    void *old_opaque = bus->iommu_opaque;
+> +
+> +    pci_setup_iommu(bus, ops, opaque);
+> +    if (ops->supports_address_space &&
+> +        !pci_check_iommu_devices(bus, bus, errp)) {
+> +        bus->iommu_ops = old_ops;
+If I understand correctly this reverts pci_setup_iommu() settings.
+To me you can jest reset iommu_ops and iommu_opaque to NULL
+
+It is not allowed to have an IOMMU plugged on top of another one.
+
+> +        bus->iommu_opaque = old_opaque;
+> +        return false;
+> +    }
+> +    return true;
+> +}
+> +
+>  /*
+>   * Similar to pci_setup_iommu(), but sets iommu_per_bus to true,
+>   * indicating that the IOMMU is specific to this bus. This is used by
+> @@ -3367,8 +3408,11 @@ bool pci_setup_iommu_per_bus(PCIBus *bus, const PCIIOMMUOps *ops,
+>          error_setg(errp, "An iommu is already attached to this bus");
+>          return false;
+>      }
+> -    pci_setup_iommu(bus, ops, opaque);
+>      bus->iommu_per_bus = true;
+> +    if (!pci_setup_iommu_checked(bus, ops, opaque, errp)) {
+> +        bus->iommu_per_bus = false;
+then I Think I would idrectly flatten pci_setup_iommu_checked() code here and only set bus->iommu_per_bus = true at the end, on success.
+
+> +        return false;
+> +    }
+>      return true;
+>  }
+>  
+Thanks
+
+Eric
 

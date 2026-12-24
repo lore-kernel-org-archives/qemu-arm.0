@@ -1,71 +1,71 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 066AB606A31F
-	for <qemu-arm@archiver.kernel.org>; Thu, 24 Dec 2026 03:13:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76294606A31A
+	for <qemu-arm@archiver.kernel.org>; Thu, 24 Dec 2026 03:13:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CL1cagiS
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ATz0dUgj
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xgZG3-0004qz-QG; Wed, 23 Dec 2026 22:12:47 -0500
+	id 1xgZG3-0004oY-1w; Wed, 23 Dec 2026 22:12:47 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruslichenko.r@gmail.com>)
- id 1xgZFe-0004OX-ER
- for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:12:28 -0500
-Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f])
+ id 1xgZFa-0004LV-Gz
+ for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:12:25 -0500
+Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <ruslichenko.r@gmail.com>)
- id 1xgZFY-0003QY-1X
- for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:12:19 -0500
-Received: by mail-wr1-x42f.google.com with SMTP id
- ffacd0b85a97d-4eff3b8cf92so1373061f8f.0
- for <qemu-arm@nongnu.org>; Wed, 23 Dec 2026 19:12:15 -0800 (PST)
+ id 1xgZFU-0002pm-BQ
+ for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:12:16 -0500
+Received: by mail-wr1-x42a.google.com with SMTP id
+ ffacd0b85a97d-4f10ba7c8e8so1509851f8f.0
+ for <qemu-arm@nongnu.org>; Wed, 23 Dec 2026 19:12:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798081935; x=1798686735; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1798081931; x=1798686731; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=QZapW57ymmEVwwFj1s1HgfQDAoPVlZaJXFcV+6eENiw=;
- b=CL1cagiSf6jX/9K98NfFd2sjFrDsLGXjcfa0W8cNLZoNSmLYOWaoD6i7zxkXt3PlYE
- Tiul1NGpX3xgYUTf8CmAfTaIXTGTyjPihvFPVtRq2LvPcWseRkoMPxVRZAGN5kZw6tbg
- oNy4ctAs4/gDSuKt0oCWyVgBSF6WDSoupgxZ3Hx7/bLahXIgU8Yg7xUpfwHnP6csdSA0
- x4NLGTkd+swOadGPfFrnzf8GQ6eN1tDNPol14YIujPh05PlXDkbq05HYcqdn8FMhYyYb
- 8b63cEOdf5ozubH+qRgN4pH8cuQtXgSS2LZFw7flBcM2SITRvLDNlTcaWdjtqGe3+cr+
- TkjA==
+ bh=MGfIgcpW5MnC+dZgs82mD+PEtWtryGYUkVLsmKY9ZDc=;
+ b=ATz0dUgjx3aI48a/h27WexmK+3BpyAxi+Dw9PhraprF/UBeDX3RQ+qc+TOxOmqpdCF
+ WcU8y3AUZk+z8FXVyGPmJi8wYIEWMWmKibgOaBwqGX2nWw69ZnXa8FJzwTK5Cze6SJdq
+ mvhBpWRoQsBDxq/9OF/TZoVU6sQQWZ18yvK/ZkfBrBXSMXggPpKoVrAVATBOt5giCu1m
+ O3ZS1EKEjYIdv4/w2/E4T+9JVeB07xSv6G13+4tW2zKrjWlbRE/V2pHURSH/3nZpDo6L
+ 3/9zZ8aE3OgVppnoWo3Tnj4PK4ofUTHyvHidOtXu8nE8KaObwS7Be7i6X+G0VvHbB5+T
+ XcEg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798081935; x=1798686735;
+ d=1e100.net; s=20260707; t=1798081931; x=1798686731;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=QZapW57ymmEVwwFj1s1HgfQDAoPVlZaJXFcV+6eENiw=;
- b=DM13aDHWyB/t/HnCdeDl154iN4pjqKtSdd5AAVR4qWHurxW7OWZSTg5uIq2RTAVg+p
- Bhe7tOuPgon34W83q8cRm+LAvIuCACoVOgr2diPc9FwPMAcUAGqHJNjb23ypc+WIXE7H
- WtGd1i0KtUfDcthRh/+o6nOsgp/y32jA851WSwUi01dMgAOaKJa9mnBqKYRsYk6WjvcF
- YLoWJ8rkPH8GDlwxXKJQkwAPBeSJ21Be4f1PGpxHfIh4Dhlh8wqt0gL0QvykfmhGpQWh
- avp6DS28zvZGYphL2Ek7ZRaBHaNexd5ArCpeJBU6CYl08dHVWLAflKmbud4ryrf4+5Y7
- OaNA==
-X-Gm-Message-State: AB4q+uHgfiLS8aWu/erLYOz92ADhWKTMGssotPIZv05i3k5Yn2/IHsMa
- iCfQ/k5VsnQhuRkXv0vO7DXQgyFIbSoUcCkwoLsjLMJp0A6vWfK6P0SoK7g4l3MFu1ANTQ==
-X-Gm-Gg: AZFdTZcwHp3aaEoGdSvGNjAnTWZlHZBQKuBT2oc0dyw5UH3jeg3KWUdWfchsuGY4QtN
- q0s1oPCNTRwJKeK/5jtbGEnWhepdmJPkLjbXq9CXA4f3s+53iulxOwapHtQvg0j6e+d7BkEZDFj
- 6m+DXimmjNgT85OUkWRpMM8LkmjTmPA1wRJWDxI+jxTz2Lyi7UBhBQ+KyXzDeneBs7VavbwJp1s
- rqR07HlSfSIjLKYc7gVXemK4bTfQbKmsrGPme7oDDcMrGVRDd5nwSsES7cjFH44Gr5h9XXgFnxw
- n2LFhwLqkI3a8JZn+R5AxMGHlb7+Ea+2lkGh08c7IZfuEzfVTL7q50spAlooDp3EOMTQOIM7eEu
- VEr5ifrUDcVHnDNfMHlJrbdzR85x8tjtFDz1LPGae1q4pR67nAsYBRsh1n5cW4QYGe2qU4daGUx
- UDDsYC0AlCiKQ+XjyTri9XPM0gCkLw2adyS+7XnpGsEOKwPRoAvPbE1G+QV8TDGwLveE90wo7kx
- X8bHC2Y96zLBPOYuGsjVGId5kVxt2ZwmRxSlSDkpqAmu2JfxtSOyYdwcAboxi7In+CHIg31Y54y
- mWsA2j9ap/zib010JH/TNCNmWtNxgx8aXFgp+aQwL1pbLBqZxT+R8cSbKXrHcqm7OKxAhXcGal4
- DtFVCYCanyrWbdt/tZZ67
-X-Received: by 2002:a05:6000:41de:b0:48e:66d0:664c with SMTP id
- ffacd0b85a97d-4effbcc015cmr15013994f8f.15.1798081934558; 
- Wed, 23 Dec 2026 19:12:14 -0800 (PST)
+ bh=MGfIgcpW5MnC+dZgs82mD+PEtWtryGYUkVLsmKY9ZDc=;
+ b=qdpzRS6yOgRzy+j1QU/p9TdNsFZdVJZPTtDjmlINmFw3qctlHALFhGrcr1zBrrjXEd
+ sJXyx9d8FfgmgD5RIxUQAhTc1qrtSk3n2iPD6ZVqmuV0PnIJTrE1PWzNYh4yQ1B9Tk/W
+ VqHNSs5WKFdvuD4FKqWBCyybUXmOujr3qFC+rWZh+p1WVi3kBetEXWc5q+4Rsfzxn2Vy
+ S/ebNJxOc+XpASR2VjoqCo7zOrruHsgxNMOniVZYS52h+5XhzfDllBhv8Sq3oxmNTYTK
+ 7ZOJezk/YA8rcRIEsoUAABXfMzNkioEjCrLqhA/CkP/eE21KVz+CtFQpIkm8CJoz8tQ/
+ OF/w==
+X-Gm-Message-State: AB4q+uF0gFV01a5KvezSFlUAr6eFRagyYoNOi+Cyg1NMw87FfQVAzSds
+ 9wHbA18QE8j1n7sab6LyGSGK1SgaYM1Y4oXljVz0WwFqsKelOYMejC01G2Kleh5SwpGtqg==
+X-Gm-Gg: AZFdTZenDX5WAwQCZDlwP3g22cEIq2eyFUIbKX6rBUyKyn9TJMtIZ+Zc9mVLAVWOp7W
+ FBoDJkm5T4GJ629BAROIrhqDSW8gew263nF0SL64Lx8mYMezmoh+kxeWz/EVtiquqZ02ScC9QBd
+ 0Z22xVsz5w63ovtlnuMZSqQBSMfCOyYbJ49kKnoVj6rOxmcHbyGjeWI/SbqisZsBY9/penoHrb4
+ Rgj97DsW5IDFG38VEDV2jX+cpIcsmEOu/n3f9JhP0v1H7AdBQDUwOni+lfxxGSENhujDBm/lzNu
+ 4SuWJtDDDYOAY/3/Ei+KLO7EzfGbU2d3ynnaNzSIBSFVN4NDKjSnXZWFTlzh0PFwUn0rWvbKgJU
+ cyZSXUueFkX2vzpKDMY/amVfkvAQToleJ1ZBfpd7+p/H/5/fZxTvAVvaABAWH0gNHCfykSTHX53
+ BlF6bbbeuP1zeqdDf+mdoiHpfF/Dk3lXpQwVuu+nMqcGrubE0WkkFNn34T1tDQlkEFNy3aofOHR
+ kg9rhbZSYUcnjN4V39xCvd/9ON58kpFIbofoeRfqUY1b/15oA1gCvXPzyTMatyg673JztZ628uN
+ 8P75vLkfnSjJMYwf1eu0MDDDBy6654cCo/N7UPTSe+IhFdwQgRtI4g8fsLi2bahp0KFQcYWtOsl
+ XZPfF39m9v+MDiGIrrd6I
+X-Received: by 2002:a05:6000:2f82:b0:4ee:6878:e2ea with SMTP id
+ ffacd0b85a97d-4f00dbfda41mr13380012f8f.31.1798081930855; 
+ Wed, 23 Dec 2026 19:12:10 -0800 (PST)
 Received: from thinkpad-t470s.. (93-138-233-189.adsl.net.t-com.hr.
  [93.138.233.189]) by smtp.googlemail.com with ESMTPSA id
- ffacd0b85a97d-4ef02241455sm34503511f8f.23.2026.12.23.19.12.11
+ ffacd0b85a97d-4ef02241455sm34503511f8f.23.2026.12.23.19.12.08
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 19:12:13 -0800 (PST)
+ Wed, 23 Dec 2026 19:12:09 -0800 (PST)
 From: Ruslan Ruslichenko <ruslichenko.r@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, artem_mygaiev@epam.com, volodymyr_babchuk@epam.com,
@@ -76,17 +76,17 @@ Cc: qemu-arm@nongnu.org, artem_mygaiev@epam.com, volodymyr_babchuk@epam.com,
  philmd@oss.qualcomm.com, mburton@qti.qualcomm.com,
  clement.mathieu--drif@bull.com, pbonzini@redhat.com,
  "Edgar E . Iglesias" <edgar.iglesias@amd.com>
-Subject: [PATCH v3 13/15] hw/core: Add Remote Port GPIO/Interrupt bridge
-Date: Thu, 24 Dec 2026 04:11:18 +0100
-Message-ID: <20261224031120.1124583-14-ruslichenko.r@gmail.com>
+Subject: [PATCH v3 12/15] hw/core: Add Remote Port memory slave device
+Date: Thu, 24 Dec 2026 04:11:17 +0100
+Message-ID: <20261224031120.1124583-13-ruslichenko.r@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261224031120.1124583-1-ruslichenko.r@gmail.com>
 References: <20261224031120.1124583-1-ruslichenko.r@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::42f;
- envelope-from=ruslichenko.r@gmail.com; helo=mail-wr1-x42f.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::42a;
+ envelope-from=ruslichenko.r@gmail.com; helo=mail-wr1-x42a.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -115,35 +115,35 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ruslan Ruslichenko <Ruslan_Ruslichenko@epam.com>
 
-This patch adds the `remote-port-gpio` device, which enables
-GPIO levels exchange between QEMU and the remote peer.
+Introduce the 'remote-port-memory-slave' device to allow remote
+peers to initiate memory transactions within QEMU.
 
-It maps QEMU's `qemu_irq` lines (GPIOs) to Remote Port `RP_CMD_interrupt`
-packets, enabling the synchronization of interrupt lines and logic signals
-across the simulation.
-
-This is essential for wiring up interrupt controllers or discrete logic
-signals (reset lines, enable pins).
+The patch implements the logic to receive Remote Port bus access
+commands, execute them within the QEMU Address Space, and return
+the appropriate response.
 
 Signed-off-by: Edgar E. Iglesias <edgar.iglesias@amd.com>
 Signed-off-by: Takahiro Nakata <takahiro.nakata.wr@renesas.com>
 Signed-off-by: Ruslan Ruslichenko <Ruslan_Ruslichenko@epam.com>
 ---
- hw/core/remote-port-gpio.c         | 196 +++++++++++++++++++++++++++++
- hw/core/trace-events               |   4 +
- include/hw/core/remote-port-gpio.h |  34 +++++
- 3 files changed, 234 insertions(+)
- create mode 100644 hw/core/remote-port-gpio.c
- create mode 100644 include/hw/core/remote-port-gpio.h
+ hw/core/remote-port-memory-slave.c         | 225 +++++++++++++++++++++
+ hw/core/trace-events                       |   4 +
+ include/hw/core/remote-port-memory-slave.h |  35 ++++
+ 3 files changed, 264 insertions(+)
+ create mode 100644 hw/core/remote-port-memory-slave.c
+ create mode 100644 include/hw/core/remote-port-memory-slave.h
 
-diff --git a/hw/core/remote-port-gpio.c b/hw/core/remote-port-gpio.c
+diff --git a/hw/core/remote-port-memory-slave.c b/hw/core/remote-port-memory-slave.c
 new file mode 100644
-index 0000000000..1dae9b072e
+index 0000000000..f2292b3f0f
 --- /dev/null
-+++ b/hw/core/remote-port-gpio.c
-@@ -0,0 +1,196 @@
++++ b/hw/core/remote-port-memory-slave.c
+@@ -0,0 +1,225 @@
 +/*
 + * SPDX-License-Identifier: GPL-2.0-or-later
++ *
++ * QEMU remote port memory slave. Read and write transactions
++ * recieved from the remote port are translated into an address space.
 + *
 + * Copyright (c) 2013 Xilinx Inc
 + * Written by Edgar E. Iglesias <edgar.iglesias@xilinx.com>
@@ -153,136 +153,154 @@ index 0000000000..1dae9b072e
 + */
 +
 +#include "qemu/osdep.h"
-+#include "hw/core/sysbus.h"
 +#include "system/system.h"
 +#include "system/dma.h"
 +#include "qemu/log.h"
 +#include "qapi/qmp/qerror.h"
 +#include "qapi/error.h"
++#include "hw/core/sysbus.h"
 +#include "migration/vmstate.h"
 +#include "hw/core/qdev-properties.h"
-+#include "hw/core/irq.h"
++#include "qemu/error-report.h"
 +#include "trace.h"
++#include "qemu/cutils.h"
 +
-+#include "hw/core/remote-port.h"
 +#include "hw/core/remote-port-proto.h"
-+#include "hw/core/remote-port-gpio.h"
++#include "hw/core/remote-port-memory-slave.h"
 +
-+#define CACHE_INVALID -1
-+
-+static void rp_gpio_handler(void *opaque, int irq, int level)
++/* Slow path dealing with odd stuff like byte-enables.  */
++static MemTxResult process_data_slow(RemotePortMemorySlave *s,
++                                     AddressSpace *as,
++                                     struct rp_pkt *pkt,
++                                     DMADirection dir,
++                                     uint8_t *data, uint8_t *byte_en)
 +{
-+    RemotePortGPIO *s = opaque;
-+    struct rp_pkt pkt;
-+    size_t len;
-+    int64_t clk;
-+    uint32_t id = rp_new_id(s->rp);
-+    uint32_t flags = s->posted_updates ? RP_PKT_FLAGS_posted : 0;
++    unsigned int i;
++    unsigned int byte_en_len = pkt->busaccess_ext_base.byte_enable_len;
++    unsigned int sw = pkt->busaccess.stream_width;
++    MemTxResult ret = MEMTX_OK;
 +
-+    /* If we hit the cache, return early.  */
-+    if (s->cache[irq] != CACHE_INVALID && s->cache[irq] == level) {
-+        return;
-+    }
-+    /* Update the cache and update the remote peer.  */
-+    s->cache[irq] = level;
++    assert(sw);
 +
-+    clk = rp_normalized_vmclk(s->rp);
-+    len = rp_encode_interrupt_f(id, s->rp_dev, &pkt.interrupt, clk,
-+                              irq, 0, level, flags);
++    for (i = 0; i < pkt->busaccess.len; i++) {
++        if (byte_en && !byte_en[i % byte_en_len]) {
++            continue;
++        }
 +
-+    trace_remote_port_gpio_tx_interrupt(id, flags, s->rp_dev, 0, irq, level);
++        ret = dma_memory_rw(as, pkt->busaccess.addr + i % sw,
++                                 data + i, 1, dir, s->attr);
 +
-+    if (s->peer->caps.wire_posted_updates && !s->posted_updates) {
-+        rp_rsp_mutex_lock(s->rp);
++        if (ret != MEMTX_OK) {
++            break;
++        }
 +    }
 +
-+    rp_write(s->rp, (void *)&pkt, len);
++    return ret;
++}
++
++static void rp_cmd_rw(RemotePortMemorySlave *s, struct rp_pkt *pkt,
++                      DMADirection dir)
++{
++    size_t pktlen = sizeof(struct rp_pkt_busaccess_ext_base);
++    struct rp_encode_busaccess_in in = {0};
++    size_t enclen;
++    int64_t delay;
++    uint8_t *data = NULL;
++    uint8_t *byte_en;
++    MemTxResult ret;
++    AddressSpace *as;
++
++    byte_en = rp_busaccess_byte_en_ptr(s->peer, &pkt->busaccess_ext_base);
++
++    if (dir == DMA_DIRECTION_TO_DEVICE) {
++        pktlen += pkt->busaccess.len;
++    } else {
++        data = rp_busaccess_rx_dataptr(s->peer, &pkt->busaccess_ext_base);
++    }
++
++    assert(pkt->busaccess.width == 0);
++    assert(!(pkt->hdr.flags & RP_PKT_FLAGS_response));
++
++    rp_dpkt_alloc(&s->rsp, pktlen);
++    if (dir == DMA_DIRECTION_TO_DEVICE) {
++        data = rp_busaccess_tx_dataptr(s->peer,
++                                       &s->rsp.pkt->busaccess_ext_base);
++    }
++
++    trace_remote_port_memory_slave_rx_busaccess(rp_cmd_to_string(pkt->hdr.cmd),
++        pkt->hdr.id, pkt->hdr.flags, pkt->hdr.dev, pkt->busaccess.addr,
++        pkt->busaccess.len, pkt->busaccess.attributes);
++
++    s->attr.secure = !!(pkt->busaccess.attributes & RP_BUS_ATTR_SECURE);
++    s->attr.requester_id = pkt->busaccess.master_id;
++
++    as = &s->as;
++    if (byte_en || pkt->busaccess.stream_width != pkt->busaccess.len) {
++        ret = process_data_slow(s, as, pkt, dir, data, byte_en);
++    } else {
++        ret = dma_memory_rw(as, pkt->busaccess.addr, data,
++                                pkt->busaccess.len, dir, s->attr);
++    }
 +
 +    /*
-+     * If peer supports posted updates it will respect our flag and
-+     * not respond.
++     * delay here could be set to the annotated cost of doing issuing
++     * these accesses. QEMU doesn't support this kind of annotations
++     * at the moment. So we just clear the delay.
 +     */
-+    if (s->peer->caps.wire_posted_updates && !s->posted_updates) {
-+        RemotePortRespSlot *rsp_slot;
-+        struct rp_pkt_interrupt *intr;
++    delay = 0;
 +
-+        rsp_slot = rp_dev_wait_resp(s->rp, s->rp_dev, id);
-+        assert(rsp_slot->rsp.pkt->hdr.id == id);
++    rp_encode_busaccess_in_rsp_init(&in, pkt);
++    in.clk = pkt->busaccess.timestamp + delay;
 +
-+        intr = &rsp_slot->rsp.pkt->interrupt;
-+        trace_remote_port_gpio_rx_interrupt(intr->hdr.id, intr->hdr.flags,
-+            intr->hdr.dev, intr->vector, intr->line, intr->val);
-+
-+        rp_resp_slot_done(s->rp, rsp_slot);
-+        rp_rsp_mutex_unlock(s->rp);
++    switch (ret) {
++    case MEMTX_ERROR:
++        in.attr |= RP_RESP_BUS_GENERIC_ERROR << RP_BUS_RESP_SHIFT;
++        break;
++    case MEMTX_DECODE_ERROR:
++        in.attr |= RP_RESP_ADDR_ERROR << RP_BUS_RESP_SHIFT;
++        break;
++    default:
++        /* MEMTX_OK maps to RP_RESP_OK. */
++        break;
 +    }
++
++    enclen = rp_encode_busaccess(s->peer, &s->rsp.pkt->busaccess_ext_base,
++                                 &in);
++    assert(enclen <= pktlen);
++
++    trace_remote_port_memory_slave_tx_busaccess(rp_cmd_to_string(in.cmd),
++        in.id, in.flags, in.dev, in.addr, in.size, in.attr);
++
++    rp_write(s->rp, (void *)s->rsp.pkt, enclen);
 +}
 +
-+static void rp_gpio_interrupt(RemotePortDevice *rpdev, struct rp_pkt *pkt)
++static void rp_memory_slave_realize(DeviceState *dev, Error **errp)
 +{
-+    RemotePortGPIO *s = REMOTE_PORT_GPIO(rpdev);
-+
-+    trace_remote_port_gpio_rx_interrupt(pkt->hdr.id, pkt->hdr.flags,
-+        pkt->hdr.dev, pkt->interrupt.vector, pkt->interrupt.line,
-+        pkt->interrupt.val);
-+
-+    qemu_set_irq(s->gpio_out[pkt->interrupt.line], pkt->interrupt.val);
-+
-+    if (s->peer->caps.wire_posted_updates
-+        && !(pkt->hdr.flags & RP_PKT_FLAGS_posted)) {
-+        RemotePortDynPkt rsp = {0};
-+        size_t len;
-+
-+        /* Need to reply.  */
-+        rp_dpkt_alloc(&rsp, sizeof(struct rp_pkt_interrupt));
-+        len = rp_encode_interrupt_f(pkt->hdr.id, pkt->hdr.dev,
-+                                    &rsp.pkt->interrupt,
-+                                    pkt->interrupt.timestamp,
-+                                    pkt->interrupt.line,
-+                                    pkt->interrupt.vector,
-+                                    pkt->interrupt.val,
-+                                    pkt->hdr.flags | RP_PKT_FLAGS_response);
-+
-+        trace_remote_port_gpio_tx_interrupt(pkt->hdr.id,
-+            pkt->hdr.flags | RP_PKT_FLAGS_response, pkt->hdr.dev,
-+            pkt->interrupt.vector, pkt->interrupt.line, pkt->interrupt.val);
-+
-+        rp_write(s->rp, (void *)rsp.pkt, len);
-+    }
-+}
-+
-+static void rp_gpio_reset(Object *obj, ResetType type)
-+{
-+    RemotePortGPIO *s = REMOTE_PORT_GPIO(obj);
-+
-+    /* Mark as invalid.  */
-+    memset(s->cache, CACHE_INVALID, s->num_gpios);
-+}
-+
-+static void rp_gpio_realize(DeviceState *dev, Error **errp)
-+{
-+    RemotePortGPIO *s = REMOTE_PORT_GPIO(dev);
-+    RemotePortDevice *rpd = REMOTE_PORT_DEVICE(dev);
-+    unsigned int i;
++    RemotePortMemorySlave *s = REMOTE_PORT_MEMORY_SLAVE(dev);
 +
 +    if (!s->rp) {
 +        error_setg(errp, "'rp-adaptor0' property not set");
 +        return;
 +    }
 +
-+    if (!rp_register_dev(s->rp, rpd, s->rp_dev, errp)) {
++    if (!rp_register_dev(s->rp, REMOTE_PORT_DEVICE(dev), s->rp_dev, errp)) {
 +        return;
 +    }
 +
 +    s->peer = rp_get_peer(s->rp);
++    address_space_init(&s->as, s->mr ? s->mr : get_system_memory(), "dma");
++}
 +
-+    s->gpio_out = g_new0(qemu_irq, s->num_gpios);
-+    qdev_init_gpio_out(dev, s->gpio_out, s->num_gpios);
-+    qdev_init_gpio_in(dev, rp_gpio_handler, s->num_gpios);
++static void rp_memory_slave_write(RemotePortDevice *s, struct rp_pkt *pkt)
++{
++    return rp_cmd_rw(REMOTE_PORT_MEMORY_SLAVE(s), pkt,
++                     DMA_DIRECTION_FROM_DEVICE);
++}
 +
-+    for (i = 0; i < s->num_gpios; i++) {
-+        sysbus_init_irq(SYS_BUS_DEVICE(s), &s->gpio_out[i]);
-+    }
++static void rp_memory_slave_read(RemotePortDevice *s, struct rp_pkt *pkt)
++{
++    return rp_cmd_rw(REMOTE_PORT_MEMORY_SLAVE(s), pkt,
++                     DMA_DIRECTION_TO_DEVICE);
 +}
 +
 +static void rp_prop_allow_set_link(const Object *obj, const char *name,
@@ -290,42 +308,50 @@ index 0000000000..1dae9b072e
 +{
 +}
 +
-+static void rp_gpio_init(Object *obj)
++static void rp_memory_slave_init(Object *obj)
 +{
-+    RemotePortGPIO *rpms = REMOTE_PORT_GPIO(obj);
++    RemotePortMemorySlave *rpms = REMOTE_PORT_MEMORY_SLAVE(obj);
 +
 +    object_property_add_link(obj, "rp-adaptor0", "remote-port",
 +                             (Object **)&rpms->rp,
 +                             rp_prop_allow_set_link,
 +                             OBJ_PROP_LINK_STRONG);
++    object_property_add_link(obj, "mr", TYPE_MEMORY_REGION,
++                             (Object **)&rpms->mr,
++                             qdev_prop_allow_set_link_before_realize,
++                             OBJ_PROP_LINK_STRONG);
++}
++
++static void rp_memory_slave_unrealize(DeviceState *dev)
++{
++    RemotePortMemorySlave *s = REMOTE_PORT_MEMORY_SLAVE(dev);
++
++    address_space_destroy(&s->as);
 +}
 +
 +static Property rp_properties[] = {
-+    DEFINE_PROP_UINT32("rp-chan0", RemotePortGPIO, rp_dev, 0),
-+    DEFINE_PROP_UINT32("num-gpios", RemotePortGPIO, num_gpios, 16),
-+    DEFINE_PROP_UINT16("cell-offset-irq-num", RemotePortGPIO,
-+                       cell_offset_irq_num, 0),
-+    DEFINE_PROP_BOOL("posted-updates", RemotePortGPIO, posted_updates, true),
++    DEFINE_PROP_UINT32("rp-chan0", RemotePortMemorySlave, rp_dev, 0),
 +};
 +
-+static void rp_gpio_class_init(ObjectClass *oc, const void *data)
++static void rp_memory_slave_class_init(ObjectClass *oc, const void *data)
 +{
 +    RemotePortDeviceClass *rpdc = REMOTE_PORT_DEVICE_CLASS(oc);
 +    DeviceClass *dc = DEVICE_CLASS(oc);
-+    ResettableClass *rc = RESETTABLE_CLASS(oc);
 +
-+    rpdc->ops[RP_CMD_interrupt] = rp_gpio_interrupt;
-+    rc->phases.hold = rp_gpio_reset;
-+    dc->realize = rp_gpio_realize;
++    rpdc->ops[RP_CMD_write] = rp_memory_slave_write;
++    rpdc->ops[RP_CMD_read] = rp_memory_slave_read;
++    dc->realize = rp_memory_slave_realize;
++    dc->unrealize = rp_memory_slave_unrealize;
++
 +    device_class_set_props_n(dc, rp_properties, ARRAY_SIZE(rp_properties));
 +}
 +
 +static const TypeInfo rp_info = {
-+    .name          = TYPE_REMOTE_PORT_GPIO,
-+    .parent        = TYPE_DYNAMIC_SYS_BUS_DEVICE,
-+    .instance_size = sizeof(RemotePortGPIO),
-+    .instance_init = rp_gpio_init,
-+    .class_init    = rp_gpio_class_init,
++    .name          = TYPE_REMOTE_PORT_MEMORY_SLAVE,
++    .parent        = TYPE_DEVICE,
++    .instance_size = sizeof(RemotePortMemorySlave),
++    .instance_init = rp_memory_slave_init,
++    .class_init    = rp_memory_slave_class_init,
 +    .interfaces    = (InterfaceInfo[]) {
 +        { TYPE_REMOTE_PORT_DEVICE },
 +        { },
@@ -339,25 +365,28 @@ index 0000000000..1dae9b072e
 +
 +type_init(rp_register_types)
 diff --git a/hw/core/trace-events b/hw/core/trace-events
-index 475c8439ba..cbf8de6da3 100644
+index dc98745178..475c8439ba 100644
 --- a/hw/core/trace-events
 +++ b/hw/core/trace-events
-@@ -46,3 +46,7 @@ remote_port_memory_master_rx_busaccess(const char *cmd, uint32_t id, uint32_t fl
- # remote-port-memory-slave.c
- remote_port_memory_slave_tx_busaccess(const char *cmd, uint32_t id, uint32_t flags, uint32_t dev, uint64_t addr, uint32_t len, uint64_t attr) "cmd=%s, id=0x%"PRIx32", flags=0x%"PRIx32", dev=0x%"PRIx32", addr=0x%"PRIx64", len=0x%"PRIx32", attr=0x%"PRIx64
- remote_port_memory_slave_rx_busaccess(const char *cmd, uint32_t id, uint32_t flags, uint32_t dev, uint64_t addr, uint32_t len, uint64_t attr) "cmd=%s, id=0x%"PRIx32", flags=0x%"PRIx32", dev=0x%"PRIx32", addr=0x%"PRIx64", len=0x%"PRIx32", attr=0x%"PRIx64
+@@ -42,3 +42,7 @@ rp_wait_resp(const char *rp) "'%s'"
+ # remote-port-memory-master.c
+ remote_port_memory_master_tx_busaccess(const char *cmd, uint32_t id, uint32_t flags, uint32_t dev, uint64_t addr, uint32_t len, uint64_t attr) "cmd=%s, id=0x%"PRIx32", flags=0x%"PRIx32", dev=0x%"PRIx32", addr=0x%"PRIx64", len=0x%"PRIx32", attr=0x%"PRIx64
+ remote_port_memory_master_rx_busaccess(const char *cmd, uint32_t id, uint32_t flags, uint32_t dev, uint64_t addr, uint32_t len, uint64_t attr) "cmd=%s, id=0x%"PRIx32", flags=0x%"PRIx32", dev=0x%"PRIx32", addr=0x%"PRIx64", len=0x%"PRIx32", attr=0x%"PRIx64
 +
-+# remote-port-memory-gpio.c
-+remote_port_gpio_tx_interrupt(uint32_t id, uint32_t flags, uint32_t dev, uint64_t vector, uint32_t irq, uint32_t val) "id=0x%"PRIx32", flags=0x%"PRIx32", dev=0x%"PRIx32", vector=0x%"PRIx64", irq=0x%"PRIx32", level=0x%"PRIx32
-+remote_port_gpio_rx_interrupt(uint32_t id, uint32_t flags, uint32_t dev, uint64_t vector, uint32_t irq, uint32_t val) "id=0x%"PRIx32", flags=0x%"PRIx32", dev=0x%"PRIx32", vector=0x%"PRIx64", irq=0x%"PRIx32", level=0x%"PRIx32
-diff --git a/include/hw/core/remote-port-gpio.h b/include/hw/core/remote-port-gpio.h
++# remote-port-memory-slave.c
++remote_port_memory_slave_tx_busaccess(const char *cmd, uint32_t id, uint32_t flags, uint32_t dev, uint64_t addr, uint32_t len, uint64_t attr) "cmd=%s, id=0x%"PRIx32", flags=0x%"PRIx32", dev=0x%"PRIx32", addr=0x%"PRIx64", len=0x%"PRIx32", attr=0x%"PRIx64
++remote_port_memory_slave_rx_busaccess(const char *cmd, uint32_t id, uint32_t flags, uint32_t dev, uint64_t addr, uint32_t len, uint64_t attr) "cmd=%s, id=0x%"PRIx32", flags=0x%"PRIx32", dev=0x%"PRIx32", addr=0x%"PRIx64", len=0x%"PRIx32", attr=0x%"PRIx64
+diff --git a/include/hw/core/remote-port-memory-slave.h b/include/hw/core/remote-port-memory-slave.h
 new file mode 100644
-index 0000000000..0079ebfc73
+index 0000000000..f0a8c4781a
 --- /dev/null
-+++ b/include/hw/core/remote-port-gpio.h
-@@ -0,0 +1,34 @@
++++ b/include/hw/core/remote-port-memory-slave.h
+@@ -0,0 +1,35 @@
 +/*
 + * SPDX-License-Identifier: GPL-2.0-or-later
++ *
++ * QEMU remote port memory slave. Read and write transactions
++ * recieved from the remote port are translated into an address space.
 + *
 + * Copyright (c) 2013 Xilinx Inc
 + * Written by Edgar E. Iglesias <edgar.iglesias@xilinx.com>
@@ -365,30 +394,28 @@ index 0000000000..0079ebfc73
 + *
 + * This code is licensed under the GNU GPL.
 + */
-+#ifndef REMOTE_PORT_GPIO_H
-+#define REMOTE_PORT_GPIO_H
++#ifndef REMOTE_PORT_MEMORY_SLAVE_H
++#define REMOTE_PORT_MEMORY_SLAVE_H
 +
-+#define TYPE_REMOTE_PORT_GPIO "remote-port-gpio"
-+#define REMOTE_PORT_GPIO(obj) \
-+        OBJECT_CHECK(RemotePortGPIO, (obj), TYPE_REMOTE_PORT_GPIO)
++#include "hw/core/remote-port.h"
 +
-+#define MAX_GPIOS 960
++#define TYPE_REMOTE_PORT_MEMORY_SLAVE "remote-port-memory-slave"
++#define REMOTE_PORT_MEMORY_SLAVE(obj) \
++        OBJECT_CHECK(RemotePortMemorySlave, (obj), \
++                     TYPE_REMOTE_PORT_MEMORY_SLAVE)
 +
-+typedef struct RemotePortGPIO {
++typedef struct RemotePortMemorySlave {
 +    /* private */
-+    SysBusDevice parent;
++    DeviceState parent;
 +    /* public */
-+
-+    int8_t cache[MAX_GPIOS];
-+    uint32_t num_gpios;
-+    qemu_irq *gpio_out;
-+    uint16_t cell_offset_irq_num;
-+
-+    bool posted_updates;
 +    uint32_t rp_dev;
 +    struct RemotePort *rp;
 +    struct rp_peer_state *peer;
-+} RemotePortGPIO;
++    MemoryRegion *mr;
++    AddressSpace as;
++    MemTxAttrs attr;
++    RemotePortDynPkt rsp;
++} RemotePortMemorySlave;
 +#endif
 -- 
 2.43.0

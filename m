@@ -1,112 +1,95 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F19B4606A31A
-	for <qemu-arm@archiver.kernel.org>; Wed, 23 Dec 2026 18:00:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746E4606A31A
+	for <qemu-arm@archiver.kernel.org>; Thu, 24 Dec 2026 03:11:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FQZnOgpX
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zul8rRc3
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xgQdo-0008FS-SO; Wed, 23 Dec 2026 13:00:45 -0500
+	id 1xgZEy-0004Am-JK; Wed, 23 Dec 2026 22:11:42 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xgQdd-0008Dd-VF
- for qemu-arm@nongnu.org; Wed, 23 Dec 2026 13:00:39 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xgQda-0007rD-Oz
- for qemu-arm@nongnu.org; Wed, 23 Dec 2026 13:00:33 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1798048829;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=BQEuBqqE7aRx55MRynkyrrwq4iI8BVsPcb7gmYMqaqI=;
- b=FQZnOgpXq3fLHDqZehUKi5dknolKMZdoSJka2Xf6bJtdmcPbNBpLexDh8QnagUpyM3HhgR
- uQxw7JrH7h7xtGtetaWfYT7VD4BcuE/pEoogQwXxI4JiMQ2PCsGsXj4SawYKDPK2UnTBQS
- 9nWynqVbGlGHthwzygSkHRh72LWihg0=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-491-nZSdxhPfM5uOwgHvShROpQ-1; Wed, 23 Dec 2026 18:00:26 +0000
-X-MC-Unique: nZSdxhPfM5uOwgHvShROpQ-1
-X-Mimecast-MFC-AGG-ID: nZSdxhPfM5uOwgHvShROpQ_1798048825
-Received: by mail-wr1-f70.google.com with SMTP id
- ffacd0b85a97d-4f14de7f431so114092f8f.2
- for <qemu-arm@nongnu.org>; Wed, 23 Dec 2026 10:00:26 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <ruslichenko.r@gmail.com>)
+ id 1xgZEv-0004AO-9S
+ for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:11:38 -0500
+Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <ruslichenko.r@gmail.com>)
+ id 1xgZEs-0004v0-IK
+ for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:11:37 -0500
+Received: by mail-wr1-x42c.google.com with SMTP id
+ ffacd0b85a97d-4f137ad46d4so916566f8f.2
+ for <qemu-arm@nongnu.org>; Wed, 23 Dec 2026 19:11:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798081891; x=1798686691; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=P2hIrWBqjLYVYc/WVAWBl/vHBYCC1dfAPKu36hgilbI=;
+ b=Zul8rRc3I1xAz04Fuq6Wa8OM4QnjTB2er4dbJoc5JbWAGexCR6j9VLxvvK90NFI/Yb
+ BvoYnNPTeNCfBWh/9jxUlFdbwgCpTE3BWIsFmRIwthczxWAHNsF15GPrvDzvd0m6//ec
+ 3+U7UdM317TSKfD9IOm4rRxnag3ygK6NR0tjKJ8ZJviMQIYDj2y4UtwS7FovsC3iT5/h
+ UrCD0Aq5jNYkY69iE/1emkQcSUHrxazmyXmlRQDe0usgJ/CdRdhSgBbLSWhOlTAuEXYP
+ QXhfLx3kMANo8fTTf//1WokDps5kXQKnjMIcSLJG/6kf+wCoyQp6kon9JAEZ7V4BRiIG
+ 2ZOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798048825; x=1798653625;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=1e100.net; s=20260707; t=1798081891; x=1798686691;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=BQEuBqqE7aRx55MRynkyrrwq4iI8BVsPcb7gmYMqaqI=;
- b=Vh+N+zxeLicsvJZ69JAYCiJQUGO+Be6Ec7y6U0l1rBfdl0ypppceuFUOS8R9iY+cTs
- KqbHWVMEHb/0X8KXXesLNZPQJStQnJqpUTh4HmCD8xc7qlqIaej/FsWda/efj+WjHu3y
- DaiNzQQmTOYVHk2ss/uBU67bWvskhiufckKxUaZUnpd7poxKSwHgYD7b+w+LZog+zWDE
- eYbSIfFArWgfkf23CsVGdQ3kpHr9iMfnE+Nw1jvnF2+7WwoCK1WYwDePZuBVYyej02vc
- hZ91AU3mjb72KWRgbk2Sm7nJlukxqzY3jh0cjOybgBjFPsXd7W9UugDnaObpolJNTiOs
- Ok/g==
-X-Forwarded-Encrypted: i=1;
- AL+hErE3Jbi0qgBgSKaBTAzBvCndPhv1lW3KehwWKxX3Sk0j9OzOkVmYbvGophfn3i3by9Gh4Hv5mWz2yw==@nongnu.org
-X-Gm-Message-State: AB4q+uGyHK6tX4cgRsf9GY6PxBGGMcQGRupFF9vG8dm/qTnXOX9OxE7M
- 73IiB2weT3BhGG8z0bqZWVM7qDFHLutWpSEHOW76uEVV2sGH9RbkWPcEAsBM/ZdGskO6iB91hkX
- 4dwz5wYWVe1VBgpIFB9jdloOLjLxNw8m8ZJEUT8kNe+FkAcowmlVPHg==
-X-Gm-Gg: AZFdTZcBETVs/E1cqrSE5p+l7L76GNdd2dDL1QJ955zZ0m5QoL5I46cQv9t1fKeyqd1
- ZNDRaCu9+6ys1NfrSn5P5jLSDSbJLj6d61f/pDjYHPakCI6yD9LROqBoKO1tNR1X2A0KE+e3JOI
- 7jGfuvxjH0JArtEYdsuuiT9os1+MWv6lCWvMudvVdUcLt9ItAHF4fOKeNuRVrJG1fyPq0crtFzD
- uF5mWnTd3C5i8QuxSEGJFLnCb3Ht6rVdGvc7courkix1FxJ3g1VQfuS4JrA7NJLwJPCNgpubZkS
- YPkUjdlS8E2uBV2HLJsQDf6dTvDYkTReyG4YYFzMbba+YL4yBVcS0n1v8jywoJIvTZIG9wCNy4z
- ft5JtKtrZ5tOUjA3ibz39wAwJv7mZbRi68dveElop6DqkU1s7ZxydDoP7efMhe/ErvcAINBPNBK
- NeLUk+DLJ0jkxB4tl+ONQD6novgg==
-X-Received: by 2002:a05:6000:2011:b0:4f1:3edd:f05d with SMTP id
- ffacd0b85a97d-4f13eddf26amr6295317f8f.14.1798048825298; 
- Wed, 23 Dec 2026 10:00:25 -0800 (PST)
-X-Received: by 2002:a05:6000:2011:b0:4f1:3edd:f05d with SMTP id
- ffacd0b85a97d-4f13eddf26amr6295276f8f.14.1798048824744; 
- Wed, 23 Dec 2026 10:00:24 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
- ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eee0f4612fsm33273151f8f.9.2026.12.23.10.00.23
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 23 Dec 2026 10:00:24 -0800 (PST)
-Message-ID: <979f83d0-ef5a-4a9e-821f-e5442bd80cb6@redhat.com>
-Date: Wed, 23 Dec 2026 19:00:22 +0100
+ bh=P2hIrWBqjLYVYc/WVAWBl/vHBYCC1dfAPKu36hgilbI=;
+ b=RWrEc/tDpzh3De+jyj1swW96hmfhs0a4cMhmSAUgM8y+kRZcFENT8S0JA/wFjGVKyl
+ +CWiSwYmZaat49ojTVJbeD2R9fztjpSd0n3sCmNuGnQrNIUl+XuZjYOAEYewiaaLjASM
+ 9ltQqWYeAheN66yUDG4ttG4rHgpogYh7LMjMMN/YF6f1yh6zGG/geG0dK7uPW64/rVs8
+ Ed8VcDHpqTvW4bMsgViYyzPfYP+HL4o/dRb5nuEMPFJASoPlyY3/ZrZjeRcqogyDjQyb
+ al4EG2/i2RC0CrVxOsQZUzpmXo5R2euxZ9VhQSK7AcyoL+45fFe566uqcHsIMIjQcCpb
+ LFXg==
+X-Gm-Message-State: AB4q+uHeaaiTKbx1vaoEuTr9ceostabIOkAIcFHqcAJ0YXQxD3DVMlDG
+ Mi2bYzuDUFlmpi6oAiRRNfNs7IAkPB5o9T61PVnl52XYi0yH642z7Dbf
+X-Gm-Gg: AZFdTZc9RERXdWiogi7Hk2LUXhSNeIcXrtMSS3TktfsVVGj2M4KGaskJYvdwSL0aQ89
+ E/BBthLHqK5zMyxGGQ/a0l/EUCkj4ISV7p3FKf/gBNEhfZ7eQzj/vVssSrestTVIx0UQDtij3mg
+ hCI6PoYbQg3YDI7spTsY0GHX5MJuXECrYlklqEjy+AzerOm8iF7bxgyEgYMPhwIXFIV8HhzZaPM
+ p4Rbmczp4Gqta70cDASYmQpsYmlbhn6PkwxbT3ipB+IDBixC5Ih1Lixzc6zk3V2kETX9d4kMRVx
+ veG4DMmF1NvouRhRvHyh0EI6+VoQYCdc1ayfOULefoBRTh8zz1mqf2va7Eh7TkytGwjgupiF/BY
+ +jcVUYrFxidd9WHRcuvi4p92HJ4jnmBA7+cTsjI4+P7Iy1CM6N9e/MWkED6nlI2u1iWVW8k2NC5
+ oo+2KjnI4l7q1GBcAhF8SfnMv95rFTM3BP/4FHC6+I1IkNtk7PngnWXzNUaCE/JfnWpW2+3/fY8
+ WfQIv9DBG2kO3UHguRrW9XkJf9caO/FoJcbv7QUhim+XK45dFV7pURiu97m0vW1s3JvhidvUiOx
+ 9cL9K+ZYjvjLpidfc3EWZyix3ehMyToF5CLYJ7Qu9ZYRaD8NQS6vZfcUwthWDBQH6LDvXjOPvzx
+ fPqSnY4n/M+RkIQeoE2Wg
+X-Received: by 2002:a05:6000:41c4:b0:4a8:2fb7:e610 with SMTP id
+ ffacd0b85a97d-4effb77152bmr14136898f8f.2.1798081890804; 
+ Wed, 23 Dec 2026 19:11:30 -0800 (PST)
+Received: from thinkpad-t470s.. (93-138-233-189.adsl.net.t-com.hr.
+ [93.138.233.189]) by smtp.googlemail.com with ESMTPSA id
+ ffacd0b85a97d-4ef02241455sm34503511f8f.23.2026.12.23.19.11.27
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 23 Dec 2026 19:11:29 -0800 (PST)
+From: Ruslan Ruslichenko <ruslichenko.r@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: qemu-arm@nongnu.org, artem_mygaiev@epam.com, volodymyr_babchuk@epam.com,
+ alex.bennee@linaro.org, peter.maydell@linaro.org,
+ francisco.iglesias@amd.com, edgar.iglesias@gmail.com, berrange@redhat.com,
+ eugene@nuvacore.ai, Ruslan_Ruslichenko@epam.com,
+ takahiro.nakata.wr@renesas.com, itai.handler@gmail.com,
+ philmd@oss.qualcomm.com, mburton@qti.qualcomm.com,
+ clement.mathieu--drif@bull.com, pbonzini@redhat.com
+Subject: [PATCH v3 00/15] hw/core: Introduce Remote Port Co-simulation Protocol
+Date: Thu, 24 Dec 2026 04:11:05 +0100
+Message-ID: <20261224031120.1124583-1-ruslichenko.r@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 17/28] hw/arm/smmuv3: Scope IOTLB invalidation and VMID
- tagging by SEC_SID
-To: Tao Tang <tangtao1634@phytium.com.cn>,
- Peter Maydell <peter.maydell@linaro.org>, Eric Auger <eric.auger@redhat.com>
-Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
- =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Mostafa Saleh <smostafa@google.com>, Chao Liu <chao.liu@processmission.com>,
- Chen Baozi <chenbaozi@phytium.com.cn>,
- Jim MacArthur <jim.macarthur@linaro.org>
-References: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
- <20261215101144.3426892-1-tangtao1634@phytium.com.cn>
-From: Eric Auger <eauger@redhat.com>
-In-Reply-To: <20261215101144.3426892-1-tangtao1634@phytium.com.cn>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: kKONY-mUV1cAc353dB0ru3niTq2SpJhdP49HrOWcgPQ_1798048825
-X-Mimecast-Originator: redhat.com
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=eauger@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -38
-X-Spam_score: -3.9
-X-Spam_bar: ---
-X-Spam_report: (-3.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.106,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::42c;
+ envelope-from=ruslichenko.r@gmail.com; helo=mail-wr1-x42c.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -118,270 +101,138 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Tao,
+From: Ruslan Ruslichenko <Ruslan_Ruslichenko@epam.com>
 
-On 12/15/26 11:11 AM, Tao Tang wrote:
-> IOTLB invalidation must select the security state represented in the
-> cache key. Add SEC_SID matching to the invalidation helpers and propagate
-> the command queue or command-selected state through TLBI handling.
-> 
-> Select stage-2 capability from the issuing command queue when deciding
-> whether to match VMID, including SEL2 for the Secure command queue.
-> Use the same stage-2 capability check as NH TLBI when tagging the
-> entry. With SEL2 clear, Secure stage-1 entries use the internal
-> no-VMID value -1. Non-secure VMID handling is unchanged.
-well not exactly there are change in TLBI_NH_ALL that would deserve some clarification> 
-> Preserve full-cache invalidation for operations that require it and
-> include SEC_SID in the affected invalidation traces.
-> 
-> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
-> Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
-> ---
->  include/hw/arm/smmu-common.h |  1 +
->  include/hw/arm/smmuv3.h      |  6 ++++--
->  hw/arm/smmu-common.c         | 18 ++++++++++++++++
->  hw/arm/smmuv3.c              | 41 +++++++++++++++++++++---------------
->  hw/arm/trace-events          |  3 ++-
->  5 files changed, 49 insertions(+), 20 deletions(-)
-> 
-> diff --git a/include/hw/arm/smmu-common.h b/include/hw/arm/smmu-common.h
-> index 6d468a8dc99..92bab819653 100644
-> --- a/include/hw/arm/smmu-common.h
-> +++ b/include/hw/arm/smmu-common.h
-> @@ -267,6 +267,7 @@ SMMUIOTLBKey smmu_get_iotlb_key(int asid, int vmid, uint64_t iova,
->                                  uint8_t tg, uint8_t level, SMMUSecSID sec_sid);
->  SMMUConfigKey smmu_get_config_key(SMMUDevice *sdev, SMMUSecSID sec_sid);
->  void smmu_iotlb_inv_all(SMMUState *s);
-> +void smmu_iotlb_inv_by_sec_sid(SMMUState *s, SMMUSecSID sec_sid);
->  void smmu_iotlb_inv_asid_vmid(SMMUState *s, int asid, int vmid,
->                                SMMUSecSID sec_sid);
->  void smmu_iotlb_inv_vmid(SMMUState *s, int vmid, SMMUSecSID sec_sid);
-> diff --git a/include/hw/arm/smmuv3.h b/include/hw/arm/smmuv3.h
-> index 8cd2edc3412..07690e97c9f 100644
-> --- a/include/hw/arm/smmuv3.h
-> +++ b/include/hw/arm/smmuv3.h
-> @@ -110,8 +110,10 @@ OBJECT_DECLARE_TYPE(SMMUv3State, SMMUv3Class, ARM_SMMUV3)
->  
->  #define STAGE1_SUPPORTED(s) \
->      FIELD_EX32((s)->bank[SMMU_SEC_SID_NS].idr[0], IDR0, S1P)
-> -#define STAGE2_SUPPORTED(s) \
-> -    FIELD_EX32((s)->bank[SMMU_SEC_SID_NS].idr[0], IDR0, S2P)
-> +#define STAGE2_SUPPORTED(s, sec_sid) \
-> +    (smmu_sec_sid_is_secure(sec_sid) ? \
-> +     FIELD_EX32((s)->bank[SMMU_SEC_SID_S].idr[1], S_IDR1, SEL2) : \
-> +     FIELD_EX32((s)->bank[SMMU_SEC_SID_NS].idr[0], IDR0, S2P))
->  
->  static inline SMMUv3RegBank *smmuv3_bank(SMMUv3State *s, SMMUSecSID sec_sid)
->  {
-> diff --git a/hw/arm/smmu-common.c b/hw/arm/smmu-common.c
-> index 6148e1555c3..beff5d6288b 100644
-> --- a/hw/arm/smmu-common.c
-> +++ b/hw/arm/smmu-common.c
-> @@ -222,12 +222,30 @@ void smmu_iotlb_insert(SMMUState *bs, SMMUTransCfg *cfg, SMMUTLBEntry *new,
->      g_hash_table_insert(bs->iotlb, key, new);
->  }
->  
-> +static gboolean smmu_hash_remove_by_sec_sid(gpointer key, gpointer value,
-> +                                            gpointer user_data)
-> +{
-> +    SMMUIOTLBKey *iotlb_key = (SMMUIOTLBKey *)key;
-> +    SMMUSecSID *sec_sid = (SMMUSecSID *)user_data;
-> +
-> +    return SMMU_IOTLB_SEC_SID(*iotlb_key) == *sec_sid;
-> +}
-> +
->  void smmu_iotlb_inv_all(SMMUState *s)
->  {
->      trace_smmu_iotlb_inv_all();
->      g_hash_table_remove_all(s->iotlb);
->  }
->  
-> +void smmu_iotlb_inv_by_sec_sid(SMMUState *s, SMMUSecSID sec_sid)
-> +{
-> +    g_assert(sec_sid < SMMU_SEC_SID_NUM);
-> +
-> +    trace_smmu_iotlb_inv_by_sec_sid(sec_sid);
-> +    g_hash_table_foreach_remove(s->iotlb, smmu_hash_remove_by_sec_sid,
-> +                                &sec_sid);
-> +}
-> +
->  static gboolean smmu_hash_remove_by_asid_vmid(gpointer key, gpointer value,
->                                                gpointer user_data)
->  {
-> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-> index aae83660b2f..56701545437 100644
-> --- a/hw/arm/smmuv3.c
-> +++ b/hw/arm/smmuv3.c
-> @@ -631,7 +631,7 @@ static int decode_ste(SMMUv3State *s, SMMUTransCfg *cfg,
->          qemu_log_mask(LOG_GUEST_ERROR, "SMMUv3 S1 used but not supported.\n");
->          goto bad_ste;
->      }
-> -    if (!STAGE2_SUPPORTED(s) && STE_CFG_S2_ENABLED(config)) {
-> +    if (!STAGE2_SUPPORTED(s, SMMU_SEC_SID_NS) && STE_CFG_S2_ENABLED(config)) {
-why do you use SMMU_SEC_SID_NS here and not sec_sid? Isn't it a valid check too when sec_sid is secure?>          qemu_log_mask(LOG_GUEST_ERROR, "SMMUv3 S2 used but not supported.\n");
->          goto bad_ste;
->      }
-> @@ -643,11 +643,11 @@ static int decode_ste(SMMUv3State *s, SMMUTransCfg *cfg,
->          goto bad_ste;
->      }
->  
-> -    if (STAGE2_SUPPORTED(s)) {
-> -        /* VMID is considered even if s2 is disabled. */
-> +    if (STAGE2_SUPPORTED(s, sec_sid)) {
-> +        /* VMID is considered even if stage 2 is disabled in the STE. */
->          cfg->s2cfg.vmid = STE_S2VMID(ste);
->      } else {
-> -        /* Default to -1 */
-> +        /* No VMID tagging without stage 2 in this Security state. */
-do we really need that change?>          cfg->s2cfg.vmid = -1;
->      }
->  
-> @@ -1339,7 +1339,7 @@ static void smmuv3_inv_notifiers_all(SMMUState *s, SMMUSecSID sec_sid)
->  }
->  
->  static void smmuv3_range_inval(SMMUState *s, Cmd *cmd, SMMUStage stage,
-> -                               SMMUSecSID sec_sid)
-> +                               SMMUSecSID sec_sid, bool use_vmid)
-I would prefer we keep using STAGE2_SUPPORTED internally. >  {
->      dma_addr_t end, addr = CMD_ADDR(cmd);
->      uint8_t type = CMD_TYPE(cmd);
-> @@ -1352,10 +1352,8 @@ static void smmuv3_range_inval(SMMUState *s, Cmd *cmd, SMMUStage stage,
->      uint64_t num_pages;
->      uint8_t granule;
->      int asid = -1;
-> -    SMMUv3State *smmuv3 = ARM_SMMUV3(s);
->  
-> -    /* Only consider VMID if stage-2 is supported. */
-> -    if (STAGE2_SUPPORTED(smmuv3)) {
-> +    if (use_vmid) {
->          vmid = CMD_VMID(cmd);
->      }
->  
-> @@ -1411,6 +1409,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->      SMMUCommandType type = 0;
->      MemTxAttrs attrs = smmu_get_txattrs(sec_sid);
->      AddressSpace *as = smmu_get_address_space(bs, sec_sid);
-> +    bool queue_stage2_supported = STAGE2_SUPPORTED(s, sec_sid);
->  
->      if (!smmuv3_cmdq_enabled(s, sec_sid)) {
->          return 0;
-> @@ -1553,7 +1552,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->               * VMID is only matched when stage 2 is supported, otherwise set it
->               * to -1 as the value used for stage-1 only VMIDs.
->               */
-> -            if (STAGE2_SUPPORTED(s)) {
-> +            if (queue_stage2_supported) {
-I would prefer we keep using STAGE2_SUPPORTED() directly. Sounds clearer than queue_stage2_supported.>                  vmid = CMD_VMID(&cmd);
->              }
->  
-> @@ -1579,18 +1578,25 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->               * If stage-2 is supported, invalidate for this VMID only, otherwise
->               * invalidate the whole thing.
->               */
-> -            if (STAGE2_SUPPORTED(s)) {
-> +            if (queue_stage2_supported) {
->                  vmid = CMD_VMID(&cmd);
->                  trace_smmuv3_cmdq_tlbi_nh(sec_sid, vmid);
->                  smmu_iotlb_inv_vmid_s1(bs, vmid, sec_sid);
->                  break;
->              }
-> -            QEMU_FALLTHROUGH;
-> +            trace_smmuv3_cmdq_tlbi_nh(sec_sid, vmid);
-> +            smmuv3_inv_notifiers_all(bs, sec_sid);
-> +            smmu_iotlb_inv_by_sec_sid(bs, sec_sid);
-> +            if (!smmuv3_accel_issue_inv_cmd(s, &cmd, NULL, errp)) {
-> +                cmd_error = SMMU_CERROR_ILL;
-Can you give more explanation about that change?> +                break;
-> +            }
-> +            break;
->          }
->          case SMMU_CMD_TLBI_NSNH_ALL:
-> -            trace_smmuv3_cmdq_tlbi_nsnh();
-> +            trace_smmuv3_cmdq_tlbi_nsnh(sec_sid, SMMU_SEC_SID_NS);
-I guess this time we cannot use sec_sid because the command can be issued from the secure queue. Is that a correct understanding. In the positive please add a comment. I would like to make sure we have no place where we forget moving a legacy SMMU_SEC_SID_NS (not converted yet) into the final sec_sid usage.>              smmuv3_inv_notifiers_all(bs, SMMU_SEC_SID_NS);
-> -            smmu_iotlb_inv_all(bs);
-> +            smmu_iotlb_inv_by_sec_sid(bs, SMMU_SEC_SID_NS);
->              if (!smmuv3_accel_issue_inv_cmd(s, &cmd, NULL, errp)) {
->                  cmd_error = SMMU_CERROR_ILL;
->                  break;
-> @@ -1602,7 +1608,8 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->                  cmd_error = SMMU_CERROR_ILL;
->                  break;
->              }
-> -            smmuv3_range_inval(bs, &cmd, SMMU_STAGE_1, SMMU_SEC_SID_NS);
-> +            smmuv3_range_inval(bs, &cmd, SMMU_STAGE_1, sec_sid,
-> +                               queue_stage2_supported);
-so that changed would not be needed>              if (!smmuv3_accel_issue_inv_cmd(s, &cmd, NULL, errp)) {
->                  cmd_error = SMMU_CERROR_ILL;
->                  break;
-> @@ -1612,7 +1619,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->          {
->              int vmid = CMD_VMID(&cmd);
->  
-> -            if (!STAGE2_SUPPORTED(s)) {
-> +            if (!STAGE2_SUPPORTED(s, SMMU_SEC_SID_NS)) {
-I am lost, why do you use  SMMU_SEC_SID_NS here and below?
+This patch series introduces the Remote Port (RP) subsystem, a framework designed to connect
+QEMU with external simulation environments (such as SystemC models or RTL simulators).
 
-spec says: "This command opcode is RESERVED and causes CERROR_ILL when Secure stage 2 is not supported."
-I guess we are intersted in secure stage 2 here, no?
+The v3 patch series is simplified and reduced to core functionality and can now be tested on
+its own. Thus propose to continue the review and discussion on support for remote simulators in QEMU.
 
-By the way the spec also says: "This command causes CERROR_ILL when used on the Non-secure Command queue."
-Do we have this check anywhere? Secure commands shall not be sent to unsecure queue.
+Updates in v3:
 
-"
->                  cmd_error = SMMU_CERROR_ILL;
->                  break;
->              }
-> @@ -1623,7 +1630,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->              break;
->          }
->          case SMMU_CMD_TLBI_S2_IPA:
-> -            if (!STAGE2_SUPPORTED(s)) {
-> +            if (!STAGE2_SUPPORTED(s, SMMU_SEC_SID_NS)) {
-same question here. Can you explain?>                  cmd_error = SMMU_CERROR_ILL;
->                  break;
->              }
-> @@ -1631,7 +1638,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->               * As currently only either s1 or s2 are supported
->               * we can reuse same function for s2.
->               */
-> -            smmuv3_range_inval(bs, &cmd, SMMU_STAGE_2, SMMU_SEC_SID_NS);
-> +            smmuv3_range_inval(bs, &cmd, SMMU_STAGE_2, SMMU_SEC_SID_NS, true);
-change not needed either.>              break;
->          case SMMU_CMD_ATC_INV:
->          {
-> diff --git a/hw/arm/trace-events b/hw/arm/trace-events
-> index 8bf81284010..f450ba0dd6c 100644
-> --- a/hw/arm/trace-events
-> +++ b/hw/arm/trace-events
-> @@ -19,6 +19,7 @@ smmu_ptw_page_pte(int stage, int level,  uint64_t iova, uint64_t baseaddr, uint6
->  smmu_ptw_block_pte(int stage, int level, uint64_t baseaddr, uint64_t pteaddr, uint64_t pte, uint64_t iova, uint64_t gpa, int bsize_mb) "stage=%d level=%d base@=0x%"PRIx64" pte@=0x%"PRIx64" pte=0x%"PRIx64" iova=0x%"PRIx64" block address = 0x%"PRIx64" block size = %d MiB"
->  smmu_get_pte(uint64_t baseaddr, int index, uint64_t pteaddr, uint64_t pte) "baseaddr=0x%"PRIx64" index=0x%x, pteaddr=0x%"PRIx64", pte=0x%"PRIx64
->  smmu_iotlb_inv_all(void) "IOTLB invalidate all"
-> +smmu_iotlb_inv_by_sec_sid(int sec_sid) "IOTLB invalidate sec_sid=%d"
->  smmu_iotlb_inv_asid_vmid(int sec_sid, int asid, int vmid) "IOTLB invalidate sec_sid=%d asid=%d vmid=%d"
->  smmu_iotlb_inv_vmid(int sec_sid, int vmid) "IOTLB invalidate sec_sid=%d vmid=%d"
->  smmu_iotlb_inv_vmid_s1(int sec_sid, int vmid) "IOTLB invalidate S1 sec_sid=%d vmid=%d"
-> @@ -59,7 +60,7 @@ smmuv3_config_cache_hit(uint32_t sid, uint32_t hits, uint32_t misses, uint32_t p
->  smmuv3_config_cache_miss(uint32_t sid, uint32_t hits, uint32_t misses, uint32_t perc) "Config cache MISS for sid=0x%x (hits=%d, misses=%d, hit rate=%d)"
->  smmuv3_range_inval(int sec_sid, int vmid, int asid, uint64_t addr, uint8_t tg, uint64_t num_pages, uint8_t ttl, bool leaf, int stage) "sec_sid=%d vmid=%d asid=%d addr=0x%"PRIx64" tg=%d num_pages=0x%"PRIx64" ttl=%d leaf=%d stage=%d"
->  smmuv3_cmdq_tlbi_nh(int sec_sid, int vmid) "sec_sid=%d vmid=%d"
-> -smmuv3_cmdq_tlbi_nsnh(void) ""
-> +smmuv3_cmdq_tlbi_nsnh(int sec_sid, int target_sec_sid) "cmdq_sec_sid=%d target_sec_sid=%d"
->  smmuv3_cmdq_tlbi_nh_asid(int sec_sid, int asid) "sec_sid=%d asid=%d"
->  smmuv3_cmdq_tlbi_s12_vmid(int vmid) "vmid=%d"
->  smmuv3_notify_flag_add(const char *iommu) "ADD SMMUNotifier node for iommu mr=%s"
+- Dropped ATS requests, stream device support and FDT patches from series
+- Added experimental support for ARM virt board to instantiate RP memory master and gpio devices dynamically
+- Fixed issues found by Itai and Philippe on v2:
+  https://lists.nongnu.org/archive/html/qemu-devel/2026-09/msg04688.html
+- Other minor cleanups and fixes
 
-Thanks
+Updates in v2:
 
-Eric
+- Removed global 'machine-path' and 'sync-quantum' cmdline options
+- Added EventNotifier for communication between IO and CPU threads, instead of pipes and sockets
+- Made chrdev_id mandatory and simplified chardev configuration
+- MemoryTransaction .access handler dropped and reworked RPMemoryTransaction to use existing .read/write_with_attrs
+- Reduced coupling with HW Device Tree by making rp devices register themselves within rp core using rp-chan property
+- Dropped debug macros and added tracepoints instead
+- Added reference to sample project using QEMU with SystemC
+- Addressed review comments from v1 patch series:
+  https://lists.gnu.org/archive/html/qemu-devel/2026-02/msg01760.html
+
+Origin:
+The Remote Port protocol was originally developed by Edgar E. Iglesias.
+The original source code is available in the QEMU repository at AMD: https://github.com/Xilinx/qemu.
+
+Integration with SystemC Ecosystem
+
+To connect the simulation side, the open-source libsystemctlm-soc library [1] is used.
+It acts as a bridge, translating Remote Port protocol packets into standard SystemC/TLM-2.0 transactions [2].
+This allows users to attach existing TLM-2.0 compliant models to QEMU.
+
+Validation:
+
+The complete setup with Remote Port and arm-generic-fdt machine [3] can be
+tested on sample project: https://github.com/renesas/SysC_Island_MIT.
+
+The project is based on QEMU v11.1.0 stable version and demonstrates
+QEMU/Remote Port and SystemC emulated PL011 UART module.
+
+Alternatively this patch series on its own can be tested with ARM virt machine and sample project.
+
+First build project with:
+
+BUILD_QEMU=0 ./build_env.sh
+
+Then add following commands and drop existing QEMU command at start_qemu.sh:
+
+<path_to_qemu>/qemu-system-aarch64 -M virt,dumpdtb=<path_to_dtb>/virt.dtb -cpu cortex-a53 -smp 4 -m 2G
+fdtput -t x <path_to_dtb>/virt.dtb /pl011@9000000 reg 0 0xc000000 0 0x1000
+fdtput -t x <path_to_dtb>/virt.dtb /pl011@9000000 interrupts 0 0x70 4
+
+<path_to_qemu>/qemu-system-aarch64 -M virt -cpu cortex-a53 -smp 4 -m 2G \
+    -display none -serial none -monitor stdio \
+    -dtb <path_to_dtb>/virt.dtb -kernel <path_to_kernel> \
+    -append "earlycon=pl011,0x0C000000 console=ttyAMA0,115200 root=/dev/vda rw rootwait" \
+    -drive if=none,id=rootfs,format=raw,file=<path_to_rootfs> \
+    -device virtio-blk-device,drive=rootfs \
+    -chardev socket,id=pl-rp,path=/tmp/qemu-rport-$USER/virt/qemu-rport-_cosim@0 \
+    -device remote-port,id=rp0,chrdev-id=pl-rp,sync=on,sync-quantum=100000 \
+    -device remote-port-memory-master,rp-adaptor0=rp0,rp-chan0=0,map-num=1,map-offset=0x3c000000,map-size=0x1000 \
+    -device remote-port-gpio,rp-adaptor0=rp0,rp-chan0=2,num-gpios=1
+
+Links:
+[1] libsystemctlm library: https://github.com/Xilinx/libsystemctlm-soc
+
+[2] SystemC TLM description: https://systemc.org/overview/systemc-tlm/
+
+[3] FDT-driven machine patch series: https://lists.nongnu.org/archive/html/qemu-devel/2026-04/msg00415.html
+
+base-commit: 096b0687e608d8b29fb16768af27c46bb4a44da1
+
+Ruslan Ruslichenko (15):
+  hw/core: Add Remote Port protocol packet definition
+  hw/core: Add Remote Port header helpers
+  hw/core: Add Remote Port session state and hello protocol
+  hw/core: Implement Remote Port bus access helpers
+  hw/core: Implement Remote Port irq and sync helpers
+  hw/core: Add Remote Port object skeleton
+  hw/core: Add Remote Port protocol thread and handshake
+  hw/core: Implement Remote Port response handling
+  hw/core: Implement Remote Port time synchronization
+  hw/core: Add Remote Port Memory Master object skeleton
+  hw/core: Implement Remote Port Memory Master bus transactions
+  hw/core: Add Remote Port memory slave device
+  hw/core: Add Remote Port GPIO/Interrupt bridge
+  hw/core: Add Remote Port files to build
+  hw/arm/virt: add support of dynamic remote port devices
+
+ hw/arm/Kconfig                              |   1 +
+ hw/arm/virt.c                               |   4 +
+ hw/core/Kconfig                             |   4 +
+ hw/core/meson.build                         |   8 +
+ hw/core/remote-port-gpio.c                  | 196 +++++
+ hw/core/remote-port-memory-master.c         | 304 ++++++++
+ hw/core/remote-port-memory-slave.c          | 225 ++++++
+ hw/core/remote-port-proto.c                 | 420 +++++++++++
+ hw/core/remote-port.c                       | 792 ++++++++++++++++++++
+ hw/core/sysbus-fdt.c                        |   4 +
+ hw/core/trace-events                        |  18 +
+ include/hw/core/remote-port-gpio.h          |  34 +
+ include/hw/core/remote-port-memory-master.h |  73 ++
+ include/hw/core/remote-port-memory-slave.h  |  35 +
+ include/hw/core/remote-port-proto.h         | 501 +++++++++++++
+ include/hw/core/remote-port.h               | 164 ++++
+ 16 files changed, 2783 insertions(+)
+ create mode 100644 hw/core/remote-port-gpio.c
+ create mode 100644 hw/core/remote-port-memory-master.c
+ create mode 100644 hw/core/remote-port-memory-slave.c
+ create mode 100644 hw/core/remote-port-proto.c
+ create mode 100644 hw/core/remote-port.c
+ create mode 100644 include/hw/core/remote-port-gpio.h
+ create mode 100644 include/hw/core/remote-port-memory-master.h
+ create mode 100644 include/hw/core/remote-port-memory-slave.h
+ create mode 100644 include/hw/core/remote-port-proto.h
+ create mode 100644 include/hw/core/remote-port.h
+
+-- 
+2.43.0
 
 

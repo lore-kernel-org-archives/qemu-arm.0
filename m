@@ -1,71 +1,71 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0124C606A31A
-	for <qemu-arm@archiver.kernel.org>; Thu, 24 Dec 2026 03:14:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2132A606A31A
+	for <qemu-arm@archiver.kernel.org>; Thu, 24 Dec 2026 03:14:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=arDE9pZ7
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cOR5nI49
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xgZG7-00056I-6R; Wed, 23 Dec 2026 22:12:51 -0500
+	id 1xgZG1-0004hl-FS; Wed, 23 Dec 2026 22:12:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruslichenko.r@gmail.com>)
- id 1xgZFX-0004KN-FL
- for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:12:19 -0500
-Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
+ id 1xgZFJ-0004Gi-2L
+ for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:12:02 -0500
+Received: from mail-wr1-x434.google.com ([2a00:1450:4864:20::434])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <ruslichenko.r@gmail.com>)
- id 1xgZFS-0002MH-Ci
- for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:12:14 -0500
-Received: by mail-wr1-x429.google.com with SMTP id
- ffacd0b85a97d-4ee39ea767aso1968341f8f.1
- for <qemu-arm@nongnu.org>; Wed, 23 Dec 2026 19:12:09 -0800 (PST)
+ id 1xgZFF-0000ML-Ef
+ for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:11:59 -0500
+Received: by mail-wr1-x434.google.com with SMTP id
+ ffacd0b85a97d-4ee39ea767aso1968276f8f.1
+ for <qemu-arm@nongnu.org>; Wed, 23 Dec 2026 19:11:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798081928; x=1798686728; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1798081916; x=1798686716; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=iU27YCKASa8mzR2aD4NZ6Cr4+pY0oU5Eh2eGWlWHCSg=;
- b=arDE9pZ7lyU4d3BHU9TesFhv5kZ0z7IZQjOIAJEKwzkt39kFN89oQGuA1EriWmZ4Y2
- E8oMjAbpVexPHkBKJMu4dYjl+LBnMBHsf0CY9xKUtlwfguGwi+GUt9rLNSrRbw8+QxcT
- 8sDir8HsyWhcKQNh3JeUI8qSHiXqKDdICRVinz/N61uxS4WoAnmOh69BaVFTCWW2IMKk
- 4N0Unzk4fi76h/ILb9xyx0WlbsDV2iCgfhNBk1tbYxadZ31nfJnD4hOkKeBl5dD5y8Ak
- PCATZvSgryziSgRNnDkYRTuK6yYMuW5jxJuGctdyaVJONlBIMc1oplnY99vTAj1YF1KI
- WL/g==
+ bh=flhhpZlEmjdDY3eYjq4+xdAmtHO/zT2SaeTByfw1WN8=;
+ b=cOR5nI49u5eRYBp4+GaLNSJqd2s+pOA8MDv9ejub5gbkkVx8bERRwugnM5u1FL/tuv
+ 7dQcmJqYCPwHilOApYIlfREgzSBUtFq8kT7ISOQD7TXVkq0JTYrLspb8sS/3Z8HUpcCC
+ rQZYvgASVHpjO+ajavKJATojCUhilhpFvUC9L1ZMlI/azAKq2S/60uBcZ0XXHiVXf1bM
+ 9ZH3h6Ea8jUpbsHL8L1WvwmTmgHzQg7qG8zfO63X8KVggLHAQjdAcc1twEChctP5RZpL
+ r7XHKtSLxlnEFb0HlY0Cm4pnd/YmsLkcXgU1rhjShCzG8HscSvlGgSt3iRGnWp7rfsmy
+ gC1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798081928; x=1798686728;
+ d=1e100.net; s=20260707; t=1798081916; x=1798686716;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=iU27YCKASa8mzR2aD4NZ6Cr4+pY0oU5Eh2eGWlWHCSg=;
- b=cncb/qevlfIO64033EaJhM9jRRh2rIuRYpYKh3629b6WSD1aFKI/wI6IPjW6WZlMeo
- IuvvhjnnLbFfYzm/q0dNIu31D/eBqG6gAdL8aP/LAPyS1yy7daqZk87aUZ+soJr2m60y
- BOWbwSqXAhtST2J0Cyiobfle0EzO90enQssBdTy2AmprhidMP5faIP1ijRccUzFfuujP
- 84KXSD07oCLpqAiii/In1uGN0NJMoLcm9wMcq570Cqyegt/kOcJV56Ez7VPvxiXKegiX
- 98c5HLGglljoGCqHmllzdmd/UkO7o8URYDpMzurCqxWXBxMvfz4dBSR+8vfAoQYiBAaM
- 9LAw==
-X-Gm-Message-State: AB4q+uHLF16L991i/iw9tJZr0JDTh3+BrOX98pgiK6u9A87N63wuJpoX
- Lj32y5vGr9+KuqawZjiW3TjOQgWakiJbzZo0thOR/PQ2xzVxdKYrNmuj
-X-Gm-Gg: AZFdTZdaelnXR9brIMBv+uSZ2HbobvjZ+RZeAoMakL/HUalFIxTXxCQIO4xP6vOvhUL
- 3GhqllgAbSvSbDzA1xlXUbZfNYBH2ts+YHb7kcNzvbJGhSubZs0OW6OGK3Q6AYLG4U6DXx1JG/U
- +V5BgUwvG2iwIIR4G81rgO4EaLIw9En0BXtJQ9Qr6Wf/5qgqfcyT6I/uFwxjIjt9VvpJhWLC4dJ
- rvDQgQqbBE+BH2pUpYXR3GDZI9FV7gSmDxePv0MTTZgKqbj1B1Wt+qEeb38YHvTOiUKLmiWittR
- aarZcZJOq/D7itkjMxMVgz+2NerkEPSG18w3dd+oRkW2SDelxb+2RITgTtnYRvUotpQxp8eqv5K
- HrbsP0vfCt+NX2XcWTPJcHUHi4dozOzHmogTMEFKkCxg1kjt0im8sM5WZoWihKKz5nj9WSEhtKI
- Uo5OFOqAOnjzwCLKwpxatErx2Br5w5WyU8d7kfkp7mG14FGdaUTrQglaOEy4rE3qw2dsgDqmILp
- tqwe96lcEo8m59nTKYef/XRM7X3HCO9V5NmHy746HT84Rmo7h+3OjmX87O8Hl7EI5hGFNLQ5wDQ
- ur8zZUR8ygztUsu77yeP2D+VcTzkEmvHHY7L/7IalGl5k2Ft9AYwqLB00Eg+PSaoBJTg/4EQBcF
- KuI4uV01OHryPYATO842J
-X-Received: by 2002:a05:6000:2b94:b0:4f1:4b09:4334 with SMTP id
- ffacd0b85a97d-4f14b0944fbmr3317741f8f.20.1798081927795; 
- Wed, 23 Dec 2026 19:12:07 -0800 (PST)
+ bh=flhhpZlEmjdDY3eYjq4+xdAmtHO/zT2SaeTByfw1WN8=;
+ b=yp87JaJfDSR3gMBY9bH/y60gJZBrXTQeOT5+7j58M2Y69/gQKBr2QtRm947UvBdS66
+ B17yIKEDG+7CnZKwnBnCCjDRDw1TePDlYFLvzberwzVZ7XJH76q2BpOPLpf8gJEBRqvm
+ Dqd1NvU0VdBnFTo207pKr7UIdKOduOF3LBJ2TKN4hQV3hwTVJoOtoPZh+0q6wIh9v5Bp
+ ky3XpPbPTego2ef7xqoipf2eOxFjwCcEFv6CI7wJYm4zog2k30TbGDTmYP+QjWSFhEFw
+ Ga4Qe6HQFNc7Pfo1/sQVPMcgiFMW6BCB1+0ApR/dgO3ZdxCObhiGnOJ+K/cldwZxnbbK
+ H/1A==
+X-Gm-Message-State: AB4q+uFRUeln+6eogBeg2T7n89BUgo5c1qhLpKOb6GXZRzfmDPLujdzI
+ K9b4395reGTWbMVre7NX0llBNWYSScxSuUIZGUrgZUSnGU2LcRLX0k5n
+X-Gm-Gg: AZFdTZfnfKLDV7G3zjWYkUlbxxHSfTwFIKkc/JiSPKzH0ia8vUcuQQ2WNxVvNqkt8lM
+ 64OnXh0MLXEwpQ9zKf01o978a6fR83/CkuaRYX9WYtINyHsZP2Xf2C3wrwpINo9DfGJxH8K7EnX
+ nChPMOMSKKdKYrKFg4KeIZnMV3NIVA/4wb+uQRLRgTmtrN0Zyjb2AYEBuBfbNZqqHRGpPB3a0gk
+ 2ea8kZZHlp1vJ6aZmUazc1KAHuocJoqtNEQJpVX31PzoNCGfk0wNHS8QqSJVcYWvfB89bSqaUc4
+ TUlZxrVyn1/Dd1DeSObUxXDYl+r4veF8u3TemcMY2LrCzTtqxKxvoxSEiEXb4i7jj28rGcg0gEo
+ e+e6LxBuJv69qkrRRDAbbwixtUcCx6WYcY6+oxDm/JRko0G+zXYlyMxxUwgsp+7VzBUenLF0Pa/
+ Ld+zD55qAb4ztrGqeS9PCZOYlpeNGVToiXCDpDDiDBwU6P9Er/ng5ahYw7Uv1DU+OyuUQ/9WpFl
+ ky2Hh9apv+liy0aTO/JwDTIiiXbfIp4adNEPlBc1CT5bISJJPeCsTp3XLhqUaKinMG4Oa3OJh7G
+ sxTs3dcHoy5cIVP7INCfdumC8osp7NM52pkiqCDs2P/hv/BAWCcfW6U3HARVFtd1EA4af99lplr
+ OfKd7xGSE+HbUpMmLnu5i
+X-Received: by 2002:a05:6000:2904:b0:4e7:6093:3f33 with SMTP id
+ ffacd0b85a97d-4effb7ab4cdmr13312256f8f.8.1798081915838; 
+ Wed, 23 Dec 2026 19:11:55 -0800 (PST)
 Received: from thinkpad-t470s.. (93-138-233-189.adsl.net.t-com.hr.
  [93.138.233.189]) by smtp.googlemail.com with ESMTPSA id
- ffacd0b85a97d-4ef02241455sm34503511f8f.23.2026.12.23.19.12.04
+ ffacd0b85a97d-4ef02241455sm34503511f8f.23.2026.12.23.19.11.52
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 19:12:06 -0800 (PST)
+ Wed, 23 Dec 2026 19:11:55 -0800 (PST)
 From: Ruslan Ruslichenko <ruslichenko.r@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, artem_mygaiev@epam.com, volodymyr_babchuk@epam.com,
@@ -76,18 +76,18 @@ Cc: qemu-arm@nongnu.org, artem_mygaiev@epam.com, volodymyr_babchuk@epam.com,
  philmd@oss.qualcomm.com, mburton@qti.qualcomm.com,
  clement.mathieu--drif@bull.com, pbonzini@redhat.com,
  "Edgar E . Iglesias" <edgar.iglesias@amd.com>
-Subject: [PATCH v3 11/15] hw/core: Implement Remote Port Memory Master bus
- transactions
-Date: Thu, 24 Dec 2026 04:11:16 +0100
-Message-ID: <20261224031120.1124583-12-ruslichenko.r@gmail.com>
+Subject: [PATCH v3 07/15] hw/core: Add Remote Port protocol thread and
+ handshake
+Date: Thu, 24 Dec 2026 04:11:12 +0100
+Message-ID: <20261224031120.1124583-8-ruslichenko.r@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261224031120.1124583-1-ruslichenko.r@gmail.com>
 References: <20261224031120.1124583-1-ruslichenko.r@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::429;
- envelope-from=ruslichenko.r@gmail.com; helo=mail-wr1-x429.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::434;
+ envelope-from=ruslichenko.r@gmail.com; helo=mail-wr1-x434.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -109,255 +109,452 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Ruslan Ruslichenko <Ruslan_Ruslichenko@epam.com>
 
-Implement the core access handlers for the Remote Port Memory
-Master device, which enables QEMU to initiate memory-mapped
-transaction to remote peers.
+Introduce main execution loop for the Remote Port protocol.
+Creates a dedicated thread to manage the communication lifecycle.
+This includes logic to read packets and manage RX queue.
 
-The patch adds support for:
-- Translation of QEMU memory region read/write into Remote Port
-read/write packets
-- Support for propagating of transaction attributes
-(Secure, MasterID)
-- Synchronous response waiting
-- Trace events for monitoring TX/RX bus transactions
+Patch also implements handshake logic to verify protocol
+versions and negotiate capabilities with remote peer.
 
 Signed-off-by: Edgar E. Iglesias <edgar.iglesias@amd.com>
 Signed-off-by: Takahiro Nakata <takahiro.nakata.wr@renesas.com>
 Signed-off-by: Ruslan Ruslichenko <Ruslan_Ruslichenko@epam.com>
 ---
- hw/core/remote-port-memory-master.c | 155 +++++++++++++++++++++++++++-
- hw/core/remote-port.c               |   5 +
- hw/core/trace-events                |   4 +
- include/hw/core/remote-port.h       |  11 ++
- 4 files changed, 171 insertions(+), 4 deletions(-)
+ hw/core/remote-port.c         | 305 +++++++++++++++++++++++++++++++++-
+ hw/core/trace-events          |   5 +
+ include/hw/core/remote-port.h |  29 ++++
+ 3 files changed, 338 insertions(+), 1 deletion(-)
 
-diff --git a/hw/core/remote-port-memory-master.c b/hw/core/remote-port-memory-master.c
-index eda5988d07..108d501270 100644
---- a/hw/core/remote-port-memory-master.c
-+++ b/hw/core/remote-port-memory-master.c
-@@ -29,18 +29,165 @@
- 
- #define RP_MAX_ACCESS_SIZE 8
- 
-+MemTxResult rp_mm_access_with_def_attr(RemotePort *rp, uint32_t rp_dev,
-+                                       struct rp_peer_state *peer,
-+                                       RPMemoryTransaction *tr,
-+                                       bool relative, uint64_t offset,
-+                                       uint32_t def_attr)
-+{
-+    uint64_t addr = tr->addr;
-+    RemotePortRespSlot *rsp_slot;
-+    RemotePortDynPkt *rsp;
-+    struct  {
-+        struct rp_pkt_busaccess_ext_base pkt;
-+        uint8_t reserved[RP_MAX_ACCESS_SIZE];
-+    } pay;
-+    uint8_t *data = rp_busaccess_tx_dataptr(peer, &pay.pkt);
-+    struct rp_encode_busaccess_in in = {0};
-+    int i;
-+    int len;
-+    MemTxResult ret;
-+
-+    if (tr->rw) {
-+        assert(tr->size <= 8);
-+
-+        for (i = 0; i < tr->size; i++) {
-+            data[i] = tr->data.u64 >> (i * 8);
-+        }
-+    }
-+
-+    addr += relative ? 0 : offset;
-+
-+    in.cmd = tr->rw ? RP_CMD_write : RP_CMD_read;
-+    in.id = rp_new_id(rp);
-+    in.dev = rp_dev;
-+    in.clk = rp_normalized_vmclk(rp);
-+    in.master_id = tr->attr.requester_id;
-+    in.addr = addr;
-+    in.attr = def_attr;
-+    in.attr |= tr->attr.secure ? RP_BUS_ATTR_SECURE : 0;
-+    in.size = tr->size;
-+    in.stream_width = tr->size;
-+    len = rp_encode_busaccess(peer, &pay.pkt, &in);
-+    len += tr->rw ? tr->size : 0;
-+
-+    trace_remote_port_memory_master_tx_busaccess(rp_cmd_to_string(in.cmd),
-+        in.id, in.flags, in.dev, in.addr, in.size, in.attr);
-+
-+    rp_rsp_mutex_lock(rp);
-+    rp_write(rp, (void *) &pay, len);
-+
-+    rsp_slot = rp_dev_wait_resp(rp, in.dev, in.id);
-+
-+    rsp = &rsp_slot->rsp;
-+
-+    /* We dont support out of order answers yet.  */
-+    assert(rsp->pkt->hdr.id == in.id);
-+
-+    switch (rp_get_busaccess_response(rsp->pkt)) {
-+    case RP_RESP_OK:
-+        ret = MEMTX_OK;
-+        break;
-+    case RP_RESP_ADDR_ERROR:
-+        ret = MEMTX_DECODE_ERROR;
-+        break;
-+    default:
-+        ret = MEMTX_ERROR;
-+        break;
-+    }
-+
-+    if (ret == MEMTX_OK && !tr->rw) {
-+        data = rp_busaccess_rx_dataptr(peer, &rsp->pkt->busaccess_ext_base);
-+
-+        assert(tr->size <= 8);
-+
-+        for (i = 0; i < tr->size; i++) {
-+            tr->data.u64 |= ((uint64_t) data[i]) << (i * 8);
-+        }
-+
-+    }
-+
-+    trace_remote_port_memory_master_rx_busaccess(
-+        rp_cmd_to_string(rsp->pkt->hdr.cmd), rsp->pkt->hdr.id,
-+        rsp->pkt->hdr.flags, rsp->pkt->hdr.dev, rsp->pkt->busaccess.addr,
-+        rsp->pkt->busaccess.len, rsp->pkt->busaccess.attributes);
-+
-+
-+    rp_resp_slot_done(rp, rsp_slot);
-+
-+    rp_rsp_mutex_unlock(rp);
-+
-+    /*
-+     * For strongly ordered or transactions that don't allow Early Acking,
-+     * we need to drain the pending RP processing queue here. This is
-+     * because RP handles responses in parallel with normal requests so
-+     * they may get reordered. This becomes visible for example with reads
-+     * to read-to-clear registers that clear interrupts. Even though the
-+     * lowering of the interrupt-wires arrives to us before the read-resp,
-+     * we may handle the response before the wire update, resulting in
-+     * spurious interrupts.
-+     *
-+     * This has some room for optimization but for now we use the big hammer
-+     * and drain the entire qeueue.
-+     */
-+    rp_process(rp);
-+
-+    /* Reads are sync-points, roll the sync timer.  */
-+    rp_restart_sync_timer(rp);
-+    return ret;
-+}
-+
-+MemTxResult rp_mm_access(RemotePort *rp, uint32_t rp_dev,
-+                         struct rp_peer_state *peer,
-+                         RPMemoryTransaction *tr,
-+                         bool relative, uint64_t offset)
-+{
-+    return rp_mm_access_with_def_attr(rp, rp_dev, peer, tr, relative, offset,
-+                                      0);
-+}
-+
- static MemTxResult rp_mm_read(void *opaque, hwaddr addr, uint64_t *data,
-                                  unsigned size, MemTxAttrs attrs)
- {
--    /* TBD */
--    return MEMTX_OK;
-+    MemTxResult ret;
-+    RemotePortMap *map = opaque;
-+    RemotePortMemoryMaster *s = map->parent;
-+
-+    RPMemoryTransaction tr = {};
-+
-+    tr.opaque = map;
-+    tr.rw = false;
-+    tr.addr = addr;
-+    tr.size = size;
-+    tr.attr = attrs;
-+
-+    ret = rp_mm_access(s->rp, s->rp_dev, s->peer, &tr, s->relative,
-+                map->offset);
-+
-+    if (ret == MEMTX_OK) {
-+        *data = tr.data.u64;
-+    }
-+
-+    return ret;
- }
- 
- static MemTxResult rp_mm_write(void *opaque, hwaddr addr, uint64_t data,
-                                   unsigned size, MemTxAttrs attrs)
- {
--    /* TBD */
--    return MEMTX_OK;
-+    RemotePortMap *map = opaque;
-+    RemotePortMemoryMaster *s = map->parent;
-+
-+    RPMemoryTransaction tr = {};
-+
-+    tr.opaque = map;
-+    tr.rw = true;
-+    tr.addr = addr;
-+    tr.size = size;
-+    tr.attr = attrs;
-+    tr.data.u64 = data;
-+
-+    return rp_mm_access(s->rp, s->rp_dev, s->peer, &tr, s->relative,
-+                    map->offset);
- }
- 
- static const MemoryRegionOps rp_ops_template = {
 diff --git a/hw/core/remote-port.c b/hw/core/remote-port.c
-index c4e0e7f0a1..77b1435df0 100644
+index 2b0f606d38..6cd6d6a896 100644
 --- a/hw/core/remote-port.c
 +++ b/hw/core/remote-port.c
-@@ -39,6 +39,11 @@ static void rp_event_read_and_process(RemotePort *s);
- static void sync_timer_hit(void *opaque);
- static void syncresp_timer_hit(void *opaque);
+@@ -25,6 +25,7 @@
+ #include "hw/core/qdev-properties.h"
+ #include "hw/core/qdev-properties-system.h"
+ #include "qemu/cutils.h"
++#include "trace.h"
  
-+uint32_t rp_new_id(RemotePort *s)
+ #include "hw/core/remote-port-proto.h"
+ #include "hw/core/remote-port.h"
+@@ -32,6 +33,283 @@
+ #define REMOTE_PORT_CLASS(klass)    \
+      OBJECT_CLASS_CHECK(RemotePortClass, (klass), TYPE_REMOTE_PORT)
+ 
++static void rp_event_read_and_process(RemotePort *s);
++
++static void rp_fatal_error(RemotePort *s, const char *reason)
 +{
-+    return qatomic_fetch_inc(&s->current_id);
++    error_report("%s: %s", s->prefix, reason);
++    exit(EXIT_FAILURE);
 +}
 +
- void rp_rsp_mutex_lock(RemotePort *s)
++static ssize_t rp_recv(RemotePort *s, void *buf, size_t count)
++{
++    ssize_t r;
++
++    r = qemu_chr_fe_read_all(&s->chr, buf, count);
++    if (r <= 0) {
++        return r;
++    }
++    if (r != count) {
++        error_report("%s: Bad read, expected %zd but got %zd",
++                     s->prefix, count, r);
++        rp_fatal_error(s, "Bad read");
++    }
++
++    return r;
++}
++
++ssize_t rp_write(RemotePort *s, const void *buf, size_t count)
++{
++    ssize_t r;
++
++    qemu_mutex_lock(&s->write_mutex);
++    r = qemu_chr_fe_write_all(&s->chr, buf, count);
++    qemu_mutex_unlock(&s->write_mutex);
++    assert(r == count);
++    if (r <= 0) {
++        error_report("%s: Disconnected r=%zd buf=%p count=%zd",
++                     s->prefix, r, buf, count);
++        rp_fatal_error(s, "Bad write");
++    }
++    return r;
++}
++
++static unsigned int rp_has_work(RemotePort *s)
++{
++    unsigned int work = s->rx_queue.wpos - s->rx_queue.rpos;
++    return work;
++}
++
++static void rp_cmd_hello(RemotePort *s, struct rp_pkt *pkt)
++{
++    s->peer.version = pkt->hello.version;
++    if (pkt->hello.version.major != RP_VERSION_MAJOR) {
++        error_report("remote-port version missmatch remote=%d.%d local=%d.%d",
++                      pkt->hello.version.major, pkt->hello.version.minor,
++                      RP_VERSION_MAJOR, RP_VERSION_MINOR);
++        rp_fatal_error(s, "Bad version");
++    }
++
++    if (pkt->hello.caps.len) {
++        void *caps = (char *) pkt + pkt->hello.caps.offset;
++
++        rp_process_caps(&s->peer, caps, pkt->hello.caps.len);
++    }
++}
++
++static void rp_say_hello(RemotePort *s)
++{
++    struct rp_pkt_hello pkt;
++    uint32_t caps[] = {
++        CAP_BUSACCESS_EXT_BASE,
++        CAP_BUSACCESS_EXT_BYTE_EN,
++        CAP_WIRE_POSTED_UPDATES,
++    };
++    size_t len;
++
++    len = rp_encode_hello_caps(s->current_id++, 0, &pkt, RP_VERSION_MAJOR,
++                               RP_VERSION_MINOR,
++                               caps, caps, sizeof caps / sizeof caps[0]);
++    rp_write(s, (void *) &pkt, len);
++
++    if (sizeof caps) {
++        rp_write(s, caps, sizeof caps);
++    }
++}
++
++void rp_process(RemotePort *s)
++{
++    while (true) {
++        struct rp_pkt *pkt;
++        unsigned int rpos;
++        bool actioned = false;
++        RemotePortDevice *dev;
++        RemotePortDeviceClass *rpdc;
++
++        qemu_mutex_lock(&s->rsp_mutex);
++        if (!rp_has_work(s)) {
++            qemu_mutex_unlock(&s->rsp_mutex);
++            break;
++        }
++        rpos = s->rx_queue.rpos;
++
++        pkt = s->rx_queue.pkt[rpos].pkt;
++        trace_rp_process(s->prefix, s->rx_queue.rpos, s->rx_queue.wpos,
++                         pkt->hdr.cmd, pkt->hdr.dev);
++
++        /*
++         * To handle recursiveness, we need to advance the index
++         * index before processing the packet.
++         */
++        s->rx_queue.rpos++;
++        s->rx_queue.rpos %= ARRAY_SIZE(s->rx_queue.pkt);
++        qemu_mutex_unlock(&s->rsp_mutex);
++
++        dev = s->devs[pkt->hdr.dev];
++        if (dev) {
++            rpdc = REMOTE_PORT_DEVICE_GET_CLASS(dev);
++            if (rpdc->ops[pkt->hdr.cmd]) {
++                rpdc->ops[pkt->hdr.cmd](dev, pkt);
++                actioned = true;
++            }
++        }
++
++        switch (pkt->hdr.cmd) {
++        /* TBD */
++        default:
++            assert(actioned);
++        }
++
++        s->rx_queue.inuse[rpos] = false;
++        qemu_sem_post(&s->rx_queue.sem);
++    }
++}
++
++static void rp_event_read_and_process(RemotePort *s)
++{
++    event_notifier_test_and_clear(&s->event_notifier);
++
++    rp_process(s);
++}
++
++static void rp_event_read_cb(EventNotifier *n)
++{
++    RemotePort *s = container_of(n, RemotePort, event_notifier);
++
++    rp_event_read_and_process(s);
++}
++
++static void rp_event_notify(RemotePort *s)
++{
++    event_notifier_set(&s->event_notifier);
++}
++
++/* Handover a pkt to CPU or IO-thread context.  */
++static void rp_pt_handover_pkt(RemotePort *s, RemotePortDynPkt *dpkt)
++{
++    bool full;
++
++    /*
++     * Take the rsp lock around the wpos update, otherwise
++     * rp_wait_resp will race with us.
++     */
++    qemu_mutex_lock(&s->rsp_mutex);
++    s->rx_queue.wpos++;
++    s->rx_queue.wpos %= ARRAY_SIZE(s->rx_queue.pkt);
++    /*
++     * Ensure rx_queue index update is visible to consumer
++     * before signaling event, to prevent lost wakeup
++     */
++    smp_mb();
++    rp_event_notify(s);
++    qemu_cond_signal(&s->progress_cond);
++    qemu_mutex_unlock(&s->rsp_mutex);
++
++    do {
++        full = s->rx_queue.inuse[s->rx_queue.wpos];
++        if (full) {
++            trace_rp_pt_rx_queue_full(s->prefix, s->rx_queue.rpos,
++                                      s->rx_queue.wpos);
++            qemu_sem_timedwait(&s->rx_queue.sem, 2 * 1000);
++        }
++    } while (full);
++}
++
++static bool rp_pt_process_pkt(RemotePort *s, RemotePortDynPkt *dpkt)
++{
++    struct rp_pkt *pkt = dpkt->pkt;
++
++    trace_rp_pt_process_pkt(s->prefix, pkt->hdr.cmd, pkt->hdr.id, pkt->hdr.dev);
++
++    if (pkt->hdr.dev >= ARRAY_SIZE(s->devs)) {
++        /* FIXME: Respond with an error.  */
++        return true;
++    }
++
++    switch (pkt->hdr.cmd) {
++    case RP_CMD_hello:
++        rp_cmd_hello(s, pkt);
++        break;
++    case RP_CMD_read:
++    case RP_CMD_write:
++    case RP_CMD_interrupt:
++        rp_pt_handover_pkt(s, dpkt);
++        break;
++    default:
++        g_assert_not_reached();
++        break;
++    }
++    return false;
++}
++
++static int rp_read_pkt(RemotePort *s, RemotePortDynPkt *dpkt)
++{
++    struct rp_pkt *pkt = dpkt->pkt;
++    int used;
++    int r;
++
++    r = rp_recv(s, pkt, sizeof pkt->hdr);
++    if (r <= 0) {
++        return r;
++    }
++    used = rp_decode_hdr((void *) &pkt->hdr);
++    assert(used == sizeof pkt->hdr);
++
++    if (pkt->hdr.len) {
++        rp_dpkt_alloc(dpkt, sizeof pkt->hdr + pkt->hdr.len);
++        /* pkt may move due to realloc.  */
++        pkt = dpkt->pkt;
++        r = rp_recv(s, &pkt->hdr + 1, pkt->hdr.len);
++        if (r <= 0) {
++            return r;
++        }
++        rp_decode_payload(pkt);
++    }
++
++    return used + r;
++}
++
++static void *rp_protocol_thread(void *arg)
++{
++    RemotePort *s = REMOTE_PORT(arg);
++    unsigned int i;
++    int r;
++
++    /* Make sure we have a decent bufsize to start with.  */
++    rp_dpkt_alloc(&s->rsp, sizeof s->rsp.pkt->busaccess + 1024);
++    for (i = 0; i < ARRAY_SIZE(s->rx_queue.pkt); i++) {
++        rp_dpkt_alloc(&s->rx_queue.pkt[i],
++                      sizeof s->rx_queue.pkt[i].pkt->busaccess + 1024);
++        s->rx_queue.inuse[i] = false;
++    }
++
++    rp_say_hello(s);
++
++    while (1) {
++        RemotePortDynPkt *dpkt;
++        unsigned int wpos = s->rx_queue.wpos;
++        bool handled;
++
++        dpkt = &s->rx_queue.pkt[wpos];
++        s->rx_queue.inuse[wpos] = true;
++
++        r = rp_read_pkt(s, dpkt);
++        if (r <= 0) {
++            /* Disconnected.  */
++            break;
++        }
++        handled = rp_pt_process_pkt(s, dpkt);
++        if (handled) {
++            s->rx_queue.inuse[wpos] = false;
++        }
++    }
++
++    if (!s->finalizing) {
++        rp_fatal_error(s, "Disconnected");
++    }
++    return NULL;
++}
++
+ static void rp_reset(void *opaque)
  {
-     qemu_mutex_lock(&s->rsp_mutex);
+     DeviceState *dev = opaque;
+@@ -41,6 +319,9 @@ static void rp_reset(void *opaque)
+         return;
+     }
+ 
++    qemu_thread_create(&s->thread, "remote-port", rp_protocol_thread, s,
++                       QEMU_THREAD_JOINABLE);
++
+     s->reset_done = true;
+ }
+ 
+@@ -49,6 +330,10 @@ static void rp_realize(DeviceState *dev, Error **errp)
+     RemotePort *s = REMOTE_PORT(dev);
+     Chardev *chr = NULL;
+ 
++    qemu_mutex_init(&s->write_mutex);
++    qemu_mutex_init(&s->rsp_mutex);
++    qemu_cond_init(&s->progress_cond);
++
+     s->prefix = object_get_canonical_path(OBJECT(dev));
+ 
+     if (s->chrdev_id) {
+@@ -66,6 +351,18 @@ static void rp_realize(DeviceState *dev, Error **errp)
+ 
+     s->chrdev = chr;
+ 
++    if (event_notifier_init(&s->event_notifier, 0) < 0) {
++        error_setg(errp,
++                   "Unable to initialize event notifier for remote port");
++        return;
++    }
++
++    aio_set_event_notifier(qemu_get_aio_context(), &s->event_notifier,
++                           rp_event_read_cb,
++                           NULL, NULL);
++
++    qemu_sem_init(&s->rx_queue.sem, ARRAY_SIZE(s->rx_queue.pkt) - 1);
++
+     qemu_register_reset(rp_reset, dev);
+ }
+ 
+@@ -77,11 +374,17 @@ static void rp_unrealize(DeviceState *dev)
+ 
+     qemu_unregister_reset(rp_reset, dev);
+ 
++    aio_set_event_notifier(qemu_get_aio_context(), &s->event_notifier,
++                            NULL, NULL, NULL);
++
+     info_report("%s: Wait for remote-port to disconnect", s->prefix);
+     qemu_chr_fe_disconnect(&s->chr);
++    if (s->reset_done) {
++        qemu_thread_join(&s->thread);
++    }
+     qemu_chr_fe_deinit(&s->chr, false);
+ 
+-    object_unparent(OBJECT(s->chrdev));
++    event_notifier_cleanup(&s->event_notifier);
+ }
+ 
+ static const VMStateDescription vmstate_rp = {
 diff --git a/hw/core/trace-events b/hw/core/trace-events
-index 631cbb9c37..dc98745178 100644
+index 2cf085ac66..612d5730b9 100644
 --- a/hw/core/trace-events
 +++ b/hw/core/trace-events
-@@ -38,3 +38,7 @@ rp_pt_process_pkt(const char *rp, uint32_t cmd, uint32_t id, uint32_t dev, bool
- rp_process(const char *rp, unsigned int rpos, unsigned int wpos, uint32_t cmd, uint32_t dev) "%s: io-thread rpos=%u wpos=%u cmd=0x%"PRIx32" dev=0x%"PRIx32
- rp_pt_rx_queue_full(const char *rp, unsigned int rpos, unsigned int wpos) "%s: rpos=%u wpos=%u"
- rp_wait_resp(const char *rp) "'%s'"
+@@ -32,3 +32,8 @@ clock_set_mul_div(const char *clk, uint32_t oldmul, uint32_t mul, uint32_t olddi
+ 
+ # cpu-common.c
+ cpu_reset(int cpu_index) "%d"
 +
-+# remote-port-memory-master.c
-+remote_port_memory_master_tx_busaccess(const char *cmd, uint32_t id, uint32_t flags, uint32_t dev, uint64_t addr, uint32_t len, uint64_t attr) "cmd=%s, id=0x%"PRIx32", flags=0x%"PRIx32", dev=0x%"PRIx32", addr=0x%"PRIx64", len=0x%"PRIx32", attr=0x%"PRIx64
-+remote_port_memory_master_rx_busaccess(const char *cmd, uint32_t id, uint32_t flags, uint32_t dev, uint64_t addr, uint32_t len, uint64_t attr) "cmd=%s, id=0x%"PRIx32", flags=0x%"PRIx32", dev=0x%"PRIx32", addr=0x%"PRIx64", len=0x%"PRIx32", attr=0x%"PRIx64
++# remote-port.c
++rp_pt_process_pkt(const char *rp, uint32_t cmd, uint32_t id, uint32_t dev) "%s: cmd=0x%"PRIx32" id=0x%"PRIx32" dev=0x%"PRIx32
++rp_process(const char *rp, unsigned int rpos, unsigned int wpos, uint32_t cmd, uint32_t dev) "%s: io-thread rpos=%u wpos=%u cmd=0x%"PRIx32" dev=0x%"PRIx32
++rp_pt_rx_queue_full(const char *rp, unsigned int rpos, unsigned int wpos) "%s: rpos=%u wpos=%u"
 diff --git a/include/hw/core/remote-port.h b/include/hw/core/remote-port.h
-index 29c5c412ac..7cc009acdc 100644
+index dde54a40d9..2d8a191bce 100644
 --- a/include/hw/core/remote-port.h
 +++ b/include/hw/core/remote-port.h
-@@ -150,4 +150,15 @@ ssize_t rp_write(RemotePort *s, const void *buf, size_t count);
+@@ -16,6 +16,7 @@
+ #include "chardev/char.h"
+ #include "chardev/char-fe.h"
+ #include "qobject/qdict.h"
++#include "qemu/event_notifier.h"
  
- struct rp_peer_state *rp_get_peer(RemotePort *s);
+ #define TYPE_REMOTE_PORT_DEVICE "remote-port-device"
  
-+uint32_t rp_new_id(RemotePort *s);
+@@ -57,11 +58,35 @@ typedef struct RemotePortDeviceClass {
+ struct RemotePort {
+     DeviceState parent;
+ 
++    QemuThread thread;
++    EventNotifier event_notifier;
+     Chardev *chrdev;
+     CharFrontend chr;
+     bool finalizing;
++    /* To serialize writes to fd.  */
++    QemuMutex write_mutex;
+ 
+     char *chrdev_id;
++    struct rp_peer_state peer;
 +
-+static inline void rp_resp_slot_done(RemotePort *s,
-+                                     RemotePortRespSlot *rsp_slot)
-+{
-+    rp_dpkt_invalidate(&rsp_slot->rsp);
-+    rsp_slot->id = ~0;
-+    rsp_slot->used = false;
-+    rsp_slot->valid = false;
-+}
++    QemuMutex rsp_mutex;
++    QemuCond progress_cond;
++
++#define RX_QUEUE_SIZE 1024
++    struct {
++        /* This array must be sized minimum 2 and always a power of 2.  */
++        RemotePortDynPkt pkt[RX_QUEUE_SIZE];
++        bool inuse[RX_QUEUE_SIZE];
++        QemuSemaphore sem;
++        unsigned int wpos;
++        unsigned int rpos;
++    } rx_queue;
++
++    /*
++     * rsp holds responses for the remote side.
++     * Used by the slave.
++     */
++    RemotePortDynPkt rsp;
+ 
+     const char *prefix;
+     const char *remote_prefix;
+@@ -73,4 +98,8 @@ struct RemotePort {
+     RemotePortDevice *devs[REMOTE_PORT_MAX_DEVS];
+ };
+ 
++void rp_process(RemotePort *s);
++
++ssize_t rp_write(RemotePort *s, const void *buf, size_t count);
 +
  #endif
 -- 

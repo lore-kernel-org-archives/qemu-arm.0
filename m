@@ -1,71 +1,71 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D0D606A333
-	for <qemu-arm@archiver.kernel.org>; Thu, 24 Dec 2026 03:12:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E835C606A31A
+	for <qemu-arm@archiver.kernel.org>; Thu, 24 Dec 2026 03:12:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qROi7mT4
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HMJ2uqZq
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xgZF2-0004By-Mi; Wed, 23 Dec 2026 22:11:46 -0500
+	id 1xgZFF-0004Ga-VO; Wed, 23 Dec 2026 22:12:02 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruslichenko.r@gmail.com>)
- id 1xgZEy-0004Ak-GW
- for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:11:42 -0500
-Received: from mail-wr1-x430.google.com ([2a00:1450:4864:20::430])
+ id 1xgZFC-0004FK-2o
+ for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:11:54 -0500
+Received: from mail-wr1-x434.google.com ([2a00:1450:4864:20::434])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <ruslichenko.r@gmail.com>)
- id 1xgZEv-0005aD-4Z
- for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:11:39 -0500
-Received: by mail-wr1-x430.google.com with SMTP id
- ffacd0b85a97d-4f14f9d6c29so145786f8f.2
- for <qemu-arm@nongnu.org>; Wed, 23 Dec 2026 19:11:36 -0800 (PST)
+ id 1xgZF8-0007dG-1Y
+ for qemu-arm@nongnu.org; Wed, 23 Dec 2026 22:11:53 -0500
+Received: by mail-wr1-x434.google.com with SMTP id
+ ffacd0b85a97d-4f14dee8137so301861f8f.0
+ for <qemu-arm@nongnu.org>; Wed, 23 Dec 2026 19:11:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798081895; x=1798686695; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1798081908; x=1798686708; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ttJFtk+uUd46Yh2T3gTmh/6n/H/liAKzSvXvnIISnCE=;
- b=qROi7mT4NM54dEfYWJB9fwiuvvHLhCimpFo/38FFKae3F0ZM5a6p6QeLsQkCwP7hH+
- xnEGcsGFZzLreHhHMFUQQ7TlV/rabJQgq6mJ634X+hFz+52t0TTAqo7a/ufnxgOc9Rxs
- PmdS6ZZDyFTwQKXbo8xfun2Pji74xYPTJF6oEbw5FJGvFUa92Yx4w3TfU7+TPkM1TtTe
- kVkB8LYUouiP7qeug+044BpvjXxV0+sNAId1b0O8IgdrB8UDG+SqgZ/P4vIkfYyql7Q5
- xCPwJPcL1DOIBNYxV+EbbsUEyPOvhvTT4U/g/s6u/7mOhUdenw7XRI9KbkHISwv9AaTJ
- gecQ==
+ bh=9foo+9wnPC4Vvxk7HWGmWIsNaYECm3bdTcGxyTtEDO0=;
+ b=HMJ2uqZqkJAOBcSqO7XW//kMrdl1zwHVoCfQrItydeRYHu7qFD8C6D0DpxLM9HYoou
+ PA4E+xjUhuQC4scyF7qWhc9V3uaefTzS9Rbrw5wPzZPPXAjjhtyw3ni1jF3i+dONIBs4
+ +LOo71RClNdOrsS9b/R8BWvJpK1V7gI08mj8OXjqBHh97y4B8g7n30a+9vSW2VpuBxa3
+ GbeT1S/aJfHeXh6NhGz+23vhXaLyRpkMf7LAiv+FHOcWT4R45XWXn7t6pX9K22y8qr+i
+ s3pP1JHzvicSFybHvxMD9HRWpqzH7u++HOCjKzZvL9Prq9B8EBybht5eRnvYC+kA9HhR
+ Zj/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798081895; x=1798686695;
+ d=1e100.net; s=20260707; t=1798081908; x=1798686708;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ttJFtk+uUd46Yh2T3gTmh/6n/H/liAKzSvXvnIISnCE=;
- b=Dvj2lfjN/j8lMjJLbYIPw/Q0JVRga5xzo9jngpASuivPqhPmapuOjJAEC7cknPjTly
- ncO8pGJo1nJ/oT8qPD7Ar4Ti9kbOKlrxGVSGIY6RK8DO5EznkkU/clFqZy4DB7f/bjrr
- W8duYE6SWX/ISYeTse3zjgGzskBy0RCN103qmxWezcMcbtk9nmESRk4zCwWNlarCZKwp
- hOFHoAhx68oVi837ZoS+vm2zY8YyBZw1yyUHInB1i9tWhUTDskdkBYib1pbL6E5LIAdE
- Ytn5EAtxDmsJsCR5Gi9jAuUqkQnIQpjH8p2YstqnUeMJkzQSLoe2P1OeAgjvoP50J9XX
- s9lg==
-X-Gm-Message-State: AB4q+uHBP+aRdK/t8gcUspYTa5+dmI3q4skaTVPyXbHdFmbw90iBaHuu
- 9jUthUK/RGyh27sY90+uJC0xbRbdMm9vve7HiX0cwfJVS2L+relusymFZLdWVRZ8LNtn9Q==
-X-Gm-Gg: AZFdTZewXTq0vw/C3umj5SxF8vdfQV9uPOYowXMQXjmL3RVsH4Nv5EpRNEn2HbCw1gJ
- 3T1vkAXxlwdvzMnQUXXheof7pJHUl8DFJPJBzmcAD4d63XlVcSsED8dXa1YXIL+xfsYJC9eETim
- d8vMrBe/PUmcM5OEZPzlwshpy1le5Tk+UCQ+HkUdjOrGMfBMXGqAejPl8k3IDuF4T8wXR4Uo+yG
- bp1wrS/JSQRLrWU0rQlYRYlQZpcTdsYP+q+7OyDzyjNBDI+my0UDaUsDhDABSYLUucIzbRgGc6n
- 5AVvy8M64jX+3SUQ/joJsx42rzKUBmt0ixugvg0jQChRUTFnHoUwcP5X3PQZ5904J28vvVgJ4Uf
- hziKU8hl1ii9z2DA+x3Y80fl7KFhWrtNcs0nBRfa4MR7LmfpzkI+8yMyBQPwWgukdpqPmZgTqUv
- WJEM5bRSvhfOP/+NP0Dv/G42PGm4cvP1GLsE0jQAS30JEq53rzXDViXohyCYhlMa4PxNBFVddqD
- Nvd2RJnBfjwcVZMxRCnBd/NwNfJIeBELZuA16SGmz+IXAm0rImADLGvJKtAso2uuqY3SH0mYo+m
- jmXfJxIpvwwhBKWYTsGRejsgM0iS3SKhBDGWIf/1NU7UbGb9rj2pOC3eBxkrE6tpyQjLS9DE28s
- IvAPCsRzFXBG2ZTCUeRgP
-X-Received: by 2002:a05:6000:3104:b0:4f1:44bf:fa8e with SMTP id
- ffacd0b85a97d-4f144bffce3mr5586020f8f.18.1798081895200; 
- Wed, 23 Dec 2026 19:11:35 -0800 (PST)
+ bh=9foo+9wnPC4Vvxk7HWGmWIsNaYECm3bdTcGxyTtEDO0=;
+ b=IfXl7bD1WEHv7Yo5PU8NYAYhHalZXudl+j9H8Mse00+sPcTa+UHzbCvP/Xb9YZey2w
+ 2lmHIwbUOAB/EH4zWD83T9cDdX+sz9f2WVn+K6HLW1MDUtZdHDImhCRjTbsq20pD9UyS
+ MP3UHit0bbAXe8l0vuyy+C1wBNK1ZqyND0Xrw72jsC5c1TfFUYBMfQWhCvKh2M39HPVG
+ BFUYQMJXalvpE3FilrNywDZCBcQCsHKdDz99HBtP3ZlxOMfKlGPbKeUr3U7pzeQlDTP1
+ hJ//72WJriguW8h4rTZYwM4Q5LhcqzNspwy3CyAc5mbJS1TROMIcwFuRcxOQz1xjp5rf
+ GYMQ==
+X-Gm-Message-State: AB4q+uEQ5+6KzgDYoUCByqRa0wHwcaGAMVcITwbEExv4VMRinXB0vHz7
+ fl/aHIKONy4S+9oaDZ+r9EXk0Dcic1rko19Z7pQ7SRX5KyFH6unkidy0
+X-Gm-Gg: AZFdTZd6yZ/DV5zhc6RZ1bRM8w0LxPwS7UqDx1eK44EJSi5xyWoWbaXZoJ8wzUXMLC3
+ 0dZRStp4wxWZiyZ+dRS+aLwyWbXLEvGy85Q+noS+ladhW9ltVowCVHOvgNq3Hn8oG9oiG/NH1Zz
+ 1dokX0izfQ3NRNr4ChaUC5GcOXfWa1tZ0ri5V6HUBFgqxnxcjh03TdG1G3CIc/qP53q/Sbfc1iw
+ U1K/7J+X9DDFEwQhJq1M+tBqtSSvwlrX59V9nUDIzSU5dwTsJk1blXy6RtA8V3DHeEVg/fJX3TI
+ SBnhf2Nc01T0Mjo2bMA4mKgQOzD8eBWKDp2uneTsiU67d7IxSlq/i3HeQ93/NXInrlo7ZxCbnzj
+ cBTBDClVKEwQ463u1a5YYg4/m0fkSfGQUx0di9o57UV08Ft4KuvJ3C6/1pbEHwCYTOqgtcdJp9T
+ 9Kq4aBfh3LqUXfkbOtQ8sPlRBzNWD6VF4mcM17VXtIlPcrbyGEuG4N5vBREUPE2GutOOdo1ZGOV
+ trKW7RRBcF76EG8l2abcNaUYp1pwSkqBa+EAUMrFTYt8Jro0MzCy7y9Uz4PHzfAZBbkzgqjEOKG
+ 0ftojESeXsXYAHT/19EMDuKmmrkOPjUz8SvrlSP7Q7m6uEvTWjIq9qkBv6HwYxzMhsafS16jv6x
+ nCM0uJFIXFshFSFywVlS6
+X-Received: by 2002:a05:600c:3042:b0:4bd:9cbc:bd0 with SMTP id
+ 5b1f17b1804b1-4bdcf8b0c09mr85182695e9.19.1798081908254; 
+ Wed, 23 Dec 2026 19:11:48 -0800 (PST)
 Received: from thinkpad-t470s.. (93-138-233-189.adsl.net.t-com.hr.
  [93.138.233.189]) by smtp.googlemail.com with ESMTPSA id
- ffacd0b85a97d-4ef02241455sm34503511f8f.23.2026.12.23.19.11.32
+ ffacd0b85a97d-4ef02241455sm34503511f8f.23.2026.12.23.19.11.44
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 19:11:34 -0800 (PST)
+ Wed, 23 Dec 2026 19:11:46 -0800 (PST)
 From: Ruslan Ruslichenko <ruslichenko.r@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, artem_mygaiev@epam.com, volodymyr_babchuk@epam.com,
@@ -76,24 +76,24 @@ Cc: qemu-arm@nongnu.org, artem_mygaiev@epam.com, volodymyr_babchuk@epam.com,
  philmd@oss.qualcomm.com, mburton@qti.qualcomm.com,
  clement.mathieu--drif@bull.com, pbonzini@redhat.com,
  "Edgar E . Iglesias" <edgar.iglesias@amd.com>
-Subject: [PATCH v3 01/15] hw/core: Add Remote Port protocol packet definition
-Date: Thu, 24 Dec 2026 04:11:06 +0100
-Message-ID: <20261224031120.1124583-2-ruslichenko.r@gmail.com>
+Subject: [PATCH v3 05/15] hw/core: Implement Remote Port irq and sync helpers
+Date: Thu, 24 Dec 2026 04:11:10 +0100
+Message-ID: <20261224031120.1124583-6-ruslichenko.r@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261224031120.1124583-1-ruslichenko.r@gmail.com>
 References: <20261224031120.1124583-1-ruslichenko.r@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::430;
- envelope-from=ruslichenko.r@gmail.com; helo=mail-wr1-x430.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::434;
+ envelope-from=ruslichenko.r@gmail.com; helo=mail-wr1-x434.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -115,308 +115,128 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ruslan Ruslichenko <Ruslan_Ruslichenko@epam.com>
 
-Introduce packet definition for Remote Port protocol.
+The patch add support for encoding and decoding of following
+commands:
 
-Remote Port is a socket based inter-simulation protocol
-designed to connect QEMU to external simulator (such as
-SystemC models, RTL simulators, etc) for hardware co-
-simulation.
-
-The protocol supports bidirectional communication for:
-- Connection setup, version negotiation (Hello/Cfg packets)
-- Memory and MMIO transactions (Read/Write packets)
-- Interrupts and GPIO signaling (Interrupt packets)
-- Time synchronization (Sync packets)
-
-The patch introduces header file with packet definition
-used by protocol.
-
-Preserved existing MIT license for include/hw/core/remote-port-proto.h.
+- RP_CMD_interrupt: propagate gpio and interrupt lines changes
+to external peers
+- RP_CMD_sync: support for synchronization between QEMU and the
+remote model
 
 Signed-off-by: Edgar E. Iglesias <edgar.iglesias@amd.com>
 Signed-off-by: Takahiro Nakata <takahiro.nakata.wr@renesas.com>
 Signed-off-by: Ruslan Ruslichenko <Ruslan_Ruslichenko@epam.com>
 ---
- include/hw/core/remote-port-proto.h | 270 ++++++++++++++++++++++++++++
- 1 file changed, 270 insertions(+)
- create mode 100644 include/hw/core/remote-port-proto.h
+ hw/core/remote-port-proto.c         | 58 +++++++++++++++++++++++++++++
+ include/hw/core/remote-port-proto.h | 19 ++++++++++
+ 2 files changed, 77 insertions(+)
 
+diff --git a/hw/core/remote-port-proto.c b/hw/core/remote-port-proto.c
+index 270a6d8bbb..9ebf6e235c 100644
+--- a/hw/core/remote-port-proto.c
++++ b/hw/core/remote-port-proto.c
+@@ -130,6 +130,17 @@ int rp_decode_payload(struct rp_pkt *pkt)
+         }
+         pkt->busaccess.master_id = master_id;
+         break;
++    case RP_CMD_interrupt:
++        pkt->interrupt.timestamp = be64_to_cpu(pkt->interrupt.timestamp);
++        pkt->interrupt.vector = be64_to_cpu(pkt->interrupt.vector);
++        pkt->interrupt.line = be32_to_cpu(pkt->interrupt.line);
++        pkt->interrupt.val = pkt->interrupt.val;
++        used += pkt->hdr.len;
++        break;
++    case RP_CMD_sync:
++        pkt->sync.timestamp = be64_to_cpu(pkt->interrupt.timestamp);
++        used += pkt->hdr.len;
++        break;
+     default:
+         break;
+     }
+@@ -293,6 +304,53 @@ size_t rp_encode_busaccess(struct rp_peer_state *peer,
+     return sizeof *pkt + ret_size;
+ }
+ 
++size_t rp_encode_interrupt_f(uint32_t id, uint32_t dev,
++                             struct rp_pkt_interrupt *pkt,
++                             int64_t clk,
++                             uint32_t line, uint64_t vector, uint8_t val,
++                             uint32_t flags)
++{
++    rp_encode_hdr(&pkt->hdr, RP_CMD_interrupt, id, dev,
++                  sizeof *pkt - sizeof pkt->hdr, flags);
++    pkt->timestamp = cpu_to_be64(clk);
++    pkt->vector = cpu_to_be64(vector);
++    pkt->line = cpu_to_be32(line);
++    pkt->val = val;
++    return sizeof *pkt;
++}
++
++size_t rp_encode_interrupt(uint32_t id, uint32_t dev,
++                           struct rp_pkt_interrupt *pkt,
++                           int64_t clk,
++                           uint32_t line, uint64_t vector, uint8_t val)
++{
++    return rp_encode_interrupt_f(id, dev, pkt, clk, line, vector, val, 0);
++}
++
++static size_t rp_encode_sync_common(uint32_t id, uint32_t dev,
++                                    struct rp_pkt_sync *pkt,
++                                    int64_t clk, uint32_t flags)
++{
++    rp_encode_hdr(&pkt->hdr, RP_CMD_sync, id, dev,
++                  sizeof *pkt - sizeof pkt->hdr, flags);
++    pkt->timestamp = cpu_to_be64(clk);
++    return sizeof *pkt;
++}
++
++size_t rp_encode_sync(uint32_t id, uint32_t dev,
++                      struct rp_pkt_sync *pkt,
++                      int64_t clk)
++{
++    return rp_encode_sync_common(id, dev, pkt, clk, 0);
++}
++
++size_t rp_encode_sync_resp(uint32_t id, uint32_t dev,
++                           struct rp_pkt_sync *pkt,
++                           int64_t clk)
++{
++    return rp_encode_sync_common(id, dev, pkt, clk, RP_PKT_FLAGS_response);
++}
++
+ void rp_process_caps(struct rp_peer_state *peer,
+                      void *caps, size_t caps_len)
+ {
 diff --git a/include/hw/core/remote-port-proto.h b/include/hw/core/remote-port-proto.h
-new file mode 100644
-index 0000000000..4ac7cbe850
---- /dev/null
+index 029652a03d..99f044fcb8 100644
+--- a/include/hw/core/remote-port-proto.h
 +++ b/include/hw/core/remote-port-proto.h
-@@ -0,0 +1,270 @@
-+/*
-+ * SPDX-License-Identifier: MIT
-+ *
-+ * QEMU remote port protocol parts.
-+ *
-+ * Copyright (c) 2013 Xilinx Inc
-+ * Written by Edgar E. Iglesias <edgar.iglesias@xilinx.com>
-+ *
-+ * Permission is hereby granted, free of charge, to any person obtaining a copy
-+ * of this software and associated documentation files (the "Software"), to deal
-+ * in the Software without restriction, including without limitation the rights
-+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-+ * copies of the Software, and to permit persons to whom the Software is
-+ * furnished to do so, subject to the following conditions:
-+ *
-+ * The above copyright notice and this permission notice shall be included in
-+ * all copies or substantial portions of the Software.
-+ *
-+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
-+ * THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-+ * THE SOFTWARE.
-+ */
-+#ifndef REMOTE_PORT_PROTO_H__
-+#define REMOTE_PORT_PROTO_H__
+@@ -442,6 +442,25 @@ size_t rp_encode_busaccess(struct rp_peer_state *peer,
+                            struct rp_pkt_busaccess_ext_base *pkt,
+                            struct rp_encode_busaccess_in *in);
+ 
++size_t rp_encode_interrupt_f(uint32_t id, uint32_t dev,
++                             struct rp_pkt_interrupt *pkt,
++                             int64_t clk,
++                             uint32_t line, uint64_t vector, uint8_t val,
++                             uint32_t flags);
 +
-+/*
-+ * Remote-Port (RP) is an inter-simulator protocol. It assumes a reliable
-+ * point to point communcation with the remote simulation environment.
-+ *
-+ * Setup
-+ * In the SETUP phase a mandatory HELLO packet is exchanged with optional
-+ * CFG packets following. HELLO packets are useful to ensure that both
-+ * sides are speaking the same protocol and using compatible versions.
-+ *
-+ * CFG packets are used to negotiate configuration options. At the moment
-+ * these remain unimplemented.
-+ *
-+ * Once the session is up, communication can start through various other
-+ * commands. The list can be found further down this document.
-+ * Commands are carried over RP packets. Every RP packet contains a header
-+ * with length, flags and an ID to track potential responses.
-+ * The header is followed by a packet specific payload. You'll find the
-+ * details of the various commands packet layouts here. Some commands can
-+ * carry data/blobs in their payload.
-+ */
++size_t rp_encode_interrupt(uint32_t id, uint32_t dev,
++                           struct rp_pkt_interrupt *pkt,
++                           int64_t clk,
++                           uint32_t line, uint64_t vector, uint8_t val);
 +
++size_t rp_encode_sync(uint32_t id, uint32_t dev,
++                      struct rp_pkt_sync *pkt,
++                      int64_t clk);
 +
-+#define RP_VERSION_MAJOR 4
-+#define RP_VERSION_MINOR 3
++size_t rp_encode_sync_resp(uint32_t id, uint32_t dev,
++                           struct rp_pkt_sync *pkt,
++                           int64_t clk);
 +
-+/* Could be auto generated.  */
-+enum rp_cmd {
-+    RP_CMD_nop         = 0,
-+    RP_CMD_hello       = 1,
-+    RP_CMD_cfg         = 2,
-+    RP_CMD_read        = 3,
-+    RP_CMD_write       = 4,
-+    RP_CMD_interrupt   = 5,
-+    RP_CMD_sync        = 6,
-+    RP_CMD_max         = 6
-+};
-+
-+enum {
-+    RP_OPT_quantum = 0,
-+};
-+
-+struct rp_cfg_state {
-+    uint64_t quantum;
-+};
-+
-+enum {
-+    RP_PKT_FLAGS_optional      = 1 << 0,
-+    RP_PKT_FLAGS_response      = 1 << 1,
-+
-+    /*
-+     * Posted hint.
-+     * When set this means that the receiver is not required to respond to
-+     * the message. Since it's just a hint, the sender must be prepared to
-+     * drop responses. Note that since flags are echoed back in responses
-+     * a response to a posted packet will be easy to identify early in the
-+     * protocol stack.
-+     */
-+    RP_PKT_FLAGS_posted        = 1 << 2,
-+};
-+
-+struct rp_pkt_hdr {
-+    uint32_t cmd;
-+    uint32_t len;
-+    uint32_t id;
-+    uint32_t flags;
-+    uint32_t dev;
-+} QEMU_PACKED;
-+
-+struct rp_pkt_cfg {
-+    struct rp_pkt_hdr hdr;
-+    uint32_t opt;
-+    uint8_t set;
-+} QEMU_PACKED;
-+
-+struct rp_version {
-+    uint16_t major;
-+    uint16_t minor;
-+} QEMU_PACKED;
-+
-+struct rp_capabilities {
-+    /* Offset from start of packet.  */
-+    uint32_t offset;
-+    uint16_t len;
-+    uint16_t reserved0;
-+} QEMU_PACKED;
-+
-+enum {
-+    CAP_BUSACCESS_EXT_BASE = 1,    /* New header layout. */
-+    CAP_BUSACCESS_EXT_BYTE_EN = 2, /* Support for Byte Enables.  */
-+
-+    /*
-+     * Originally, all interrupt/wire updates over remote-port were posted.
-+     * This turned out to be a bad idea. To fix it without breaking backwards
-+     * compatibility, we add the WIRE Posted updates capability.
-+     *
-+     * If the peer supportes this, it will respect the RP_PKT_FLAGS_posted
-+     * flag. If the peer doesn't support this capability, senders need to
-+     * be aware that the peer will not respond to wire updates regardless
-+     * of the posted header-flag.
-+     */
-+    CAP_WIRE_POSTED_UPDATES = 3,
-+};
-+
-+struct rp_pkt_hello {
-+    struct rp_pkt_hdr hdr;
-+    struct rp_version version;
-+    struct rp_capabilities caps;
-+} QEMU_PACKED;
-+
-+enum {
-+    /* Remote port responses. */
-+    RP_RESP_OK                  =  0x0,
-+    RP_RESP_BUS_GENERIC_ERROR   =  0x1,
-+    RP_RESP_ADDR_ERROR          =  0x2,
-+    RP_RESP_MAX                 =  0xF,
-+};
-+
-+enum {
-+    RP_BUS_ATTR_EOP        =  (1 << 0),
-+    RP_BUS_ATTR_SECURE     =  (1 << 1),
-+    RP_BUS_ATTR_EXT_BASE   =  (1 << 2),
-+    RP_BUS_ATTR_PHYS_ADDR  =  (1 << 3),
-+
-+    /*
-+     * The access targets the I/O address space.
-+     */
-+    RP_BUS_ATTR_IO_ACCESS  =  (1 << 4),
-+
-+    /*
-+     * Bits [11:8] are allocated for storing transaction response codes.
-+     * These new response codes are backward compatible as existing
-+     * implementations will not set/read these bits.
-+     * For existing implementations, these bits will be zero which is RESP_OKAY.
-+     */
-+    RP_BUS_RESP_SHIFT      =  8,
-+    RP_BUS_RESP_MASK       =  (RP_RESP_MAX << RP_BUS_RESP_SHIFT),
-+};
-+
-+struct rp_pkt_busaccess {
-+    struct rp_pkt_hdr hdr;
-+    uint64_t timestamp;
-+    uint64_t attributes;
-+    uint64_t addr;
-+
-+    /* Length in bytes.  */
-+    uint32_t len;
-+
-+    /*
-+     * Width of each beat in bytes. Set to zero for unknown (let the remote
-+     * side choose).
-+     */
-+    uint32_t width;
-+
-+    /*
-+     * Width of streaming, must be a multiple of width.
-+     * addr should repeat itself around this width. Set to same as len
-+     * for incremental (normal) accesses.  In bytes.
-+     */
-+    uint32_t stream_width;
-+
-+    /* Implementation specific source or master-id.  */
-+    uint16_t master_id;
-+} QEMU_PACKED;
-+
-+
-+/* This is the new extended busaccess packet layout.  */
-+struct rp_pkt_busaccess_ext_base {
-+    struct rp_pkt_hdr hdr;
-+    uint64_t timestamp;
-+    uint64_t attributes;
-+    uint64_t addr;
-+
-+    /* Length in bytes.  */
-+    uint32_t len;
-+
-+    /*
-+     * Width of each beat in bytes. Set to zero for unknown (let the remote
-+     * side choose).
-+     */
-+    uint32_t width;
-+
-+    /*
-+     * Width of streaming, must be a multiple of width.
-+     * addr should repeat itself around this width. Set to same as len
-+     * for incremental (normal) accesses.  In bytes.
-+     */
-+    uint32_t stream_width;
-+
-+    /* Implementation specific source or master-id.  */
-+    uint16_t master_id;
-+    /* ---- End of 4.0 base busaccess. ---- */
-+
-+    uint16_t master_id_31_16;   /* MasterID bits [31:16].  */
-+    uint32_t master_id_63_32;   /* MasterID bits [63:32].  */
-+    /*
-+     * ---------------------------------------------------
-+     * Since hdr is 5 x 32bit, we are now 64bit aligned.
-+     */
-+
-+    uint32_t data_offset;       /* Offset to data from start of pkt.  */
-+    uint32_t next_offset;       /* Offset to next extension. 0 if none.  */
-+
-+    uint32_t byte_enable_offset;
-+    uint32_t byte_enable_len;
-+
-+    /* ---- End of CAP_BUSACCESS_EXT_BASE. ---- */
-+
-+    /*
-+     * If new features are needed that may always occupy space
-+     * in the header, then add a new capability and extend the
-+     * this area with new fields.
-+     * Will help receivers find data_offset and next offset,
-+     * even those that don't know about extended fields.
-+     */
-+} QEMU_PACKED;
-+
-+struct rp_pkt_interrupt {
-+    struct rp_pkt_hdr hdr;
-+    uint64_t timestamp;
-+    uint64_t vector;
-+    uint32_t line;
-+    uint8_t val;
-+} QEMU_PACKED;
-+
-+struct rp_pkt_sync {
-+    struct rp_pkt_hdr hdr;
-+    uint64_t timestamp;
-+} QEMU_PACKED;
-+
-+struct rp_pkt {
-+    union {
-+        struct rp_pkt_hdr hdr;
-+        struct rp_pkt_hello hello;
-+        struct rp_pkt_busaccess busaccess;
-+        struct rp_pkt_busaccess_ext_base busaccess_ext_base;
-+        struct rp_pkt_interrupt interrupt;
-+        struct rp_pkt_sync sync;
-+    };
-+};
-+
-+#endif
+ void rp_process_caps(struct rp_peer_state *peer,
+                      void *caps, size_t caps_len);
+ 
 -- 
 2.43.0
 

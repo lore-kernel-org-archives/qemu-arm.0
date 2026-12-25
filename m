@@ -1,206 +1,66 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9378606A31A
-	for <qemu-arm@archiver.kernel.org>; Thu, 24 Dec 2026 14:54:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B318F606A31A
+	for <qemu-arm@archiver.kernel.org>; Fri, 25 Dec 2026 03:54:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=kfHL86M+;
-	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b=p8wxUetw
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=BThsuIf/
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xgkCG-0006o5-Vt; Thu, 24 Dec 2026 09:53:37 -0500
+	id 1xgwNU-0002nM-2F; Thu, 24 Dec 2026 22:54:01 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mark.caveayland@nutanix.com>)
- id 1xgkC0-0006kI-4E; Thu, 24 Dec 2026 09:53:20 -0500
-Received: from mx0a-002c1b01.pphosted.com ([148.163.151.68])
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xgwNN-0002hk-B3; Thu, 24 Dec 2026 22:53:53 -0500
+Received: from canpmsgout06.his.huawei.com ([113.46.200.221])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mark.caveayland@nutanix.com>)
- id 1xgkBw-0007p5-UJ; Thu, 24 Dec 2026 09:53:19 -0500
-Received: from pps.filterd (m0127840.ppops.net [127.0.0.1])
- by mx0a-002c1b01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BOD3rjU3990335; Thu, 24 Dec 2026 06:52:21 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=
- proofpoint20171006; bh=c7bWgIy3Un5sgo239ayNnVtKCTWebGpOfDLugMMQg
- Y0=; b=kfHL86M+iMAOKrf5gNDZXqYamuxNpaJ5ju5Nukw1qDM0K6W5FtCW7c8fq
- pSLERkEUiNogbIc+NGGTI2UlCZr0jVixbOm4sRtg+/Dy5qGnrdUNU7p/1ZhhJVG5
- TxHj6U+EmUkc9CkPZZXIKNg7hgSs9XhqEMgjyOD1hDU0PGtMJyTESPEuzSiCOsiN
- F+2jKf3du6HKfIDay7zNOjIJZZL3cAIDB2wL3vCOL/PcWyi2fvLKJHk+uC8FsQqu
- GKtQuiIDSlGvYn+N6EBHxWHe8a18+L/3/9ZaHoTvPEa1sq42BasJ6L6Ylge57Q5h
- 8cM7ZWZ2E6zXzUlCoCVV0RPNAwyrA==
-Received: from ph8pr06cu001.outbound.protection.outlook.com
- (mail-westus3azon11022085.outbound.protection.outlook.com [40.107.209.85])
- by mx0a-002c1b01.pphosted.com (PPS) with ESMTPS id 4jqx2rckx5-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Thu, 24 Dec 2026 06:52:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EasYlKSQZzdaXb/Lga2BN8ijJPUcjhpvj7P2e7z4cCpmF8mAamaNWPQlQWgmHXqd5gmu7tkIgn9xpx5OLVM+jn717a4DLtIuEuJ4EAIdvHgKKBjLglvmvAWocLtU2/gpMGt3tSleaZMxO+T74pecZhFUerSYnXx3JTVdM1FhT3Hkzx1TqXqZGryWfRv+f2a4NPvguO07E/RNL5sn877yDNxx/MyjcdAopk7UoD7vP6asqB2YLTtgGPDIewMSOsFGZbJOHK4+wn2+HmRr4KTMaKoxhRGrouRyklZXPhezPguyQEX2irxfRVNdZXVFfV1RgoR4kfUYT7U0gPefVdflfQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=c7bWgIy3Un5sgo239ayNnVtKCTWebGpOfDLugMMQgY0=;
- b=fR+wzUEg8I0SYP3tgx9LTcuHLE6/um+nKw6e5hlW9+Zqfpe09n6nPYfgK1US+HOWYVTsX1LBVEsB1ApOq0S+vRdqUblZwsp4P+Or9aB/EeTbHC5jtGLL1TcljY4tMstgDUOLtgE47QKZBzFZ9S+c1vriMdYpUaSUQhZvOeyTYxEz6lhrcy25RAJPpOPrnQ3AO0NQRoLY4ZhFQvQF30KApVprmr3ZSdLZj3OmS0x90RtAdmmBwDbi20seFWqFn/9zwPArtZriTne1tH5XJMqFsL8iCTu4RE7zf/sTeBK1BALARhd+CNI/T73nG6bhzm67WTcq8q+Ps6/s77uerB5NPA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nutanix.com; dmarc=pass action=none header.from=nutanix.com;
- dkim=pass header.d=nutanix.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=c7bWgIy3Un5sgo239ayNnVtKCTWebGpOfDLugMMQgY0=;
- b=p8wxUetwgladGWcS4Woof6P/s+MxUFYNhb0o317sdC07v1TOKsGhZ62XdWW3ZJ8mS3GBakK2wxj8VBjfrBHSHC7MjISXQ3/vmDx7S5H9z9y0AzgGzNg3opyi68sCafFGN3C0pKoHiokwyT7GvLAom24Y1MrmlYixSueSo3aPTnPOvdgjCXqjBNedm8PMMogHagyRKtZahDqL4QsqzquZfUACff3qSYM/iq5Vh26x+Jp2L6YYxZWDzcRzoOle3r/wC0oZb9LYiKxJ4SXu1VNzl5RzKQN0/XGIRxHoxtUNlxrQLWKl0wpdq15nb0kReoVSCl+/LGnWuZXGn18EH/xbmw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nutanix.com;
-Received: from PH0PR02MB7159.namprd02.prod.outlook.com (2603:10b6:510:16::8)
- by PHXPR02MB11365.namprd02.prod.outlook.com (2603:10b6:510:3cd::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
- 2026 14:52:19 +0000
-Received: from PH0PR02MB7159.namprd02.prod.outlook.com
- ([fe80::8e97:bc32:822c:b250]) by PH0PR02MB7159.namprd02.prod.outlook.com
- ([fe80::8e97:bc32:822c:b250%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
- 14:52:19 +0000
-Message-ID: <75806155-2783-4810-acd3-235da85491f4@nutanix.com>
-Date: Thu, 24 Dec 2026 14:52:08 +0000
-User-Agent: Mozilla Thunderbird
-Subject: Re: Assignments to DeviceState @id considered suspicious
-To: Markus Armbruster <armbru@pond.sub.org>, qemu-devel@nongnu.org
-Cc: Patrick Leis <venture@google.com>, emmanuel.blot@free.fr,
- =?UTF-8?Q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>,
- "Michael S. Tsirkin" <mst@redhat.com>,
- Peter Maydell <peter.maydell@linaro.org>,
- Tyrone Ting <kfting@nuvoton.com>, Hao Wu <wuhaotsh@google.com>,
- Song Gao <17746591750@163.com>, Bibo Mao <maobibo@loongson.cn>,
- Xianglai Li <lixianglai@loongson.cn>,
- Jiaxun Yang <jiaxun.yang@flygoat.com>,
- Richard Henderson <richard.henderson@linaro.org>,
- Helge Deller <deller@gmx.de>, Bernhard Beschow <shentey@gmail.com>,
- Palmer Dabbelt <palmer@dabbelt.com>,
- Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
- <liwei1518@gmail.com>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>,
- Yoshinori Sato <yoshinori.sato@nifty.com>,
- Nicholas Piggin <npiggin@gmail.com>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>,
- Amit Machhiwal <amachhiw@linux.ibm.com>,
- Matthew Rosato <mjrosato@linux.ibm.com>,
- Farhan Ali <alifm@linux.ibm.com>, Eric Farman <farman@linux.ibm.com>,
- Ilya Leoshkevich <iii@linux.ibm.com>, David Hildenbrand <david@kernel.org>,
- Cornelia Huck <cohuck@redhat.com>, Halil Pasic <pasic@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>, qemu-arm@nongnu.org,
- qemu-ppc@nongnu.org, qemu-riscv@nongnu.org, qemu-s390x@nongnu.org
-References: <20261222-pca954x-id-leak-v1-1-23a982a0e96b@gmail.com>
- <87zetxwuar.fsf@pond.sub.org>
-Content-Language: en-US
-From: Mark Cave-Ayland <mark.caveayland@nutanix.com>
-In-Reply-To: <87zetxwuar.fsf@pond.sub.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: BYAPR05CA0007.namprd05.prod.outlook.com
- (2603:10b6:a03:74::44) To PH0PR02MB7159.namprd02.prod.outlook.com
- (2603:10b6:510:16::8)
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xgwNH-0002k9-BU; Thu, 24 Dec 2026 22:53:52 -0500
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+ c=relaxed/relaxed; q=dns/txt; h=From;
+ bh=865veTyusp0mkRMgjUS9tdxXVzz5ljAxmBFWuHZ4RNU=;
+ b=BThsuIf/0+vUupFed9rKtu3KQVagNwLIRDfEeIefp7BoSK7iBqERrIWBOQKyI5+/JzaXDHvVU
+ uTkaSbGYItUHZbqtMwoUOK3XzeUOXQCCBsJiQnATAe+qMlUR+5tdw10knbQkF97Xej5C+DAq59n
+ fgah9dBC4LnKG6fS6JJfItQ=
+Received: from mail.maildlp.com (unknown [172.19.163.104])
+ by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jwWy42CdJzRhQq;
+ Fri, 25 Dec 2026 11:51:56 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+ by mail.maildlp.com (Postfix) with ESMTPS id 9877F4057F;
+ Fri, 25 Dec 2026 11:53:34 +0800 (CST)
+Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 25 Dec
+ 2026 11:53:33 +0800
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
+ <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
+ <pbonzini@redhat.com>, <jonathan.cameron@oss.qualcomm.com>,
+ <armbru@redhat.com>, <michael.roth@amd.com>, <eblake@redhat.com>,
+ <farosas@suse.de>, <lvivier@redhat.com>, <qemu-arm@nongnu.org>,
+ <qemu-devel@nongnu.org>, <mohamed@unpredictable.fr>, <fustini@kernel.org>
+CC: <ruanjinjie@huawei.com>
+Subject: [PATCH v4 08/32] hw/arm/mpam: Add MPAM MSC base device
+Date: Fri, 25 Dec 2026 11:53:25 +0800
+Message-ID: <20261225035349.2810321-9-ruanjinjie@huawei.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261225035349.2810321-1-ruanjinjie@huawei.com>
+References: <20261225035349.2810321-1-ruanjinjie@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH0PR02MB7159:EE_|PHXPR02MB11365:EE_
-X-MS-Office365-Filtering-Correlation-Id: caaa262c-b99d-419a-fe72-08df61cd8259
-x-proofpoint-crosstenant: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|7416014|261223233116899003|23010399003|366016|1800799024|4143699003|56012099006|6133799003|261009223027099003|22082099003|18002099003|260925021311599003|260925021911599003|260925022911599003|261021121427099003|261102123227099003|261028144727099003|261026121527099003|261022105027099003|261022075727099003|261026140227099003|10067099003|41080700001;
-X-Microsoft-Antispam-Message-Info: OkAjY5NNDbRosemzJ8enjgmMydYiNORUYorzVNRvju3WeXf36hEelwAl8DO6JOxpf0RjCYGoTQZUafvjFc0/mG8lz3BX7YYcmY1GMKJxmTnCLCUuvQ8OdfGEqCmVx3BSYMey0TXfJ5r+kjuzO9d3JqnX+oG/+p0xFQ5JNXUlZ8VZIwnUlu6mD4o0ZgFwT3hFjRkZVx/J8MwQYdmobwhcgHo1mplEfTXh1VUZf10VCluLLRWg0qmmykCk/C5cNkVX1CgUrq9HWYnL3dy82V5h+TE5JRMRuKcrZK3aM8Coy278DYFWUTNFS1jjf5XuNfcd0zlg/PGbMZC5DTtIfwxAewrvbLQeRUiwSHF0NSNfGKAAUIr2uABx7X6NBD/I9xSnOBa+J085WwX42fHU3LQt0q/faemTFbgEMacdo+XN59ceNYNhFMAxSzZWjexCwimilQcApSHlsmJqe3GKrDoJip7nzPsNcjzeMdCZXGK/hFLVqlADMz/KpKATIVzkYoepkyBH63hXwPvE/p3q/IdD3pc8IEr+rQBIo6Bs8c7wPui5PrDNJOLr0B/zw6pjXddG+G/bwZdkmoa/BBOceqrVX/VDCPXSv7Iz2BfzUGrU+nxxMqN6hh6UKtk7vSOlCzUKWhPxWuRJHbRIoCuDpbsvvikfpDyXpV6lafbofT/Yy/x6wmN360BmZ+m/jPzqjfdG2TEv1G+LiQUaZ6gh1/3tgGBDuovUom9SviPEfAcr14s=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH0PR02MB7159.namprd02.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(7416014)(261223233116899003)(23010399003)(366016)(1800799024)(4143699003)(56012099006)(6133799003)(261009223027099003)(22082099003)(18002099003)(260925021311599003)(260925021911599003)(260925022911599003)(261021121427099003)(261102123227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261022075727099003)(261026140227099003)(10067099003)(41080700001);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WEU2SnNmWUlrY3FUWXA1WTUrTG1wY0JHR3d3bXJ1ckRHU3ZrOGVmVGgrOEF3?=
- =?utf-8?B?N1FWaVA0WFRicURma2RVNEhpZjBXcHlYdGFtSDE4S0c3aVFYemtrZk95Skdt?=
- =?utf-8?B?YUFVRm9CVGFYSm9DanRxdmpOSUN5UmdNNGEvaFUxRUdhQW1sNnRRcU4zeUR3?=
- =?utf-8?B?cjRhaVFZSVZhVllHZmxwcGw4UlRSUGN0aXpRZ3V6RHFVZ0FMendpRXp4dmVk?=
- =?utf-8?B?WUs2UHFuRnB2eUxmRTQ3Tm0zYUpvd3BoZmZLcXJSeVRESERiTjUwZCtVdEdE?=
- =?utf-8?B?YXc4Tjh5ZWxSRC9QeGludDZQd00yWTR6WlVpS2lhTlZ4WXFraENvTzljYWNR?=
- =?utf-8?B?Tno1T2NkNWZOMFVMTmxxS1dBS1REMXZsUUY5L0RDZ1J1RTR4VVFaVDJEeFhp?=
- =?utf-8?B?a3RLRFZydEFSVmlRS1VWU05qdnBvMVJTa0FKaDJoWUp6TGwyWXQ5T0VvbDlt?=
- =?utf-8?B?VFVuc091a3VvRkpVaHhWMXFMdHhhbGM1cjYyd2dtbHJFK0tNMFJ1Q0NuYXhC?=
- =?utf-8?B?c0llcTJrV0JiN3RnTG5kbDZ0RW9teStGblQ0akV4VHBGcnprVjJCYmlVUEFP?=
- =?utf-8?B?SzBweVNDSXQ0ZXdRZWMzNFp4RWRsYmpmNDhScGp6Zld1UTVrM3pKSzgxcVJ5?=
- =?utf-8?B?YklENmJDMG9IZnVtNVdHbzVybk1DR2NEZDBlMWhNN2twOVpBSExxRnNyaWNh?=
- =?utf-8?B?bzJFc2xPWXNybFlyTzc5UjZGTnVjYUVGbFdrcDUzRDZjYlpuazZzL3NuQlND?=
- =?utf-8?B?eTBmb21Bb2tyM0pSNDRKUG1JRlMyRkprZDFMcXlEV2FBWjlnNTJNWEN2U1pZ?=
- =?utf-8?B?aVRFWnFpNUxwZVhnU2gwSVVYVXJzeXQ2Z3greTZKZ1djeUY2bUw1c2RaQ3k0?=
- =?utf-8?B?UWRWb0dFVVY0d3NudjhWaDlFcTNKZ1RzZEtlTUQxV01qaFNWMGhoK3JWZWZB?=
- =?utf-8?B?TC8yNXl5TmFWSi9sOHpTakJpSW1CTGhPNU5JcGd2bmNDZXpLRmY1T01YUDV2?=
- =?utf-8?B?dXVtNzM3Y1R2cmtDbDJuK29PN2xaays1YVlhVStTN1FOaklHWCsrTmRMOWU1?=
- =?utf-8?B?U0R5NFlCODZzZDhFa0wzY1h4c25sMXQyYmJJTWZzZ211SHpucDFDS3JBZ1cx?=
- =?utf-8?B?VEhMaXAxZjJxalN1eWlsS3NIRnR4TTlOMk5RNGE0bkF2RnJPVU5zcUlCRlh2?=
- =?utf-8?B?ZVJKaUFhNVE0VkhoU0UxdVplaGhJczVmT3VmLzRTYTdYV1phN3VxWXprdWpk?=
- =?utf-8?B?RUJsYUdQMDl3cGJ4eFVPRVhnK1pYSTdqSkt6TFBVYkI3dm1sUnpoU1lyQnMy?=
- =?utf-8?B?OHlldHJsMzhBWTMrMU5yblFQUkY4NDgySWR0WnZNci9qb3B6N2hiTk5UOGNO?=
- =?utf-8?B?b0gyd1FtSGVuQVlwb2grNEthblZyN21yNGNiQXNEdWdtMzNGN3hMMGdiWkkx?=
- =?utf-8?B?a2RKVGliQ2wzRjhJQkV4MUVIck9BdXpHa1VFQXFZcGs0MnVxZ1JacGlybWxh?=
- =?utf-8?B?WlA0eEQydTBFalc3cUR0d2cvZ3lKRnJaLzRjdFBZdGdGS1d6MXRsZGkyM09J?=
- =?utf-8?B?a1pBbC9EbS85bk1VWks2TnFmM1pGcFpIOTVNWk9ta0Zza2g1QXI2TGxSbXIw?=
- =?utf-8?B?YWJhT3ZMZEtuQ3lha1lWZ3o4bnpNb2RBVlVmVmtaUEVSLzVYOVVJOHFaK0dU?=
- =?utf-8?B?KzE3KzYveVRhTU1IYjdjM1lIM3lqMUFuT2EySzVidUM5RXhIbUs4K21YZHU1?=
- =?utf-8?B?T3NpcHd3TUFwQWc1bVRSTm1tdEhWbXNXYXFDbTY5NTN4WjRjUXlhZnVPSkFH?=
- =?utf-8?B?SjU3TnJ6cWZXSFhQc0x2eld4dFVLZGo4ZVFMNGpDdFRFRjUrdWxZbWU4KzVQ?=
- =?utf-8?B?aUR6SktRWEg1bUhpYm1uRzdUTXJlNzlpSlRkVWVTeDRORGZ0bHhtaEhMdSsv?=
- =?utf-8?B?RGg3WEk1M0pGTXp3a1RBd1lTVXpMeUtxSTNKK3hzRm5qNkN0aXVpVFZVRVFS?=
- =?utf-8?B?a2g1dzVvVVRFNjZQUFlYK0svYk9ZZ1MrbUxiYk43Y3JrSmtQdEFMOUZDMW9m?=
- =?utf-8?B?ZGhSZWh3bTc4My82dXV2VkRVd05WN29HdjM0RjQ2ZlNiN2Y2M2xGM0pWc1RR?=
- =?utf-8?B?ajRlWmdjSjJySDhMZGd6VXpMRW9xOVJ0LzhyWkE0RUJZWVE3NW5rOHlyYVVF?=
- =?utf-8?B?SHVxNjlVR0ZyTGpCZmhtTFhIY0M5ZEJrT1VGL0NSazdmMnNrN2E0YS9hZ1FV?=
- =?utf-8?B?RjRPTDNnQSsrT08zWnVUYTV6TU1CZS84cURWZzErcFdwUFI4R0pWa29XUmNR?=
- =?utf-8?B?R2FDZVNSd3MxblRPMXFzRFM0NDNCMUJ1VGNOZHRoSXNMRFBRRjZQWG1mY2NQ?=
- =?utf-8?Q?eYM9LY7IYnv2tL/I=3D?=
-X-Exchange-RoutingPolicyChecked: LvM+vxy+k3kQvgTN3kIdt6Gv0TlHvCKYzVyKkL2u/Gu16jeF9OZMaN/G6lA43KT9bi9xlmDaR+Z3W9gH9mdOwW1n1nCjxD6Z/nZZxWUnQlzutXN3SrE9mYBn3fl6b2nCUnC49xOLYa/zAQaC52zNCE1Z6CR75xuwNKeWS5+WsOfWqWkquYX8qcOnAwaXp0pK7jAZwtIhMJNxuKWqhMtKPl10I8P/1nzIBeQ3SBikWmv18GowNRgoCCOPS0asYemSO++H+tg+eW8EeZbEhNLUZVAgcpEDLVOR1Pfj7pvUHO8rwtn5ObrlLsC0Y75wzw271yn0/hEAiGv0SmKfwDqscQ==
-X-OriginatorOrg: nutanix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: caaa262c-b99d-419a-fe72-08df61cd8259
-X-MS-Exchange-CrossTenant-AuthSource: PH0PR02MB7159.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 14:52:19.5101 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bb047546-786f-4de1-bd75-24e5b6f79043
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: VzyEPTmqHFAu3sESBT+SRScY73u73HIOiXnwKWDZxWQtFxI4pbDcl0vJzlTssvOxN/FG+9OL3j6qOL1lvPD9HUNhQ6aM/buTXpzRH7nRHQg=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PHXPR02MB11365
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA1OSBTYWx0ZWRfX+IVQlgIdR0QX
- nLgBF0LW1NsSa/Uyl67B1vA5uM2QOgEHzLuNgYPOepjmZ1bQIm8Yn309F4daKFgG6bARX3iZrlY
- gmx4HUsIRN/TvFlnK2o3m6YZrR2dqH8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA1OSBTYWx0ZWRfX5XaacxfH6mlL
- /9naQ2bg2zXONKL4zKoVilAN40duxaygPZcjqnaz9Iz48VB8IMgExWC4cqSiVx4eoEzeVnVj/zY
- FFHvTVBr5EHWJ7qe4udyZe3EU5meQqb3qWDSTQL6k5+nIgXrCIR7KSwjaW5xjY3xTyzcBRvIXWh
- Ku3Zsf4YaclIbD9ugNoziF+vKv7lEKSIkJFSe6h7VDW8BJw7PZPHKspeb26oHddg5L3duD4c41p
- dq+cABMPL8yOAOWHGynMHalg8e0Tvr7qGn/aRtiNzGQAqV2JvZZLoPJDbmryQSusY2qzZ6MjAJ1
- tR0AzyTp/X2aXC8IE/D4v5OczVtEjGLXh0K85hVtaoVtgtmVp5G3nW7af49uXudMbcNHhHA5YRV
- PnB2LuMMpbH0DnYhhWFdB1vMSj9cQ6/W4VCeri2jyoe7TZiy2+sWB59bYYboRdwHenafHADDyKt
- HVVU2nDfOvMvRgBunPA==
-X-Authority-Analysis: v=2.4 cv=BOsmP1QG c=1 sm=1 tr=0 ts=6b2d31a5 cx=c_pps
- a=eu4xXFuXQ3Ojp8lTxhUiOw==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
- a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=0kUYKlekyDsA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=VofLwUrZ8Iiv6rRUPXIb:22 a=_-M8LpHI31CeLmyZm6wg:22
- a=P04_VdG9WXt3RuOs_FMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: wckMHsuCI5aXV2DEy7igN00vLUdHNZyV
-X-Proofpoint-GUID: wckMHsuCI5aXV2DEy7igN00vLUdHNZyV
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_04,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Reason: safe
-Received-SPF: pass client-ip=148.163.151.68;
- envelope-from=mark.caveayland@nutanix.com; helo=mx0a-002c1b01.pphosted.com
-X-Spam_score_int: -41
-X-Spam_score: -4.2
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
+Received-SPF: pass client-ip=113.46.200.221;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout06.his.huawei.com
+X-Spam_score_int: -43
+X-Spam_score: -4.4
 X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.435,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -213,241 +73,248 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 22/12/2026 09:15, Markus Armbruster wrote:
+From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
-> Oscar's patch removes an assignment to DeviceState member @id because it
-> overwrites the user's ID, if any, and leaks it for good measure.
-> 
-> Silently overwriting the user's configuration is always wrong.  But even
-> when there is no overwrite, there is still a name space issue: an ID set
-> by the code can clash with one set by the user.  This makes any
-> assignment to DeviceState ID highly suspicious.
-> 
-> We have quite a few of these.
-> 
-> Here's the one in hw/pci-bridge/pci_expander_bridge.c:
-> 
->      const char *dev_name = NULL;
->      [...]
->      if (dev->qdev.id && *dev->qdev.id) {
->          dev_name = dev->qdev.id;
->      }
-> 
->      ds = qdev_new(type == CXL ? TYPE_PXB_CXL_HOST : TYPE_PXB_HOST);
->      if (type == PCIE) {
->          [...]
->      } else if (type == CXL) {
->          [...]
->      } else {
->          bus = pci_root_bus_new(ds, "pxb-internal", NULL, NULL, 0, TYPE_PXB_BUS);
->          bds = qdev_new("pci-bridge");
->          bds->id = g_strdup(dev_name);
->          qdev_prop_set_uint8(bds, PCI_BRIDGE_DEV_PROP_CHASSIS_NR, pxb->bus_nr);
->          qdev_prop_set_bit(bds, PCI_BRIDGE_DEV_PROP_SHPC, false);
-> 
-> No leak, because bds->id is still null: @bds is freshly initialzied, and
-> @id is not settable with -global.
-> 
-> However, this results in two devices with the same ID!  info qtree shows
-> them:
-> 
->      $ qemu-system-x86_64 -nodefaults -display none -S -monitor stdio -device pxb,id=DUPLICATE_ID,bus_nr=1
->      QEMU 11.2.50 monitor - type 'help' for more information
->      (qemu) info qtree
->      bus: main-system-bus
->        type System
->        dev: pxb-host, id ""
->          x-config-reg-migration-enabled = true
->          bypass-iommu = false
->          bus: pxb-internal
->            type pxb-bus
-> --->      dev: pci-bridge, id "DUPLICATE_ID"
->              chassis_nr = 1 (0x1)
->              [...]
->              busnr = 1 (0x1)
->              class PCI bridge, addr 01:00.0, pci id 1b36:0001 (sub 0000:0000)
->              bus: DUPLICATE_ID
->                type PCI
->        [...]
->        dev: i440FX-pcihost, id ""
->          pci-hole64-size = 2147483648 (2 GiB)
->          below-4g-mem-size = 134217728 (128 MiB)
->          above-4g-mem-size = 0 (0 B)
->          x-pci-hole64-fix = true
->          pci-type = "i440FX"
->          x-config-reg-migration-enabled = true
->          bypass-iommu = false
->          bus: pci.0
->            type PCI
-> --->      dev: pxb, id "DUPLICATE_ID"
->              bus_nr = 1 (0x1)
->              [...]
->              busnr = 0 (0x0)
->              class Host bridge, addr 00:02.0, pci id 1b36:0009 (sub 1af4:1100)
->            [...]
->        [...]
-> 
-> There's also a qbus with this same ID, which I don't like, but that
-> isn't wrong.
+Add the mpam-msc sysbus device: the per-RIS register bank, the
+selector state and the device properties the board sets (num-ris,
+num-partid, num-int-partid), the MMIO region and the handlers for the
+identification registers.
 
-I'm not convinced that we should even allow devices/buses with duplicate 
-ids at all. From what I can see this is currently enforced when parsing 
-the command line, as opposed to in the qdev core.
+The MMIO interface is 32-bit only, as IHI 0099 9.1 only requires
+32-bit MMR accesses to be single-copy atomic; the 64-bit MPAMF_IDR is
+read as two 32-bit halves, with its EXT high half at 0x4.
 
-I think there is some overlap here with the idea of aliases that has 
-been previously been discussed with Pierrick, Phil and Cédric: Cédric 
-even went as far as posting a series for discussion, although I can't 
-seem to find the link to it here.
+The base type registers no features; the mpam-msc-mem and
+mpam-msc-cache subtypes assemble their feature IDR fields.  The
+power-on state is shared between realize and reset.
 
- From previous discussions (details to be finalised), I would envisage 
-it would look something like this:
+Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+---
+ hw/arm/mpam.c | 203 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 203 insertions(+)
 
-- A new /alias (or /aliases) node at the root of the QOM tree.
-
-- QOM children of /alias are QOM link properties where the name is set
-   to the device id specified on the command line, and the value is the
-   target device.
-
-- Internal devices can assigned an id/alias using qdev_set_id() before
-   realize. This can also allow referencing in-built devices via their
-   id on the command line.
-
-- Add an object_resolve_alias() or similar function that returns the
-   target Object from the id. This can allow for alias lookups to replace
-   some globals e.g. isa_pic.
-
-Obviously this depends upon having unique device ids which is why I 
-figured it was worth mentioning here :)
-
-> Here's the one in hw/arm/virt.c:
-> 
->      dev = qdev_new(TYPE_PLATFORM_BUS_DEVICE);
->      dev->id = g_strdup(TYPE_PLATFORM_BUS_DEVICE);
-> 
-> Again no leak, because dev->id is still null.
-> 
-> However, if the user picks the same ID somehow, we again get two devices
-> with the same ID:
-> 
->      $ qemu-system-aarch64 -nodefaults -display none -S -M virt -monitor stdio -device edu,id=platform-bus-device
->      QEMU 11.2.50 monitor - type 'help' for more information
->      (qemu) info qtree
->      bus: main-system-bus
->        type System
-> --->  dev: platform-bus-device, id "platform-bus-device"
->          gpio-out "sysbus-irq" 64
->          num_irqs = 64 (0x40)
->          mmio_size = 33554432 (0x2000000)
->          mmio ffffffffffffffff/0000000002000000
->        [...]
->        dev: gpex-pcihost, id ""
->          [...]
->          bus: pcie.0
->            type PCIE
-> --->      dev: edu, id "platform-bus-device"
->              addr = 01.0
->              [...]
->            [...]
->        [...]
-> 
-> Another one in hw/arm/npcm8xx.c:
-> 
->      for (i = 0; i < ARRAY_SIZE(s->smbus); i++) {
->          object_initialize_child(obj, "smbus[*]", &s->smbus[i],
->                                  TYPE_NPCM7XX_SMBUS);
->          DEVICE(&s->smbus[i])->id = g_strdup_printf("smbus[%d]", i);
->      }
-> 
-> Likewise.
-> 
-> And another one in hw/loongarch/virt.c:
-> 
->      dev = qdev_new(TYPE_PLATFORM_BUS_DEVICE);
->      dev->id = g_strdup(TYPE_PLATFORM_BUS_DEVICE);
-> 
-> Likewise.
-> 
-> And another one in hw/pci-host/astro.c:
-> 
->      dev = qdev_new(TYPE_ELROY_PCI_HOST_BRIDGE);
->      dev->id = g_strdup_printf("elroy%d", num);
-> 
-> Likewise.
-> 
-> And another one in hw/ppc/e500.c:
-> 
->      dev = qdev_new(TYPE_PLATFORM_BUS_DEVICE);
->      dev->id = g_strdup(TYPE_PLATFORM_BUS_DEVICE);
-> 
-> Likewise.
-> 
-> And another one in hw/riscv/device-common.c:
-> 
->      dev = qdev_new(TYPE_PLATFORM_BUS_DEVICE);
->      dev->id = g_strdup(TYPE_PLATFORM_BUS_DEVICE);
-> 
-> Likewise.
-> 
-> And another two in hw/sh4/sh7750.c:
-> 
->      dev = qdev_new(TYPE_SH_SERIAL);
->      dev->id = g_strdup("sci");
->      [...]
->      dev = qdev_new(TYPE_SH_SERIAL);
->      dev->id = g_strdup("scif");
-> 
-> Likewise.
-> 
-> And another one in hw/ppc/spapr_vio.c:
-> 
->      if (!dev->qdev.id) {
->          id = spapr_vio_get_dev_name(DEVICE(dev));
->          dev->qdev.id = id;
->      }
-> 
-> No leak, because of the guard.
-> 
-> And another one in hw/s390x/s390-pci-bus.c:
-> 
->          if (!dev->id) {
->              /* In the case the PCI device does not define an id */
->              /* we generate one based on the PCI address         */
->              dev->id = g_strdup_printf("auto_%02x:%02x.%01x",
->                                        pci_dev_bus_num(pdev),
->                                        PCI_SLOT(pdev->devfn),
->                                        PCI_FUNC(pdev->devfn));
->          }
-
-This one looks odd...
-
-> Likewise.
-> 
-> And another one in hw/riscv/riscv-iommu-pci.c:
-> 
->      /* Set device id for trace / debug */
->      DEVICE(iommu)->id = g_strdup_printf("%02x:%02x.%01x",
->          pci_dev_bus_num(dev), PCI_SLOT(dev->devfn), PCI_FUNC(dev->devfn));
-
-and also this one. It feels like something is either logging or 
-generating a trace event which displays id to identify the device, which 
-probably isn't right - possibly it should be using a bus-related path or 
-QOM path instead?
-
-> I think s->iommu.parent_obj.id is still null here, so no leak, only name
-> space intrusion.
-> 
-> Thoughts?
-
-
-ATB,
-
-Mark.
+diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
+index fcf492cd8d..06c23de6b1 100644
+--- a/hw/arm/mpam.c
++++ b/hw/arm/mpam.c
+@@ -212,3 +212,206 @@ REG32(MPAMCFG_MBW_PBM0, 0x2000)
+ #define MPAM_CACHE_PART 32
+ /* Implementer 0 is reserved for software; product ID 'Q'. */
+ #define MPAM_IIDR_IMPLEMENTER 0
++
++typedef struct Mpamf {
++    uint64_t idr;
++    uint32_t iidr;
++    uint32_t aidr;
++    uint32_t cpor_idr;
++    uint32_t ccap_idr;
++    uint32_t mbw_idr;
++    uint32_t pri_idr;
++    uint32_t partid_nrw_idr;
++    uint32_t msmon_idr;
++    uint32_t csumon_idr;
++    uint32_t mbwumon_idr;
++    uint32_t err_msi_mpam;
++    uint32_t err_msi_addr_l;
++    uint32_t err_msi_addr_h;
++    uint32_t err_msi_data;
++    uint32_t err_msi_attr;
++    uint32_t cfg_part_sel;
++} Mpamf;
++
++typedef struct MPAMMSCState {
++    SysBusDevice parent_obj;
++
++    Mpamf *mpamf;
++
++    uint8_t ris;
++    uint16_t part_sel; /* Technically per ris, but in same reg */
++    bool internal_part_sel;
++    struct MemoryRegion mr;
++    uint32_t num_partid;
++    uint32_t num_int_partid;
++    uint8_t num_ris;
++} MPAMMSCState;
++
++DECLARE_INSTANCE_CHECKER(MPAMMSCState, MPAM_MSC_DEVICE, TYPE_MPAM_MSC);
++
++static bool mpam_has_csu_mon(Mpamf *mf)
++{
++    return FIELD_EX32(mf->idr, MPAMF_IDR, HAS_MSMON) &&
++           FIELD_EX32(mf->msmon_idr, MPAMF_MSMON_IDR, MSMON_CSU);
++}
++
++static bool mpam_has_mbwu_mon(Mpamf *mf)
++{
++    return FIELD_EX32(mf->idr, MPAMF_IDR, HAS_MSMON) &&
++           FIELD_EX32(mf->msmon_idr, MPAMF_MSMON_IDR, MSMON_MBWU);
++}
++
++static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
++{
++    MPAMMSCState *s = MPAM_MSC_DEVICE(opaque);
++    Mpamf *mpamf = &s->mpamf[s->ris];
++
++    switch (offset) {
++    case A_MPAMF_IDR:
++        return mpamf->idr;
++    case A_MPAMF_IDR + 0x04:
++        /* 64-bit MPAMF_IDR (EXT == 1 in this model): the high half. */
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, EXT)) {
++            return 0;
++        }
++        return extract64(mpamf->idr, 32, 32);
++    case A_MPAMF_IIDR:
++        return mpamf->iidr;
++    case A_MPAMF_AIDR:
++        return mpamf->aidr;
++    case A_MPAMF_PARTID_NRW_IDR: {
++        return mpamf->partid_nrw_idr;
++    }
++    case A_MPAMF_MSMON_IDR:
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_MSMON)) {
++            return 0;
++        }
++        return mpamf->msmon_idr;
++    case A_MPAMF_CSUMON_IDR:
++        if (!mpam_has_csu_mon(mpamf)) {
++            qemu_log_mask(LOG_UNIMP,
++                "MPAM: Unexpected read of CSUMON_IDR with no CSU monitor\n");
++            return 0;
++        }
++        return mpamf->csumon_idr;
++    case A_MPAMF_MBWUMON_IDR:
++        if (!mpam_has_mbwu_mon(mpamf)) {
++            qemu_log_mask(LOG_UNIMP,
++                "MPAM: Unexpected read of MBWUMON_IDR with no MBWU monitor\n");
++            return 0;
++        }
++        return mpamf->mbwumon_idr;
++    default:
++        qemu_log_mask(LOG_UNIMP, "MPAM: Unexpected read of %lx\n", offset);
++        return 0x0;
++    }
++}
++
++static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
++                               unsigned size)
++{
++    switch (offset) {
++    default:
++        qemu_log_mask(LOG_UNIMP,
++                      "MPAM: Write to unexpected register Addr %lx Value=%lx\n",
++                      offset, value);
++    }
++}
++
++/*
++ * IHI 0099 B.d 9.1 only requires 32-bit MMR accesses to be single-copy
++ * atomic.  The interface is therefore 32-bit only: the 64-bit MPAMF_IDR
++ * is read as two halves, with the high half at offset 0x4 present when
++ * MPAMF_IDR.EXT is set.
++ */
++static const MemoryRegionOps mpam_msc_ops = {
++    .read = mpam_msc_read_reg,
++    .write = mpam_msc_write_reg,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = {
++        .min_access_size = 4,
++        .max_access_size = 4,
++        .unaligned = false,
++    },
++    .impl = {
++        .min_access_size = 4,
++        .max_access_size = 4,
++    },
++};
++
++/*
++ * Power-on state of the MSC, shared between realize and reset.
++ */
++static void mpam_msc_state_init(MPAMMSCState *s)
++{
++    s->ris = 0;
++    s->part_sel = 0;
++    s->internal_part_sel = false;
++}
++
++static void mpam_msc_reset(DeviceState *dev)
++{
++    MPAMMSCState *s = MPAM_MSC_DEVICE(dev);
++
++    mpam_msc_state_init(s);
++}
++
++static void mpam_msc_realize(DeviceState *dev, Error **errp)
++{
++    MPAMMSCState *s = MPAM_MSC_DEVICE(dev);
++
++    /* IHI 0099: MPAMCFG_PART_SEL.RIS is 4 bits, so at most 16 RIS. */
++    if (s->num_ris < 1 || s->num_ris > MPAM_MSC_MAX_NUM_RIS) {
++        error_setg(errp, "num-ris must be in the range 1..%d",
++                   MPAM_MSC_MAX_NUM_RIS);
++        return;
++    }
++    /* PARTID_MAX is a 16-bit field. */
++    if (s->num_partid < 1 || s->num_partid > 65536) {
++        error_setg(errp, "num-partid must be in the range 1..65536");
++        return;
++    }
++    if (s->num_int_partid == 0) {
++        s->num_int_partid = s->num_partid;
++    }
++    if (s->num_int_partid > 65536) {
++        error_setg(errp, "num-int-partid must be <= 65536");
++        return;
++    }
++    s->mpamf = g_new0(Mpamf, s->num_ris);
++    mpam_msc_state_init(s);
++
++    memory_region_init_io(&s->mr, OBJECT(s), &mpam_msc_ops, s, "mpam_msc",
++                          MPAM_SIZE);
++    sysbus_init_mmio(SYS_BUS_DEVICE(dev), &s->mr);
++}
++
++static const Property mpam_msc_props[] = {
++    DEFINE_PROP_UINT8("num-ris", MPAMMSCState, num_ris, 1),
++    DEFINE_PROP_UINT32("num-partid", MPAMMSCState, num_partid, 1),
++    DEFINE_PROP_UINT32("num-int-partid", MPAMMSCState, num_int_partid, 0),
++};
++
++static void mpam_msc_init(ObjectClass *klass, const void *data)
++{
++    DeviceClass *dc = DEVICE_CLASS(klass);
++
++    device_class_set_props(dc, mpam_msc_props);
++    dc->realize = mpam_msc_realize;
++    /* Board-internal sysbus devices; not creatable from the command line. */
++    dc->user_creatable = false;
++    device_class_set_legacy_reset(dc, mpam_msc_reset);
++}
++
++static const TypeInfo mpam_msc_info = {
++    .name = TYPE_MPAM_MSC,
++    .parent = TYPE_SYS_BUS_DEVICE,
++    .instance_size = sizeof(MPAMMSCState),
++    .class_init = mpam_msc_init
++};
++
++static void mpam_register_types(void)
++{
++    type_register_static(&mpam_msc_info);
++}
++type_init(mpam_register_types);
+-- 
+2.34.1
 
 

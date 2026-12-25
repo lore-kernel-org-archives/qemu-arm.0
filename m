@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7744B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEB11606A31F
 	for <qemu-arm@archiver.kernel.org>; Fri, 25 Dec 2026 03:56:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Qbmf9+DO
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=WPTWldMm
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xgwNr-00034A-An; Thu, 24 Dec 2026 22:54:25 -0500
+	id 1xgwNj-0002wU-9z; Thu, 24 Dec 2026 22:54:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNT-0002nG-HH; Thu, 24 Dec 2026 22:54:01 -0500
-Received: from canpmsgout05.his.huawei.com ([113.46.200.220])
+ id 1xgwNS-0002n5-2p; Thu, 24 Dec 2026 22:53:59 -0500
+Received: from canpmsgout09.his.huawei.com ([113.46.200.224])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNJ-0002zB-Ry; Thu, 24 Dec 2026 22:53:59 -0500
+ id 1xgwNJ-0003Um-Bx; Thu, 24 Dec 2026 22:53:57 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=gRP44suSLDifUJMQ0AOEhYxsPqCNcNciMbftVaU5txI=;
- b=Qbmf9+DOAMmNzRldBeGTWfw7AKMFj9qW/kp32dQodFkGlnAiOwzMIt1/xueBb2WpcM6f6LaLV
- QMdb62VhMLXVgTYRyKYuWKMEMJOaF/IzE1GWU7Hhx11K5ZkmdXrWGr3X94BrPB3Y9fIcnvJTE/T
- whQ4/CPpZ6snWqHq9owVBTU=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
- by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jwWyJ0Ptmz12LK3;
- Fri, 25 Dec 2026 11:52:08 +0800 (CST)
+ bh=8qrl6qLN8HjdIykARo1GvC/UFcbsQoeFuwMd6O8eYT8=;
+ b=WPTWldMmgDegqxGI3XytAyQrgwLR8sXoFgBTN7EnURwJdWL16QfBezRPd0ZAHxxKjWbg4WQl4
+ KP3wrpJhY5j4rLtYVeFJ34K7sOEN9kb9mreztdVak404PT7/2Xfkeqx/OxA2VPTYM7y4XADqEyZ
+ ZepAothtsJM1xd+vHCn6psY=
+Received: from mail.maildlp.com (unknown [172.19.163.127])
+ by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jwWyB1Vscz1cySZ;
+ Fri, 25 Dec 2026 11:52:02 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 7E6A0203AB;
- Fri, 25 Dec 2026 11:53:40 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id 64D4740572;
+ Fri, 25 Dec 2026 11:53:46 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 25 Dec
- 2026 11:53:39 +0800
+ 2026 11:53:45 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,10 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <farosas@suse.de>, <lvivier@redhat.com>, <qemu-arm@nongnu.org>,
  <qemu-devel@nongnu.org>, <mohamed@unpredictable.fr>, <fustini@kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v4 19/32] hw/arm/virt: Add the mpam machine property
-Date: Fri, 25 Dec 2026 11:53:36 +0800
-Message-ID: <20261225035349.2810321-20-ruanjinjie@huawei.com>
+Subject: [PATCH v4 30/32] hw/arm/mpam: Drive the error and overflow interrupt
+ outputs
+Date: Fri, 25 Dec 2026 11:53:47 +0800
+Message-ID: <20261225035349.2810321-31-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261225035349.2810321-1-ruanjinjie@huawei.com>
 References: <20261225035349.2810321-1-ruanjinjie@huawei.com>
@@ -53,14 +54,14 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.220;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout05.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.224;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout09.his.huawei.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
 X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -80,200 +81,257 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the mpam=on machine property, which enables MSC emulation for the
-virt board.  Alongside the property itself this reserves the MSC MMIO
-window (16 KiB per MSC, 256 slots at 0x0b006000).  MSC creation
-arrives with the later patches.
+Give the two sysbus irq outputs their IHI 0099 level semantics: the
+error line is active while MPAMF_ESR.ERR_CODE is non-zero and
+MPAMF_ECR.INTEN is set (8.2), deasserted by writing ERRCODE zero;
+the overflow line is signalled while any MBWU monitor has latched
+OFLOW_STATUS with OFLOW_INTR, or OFLOW_STATUS_L with OFLOW_INTR_L,
+set (8.3), deasserted by the write-zero-to-clear of every overflowed
+monitor.  Each wrap latches the corresponding status bit until
+software clears it; device reset deasserts both lines.
 
-The MPAM ACPI table cross-references PPTT cache nodes by Cache ID, so
-with mpam=on and no -smp-cache topology given, the board picks a
-default cache topology (per-core L1/L2, L2 at cluster level when the
-machine has more than one cluster, per-socket L3) that the PPTT and
-the cache MSCs agree on.  The property is documented in
-docs/system/arm/virt.rst.
+The MBWU counters advance on register access.  A per-MSC virtual
+timer also advances the enabled monitors on a 1 ms tick, so the
+status latches and the overflow line asserts at the bandwidth-implied
+time even if the guest never reads the counter.  The timer only runs
+while at least one monitor is enabled, and the enable transition
+refreshes t0 so the disabled interval is not charged.
 
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
-v2:
-- A default cache topology is picked when the user did not describe
-  one, so the MPAM table's cache references match the PPTT.
----
- docs/system/arm/virt.rst | 10 ++++++
- hw/arm/virt.c            | 75 ++++++++++++++++++++++++++++++++++++++++
- include/hw/arm/virt.h    |  2 ++
- 3 files changed, 87 insertions(+)
+ hw/arm/mpam.c | 110 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 110 insertions(+)
 
-diff --git a/docs/system/arm/virt.rst b/docs/system/arm/virt.rst
-index 5f6dd17978..d6cd701c0c 100644
---- a/docs/system/arm/virt.rst
-+++ b/docs/system/arm/virt.rst
-@@ -120,6 +120,16 @@ mte
-   Set ``on``/``off`` to enable/disable emulating a guest CPU which implements the
-   Arm Memory Tagging Extensions. The default is ``off``.
+diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
+index 5ac96db47c..dca64ff526 100644
+--- a/hw/arm/mpam.c
++++ b/hw/arm/mpam.c
+@@ -312,6 +312,13 @@ REG32(MPAMCFG_MBW_PBM0, 0x2000)
+ #define MPAM_CPBM_WORDS MPAM_PBM_WORDS(MPAM_CACHE_PART)
+ #define MPAM_MBW_PBM_WORDS MPAM_PBM_WORDS(MPAM_MBW_PART)
  
-+mpam
-+  Set ``on``/``off`` to enable/disable the Arm Memory System Resource
-+  Partitioning and Monitoring (MPAM) emulation. The default is ``off``.
-+  Enabling MPAM adds a set of memory-system components (MSCs) to the machine
-+  and describes them in the ACPI MPAM table, so it is only usable with ACPI
-+  firmware; a device-tree boot does not describe them. If no ``-smp-cache``
-+  topology is given, a default cache topology of per-core L1 and L2 (L2 at
-+  cluster level when the machine has more than one cluster) and per-socket L3
-+  is assumed so that the MPAM table's cache identifiers match the PPTT.
++/*
++ * The MBWU counters advance lazily on register access.  Tick them from a
++ * virtual timer as well so the overflow interrupt is raised at the
++ * bandwidth-implied time even if the guest never reads the counters.
++ */
++#define MPAM_OFLOW_TICK_NS (NANOSECONDS_PER_SECOND / 1000)
 +
- highmem
-   Set ``on``/``off`` to enable/disable placing devices and RAM in physical
-   address space above 32 bits. The default is ``on`` for machine types
-diff --git a/hw/arm/virt.c b/hw/arm/virt.c
-index 0b11f7e328..b6b85bbb50 100644
---- a/hw/arm/virt.c
-+++ b/hw/arm/virt.c
-@@ -89,6 +89,7 @@
- #include "hw/virtio/virtio-md-pci.h"
- #include "hw/virtio/virtio-iommu.h"
- #include "hw/char/pl011.h"
-+#include "hw/arm/mpam.h"
- #include "hw/core/cpu.h"
- #include "hw/cxl/cxl.h"
- #include "hw/cxl/cxl_host.h"
-@@ -211,6 +212,7 @@ static const MemMapEntry base_memmap[] = {
-     [VIRT_SECURE_GPIO] =        { 0x090b0000, 0x00001000 },
-     [VIRT_ACPI_PCIHP] =         { 0x090c0000, ACPI_PCIHP_SIZE },
-     [VIRT_MMIO] =               { 0x0a000000, 0x00000200 },
-+    [VIRT_MPAM_MSC] =           { 0x0b006000, MPAM_SIZE * MPAM_MSC_SLOTS },
-     /* ...repeating for a total of NUM_VIRTIO_TRANSPORTS, each of that size */
-     [VIRT_PLATFORM_BUS] =       { 0x0c000000, 0x02000000 },
-     [VIRT_SECURE_MEM] =         { 0x0e000000, 0x01000000 },
-@@ -2888,6 +2890,45 @@ static void virt_post_cpus_gic_realized(VirtMachineState *vms,
-     }
+ typedef struct MpamfPerNrwId {
+     uint32_t cfg_cpbm[MPAM_CPBM_WORDS];
+     uint32_t cfg_mbw_pbm[MPAM_MBW_PBM_WORDS];
+@@ -420,6 +427,13 @@ typedef struct MPAMMSCState {
+     /* Wired interrupt outputs: [0] error, [1] overflow (level) */
+     qemu_irq err_irq;
+     qemu_irq oflow_irq;
++
++    /*
++     * Periodically advances the lazy MBWU counters so overflow
++     * interrupts are raised even when the guest does not read them.
++     */
++    QEMUTimer *oflow_timer;
++    uint32_t num_mbwu_enabled;
+ } MPAMMSCState;
+ 
+ DECLARE_INSTANCE_CHECKER(MPAMMSCState, MPAM_MSC_DEVICE, TYPE_MPAM_MSC);
+@@ -451,6 +465,44 @@ static uint32_t mpam_get_nrw_id(MPAMMSCState *s)
+     return mpam_partid_to_intpartid(s, mpamf, s->part_sel);
  }
  
-+static bool is_default_topo_level(MachineState *ms, CacheLevelAndType c)
++/*
++ * IHI 0099 8.2: the MPAM error interrupt is level-sensitive; it is active
++ * while MPAMF_ESR.ERRCODE is non-zero and MPAMF_ECR.INTEN is set, and is
++ * deactivated by software writing ERRCODE to zero.
++ */
++static void mpam_msc_update_err_irq(MPAMMSCState *s)
 +{
-+    return machine_get_cache_topo_level(ms, c) == CPU_TOPOLOGY_LEVEL_DEFAULT;
++    bool int_en = FIELD_EX32(s->ecr, MPAMF_ECR, INTEN);
++    bool active = FIELD_EX64(s->esr, MPAMF_ESR, ERRCODE) != 0;
++
++    qemu_set_irq(s->err_irq, int_en && active);
 +}
 +
 +/*
-+ * The MPAM ACPI table cross-references PPTT cache nodes by Cache ID.  If the
-+ * user did not describe the cache topology, PPTT is built without cache
-+ * nodes, so the cache MSCs created below would point at IDs that do not
-+ * exist and the guest would fail to probe the whole MPAM device.  Pick a
-+ * topology that matches the MSCs the board creates.
++ * IHI 0099 8.3: the overflow interrupt is signalled while any monitor has
++ * latched OFLOW_STATUS with OFLOW_INTR set; clearing OFLOW_STATUS of all
++ * overflowed monitors (W1C) deasserts it.
 + */
-+static void virt_mpam_default_cache_topo(VirtMachineState *vms)
++static void mpam_msc_update_oflow_irq(MPAMMSCState *s)
 +{
-+    MachineState *ms = MACHINE(vms);
++    bool active = false;
 +
-+    if (!vms->mpam) {
-+        return;
++    for (int i = 0; i < s->num_ris && !active; i++) {
++        for (int m = 0; m < s->num_mbwu_mon; m++) {
++            MpamMbwuMon *mon = &s->mpamf[i].mbwu_mons[m];
++
++            if ((mon->oflow &&
++                 FIELD_EX32(mon->ctl, MSMON_CFG_MBWU_CTL, OFLOW_INTR)) ||
++                (mon->oflow_l &&
++                 FIELD_EX32(mon->ctl, MSMON_CFG_MBWU_CTL, OFLOW_INTR_L))) {
++                active = true;
++                break;
++            }
++        }
 +    }
-+
-+    if (!is_default_topo_level(ms, CACHE_LEVEL_AND_TYPE_L1D) ||
-+        !is_default_topo_level(ms, CACHE_LEVEL_AND_TYPE_L1I) ||
-+        !is_default_topo_level(ms, CACHE_LEVEL_AND_TYPE_L2) ||
-+        !is_default_topo_level(ms, CACHE_LEVEL_AND_TYPE_L3)) {
-+        return;
-+    }
-+
-+    machine_set_cache_topo_level(ms, CACHE_LEVEL_AND_TYPE_L1D,
-+                                 CPU_TOPOLOGY_LEVEL_CORE);
-+    machine_set_cache_topo_level(ms, CACHE_LEVEL_AND_TYPE_L1I,
-+                                 CPU_TOPOLOGY_LEVEL_CORE);
-+    machine_set_cache_topo_level(ms, CACHE_LEVEL_AND_TYPE_L2,
-+                                 ms->smp.clusters > 1 ?
-+                                 CPU_TOPOLOGY_LEVEL_CLUSTER :
-+                                 CPU_TOPOLOGY_LEVEL_CORE);
-+    machine_set_cache_topo_level(ms, CACHE_LEVEL_AND_TYPE_L3,
-+                                 CPU_TOPOLOGY_LEVEL_SOCKET);
++    qemu_set_irq(s->oflow_irq, active);
 +}
 +
- static void machvirt_init(MachineState *machine)
+ static Mpamf *mpam_mon_ris(MPAMMSCState *s)
  {
-     VirtMachineState *vms = VIRT_MACHINE(machine);
-@@ -2906,6 +2947,13 @@ static void machvirt_init(MachineState *machine)
- 
-     possible_cpus = mc->possible_cpu_arch_ids(machine);
- 
-+    /*
-+     * Must happen before create_fdt() and the ACPI/PPTT build: the MPAM
-+     * table points at PPTT Cache IDs, so a default topology is needed
-+     * whenever MPAM is enabled but the user did not describe the caches.
-+     */
-+    virt_mpam_default_cache_topo(vms);
-+
-     /*
-      * In accelerated mode, the memory map is computed earlier in kvm_type()
-      * for Linux, or hvf_get_physical_address_range() for macOS to create a
-@@ -3069,6 +3117,14 @@ static void machvirt_init(MachineState *machine)
-             object_property_set_bool(cpuobj, "has_el2", false, NULL);
-         }
- 
-+        /*
-+         * Advertise FEAT_MPAM only when the machine also exposes the
-+         * memory-system components it describes.
-+         */
-+        if (vms->mpam && object_property_find(cpuobj, "has_mpam")) {
-+            object_property_set_bool(cpuobj, "has_mpam", true, NULL);
-+        }
-+
-         if (vmc->no_kvm_steal_time &&
-             object_property_find(cpuobj, "kvm-steal-time")) {
-             object_property_set_bool(cpuobj, "kvm-steal-time", false, NULL);
-@@ -3515,6 +3571,20 @@ static void virt_set_virtio_transports(Object *obj, Visitor *v,
-     vms->virtio_transports = transports;
+     unsigned ris = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, RIS);
+@@ -605,6 +657,7 @@ static uint64_t mpam_mbwu_value(MPAMMSCState *s, Mpamf *mf, MpamMbwuMon *m)
+                               MPAM_MBWU_VALUE_BITS);
+         lwd_bits = mpam_mbwu_l_bits(mf);
+         mpam_mbwu_latch_oflow(m, v, &m->next_oflow_l, &m->oflow_l, lwd_bits);
++        mpam_msc_update_oflow_irq(s);
+     }
+     m->base = v;
+     m->t0 = now;
+@@ -612,6 +665,25 @@ static uint64_t mpam_mbwu_value(MPAMMSCState *s, Mpamf *mf, MpamMbwuMon *m)
+     return v;
  }
  
-+static bool virt_get_mpam(Object *obj, Error **errp)
++static void mpam_msc_oflow_tick(void *opaque)
 +{
-+    VirtMachineState *vms = VIRT_MACHINE(obj);
++    MPAMMSCState *s = opaque;
 +
-+    return vms->mpam;
++    for (int r = 0; r < s->num_ris; r++) {
++        Mpamf *mf = &s->mpamf[r];
++
++        for (int m = 0; m < s->num_mbwu_mon; m++) {
++            MpamMbwuMon *mon = &mf->mbwu_mons[m];
++
++            if (FIELD_EX32(mon->ctl, MSMON_CFG_MBWU_CTL, EN)) {
++                mpam_mbwu_value(s, mf, mon);
++            }
++        }
++    }
++    timer_mod(s->oflow_timer,
++              qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + MPAM_OFLOW_TICK_NS);
 +}
 +
-+static void virt_set_mpam(Object *obj, bool value, Error **errp)
-+{
-+    VirtMachineState *vms = VIRT_MACHINE(obj);
-+
-+    vms->mpam = value;
-+}
-+
- static bool virt_get_dtb_randomness(Object *obj, Error **errp)
+ static MpamCsuMon *mpam_csu_mon(MPAMMSCState *s, Mpamf *mf)
  {
-     VirtMachineState *vms = VIRT_MACHINE(obj);
-@@ -4317,6 +4387,11 @@ static void virt_machine_class_init(ObjectClass *oc, const void *data)
-                                           "guest CPU which implements the ARM "
-                                           "Memory Tagging Extension");
+     unsigned mon = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, MON_SEL);
+@@ -1336,6 +1408,7 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+     case A_MSMON_CFG_MBWU_CTL:
+     {
+         MpamMbwuMon *m;
++        bool was_en, now_en;
  
-+    object_class_property_add_bool(oc, "mpam", virt_get_mpam, virt_set_mpam);
-+    object_class_property_set_description(oc, "mpam",
-+                                          "Set on/off to enable/disable "
-+                                          "emulation of MPAM MSCs");
+         if (!mpam_has_mbwu_mon(mpamf)) {
+             qemu_log_mask(LOG_UNIMP,
+@@ -1343,15 +1416,29 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+             return;
+         }
+         m = mpam_sel_mbwu_mon(s);
++        was_en = FIELD_EX32(m->ctl, MSMON_CFG_MBWU_CTL, EN);
+ 
+         m->ctl = FIELD_DP32(value & MSMON_CFG_MBWU_CTL_WRITE_MASK,
+                             MSMON_CFG_MBWU_CTL, TYPE, MSMON_MBWU_TYPE);
++        now_en = FIELD_EX32(m->ctl, MSMON_CFG_MBWU_CTL, EN);
++        if (!was_en && now_en) {
++            /* Do not charge the interval while the monitor was disabled. */
++            m->t0 = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
++            s->num_mbwu_enabled++;
++            timer_mod(s->oflow_timer, m->t0 + MPAM_OFLOW_TICK_NS);
++        } else if (was_en && !now_en) {
++            s->num_mbwu_enabled--;
++            if (!s->num_mbwu_enabled) {
++                timer_del(s->oflow_timer);
++            }
++        }
+         if (!(value & R_MSMON_CFG_MBWU_CTL_OFLOW_STATUS_MASK)) {
+             m->oflow = false;               /* write-zero-to-clear */
+         }
+         if (!(value & R_MSMON_CFG_MBWU_CTL_OFLOW_STATUS_L_MASK)) {
+             m->oflow_l = false;             /* write-zero-to-clear */
+         }
++        mpam_msc_update_oflow_irq(s);
+         return;
+     }
+     case A_MSMON_MBWU:
+@@ -1414,6 +1501,7 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+                           MPAMF_ECR_WRITE_MASK, value);
+         }
+         s->ecr = value & MPAMF_ECR_WRITE_MASK;
++        mpam_msc_update_err_irq(s);
+         return;
+     case A_MPAMF_ESR:
+         /*
+@@ -1427,6 +1515,7 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+             return;
+         }
+         s->esr = deposit64(s->esr, 0, 32, value & MPAMF_ESR_WRITE_MASK);
++        mpam_msc_update_err_irq(s);
+         return;
+     case A_MPAMF_ESR + 0x4:
+         if (!FIELD_EX64(mpamf->idr, MPAMF_IDR, HAS_ESR) ||
+@@ -1438,6 +1527,7 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+         /* Bits [63:36] are reserved; [35:32] hold RIS. */
+         s->esr = deposit64(s->esr, 32, 32,
+                            value & (MPAMF_ESR_WRITE_MASK >> 32));
++        mpam_msc_update_err_irq(s);
+         return;
+     default:
+         qemu_log_mask(LOG_UNIMP,
+@@ -1478,6 +1568,7 @@ static void mpam_msc_state_init(MPAMMSCState *s)
+     s->mon_sel = 0;
+     s->ecr = 0;
+     s->esr = 0;
++    s->num_mbwu_enabled = 0;
+ 
+     for (int i = 0; i < s->num_ris; i++) {
+         uint32_t cmax_wd, cassoc_wd, cmax_mask, cassoc_mask;
+@@ -1546,6 +1637,15 @@ static void mpam_msc_reset(DeviceState *dev)
+     MPAMMSCState *s = MPAM_MSC_DEVICE(dev);
+ 
+     mpam_msc_state_init(s);
++    if (s->oflow_timer) {
++        timer_del(s->oflow_timer);
++    }
++    /*
++     * Drive the level-held lines low: clearing the state alone does
++     * not lower an already asserted GPIO.
++     */
++    mpam_msc_update_err_irq(s);
++    mpam_msc_update_oflow_irq(s);
+ }
+ 
+ static void mpam_msc_realize(DeviceState *dev, Error **errp)
+@@ -1599,6 +1699,7 @@ static void mpam_msc_realize(DeviceState *dev, Error **errp)
+         s->mpamf[i].csu_mons = g_new0(MpamCsuMon, s->num_csu_mon);
+     }
+ 
++    s->oflow_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, mpam_msc_oflow_tick, s);
+     memory_region_init_io(&s->mr, OBJECT(s), &mpam_msc_ops, s, "mpam_msc",
+                           MPAM_SIZE);
+     sysbus_init_mmio(SYS_BUS_DEVICE(dev), &s->mr);
+@@ -1606,6 +1707,14 @@ static void mpam_msc_realize(DeviceState *dev, Error **errp)
+     sysbus_init_irq(SYS_BUS_DEVICE(dev), &s->oflow_irq);
+ }
+ 
++static void mpam_msc_unrealize(DeviceState *dev)
++{
++    MPAMMSCState *s = MPAM_MSC_DEVICE(dev);
 +
-     object_class_property_add_bool(oc, "its", virt_get_its,
-                                    virt_set_its);
-     object_class_property_set_description(oc, "its",
-diff --git a/include/hw/arm/virt.h b/include/hw/arm/virt.h
-index 22e66d1a11..35374c8bfb 100644
---- a/include/hw/arm/virt.h
-+++ b/include/hw/arm/virt.h
-@@ -81,6 +81,7 @@ enum {
-     VIRT_SMMU,
-     VIRT_UART0,
-     VIRT_MMIO,
-+    VIRT_MPAM_MSC,
-     VIRT_RTC,
-     VIRT_FW_CFG,
-     VIRT_PCIE,
-@@ -177,6 +178,7 @@ struct VirtMachineState {
-     bool ras;
-     bool mte;
-     bool dtb_randomness;
-+    bool mpam;
-     bool second_ns_uart_present;
-     OnOffAuto acpi;
-     VirtGICType gic_version;
++    timer_del(s->oflow_timer);
++    timer_free(s->oflow_timer);
++}
++
+ /*
+  * Fill in the identity registers every MSC implements: the PARTID and
+  * RIS geometry, the ESR surface and the PARTID narrowing map.  The
+@@ -1784,6 +1893,7 @@ static void mpam_msc_init(ObjectClass *klass, const void *data)
+ 
+     device_class_set_props(dc, mpam_msc_props);
+     dc->realize = mpam_msc_realize;
++    dc->unrealize = mpam_msc_unrealize;
+     /* Board-internal sysbus devices; not creatable from the command line. */
+     dc->user_creatable = false;
+     device_class_set_legacy_reset(dc, mpam_msc_reset);
 -- 
 2.34.1
 

@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADB67606A31A
-	for <qemu-arm@archiver.kernel.org>; Fri, 25 Dec 2026 03:57:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56FA5606A31A
+	for <qemu-arm@archiver.kernel.org>; Fri, 25 Dec 2026 03:57:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=bp8m43Wx
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Ny6D9Cfc
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xgwNi-0002up-3H; Thu, 24 Dec 2026 22:54:14 -0500
+	id 1xgwNm-00031g-QO; Thu, 24 Dec 2026 22:54:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNP-0002kh-Pf; Thu, 24 Dec 2026 22:53:55 -0500
-Received: from canpmsgout09.his.huawei.com ([113.46.200.224])
+ id 1xgwNQ-0002kz-76; Thu, 24 Dec 2026 22:53:56 -0500
+Received: from canpmsgout07.his.huawei.com ([113.46.200.222])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNH-0002LA-HM; Thu, 24 Dec 2026 22:53:55 -0500
+ id 1xgwNI-0002Zt-IS; Thu, 24 Dec 2026 22:53:55 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=80IHf4zr4Xfr63TUrNzS5tiLyCOb7fQ3Lmc+b3L0FhE=;
- b=bp8m43WxeB56qG3nsDzly4sIkYm6+sIbN7eIXQxgIJFvDkV37qxlaM1s64b6Feb1RfQAqxgBO
- 1ui6CeMYLeCxrWJCv2Ji4AcVqjv9rUYp+XmlyQMUcWjT9WfYGDmPOPA69V9ZrEgJIQIzC9+KwLa
- sXUJiEsyg7KHeZRzXS60PiM=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
- by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jwWxv1pxKz1cyQ1;
- Fri, 25 Dec 2026 11:51:47 +0800 (CST)
+ bh=GrxPR+vmi9Pva9Sn16qLNiavOH+QxHPzyDwWpFa4UgM=;
+ b=Ny6D9Cfc+atcvmVYjy8BKDBmr9EMmtZyv1egGn6LI2bZh7bAtp+NUd/34IAN+5NcgAM4fWk44
+ p/n0cWjQqWC6VNvTnfJBP/d7wCirtScGJuNFSgbWkcubQEdDy/MVOKEoiVpDpfFuoxSpqywC/nR
+ /HMFPc3QcOmgJ2Xh2px4pHg=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+ by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jwWxz36C1zLlVT;
+ Fri, 25 Dec 2026 11:51:51 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 6C79B4058F;
- Fri, 25 Dec 2026 11:53:31 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id AFAEA4057A;
+ Fri, 25 Dec 2026 11:53:35 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 25 Dec
- 2026 11:53:30 +0800
+ 2026 11:53:35 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,9 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <farosas@suse.de>, <lvivier@redhat.com>, <qemu-arm@nongnu.org>,
  <qemu-devel@nongnu.org>, <mohamed@unpredictable.fr>, <fustini@kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v4 02/32] target/arm: Add support for MPAM CPU registers
-Date: Fri, 25 Dec 2026 11:53:19 +0800
-Message-ID: <20261225035349.2810321-3-ruanjinjie@huawei.com>
+Subject: [PATCH v4 10/32] hw/arm/mpam: Add mpam-msc-cache MSC subtype
+Date: Fri, 25 Dec 2026 11:53:27 +0800
+Message-ID: <20261225035349.2810321-11-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261225035349.2810321-1-ruanjinjie@huawei.com>
 References: <20261225035349.2810321-1-ruanjinjie@huawei.com>
@@ -53,8 +53,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.224;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout09.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.222;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout07.his.huawei.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
@@ -76,294 +76,121 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
-Add the MPAM system registers for TCG: MPAMIDR_EL1 (RO) reporting 64
-PARTIDs and 4 PMGs, and MPAM0_EL1/MPAM1_EL1.
-
-MPAM1_EL1.MPAMEN is the read-only copy of MPAM2_EL2.MPAMEN when EL2 is
-implemented and EL3 is not, so an EL2 owner controls whether MPAM
-is enabled for EL1. A write to MPAM1_EL1.MPAMEN does not change it.
-
-Advertise FEAT_MPAM via ID_AA64PFR0.MPAM, and MPAM v1.1 via
-ID_AA64PFR1.MPAM_frac, for TCG CPUs.
-
-It is common to support MPAM on CPU cores, but not in the rest of the
-system, so there is little disadvantage in always enabling these.
+Add the mpam-msc-cache subtype for cache components.  The
+cache-level/cache-type/cpu properties place the MSC in the cache
+topology; the partitioning feature bits arrive with the patches that
+implement the controls.
 
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
-v3:
-- Move MPAMIDR_EL1, MPAM0_EL1 and MPAM1_EL1 from v8_idregs[] into
-  define_mpam_el1_regs(), and register them only when the CPU has
-  FEAT_MPAM.
 v2:
-- MPAMIDR_EL1.HAS_TIDR is 1, so MPAM2_EL2.TIDR traps MPAMIDR_EL1 reads
-  from EL1 to EL2; HAS_HCR stays 0 because the model does not
-  implement MPAM virtualization.
-- Report MPAM v1.1 via ID_AA64PFR1.MPAM_frac.
-- MPAM1_EL1.MPAMEN is a read-only copy of MPAM2_EL2.MPAMEN when EL2 is
-  implemented.
-- Drop ARM_CP_ALIAS and give explicit reset values.
+- Match the IHI 0099 register names, field names and addresses.
 ---
- target/arm/cpu-features.h |  17 ++++++
- target/arm/cpu.c          |  25 ++++++++-
- target/arm/cpu.h          |   5 ++
- target/arm/helper.c       | 109 ++++++++++++++++++++++++++++++++++++--
- 4 files changed, 149 insertions(+), 7 deletions(-)
+ hw/arm/mpam.c | 45 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
 
-diff --git a/target/arm/cpu-features.h b/target/arm/cpu-features.h
-index 9c53464051..fb8fa600ae 100644
---- a/target/arm/cpu-features.h
-+++ b/target/arm/cpu-features.h
-@@ -469,6 +469,23 @@ FIELD(MPAM2_EL2, PMG_I, 32, 8)
- FIELD(MPAM2_EL2, PARTID_D, 16, 16)
- FIELD(MPAM2_EL2, PARTID_I, 0, 16)
+diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
+index 6253d1eda5..b3344862f7 100644
+--- a/hw/arm/mpam.c
++++ b/hw/arm/mpam.c
+@@ -251,6 +251,13 @@ typedef struct MPAMMSCMemState {
+     MPAMMSCState parent;
+ } MPAMMSCMemState;
  
-+FIELD(MPAMIDR, PARTID_MAX, 0, 16)
-+FIELD(MPAMIDR, HAS_HCR, 17, 1)
-+FIELD(MPAMIDR, VPMR_MAX, 18, 3)
-+FIELD(MPAMIDR, PMG_MAX, 32, 8)
-+FIELD(MPAMIDR, HAS_ALTSP, 57, 1)
-+FIELD(MPAMIDR, HAS_TIDR, 58, 1)
-+FIELD(MPAMIDR, SP4, 59, 1)
-+FIELD(MPAMIDR, HAS_FORCE_NS, 60, 1)
-+FIELD(MPAMIDR, HAS_SDEFLT, 61, 1)
-+FIELD(MPAM0_EL1, PARTID_D, 16, 16)
-+FIELD(MPAM0_EL1, PMG_D, 40, 8)
-+FIELD(MPAM1_EL1, PARTID_D, 16, 16)
-+FIELD(MPAM1_EL1, PMG_D, 40, 8)
-+FIELD(MPAM1_EL1, PARTID_I, 0, 16)
-+FIELD(MPAM1_EL1, PMG_I, 32, 8)
-+FIELD(MPAM1_EL1, MPAMEN, 63, 1)
++typedef struct MPAMMSCCacheState {
++    MPAMMSCState parent;
++    uint8_t cache_level;
++    uint8_t cache_type;
++    uint16_t cpu;
++} MPAMMSCCacheState;
 +
- FIELD(DBGDEVID1, PCSROFFSET, 0, 4)
+ DECLARE_INSTANCE_CHECKER(MPAMMSCState, MPAM_MSC_DEVICE, TYPE_MPAM_MSC);
  
- FIELD(MVFR0, SIMDREG, 0, 4)
-diff --git a/target/arm/cpu.c b/target/arm/cpu.c
-index dde03ffdd6..31a96c33d7 100644
---- a/target/arm/cpu.c
-+++ b/target/arm/cpu.c
-@@ -1329,6 +1329,9 @@ static const Property arm_cpu_has_el2_property =
- static const Property arm_cpu_has_el3_property =
-             DEFINE_PROP_BOOL("has_el3", ARMCPU, has_el3, true);
+ static bool mpam_has_csu_mon(Mpamf *mf)
+@@ -268,6 +275,9 @@ static bool mpam_has_mbwu_mon(Mpamf *mf)
+ DECLARE_INSTANCE_CHECKER(MPAMMSCMemState, MPAM_MSC_MEM_DEVICE,
+                          TYPE_MPAM_MSC_MEM);
  
-+static const Property arm_cpu_has_mpam_property =
-+            DEFINE_PROP_BOOL("has_mpam", ARMCPU, has_mpam, false);
++DECLARE_INSTANCE_CHECKER(MPAMMSCCacheState, MPAM_MSC_CACHE_DEVICE,
++                         TYPE_MPAM_MSC_CACHE);
 +
- static const Property arm_cpu_has_gcie_property =
-             DEFINE_PROP_BOOL("has_gcie", ARMCPU, has_gcie, false);
- #endif
-@@ -1623,6 +1626,10 @@ static void arm_cpu_post_init(Object *obj)
-     if (arm_feature(&cpu->env, ARM_FEATURE_EL2)) {
-         qdev_property_add_static(DEVICE(obj), &arm_cpu_has_el2_property);
-     }
+ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
+ {
+     MPAMMSCState *s = MPAM_MSC_DEVICE(opaque);
+@@ -450,12 +460,31 @@ static void mpam_msc_mem_realize(DeviceState *dev, Error **errp)
+     mpam_msc_state_init(s);
+ }
+ 
++static void mpam_msc_cache_realize(DeviceState *dev, Error **errp)
++{
++    MPAMMSCState *s = MPAM_MSC_DEVICE(dev);
 +
-+    if (arm_feature(&cpu->env, ARM_FEATURE_AARCH64)) {
-+        qdev_property_add_static(DEVICE(obj), &arm_cpu_has_mpam_property);
++    mpam_msc_realize(dev, errp);
++    if (*errp) {
++        return;
 +    }
- #endif
- 
-     if (arm_feature(&cpu->env, ARM_FEATURE_PMU)) {
-@@ -2342,8 +2349,22 @@ static void arm_cpu_realizefn(DeviceState *dev, Error **errp)
-         /* FEAT_AMU (Activity Monitors Extension) */
-         FIELD_DP64_IDREG(isar, ID_AA64PFR0, AMU, 0);
-         FIELD_DP32_IDREG(isar, ID_PFR0, AMU, 0);
--        /* FEAT_MPAM (Memory Partitioning and Monitoring Extension) */
--        FIELD_DP64_IDREG(isar, ID_AA64PFR0, MPAM, 0);
-+        /*
-+         * FEAT_MPAM (Memory Partitioning and Monitoring Extension).
-+         * Only advertise it when the machine actually provides the MSCs:
-+         * named CPU models must not gain the feature implicitly.
-+         */
-+        if (cpu->has_mpam) {
-+            /* MPAM v1.1: major 1, minor 1. */
-+            FIELD_DP64_IDREG(isar, ID_AA64PFR0, MPAM, 1);
-+            FIELD_DP64_IDREG(isar, ID_AA64PFR1, MPAM_FRAC, 1);
-+            cpu->isar.mpamidr_el1 =
-+                FIELD_DP64(cpu->isar.mpamidr_el1, MPAMIDR, PARTID_MAX, 63);
-+            cpu->isar.mpamidr_el1 =
-+                FIELD_DP64(cpu->isar.mpamidr_el1, MPAMIDR, PMG_MAX, 3);
-+            cpu->isar.mpamidr_el1 =
-+                FIELD_DP64(cpu->isar.mpamidr_el1, MPAMIDR, HAS_TIDR, 1);
-+        }
-     }
- 
-     /* MPU can be configured out of a PMSA CPU either by setting has-mpu
-diff --git a/target/arm/cpu.h b/target/arm/cpu.h
-index b485ae5150..c8b883b1dd 100644
---- a/target/arm/cpu.h
-+++ b/target/arm/cpu.h
-@@ -759,6 +759,8 @@ typedef struct CPUArchState {
-     struct CPUBreakpoint *cpu_breakpoint[16];
-     struct CPUWatchpoint *cpu_watchpoint[16];
- 
-+    uint64_t mpam0_el1;
-+    uint64_t mpam1_el1;
-     uint64_t mpam2_el2;
- 
-     /* Optional fault info across tlb lookup. */
-@@ -1024,6 +1026,8 @@ struct ArchCPU {
-     bool has_el2;
-     /* CPU has security extension */
-     bool has_el3;
-+    /* CPU advertises FEAT_MPAM (machine must also provide the MSCs) */
-+    bool has_mpam;
-     /* CPU has PMU (Performance Monitor Unit) */
-     bool has_pmu;
-     /* CPU has VFP */
-@@ -1128,6 +1132,7 @@ struct ArchCPU {
-         uint32_t dbgdevid;
-         uint32_t dbgdevid1;
-         uint64_t reset_pmcr_el0;
-+        uint64_t mpamidr_el1;
-         uint64_t idregs[NUM_ID_IDX];
-     } isar;
-     uint32_t reset_fpsid;
-diff --git a/target/arm/helper.c b/target/arm/helper.c
-index b52eaf5da3..86564dc812 100644
---- a/target/arm/helper.c
-+++ b/target/arm/helper.c
-@@ -6554,13 +6554,14 @@ static const ARMCPRegInfo fgwte3_reginfo[] = {
- 
- /*
-  * The emulated PE implements MPAM v1.1 (ID_AA64PFR0_EL1.MPAM == 1 and
-- * ID_AA64PFR1_EL1.MPAM_FRAC == 1).  The alternative PARTID spaces and
-- * MPAM3_EL3 are not implemented (no RME, no EL3 in this model), so
-- * MPAMIDR_EL1 reports HAS_ALTSP and HAS_FORCE_NS as zero and those
-- * fields are RES0.
-+ * ID_AA64PFR1_EL1.MPAM_FRAC == 1).  MPAM2_EL2.TIDR is implemented and
-+ * traps MPAMIDR_EL1 reads from EL1 to EL2 (D24.12.3).  The alternative
-+ * PARTID spaces and MPAM3_EL3 are not implemented (no RME, no EL3 in
-+ * this model), so MPAMIDR_EL1 reports HAS_ALTSP and HAS_FORCE_NS as
-+ * zero and those fields are RES0.
-  */
- #define MPAM2_EL2_VALID_MASK \
--    (R_MPAM2_EL2_MPAMEN_MASK | \
-+    (R_MPAM2_EL2_MPAMEN_MASK | R_MPAM2_EL2_TIDR_MASK | \
-      R_MPAM2_EL2_EnMPAMSM_MASK | \
-      R_MPAM2_EL2_TRAPMPAM0EL1_MASK | R_MPAM2_EL2_TRAPMPAM1EL1_MASK | \
-      R_MPAM2_EL2_PMG_D_MASK | R_MPAM2_EL2_PMG_I_MASK | \
-@@ -6581,6 +6582,103 @@ static const ARMCPRegInfo mpam2_el2_reginfo = {
-     .writefn = mpam2_el2_write, .raw_writefn = raw_write,
++
++    mpamf_init_common(s, s->num_ris > 1);
++    mpam_msc_state_init(s);
++}
++
+ static const Property mpam_msc_props[] = {
+     DEFINE_PROP_UINT8("num-ris", MPAMMSCState, num_ris, 1),
+     DEFINE_PROP_UINT32("num-partid", MPAMMSCState, num_partid, 1),
+     DEFINE_PROP_UINT32("num-int-partid", MPAMMSCState, num_int_partid, 0),
  };
  
-+#define MPAM0_EL1_VALID_MASK \
-+    (R_MPAM0_EL1_PARTID_D_MASK | R_MPAM0_EL1_PMG_D_MASK)
++static const Property mpam_msc_cache_props[] = {
++    DEFINE_PROP_UINT8("cache-level", MPAMMSCCacheState, cache_level, 1),
++    DEFINE_PROP_UINT8("cache-type", MPAMMSCCacheState, cache_type, 1),
++    DEFINE_PROP_UINT16("cpu", MPAMMSCCacheState, cpu, 2),
++};
 +
-+#define MPAM1_EL1_VALID_MASK \
-+    (R_MPAM1_EL1_MPAMEN_MASK | R_MPAM1_EL1_PARTID_D_MASK | \
-+     R_MPAM1_EL1_PMG_D_MASK | R_MPAM1_EL1_PARTID_I_MASK | \
-+     R_MPAM1_EL1_PMG_I_MASK)
-+
-+static void mpam0_el1_write(CPUARMState *env, const ARMCPRegInfo *ri,
-+                            uint64_t value)
-+{
-+    raw_write(env, ri, value & MPAM0_EL1_VALID_MASK);
-+}
-+
-+/*
-+ * D24.12.2: when EL2 is implemented and EL3 is not, MPAM1_EL1 bit [63] is
-+ * architecturally mapped to MPAM2_EL2[63] and is read-only, reading
-+ * MPAM2_EL2.MPAMEN. MPAM2_EL2.MPAMEN is the writable MPAM enable control
-+ * in that case (D21.1.6).
-+ */
-+static uint64_t mpam1_el1_read(CPUARMState *env, const ARMCPRegInfo *ri)
-+{
-+    uint64_t value = env->mpam1_el1;
-+
-+    if (arm_feature(env, ARM_FEATURE_EL2)) {
-+        value = deposit64(value, 63, 1, extract64(env->mpam2_el2, 63, 1));
-+    }
-+    return value;
-+}
-+
-+static void mpam1_el1_write(CPUARMState *env, const ARMCPRegInfo *ri,
-+                            uint64_t value)
-+{
-+    if (arm_feature(env, ARM_FEATURE_EL2)) {
-+        value = deposit64(value, 63, 1, extract64(env->mpam2_el2, 63, 1));
-+    }
-+    raw_write(env, ri, value & MPAM1_EL1_VALID_MASK);
-+}
-+
-+static CPAccessResult access_mpamidr(CPUARMState *env,
-+                                      const ARMCPRegInfo *ri, bool isread)
-+{
-+    /* MPAM2_EL2.TIDR: traps MPAMIDR_EL1 reads from EL1 to EL2. */
-+    if (arm_current_el(env) < 2 && arm_is_el2_enabled(env) &&
-+        (env->mpam2_el2 & R_MPAM2_EL2_TIDR_MASK)) {
-+        return CP_ACCESS_TRAP_EL2;
-+    }
-+    return CP_ACCESS_OK;
-+}
-+
-+static CPAccessResult access_mpam1(CPUARMState *env,
-+                                   const ARMCPRegInfo *ri, bool isread)
-+{
-+    if (arm_current_el(env) < 2 && arm_is_el2_enabled(env) &&
-+        (env->mpam2_el2 & R_MPAM2_EL2_TRAPMPAM1EL1_MASK)) {
-+        return CP_ACCESS_TRAP_EL2;
-+    }
-+    return CP_ACCESS_OK;
-+}
-+
-+static CPAccessResult access_mpam0(CPUARMState *env,
-+                                   const ARMCPRegInfo *ri, bool isread)
-+{
-+    if (arm_current_el(env) < 2 && arm_is_el2_enabled(env) &&
-+        (env->mpam2_el2 & R_MPAM2_EL2_TRAPMPAM0EL1_MASK)) {
-+        return CP_ACCESS_TRAP_EL2;
-+    }
-+    return CP_ACCESS_OK;
-+}
-+
-+static void define_mpam_el1_regs(ARMCPU *cpu)
-+{
-+    ARMCPRegInfo mpam_el1_reginfo[] = {
-+        { .name = "MPAMIDR_EL1", .state = ARM_CP_STATE_AA64,
-+          .opc0 = 3, .opc1 = 0, .crn = 0xa, .crm = 4, .opc2 = 4,
-+          .access = PL1_R, .type = ARM_CP_CONST,
-+          .accessfn = access_mpamidr,
-+          .resetvalue = cpu->isar.mpamidr_el1 },
-+        { .name = "MPAM0_EL1", .state = ARM_CP_STATE_AA64,
-+          .opc0 = 3, .opc1 = 0, .crn = 0xa, .crm = 5, .opc2 = 1,
-+          .access = PL1_RW, .accessfn = access_mpam0,
-+          .fieldoffset = offsetof(CPUARMState, mpam0_el1),
-+          .resetvalue = 0,
-+          .writefn = mpam0_el1_write, .raw_writefn = raw_write },
-+        { .name = "MPAM1_EL1", .state = ARM_CP_STATE_AA64,
-+          .opc0 = 3, .opc1 = 0, .crn = 0xa, .crm = 5, .opc2 = 0,
-+          .access = PL1_RW, .accessfn = access_mpam1,
-+          .fieldoffset = offsetof(CPUARMState, mpam1_el1),
-+          .resetvalue = R_MPAM1_EL1_MPAMEN_MASK,
-+          .readfn = mpam1_el1_read,
-+          .writefn = mpam1_el1_write, .raw_writefn = raw_write },
-+    };
-+
-+    define_arm_cp_regs(cpu, mpam_el1_reginfo);
-+}
-+
-+
- void register_cp_regs_for_features(ARMCPU *cpu)
+ static void mpam_msc_init(ObjectClass *klass, const void *data)
  {
-     /* Register all the coprocessor registers based on feature bits */
-@@ -7809,6 +7907,7 @@ void register_cp_regs_for_features(ARMCPU *cpu)
+     DeviceClass *dc = DEVICE_CLASS(klass);
+@@ -474,6 +503,14 @@ static void mpam_msc_mem_init(ObjectClass *klass, const void *data)
+     dc->realize = mpam_msc_mem_realize;
+ }
  
-     if (cpu_isar_feature(aa64_mpam, cpu)) {
-         define_one_arm_cp_reg(cpu, &mpam2_el2_reginfo);
-+        define_mpam_el1_regs(cpu);
-     }
++static void mpam_msc_cache_init(ObjectClass *klass, const void *data)
++{
++   DeviceClass *dc = DEVICE_CLASS(klass);
++
++   dc->realize = mpam_msc_cache_realize;
++   device_class_set_props(dc, mpam_msc_cache_props);
++}
++
+ static const TypeInfo mpam_msc_info = {
+     .name = TYPE_MPAM_MSC,
+     .parent = TYPE_SYS_BUS_DEVICE,
+@@ -488,9 +525,17 @@ static const TypeInfo mpam_msc_mem_info = {
+     .class_init = mpam_msc_mem_init
+ };
  
-     if (cpu_isar_feature(aa64_sme, cpu)) {
++static const TypeInfo mpam_msc_cache_info = {
++    .name = TYPE_MPAM_MSC_CACHE,
++    .parent = TYPE_MPAM_MSC,
++    .instance_size = sizeof(MPAMMSCCacheState),
++    .class_init = mpam_msc_cache_init
++};
++
+ static void mpam_register_types(void)
+ {
+     type_register_static(&mpam_msc_info);
+     type_register_static(&mpam_msc_mem_info);
++    type_register_static(&mpam_msc_cache_info);
+ }
+ type_init(mpam_register_types);
 -- 
 2.34.1
 

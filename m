@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56FA5606A31A
-	for <qemu-arm@archiver.kernel.org>; Fri, 25 Dec 2026 03:57:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2E2F606A31A
+	for <qemu-arm@archiver.kernel.org>; Fri, 25 Dec 2026 03:57:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Ny6D9Cfc
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=V0nfiDCZ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xgwNm-00031g-QO; Thu, 24 Dec 2026 22:54:18 -0500
+	id 1xgwNn-00031k-5e; Thu, 24 Dec 2026 22:54:19 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNQ-0002kz-76; Thu, 24 Dec 2026 22:53:56 -0500
-Received: from canpmsgout07.his.huawei.com ([113.46.200.222])
+ id 1xgwNQ-0002l3-75; Thu, 24 Dec 2026 22:53:56 -0500
+Received: from canpmsgout09.his.huawei.com ([113.46.200.224])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNI-0002Zt-IS; Thu, 24 Dec 2026 22:53:55 -0500
+ id 1xgwNI-0003Pd-8h; Thu, 24 Dec 2026 22:53:55 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=GrxPR+vmi9Pva9Sn16qLNiavOH+QxHPzyDwWpFa4UgM=;
- b=Ny6D9Cfc+atcvmVYjy8BKDBmr9EMmtZyv1egGn6LI2bZh7bAtp+NUd/34IAN+5NcgAM4fWk44
- p/n0cWjQqWC6VNvTnfJBP/d7wCirtScGJuNFSgbWkcubQEdDy/MVOKEoiVpDpfFuoxSpqywC/nR
- /HMFPc3QcOmgJ2Xh2px4pHg=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
- by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jwWxz36C1zLlVT;
- Fri, 25 Dec 2026 11:51:51 +0800 (CST)
+ bh=1fLaisbB5zIhWkiLIp1m1yTwN5sr9t/C/YEhE9SMsNk=;
+ b=V0nfiDCZpRXJdVPnjWcVNqJ0l8wx+whnoFBKyZwnkTublDajS7C0Qrj2N4HHK97BRB+ocNrWT
+ hMByaaLXUk2847+loaTc9jzaIe//3rHRaMXDHrZ/LXmDLTxNehLD+PTC8p3K+xMk5SbAIdaFz+G
+ 0sXKqh1IKlwNV9nJiTkiVAY=
+Received: from mail.maildlp.com (unknown [172.19.163.214])
+ by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jwWy90zVQz1cySZ;
+ Fri, 25 Dec 2026 11:52:01 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id AFAEA4057A;
- Fri, 25 Dec 2026 11:53:35 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id 520114057C;
+ Fri, 25 Dec 2026 11:53:45 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 25 Dec
- 2026 11:53:35 +0800
+ 2026 11:53:44 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,9 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <farosas@suse.de>, <lvivier@redhat.com>, <qemu-arm@nongnu.org>,
  <qemu-devel@nongnu.org>, <mohamed@unpredictable.fr>, <fustini@kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v4 10/32] hw/arm/mpam: Add mpam-msc-cache MSC subtype
-Date: Fri, 25 Dec 2026 11:53:27 +0800
-Message-ID: <20261225035349.2810321-11-ruanjinjie@huawei.com>
+Subject: [PATCH v4 28/32] hw/arm/mpam: Emulate CSU cache-usage monitoring
+Date: Fri, 25 Dec 2026 11:53:45 +0800
+Message-ID: <20261225035349.2810321-29-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261225035349.2810321-1-ruanjinjie@huawei.com>
 References: <20261225035349.2810321-1-ruanjinjie@huawei.com>
@@ -53,8 +53,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.222;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout07.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.224;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout09.his.huawei.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
@@ -76,121 +76,313 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Model cache storage usage as a snapshot: the cache MSC's capacity
+(sized per cache level from the board topology) scaled by the CPBM
+portion fraction of the filtered PARTID, so occupancy readings track
+the configured CBM.  MSMON_CSU is reported read-only (CSU_RO) with
+VALUE in bits [30:0]; the capture registers and CTL capture bits are
+not implemented (HAS_CAPTURE == 0).
 
-Add the mpam-msc-cache subtype for cache components.  The
-cache-level/cache-type/cpu properties place the MSC in the cache
-topology; the partitioning feature bits arrive with the patches that
-implement the controls.
-
-Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
-Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
-v2:
-- Match the IHI 0099 register names, field names and addresses.
----
- hw/arm/mpam.c | 45 +++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
+ hw/arm/mpam.c | 157 +++++++++++++++++++++++++++++++++++++++++++++++++-
+ hw/arm/virt.c |  15 +++++
+ 2 files changed, 169 insertions(+), 3 deletions(-)
 
 diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-index 6253d1eda5..b3344862f7 100644
+index 3ac9793322..30f032cfe0 100644
 --- a/hw/arm/mpam.c
 +++ b/hw/arm/mpam.c
-@@ -251,6 +251,13 @@ typedef struct MPAMMSCMemState {
+@@ -11,6 +11,7 @@
+ #include "qemu/timer.h"
+ #include "qemu/host-utils.h"
+ #include "qemu/bitops.h"
++#include "qemu/units.h"
+ #include "hw/core/irq.h"
+ #include "hw/core/qdev-properties.h"
+ #include "hw/core/registerfields.h"
+@@ -167,7 +168,34 @@ REG32(MSMON_OFLOW_SR, 0x08f0)
+     FIELD(MSMON_OFLOW_SR, CSU_OFLOW_PND, 31, 1)
+ 
+ REG32(MSMON_CFG_CSU_FLT, 0x0810)
++    FIELD(MSMON_CFG_CSU_FLT, PARTID, 0, 16)
++    FIELD(MSMON_CFG_CSU_FLT, PMG, 16, 8)
++    FIELD(MSMON_CFG_CSU_FLT, XCL, 31, 1)
++
+ REG32(MSMON_CFG_CSU_CTL, 0x0818)
++    FIELD(MSMON_CFG_CSU_CTL, TYPE, 0, 8)
++    FIELD(MSMON_CFG_CSU_CTL, MATCH_PARTID, 16, 1)
++    FIELD(MSMON_CFG_CSU_CTL, MATCH_PMG, 17, 1)
++    FIELD(MSMON_CFG_CSU_CTL, EN, 31, 1)
++
++/* MSMON_CFG_CSU_CTL.TYPE: read-only monitor type code. */
++#define MSMON_CSU_TYPE 0x43
++
++/*
++ * MSMON_CFG_CSU_FLT.XCL (bit[31]) is RES0 because HAS_XCL is not
++ * advertised (IHI 0099 9.7.3); only PARTID and PMG are writable.
++ */
++#define MSMON_CFG_CSU_FLT_WRITE_MASK ( \
++    R_MSMON_CFG_CSU_FLT_PARTID_MASK | \
++    R_MSMON_CFG_CSU_FLT_PMG_MASK)
++
++#define MSMON_CFG_CSU_CTL_WRITE_MASK ( \
++    R_MSMON_CFG_CSU_CTL_MATCH_PARTID_MASK | \
++    R_MSMON_CFG_CSU_CTL_MATCH_PMG_MASK | \
++    R_MSMON_CFG_CSU_CTL_EN_MASK)
++
++REG32(MSMON_CSU, 0x0840)             /* 31-bit value, bit31 NRDY */
++REG32(MSMON_CSU_CAPTURE, 0x0848)
+ 
+ REG32(MPAMF_ERR_MSI_MPAM, 0x00dc)
+ REG32(MPAMF_ERR_MSI_ADDR_L, 0x00e0)
+@@ -310,6 +338,16 @@ typedef struct MpamMbwuMon {
+     bool frozen;
+ } MpamMbwuMon;
+ 
++/*
++ * One CSU monitor instance.  Occupancy is modelled as a snapshot of
++ * the cache capacity scaled by the CPBM fraction of the filtered
++ * PARTID, so readings track the configured CBM.
++ */
++typedef struct MpamCsuMon {
++    uint32_t flt;
++    uint32_t ctl;
++} MpamCsuMon;
++
+ typedef struct Mpamf {
+     uint64_t idr;
+     uint32_t iidr;
+@@ -333,6 +371,7 @@ typedef struct Mpamf {
+     MpamfPerNrwId *per_nrw_id;
+ 
+     MpamMbwuMon *mbwu_mons;
++    MpamCsuMon *csu_mons;
+ } Mpamf;
+ 
+ typedef struct MPAMMSCState {
+@@ -350,6 +389,8 @@ typedef struct MPAMMSCState {
+     uint8_t num_ris;
+     uint32_t num_mbwu_mon;
+     uint64_t bw_nominal_bps;
++    uint32_t num_csu_mon;
++    uint64_t csu_capacity;
+ 
+     /*
+      * Wired-interrupt GSIVs the board assigned (INTID = SPI + 32).  Zero
+@@ -559,6 +600,36 @@ static uint64_t mpam_mbwu_value(MPAMMSCState *s, Mpamf *mf, MpamMbwuMon *m)
+     return v;
+ }
+ 
++static MpamCsuMon *mpam_csu_mon(MPAMMSCState *s, Mpamf *mf)
++{
++    unsigned mon = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, MON_SEL);
++
++    if (mon >= s->num_csu_mon) {
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "MPAM: MON_SEL %d out of range (num-csu-mon %d)\n",
++                      mon, s->num_csu_mon);
++        mon = 0;
++    }
++    return &mf->csu_mons[mon];
++}
++
++/*
++ * Snapshot occupancy: the cache capacity scaled by the fraction of CPBM
++ * portions the filtered PARTID is allowed to occupy.
++ */
++static uint32_t mpam_csu_value(MPAMMSCState *s, Mpamf *mf, MpamCsuMon *m)
++{
++    if (FIELD_EX32(m->ctl, MSMON_CFG_CSU_CTL, EN) &&
++        FIELD_EX32(m->ctl, MSMON_CFG_CSU_CTL, MATCH_PARTID)) {
++        uint32_t partid = FIELD_EX32(m->flt, MSMON_CFG_CSU_FLT, PARTID);
++        uint32_t nrw = mpam_partid_to_intpartid(s, mf, partid);
++        uint32_t cpbm = mf->per_nrw_id[nrw].cfg_cpbm[0];
++
++        return muldiv64(s->csu_capacity, ctpop32(cpbm), MPAM_CACHE_PART);
++    }
++    return 0;
++}
++
+ typedef struct MPAMMSCMemState {
      MPAMMSCState parent;
  } MPAMMSCMemState;
- 
-+typedef struct MPAMMSCCacheState {
-+    MPAMMSCState parent;
-+    uint8_t cache_level;
-+    uint8_t cache_type;
-+    uint16_t cpu;
-+} MPAMMSCCacheState;
+@@ -683,6 +754,34 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
+             return 0;
+         }
+         return s->mon_sel;
++    case A_MSMON_CFG_CSU_FLT:
++        if (!mpam_has_csu_mon(mpamf)) {
++            qemu_log_mask(LOG_UNIMP,
++                "MPAM: Unexpected read of CSU_FLT with no CSU monitor\n");
++            return 0;
++        }
++        return mpam_csu_mon(s, mpam_mon_ris(s))->flt;
++    case A_MSMON_CFG_CSU_CTL:
++        if (!mpam_has_csu_mon(mpamf)) {
++            qemu_log_mask(LOG_UNIMP,
++                "MPAM: Unexpected read of CSU_CTL with no CSU monitor\n");
++            return 0;
++        }
++        return mpam_csu_mon(s, mpam_mon_ris(s))->ctl;
++    case A_MSMON_CSU ... (A_MSMON_CSU + 3):
++    {
++        uint32_t v;
 +
- DECLARE_INSTANCE_CHECKER(MPAMMSCState, MPAM_MSC_DEVICE, TYPE_MPAM_MSC);
- 
- static bool mpam_has_csu_mon(Mpamf *mf)
-@@ -268,6 +275,9 @@ static bool mpam_has_mbwu_mon(Mpamf *mf)
- DECLARE_INSTANCE_CHECKER(MPAMMSCMemState, MPAM_MSC_MEM_DEVICE,
-                          TYPE_MPAM_MSC_MEM);
- 
-+DECLARE_INSTANCE_CHECKER(MPAMMSCCacheState, MPAM_MSC_CACHE_DEVICE,
-+                         TYPE_MPAM_MSC_CACHE);
++        if (!mpam_has_csu_mon(mpamf)) {
++            return 0;
++        }
++        v = mpam_csu_value(s, mpam_mon_ris(s),
++                           mpam_csu_mon(s, mpam_mon_ris(s)));
 +
- static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
- {
-     MPAMMSCState *s = MPAM_MSC_DEVICE(opaque);
-@@ -450,12 +460,31 @@ static void mpam_msc_mem_realize(DeviceState *dev, Error **errp)
-     mpam_msc_state_init(s);
- }
- 
-+static void mpam_msc_cache_realize(DeviceState *dev, Error **errp)
-+{
-+    MPAMMSCState *s = MPAM_MSC_DEVICE(dev);
-+
-+    mpam_msc_realize(dev, errp);
-+    if (*errp) {
++        /* VALUE is bits [30:0]; NRDY (bit 31) is never set. */
++        return extract32(v, (offset - A_MSMON_CSU) * 8,
++                         31 - (offset - A_MSMON_CSU) * 8);
++    }
+     case A_MSMON_CFG_MBWU_FLT:
+         if (!mpam_has_mbwu_mon(mpamf)) {
+             qemu_log_mask(LOG_UNIMP,
+@@ -1241,12 +1340,35 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+         return;
+     }
+     case A_MSMON_CAPT_EVNT:
+-    case A_MSMON_CFG_CSU_FLT:
+-    case A_MSMON_CFG_CSU_CTL:
+         qemu_log_mask(LOG_UNIMP,
+-                      "MPAM: cache-usage monitoring not implemented (write %lx)\n",
++                      "MPAM: Capture events not implemented (write %lx)\n",
+                       offset);
+         return;
++    case A_MSMON_CFG_CSU_FLT:
++    {
++        /*
++         * Only PARTID and a PMG up to PMG_MAX are writable;
++         * HAS_XCL is not advertised.
++         */
++        mpam_csu_mon(s, mpam_mon_ris(s))->flt = value & MSMON_CFG_CSU_FLT_WRITE_MASK;
 +        return;
 +    }
-+
-+    mpamf_init_common(s, s->num_ris > 1);
-+    mpam_msc_state_init(s);
-+}
-+
- static const Property mpam_msc_props[] = {
-     DEFINE_PROP_UINT8("num-ris", MPAMMSCState, num_ris, 1),
-     DEFINE_PROP_UINT32("num-partid", MPAMMSCState, num_partid, 1),
-     DEFINE_PROP_UINT32("num-int-partid", MPAMMSCState, num_int_partid, 0),
- };
++    case A_MSMON_CFG_CSU_CTL:
++        if (!mpam_has_csu_mon(mpamf)) {
++            qemu_log_mask(LOG_UNIMP,
++                          "MPAM: Unexpected write to CSU_CTL with no CSU monitor\n");
++            return;
++        }
++        mpam_csu_mon(s, mpam_mon_ris(s))->ctl =
++            FIELD_DP32(value & MSMON_CFG_CSU_CTL_WRITE_MASK,
++                       MSMON_CFG_CSU_CTL, TYPE, MSMON_CSU_TYPE);
++        return;
++    case A_MSMON_CSU:
++        /*
++         * MSMON_CSU is read-only (MPAMF_CSUMON_IDR.CSU_RO): writes are
++         * ignored and the snapshot stays permanently ready (NRDY == 0).
++         */
++        return;
+     default:
+         qemu_log_mask(LOG_UNIMP,
+                       "MPAM: Write to unexpected register Addr %lx Value=%lx\n",
+@@ -1292,6 +1414,12 @@ static void mpam_msc_state_init(MPAMMSCState *s)
+         memset(mpamf->per_nrw_id, 0, sizeof(MpamfPerNrwId) * s->num_int_partid);
+         memset(mpamf->cfg_intpartid, 0, sizeof(uint32_t) * s->num_partid);
+         memset(mpamf->mbwu_mons, 0, sizeof(MpamMbwuMon) * s->num_mbwu_mon);
++        memset(mpamf->csu_mons, 0, sizeof(MpamCsuMon) * s->num_csu_mon);
++        for (int m = 0; m < s->num_csu_mon; m++) {
++            /* TYPE is read-only and reports 0x43 for CSU monitors. */
++            mpamf->csu_mons[m].ctl =
++                FIELD_DP32(0, MSMON_CFG_CSU_CTL, TYPE, MSMON_CSU_TYPE);
++        }
+         /*
+          * t0 is a virtual-clock timestamp; zero is a valid value (the
+          * clock starts at zero), so initialise it explicitly rather than
+@@ -1383,11 +1511,20 @@ static void mpam_msc_realize(DeviceState *dev, Error **errp)
+         error_setg(errp, "num-mbwu-mon must be in the range 1..%d", UINT16_MAX);
+         return;
+     }
++    /*
++     * NUM_MON (MPAMF_CSUMON_IDR) is a 16-bit count of monitor
++     * instances, so UINT16_MAX is the largest value it can encode.
++     */
++    if (s->num_csu_mon > UINT16_MAX) {
++        error_setg(errp, "num-csu-mon must be <= %d", UINT16_MAX);
++        return;
++    }
+     s->mpamf = g_new0(Mpamf, s->num_ris);
+     for (int i = 0; i < s->num_ris; i++) {
+         s->mpamf[i].per_nrw_id = g_new0(MpamfPerNrwId, s->num_int_partid);
+         s->mpamf[i].cfg_intpartid = g_new0(uint32_t, s->num_partid);
+         s->mpamf[i].mbwu_mons = g_new0(MpamMbwuMon, s->num_mbwu_mon);
++        s->mpamf[i].csu_mons = g_new0(MpamCsuMon, s->num_csu_mon);
+     }
  
-+static const Property mpam_msc_cache_props[] = {
-+    DEFINE_PROP_UINT8("cache-level", MPAMMSCCacheState, cache_level, 1),
-+    DEFINE_PROP_UINT8("cache-type", MPAMMSCCacheState, cache_type, 1),
-+    DEFINE_PROP_UINT16("cpu", MPAMMSCCacheState, cpu, 2),
-+};
+     memory_region_init_io(&s->mr, OBJECT(s), &mpam_msc_ops, s, "mpam_msc",
+@@ -1507,6 +1644,17 @@ static void mpam_msc_cache_realize(DeviceState *dev, Error **errp)
+     for (int i = 0; i < s->num_ris; i++) {
+         Mpamf *mpamf = &s->mpamf[i];
+ 
++        if (s->num_csu_mon) {
++            mpamf->msmon_idr = FIELD_DP32(mpamf->msmon_idr,
++                                          MPAMF_MSMON_IDR, MSMON_CSU, 1);
++            mpamf->csumon_idr = FIELD_DP32(mpamf->csumon_idr,
++                                           MPAMF_CSUMON_IDR, NUM_MON,
++                                           s->num_csu_mon);
++            /* The snapshot is never writable: report it read-only. */
++            mpamf->csumon_idr = FIELD_DP32(mpamf->csumon_idr,
++                                           MPAMF_CSUMON_IDR, CSU_RO, 1);
++        }
 +
- static void mpam_msc_init(ObjectClass *klass, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(klass);
-@@ -474,6 +503,14 @@ static void mpam_msc_mem_init(ObjectClass *klass, const void *data)
-     dc->realize = mpam_msc_mem_realize;
+         mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_CPOR_PART, 1);
+         mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_CCAP_PART, 1);
+         mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_PRI_PART, 1);
+@@ -1544,6 +1692,9 @@ static const Property mpam_msc_props[] = {
+     DEFINE_PROP_UINT32("num-mbwu-mon", MPAMMSCState, num_mbwu_mon, 8),
+     DEFINE_PROP_UINT64("bw-nominal-bps", MPAMMSCState, bw_nominal_bps,
+                        10000000000ULL),  /* 10 GB/s default bandwidth */
++    DEFINE_PROP_UINT32("num-csu-mon", MPAMMSCState, num_csu_mon, 4),
++    DEFINE_PROP_UINT64("csu-capacity-bytes", MPAMMSCState, csu_capacity,
++                       32 * MiB),
+     DEFINE_PROP_UINT32("err-gsiv", MPAMMSCState, err_gsiv, 0),
+     DEFINE_PROP_UINT32("oflow-gsiv", MPAMMSCState, oflow_gsiv, 0),
+     DEFINE_PROP_UINT16("node", MPAMMSCState, node, UINT16_MAX),
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index a8def4a5e2..b46a980129 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -2230,6 +2230,18 @@ static void create_mpam_msc_cache(VirtMachineState *vms,
+     int err_spi, oflow_spi;
+     DeviceState *dev;
+ 
++    CPUCoreCaches caches[CPU_MAX_CACHES];
++    unsigned int num_caches;
++    uint32_t csu_capacity = 0;
++
++    num_caches = virt_get_caches(vms, caches);
++    for (unsigned int c = 0; c < num_caches; c++) {
++        if (caches[c].level == level && caches[c].type == UNIFIED_CACHE) {
++            csu_capacity = caches[c].size;
++            break;
++        }
++    }
++
+     /*
+      * One MSC per level, one RIS instance per cache: a single MSC
+      * covering several instances of a resource is the shape of
+@@ -2247,6 +2259,9 @@ static void create_mpam_msc_cache(VirtMachineState *vms,
+                              &error_fatal);
+     object_property_set_uint(OBJECT(dev), "cpu", 0, &error_fatal);
+     mpam_msc_assign_irqs(dev, &err_spi, &oflow_spi, next_spi);
++    /* Occupancy model: usage = capacity scaled by the CPBM fraction */
++    object_property_set_uint(OBJECT(dev), "csu-capacity-bytes",
++                             csu_capacity, &error_fatal);
+     mpam_msc_realize_and_wire(vms, dev, err_spi, oflow_spi, base);
  }
  
-+static void mpam_msc_cache_init(ObjectClass *klass, const void *data)
-+{
-+   DeviceClass *dc = DEVICE_CLASS(klass);
-+
-+   dc->realize = mpam_msc_cache_realize;
-+   device_class_set_props(dc, mpam_msc_cache_props);
-+}
-+
- static const TypeInfo mpam_msc_info = {
-     .name = TYPE_MPAM_MSC,
-     .parent = TYPE_SYS_BUS_DEVICE,
-@@ -488,9 +525,17 @@ static const TypeInfo mpam_msc_mem_info = {
-     .class_init = mpam_msc_mem_init
- };
- 
-+static const TypeInfo mpam_msc_cache_info = {
-+    .name = TYPE_MPAM_MSC_CACHE,
-+    .parent = TYPE_MPAM_MSC,
-+    .instance_size = sizeof(MPAMMSCCacheState),
-+    .class_init = mpam_msc_cache_init
-+};
-+
- static void mpam_register_types(void)
- {
-     type_register_static(&mpam_msc_info);
-     type_register_static(&mpam_msc_mem_info);
-+    type_register_static(&mpam_msc_cache_info);
- }
- type_init(mpam_register_types);
 -- 
 2.34.1
 

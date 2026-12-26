@@ -1,66 +1,95 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2E2F606A31A
-	for <qemu-arm@archiver.kernel.org>; Fri, 25 Dec 2026 03:57:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 809E6606A31A
+	for <qemu-arm@archiver.kernel.org>; Sat, 26 Dec 2026 07:10:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=V0nfiDCZ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VcADoalB
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xgwNn-00031k-5e; Thu, 24 Dec 2026 22:54:19 -0500
+	id 1xhLv4-0006pa-0Y; Sat, 26 Dec 2026 02:10:22 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNQ-0002l3-75; Thu, 24 Dec 2026 22:53:56 -0500
-Received: from canpmsgout09.his.huawei.com ([113.46.200.224])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNI-0003Pd-8h; Thu, 24 Dec 2026 22:53:55 -0500
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
- c=relaxed/relaxed; q=dns/txt; h=From;
- bh=1fLaisbB5zIhWkiLIp1m1yTwN5sr9t/C/YEhE9SMsNk=;
- b=V0nfiDCZpRXJdVPnjWcVNqJ0l8wx+whnoFBKyZwnkTublDajS7C0Qrj2N4HHK97BRB+ocNrWT
- hMByaaLXUk2847+loaTc9jzaIe//3rHRaMXDHrZ/LXmDLTxNehLD+PTC8p3K+xMk5SbAIdaFz+G
- 0sXKqh1IKlwNV9nJiTkiVAY=
-Received: from mail.maildlp.com (unknown [172.19.163.214])
- by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jwWy90zVQz1cySZ;
- Fri, 25 Dec 2026 11:52:01 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 520114057C;
- Fri, 25 Dec 2026 11:53:45 +0800 (CST)
-Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 25 Dec
- 2026 11:53:44 +0800
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
- <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
- <pbonzini@redhat.com>, <jonathan.cameron@oss.qualcomm.com>,
- <armbru@redhat.com>, <michael.roth@amd.com>, <eblake@redhat.com>,
- <farosas@suse.de>, <lvivier@redhat.com>, <qemu-arm@nongnu.org>,
- <qemu-devel@nongnu.org>, <mohamed@unpredictable.fr>, <fustini@kernel.org>
-CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v4 28/32] hw/arm/mpam: Emulate CSU cache-usage monitoring
-Date: Fri, 25 Dec 2026 11:53:45 +0800
-Message-ID: <20261225035349.2810321-29-ruanjinjie@huawei.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261225035349.2810321-1-ruanjinjie@huawei.com>
-References: <20261225035349.2810321-1-ruanjinjie@huawei.com>
+ (Exim 4.90_1) (envelope-from <kingjinqi729@gmail.com>)
+ id 1xhLv2-0006pI-W0
+ for qemu-arm@nongnu.org; Sat, 26 Dec 2026 02:10:21 -0500
+Received: from mail-dy1-x1330.google.com ([2607:f8b0:4864:20::1330])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <kingjinqi729@gmail.com>)
+ id 1xhLv1-0002Fq-7k
+ for qemu-arm@nongnu.org; Sat, 26 Dec 2026 02:10:20 -0500
+Received: by mail-dy1-x1330.google.com with SMTP id
+ 5a478bee46e88-38adbe81e8dso4881426eec.1
+ for <qemu-arm@nongnu.org>; Fri, 25 Dec 2026 23:10:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798269017; x=1798873817; darn=nongnu.org;
+ h=mime-version:content-transfer-encoding:content-type:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=HL87w5fRfy9AHGqQB4vyRoD/DI4LS/EtPiXmE/pLVdI=;
+ b=VcADoalBTDkIL3zgvZks9tr33J211ESgBgE0rTDQFLDtKIlu3v4O1f8GuaPljBcWF/
+ 7/sSwlP9j0NgknFn6AzNRB42PBCBApN64YtBppzHRTPcULKPP8JCa0q1iwmPNnecf15W
+ W2Iq5U4GJvgYFnk/1zQhryhiNhug0//dVfFRl3bYIUGm1O47W1QVyTWIgZOHRA+r32+C
+ J7AgcbrGKhrqnH94Hj72QRoj9Zi2AUHX/mkXtQZiuQZGgTJEgBl95FmJJ3jHKCENYpsV
+ SfmHuRFziOaOlDdeZDOd7X9PqjLBPno8TqQmecqY3C5CrpKjQhnNw5x/EUai504Mdj98
+ YKTQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798269017; x=1798873817;
+ h=mime-version:content-transfer-encoding:content-type:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=HL87w5fRfy9AHGqQB4vyRoD/DI4LS/EtPiXmE/pLVdI=;
+ b=arSARqFvbe41MroDgDCnPP1p2sNv0nNATW+eVFA74G+tFGYcLNr1hvdY93yZ9nwPNa
+ CDLoK62N8lG0MootKg7CghgkMYNMXgoYgN8HYN1k3U97byZcB0DI4FRGjq2vDd9wxKJL
+ qakxBt7dHzPrlQQdf578FZiAuvy9RzpD/kAJ+cGq+JTDLK194k/6XTbORNtAY71E7MFE
+ ZX0joVP+aVg+5w9H2dt96x6rXUkp5e340eg9bOXMNwvhiCR6uGOD4O9+4ylexVnC8er8
+ BQ0ek9nQKFrNzNBJ7znRVclSRYLGv50W5nxL1mDRRJSv98o1NmJbz5blk0/C1XLSN8uj
+ ixHQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGQg1rtaNztX35cnLVejcHtcTpGos9cmZIOjnhAtJRp7qla1nFY8QemhyUVDlNrsGV4vGtT8AosnQ==@nongnu.org
+X-Gm-Message-State: AB4q+uEzIS7Zuj/KssSGTO5rRYJpEHhKEcKGDmLHGRZ3WLd1/jmO4j7D
+ nYJQ7UBS+tx0TSLAZ311hpzzx+dHUPULy/iL6NrkskVFlrMLsyR4zYw=
+X-Gm-Gg: AZFdTZePBjQI4dRvJr+NCJYxXNahNeQtV250Gyxu5dKKsj6HMmD1/lZnY0oDGcgQxJ9
+ 24Ak+VNMYOHt+G7a7+w/huSaT/ItLeWrcodj317zg6K/yXYBUXFsE+IEdi3ifEdnv4XrMynqhl9
+ XqFpFWZa1+rTEWIWS3RJyCZG1obhKry4is0p+J9i6Hb3DSRoW4gQZKoaAdPk7Y6KEdgwa7QGQCE
+ Z0RJz/fGMKbcBwN54muZaI5gbaf5FDt1owQnIzkM0VIV0epdyma7Gu4hzTQ55TBdPmB9phyhLJ6
+ wfWm0tEg/nEJ3liijl5Qss0NLk61xmjLhRi06yGdVvNgB4kG3yH/LBpkCSqrp790kMkwZWkMkq2
+ PWAINJuMkxSLq9HHrDPRizvMiEpH1InFeUYffq/vKr3Y/rMwcykuwP+HN0WETlaAwCkm5s9F+ZU
+ vWavwA8N3kihixi+R6ZQbi272mFN3OiFymvY+cbxIH62TQqxPqPTeqXfXRZRnQufEYMN4KLyor0
+ S7zIFmHEpr8rVwxZdfbvE4FHBmBB7leovFUocXBzuN2OeMO3iEKyxiHzi8F8LhKK/aLPEGel/mW
+ 1ffol69k/bKbbpa40AQXzx1gf7L0bzjXuh/h8prpj0QYNPLOH1g7L+PZER1Vku36/g==
+X-Received: by 2002:a05:7300:6c84:b0:38d:5c0:9b0c with SMTP id
+ 5a478bee46e88-38d05c09ba3mr17378482eec.16.1798269017150; 
+ Fri, 25 Dec 2026 23:10:17 -0800 (PST)
+Received: from LAPTOP-Q25P4FKT.lan ([2001:19f0:6000:20d8:5400:7ff:fe06:eee5])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38d2c04302asm14970562eec.13.2026.12.25.23.10.14
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 25 Dec 2026 23:10:16 -0800 (PST)
+From: Jin Qi <kingjinqi729@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
+ qemu-stable@nongnu.org
+Subject: Re: [PATCH v2] hw/intc/arm_gicv3: Fix out-of-bounds access on LPI EOI
+Date: Sat, 26 Dec 2026 15:10:11 +0800
+Message-ID: <179826901138.30256.15253516297234091820@gmail.com>
+In-Reply-To: <179760741870.31544.2172648753041412259@gmail.com>
+References: <179760741870.31544.2172648753041412259@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.224;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout09.his.huawei.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1330;
+ envelope-from=kingjinqi729@gmail.com; helo=mail-dy1-x1330.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -73,317 +102,18 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Model cache storage usage as a snapshot: the cache MSC's capacity
-(sized per cache level from the board topology) scaled by the CPBM
-portion fraction of the filtered PARTID, so occupancy readings track
-the configured CBM.  MSMON_CSU is reported read-only (CSU_RO) with
-VALUE in bits [30:0]; the capture registers and CTL capture bits are
-not implemented (HAS_CAPTURE == 0).
+ping
 
-Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
----
- hw/arm/mpam.c | 157 +++++++++++++++++++++++++++++++++++++++++++++++++-
- hw/arm/virt.c |  15 +++++
- 2 files changed, 169 insertions(+), 3 deletions(-)
+Patch status on patchew:
+https://patchew.org/QEMU/179760741870.31544.2172648753041412259@gmail.com/
 
-diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-index 3ac9793322..30f032cfe0 100644
---- a/hw/arm/mpam.c
-+++ b/hw/arm/mpam.c
-@@ -11,6 +11,7 @@
- #include "qemu/timer.h"
- #include "qemu/host-utils.h"
- #include "qemu/bitops.h"
-+#include "qemu/units.h"
- #include "hw/core/irq.h"
- #include "hw/core/qdev-properties.h"
- #include "hw/core/registerfields.h"
-@@ -167,7 +168,34 @@ REG32(MSMON_OFLOW_SR, 0x08f0)
-     FIELD(MSMON_OFLOW_SR, CSU_OFLOW_PND, 31, 1)
- 
- REG32(MSMON_CFG_CSU_FLT, 0x0810)
-+    FIELD(MSMON_CFG_CSU_FLT, PARTID, 0, 16)
-+    FIELD(MSMON_CFG_CSU_FLT, PMG, 16, 8)
-+    FIELD(MSMON_CFG_CSU_FLT, XCL, 31, 1)
-+
- REG32(MSMON_CFG_CSU_CTL, 0x0818)
-+    FIELD(MSMON_CFG_CSU_CTL, TYPE, 0, 8)
-+    FIELD(MSMON_CFG_CSU_CTL, MATCH_PARTID, 16, 1)
-+    FIELD(MSMON_CFG_CSU_CTL, MATCH_PMG, 17, 1)
-+    FIELD(MSMON_CFG_CSU_CTL, EN, 31, 1)
-+
-+/* MSMON_CFG_CSU_CTL.TYPE: read-only monitor type code. */
-+#define MSMON_CSU_TYPE 0x43
-+
-+/*
-+ * MSMON_CFG_CSU_FLT.XCL (bit[31]) is RES0 because HAS_XCL is not
-+ * advertised (IHI 0099 9.7.3); only PARTID and PMG are writable.
-+ */
-+#define MSMON_CFG_CSU_FLT_WRITE_MASK ( \
-+    R_MSMON_CFG_CSU_FLT_PARTID_MASK | \
-+    R_MSMON_CFG_CSU_FLT_PMG_MASK)
-+
-+#define MSMON_CFG_CSU_CTL_WRITE_MASK ( \
-+    R_MSMON_CFG_CSU_CTL_MATCH_PARTID_MASK | \
-+    R_MSMON_CFG_CSU_CTL_MATCH_PMG_MASK | \
-+    R_MSMON_CFG_CSU_CTL_EN_MASK)
-+
-+REG32(MSMON_CSU, 0x0840)             /* 31-bit value, bit31 NRDY */
-+REG32(MSMON_CSU_CAPTURE, 0x0848)
- 
- REG32(MPAMF_ERR_MSI_MPAM, 0x00dc)
- REG32(MPAMF_ERR_MSI_ADDR_L, 0x00e0)
-@@ -310,6 +338,16 @@ typedef struct MpamMbwuMon {
-     bool frozen;
- } MpamMbwuMon;
- 
-+/*
-+ * One CSU monitor instance.  Occupancy is modelled as a snapshot of
-+ * the cache capacity scaled by the CPBM fraction of the filtered
-+ * PARTID, so readings track the configured CBM.
-+ */
-+typedef struct MpamCsuMon {
-+    uint32_t flt;
-+    uint32_t ctl;
-+} MpamCsuMon;
-+
- typedef struct Mpamf {
-     uint64_t idr;
-     uint32_t iidr;
-@@ -333,6 +371,7 @@ typedef struct Mpamf {
-     MpamfPerNrwId *per_nrw_id;
- 
-     MpamMbwuMon *mbwu_mons;
-+    MpamCsuMon *csu_mons;
- } Mpamf;
- 
- typedef struct MPAMMSCState {
-@@ -350,6 +389,8 @@ typedef struct MPAMMSCState {
-     uint8_t num_ris;
-     uint32_t num_mbwu_mon;
-     uint64_t bw_nominal_bps;
-+    uint32_t num_csu_mon;
-+    uint64_t csu_capacity;
- 
-     /*
-      * Wired-interrupt GSIVs the board assigned (INTID = SPI + 32).  Zero
-@@ -559,6 +600,36 @@ static uint64_t mpam_mbwu_value(MPAMMSCState *s, Mpamf *mf, MpamMbwuMon *m)
-     return v;
- }
- 
-+static MpamCsuMon *mpam_csu_mon(MPAMMSCState *s, Mpamf *mf)
-+{
-+    unsigned mon = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, MON_SEL);
-+
-+    if (mon >= s->num_csu_mon) {
-+        qemu_log_mask(LOG_GUEST_ERROR,
-+                      "MPAM: MON_SEL %d out of range (num-csu-mon %d)\n",
-+                      mon, s->num_csu_mon);
-+        mon = 0;
-+    }
-+    return &mf->csu_mons[mon];
-+}
-+
-+/*
-+ * Snapshot occupancy: the cache capacity scaled by the fraction of CPBM
-+ * portions the filtered PARTID is allowed to occupy.
-+ */
-+static uint32_t mpam_csu_value(MPAMMSCState *s, Mpamf *mf, MpamCsuMon *m)
-+{
-+    if (FIELD_EX32(m->ctl, MSMON_CFG_CSU_CTL, EN) &&
-+        FIELD_EX32(m->ctl, MSMON_CFG_CSU_CTL, MATCH_PARTID)) {
-+        uint32_t partid = FIELD_EX32(m->flt, MSMON_CFG_CSU_FLT, PARTID);
-+        uint32_t nrw = mpam_partid_to_intpartid(s, mf, partid);
-+        uint32_t cpbm = mf->per_nrw_id[nrw].cfg_cpbm[0];
-+
-+        return muldiv64(s->csu_capacity, ctpop32(cpbm), MPAM_CACHE_PART);
-+    }
-+    return 0;
-+}
-+
- typedef struct MPAMMSCMemState {
-     MPAMMSCState parent;
- } MPAMMSCMemState;
-@@ -683,6 +754,34 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
-             return 0;
-         }
-         return s->mon_sel;
-+    case A_MSMON_CFG_CSU_FLT:
-+        if (!mpam_has_csu_mon(mpamf)) {
-+            qemu_log_mask(LOG_UNIMP,
-+                "MPAM: Unexpected read of CSU_FLT with no CSU monitor\n");
-+            return 0;
-+        }
-+        return mpam_csu_mon(s, mpam_mon_ris(s))->flt;
-+    case A_MSMON_CFG_CSU_CTL:
-+        if (!mpam_has_csu_mon(mpamf)) {
-+            qemu_log_mask(LOG_UNIMP,
-+                "MPAM: Unexpected read of CSU_CTL with no CSU monitor\n");
-+            return 0;
-+        }
-+        return mpam_csu_mon(s, mpam_mon_ris(s))->ctl;
-+    case A_MSMON_CSU ... (A_MSMON_CSU + 3):
-+    {
-+        uint32_t v;
-+
-+        if (!mpam_has_csu_mon(mpamf)) {
-+            return 0;
-+        }
-+        v = mpam_csu_value(s, mpam_mon_ris(s),
-+                           mpam_csu_mon(s, mpam_mon_ris(s)));
-+
-+        /* VALUE is bits [30:0]; NRDY (bit 31) is never set. */
-+        return extract32(v, (offset - A_MSMON_CSU) * 8,
-+                         31 - (offset - A_MSMON_CSU) * 8);
-+    }
-     case A_MSMON_CFG_MBWU_FLT:
-         if (!mpam_has_mbwu_mon(mpamf)) {
-             qemu_log_mask(LOG_UNIMP,
-@@ -1241,12 +1340,35 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
-         return;
-     }
-     case A_MSMON_CAPT_EVNT:
--    case A_MSMON_CFG_CSU_FLT:
--    case A_MSMON_CFG_CSU_CTL:
-         qemu_log_mask(LOG_UNIMP,
--                      "MPAM: cache-usage monitoring not implemented (write %lx)\n",
-+                      "MPAM: Capture events not implemented (write %lx)\n",
-                       offset);
-         return;
-+    case A_MSMON_CFG_CSU_FLT:
-+    {
-+        /*
-+         * Only PARTID and a PMG up to PMG_MAX are writable;
-+         * HAS_XCL is not advertised.
-+         */
-+        mpam_csu_mon(s, mpam_mon_ris(s))->flt = value & MSMON_CFG_CSU_FLT_WRITE_MASK;
-+        return;
-+    }
-+    case A_MSMON_CFG_CSU_CTL:
-+        if (!mpam_has_csu_mon(mpamf)) {
-+            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected write to CSU_CTL with no CSU monitor\n");
-+            return;
-+        }
-+        mpam_csu_mon(s, mpam_mon_ris(s))->ctl =
-+            FIELD_DP32(value & MSMON_CFG_CSU_CTL_WRITE_MASK,
-+                       MSMON_CFG_CSU_CTL, TYPE, MSMON_CSU_TYPE);
-+        return;
-+    case A_MSMON_CSU:
-+        /*
-+         * MSMON_CSU is read-only (MPAMF_CSUMON_IDR.CSU_RO): writes are
-+         * ignored and the snapshot stays permanently ready (NRDY == 0).
-+         */
-+        return;
-     default:
-         qemu_log_mask(LOG_UNIMP,
-                       "MPAM: Write to unexpected register Addr %lx Value=%lx\n",
-@@ -1292,6 +1414,12 @@ static void mpam_msc_state_init(MPAMMSCState *s)
-         memset(mpamf->per_nrw_id, 0, sizeof(MpamfPerNrwId) * s->num_int_partid);
-         memset(mpamf->cfg_intpartid, 0, sizeof(uint32_t) * s->num_partid);
-         memset(mpamf->mbwu_mons, 0, sizeof(MpamMbwuMon) * s->num_mbwu_mon);
-+        memset(mpamf->csu_mons, 0, sizeof(MpamCsuMon) * s->num_csu_mon);
-+        for (int m = 0; m < s->num_csu_mon; m++) {
-+            /* TYPE is read-only and reports 0x43 for CSU monitors. */
-+            mpamf->csu_mons[m].ctl =
-+                FIELD_DP32(0, MSMON_CFG_CSU_CTL, TYPE, MSMON_CSU_TYPE);
-+        }
-         /*
-          * t0 is a virtual-clock timestamp; zero is a valid value (the
-          * clock starts at zero), so initialise it explicitly rather than
-@@ -1383,11 +1511,20 @@ static void mpam_msc_realize(DeviceState *dev, Error **errp)
-         error_setg(errp, "num-mbwu-mon must be in the range 1..%d", UINT16_MAX);
-         return;
-     }
-+    /*
-+     * NUM_MON (MPAMF_CSUMON_IDR) is a 16-bit count of monitor
-+     * instances, so UINT16_MAX is the largest value it can encode.
-+     */
-+    if (s->num_csu_mon > UINT16_MAX) {
-+        error_setg(errp, "num-csu-mon must be <= %d", UINT16_MAX);
-+        return;
-+    }
-     s->mpamf = g_new0(Mpamf, s->num_ris);
-     for (int i = 0; i < s->num_ris; i++) {
-         s->mpamf[i].per_nrw_id = g_new0(MpamfPerNrwId, s->num_int_partid);
-         s->mpamf[i].cfg_intpartid = g_new0(uint32_t, s->num_partid);
-         s->mpamf[i].mbwu_mons = g_new0(MpamMbwuMon, s->num_mbwu_mon);
-+        s->mpamf[i].csu_mons = g_new0(MpamCsuMon, s->num_csu_mon);
-     }
- 
-     memory_region_init_io(&s->mr, OBJECT(s), &mpam_msc_ops, s, "mpam_msc",
-@@ -1507,6 +1644,17 @@ static void mpam_msc_cache_realize(DeviceState *dev, Error **errp)
-     for (int i = 0; i < s->num_ris; i++) {
-         Mpamf *mpamf = &s->mpamf[i];
- 
-+        if (s->num_csu_mon) {
-+            mpamf->msmon_idr = FIELD_DP32(mpamf->msmon_idr,
-+                                          MPAMF_MSMON_IDR, MSMON_CSU, 1);
-+            mpamf->csumon_idr = FIELD_DP32(mpamf->csumon_idr,
-+                                           MPAMF_CSUMON_IDR, NUM_MON,
-+                                           s->num_csu_mon);
-+            /* The snapshot is never writable: report it read-only. */
-+            mpamf->csumon_idr = FIELD_DP32(mpamf->csumon_idr,
-+                                           MPAMF_CSUMON_IDR, CSU_RO, 1);
-+        }
-+
-         mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_CPOR_PART, 1);
-         mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_CCAP_PART, 1);
-         mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_PRI_PART, 1);
-@@ -1544,6 +1692,9 @@ static const Property mpam_msc_props[] = {
-     DEFINE_PROP_UINT32("num-mbwu-mon", MPAMMSCState, num_mbwu_mon, 8),
-     DEFINE_PROP_UINT64("bw-nominal-bps", MPAMMSCState, bw_nominal_bps,
-                        10000000000ULL),  /* 10 GB/s default bandwidth */
-+    DEFINE_PROP_UINT32("num-csu-mon", MPAMMSCState, num_csu_mon, 4),
-+    DEFINE_PROP_UINT64("csu-capacity-bytes", MPAMMSCState, csu_capacity,
-+                       32 * MiB),
-     DEFINE_PROP_UINT32("err-gsiv", MPAMMSCState, err_gsiv, 0),
-     DEFINE_PROP_UINT32("oflow-gsiv", MPAMMSCState, oflow_gsiv, 0),
-     DEFINE_PROP_UINT16("node", MPAMMSCState, node, UINT16_MAX),
-diff --git a/hw/arm/virt.c b/hw/arm/virt.c
-index a8def4a5e2..b46a980129 100644
---- a/hw/arm/virt.c
-+++ b/hw/arm/virt.c
-@@ -2230,6 +2230,18 @@ static void create_mpam_msc_cache(VirtMachineState *vms,
-     int err_spi, oflow_spi;
-     DeviceState *dev;
- 
-+    CPUCoreCaches caches[CPU_MAX_CACHES];
-+    unsigned int num_caches;
-+    uint32_t csu_capacity = 0;
-+
-+    num_caches = virt_get_caches(vms, caches);
-+    for (unsigned int c = 0; c < num_caches; c++) {
-+        if (caches[c].level == level && caches[c].type == UNIFIED_CACHE) {
-+            csu_capacity = caches[c].size;
-+            break;
-+        }
-+    }
-+
-     /*
-      * One MSC per level, one RIS instance per cache: a single MSC
-      * covering several instances of a resource is the shape of
-@@ -2247,6 +2259,9 @@ static void create_mpam_msc_cache(VirtMachineState *vms,
-                              &error_fatal);
-     object_property_set_uint(OBJECT(dev), "cpu", 0, &error_fatal);
-     mpam_msc_assign_irqs(dev, &err_spi, &oflow_spi, next_spi);
-+    /* Occupancy model: usage = capacity scaled by the CPBM fraction */
-+    object_property_set_uint(OBJECT(dev), "csu-capacity-bytes",
-+                             csu_capacity, &error_fatal);
-     mpam_msc_realize_and_wire(vms, dev, err_spi, oflow_spi, base);
- }
- 
--- 
-2.34.1
-
+Thanks,
+Jin Qi
 

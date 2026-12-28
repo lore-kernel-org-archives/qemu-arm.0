@@ -1,56 +1,101 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9EB7606A31A
-	for <qemu-arm@archiver.kernel.org>; Sat, 26 Dec 2026 13:07:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6E6D606A31F
+	for <qemu-arm@archiver.kernel.org>; Mon, 28 Dec 2026 12:33:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=e5zsVUu3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XuT9IvcA
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xhRTY-0002BL-96; Sat, 26 Dec 2026 08:06:22 -0500
+	id 1xi9uK-0005uL-Rr; Mon, 28 Dec 2026 07:32:57 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <chieokure@proton.me>)
- id 1xhJSW-0003wG-DA
- for qemu-arm@nongnu.org; Fri, 25 Dec 2026 23:32:45 -0500
-Received: from mail-07.mail-europe.com ([37.187.220.204])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <chieokure@proton.me>)
- id 1xhJSS-0003CE-RE
- for qemu-arm@nongnu.org; Fri, 25 Dec 2026 23:32:44 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
- s=protonmail2; t=1798259547; x=1798518747;
- bh=+JJeGCS3uIav2JyeeaFazlOhviIyiff18KJO2xLhY5s=;
- h=Date:To:From:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
- Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
- b=e5zsVUu38WMuMiu4vQDD6PnY1d4Lls5wZf7SZ1TG81LutKp9OiI67W1bdUme0MRyk
- 1AlOPvtJXvO3hcMEka4/Gbbzem5l89qv5Ki6zI780nRSeN9K+fQiB+ziQyvfgGB/0B
- DJOOrqP43gpPddEWWN+MlWvhntYxhhTf5U5QvPAhkw4xF/NtOqElmHF1SOVC+UDWxU
- 48AzrcwaYl0JC9aNj+YIl+tWjX4kAsm0cgxxlXXFVinR5SflSPmD7NFdXh3u+giCrB
- Q5qSiqRWGRCy4KFLs1wcpLaSWhvedp1x7/tZ2k0r+aZmShfxIrbs2HJRnpzayC3eHA
- am4Cfo997CXHg==
-Date: Sat, 26 Dec 2026 04:32:25 +0000
-To: "qemu-arm@nongnu.org" <qemu-arm@nongnu.org>
-From: chieokure <chieokure@proton.me>
-Subject: [PATCH] hw/arm/virt: Scale down highmem_mmio size/base with IPA size
-Message-ID: <Kd23V16vFY0a_gmsjPsGH0MbzU6YegNUs8JB-Ujd_QMyEmnFA_bn5OV5rJQvNuWkdI5O9KdPiujl4EENG4l8-itdtciKYAmhYM61d1krqoE=@proton.me>
-Feedback-ID: 196864858:user:proton
-X-Pm-Message-ID: bf364cf185dfb8b6c8af96d7004ba95c10dc0221
+ (Exim 4.90_1) (envelope-from <haseebashraf091@gmail.com>)
+ id 1xi9uJ-0005u5-8v
+ for qemu-arm@nongnu.org; Mon, 28 Dec 2026 07:32:55 -0500
+Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <haseebashraf091@gmail.com>)
+ id 1xi9uG-0007BP-Pj
+ for qemu-arm@nongnu.org; Mon, 28 Dec 2026 07:32:54 -0500
+Received: by mail-wm1-x335.google.com with SMTP id
+ 5b1f17b1804b1-4bcb9d0f8c0so38297365e9.0
+ for <qemu-arm@nongnu.org>; Mon, 28 Dec 2026 04:32:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798461170; x=1799065970; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=evPj3PjkwdiL3HMrGyc1e7C4lwDYQ8UGpGdKFxKcdcQ=;
+ b=XuT9IvcAJqGUMwXUic2/HWdymjF5mTW3QhpDqO26u90r6GrbeV9HxTgYJrn0peG/LH
+ keMk+k8E0LmMxYgdVQuO2275dA3n84gAnmBR8bjXqgjWAR3WwNyJmKnj2t3uzDmredDC
+ G+mMkJjopcjxDErImmPZ55m1HpaVvCBQLBUyM1O44CtNZ/JjL1Qj9cT3/kHOwvgrmMzz
+ 7Sac0iwtoS1Db6J5Doz8ROjj7M+qaljl16d30bcWoXB0SUgSKeQWk40DXOApl8ElYV1G
+ mM+KJWw1T/1lb3qDr3OzzfSo6SYY+Yk2lSl3daf5f2Nv8WnB5hSqEg/IAJxbZSP/VoXb
+ dl0w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798461170; x=1799065970;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=evPj3PjkwdiL3HMrGyc1e7C4lwDYQ8UGpGdKFxKcdcQ=;
+ b=FbRctTqyNB3J7iyur9Jhm/HgdY2YLf/aMVgJGEjMUMx0JfQeccBMwyU4A8ddSbXMGA
+ neWFfKAJH79nTHzmWhEeuJ/ESmRNJU6PDqlI9EEhe7SiC5csP5Hk1pQd9VelpLNfTYYh
+ VY/pZU0lqzlll5XIeBP3IY0TiLVtDHRMlYdLi8+Kj26dZvoiIn5oN7f++T2469LQcz8w
+ 13oQndJA6pMNT2EdqbfIxUgsHOn5o4KkHPrrYwI3SlHhV7MB2fgIKS3X7vBcmmmmOrgS
+ jpdl+9zkDLwq8KLHHYsl30YLMC7sV0ZHsjEIiE40Ue/kY8JmqtwqGOQwg2t67DuUY2br
+ Xe/g==
+X-Forwarded-Encrypted: i=1;
+ AL+hErH/8QbLujYJvf2sUaEwyGwj5rtRjq0MdxFfy/CjdBc+u4poiyc2R1X39cyFSryGGHpbqUuWZLcXGA==@nongnu.org
+X-Gm-Message-State: AB4q+uFGmoMDmqVZp4JsHFEBAAwzzi3OQlu3plRAxgraV8hqN5CC+RX8
+ ZwEkPTT476GrwGm8wuij5wYgIEeeaePRaKJkOXGmuyOc6p+kPK987jmQ
+X-Gm-Gg: AZFdTZcX/8uGHebfFQWfbndM4EC6Fuyfb4iKwGF50VxIScexrOMbXy4QefqH5jFWx4T
+ m0CVN0xMPr0STGfh74TlMubZTZhW9OoGra/VNZrV9Tnfz/j2+eEDoXSZ9KO+qsesLLdKnrfeJ/6
+ poFXkohRTXY6IkGAts9MCCXFOLxr36gBmP5y5EfWSb32vYyFydQjHneN4jHMMCQITnTLXTyhNO9
+ 0lGIOupBX0nGaFx7Cal64GVcqV1EksSVO3gx+IMQ4Gw/whKvcl0DNm7qzFpAzBvKwRb/uu5RSDt
+ TZ9cd/z0a1eafy5KdpMfks7WZDClpxeTpRf7Bda2p/OtSClWZ/WRKcw7GEMtvz8bAyOXLv9mIMc
+ dul9EAWEGNloowNylTv9KMNTYPCZudmwYt4/nREHcBbkOGQQMC5UhU3P0ioaPaxryu6GFsSoG22
+ 7yNLJXuTK9rstg+GuvRsjz00aaG2E/WCLtvvzbgGgh4pq54ZJW99S84plBc9dCC+q5ds0zl4HJ+
+ Zk0r0s7f/5cRm975jH8z839Pk6Tzzy5v+irkTs9JDa8L8wptfK4DaJ203zl0rKILGhopQu5okxL
+ 5bBUBEaycGmVYbh7TF983+2uIo0RdWhTOY+0+zJU+WfpTVJnK9Otg79XA/Xh5YnaULHBqsQAKad
+ K/YehwiaNj5Qmz4E=
+X-Received: by 2002:a05:600c:c494:b0:4bd:9136:4190 with SMTP id
+ 5b1f17b1804b1-4bdcf8ab589mr298022435e9.11.1798461170263; 
+ Mon, 28 Dec 2026 04:32:50 -0800 (PST)
+Received: from PKL-HASEEBA-LT.. ([223.123.13.2])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bf2bab3baesm299542675e9.9.2026.12.28.04.32.46
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 28 Dec 2026 04:32:49 -0800 (PST)
+From: Haseeb Ashraf <haseebashraf091@gmail.com>
+To: Peter Maydell <peter.maydell@linaro.org>,
+	qemu-arm@nongnu.org
+Cc: Haseeb Ashraf <haseeb.ashraf@siemens.com>,
+ Eric Auger <eric.auger@redhat.com>, Marc Zyngier <maz@kernel.org>,
+ Mohamed Mediouni <mohamed@unpredictable.fr>,
+ Khushit Shah <khushit.shah@nutanix.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Paolo Bonzini <pbonzini@redhat.com>,
+ Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>, qemu-devel@nongnu.org,
+ kvm@vger.kernel.org
+Subject: [PATCH v4 0/3] hw/arm/virt: Add a vhe option for nested virtualization
+Date: Mon, 28 Dec 2026 17:32:40 +0500
+Message-ID: <20261228123243.560011-1-haseebashraf091@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/alternative;
- boundary="b1=_CH0MEcK06yiidJFiw7qYrnpdXMcOoII7JrNuklcKKU"
-Received-SPF: pass client-ip=37.187.220.204; envelope-from=chieokure@proton.me;
- helo=mail-07.mail-europe.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::335;
+ envelope-from=haseebashraf091@gmail.com; helo=mail-wm1-x335.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Sat, 26 Dec 2026 08:06:06 -0500
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,291 +106,146 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---b1=_CH0MEcK06yiidJFiw7qYrnpdXMcOoII7JrNuklcKKU
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: base64
+From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 
-Rml4ZXMgbWFjaGluZXMgd2l0aCBJUEE8NDAgZmFsbGluZyBiYWNrIHRvIDMyIGJpdCBtYXBwaW5n
-IGJlY2F1c2UgdGhlIGRlZmF1bHQgYmFzZStzaXplIGlzIGdyZWF0ZXIgdGhhbiB0aGUgYWRkcmVz
-cyBzcGFjZS4KCk5vdGU6IFRoaXMgYWxzbyByZW1vdmVzIHRoZSAiaGlnaG1lbS1tbWlvLXNpemUg
-Y2Fubm90IGJlIHNldCB0byBhIGxvd2VyIHZhbHVlIHRoYW4gdGhlIGRlZmF1bHQiIGNoZWNrLCBk
-dWUgdG8gdGhlIGRlZmF1bHQgbm8gbG9uZ2VyIGJlaW5nIHN0YXRpYy4gQWx0ZXJuYXRpdmVseSwg
-aXQgY2FuIGJlIHJlLWltcGxlbWVudGVkIGluIHZpcnRfc2V0X21lbW1hcCwgYnV0IEkgY291bGRu
-J3QgZmluZCBhbnl0aGluZyB0aGF0IHJlbGllcyBvbiB0aGlzIGNoZWNrLiBMZXQgbWUga25vdyBh
-bmQgSSBjYW4gcmV2aXNlLgoKU2lnbmVkLW9mZi1ieTogY2hpZW9rdXJlIDxjaGllb2t1cmVAcHJv
-dG9uLm1lPgoKZGlmZiAtLWdpdCBhL2RvY3Mvc3lzdGVtL2FybS92aXJ0LnJzdCBiL2RvY3Mvc3lz
-dGVtL2FybS92aXJ0LnJzdAppbmRleCA1ZjZkZDE3OTc4Li4xOWRmYWM0NTZkIDEwMDY0NAotLS0g
-YS9kb2NzL3N5c3RlbS9hcm0vdmlydC5yc3QKKysrIGIvZG9jcy9zeXN0ZW0vYXJtL3ZpcnQucnN0
-CkBAIC0xNDksOCArMTQ5LDggQEAgaGlnaG1lbS1tbWlvClRoZSBkZWZhdWx0IGlzIGBgb25gYC4K
-CmhpZ2htZW0tbW1pby1zaXplCi0gU2V0IHRoZSBoaWdoIG1lbW9yeSByZWdpb24gc2l6ZSBmb3Ig
-UENJIE1NSU8uIE11c3QgYmUgYSBwb3dlciBvZiAyIGFuZAotIGdyZWF0ZXIgdGhhbiBvciBlcXVh
-bCB0byB0aGUgZGVmYXVsdCBzaXplICg1MTJHKS4KKyBTZXQgdGhlIGhpZ2ggbWVtb3J5IHJlZ2lv
-biBzaXplIGZvciBQQ0kgTU1JTy4gTXVzdCBiZSBhIHBvd2VyIG9mIDIuCisgSWYgbm90IHNldCwg
-dGhlIGRlZmF1bHQgaXMgaGFsZiBvZiB0aGUgbWFjaGluZSdzIElQQSBzcGFjZSwgY2FwcGVkIGF0
-IDUxMkcuCgpnaWMtdmVyc2lvbgpTcGVjaWZ5IHRoZSB2ZXJzaW9uIG9mIHRoZSBHZW5lcmljIElu
-dGVycnVwdCBDb250cm9sbGVyIChHSUMpIHRvIHByb3ZpZGUuCmRpZmYgLS1naXQgYS9ody9hcm0v
-dmlydC5jIGIvaHcvYXJtL3ZpcnQuYwppbmRleCAwYjExZjdlMzI4Li5iY2ZhOWM2YjdiIDEwMDY0
-NAotLS0gYS9ody9hcm0vdmlydC5jCisrKyBiL2h3L2FybS92aXJ0LmMKQEAgLTIzMSw4ICsyMzEs
-OSBAQCBzdGF0aWMgY29uc3QgTWVtTWFwRW50cnkgYmFzZV9tZW1tYXBbXSA9IHsKKiBIaWdobWVt
-IElPIFJlZ2lvbnM6IFRoaXMgbWVtb3J5IG1hcCBpcyBmbG9hdGluZywgbG9jYXRlZCBhZnRlciB0
-aGUgUkFNLgoqIEVhY2ggTWVtTWFwRW50cnkgYmFzZSAoR1BBKSB3aWxsIGJlIGR5bmFtaWNhbGx5
-IGNvbXB1dGVkLCBkZXBlbmRpbmcgb24gdGhlCiogdG9wIG9mIHRoZSBSQU0sIHNvIHRoYXQgaXRz
-IGJhc2UgZ2V0IHRoZSBzYW1lIGFsaWdubWVudCBhcyB0aGUgc2l6ZSwKLSAqIGllLiBhIDUxMkdp
-QiBlbnRyeSB3aWxsIGJlIGFsaWduZWQgb24gYSA1MTJHaUIgYm91bmRhcnkuIElmIHRoZXJlIGlz
-Ci0gKiBsZXNzIHRoYW4gMjU2R2lCIG9mIFJBTSwgdGhlIGZsb2F0aW5nIGFyZWEgc3RhcnRzIGF0
-IHRoZSAyNTZHaUIgbWFyay4KKyAqIGllLiBhIDUxMkdpQiBlbnRyeSB3aWxsIGJlIGFsaWduZWQg
-b24gYSA1MTJHaUIgYm91bmRhcnkuIFRoZSBmbG9hdGluZworICogYXJlYSBzdGFydHMgYWZ0ZXIg
-dGhlIFJBTSwgYnV0IG5ldmVyIGJlbG93IGEgcXVhcnRlciBvZiB0aGUgSVBBIHNwYWNlLAorICog
-Y2FwcGVkIGF0IDI1NkdpQi4KKiBOb3RlIHRoZSBleHRlbmRlZF9tZW1tYXAgaXMgc2l6ZWQgc28g
-dGhhdCBpdCBldmVudHVhbGx5IGFsc28gaW5jbHVkZXMgdGhlCiogYmFzZV9tZW1tYXAgZW50cmll
-cyAoVklSVF9ISUdIX0dJQ19SRURJU1QyIGluZGV4IGlzIGdyZWF0ZXIgdGhhbiB0aGUgbGFzdAoq
-IGluZGV4IG9mIGJhc2VfbWVtbWFwKS4KQEAgLTI1NDEsNiArMjU0Miw3IEBAIHN0YXRpYyB2b2lk
-IHZpcnRfc2V0X21lbW1hcChWaXJ0TWFjaGluZVN0YXRlICp2bXMsIGludCBwYV9iaXRzKQp7Ck1h
-Y2hpbmVTdGF0ZSAqbXMgPSBNQUNISU5FKHZtcyk7Cmh3YWRkciBiYXNlLCBkZXZpY2VfbWVtb3J5
-X2Jhc2UsIGRldmljZV9tZW1vcnlfc2l6ZSwgbWVtdG9wOworIGh3YWRkciBoaWdobWVtX2Zsb29y
-OwppbnQgaTsKCnZtcy0+bWVtbWFwID0gZXh0ZW5kZWRfbWVtbWFwOwpAQCAtMjU2MywxMiArMjU2
-NSwyNSBAQCBzdGF0aWMgdm9pZCB2aXJ0X3NldF9tZW1tYXAoVmlydE1hY2hpbmVTdGF0ZSAqdm1z
-LCBpbnQgcGFfYml0cykKcGFfYml0cyA9IDMyOwp9CgorIC8qIGV4dGVuZGVkX21lbW1hcCBpcyBh
-IHByb2Nlc3MgZ2xvYmFsLCByZXNldCBpdCAqLworIGlmICghdm1zLT5oaWdobWVtX21taW9fc2l6
-ZV9zZXQpIHsKKyBleHRlbmRlZF9tZW1tYXBbVklSVF9ISUdIX1BDSUVfTU1JT10uc2l6ZSA9IERF
-RkFVTFRfSElHSF9QQ0lFX01NSU9fU0laRTsKKyB9CisKKyAvKiBTY2FsZSB0aGUgaGlnaCBQQ0ll
-IE1NSU8gd2luZG93IGZvciBtYWNoaW5lcyB3aXRoIHNtYWxsZXIgSVBBIHNwYWNlcyAqLworIGlm
-ICghdm1zLT5oaWdobWVtX21taW9fc2l6ZV9zZXQgJiYgcGFfYml0cyA+IDMyICYmIHBhX2JpdHMg
-PCA0MCkgeworIGV4dGVuZGVkX21lbW1hcFtWSVJUX0hJR0hfUENJRV9NTUlPXS5zaXplID4+PSAo
-NDAgLSBwYV9iaXRzKTsKKyB9CisKLyoKKiBXZSBjb21wdXRlIHRoZSBiYXNlIG9mIHRoZSBoaWdo
-IElPIHJlZ2lvbiBkZXBlbmRpbmcgb24gdGhlCiogYW1vdW50IG9mIGluaXRpYWwgYW5kIGRldmlj
-ZSBtZW1vcnkuIFRoZSBkZXZpY2UgbWVtb3J5IHN0YXJ0L3NpemUKLSAqIGlzIGFsaWduZWQgb24g
-MUdpQi4gV2UgbmV2ZXIgcHV0IHRoZSBoaWdoIElPIHJlZ2lvbiBiZWxvdyAyNTZHaUIKLSAqIHNv
-IHRoYXQgaWYgbWF4cmFtX3NpemUgaXMgPCAyNTVHaUIgd2Uga2VlcCB0aGUgbGVnYWN5IG1lbW9y
-eSBtYXAuCi0gKiBUaGUgZGV2aWNlIHJlZ2lvbiBzaXplIGFzc3VtZXMgMUdpQiBwYWdlIG1heCBh
-bGlnbm1lbnQgcGVyIHNsb3QuCisgKiBpcyBhbGlnbmVkIG9uIDFHaUIsIGFuZCB0aGUgZGV2aWNl
-IHJlZ2lvbiBzaXplIGFzc3VtZXMgMUdpQiBwYWdlCisgKiBtYXggYWxpZ25tZW50IHBlciBzbG90
-LgorICoKKyAqIFRoZSBoaWdoIElPIHJlZ2lvbiBpcyBuZXZlciBwbGFjZWQgYmVsb3cgYSBxdWFy
-dGVyIG9mIHRoZSBJUEEKKyAqIHNwYWNlLCBjYXBwZWQgYXQgMjU2R2lCLiBJZiBtYXhyYW1fc2l6
-ZSBpcyBiZWxvdyB0aGlzIHZhbHVlLAorICogd2Uga2VlcCB0aGUgbGVnYWN5IG1lbW9yeSBtYXAu
-CiovCmRldmljZV9tZW1vcnlfYmFzZSA9ClJPVU5EX1VQKHZtcy0+bWVtbWFwW1ZJUlRfTUVNXS5i
-YXNlICsgbXMtPnJhbV9zaXplLCBHaUIpOwpAQCAtMjU4NSw4ICsyNjAwLDEyIEBAIHN0YXRpYyB2
-b2lkIHZpcnRfc2V0X21lbW1hcChWaXJ0TWFjaGluZVN0YXRlICp2bXMsIGludCBwYV9iaXRzKQpl
-cnJvcl9yZXBvcnQoIm1heG1lbS9zbG90cyB0b28gaHVnZSIpOwpleGl0KEVYSVRfRkFJTFVSRSk7
-Cn0KLSBpZiAoYmFzZSA8IHZtcy0+bWVtbWFwW1ZJUlRfTUVNXS5iYXNlICsgTEVHQUNZX1JBTUxJ
-TUlUX0JZVEVTKSB7Ci0gYmFzZSA9IHZtcy0+bWVtbWFwW1ZJUlRfTUVNXS5iYXNlICsgTEVHQUNZ
-X1JBTUxJTUlUX0JZVEVTOworIGhpZ2htZW1fZmxvb3IgPSB2bXMtPm1lbW1hcFtWSVJUX01FTV0u
-YmFzZSArIExFR0FDWV9SQU1MSU1JVF9CWVRFUzsKKyBpZiAocGFfYml0cyA+IDMyICYmIHBhX2Jp
-dHMgPCA0MCkgeworIGhpZ2htZW1fZmxvb3IgPSBoaWdobWVtX2Zsb29yID4+ICg0MCAtIHBhX2Jp
-dHMpOworIH0KKyBpZiAoYmFzZSA8IGhpZ2htZW1fZmxvb3IpIHsKKyBiYXNlID0gaGlnaG1lbV9m
-bG9vcjsKfQoKLyogV2Uga25vdyBmb3Igc3VyZSB0aGF0IGF0IGxlYXN0IHRoZSBtZW1vcnkgZml0
-cyBpbiB0aGUgUEEgc3BhY2UgKi8KQEAgLTMzOTEsNiArMzQxMCw3IEBAIHN0YXRpYyB2b2lkIHZp
-cnRfc2V0X2hpZ2htZW1fbW1pb19zaXplKE9iamVjdCAqb2JqLCBWaXNpdG9yICp2LApjb25zdCBj
-aGFyICpuYW1lLCB2b2lkICpvcGFxdWUsCkVycm9yICoqZXJycCkKeworIFZpcnRNYWNoaW5lU3Rh
-dGUgKnZtcyA9IFZJUlRfTUFDSElORShvYmopOwp1aW50NjRfdCBzaXplOwoKaWYgKCF2aXNpdF90
-eXBlX3NpemUodiwgbmFtZSwgJnNpemUsIGVycnApKSB7CkBAIC0zNDAyLDE0ICszNDIyLDcgQEAg
-c3RhdGljIHZvaWQgdmlydF9zZXRfaGlnaG1lbV9tbWlvX3NpemUoT2JqZWN0ICpvYmosIFZpc2l0
-b3IgKnYsCnJldHVybjsKfQoKLSBpZiAoc2l6ZSA8IERFRkFVTFRfSElHSF9QQ0lFX01NSU9fU0la
-RSkgewotIGNoYXIgKnN6ID0gc2l6ZV90b19zdHIoREVGQVVMVF9ISUdIX1BDSUVfTU1JT19TSVpF
-KTsKLSBlcnJvcl9zZXRnKGVycnAsICJoaWdobWVtLW1taW8tc2l6ZSBjYW5ub3QgYmUgc2V0IHRv
-IGEgbG93ZXIgdmFsdWUgIgotICJ0aGFuIHRoZSBkZWZhdWx0ICglcykiLCBzeik7Ci0gZ19mcmVl
-KHN6KTsKLSByZXR1cm47Ci0gfQotCisgdm1zLT5oaWdobWVtX21taW9fc2l6ZV9zZXQgPSB0cnVl
-OwpleHRlbmRlZF9tZW1tYXBbVklSVF9ISUdIX1BDSUVfTU1JT10uc2l6ZSA9IHNpemU7Cn0KCmRp
-ZmYgLS1naXQgYS9pbmNsdWRlL2h3L2FybS92aXJ0LmggYi9pbmNsdWRlL2h3L2FybS92aXJ0LmgK
-aW5kZXggMjJlNjZkMWExMS4uMjhhODhhYTNkYSAxMDA2NDQKLS0tIGEvaW5jbHVkZS9ody9hcm0v
-dmlydC5oCisrKyBiL2luY2x1ZGUvaHcvYXJtL3ZpcnQuaApAQCAtMTcxLDYgKzE3MSw3IEBAIHN0
-cnVjdCBWaXJ0TWFjaGluZVN0YXRlIHsKYm9vbCBoaWdobWVtX2N4bDsKYm9vbCBoaWdobWVtX2Vj
-YW07CmJvb2wgaGlnaG1lbV9tbWlvOworIGJvb2wgaGlnaG1lbV9tbWlvX3NpemVfc2V0Owpib29s
-IGhpZ2htZW1fcmVkaXN0czsKYm9vbCB0Y2dfaXRzOwpib29sIHZpcnQ7
+Hi,
 
---b1=_CH0MEcK06yiidJFiw7qYrnpdXMcOoII7JrNuklcKKU
-Content-Type: text/html; charset=utf-8
-Content-Transfer-Encoding: base64
+KVM presents a VHE-only EL2 (HCR_EL2.E2H RES1) to a nested guest unless
+KVM_ARM_VCPU_HAS_EL2_E2H0 is requested at vCPU initialization.  Guest
+hypervisors which only support nVHE, such as Xen, cannot run in that
+mode.  This series adds a tristate vhe option to the virt machine:
 
-PGRpdj48c3Bhbj5GaXhlcyBtYWNoaW5lcyB3aXRoIElQQSZsdDs0MCBmYWxsaW5nIGJhY2sgdG8g
-MzIgYml0IG1hcHBpbmcgYmVjYXVzZSB0aGUgZGVmYXVsdCBiYXNlK3NpemUgaXMgZ3JlYXRlciB0
-aGFuIHRoZSBhZGRyZXNzIHNwYWNlLjwvc3Bhbj48L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWls
-eTogQXJpYWwsIHNhbnMtc2VyaWY7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAw
-KTsgYmFja2dyb3VuZC1jb2xvcjogcmdiKDI1NSwgMjU1LCAyNTUpOyI+PHNwYW4+PGJyPjwvc3Bh
-bj48L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWlseTogQXJpYWwsIHNhbnMtc2VyaWY7IGZvbnQt
-c2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgYmFja2dyb3VuZC1jb2xvcjogcmdiKDI1
-NSwgMjU1LCAyNTUpOyI+PHNwYW4+Tm90ZTogVGhpcyBhbHNvIHJlbW92ZXMgdGhlICI8c3Bhbj48
-c3Bhbj48c3Bhbj5oaWdobWVtLW1taW8tc2l6ZSBjYW5ub3QgYmUgc2V0IHRvIGEgbG93ZXIgdmFs
-dWUgPC9zcGFuPjwvc3Bhbj48c3Bhbj48c3Bhbj50aGFuIHRoZSBkZWZhdWx0IiBjaGVjaywgZHVl
-IHRvIHRoZSBkZWZhdWx0IG5vIGxvbmdlciBiZWluZyBzdGF0aWMuIEFsdGVybmF0aXZlbHksIGl0
-IGNhbiBiZSByZS1pbXBsZW1lbnRlZCBpbiZuYnNwOzxzcGFuPjxzcGFuPnZpcnRfc2V0X21lbW1h
-cDwvc3Bhbj48L3NwYW4+LCBidXQgSSBjb3VsZG4ndCBmaW5kIGFueXRoaW5nIHRoYXQgcmVsaWVz
-IG9uIHRoaXMgY2hlY2suIExldCBtZSBrbm93IGFuZCBJIGNhbiByZXZpc2UuPC9zcGFuPjwvc3Bh
-bj48L3NwYW4+PC9zcGFuPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+PHNwYW4+U2lnbmVkLW9m
-Zi1ieTogY2hpZW9rdXJlICZsdDs8YSB0YXJnZXQ9Il9ibGFuayIgcmVsPSJub3JlZmVycmVyIG5v
-Zm9sbG93IG5vb3BlbmVyIiBocmVmPSJtYWlsdG86Y2hpZW9rdXJlQHByb3Rvbi5tZSI+Y2hpZW9r
-dXJlQHByb3Rvbi5tZTwvYT4mZ3Q7Jm5ic3A7ICZuYnNwOzwvc3Bhbj48L2Rpdj48ZGl2IHN0eWxl
-PSJmb250LWZhbWlseTogQXJpYWwsIHNhbnMtc2VyaWY7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6
-IHJnYigwLCAwLCAwKTsgYmFja2dyb3VuZC1jb2xvcjogcmdiKDI1NSwgMjU1LCAyNTUpOyI+PHNw
-YW4+PGRpdj48YnI+PC9kaXY+PGRpdj48c3Bhbj5kaWZmIC0tZ2l0IGEvZG9jcy9zeXN0ZW0vYXJt
-L3ZpcnQucnN0IGIvZG9jcy9zeXN0ZW0vYXJtL3ZpcnQucnN0PC9zcGFuPjwvZGl2PjxkaXY+PHNw
-YW4+aW5kZXggNWY2ZGQxNzk3OC4uMTlkZmFjNDU2ZCAxMDA2NDQ8L3NwYW4+PC9kaXY+PGRpdj48
-c3Bhbj4tLS0gYS9kb2NzL3N5c3RlbS9hcm0vdmlydC5yc3Q8L3NwYW4+PC9kaXY+PGRpdj48c3Bh
-bj4rKysgYi9kb2NzL3N5c3RlbS9hcm0vdmlydC5yc3Q8L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj5A
-QCAtMTQ5LDggKzE0OSw4IEBAIGhpZ2htZW0tbW1pbzwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFuPiZu
-YnNwOyAmbmJzcDtUaGUgZGVmYXVsdCBpcyBgYG9uYGAuPC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+
-Jm5ic3A7PC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+Jm5ic3A7aGlnaG1lbS1tbWlvLXNpemU8L3Nw
-YW4+PC9kaXY+PGRpdj48c3Bhbj4tICZuYnNwO1NldCB0aGUgaGlnaCBtZW1vcnkgcmVnaW9uIHNp
-emUgZm9yIFBDSSBNTUlPLiBNdXN0IGJlIGEgcG93ZXIgb2YgMiBhbmQ8L3NwYW4+PC9kaXY+PGRp
-dj48c3Bhbj4tICZuYnNwO2dyZWF0ZXIgdGhhbiBvciBlcXVhbCB0byB0aGUgZGVmYXVsdCBzaXpl
-ICg1MTJHKS48L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4rICZuYnNwO1NldCB0aGUgaGlnaCBtZW1v
-cnkgcmVnaW9uIHNpemUgZm9yIFBDSSBNTUlPLiBNdXN0IGJlIGEgcG93ZXIgb2YgMi48L3NwYW4+
-PC9kaXY+PGRpdj48c3Bhbj4rICZuYnNwO0lmIG5vdCBzZXQsIHRoZSBkZWZhdWx0IGlzIGhhbGYg
-b2YgdGhlIG1hY2hpbmUncyBJUEEgc3BhY2UsIGNhcHBlZCBhdCA1MTJHLjwvc3Bhbj48L2Rpdj48
-ZGl2PjxzcGFuPiZuYnNwOzwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFuPiZuYnNwO2dpYy12ZXJzaW9u
-PC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+Jm5ic3A7ICZuYnNwO1NwZWNpZnkgdGhlIHZlcnNpb24g
-b2YgdGhlIEdlbmVyaWMgSW50ZXJydXB0IENvbnRyb2xsZXIgKEdJQykgdG8gcHJvdmlkZS48L3Nw
-YW4+PC9kaXY+PGRpdj48c3Bhbj5kaWZmIC0tZ2l0IGEvaHcvYXJtL3ZpcnQuYyBiL2h3L2FybS92
-aXJ0LmM8L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj5pbmRleCAwYjExZjdlMzI4Li5iY2ZhOWM2Yjdi
-IDEwMDY0NDwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFuPi0tLSBhL2h3L2FybS92aXJ0LmM8L3NwYW4+
-PC9kaXY+PGRpdj48c3Bhbj4rKysgYi9ody9hcm0vdmlydC5jPC9zcGFuPjwvZGl2PjxkaXY+PHNw
-YW4+QEAgLTIzMSw4ICsyMzEsOSBAQCBzdGF0aWMgY29uc3QgTWVtTWFwRW50cnkgYmFzZV9tZW1t
-YXBbXSA9IHs8L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4mbmJzcDsgKiBIaWdobWVtIElPIFJlZ2lv
-bnM6IFRoaXMgbWVtb3J5IG1hcCBpcyBmbG9hdGluZywgbG9jYXRlZCBhZnRlciB0aGUgUkFNLjwv
-c3Bhbj48L2Rpdj48ZGl2PjxzcGFuPiZuYnNwOyAqIEVhY2ggTWVtTWFwRW50cnkgYmFzZSAoR1BB
-KSB3aWxsIGJlIGR5bmFtaWNhbGx5IGNvbXB1dGVkLCBkZXBlbmRpbmcgb24gdGhlPC9zcGFuPjwv
-ZGl2PjxkaXY+PHNwYW4+Jm5ic3A7ICogdG9wIG9mIHRoZSBSQU0sIHNvIHRoYXQgaXRzIGJhc2Ug
-Z2V0IHRoZSBzYW1lIGFsaWdubWVudCBhcyB0aGUgc2l6ZSw8L3NwYW4+PC9kaXY+PGRpdj48c3Bh
-bj4tICogaWUuIGEgNTEyR2lCIGVudHJ5IHdpbGwgYmUgYWxpZ25lZCBvbiBhIDUxMkdpQiBib3Vu
-ZGFyeS4gSWYgdGhlcmUgaXM8L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4tICogbGVzcyB0aGFuIDI1
-NkdpQiBvZiBSQU0sIHRoZSBmbG9hdGluZyBhcmVhIHN0YXJ0cyBhdCB0aGUgMjU2R2lCIG1hcmsu
-PC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+KyAqIGllLiBhIDUxMkdpQiBlbnRyeSB3aWxsIGJlIGFs
-aWduZWQgb24gYSA1MTJHaUIgYm91bmRhcnkuIFRoZSBmbG9hdGluZzwvc3Bhbj48L2Rpdj48ZGl2
-PjxzcGFuPisgKiBhcmVhIHN0YXJ0cyBhZnRlciB0aGUgUkFNLCBidXQgbmV2ZXIgYmVsb3cgYSBx
-dWFydGVyIG9mIHRoZSBJUEEgc3BhY2UsPC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+KyAqIGNhcHBl
-ZCBhdCAyNTZHaUIuPC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+Jm5ic3A7ICogTm90ZSB0aGUgZXh0
-ZW5kZWRfbWVtbWFwIGlzIHNpemVkIHNvIHRoYXQgaXQgZXZlbnR1YWxseSBhbHNvIGluY2x1ZGVz
-IHRoZTwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFuPiZuYnNwOyAqIGJhc2VfbWVtbWFwIGVudHJpZXMg
-KFZJUlRfSElHSF9HSUNfUkVESVNUMiBpbmRleCBpcyBncmVhdGVyIHRoYW4gdGhlIGxhc3Q8L3Nw
-YW4+PC9kaXY+PGRpdj48c3Bhbj4mbmJzcDsgKiBpbmRleCBvZiBiYXNlX21lbW1hcCkuPC9zcGFu
-PjwvZGl2PjxkaXY+PHNwYW4+QEAgLTI1NDEsNiArMjU0Miw3IEBAIHN0YXRpYyB2b2lkIHZpcnRf
-c2V0X21lbW1hcChWaXJ0TWFjaGluZVN0YXRlICp2bXMsIGludCBwYV9iaXRzKTwvc3Bhbj48L2Rp
-dj48ZGl2PjxzcGFuPiZuYnNwO3s8L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4mbmJzcDsgJm5ic3A7
-ICZuYnNwO01hY2hpbmVTdGF0ZSAqbXMgPSBNQUNISU5FKHZtcyk7PC9zcGFuPjwvZGl2PjxkaXY+
-PHNwYW4+Jm5ic3A7ICZuYnNwOyAmbmJzcDtod2FkZHIgYmFzZSwgZGV2aWNlX21lbW9yeV9iYXNl
-LCBkZXZpY2VfbWVtb3J5X3NpemUsIG1lbXRvcDs8L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4rICZu
-YnNwOyAmbmJzcDtod2FkZHIgaGlnaG1lbV9mbG9vcjs8L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4m
-bmJzcDsgJm5ic3A7ICZuYnNwO2ludCBpOzwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFuPiZuYnNwOzwv
-c3Bhbj48L2Rpdj48ZGl2PjxzcGFuPiZuYnNwOyAmbmJzcDsgJm5ic3A7dm1zLSZndDttZW1tYXAg
-PSBleHRlbmRlZF9tZW1tYXA7PC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+QEAgLTI1NjMsMTIgKzI1
-NjUsMjUgQEAgc3RhdGljIHZvaWQgdmlydF9zZXRfbWVtbWFwKFZpcnRNYWNoaW5lU3RhdGUgKnZt
-cywgaW50IHBhX2JpdHMpPC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+Jm5ic3A7ICZuYnNwOyAmbmJz
-cDsgJm5ic3A7ICZuYnNwO3BhX2JpdHMgPSAzMjs8L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4mbmJz
-cDsgJm5ic3A7ICZuYnNwO308L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4mbmJzcDs8L3NwYW4+PC9k
-aXY+PGRpdj48c3Bhbj4rICZuYnNwOyAmbmJzcDsvKiBleHRlbmRlZF9tZW1tYXAgaXMgYSBwcm9j
-ZXNzIGdsb2JhbCwgcmVzZXQgaXQgKi88L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4rICZuYnNwOyAm
-bmJzcDtpZiAoIXZtcy0mZ3Q7aGlnaG1lbV9tbWlvX3NpemVfc2V0KSB7PC9zcGFuPjwvZGl2Pjxk
-aXY+PHNwYW4+KyAmbmJzcDsgJm5ic3A7ICZuYnNwOyAmbmJzcDtleHRlbmRlZF9tZW1tYXBbVklS
-VF9ISUdIX1BDSUVfTU1JT10uc2l6ZSA9IERFRkFVTFRfSElHSF9QQ0lFX01NSU9fU0laRTs8L3Nw
-YW4+PC9kaXY+PGRpdj48c3Bhbj4rICZuYnNwOyAmbmJzcDt9PC9zcGFuPjwvZGl2PjxkaXY+PHNw
-YW4+Kzwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFuPisgJm5ic3A7ICZuYnNwOy8qIFNjYWxlIHRoZSBo
-aWdoIFBDSWUgTU1JTyB3aW5kb3cgZm9yIG1hY2hpbmVzIHdpdGggc21hbGxlciBJUEEgc3BhY2Vz
-ICovPC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+KyAmbmJzcDsgJm5ic3A7aWYgKCF2bXMtJmd0O2hp
-Z2htZW1fbW1pb19zaXplX3NldCAmYW1wOyZhbXA7IHBhX2JpdHMgJmd0OyAzMiAmYW1wOyZhbXA7
-IHBhX2JpdHMgJmx0OyA0MCkgezwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFuPisgJm5ic3A7ICZuYnNw
-OyAmbmJzcDsgJm5ic3A7ZXh0ZW5kZWRfbWVtbWFwW1ZJUlRfSElHSF9QQ0lFX01NSU9dLnNpemUg
-Jmd0OyZndDs9ICg0MCAtIHBhX2JpdHMpOzwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFuPisgJm5ic3A7
-ICZuYnNwO308L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4rPC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+
-Jm5ic3A7ICZuYnNwOyAmbmJzcDsvKjwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFuPiZuYnNwOyAmbmJz
-cDsgJm5ic3A7ICogV2UgY29tcHV0ZSB0aGUgYmFzZSBvZiB0aGUgaGlnaCBJTyByZWdpb24gZGVw
-ZW5kaW5nIG9uIHRoZTwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFuPiZuYnNwOyAmbmJzcDsgJm5ic3A7
-ICogYW1vdW50IG9mIGluaXRpYWwgYW5kIGRldmljZSBtZW1vcnkuIFRoZSBkZXZpY2UgbWVtb3J5
-IHN0YXJ0L3NpemU8L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4tICZuYnNwOyAmbmJzcDsgKiBpcyBh
-bGlnbmVkIG9uIDFHaUIuIFdlIG5ldmVyIHB1dCB0aGUgaGlnaCBJTyByZWdpb24gYmVsb3cgMjU2
-R2lCPC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+LSAmbmJzcDsgJm5ic3A7ICogc28gdGhhdCBpZiBt
-YXhyYW1fc2l6ZSBpcyAmbHQ7IDI1NUdpQiB3ZSBrZWVwIHRoZSBsZWdhY3kgbWVtb3J5IG1hcC48
-L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4tICZuYnNwOyAmbmJzcDsgKiBUaGUgZGV2aWNlIHJlZ2lv
-biBzaXplIGFzc3VtZXMgMUdpQiBwYWdlIG1heCBhbGlnbm1lbnQgcGVyIHNsb3QuPC9zcGFuPjwv
-ZGl2PjxkaXY+PHNwYW4+KyAmbmJzcDsgJm5ic3A7ICogaXMgYWxpZ25lZCBvbiAxR2lCLCBhbmQg
-dGhlIGRldmljZSByZWdpb24gc2l6ZSBhc3N1bWVzIDFHaUIgcGFnZTwvc3Bhbj48L2Rpdj48ZGl2
-PjxzcGFuPisgJm5ic3A7ICZuYnNwOyAqIG1heCBhbGlnbm1lbnQgcGVyIHNsb3QuPC9zcGFuPjwv
-ZGl2PjxkaXY+PHNwYW4+KyAmbmJzcDsgJm5ic3A7ICo8L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4r
-ICZuYnNwOyAmbmJzcDsgKiBUaGUgaGlnaCBJTyByZWdpb24gaXMgbmV2ZXIgcGxhY2VkIGJlbG93
-IGEgcXVhcnRlciBvZiB0aGUgSVBBPC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+KyAmbmJzcDsgJm5i
-c3A7ICogc3BhY2UsIGNhcHBlZCBhdCAyNTZHaUIuIElmIG1heHJhbV9zaXplIGlzIGJlbG93IHRo
-aXMgdmFsdWUsPC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+KyAmbmJzcDsgJm5ic3A7ICogd2Uga2Vl
-cCB0aGUgbGVnYWN5IG1lbW9yeSBtYXAuPC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+Jm5ic3A7ICZu
-YnNwOyAmbmJzcDsgKi88L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4mbmJzcDsgJm5ic3A7ICZuYnNw
-O2RldmljZV9tZW1vcnlfYmFzZSA9PC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+Jm5ic3A7ICZuYnNw
-OyAmbmJzcDsgJm5ic3A7ICZuYnNwO1JPVU5EX1VQKHZtcy0mZ3Q7bWVtbWFwW1ZJUlRfTUVNXS5i
-YXNlICsgbXMtJmd0O3JhbV9zaXplLCBHaUIpOzwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFuPkBAIC0y
-NTg1LDggKzI2MDAsMTIgQEAgc3RhdGljIHZvaWQgdmlydF9zZXRfbWVtbWFwKFZpcnRNYWNoaW5l
-U3RhdGUgKnZtcywgaW50IHBhX2JpdHMpPC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+Jm5ic3A7ICZu
-YnNwOyAmbmJzcDsgJm5ic3A7ICZuYnNwO2Vycm9yX3JlcG9ydCgibWF4bWVtL3Nsb3RzIHRvbyBo
-dWdlIik7PC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+Jm5ic3A7ICZuYnNwOyAmbmJzcDsgJm5ic3A7
-ICZuYnNwO2V4aXQoRVhJVF9GQUlMVVJFKTs8L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4mbmJzcDsg
-Jm5ic3A7ICZuYnNwO308L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4tICZuYnNwOyAmbmJzcDtpZiAo
-YmFzZSAmbHQ7IHZtcy0mZ3Q7bWVtbWFwW1ZJUlRfTUVNXS5iYXNlICsgTEVHQUNZX1JBTUxJTUlU
-X0JZVEVTKSB7PC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+LSAmbmJzcDsgJm5ic3A7ICZuYnNwOyAm
-bmJzcDtiYXNlID0gdm1zLSZndDttZW1tYXBbVklSVF9NRU1dLmJhc2UgKyBMRUdBQ1lfUkFNTElN
-SVRfQllURVM7PC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+KyAmbmJzcDsgJm5ic3A7aGlnaG1lbV9m
-bG9vciA9IHZtcy0mZ3Q7bWVtbWFwW1ZJUlRfTUVNXS5iYXNlICsgTEVHQUNZX1JBTUxJTUlUX0JZ
-VEVTOzwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFuPisgJm5ic3A7ICZuYnNwO2lmIChwYV9iaXRzICZn
-dDsgMzIgJmFtcDsmYW1wOyBwYV9iaXRzICZsdDsgNDApIHs8L3NwYW4+PC9kaXY+PGRpdj48c3Bh
-bj4rICZuYnNwOyAmbmJzcDsgJm5ic3A7ICZuYnNwO2hpZ2htZW1fZmxvb3IgPSBoaWdobWVtX2Zs
-b29yICZndDsmZ3Q7ICg0MCAtIHBhX2JpdHMpOzwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFuPisgJm5i
-c3A7ICZuYnNwO308L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4rICZuYnNwOyAmbmJzcDtpZiAoYmFz
-ZSAmbHQ7IGhpZ2htZW1fZmxvb3IpIHs8L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4rICZuYnNwOyAm
-bmJzcDsgJm5ic3A7ICZuYnNwO2Jhc2UgPSBoaWdobWVtX2Zsb29yOzwvc3Bhbj48L2Rpdj48ZGl2
-PjxzcGFuPiZuYnNwOyAmbmJzcDsgJm5ic3A7fTwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFuPiZuYnNw
-Ozwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFuPiZuYnNwOyAmbmJzcDsgJm5ic3A7LyogV2Uga25vdyBm
-b3Igc3VyZSB0aGF0IGF0IGxlYXN0IHRoZSBtZW1vcnkgZml0cyBpbiB0aGUgUEEgc3BhY2UgKi88
-L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj5AQCAtMzM5MSw2ICszNDEwLDcgQEAgc3RhdGljIHZvaWQg
-dmlydF9zZXRfaGlnaG1lbV9tbWlvX3NpemUoT2JqZWN0ICpvYmosIFZpc2l0b3IgKnYsPC9zcGFu
-PjwvZGl2PjxkaXY+PHNwYW4+Jm5ic3A7ICZuYnNwOyAmbmJzcDsgJm5ic3A7ICZuYnNwOyAmbmJz
-cDsgJm5ic3A7ICZuYnNwOyAmbmJzcDsgJm5ic3A7ICZuYnNwOyAmbmJzcDsgJm5ic3A7ICZuYnNw
-OyAmbmJzcDsgJm5ic3A7ICZuYnNwOyAmbmJzcDsgJm5ic3A7ICZuYnNwOyBjb25zdCBjaGFyICpu
-YW1lLCB2b2lkICpvcGFxdWUsPC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+Jm5ic3A7ICZuYnNwOyAm
-bmJzcDsgJm5ic3A7ICZuYnNwOyAmbmJzcDsgJm5ic3A7ICZuYnNwOyAmbmJzcDsgJm5ic3A7ICZu
-YnNwOyAmbmJzcDsgJm5ic3A7ICZuYnNwOyAmbmJzcDsgJm5ic3A7ICZuYnNwOyAmbmJzcDsgJm5i
-c3A7ICZuYnNwOyBFcnJvciAqKmVycnApPC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+Jm5ic3A7ezwv
-c3Bhbj48L2Rpdj48ZGl2PjxzcGFuPisgJm5ic3A7ICZuYnNwO1ZpcnRNYWNoaW5lU3RhdGUgKnZt
-cyA9IFZJUlRfTUFDSElORShvYmopOzwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFuPiZuYnNwOyAmbmJz
-cDsgJm5ic3A7dWludDY0X3Qgc2l6ZTs8L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4mbmJzcDs8L3Nw
-YW4+PC9kaXY+PGRpdj48c3Bhbj4mbmJzcDsgJm5ic3A7ICZuYnNwO2lmICghdmlzaXRfdHlwZV9z
-aXplKHYsIG5hbWUsICZhbXA7c2l6ZSwgZXJycCkpIHs8L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj5A
-QCAtMzQwMiwxNCArMzQyMiw3IEBAIHN0YXRpYyB2b2lkIHZpcnRfc2V0X2hpZ2htZW1fbW1pb19z
-aXplKE9iamVjdCAqb2JqLCBWaXNpdG9yICp2LDwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFuPiZuYnNw
-OyAmbmJzcDsgJm5ic3A7ICZuYnNwOyAmbmJzcDtyZXR1cm47PC9zcGFuPjwvZGl2PjxkaXY+PHNw
-YW4+Jm5ic3A7ICZuYnNwOyAmbmJzcDt9PC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+Jm5ic3A7PC9z
-cGFuPjwvZGl2PjxkaXY+PHNwYW4+LSAmbmJzcDsgJm5ic3A7aWYgKHNpemUgJmx0OyBERUZBVUxU
-X0hJR0hfUENJRV9NTUlPX1NJWkUpIHs8L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4tICZuYnNwOyAm
-bmJzcDsgJm5ic3A7ICZuYnNwO2NoYXIgKnN6ID0gc2l6ZV90b19zdHIoREVGQVVMVF9ISUdIX1BD
-SUVfTU1JT19TSVpFKTs8L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4tICZuYnNwOyAmbmJzcDsgJm5i
-c3A7ICZuYnNwO2Vycm9yX3NldGcoZXJycCwgImhpZ2htZW0tbW1pby1zaXplIGNhbm5vdCBiZSBz
-ZXQgdG8gYSBsb3dlciB2YWx1ZSAiPC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+LSAmbmJzcDsgJm5i
-c3A7ICZuYnNwOyAmbmJzcDsgJm5ic3A7ICZuYnNwOyAmbmJzcDsgJm5ic3A7ICZuYnNwOyAmbmJz
-cDsgJm5ic3A7ICZuYnNwOyAidGhhbiB0aGUgZGVmYXVsdCAoJXMpIiwgc3opOzwvc3Bhbj48L2Rp
-dj48ZGl2PjxzcGFuPi0gJm5ic3A7ICZuYnNwOyAmbmJzcDsgJm5ic3A7Z19mcmVlKHN6KTs8L3Nw
-YW4+PC9kaXY+PGRpdj48c3Bhbj4tICZuYnNwOyAmbmJzcDsgJm5ic3A7ICZuYnNwO3JldHVybjs8
-L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4tICZuYnNwOyAmbmJzcDt9PC9zcGFuPjwvZGl2PjxkaXY+
-PHNwYW4+LTwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFuPisgJm5ic3A7ICZuYnNwO3Ztcy0mZ3Q7aGln
-aG1lbV9tbWlvX3NpemVfc2V0ID0gdHJ1ZTs8L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4mbmJzcDsg
-Jm5ic3A7ICZuYnNwO2V4dGVuZGVkX21lbW1hcFtWSVJUX0hJR0hfUENJRV9NTUlPXS5zaXplID0g
-c2l6ZTs8L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4mbmJzcDt9PC9zcGFuPjwvZGl2PjxkaXY+PHNw
-YW4+Jm5ic3A7PC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+ZGlmZiAtLWdpdCBhL2luY2x1ZGUvaHcv
-YXJtL3ZpcnQuaCBiL2luY2x1ZGUvaHcvYXJtL3ZpcnQuaDwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFu
-PmluZGV4IDIyZTY2ZDFhMTEuLjI4YTg4YWEzZGEgMTAwNjQ0PC9zcGFuPjwvZGl2PjxkaXY+PHNw
-YW4+LS0tIGEvaW5jbHVkZS9ody9hcm0vdmlydC5oPC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+Kysr
-IGIvaW5jbHVkZS9ody9hcm0vdmlydC5oPC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4+QEAgLTE3MSw2
-ICsxNzEsNyBAQCBzdHJ1Y3QgVmlydE1hY2hpbmVTdGF0ZSB7PC9zcGFuPjwvZGl2PjxkaXY+PHNw
-YW4+Jm5ic3A7ICZuYnNwOyAmbmJzcDtib29sIGhpZ2htZW1fY3hsOzwvc3Bhbj48L2Rpdj48ZGl2
-PjxzcGFuPiZuYnNwOyAmbmJzcDsgJm5ic3A7Ym9vbCBoaWdobWVtX2VjYW07PC9zcGFuPjwvZGl2
-PjxkaXY+PHNwYW4+Jm5ic3A7ICZuYnNwOyAmbmJzcDtib29sIGhpZ2htZW1fbW1pbzs8L3NwYW4+
-PC9kaXY+PGRpdj48c3Bhbj4rICZuYnNwOyAmbmJzcDtib29sIGhpZ2htZW1fbW1pb19zaXplX3Nl
-dDs8L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj4mbmJzcDsgJm5ic3A7ICZuYnNwO2Jvb2wgaGlnaG1l
-bV9yZWRpc3RzOzwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFuPiZuYnNwOyAmbmJzcDsgJm5ic3A7Ym9v
-bCB0Y2dfaXRzOzwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFuPiZuYnNwOyAmbmJzcDsgJm5ic3A7Ym9v
-bCB2aXJ0Ozwvc3Bhbj48L2Rpdj48c3Bhbj48L3NwYW4+PGJyPjwvc3Bhbj48L2Rpdj4=
+  -M virt,virtualization=on,vhe=off -accel kvm -cpu host
+
+Why a dedicated option again
+----------------------------
+
+v2 and v3 followed Marc's suggestion and selected the mode through
+SYSREG_ID_AA64MMFR1_EL1_VH from Eric's ID register framework.  v4 goes
+back to a dedicated option.  This is because:
+
+ - VH does not match what Eric's framework was planning to provide.
+   For the host CPU it exposes only KVM-writable ID register fields,
+   and VH is not one of them; it is selected at vCPU init.  It needed a
+   hardcoded exception, and as Eric pointed out, this blurs the model
+   of SYSREG properties being applied at the end of the init chain.
+ - Eric's series [4] is not fully merged, so v2/v3 could not be applied
+   to master on their own.  v4 is based on current master. This would
+   officially make it possible to run Xen on KVM.
+ - Other features chosen at vCPU init, such as SVE and pointer
+   authentication, already have higher-level options, as Khushit noted.
+ - It is a machine option, not a CPU property, because HVF needs the
+   EL2 mode before QEMU parses -cpu (Mohamed's timing point).
+
+The direction question on the v3 thread got no reply, so I am posting
+the option-based version to move this forward.  If the framework later
+supports fields selected at vCPU init, vhe can be mapped onto it.
+
+Behaviour
+---------
+
+ - auto (default): unchanged behaviour, the CPU model and accelerator
+   default.  It does not detect what the guest needs: with KVM, EL2 is
+   VHE-only, so Xen needs an explicit vhe=off.
+ - off: nVHE-only EL2.  TCG hides FEAT_VHE from the CPU model, KVM
+   requests KVM_ARM_VCPU_HAS_EL2_E2H0 (needs KVM_CAP_ARM_EL2_E2H0).
+ - on: requires FEAT_VHE; fails if the CPU model or accelerator does
+   not provide it.
+ - With HVF, the VH value reported by the host decides: off is accepted
+   and on is rejected while HVF only provides nVHE.
+ - on/off without virtualization=on is rejected.
+
+With KVM, QEMU checks after vCPU init that the guest sees the requested
+ID_AA64MMFR1_EL1.VH value.
+
+Questions
+---------
+
+ - Marc objected to a separate property in v1.  Given the reasons above,
+   is a dedicated option acceptable?
+ - If so, is a machine option fine, or would you prefer a user-visible
+   CPU property (-cpu ...,vhe=on|off|auto)?  The CPU side is already a
+   separate internal "x-vhe" property, so either is easy to provide.
+
+Changes since v3 [3]:
+
+ - Dropped the dependency on Eric's framework and the
+   SYSREG_ID_AA64MMFR1_EL1_VH exception; returned to a vhe option.
+ - Made the option a tristate, default auto (Mohamed's v1 comment).
+ - HVF: vhe=off is accepted and vhe=on is checked against the host ID
+   registers, instead of the misleading "does not support disabling
+   VHE" error from v1 (Mohamed).
+ - Dropped the explicit ID register refresh (Khushit, Eric); QEMU now
+   only checks the guest-visible VH after vCPU init.
+ - vhe=on/off without virtualization=on is rejected instead of ignored.
+ - Split into three patches: CPU and KVM support, virt option, tests.
+ - Existing functional tests are unchanged; new vhe=off tests for TCG
+   and KVM check that the guest hypervisor initializes in nVHE mode.
+
+Testing
+-------
+
+AmpereOne A192-32X, host kernel 6.18.29-arm64, QEMU master 90f510207ed9:
+
+ - Builds: TCG-only, KVM-only, TCG+KVM, aarch64-linux-user; each patch
+   also builds TCG-only and KVM-only
+ - All 37 qtest-aarch64 tests pass
+ - test_kvm.py: KVM-only build 4 pass; TCG-only build 3 pass, 1 skip
+   (the KVM test)
+ - Guest boots:
+
+     guest                       off          on         auto
+     KVM Linux 6.12.67           nVHE         VHE        VHE
+     KVM QNX Hypervisor 8.0      nVHE         VHE        VHE
+     KVM Xen 4.23-unstable       dom0 login   no output  no output
+     TCG Linux 6.12.67           nVHE         VHE        VHE
+     TCG QNX Hypervisor 8.0      nVHE         VHE        VHE
+     TCG Xen 4.23-unstable       dom0 login   dom0 login dom0 login
+
+   All Linux and QNX boots reach login.  "no output" is no console
+   output within 45s.
+ - Rejected: vhe=on with TCG cortex-a72; vhe=off with TCG cortex-a15;
+   vhe=on/off without virtualization=on (TCG, KVM)
+ - TCG migration to and from a file completes with off, on and auto.
+   KVM migration is already blocked by QEMU for nested virtualization.
+
+Not tested: HVF.
+
+[1] v1: https://lore.kernel.org/qemu-devel/20261121095636.289814-1-haseebashraf091@gmail.com/
+[2] v2: https://lore.kernel.org/qemu-devel/20261121204601.741616-1-haseebashraf091@gmail.com/
+[3] v3: https://lore.kernel.org/qemu-devel/20261126052741.90607-1-haseebashraf091@gmail.com/
+[4] Eric's ID register series: https://patchew.org/QEMU/20261030131406.461599-1-eric.auger@redhat.com/
+
+Thanks,
+Haseeb
+
+Haseeb Ashraf (3):
+  target/arm: Let boards select a VHE or nVHE-only EL2
+  hw/arm/virt: Add a vhe option
+  tests/functional: Add nVHE-only EL2 tests for aarch64 virt
+
+ docs/system/arm/virt.rst             | 21 +++++++++++++
+ hw/arm/virt.c                        | 44 ++++++++++++++++++++++++++++
+ include/hw/arm/virt.h                |  1 +
+ target/arm/cpu.c                     | 41 ++++++++++++++++++++++++++
+ target/arm/cpu.h                     |  5 ++++
+ target/arm/kvm-stub.c                |  5 ++++
+ target/arm/kvm.c                     | 32 ++++++++++++++++++++
+ target/arm/kvm_arm.h                 | 13 ++++++++
+ tests/functional/aarch64/test_kvm.py | 30 +++++++++++++++++--
+ 9 files changed, 190 insertions(+), 2 deletions(-)
 
 
---b1=_CH0MEcK06yiidJFiw7qYrnpdXMcOoII7JrNuklcKKU--
+base-commit: 90f510207ed9b3dbef2ac81bd89fcbe0e8b07093
+-- 
+2.47.3
 
 

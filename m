@@ -1,73 +1,73 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CBF6606A31F
-	for <qemu-arm@archiver.kernel.org>; Mon, 28 Dec 2026 12:33:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDE83606A31F
+	for <qemu-arm@archiver.kernel.org>; Mon, 28 Dec 2026 12:33:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PU/iwbak
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rIMA4tGi
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xi9uT-0005wb-B8; Mon, 28 Dec 2026 07:33:06 -0500
+	id 1xi9uR-0005wB-Ux; Mon, 28 Dec 2026 07:33:04 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <haseebashraf091@gmail.com>)
- id 1xi9uQ-0005w2-PV
- for qemu-arm@nongnu.org; Mon, 28 Dec 2026 07:33:02 -0500
-Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
+ id 1xi9uM-0005uv-T7
+ for qemu-arm@nongnu.org; Mon, 28 Dec 2026 07:32:58 -0500
+Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <haseebashraf091@gmail.com>)
- id 1xi9uO-0007dt-HM
- for qemu-arm@nongnu.org; Mon, 28 Dec 2026 07:33:02 -0500
-Received: by mail-wm1-x32c.google.com with SMTP id
- 5b1f17b1804b1-4bf34cbec06so5387555e9.1
- for <qemu-arm@nongnu.org>; Mon, 28 Dec 2026 04:32:59 -0800 (PST)
+ id 1xi9uK-0007Qi-Gd
+ for qemu-arm@nongnu.org; Mon, 28 Dec 2026 07:32:58 -0500
+Received: by mail-wm1-x32a.google.com with SMTP id
+ 5b1f17b1804b1-4bf379eea15so4398965e9.2
+ for <qemu-arm@nongnu.org>; Mon, 28 Dec 2026 04:32:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798461178; x=1799065978; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1798461175; x=1799065975; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=dsw8gCfcGjtwNvrVCiU3O2yyitX5YbjbzJBJoI1eigk=;
- b=PU/iwbakiQQj0Np3/vV3y/gRJc09L52yuMNWRblrAhAhqE6o1v2m6Kccx2xxMENa11
- L44/xSgXld3Z2eDKcnS7BGvQAUdKN6ahjKG+AnX2j92j56QEHT09pOFB3JIq+CtgXug8
- ElkJH5eSrhPgxJY0iEfsBUVljtMnElEk0Xeid8w3CN39vMQ080/ySwKbZUGNd+HOE6jy
- tqlLRgTsD+uqdWRmmEpoCOtL4iseJYioOaNSRmxfpkR/Wvjx5K4fBfAH+xjioaqIMgK1
- iF4j95IazyAAR4uIKBsgo5EBBIAvIEwJAE9d5QHYEChsVsiwE4H2iD3zCJuTHbEp63IZ
- vFNg==
+ bh=RU9H8uUXVgWYlxtj6qfa7LYo4PJIitA0QQmeiq1ySwA=;
+ b=rIMA4tGiV4zeVuVkHhQoxuARlOeQMkswSk600P1NziMO3sQ/blGusAz6VnWcvw9bsn
+ lH2oVZepfenqdIiYn1FVCy/bJ18ZzpJHTfiR26pO9pkXTX3KWSW3Lx172v5w+yhQH4gS
+ ioQKLBOc06NUTLugjwycPTTPaf5gt4qoWoZn1u0nn5RVXPelQa5Z8rsWIqemAc4orNA1
+ Kpx7mxDLngsmBQiDC9ClzuKKn9wt1guKdsjyuix89zU5VnRAcLvI9s3hErKGXSedBRiT
+ CN3HzUEJd4zzEOPwY6v3Y1G/+A5CMNDbQxo/uXds64RhIfNs5ALnCwOSDhcvNtCg6NEu
+ SlYA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798461178; x=1799065978;
+ d=1e100.net; s=20260707; t=1798461175; x=1799065975;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=dsw8gCfcGjtwNvrVCiU3O2yyitX5YbjbzJBJoI1eigk=;
- b=Bf1ivCs0zB1zqCQrWqQTxJ5knuV1LKSkyHZRr+gEmorJaRabqo4toNMDLl6sWoGB9u
- KIg9DuFAe7KxeNNvterwokiPARBrcK3tA3/g1MqmJ2mJc6kH+bINS1HQdlskj5idcO5V
- 4qbyqGFkaUM7NW+xupr7K8SWIhbnuosZixmdUKFZgzJYW57xkFmRZQUE48Qa+p/VZyei
- bfj5Yv55AXt/fEo9lh7CH1PUiR2ThvZgTJoK5OJqqTyaQH1Pvg9BKNMvaLkeOg9zLSRf
- CkMDYFU/EE3qkMgFGALgs44fypRXW9mCIoo+G/0565cwHwFfKDyvlDvuPqwfCkQ8zP5/
- Lr9w==
+ bh=RU9H8uUXVgWYlxtj6qfa7LYo4PJIitA0QQmeiq1ySwA=;
+ b=mjka3uBAPnkle62HedDolF3yt8aZ2U3xYTXdjWqKaeF5CgKfk64DZwXFseb1SAVXjr
+ tFWtlKtH9LuIjV6jywH0Cwbw26JNFIJLOYEucDdfIv2ZcW7FsQv4l+P7wSMghBk1l4Ec
+ WMc6ANTq5Z8roAbQLLm9w8xfTysR6LrXK6iav87D87ufvoIEIuheBjMjWpNykd8puGFU
+ IrL193aP5efwCChh6FTbSWvSSklmd+qfn164hs7gKpobifakuO7My39NTYD0p/veBfhI
+ nYJDxY0OKkaWZE7dZsU+TzlOVMLD8jUUYv0OfbS/OHaz/pxCXH3LWamk1+RpC74sNKka
+ e0Rw==
 X-Forwarded-Encrypted: i=1;
- AL+hErFtNq/08j9DERxhrFhhLNiGRC1hVOpXMiLkcuGnaW11O6mcv70ddf9L2hDIX+aYTBpGLxjsnUqE9Q==@nongnu.org
-X-Gm-Message-State: AB4q+uH0Zb1WaSTqQUi8oVaiNi+xLbFEAhqJBAxSGE+yoaNdKAFPLTsH
- gmziZvb7rOWMmJ2iV2C1nO/V6PF1p7kvbA/SotFiRY99E21ZPy8t2jot
-X-Gm-Gg: AZFdTZdqxMvtvUXW17VTjywhELwpA3mV34z/gblpai0E4BH/tLSGeR1hfqgCXgTqFLK
- 6a2MyMjE8AwFruRcu6EDYMTx5iPeCxl20tRaOoY5HhFzYkREx++YwjSt8Dyr7bhq6JtvZP3ZIV/
- Zr4ugTa/MkzAcLU8JP2k+7Ypgm0hN2bq7fH99Ds6XHtpC3e0NINyKDURU/+4t1d+ibE53jWengk
- KFITzDmz1/r3qjJMvaaQVte2AnrFDpXP6tbiLZl4DU8tEU9qiGO+flaLFdpwfcQHezOlj4/iO0a
- xi4NRgiTn7Rzo9HTuqdq/x0icc9PW4uJ4j11p/r3HMbZ/9+Nw7Q3IbIUOPuBHwWLwBxBspg8TyZ
- d+8fpROyaNsCSL+lUrOCY3J2PR4j4w7b3Xr+e1oU4Qj0RXfn/VaQkD/Gh/Kq5GY80Td/8BS3g+Q
- 74F59Nyfp09+ecsmz7rNsZ6++XrkPjK6arHyrM6y/6dtVgJzTRhE7PsL8THVPOPRKC+PbrBpj3K
- i/0FZqwuASOVZKnO+ZItzn/5e8DeFqdjmMTukutEQ/XQiRu/aYB+oXOC0BFGLb0h4sB8MVNzWd5
- dR+VC0XeF8Ne0owX5RVqBk7QH5vZv5TY5t0wEPIqOUfS0XMsUavRJ+UTR8Wp6WHtKc2vRAqFsMP
- Vjae0LY5pBZqoW07/+WhB1pv4m95+Gcniofrc
-X-Received: by 2002:a05:600c:3d90:b0:4bf:3937:aa3 with SMTP id
- 5b1f17b1804b1-4bf39370cc4mr24430135e9.13.1798461178420; 
- Mon, 28 Dec 2026 04:32:58 -0800 (PST)
+ AL+hErGrdjkpPnsXctx5SxX9jnaC4CSYJVUYO9zmUSMYjdIwtwmq3AluxQW/JxI5SlZ5IVR0xCFHCZVl+A==@nongnu.org
+X-Gm-Message-State: AB4q+uGIpwoyPDnTWjJT8W3NmM2xlZcb2NKkLx8IMmwWNS3fEMbB2WB1
+ dTkOOC/gi4aU0Ua/0m9t/lyc/sQUpwzufqs46bIsVix9UxmisB5TnKDA
+X-Gm-Gg: AZFdTZeKBJF97TvSJXD2Ft7GtJ3z0rUcOyyZ0dWN+qVJfV971WSiHgXV72szMyMB6YD
+ Nj6ur8gG60xmrCMSAIMVguIxwzy6qPQkvblo3CEH8VEEX35y6HHQRQyooGoksjZgIJUG3taNLAJ
+ ma9EKpSgN6l9LT4zDb/6Fe3g/tFLcTQEk/2yQ5UpyCNFL5f25ChSpu/CkFfl2KaYjNFOT0CjcT8
+ lGnuY6R2xCbfLDHhpTGIsRrjFL20+ZqkIZA6lUJeh52r4OOXUIpOxAdfMDnSzAgSBNmmXFaCBVM
+ PEuqRPApFrURUeDOYcXJuZRGuxEnxqKXbEksMfnwk35JrJYa4Y56H5cm2jXgesmbSb9Wa+o0zsL
+ Pt5Pidas2wahU9xMLZeuJPrFHFPH4/Uw3A/anJRyjX6l9/qVTSLNFZvgSSbjiXbGokXwvb1i4qm
+ zHOhzPKyCb4AQd+CvS2hjAV0WsDN9WD4Fw1L3mUGFsSNUW3fqX3Of+9LUBl4BUfu15KtzvvXOSj
+ Lj3KR+8JejUN2EresS+DIlLEAzdF2/clOnZdUeJlQ1vUdbtsjK7pNaUfMeqlOFpUXKtV/2UY3CD
+ /InunKeQ3CbrG+swu+TCvHULNsG6G94zrpJRfA8Wh0640JFucDoywS+YLuX6BT6FNlYRldMht84
+ 04Yy0IS64eg0nPprGlQM9mxUnxn+DaSyDywdV
+X-Received: by 2002:a05:600c:6387:b0:4bd:ca55:718c with SMTP id
+ 5b1f17b1804b1-4bdcf8b637bmr293910125e9.25.1798461174440; 
+ Mon, 28 Dec 2026 04:32:54 -0800 (PST)
 Received: from PKL-HASEEBA-LT.. ([223.123.13.2])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bf2bab3baesm299542675e9.9.2026.12.28.04.32.54
+ 5b1f17b1804b1-4bf2bab3baesm299542675e9.9.2026.12.28.04.32.50
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 28 Dec 2026 04:32:57 -0800 (PST)
+ Mon, 28 Dec 2026 04:32:54 -0800 (PST)
 From: Haseeb Ashraf <haseebashraf091@gmail.com>
 To: Peter Maydell <peter.maydell@linaro.org>,
 	qemu-arm@nongnu.org
@@ -79,17 +79,17 @@ Cc: Haseeb Ashraf <haseeb.ashraf@siemens.com>,
  Paolo Bonzini <pbonzini@redhat.com>,
  Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>, qemu-devel@nongnu.org,
  kvm@vger.kernel.org
-Subject: [PATCH v4 2/3] hw/arm/virt: Add a vhe option
-Date: Mon, 28 Dec 2026 17:32:42 +0500
-Message-ID: <20261228123243.560011-3-haseebashraf091@gmail.com>
+Subject: [PATCH v4 1/3] target/arm: Let boards select a VHE or nVHE-only EL2
+Date: Mon, 28 Dec 2026 17:32:41 +0500
+Message-ID: <20261228123243.560011-2-haseebashraf091@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261228123243.560011-1-haseebashraf091@gmail.com>
 References: <20261228123243.560011-1-haseebashraf091@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::32c;
- envelope-from=haseebashraf091@gmail.com; helo=mail-wm1-x32c.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::32a;
+ envelope-from=haseebashraf091@gmail.com; helo=mail-wm1-x32a.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -119,156 +119,225 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 
-Add a tristate vhe machine option, next to virtualization, and pass
-it to the CPUs.  vhe=off gives a guest hypervisor an nVHE-only EL2
-(for instance Xen under KVM), vhe=on requires FEAT_VHE, and the
-default vhe=auto keeps the current behaviour, so no compat property
-is needed.  Setting on or off without virtualization=on is rejected.
+KVM runs a nested guest with a VHE-only EL2 (HCR_EL2.E2H RES1) unless
+KVM_ARM_VCPU_HAS_EL2_E2H0 is requested at vCPU init.  Guest
+hypervisors which only support nVHE, such as Xen, need the latter.
 
-The EL2 mode is a property of the virtual machine for HVF, which has
-to know it before the vCPUs are created, so it is a machine option
-like virtualization rather than a user-visible CPU property.
+Add an internal tristate "x-vhe" CPU property, set by boards: "off"
+hides FEAT_VHE (TCG clears ID_AA64MMFR1_EL1.VH, KVM requests E2H0),
+"on" requires FEAT_VHE, and "auto" keeps today's behaviour.  An
+accelerator which cannot provide the requested mode fails at realize,
+and with KVM the guest-visible VH is checked after vCPU init.
 
+Add kvm_arm_el2_e2h0_supported() to report whether KVM can limit a
+nested guest to an nVHE-only EL2, advertised with
+KVM_CAP_ARM_EL2_E2H0.
+
+Suggested-by: Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
 Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 ---
 v4:
- - The machine option is now a tristate, default auto (Mohamed).
- - Document that auto does not detect what the guest needs.
- - on/off without virtualization=on is rejected instead of ignored.
- - Accelerator checks moved to the CPU (previous patch).
+ - New patch.  Replaces SYSREG_ID_AA64MMFR1_EL1_VH (v2/v3) and the
+   has_vhe CPU property (v1) with an internal tristate x-vhe.
+ - on now requires FEAT_VHE; accelerators which take the host value
+   (HVF) are checked instead of being rejected outright.
+ - With KVM, the guest-visible VH is checked after vCPU init instead
+   of refreshing ID registers (v3).
+ - Includes the KVM capability helper, a separate patch in v2/v3.
 
- docs/system/arm/virt.rst | 21 +++++++++++++++++++
- hw/arm/virt.c            | 44 ++++++++++++++++++++++++++++++++++++++++
- include/hw/arm/virt.h    |  1 +
- 3 files changed, 66 insertions(+)
+ target/arm/cpu.c      | 41 +++++++++++++++++++++++++++++++++++++++++
+ target/arm/cpu.h      |  5 +++++
+ target/arm/kvm-stub.c |  5 +++++
+ target/arm/kvm.c      | 32 ++++++++++++++++++++++++++++++++
+ target/arm/kvm_arm.h  | 13 +++++++++++++
+ 5 files changed, 96 insertions(+)
 
-diff --git a/docs/system/arm/virt.rst b/docs/system/arm/virt.rst
-index 5f6dd1797862..c3672dd729f1 100644
---- a/docs/system/arm/virt.rst
-+++ b/docs/system/arm/virt.rst
-@@ -116,6 +116,27 @@ virtualization
-   Set ``on``/``off`` to enable/disable emulating a guest CPU which implements the
-   Arm Virtualization Extensions. The default is ``off``.
+diff --git a/target/arm/cpu.c b/target/arm/cpu.c
+index 228a1bb9e523..6b2e1cb38852 100644
+--- a/target/arm/cpu.c
++++ b/target/arm/cpu.c
+@@ -1326,6 +1326,10 @@ static const Property arm_cpu_reset_hivecs_property =
+ static const Property arm_cpu_has_el2_property =
+             DEFINE_PROP_BOOL("has_el2", ARMCPU, has_el2, true);
  
-+vhe
-+  Select whether a guest hypervisor can use the Arm Virtualization Host
-+  Extensions (``FEAT_VHE``) when ``virtualization`` is ``on``. Valid values are:
++/* Set by boards from their own option, e.g. the virt "vhe" option */
++static const Property arm_cpu_vhe_property =
++            DEFINE_PROP_ON_OFF_AUTO("x-vhe", ARMCPU, vhe, ON_OFF_AUTO_AUTO);
 +
-+  ``auto``
-+    Use whatever EL2 the CPU model and accelerator provide by default. This is
-+    the default. QEMU does not detect which mode the guest hypervisor needs:
-+
-+    - with KVM, EL2 is VHE-only, so guest hypervisors which only support nVHE,
-+      such as Xen, do not boot; use ``vhe=off`` for them
-+    - with TCG, it depends on the CPU model; with ``-cpu max`` the guest can
-+      use either mode
-+    - with HVF, EL2 is currently nVHE-only
-+  ``off``
-+    Hide ``FEAT_VHE`` so that EL2 is nVHE-only (``HCR_EL2.E2H`` is RES0). With
-+    KVM this requires a host kernel which supports ``KVM_CAP_ARM_EL2_E2H0``.
-+    Requires ``virtualization`` to be ``on``.
-+  ``on``
-+    Require ``FEAT_VHE``, and fail if the CPU model or accelerator does not
-+    provide it. Requires ``virtualization`` to be ``on``.
-+
- mte
-   Set ``on``/``off`` to enable/disable emulating a guest CPU which implements the
-   Arm Memory Tagging Extensions. The default is ``off``.
-diff --git a/hw/arm/virt.c b/hw/arm/virt.c
-index 0b11f7e328cd..0a159f4d59c0 100644
---- a/hw/arm/virt.c
-+++ b/hw/arm/virt.c
-@@ -3025,6 +3025,12 @@ static void machvirt_init(MachineState *machine)
-         exit(1);
+ static const Property arm_cpu_has_el3_property =
+             DEFINE_PROP_BOOL("has_el3", ARMCPU, has_el3, true);
+ 
+@@ -1622,6 +1626,7 @@ static void arm_cpu_post_init(Object *obj)
+ 
+     if (arm_feature(&cpu->env, ARM_FEATURE_EL2)) {
+         qdev_property_add_static(DEVICE(obj), &arm_cpu_has_el2_property);
++        qdev_property_add_static(DEVICE(obj), &arm_cpu_vhe_property);
+     }
+ #endif
+ 
+@@ -2246,6 +2251,42 @@ static void arm_cpu_realizefn(DeviceState *dev, Error **errp)
+         unset_feature(env, ARM_FEATURE_EL2);
      }
  
-+    if (vms->vhe != ON_OFF_AUTO_AUTO && !vms->virt) {
-+        error_report("mach-virt: vhe=%s requires virtualization=on",
-+                     OnOffAuto_str(vms->vhe));
-+        exit(1);
++    if (cpu->vhe != ON_OFF_AUTO_AUTO) {
++        bool want_vhe = cpu->vhe == ON_OFF_AUTO_ON;
++
++        if (!arm_feature(env, ARM_FEATURE_EL2) ||
++            !arm_feature(env, ARM_FEATURE_AARCH64)) {
++            error_setg(errp, "selecting the VHE mode requires an AArch64 "
++                       "CPU with EL2");
++            return;
++        }
++        if (!want_vhe) {
++            if (kvm_enabled() && !kvm_arm_el2_e2h0_supported()) {
++                error_setg(errp, "KVM cannot hide FEAT_VHE from the guest: "
++                           "the host kernel lacks KVM_CAP_ARM_EL2_E2H0");
++                return;
++            }
++            /*
++             * TCG then treats HCR_EL2.E2H as RES0, KVM applies it with
++             * KVM_ARM_VCPU_HAS_EL2_E2H0 at vCPU init.  Other accelerators
++             * use the host value, which is only checked below.
++             */
++            if (tcg_enabled() || qtest_enabled() || kvm_enabled()) {
++                FIELD_DP64_IDREG(isar, ID_AA64MMFR1, VH, 0);
++            }
++        }
++        if (want_vhe && !cpu_isar_feature(aa64_vh, cpu)) {
++            error_setg(errp, "the CPU model or accelerator does not "
++                       "provide FEAT_VHE");
++            return;
++        }
++        if (!want_vhe && cpu_isar_feature(aa64_vh, cpu)) {
++            error_setg(errp, "the accelerator cannot hide FEAT_VHE from "
++                       "the guest");
++            return;
++        }
 +    }
 +
-     if (vms->mte && hvf_enabled()) {
-         error_report("mach-virt: %s does not support providing "
-                      "MTE to the guest CPU",
-@@ -3069,6 +3075,16 @@ static void machvirt_init(MachineState *machine)
-             object_property_set_bool(cpuobj, "has_el2", false, NULL);
-         }
+     if (!cpu->has_pmu) {
+         unset_feature(env, ARM_FEATURE_PMU);
+     }
+diff --git a/target/arm/cpu.h b/target/arm/cpu.h
+index 106196118803..be3ee9d01d80 100644
+--- a/target/arm/cpu.h
++++ b/target/arm/cpu.h
+@@ -1020,6 +1020,11 @@ struct ArchCPU {
  
-+        if (vms->vhe != ON_OFF_AUTO_AUTO) {
-+            if (!object_property_find(cpuobj, "x-vhe")) {
-+                error_report("mach-virt: CPU type %s does not support vhe=%s",
-+                             machine->cpu_type, OnOffAuto_str(vms->vhe));
-+                exit(1);
-+            }
-+            object_property_set_str(cpuobj, "x-vhe", OnOffAuto_str(vms->vhe),
-+                                    &error_abort);
-+        }
-+
-         if (vmc->no_kvm_steal_time &&
-             object_property_find(cpuobj, "kvm-steal-time")) {
-             object_property_set_bool(cpuobj, "kvm-steal-time", false, NULL);
-@@ -3592,6 +3608,20 @@ static void virt_set_acpi(Object *obj, int value, Error **errp)
-     vms->acpi = value;
+     /* CPU has virtualization extension */
+     bool has_el2;
++    /*
++     * FEAT_VHE at EL2: ON requires it, OFF limits EL2 to nVHE, AUTO
++     * keeps the default of the CPU model and accelerator.
++     */
++    OnOffAuto vhe;
+     /* CPU has security extension */
+     bool has_el3;
+     /* CPU has PMU (Performance Monitor Unit) */
+diff --git a/target/arm/kvm-stub.c b/target/arm/kvm-stub.c
+index 88cbe8d85c41..6eb9e1366a7a 100644
+--- a/target/arm/kvm-stub.c
++++ b/target/arm/kvm-stub.c
+@@ -42,6 +42,11 @@ bool kvm_arm_el2_supported(void)
+     return false;
  }
  
-+static int virt_get_vhe(Object *obj, Error **errp)
++bool kvm_arm_el2_e2h0_supported(void)
 +{
-+    VirtMachineState *vms = VIRT_MACHINE(obj);
-+
-+    return vms->vhe;
++    return false;
 +}
 +
-+static void virt_set_vhe(Object *obj, int value, Error **errp)
+ /*
+  * These functions should never actually be called without KVM support.
+  */
+diff --git a/target/arm/kvm.c b/target/arm/kvm.c
+index df86ad387c56..b50f9fe97e22 100644
+--- a/target/arm/kvm.c
++++ b/target/arm/kvm.c
+@@ -2003,6 +2003,11 @@ bool kvm_arm_el2_supported(void)
+     return kvm_check_extension(kvm_state, KVM_CAP_ARM_EL2);
+ }
+ 
++bool kvm_arm_el2_e2h0_supported(void)
 +{
-+    VirtMachineState *vms = VIRT_MACHINE(obj);
-+
-+    vms->vhe = value;
++    return kvm_check_extension(kvm_state, KVM_CAP_ARM_EL2_E2H0);
 +}
 +
- static bool virt_get_ras(Object *obj, Error **errp)
+ bool kvm_arm_mte_supported(void)
  {
-     VirtMachineState *vms = VIRT_MACHINE(obj);
-@@ -4235,6 +4265,17 @@ static void virt_machine_class_init(ObjectClass *oc, const void *data)
-                                           "guest CPU which implements the ARM "
-                                           "Virtualization Extensions");
+     return kvm_check_extension(kvm_state, KVM_CAP_ARM_MTE);
+@@ -2060,6 +2065,10 @@ static void kvm_arm_vcpu_prepare_init_features(ARMCPU *cpu)
+     }
+     if (cpu->has_el2 && kvm_arm_el2_supported()) {
+         cpu->kvm_init_features[0] |= 1 << KVM_ARM_VCPU_HAS_EL2;
++        /* KVM provides a VHE-only EL2 unless E2H0 is requested */
++        if (cpu->vhe == ON_OFF_AUTO_OFF) {
++            cpu->kvm_init_features[0] |= 1 << KVM_ARM_VCPU_HAS_EL2_E2H0;
++        }
+     }
+ }
  
-+    object_class_property_add_enum(oc, "vhe", "OnOffAuto",
-+                                   &OnOffAuto_type_info, virt_get_vhe,
-+                                   virt_set_vhe);
-+    object_class_property_set_description(oc, "vhe",
-+                                          "Set on/off to require/hide the "
-+                                          "ARM Virtualization Host Extensions "
-+                                          "for a guest hypervisor (requires "
-+                                          "virtualization=on), or auto for the "
-+                                          "CPU model and accelerator default "
-+                                          "(the guest is not checked)");
-+
-     object_class_property_add_bool(oc, "highmem", virt_get_highmem,
-                                    virt_set_highmem);
-     object_class_property_set_description(oc, "highmem",
-@@ -4375,6 +4416,9 @@ static void virt_instance_init(Object *obj)
-     /* EL2 is also disabled by default, for similar reasons */
-     vms->virt = false;
+@@ -2143,6 +2152,29 @@ int kvm_arch_init_vcpu(CPUState *cs, Error **errp)
+     SET_IDREG(&cpu->isar, MPIDR, mpidr);
+     cpu->mp_affinity = mpidr & ARM64_AFFINITY_MASK;
  
-+    /* Keep the VHE default of the CPU model and accelerator */
-+    vms->vhe = ON_OFF_AUTO_AUTO;
++    /*
++     * KVM sets ID_AA64MMFR1_EL1.VH from the EL2 mode chosen at vCPU init.
++     * Check that the guest sees the requested mode.
++     */
++    if (cpu->has_el2 && cpu->vhe != ON_OFF_AUTO_AUTO) {
++        uint64_t mmfr1;
 +
-     /* High memory is enabled by default */
-     vms->highmem = true;
-     vms->highmem_compact = !vmc->no_highmem_compact;
-diff --git a/include/hw/arm/virt.h b/include/hw/arm/virt.h
-index 22e66d1a113c..e8c0d9ec2194 100644
---- a/include/hw/arm/virt.h
-+++ b/include/hw/arm/virt.h
-@@ -174,6 +174,7 @@ struct VirtMachineState {
-     bool highmem_redists;
-     bool tcg_its;
-     bool virt;
-+    OnOffAuto vhe;
-     bool ras;
-     bool mte;
-     bool dtb_randomness;
++        ret = kvm_get_one_reg(cs, idregs_sysreg_to_kvm_reg(
++                                  id_register_sysreg[ID_AA64MMFR1_EL1_IDX]),
++                              &mmfr1);
++        if (ret) {
++            error_setg_errno(errp, -ret, "failed retrieving ID_AA64MMFR1_EL1");
++            return ret;
++        }
++        if (FIELD_EX64(mmfr1, ID_AA64MMFR1, VH) !=
++            FIELD_EX64_IDREG(&cpu->isar, ID_AA64MMFR1, VH)) {
++            error_setg(errp, "KVM did not apply the requested VHE mode "
++                       "(ID_AA64MMFR1_EL1.VH is %d)",
++                       (int)FIELD_EX64(mmfr1, ID_AA64MMFR1, VH));
++            return -EINVAL;
++        }
++    }
++
+     return kvm_arm_init_cpreg_list(cpu, errp);
+ }
+ 
+diff --git a/target/arm/kvm_arm.h b/target/arm/kvm_arm.h
+index 9c7e7f654a0b..cc22f9c52de6 100644
+--- a/target/arm/kvm_arm.h
++++ b/target/arm/kvm_arm.h
+@@ -182,6 +182,14 @@ bool kvm_arm_mte_supported(void);
+  * Returns true if KVM can enable EL2 and false otherwise.
+  */
+ bool kvm_arm_el2_supported(void);
++
++/**
++ * kvm_arm_el2_e2h0_supported:
++ *
++ * Returns true if KVM can limit EL2 to nVHE (HCR_EL2.E2H RES0) through
++ * KVM_ARM_VCPU_HAS_EL2_E2H0, and false otherwise.
++ */
++bool kvm_arm_el2_e2h0_supported(void);
+ #else
+ 
+ static inline bool kvm_arm_aarch32_supported(void)
+@@ -198,6 +206,11 @@ static inline bool kvm_arm_el2_supported(void)
+ {
+     return false;
+ }
++
++static inline bool kvm_arm_el2_e2h0_supported(void)
++{
++    return false;
++}
+ #endif
+ 
+ /**
 -- 
 2.47.3
 

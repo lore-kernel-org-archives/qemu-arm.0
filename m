@@ -1,53 +1,51 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4222606A31F
-	for <qemu-arm@archiver.kernel.org>; Mon, 28 Dec 2026 23:31:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52670606A31F
+	for <qemu-arm@archiver.kernel.org>; Tue, 29 Dec 2026 11:40:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=j/zKo4h8
+	dkim=pass (1024-bit key, unprotected) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=lRqtfsAu
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xiKB5-0003jG-Ti; Mon, 28 Dec 2026 18:30:56 -0500
+	id 1xiVYp-000629-82; Tue, 29 Dec 2026 06:40:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <philmd@mailo.com>)
- id 1xiKAz-0003ig-Ue; Mon, 28 Dec 2026 18:30:52 -0500
-Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
+ id 1xiVYn-0005zG-AS; Tue, 29 Dec 2026 06:40:09 -0500
+Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <philmd@mailo.com>)
- id 1xiKAx-0001sx-F1; Mon, 28 Dec 2026 18:30:49 -0500
+ id 1xiVYl-0002Uv-Af; Tue, 29 Dec 2026 06:40:09 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798500643; bh=ZBTG2bkUNAH0G7VfQSZynCIls+gVLxD30y5nTVmGzrY=;
+ t=1798544402; bh=//nsxRxBo7EmhGhsbwMX7AXzyhBqqlZ098Y2lfmkT/4=;
  h=X-EA-Auth:Message-ID:Date:MIME-Version:Subject:To:Cc:References:
  From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
- b=j/zKo4h8j4oJQ6zsNVkHMqLel34iHrcha7nHA0rUA0eQLNKorD6/VZhq0O8R0npdu
- Ep4OMRL4od8ioUOdBJm/+4dfUmulQ7kIc0wBk7HPrfQBHYMYyHgLJ+39G/VdLp1kFN
- gHTBh+4mMTexXKU0QIkgZrd+Ob4uJSyTPF/ngD1k=
+ b=lRqtfsAu8209hrqh8SQhmewaW46YKfoqJUP1Cu3nBCjtPCf/PaNWjKrw+SwlrrV6Q
+ kPgxSon5/Junbx2AeUSaJlRw3upJsAmWuiXSswaigrmy9fftVYf/VCuk1FR3KC2Rxe
+ ptn3THXQba3Cb5HCrYZE5gVjBV/okCNF81thjZrg=
 Received: by be1-3.in.mailobj.net [192.168.91.13] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 00:30:43 +0100 (CET)
-X-EA-Auth: NsRjAlOA8rMWAth4EIl+q3P6AB2ZVnELXuu9WyoqTrlaxKZQhc26oEhfzmt70rtN6HgTCtvlWsC1XLkM6tyLmRfIaFIEJNvs
-Message-ID: <55704bad-36a5-4502-8332-b04d99995f08@mailo.com>
-Date: Tue, 29 Dec 2026 00:30:42 +0100
+ Tue, 29 Dec 2026 12:40:02 +0100 (CET)
+X-EA-Auth: Jf8B4jDat/UXske02hvR0s33SxIVLQsQSSuZ9ptAbYiS4fnItPWWab7ry6GYYpVftqCteGujoWKLZUFOe6WClow4VylZA3Go
+Message-ID: <f79e71a3-a215-4983-ac46-b235e5077e03@mailo.com>
+Date: Tue, 29 Dec 2026 12:40:01 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/4] accel/tcg: Yield round-robin execution when
- another vCPU wakes
+Subject: Re: [PATCH] target/arm: Include the overflowing event in PMU timer
+ delays
 Content-Language: en-US
-To: Richard Henderson <richard.henderson@linaro.org>, qemu-devel@nongnu.org
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Ashish Anand
- <ashish.a6@samsung.com>, Peter Maydell <peter.maydell@linaro.org>,
- qemu-arm@nongnu.org, =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
-References: <20261119225514.4080-1-philmd@oss.qualcomm.com>
- <20261119225514.4080-2-philmd@oss.qualcomm.com>
- <7cca3a47-5a9d-429e-8049-004a8f258d00@linaro.org>
+To: Peter Maydell <peter.maydell@linaro.org>
+Cc: qemu-devel@nongnu.org, Aaron Lindsay <aaron@os.amperecomputing.com>,
+ qemu-arm@nongnu.org
+References: <20261119221321.62258-1-philmd@oss.qualcomm.com>
+ <CAFEAcA_NtE1uBQTvaobWkGbG4daHMD8e9vQ_4OcB-djf0swwgA@mail.gmail.com>
 From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@mailo.com>
-In-Reply-To: <7cca3a47-5a9d-429e-8049-004a8f258d00@linaro.org>
+In-Reply-To: <CAFEAcA_NtE1uBQTvaobWkGbG4daHMD8e9vQ_4OcB-djf0swwgA@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -75,72 +73,63 @@ X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 20/11/26 20:38, Richard Henderson wrote:
-> On 11/19/26 14:55, Philippe Mathieu-Daudé wrote:
->> An interrupt or inline run_on_cpu callback can wake another CPU
->> that shares the sender's host thread. End the current slice in
->> both paths so the target can run promptly.
-> 
-> Why?
-
-The woken vCPU otherwise waits until the current one stops.
-
-IOW we want to promptly wake a sleeping vCPU (in our case WFI,
-waking up late; ending the slice makes it come sooner -- at the
-cost of an extra switch).
-
-Without icount, that can take until the 100 ms round-robin timer.
-
-> Isn't this going to interfere with icount/replay?
-
-Replay shouldn't be affected, as it refuses more than one CPU,
-and this code only acts when one vCPU wakes another, so never
-triggerred.
-
-With icount, instructions are still counted exactly, but slices
-end earlier, so multi-CPU guests interleave differently than before
-(which isn't garanteed by HW anyway). That means comparing instruction
-traces generated before this change will differ, but we do not offer
-such stability AFAICT (not documented nor explicit).
-
-> r~
-> 
+On 17/12/26 18:57, Peter Maydell wrote:
+> On Thu, 19 Nov 2026 at 22:13, Philippe Mathieu-Daudé
+> <philmd@oss.qualcomm.com> wrote:
 >>
+>> pmevcntr_op_finish() passes the number of events remaining minus
+>> one. When it reaches zero, the instruction event converts that to
+>> a zero delay and no timer is armed. Add the overflowing event to
+>> avoid the last event leaving the PMU interrupt pending forever.
+>>
+>> Fixes: 4e7beb0cc0f3 ("target/arm: Add a timer to predict PMU counter overflow")
 >> Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 >> ---
->>   accel/tcg/tcg-accel-ops.c | 3 +++
->>   cpu-common.c              | 3 +++
->>   2 files changed, 6 insertions(+)
+>>   target/arm/cpregs-pmu.c | 7 ++++++-
+>>   1 file changed, 6 insertions(+), 1 deletion(-)
 >>
->> diff --git a/accel/tcg/tcg-accel-ops.c b/accel/tcg/tcg-accel-ops.c
->> index 61e0051b53be..ec4e3577ead1 100644
->> --- a/accel/tcg/tcg-accel-ops.c
->> +++ b/accel/tcg/tcg-accel-ops.c
->> @@ -107,6 +107,9 @@ void tcg_handle_interrupt(CPUState *cpu, int mask)
->>           qemu_cpu_kick(cpu);
->>       } else {
->>           qatomic_set(&cpu->neg.icount_decr.u16.high, -1);
->> +        if (current_cpu && current_cpu != cpu) {
->> +            cpu_exit(current_cpu);
->> +        }
->>       }
->>   }
->> diff --git a/cpu-common.c b/cpu-common.c
->> index adb76b3a786c..d518d1f40e81 100644
->> --- a/cpu-common.c
->> +++ b/cpu-common.c
->> @@ -148,6 +148,9 @@ void do_run_on_cpu(CPUState *cpu, run_on_cpu_func 
->> func, run_on_cpu_data data,
->>       if (qemu_cpu_is_self(cpu)) {
->>           func(cpu, data);
->> +        if (current_cpu && current_cpu != cpu) {
->> +            cpu_exit(current_cpu);
->> +        }
->>           return;
->>       }
+>> diff --git a/target/arm/cpregs-pmu.c b/target/arm/cpregs-pmu.c
+>> index 46df6597b1ab..9e27c38f855f 100644
+>> --- a/target/arm/cpregs-pmu.c
+>> +++ b/target/arm/cpregs-pmu.c
+>> @@ -106,7 +106,12 @@ static uint64_t instructions_get_count(CPUARMState *env)
+>>   static int64_t instructions_ns_per(uint64_t icount)
+>>   {
+>>       assert(icount_enabled() == ICOUNT_PRECISE);
+>> -    return icount_to_ns((int64_t)icount);
+>> +    /*
+>> +     * The caller passes the events left minus one, and a zero result is
+>> +     * not armed: with a timer due exactly when the count is reached, the
+>> +     * last event would raise no interrupt.  Wait for the overflowing one.
+>> +     */
+>> +    return icount_to_ns((int64_t)(icount + (icount != UINT64_MAX)));
 > 
+> The documentation of the pm_event ns_per_count method says:
 > 
+>      /*
+>       * Return how many nanoseconds it will take (at a minimum) for count events
+>       * to occur. A negative value indicates the counter will never overflow, or
+>       * that the counter has otherwise arranged for the overflow bit to be set
+>       * and the PMU interrupt to be raised on overflow.
+>       */
+> 
+> What does it mean for this method to be called with a zero argument?
+> "Time for no events to occur" would be 0 for everything, presumably.
+> If 0 is supposed to mean something here we should document that.
+> 
+> cycles_ns_per() also returns 0 for a 0 input -- is that case wrong also?
+> 
+> I haven't looked too closely at the code, but maybe the problem
+> is in the caller? If we've exactly hit the point where the counter
+> overflows, shouldn't we handle that immediately, rather than
+> setting a timer in the future ?
+Yes you are right, a count of 0 should not be passed (nothing to handle
+immediately), so caller is at fault here.
 
+Not yet sure how to handle bit 31 carry out to detect not to fire
+overflow in pmccntr_op_start() (PMCRLC bit not set).
+
+Indeed cycle event has the same bug, I'll include the fix in v2.
 
 
 

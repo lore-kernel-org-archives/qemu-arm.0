@@ -1,45 +1,45 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C15F606A335
-	for <qemu-arm@archiver.kernel.org>; Wed, 30 Dec 2026 05:51:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD75F606A31F
+	for <qemu-arm@archiver.kernel.org>; Wed, 30 Dec 2026 05:52:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=OPOLK+WO
+	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=IDQvJzkK
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1ximZU-0004xK-A3; Wed, 30 Dec 2026 00:50:00 -0500
+	id 1ximb8-0005sR-1x; Wed, 30 Dec 2026 00:51:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jamin_lin@aspeedtech.com>)
- id 1ximZQ-0004vB-TO; Wed, 30 Dec 2026 00:49:58 -0500
-Received: from mail-japaneastazlp170130007.outbound.protection.outlook.com
- ([2a01:111:f403:c405::7] helo=TYDPR03CU002.outbound.protection.outlook.com)
+ id 1ximZX-0004zG-Np; Wed, 30 Dec 2026 00:50:04 -0500
+Received: from mail-koreacentralazlp170130006.outbound.protection.outlook.com
+ ([2a01:111:f403:c40f::6] helo=SEYPR02CU001.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jamin_lin@aspeedtech.com>)
- id 1ximZK-0003a4-KT; Wed, 30 Dec 2026 00:49:56 -0500
+ id 1ximZU-0005gY-KJ; Wed, 30 Dec 2026 00:50:03 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jGiAIXOKsu5Mca1/0vlTGJ7NA/n3uV9RG33mFx5BNWNlkT0OCL3BDvHuJ9QMPuJBt59QdDDudsA1lqqqoEHgGkWVsH4j3RJacfYXs94p5yqWzhZmQZ9s2x16UixAvpsjIYoPKIqhY1IRKRPC7pK4k9cPYtZKplJqjOwtimVGkxtvXyZ1I/UgJV1qVJehXlvQEIvEOzZYsuFtdkeMf/OJ+bngnbseO5qYfpHL2L3W7OL/nAFSqf8bIj7vLxhfRZQA4tghpOAPDr5+fqRxxlE1nV0CgmKA28k+6XKJIwz0Nzvmn1pAuJN2u/1BEKcbi5u2wehoABylz1M8nffj3VU9PA==
+ b=fUPt+nuTObd+JLUMIiMGWtqy/x9iBQcLzVAApxh87qOUdfMhkEQDH4NYXo3h29f4P/6/hY48eq//UuPcymyqbaNBqWDQt/55gEhhIWrZWM0RRHo8nL/EY1a9L8YGYyzlTErCI5D7dR4dnniG7+0W2N0dpCsBWJbXy3u93DzkHwabJXr11J0EbWSAdLZxhtmGn9WB/j5tLArl1ldZyoDnGI0v58qpZKIkqeA8b9KoRt/9iOow8hVmSacB6vXvBmoGuWzVqhV4+6HzjirwhpAkDwCLu3xhtqFgb3+6uaoiykV7akbuV9jH6rHdfiA9E/MQDZUaOMZCm3bUmYYr8LzALA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JAeab4EnxQjgNxy4j1v/89c4JoCBmcdlVUJSmVGHxDU=;
- b=dAy0iXvGFnmYSv2pa3U4LLAOE5opVnvgvU9nOFChJ+HsOskOkmRThNhc8SD/mz+zZbpcYHU0vKyzfdKhsBrBUM40j1DuL61XRtm56IGO+iyYKmUHWnxOal8W1b+XvXN4MPT29LGJagFhv93+hUR7WmqolyiTJY+lughIEZs9uizjbl5ynwO/TZ1jW7GfTGW70AdQ7H6pfxDzbxdUHTxR8COF15+y+dqWWRLC/vyzJ6eWK+dJwClqJRbxG/WWjBcbjLFZu6B7E4Q8LG0b4j194R11YzO2elcD4fInLLprTE10eKOrCBuYU3Z9czmWF/EIjKxA2VvFAlR8jEEGDUwlMQ==
+ bh=nzzEahUSVKCFMP21hyny6dxBwcutPZVvcRW8A4m+qHY=;
+ b=gXW9b8bpxrSDOHDAUHx7YK2OqVYw+G7PyItymSjwsCQ/MmFtvIigU6flmDw8vlZpLbrkN58Un+TlYSYbRRFWZVRQnqPJD6l/F1Nlt4fA/FKbK3xqti/1dAafoTMOibYPkHTmz1VHRf9IeHxWCyT0OiNKcmKcPtZ7rD8sW8NXeVtGycvglk0pb+uzpiTiMEa3owjBFLOkNxMHPFZI/wvn5Vvk+ewQz0/QwF8j7u8f5oIC3QT/Up7QcoISELko0ABf+NciRceu1eSbFjRCmmMj1WilzzBg9HLDP3/t2MicLeWd1rL9CgiiYCPl1zp5REtEB5dk5JiEnGZQtVL6KqzMcA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
  header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JAeab4EnxQjgNxy4j1v/89c4JoCBmcdlVUJSmVGHxDU=;
- b=OPOLK+WOOf/GjxJNtKRTQqtvBo4aXaWrIfRrVOod9hh2WttorcoRist9j1oFKV71tdPGO/eS3XmO/pvU2MNB2DNkf6OYnFTYcEsu/4U35v/AU0fTWUkB5WcZ0W5uQHfQStRCVC/gp1wY7FX/1eyR26sPdR0acKigGFw5UUIcMEfbAbJZB1WT/wvlxcxF4ScN9siJwjRKlaYF+Uz1gAiQBvgbEg/lJstdgxjGQt4Hi/Fl/tfMp9e0UgMDMPXub4g+zX3167JkDSl3JmWy4YtcZ+FOJYbTkzQQCoe52Si04LnbSYVZPimNJPp902kaUnjgOrCuHRKKobbn0Ok/za1Qiw==
+ bh=nzzEahUSVKCFMP21hyny6dxBwcutPZVvcRW8A4m+qHY=;
+ b=IDQvJzkKzeWpbSXu46EaODZxn5386+mYWDeykNvZc3Zf5Bh4pq7lO+uuX8C1wmyhweK1hYwnvd09YjrJProYXyEqUCg7ODmuvuHWrJ1Pw401J4TQlCq6OHW+oyEsxvuKVB8h42ktBtuwHxX4T+h+r5hOk6zAhL/aEyZMN3RldsD+XqdIWLkYJbji8Pzb6KQhTihru8+GNIpn1tInhowu60Qo4egFek/tp1TaTklmchPRy3wde3vR02dlMtEzXTtoSwqmf7Gbm+RNtSjyCTj1teN52BbTSjUh/NkHJtovp/96c5iCohv3Bbcu41JQhPhih9YnT/OPK6sdfxw/fj8I6Q==
 Received: from SEZPR06MB7362.apcprd06.prod.outlook.com (2603:1096:101:253::10)
- by TY2PPF2208E9EBA.apcprd06.prod.outlook.com with HTTP via P2P;
- Wed, 30 Dec 2026 05:49:42 +0000
+ by SI2PR06MB5161.apcprd06.prod.outlook.com with HTTP via P2P;
+ Wed, 30 Dec 2026 05:49:54 +0000
 Received: from SEZPR06MB7362.apcprd06.prod.outlook.com
  ([fe80::cd2d:35d2:a702:1de6]) by SEZPR06MB7362.apcprd06.prod.outlook.com
  ([fe80::cd2d:35d2:a702:1de6%7]) with mapi id 15.21.0755.013; Wed, 30 Dec 2026
- 05:49:42 +0000
+ 05:49:54 +0000
 From: Jamin Lin <jamin_lin@aspeedtech.com>
 To: =?iso-8859-1?Q?C=E9dric_Le_Goater?= <clg@kaod.org>, Peter Maydell
  <peter.maydell@linaro.org>, Kane Chen <kane_chen@aspeedtech.com>, Pierrick
@@ -47,13 +47,13 @@ To: =?iso-8859-1?Q?C=E9dric_Le_Goater?= <clg@kaod.org>, Peter Maydell
  <qemu-arm@nongnu.org>, "open list:All patches CC here"
  <qemu-devel@nongnu.org>
 CC: Jamin Lin <jamin_lin@aspeedtech.com>, Troy Lee <troy_lee@aspeedtech.com>
-Subject: [PATCH v1 02/27] hw/intc/aspeed_intc: Keep separate output pins for
- each processor
-Thread-Topic: [PATCH v1 02/27] hw/intc/aspeed_intc: Keep separate output pins
- for each processor
-Thread-Index: AQHdmCGQuvrJtPMstE6pStiOVlv7fg==
-Date: Wed, 30 Dec 2026 05:49:42 +0000
-Message-ID: <20261230054939.2760302-3-jamin_lin@aspeedtech.com>
+Subject: [PATCH v1 11/27] hw/arm/aspeed_ast27x0: Share the INTC and INTCIO
+ with the SSP and TSP
+Thread-Topic: [PATCH v1 11/27] hw/arm/aspeed_ast27x0: Share the INTC and
+ INTCIO with the SSP and TSP
+Thread-Index: AQHdmCGXG0kzhGKVbE2211DtCHfnnQ==
+Date: Wed, 30 Dec 2026 05:49:53 +0000
+Message-ID: <20261230054939.2760302-12-jamin_lin@aspeedtech.com>
 References: <20261230054939.2760302-1-jamin_lin@aspeedtech.com>
 In-Reply-To: <20261230054939.2760302-1-jamin_lin@aspeedtech.com>
 Accept-Language: zh-TW, en-US
@@ -62,52 +62,52 @@ X-MS-Has-Attach:
 X-MS-TNEF-Correlator: 
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=aspeedtech.com;
-x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|TY2PPF2208E9EBA:EE_
+x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|SI2PR06MB5161:EE_
 x-ms-publictraffictype: Email
-client-request-id: 0d5838c1-c51f-416b-af49-ce351c7989f5
-request-id: 69f6ac4d-b93d-4c5a-620e-08df6638b37b
-x-ms-office365-filtering-correlation-id: 69f6ac4d-b93d-4c5a-620e-08df6638b37b
+client-request-id: 65efff14-aadc-4b47-a0b5-9659b9fd724e
+request-id: d7a53490-143b-4a0b-7dfe-08df6638ba5f
+x-ms-office365-filtering-correlation-id: d7a53490-143b-4a0b-7dfe-08df6638ba5f
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam: BCL:0;
- ARA:13230040|1800799024|23010399003|366016|376014|261223233116899003|22082099003|18002099003|38070700021|10067099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261009221227099003|261102123227099003|261028144727099003|261026140227099003|6133799003|56012099006|3023799007;
-x-microsoft-antispam-message-info: IxoXpPCRftjaM3l/EN8InzJZTqp9sKapm0PRkrX2gdcBJrkocVLg3Fl1ulM4xny/Yx34Wo0airQifhPPrvxj7vxxWfGL8hZepG8pzc07qq7oxVk1Tp3jB3dnFiXsmUZStMs4j21uR3D0NWDG7561fq47lbyUCPzhZzTfydOWfizIp4HVOJJwJm5uiZ2qFYr15glIuk8TOj+NPcK4Toriz4pHH3akVYAOPo/dF9Ss012Y77RAWOA7YrK9xljiwhfMTB+MejQjeE/S5kWS2pxM5rSZHhpCdFSG8OfBxwsHWDA4HOpwsglCn6I8/ewExh/p5PXyLEbOd/Nb9wYoUq2Wlblep3CV380u0ojG6sq9xuFNYKhZaOo93zAxQRMjYl5ZYg8IZapRTKMzrrhSxXN644TLaNW3QV9W8FOht/N8gW3X53TTjfHIWQWkP5Qj+gV1Hllqg+Id9sZo1tcDtbSyBsbgFqQdjZUya42DYglGrxJS96lwC4cUBVxSqjLEmz4UdiD+aG2pxCqjW6rMoyM6y38T2mQ3+Dnkovd4uiWSShPha701HznDJAVg35YgAkb47XpwtlJmXEF81lMdRIz/O5WGLh8tmR4wj4e4JqqEaCgkvJtAhwhvPGRCCqPfZ39zwP7ymOAKw8cuYonnvxJIc60mdyBbsYNVW0X2Vodj3ZMTYR5wh560ZuEu5GD1mBGm+QhsYCgMRcsk8k3A6KJkLzUbUZMGSsecgpHSYXlnIbw=
+ ARA:13230040|376014|261223233116899003|366016|23010399003|1800799024|56012099006|3023799007|38070700021|22082099003|18002099003|261028144727099003|261021123027099003|261026140227099003|261009223027099003|261102123227099003|261009221227099003|261021121427099003|261022105027099003|10067099003;
+x-microsoft-antispam-message-info: 4dD7JGuZQp2ZkfsI9xcMuK1SNXh4XXkUyKNgppCppSrR2iJN+ttmYfWk3gyTZL2V94ff4MSn1ovY35Nm17GI8n4JgSsmKe1mC8KDO8qJrggBksoTEcIdnHaU/HaaavLa/4gMFIPR4xLEcmyIdyVny9L3oqtC96Sx7Y9uF9X7X05kJhy2k9f72TF12/daRKsYXndK53EDNMj+955sT28jenZsRemretOM07fxX8IuHp3J6DML5/ONYv8QA4ubunQSviIkiSwFK6mfCF8fqPfW2nVDf9ux7sLmYkdfw9FXWL6OZ1ktrDEM+qTlG1Z9j53Dq7r4sPZV4yyXa5hKh2UL5sW3WxLm9nVYxEWu7Sxp8SScMoiNA4qGYN4Iv4raRVYWn24IFvn4zZ+uZM3pxyXD7wWpkvCV0wrLRZA/Z64olHNEwrCuyXViKpnzBuPDmpriSYUJv9qTzqVUccrwSkLsOqawjbxkvjFb6+ZBK/HUWnYAlDdZUA0dFpAUOFwveupQ3aNrIzgbBwuvm2vcW3ZGtUWT4GRysslZYPCgYJh+jNrWKMfN66oQxcp8VvpzqcW434JJMlrdbdDeEfe8pfhLlMU3spD4OLpwi77z55pwbnyba4T25DuLRb1WWGoBIPG/FSdBzxhpPOyMJJFDpEqK3IfRs7NQGLVjt5uEXi/vWlt9/nhGI3WWxnyQ9nDoXbHnqBPcQxjpjlLsQ69Q9dAcScAxQKsqGE6M2ALal1kZZ1s=
 x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(261223233116899003)(22082099003)(18002099003)(38070700021)(10067099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261009221227099003)(261102123227099003)(261028144727099003)(261026140227099003)(6133799003)(56012099006)(3023799007);
+ SFS:(13230040)(376014)(261223233116899003)(366016)(23010399003)(1800799024)(56012099006)(3023799007)(38070700021)(22082099003)(18002099003)(261028144727099003)(261021123027099003)(261026140227099003)(261009223027099003)(261102123227099003)(261009221227099003)(261021121427099003)(261022105027099003)(10067099003);
  DIR:OUT; SFP:1102; 
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?xOHFFxlU0mZQWMoZOlmvx/RdZvzeWO4jOQMgerwJXyvtYRFL18O84AHNVd?=
- =?iso-8859-1?Q?MrfltG02Jr25poBRIFxzYSmtz8mSo6FxrCvFYPYgnBo8rSHcK0lcxejTri?=
- =?iso-8859-1?Q?enwfoklhlv0kDAQ6doa2iMrvLuOB4B/Q/SRxidrb1YagnrzhYAvGJ4GOxr?=
- =?iso-8859-1?Q?uPlzpEzlT2JCFxeNeQlWxTl0flU3eRHBlMYovDQfHtbxYILDwnuw+gDBMk?=
- =?iso-8859-1?Q?A+Q9cbu4+R0U+7Q1MPuIH4QuzgNQDRaAgBzblGD0Yc4eapONg2rlSkw28K?=
- =?iso-8859-1?Q?ya63wGHLoyJ4suTaEIjOmyUUoeaIOJik9s/0EL+ksmq9DTK3DvoD8oEkQ1?=
- =?iso-8859-1?Q?/XJmimFjjmJXTX9C9ZB11qROJi91EthVJbGmAmaqxYqkRnyj1E2YTbxF/m?=
- =?iso-8859-1?Q?b8ILsAK+pCfYjcEz/srzvEIIJUfx56CHDN4Q0vyd8yhNJc+7kJb+Ruh16W?=
- =?iso-8859-1?Q?kflieg5kjTdRtmb19G1x+MI/LabVG+MTJtJHCzgTXBJsECUGc9S7Hy16JF?=
- =?iso-8859-1?Q?VAkOaDNhBmX+HTYy8bZLG1oAZfmKnp3LHUExC++l6QwBe5DVEm3iqZ3CnT?=
- =?iso-8859-1?Q?1Cd9pduxEarwhc4HMtCIAT7vkzHNXAt3e3saAICs1zuF8KX1u53TiqqiPi?=
- =?iso-8859-1?Q?+mVjrMK4EyjZQ/JyDUIt43dPw1BbUvgGwLZ66mR62m+ym6E5adOu6h/AZ0?=
- =?iso-8859-1?Q?lSx23TOH8GW/97/wm4cVjUtAbJyaIcF2DBJ6jbUkv6q+ZhXmJ66ZeSGKHf?=
- =?iso-8859-1?Q?S0l2IZOUE/CCtP3D5Ak63g4op9sVwzzBDS9HQP4YbxmbILVdVZBbUhv78e?=
- =?iso-8859-1?Q?hMf7yPKhh7OzjTmQ0VkvJeSWIyMppWHOXBSXZxF0pfWA/mUSetfAA9l1W8?=
- =?iso-8859-1?Q?WKOlP5asS+Ll8/p9UXBEiiVt7SSMxMa4DwCZ+P6IPi9DXrr4LdTrHvyiaP?=
- =?iso-8859-1?Q?QkAGoccUlho7eFkCa8iiyC9Zl8kQkyDtXaN5tS/sFtJmA4v3/l6jussoNT?=
- =?iso-8859-1?Q?1fcZJcNsITl0vUjxW5S2wZQHiBFio3xixu8N5k+DBTiBiw4yJk1LxBMbsT?=
- =?iso-8859-1?Q?cpcuRvPTmIGlFBsrxG2TxgOMRxmq8cDSht6D3ved8TlEVK60O1iAml3N3X?=
- =?iso-8859-1?Q?tzs+b0LZreXaQis7nFa9hy6oY+5MJCaVdJnSA7zSaUhhBPq6uQvySW7XOO?=
- =?iso-8859-1?Q?wWIRp9zxZLXyNGLU7Ci4/dPkWN6Z0qUuH2/AvhC2iyAD2q2A4Ctk0WcXHR?=
- =?iso-8859-1?Q?cESqXfUyMQ3EPZQHFqX+dAgDnQcTgAr7SnO04V31Y5RARFDP7ZaPygFob5?=
- =?iso-8859-1?Q?I8GjwWH9jWza9Qv0hJznpeku2MamzscWcH+Jg9OuWAjN+ICyAC0yOOH6iQ?=
- =?iso-8859-1?Q?KHoRvglRDqDa1pfkqypOsWrUXh928QXsUNLuB9+ixWgL7XQbXe2exm3LLC?=
- =?iso-8859-1?Q?Xg7e+R1nkiNO4LEErusopSj1zFDTOiV0AClMZV7RyDQjv1tbXgUi5cMvNb?=
- =?iso-8859-1?Q?0i0tCYLE3nKsnWoUWWkYmrab334SNiCxdm1Mpf4akfduVxz2mX/cPbQKTT?=
- =?iso-8859-1?Q?LJsHGoY0rNh1OJdQtYOZ+LA2bRiMmtNxYa0+pexwygTEq9M/9VyQJYlDZv?=
- =?iso-8859-1?Q?838IdCku/S97WBnx8yThAC0cCbNQoG4D6zwXVt+NM94uNQY04R/nivLf8O?=
- =?iso-8859-1?Q?mKhjHQgBJ9wP5b8i6Jcezg8bC0jRIE3SxFxvYczc+NDCoMgzgOhYc3p5qx?=
- =?iso-8859-1?Q?vb8eFaixn8W3bDGwEbAqgrLoUGh1dagfIMGk3yPyVesC4F6Eena/vBlcdu?=
- =?iso-8859-1?Q?zlx5nbar0w=3D=3D?=
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?RhxXa1b2fuXtFxWceqiH43xoS0Iz8d/5REa9JflpFJyOcsoQxlasBBWvMB?=
+ =?iso-8859-1?Q?4w9lakBBVwLgWQe3eFvF72CsJ99OE4ModZdViPM8Lkq2cMQQe1lL0cukF9?=
+ =?iso-8859-1?Q?65hMZZH3dpgcadgbmfx3vohB2MIT09uNQgsph/uSz/OQiIEUcIvLKU57Lm?=
+ =?iso-8859-1?Q?r9opYn0Y/ZdzY3iIRnc5HcuRMYVR+tnJZtr7XzpUFVxiy0atKwBkwycrB5?=
+ =?iso-8859-1?Q?1caPIdAJX67m9zB5Sno8dJi81i4Ikx7LCuaFP/4ri1a8r/+hxC6NuJwCwV?=
+ =?iso-8859-1?Q?0ODIFbhPj1ZKnWfdd+lYoumXhE5bECYPsI6bJ+o1VNdLExjraHwtFLj+rN?=
+ =?iso-8859-1?Q?eagzg72FK/58kJFYv1kwDmrb5P3H3G+dnxX9GRUhMkfL7RJ0sGTOMsj/Y3?=
+ =?iso-8859-1?Q?IPtTK0qfupKgAvYLlV3lDW6TQM2MexNvY1pnNpCOnqxkV9JSeWDT8RQym4?=
+ =?iso-8859-1?Q?5gKju4/TjePh+BeKG1zpo+s4gHk5eoTQJWk5flVlrGhyxVjgohIQ8PiNhz?=
+ =?iso-8859-1?Q?1/zky6FX211t41GlZC2AzpOHnM3nn+1BlGYNFxG26dz6USs7QOC4Dgep/v?=
+ =?iso-8859-1?Q?x8caspXWsqlUydpw12TM60LkzbO4B//TcuWHuX1KOiCK+5dDnA/eQthAYc?=
+ =?iso-8859-1?Q?HDMQyG+dnYVNb8rwh/kOQOXkG0D50QcVy5LFsncjVOisZBj8l5o3/q6+sN?=
+ =?iso-8859-1?Q?HItNFtIPm56JEfoK09nV5dvwhs1alzxw3I1cMlcTynK/Ywwt1JjvPRWM4k?=
+ =?iso-8859-1?Q?4qR0uWSz8afsgL6TwWzH8H9i7pyArhqgnOVjwTJjuvLjGx7AQX4SQVfTaE?=
+ =?iso-8859-1?Q?8WRkxRbP7hz+kYTWk3K/IBHrOyUBNXt3PsAgXNIoYhhw7bz1C6pSIbwRMF?=
+ =?iso-8859-1?Q?xt8i+aykowNXvWrDU/vUynbm3kh0xb6MfNTqBSOmoE8D2GL9myKR7tnLEl?=
+ =?iso-8859-1?Q?3w/Ue2RJgIvo3DVHSltLBBWPqUhxc4LjwMf8pT+STGDIu3VQunK0C4wC2o?=
+ =?iso-8859-1?Q?YDY1s0og2Od+mcjOuGRW75XS0GR+eFQeXP1Q109iVzSXpSurj87iaSq74W?=
+ =?iso-8859-1?Q?4EWf2qLUofeBM9iiBNrZbEHwOWeR7hZiAqGYvcCrHCuFMYDxqib+LwNLim?=
+ =?iso-8859-1?Q?nmGDgKnxUnzjDdNg/kTSCm7JjSRT8/0J+l4DJ7Wi3aeDpGalSSmnbJ2ONx?=
+ =?iso-8859-1?Q?KzVdXW1714ecIEYNhoQuHfN6mInH1DTwPWJTCWxrEnYNL7jrYDYY07o942?=
+ =?iso-8859-1?Q?5xiebXy6YM9C2AjDdR81iKYu8ziSHQXObU+goBgNpnLkypKToeIFswsw7O?=
+ =?iso-8859-1?Q?Us3WxiOBozG+SqyhObWmO8HzBTTnglUDTmOBDw+3WmC2zWnV2mdgde8jv9?=
+ =?iso-8859-1?Q?pep8mVO1kzDNHLZQ+MefyJPLn9QfY2cxSEGswsFJFTlG2q638bszqt8cQh?=
+ =?iso-8859-1?Q?CMlJJeGC9qBGZF3rcG+SHmGnaDj8C6j1P+zPjXjkcdktNflifnjNge9QKB?=
+ =?iso-8859-1?Q?FdmTQ5ltQo2sPunt3x4+eWLWhMcI1Vru2tsbVXNRSYzLa8PBPPtO3nWSJQ?=
+ =?iso-8859-1?Q?4TrP50+GmMWOwrtWgycCWJYvu5I+EDiqO/kXRsUplAfij2hMFhqQFkbjJt?=
+ =?iso-8859-1?Q?/MHpbBa8rg2fmzBVmy+Q06l+HTu0l3mZQvGsQLurRrjS8n22PxzzJoMQxE?=
+ =?iso-8859-1?Q?27iZpMCm+Vp2SnWVjweCyPHeYJ8prGS92tMfrfuohFhPOWDQ21er3nILQr?=
+ =?iso-8859-1?Q?Je9OpaCIm/pOauJWwrrz6VC7mxhzdE12ZFZEjn6YLsNQL6LoXMZFSNgUEP?=
+ =?iso-8859-1?Q?/KtyLQWvuA=3D=3D?=
 Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
@@ -115,22 +115,21 @@ MIME-Version: 1.0
 X-OriginatorOrg: aspeedtech.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: SEZPR06MB7362.apcprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 69f6ac4d-b93d-4c5a-620e-08df6638b37b
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Dec 2026 05:49:42.5007 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: d7a53490-143b-4a0b-7dfe-08df6638ba5f
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Dec 2026 05:49:54.0422 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: YrAWcPEhLBV91Nunr5GHBxCTFCOfHsv9X3HSQW1Gq/Jw5k4sVyENm+Z+dEL1Mb6DAkB0stUWc+WkTDzN36/To/iAnqZBHtj4EJeTysHCa8o=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY2PPF2208E9EBA
-Received-SPF: pass client-ip=2a01:111:f403:c405::7;
+X-MS-Exchange-CrossTenant-userprincipalname: 8vgicsCyAhBRmvIlkVzY5JsVHCfd1Db4kb1iswO5/8H6djJt8/6/3xNXnxqSRFG9EKkrmFuLbrJuKMUbD1plnzM6k2BIij9793mkXRYwSEc=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SI2PR06MB5161
+Received-SPF: pass client-ip=2a01:111:f403:c40f::6;
  envelope-from=jamin_lin@aspeedtech.com;
- helo=TYDPR03CU002.outbound.protection.outlook.com
+ helo=SEYPR02CU001.outbound.protection.outlook.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -150,391 +149,500 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-To support one INTC and one INTCIO, the INTC must have the output pins of=
+The hardware has one INTC and one INTCIO. All processors share them.=0A=
 =0A=
-three processors: PSP, SSP and TSP. It must also support the route=0A=
-registers, which select the processor that gets the interrupt.=0A=
+But in QEMU, the SSP and the TSP have their own INTC and INTCIO. This is a=
 =0A=
-The model has only one array for the output pins. If the output pins of all=
+problem for routing. When the SSP writes a route register, only its own INT=
+C=0A=
+or INTCIO changes. The PSP and the TSP cannot see it.=0A=
 =0A=
-three processors are in this array, we cannot tell which output pin is for=
+Remove the INTC and INTCIO of the SSP and the TSP, and use the ones of the=
 =0A=
-which processor.=0A=
+PSP. Each processor connects its own output pins. For example, for the SSP:=
 =0A=
-Use one array for each processor:=0A=
 =0A=
-  output_pins[ASPEED_INTC_ROUTE_PSP][]=0A=
-  output_pins[ASPEED_INTC_ROUTE_SSP][]=0A=
-  output_pins[ASPEED_INTC_ROUTE_TSP][]=0A=
+  INTCIO "ssp-group-out" -> INTC "ssp-group-in"=0A=
+  INTC   "ssp-group-out" -> SSP NVIC=0A=
 =0A=
-Also add "route" to the irq_table. It tells the model which processor gets=
-=0A=
-the interrupt, so the model uses the output pins of that processor.=0A=
-=0A=
-A processor has at most 10 output pins, so change ASPEED_INTC_MAX_OUTPINS=
-=0A=
-from 19 to 10.=0A=
+A processor gets an INTCIO interrupt when the firmware sets the route=0A=
+registers to this processor.=0A=
 =0A=
 Signed-off-by: Jamin Lin <jamin_lin@aspeedtech.com>=0A=
 ---=0A=
- include/hw/intc/aspeed_intc.h | 12 +++++-=0A=
- hw/intc/aspeed_intc.c         | 79 ++++++++++++++++++++---------------=0A=
- 2 files changed, 55 insertions(+), 36 deletions(-)=0A=
+ include/hw/arm/aspeed_coprocessor.h |  10 +--=0A=
+ hw/arm/aspeed_ast27x0-fc.c          |  12 +++-=0A=
+ hw/arm/aspeed_ast27x0-ssp.c         | 100 +++++++++++++++-------------=0A=
+ hw/arm/aspeed_ast27x0-tsp.c         | 100 +++++++++++++++-------------=0A=
+ 4 files changed, 124 insertions(+), 98 deletions(-)=0A=
 =0A=
-diff --git a/include/hw/intc/aspeed_intc.h b/include/hw/intc/aspeed_intc.h=
-=0A=
-index 5356aec79c..ad17d1e3dc 100644=0A=
---- a/include/hw/intc/aspeed_intc.h=0A=
-+++ b/include/hw/intc/aspeed_intc.h=0A=
-@@ -25,7 +25,14 @@=0A=
- OBJECT_DECLARE_TYPE(AspeedINTCState, AspeedINTCClass, ASPEED_INTC)=0A=
+diff --git a/include/hw/arm/aspeed_coprocessor.h b/include/hw/arm/aspeed_co=
+processor.h=0A=
+index 2939ac1b1c..72bc134054 100644=0A=
+--- a/include/hw/arm/aspeed_coprocessor.h=0A=
++++ b/include/hw/arm/aspeed_coprocessor.h=0A=
+@@ -42,23 +42,25 @@ struct AspeedCoprocessorClass {=0A=
  =0A=
- #define ASPEED_INTC_MAX_INPINS 10=0A=
--#define ASPEED_INTC_MAX_OUTPINS 19=0A=
-+#define ASPEED_INTC_MAX_OUTPINS 10=0A=
+ struct Aspeed27x0CoprocessorState {=0A=
+     AspeedCoprocessorState parent;=0A=
+-    AspeedINTCState intc[2];=0A=
+-=0A=
+     ARMv7MState armv7m;=0A=
+ =0A=
+     /*=0A=
+-     * SCU, SCUIO and FMC are not owned by this coprocessor: they are=0A=
+-     * shared with the main PSP SoC, and only aliased into this=0A=
++     * SCU, SCUIO, FMC, INTC and INTCIO are not owned by this coprocessor:=
+=0A=
++     * they are shared with the main PSP SoC, and only aliased into this=
+=0A=
+      * coprocessor's own address space here.=0A=
+      */=0A=
+     MemoryRegion scu_alias;=0A=
+     MemoryRegion scuio_alias;=0A=
+     MemoryRegion fmc_alias;=0A=
++    MemoryRegion intc_alias;=0A=
++    MemoryRegion intcio_alias;=0A=
+     MemoryRegion dram_remap[2];=0A=
+     MemoryRegion *dram;=0A=
+     Aspeed2700SCUState *scu;=0A=
+     AspeedSCUState *scuio;=0A=
+     AspeedSMCState *fmc;=0A=
++    AspeedINTCState *intc;=0A=
++    AspeedINTCState *intcio;=0A=
+ };=0A=
+ =0A=
+ #define TYPE_ASPEED27X0SSP_COPROCESSOR "aspeed27x0ssp-coprocessor"=0A=
+diff --git a/hw/arm/aspeed_ast27x0-fc.c b/hw/arm/aspeed_ast27x0-fc.c=0A=
+index 0da9608933..f93c1af60b 100644=0A=
+--- a/hw/arm/aspeed_ast27x0-fc.c=0A=
++++ b/hw/arm/aspeed_ast27x0-fc.c=0A=
+@@ -161,6 +161,10 @@ static bool ast2700fc_ssp_init(Ast2700FCState *s, Aspe=
+edSoCState *psp,=0A=
+                              OBJECT(&psp->scuio), &error_abort);=0A=
+     object_property_set_link(OBJECT(&s->ssp), "fmc",=0A=
+                              OBJECT(&psp->fmc), &error_abort);=0A=
++    object_property_set_link(OBJECT(&s->ssp), "intc",=0A=
++                             OBJECT(&s->ca35.intc[0]), &error_abort);=0A=
++    object_property_set_link(OBJECT(&s->ssp), "intcio",=0A=
++                             OBJECT(&s->ca35.intc[1]), &error_abort);=0A=
+     if (!qdev_realize(DEVICE(&s->ssp), NULL, errp)) {=0A=
+         return false;=0A=
+     }=0A=
+@@ -204,6 +208,10 @@ static bool ast2700fc_tsp_init(Ast2700FCState *s, Aspe=
+edSoCState *psp,=0A=
+                              OBJECT(&psp->scuio), &error_abort);=0A=
+     object_property_set_link(OBJECT(&s->tsp), "fmc",=0A=
+                              OBJECT(&psp->fmc), &error_abort);=0A=
++    object_property_set_link(OBJECT(&s->tsp), "intc",=0A=
++                             OBJECT(&s->ca35.intc[0]), &error_abort);=0A=
++    object_property_set_link(OBJECT(&s->tsp), "intcio",=0A=
++                             OBJECT(&s->ca35.intc[1]), &error_abort);=0A=
+     if (!qdev_realize(DEVICE(&s->tsp), NULL, errp)) {=0A=
+         return false;=0A=
+     }=0A=
+@@ -225,8 +233,8 @@ static void ast2700fc_init(MachineState *machine)=0A=
+ =0A=
+     /*=0A=
+      * SSP and TSP use resources owned by the PSP SoC, such as UART,=0A=
+-     * SRAM, SCU and SCUIO.  Therefore the PSP SoC must be realized=0A=
+-     * before the coprocessors are initialized.=0A=
++     * SRAM, SCU, SCUIO, INTC and INTCIO.  Therefore the PSP SoC must be=
+=0A=
++     * realized before the coprocessors are initialized.=0A=
+      */=0A=
+     psp =3D ASPEED_SOC(&s->ca35);=0A=
+     ast2700fc_ssp_init(s, psp, &error_abort);=0A=
+diff --git a/hw/arm/aspeed_ast27x0-ssp.c b/hw/arm/aspeed_ast27x0-ssp.c=0A=
+index e148e7fbc8..d6c36e325b 100644=0A=
+--- a/hw/arm/aspeed_ast27x0-ssp.c=0A=
++++ b/hw/arm/aspeed_ast27x0-ssp.c=0A=
+@@ -83,22 +83,21 @@ static const int ast2700_ssp164_intcmap[] =3D {=0A=
+ =0A=
+ struct nvic_intc_irq_info {=0A=
+     int irq;=0A=
+-    int intc_idx;=0A=
+     int inpin_group_idx;=0A=
+     const int *ptr;=0A=
+ };=0A=
+ =0A=
+ static struct nvic_intc_irq_info ast2700_ssp_intcmap[] =3D {=0A=
+-    {160, 1, 0, NULL},=0A=
+-    {161, 1, 1, NULL},=0A=
+-    {162, 1, 2, NULL},=0A=
+-    {163, 1, 3, NULL},=0A=
+-    {164, 1, 4, ast2700_ssp164_intcmap},=0A=
+-    {165, 1, 5, NULL},=0A=
+-    {166, 1, 6, NULL},=0A=
+-    {167, 1, 7, NULL},=0A=
+-    {168, 1, 8, NULL},=0A=
+-    {169, 1, 9, NULL},=0A=
++    {160, 0, NULL},=0A=
++    {161, 1, NULL},=0A=
++    {162, 2, NULL},=0A=
++    {163, 3, NULL},=0A=
++    {164, 4, ast2700_ssp164_intcmap},=0A=
++    {165, 5, NULL},=0A=
++    {166, 6, NULL},=0A=
++    {167, 7, NULL},=0A=
++    {168, 8, NULL},=0A=
++    {169, 9, NULL},=0A=
+ };=0A=
+ =0A=
+ static const UnimplementedDeviceConfig aspeed_soc_ast27x0ssp_unimp_devs[] =
+=3D {=0A=
+@@ -119,17 +118,15 @@ static qemu_irq aspeed_soc_ast27x0ssp_get_irq(AspeedC=
+oprocessorState *s,=0A=
+     AspeedINTCClass *aic;=0A=
+ =0A=
+     int inpin_idx;=0A=
+-    int idx;=0A=
+     int i;=0A=
+ =0A=
+     for (i =3D 0; i < ARRAY_SIZE(ast2700_ssp_intcmap); i++) {=0A=
+         if (sc->irqmap[dev] =3D=3D ast2700_ssp_intcmap[i].irq) {=0A=
+             assert(ast2700_ssp_intcmap[i].ptr);=0A=
+-            idx =3D ast2700_ssp_intcmap[i].intc_idx;=0A=
+-            aic =3D ASPEED_INTC_GET_CLASS(&a->intc[idx]);=0A=
++            aic =3D ASPEED_INTC_GET_CLASS(a->intcio);=0A=
+             inpin_idx =3D ast2700_ssp_intcmap[i].inpin_group_idx * aic->nu=
+m_lines;=0A=
+             inpin_idx +=3D ast2700_ssp_intcmap[i].ptr[dev];=0A=
+-            return qdev_get_gpio_in(DEVICE(&a->intc[idx]), inpin_idx);=0A=
++            return qdev_get_gpio_in(DEVICE(a->intcio), inpin_idx);=0A=
+         }=0A=
+     }=0A=
+ =0A=
+@@ -143,11 +140,6 @@ static void aspeed_soc_ast27x0ssp_init(Object *obj)=0A=
+ =0A=
+     object_initialize_child(obj, "armv7m", &a->armv7m, TYPE_ARMV7M);=0A=
+     s->sysclk =3D qdev_init_clock_in(DEVICE(s), "sysclk", NULL, NULL, 0);=
+=0A=
+-=0A=
+-    object_initialize_child(obj, "intc0", &a->intc[0],=0A=
+-                            TYPE_ASPEED_2700SSP_INTC);=0A=
+-    object_initialize_child(obj, "intc1", &a->intc[1],=0A=
+-                            TYPE_ASPEED_2700SSP_INTCIO);=0A=
+ }=0A=
+ =0A=
+ static void aspeed_soc_ast27x0ssp_realize(DeviceState *dev_soc, Error **er=
+rp)=0A=
+@@ -155,8 +147,8 @@ static void aspeed_soc_ast27x0ssp_realize(DeviceState *=
+dev_soc, Error **errp)=0A=
+     Aspeed27x0CoprocessorState *a =3D ASPEED27X0SSP_COPROCESSOR(dev_soc);=
+=0A=
+     AspeedCoprocessorState *s =3D ASPEED_COPROCESSOR(dev_soc);=0A=
+     AspeedCoprocessorClass *sc =3D ASPEED_COPROCESSOR_GET_CLASS(s);=0A=
+-    AspeedINTCClass *intc =3D ASPEED_INTC_GET_CLASS(&a->intc[0]);=0A=
+-    AspeedINTCClass *intcio =3D ASPEED_INTC_GET_CLASS(&a->intc[1]);=0A=
++    AspeedINTCClass *intcio;=0A=
++    AspeedINTCClass *intc;=0A=
+     DeviceState *armv7m;=0A=
+     MemoryRegion *mr;=0A=
+     g_autofree char *sdram_name =3D NULL;=0A=
+@@ -192,6 +184,21 @@ static void aspeed_soc_ast27x0ssp_realize(DeviceState =
+*dev_soc, Error **errp)=0A=
+         return;=0A=
+     }=0A=
+ =0A=
++    if (!a->intc) {=0A=
++        error_setg(errp, TYPE_ASPEED27X0SSP_COPROCESSOR=0A=
++                   ": 'intc' link is not set");=0A=
++        return;=0A=
++    }=0A=
 +=0A=
-+enum {=0A=
-+    ASPEED_INTC_ROUTE_PSP,=0A=
-+    ASPEED_INTC_ROUTE_SSP,=0A=
-+    ASPEED_INTC_ROUTE_TSP,=0A=
-+    ASPEED_INTC_ROUTE_NUM,=0A=
-+};=0A=
++    if (!a->intcio) {=0A=
++        error_setg(errp, TYPE_ASPEED27X0SSP_COPROCESSOR=0A=
++                   ": 'intcio' link is not set");=0A=
++        return;=0A=
++    }=0A=
++=0A=
++    intc =3D ASPEED_INTC_GET_CLASS(a->intc);=0A=
++    intcio =3D ASPEED_INTC_GET_CLASS(a->intcio);=0A=
++=0A=
+     /* AST27X0 SSP Core */=0A=
+     armv7m =3D DEVICE(&a->armv7m);=0A=
+     qdev_prop_set_uint32(armv7m, "num-irq", 256);=0A=
+@@ -257,39 +264,36 @@ static void aspeed_soc_ast27x0ssp_realize(DeviceState=
+ *dev_soc, Error **errp)=0A=
+                                 &a->dram_remap[0]);=0A=
  =0A=
- typedef struct AspeedINTCIRQ {=0A=
-     int inpin_idx;=0A=
-@@ -33,6 +40,7 @@ typedef struct AspeedINTCIRQ {=0A=
-     int num_outpins;=0A=
-     uint32_t enable_reg;=0A=
-     uint32_t status_reg;=0A=
-+    int route;=0A=
- } AspeedINTCIRQ;=0A=
+     /* INTC */=0A=
+-    if (!sysbus_realize(SYS_BUS_DEVICE(&a->intc[0]), errp)) {=0A=
+-        return;=0A=
+-    }=0A=
+-=0A=
+-    aspeed_mmio_map(s->memory, SYS_BUS_DEVICE(&a->intc[0]), 0,=0A=
+-                    sc->memmap[ASPEED_DEV_INTC]);=0A=
++    mr =3D sysbus_mmio_get_region(SYS_BUS_DEVICE(a->intc), 0);=0A=
++    memory_region_init_alias(&a->intc_alias, OBJECT(a), "intc.alias", mr, =
+0,=0A=
++                             memory_region_size(mr));=0A=
++    memory_region_add_subregion(s->memory, sc->memmap[ASPEED_DEV_INTC],=0A=
++                                &a->intc_alias);=0A=
  =0A=
- struct AspeedINTCState {=0A=
-@@ -42,7 +50,7 @@ struct AspeedINTCState {=0A=
- =0A=
-     uint32_t *regs;=0A=
-     OrIRQState orgates[ASPEED_INTC_MAX_INPINS];=0A=
--    qemu_irq output_pins[ASPEED_INTC_MAX_OUTPINS];=0A=
-+    qemu_irq output_pins[ASPEED_INTC_ROUTE_NUM][ASPEED_INTC_MAX_OUTPINS];=
+     /* INTCIO */=0A=
+-    if (!sysbus_realize(SYS_BUS_DEVICE(&a->intc[1]), errp)) {=0A=
+-        return;=0A=
+-    }=0A=
++    mr =3D sysbus_mmio_get_region(SYS_BUS_DEVICE(a->intcio), 0);=0A=
++    memory_region_init_alias(&a->intcio_alias, OBJECT(a), "intcio.alias", =
+mr, 0,=0A=
++                             memory_region_size(mr));=0A=
++    memory_region_add_subregion(s->memory, sc->memmap[ASPEED_DEV_INTCIO],=
 =0A=
++                                &a->intcio_alias);=0A=
  =0A=
-     uint32_t enable[ASPEED_INTC_MAX_INPINS];=0A=
-     uint32_t mask[ASPEED_INTC_MAX_INPINS];=0A=
-diff --git a/hw/intc/aspeed_intc.c b/hw/intc/aspeed_intc.c=0A=
-index 96b86334ec..014e4c0021 100644=0A=
---- a/hw/intc/aspeed_intc.c=0A=
-+++ b/hw/intc/aspeed_intc.c=0A=
-@@ -126,7 +126,7 @@ static void aspeed_intc_drop_stale_pending(AspeedINTCSt=
-ate *s, int inpin_idx)=0A=
-  * The input pin index should be between 0 and the number of input pins.=
+-    aspeed_mmio_map(s->memory, SYS_BUS_DEVICE(&a->intc[1]), 0,=0A=
+-                    sc->memmap[ASPEED_DEV_INTCIO]);=0A=
++    /* INTCIO -> INTC */=0A=
++    for (i =3D 0; i < intcio->num_outpin_groups; i++) {=0A=
++        irq =3D qdev_get_gpio_in_named(DEVICE(a->intc),=0A=
++                        intc->inpin_group_names[ASPEED_INTC_ROUTE_SSP], i)=
+;=0A=
++        qdev_connect_gpio_out_named(DEVICE(a->intcio),=0A=
++                        intcio->outpin_group_names[ASPEED_INTC_ROUTE_SSP],=
 =0A=
-  * The output pin index should be between 0 and the number of output pins.=
++                        i, irq);=0A=
++    }=0A=
+ =0A=
+     /* INTC -> NVIC160 - NVIC169 */=0A=
+-    for (i =3D 0; i < ASPEED_INTC_GET_CLASS(&a->intc[0])->num_outpin_group=
+s;=0A=
+-         i++) {=0A=
++    for (i =3D 0; i < intc->num_outpin_groups; i++) {=0A=
+         assert(i < ARRAY_SIZE(ast2700_ssp_intcmap));=0A=
+-        irq =3D qdev_get_gpio_in(DEVICE(&a->armv7m), ast2700_ssp_intcmap[i=
+].irq);=0A=
+-        qdev_connect_gpio_out_named(DEVICE(&a->intc[0]),=0A=
++        irq =3D qdev_get_gpio_in(armv7m, ast2700_ssp_intcmap[i].irq);=0A=
++        qdev_connect_gpio_out_named(DEVICE(a->intc),=0A=
+                         intc->outpin_group_names[ASPEED_INTC_ROUTE_SSP],=
 =0A=
-  */=0A=
--static void aspeed_intc_update(AspeedINTCState *s, int inpin_idx,=0A=
-+static void aspeed_intc_update(AspeedINTCState *s, int route, int inpin_id=
-x,=0A=
-                                int outpin_idx, int level)=0A=
- {=0A=
-     AspeedINTCClass *aic =3D ASPEED_INTC_GET_CLASS(s);=0A=
-@@ -135,7 +135,7 @@ static void aspeed_intc_update(AspeedINTCState *s, int =
-inpin_idx,=0A=
-     assert((outpin_idx < aic->num_outpins) && (inpin_idx < aic->num_inpins=
-));=0A=
- =0A=
-     trace_aspeed_intc_update_irq(name, inpin_idx, outpin_idx, level);=0A=
--    qemu_set_irq(s->output_pins[outpin_idx], level);=0A=
-+    qemu_set_irq(s->output_pins[route][outpin_idx], level);=0A=
- }=0A=
- =0A=
- static void aspeed_intc_set_irq_handler(AspeedINTCState *s,=0A=
-@@ -146,10 +146,12 @@ static void aspeed_intc_set_irq_handler(AspeedINTCSta=
-te *s,=0A=
-     uint32_t status_reg;=0A=
-     int outpin_idx;=0A=
-     int inpin_idx;=0A=
-+    int route;=0A=
- =0A=
-     status_reg =3D intc_irq->status_reg;=0A=
-     outpin_idx =3D intc_irq->outpin_idx;=0A=
-     inpin_idx =3D intc_irq->inpin_idx;=0A=
-+    route =3D intc_irq->route;=0A=
- =0A=
-     if ((s->mask[inpin_idx] & select) || (s->regs[status_reg] & select)) {=
-=0A=
-         /*=0A=
-@@ -170,7 +172,7 @@ static void aspeed_intc_set_irq_handler(AspeedINTCState=
- *s,=0A=
-         s->regs[status_reg] =3D select;=0A=
-         trace_aspeed_intc_trigger_irq(name, inpin_idx, outpin_idx,=0A=
-                                       s->regs[status_reg]);=0A=
--        aspeed_intc_update(s, inpin_idx, outpin_idx, 1);=0A=
-+        aspeed_intc_update(s, route, inpin_idx, outpin_idx, 1);=0A=
+                         i, irq);=0A=
      }=0A=
- }=0A=
+-    /* INTCIO -> INTC */=0A=
+-    for (i =3D 0; i < ASPEED_INTC_GET_CLASS(&a->intc[1])->num_outpin_group=
+s;=0A=
+-         i++) {=0A=
+-        irq =3D qdev_get_gpio_in_named(DEVICE(&a->intc[0]),=0A=
+-                        intc->inpin_group_names[ASPEED_INTC_ROUTE_SSP], i)=
+;=0A=
+-        qdev_connect_gpio_out_named(DEVICE(&a->intc[1]),=0A=
+-                        intcio->outpin_group_names[ASPEED_INTC_ROUTE_SSP],=
+=0A=
+-                        i, irq);=0A=
+-    }=0A=
  =0A=
-@@ -182,12 +184,14 @@ static void aspeed_intc_set_irq_handler_multi_outpins=
-(AspeedINTCState *s,=0A=
-     int num_outpins;=0A=
-     int outpin_idx;=0A=
+     /* UART */=0A=
+     mr =3D sysbus_mmio_get_region(SYS_BUS_DEVICE(s->uart), 0);=0A=
+@@ -324,6 +328,10 @@ static const Property aspeed_27x0_coprocessor_properti=
+es[] =3D {=0A=
+                      AspeedSMCState *),=0A=
+     DEFINE_PROP_LINK("dram", Aspeed27x0CoprocessorState, dram,=0A=
+                      TYPE_MEMORY_REGION, MemoryRegion *),=0A=
++    DEFINE_PROP_LINK("intc", Aspeed27x0CoprocessorState, intc,=0A=
++                     TYPE_ASPEED_INTC, AspeedINTCState *),=0A=
++    DEFINE_PROP_LINK("intcio", Aspeed27x0CoprocessorState, intcio,=0A=
++                     TYPE_ASPEED_INTC, AspeedINTCState *),=0A=
+ };=0A=
+ =0A=
+ static void aspeed_soc_ast27x0ssp_class_init(ObjectClass *klass,=0A=
+diff --git a/hw/arm/aspeed_ast27x0-tsp.c b/hw/arm/aspeed_ast27x0-tsp.c=0A=
+index 552561591a..4a757c601e 100644=0A=
+--- a/hw/arm/aspeed_ast27x0-tsp.c=0A=
++++ b/hw/arm/aspeed_ast27x0-tsp.c=0A=
+@@ -83,22 +83,21 @@ static const int ast2700_tsp164_intcmap[] =3D {=0A=
+ =0A=
+ struct nvic_intc_irq_info {=0A=
+     int irq;=0A=
+-    int intc_idx;=0A=
+     int inpin_group_idx;=0A=
+     const int *ptr;=0A=
+ };=0A=
+ =0A=
+ static struct nvic_intc_irq_info ast2700_tsp_intcmap[] =3D {=0A=
+-    {160, 1, 0, NULL},=0A=
+-    {161, 1, 1, NULL},=0A=
+-    {162, 1, 2, NULL},=0A=
+-    {163, 1, 3, NULL},=0A=
+-    {164, 1, 4, ast2700_tsp164_intcmap},=0A=
+-    {165, 1, 5, NULL},=0A=
+-    {166, 1, 6, NULL},=0A=
+-    {167, 1, 7, NULL},=0A=
+-    {168, 1, 8, NULL},=0A=
+-    {169, 1, 9, NULL},=0A=
++    {160, 0, NULL},=0A=
++    {161, 1, NULL},=0A=
++    {162, 2, NULL},=0A=
++    {163, 3, NULL},=0A=
++    {164, 4, ast2700_tsp164_intcmap},=0A=
++    {165, 5, NULL},=0A=
++    {166, 6, NULL},=0A=
++    {167, 7, NULL},=0A=
++    {168, 8, NULL},=0A=
++    {169, 9, NULL},=0A=
+ };=0A=
+ =0A=
+ static const UnimplementedDeviceConfig aspeed_soc_ast27x0tsp_unimp_devs[] =
+=3D {=0A=
+@@ -119,17 +118,15 @@ static qemu_irq aspeed_soc_ast27x0tsp_get_irq(AspeedC=
+oprocessorState *s,=0A=
+     AspeedINTCClass *aic;=0A=
+ =0A=
      int inpin_idx;=0A=
-+    int route;=0A=
+-    int idx;=0A=
      int i;=0A=
  =0A=
-     num_outpins =3D intc_irq->num_outpins;=0A=
-     status_reg =3D intc_irq->status_reg;=0A=
-     outpin_idx =3D intc_irq->outpin_idx;=0A=
-     inpin_idx =3D intc_irq->inpin_idx;=0A=
-+    route =3D intc_irq->route;=0A=
- =0A=
-     for (i =3D 0; i < num_outpins; i++) {=0A=
-         if (select & BIT(i)) {=0A=
-@@ -212,7 +216,7 @@ static void aspeed_intc_set_irq_handler_multi_outpins(A=
-speedINTCState *s,=0A=
-                 s->regs[status_reg] |=3D BIT(i);=0A=
-                 trace_aspeed_intc_trigger_irq(name, inpin_idx, outpin_idx =
-+ i,=0A=
-                                               s->regs[status_reg]);=0A=
--                aspeed_intc_update(s, inpin_idx, outpin_idx + i, 1);=0A=
-+                aspeed_intc_update(s, route, inpin_idx, outpin_idx + i, 1)=
-;=0A=
-             }=0A=
+     for (i =3D 0; i < ARRAY_SIZE(ast2700_tsp_intcmap); i++) {=0A=
+         if (sc->irqmap[dev] =3D=3D ast2700_tsp_intcmap[i].irq) {=0A=
+             assert(ast2700_tsp_intcmap[i].ptr);=0A=
+-            idx =3D ast2700_tsp_intcmap[i].intc_idx;=0A=
+-            aic =3D ASPEED_INTC_GET_CLASS(&a->intc[idx]);=0A=
++            aic =3D ASPEED_INTC_GET_CLASS(a->intcio);=0A=
+             inpin_idx =3D ast2700_tsp_intcmap[i].inpin_group_idx * aic->nu=
+m_lines;=0A=
+             inpin_idx +=3D ast2700_tsp_intcmap[i].ptr[dev];=0A=
+-            return qdev_get_gpio_in(DEVICE(&a->intc[idx]), inpin_idx);=0A=
++            return qdev_get_gpio_in(DEVICE(a->intcio), inpin_idx);=0A=
          }=0A=
      }=0A=
-@@ -330,6 +334,7 @@ static void aspeed_intc_status_handler(AspeedINTCState =
-*s, hwaddr offset,=0A=
-     uint32_t reg =3D offset >> 2;=0A=
-     int outpin_idx;=0A=
-     int inpin_idx;=0A=
-+    int route;=0A=
  =0A=
-     if (!data) {=0A=
-         qemu_log_mask(LOG_GUEST_ERROR, "%s: Invalid data 0\n", __func__);=
+@@ -143,11 +140,6 @@ static void aspeed_soc_ast27x0tsp_init(Object *obj)=0A=
+ =0A=
+     object_initialize_child(obj, "armv7m", &a->armv7m, TYPE_ARMV7M);=0A=
+     s->sysclk =3D qdev_init_clock_in(DEVICE(s), "sysclk", NULL, NULL, 0);=
 =0A=
-@@ -339,6 +344,7 @@ static void aspeed_intc_status_handler(AspeedINTCState =
-*s, hwaddr offset,=0A=
-     intc_irq =3D aspeed_intc_get_irq(aic, reg);=0A=
-     outpin_idx =3D intc_irq->outpin_idx;=0A=
-     inpin_idx =3D intc_irq->inpin_idx;=0A=
-+    route =3D intc_irq->route;=0A=
- =0A=
-     assert(inpin_idx < aic->num_inpins);=0A=
- =0A=
-@@ -369,11 +375,11 @@ static void aspeed_intc_status_handler(AspeedINTCStat=
-e *s, hwaddr offset,=0A=
-             s->pending[inpin_idx] =3D 0;=0A=
-             trace_aspeed_intc_trigger_irq(name, inpin_idx, outpin_idx,=0A=
-                                           s->regs[reg]);=0A=
--            aspeed_intc_update(s, inpin_idx, outpin_idx, 1);=0A=
-+            aspeed_intc_update(s, route, inpin_idx, outpin_idx, 1);=0A=
-         } else {=0A=
-             /* clear irq */=0A=
-             trace_aspeed_intc_clear_irq(name, inpin_idx, outpin_idx, 0);=
-=0A=
--            aspeed_intc_update(s, inpin_idx, outpin_idx, 0);=0A=
-+            aspeed_intc_update(s, route, inpin_idx, outpin_idx, 0);=0A=
-         }=0A=
-     }=0A=
+-=0A=
+-    object_initialize_child(obj, "intc0", &a->intc[0],=0A=
+-                            TYPE_ASPEED_2700TSP_INTC);=0A=
+-    object_initialize_child(obj, "intc1", &a->intc[1],=0A=
+-                            TYPE_ASPEED_2700TSP_INTCIO);=0A=
  }=0A=
-@@ -388,6 +394,7 @@ static void aspeed_intc_status_handler_multi_outpins(As=
-peedINTCState *s,=0A=
-     int num_outpins;=0A=
-     int outpin_idx;=0A=
-     int inpin_idx;=0A=
-+    int route;=0A=
-     int i;=0A=
  =0A=
-     if (!data) {=0A=
-@@ -399,6 +406,7 @@ static void aspeed_intc_status_handler_multi_outpins(As=
-peedINTCState *s,=0A=
-     num_outpins =3D intc_irq->num_outpins;=0A=
-     outpin_idx =3D intc_irq->outpin_idx;=0A=
-     inpin_idx =3D intc_irq->inpin_idx;=0A=
-+    route =3D intc_irq->route;=0A=
-     assert(inpin_idx < aic->num_inpins);=0A=
+ static void aspeed_soc_ast27x0tsp_realize(DeviceState *dev_soc, Error **er=
+rp)=0A=
+@@ -155,8 +147,8 @@ static void aspeed_soc_ast27x0tsp_realize(DeviceState *=
+dev_soc, Error **errp)=0A=
+     Aspeed27x0CoprocessorState *a =3D ASPEED27X0TSP_COPROCESSOR(dev_soc);=
+=0A=
+     AspeedCoprocessorState *s =3D ASPEED_COPROCESSOR(dev_soc);=0A=
+     AspeedCoprocessorClass *sc =3D ASPEED_COPROCESSOR_GET_CLASS(s);=0A=
+-    AspeedINTCClass *intc =3D ASPEED_INTC_GET_CLASS(&a->intc[0]);=0A=
+-    AspeedINTCClass *intcio =3D ASPEED_INTC_GET_CLASS(&a->intc[1]);=0A=
++    AspeedINTCClass *intcio;=0A=
++    AspeedINTCClass *intc;=0A=
+     DeviceState *armv7m;=0A=
+     MemoryRegion *mr;=0A=
+     g_autofree char *sdram_name =3D NULL;=0A=
+@@ -192,6 +184,21 @@ static void aspeed_soc_ast27x0tsp_realize(DeviceState =
+*dev_soc, Error **errp)=0A=
+         return;=0A=
+     }=0A=
  =0A=
-     /* clear status */=0A=
-@@ -429,11 +437,11 @@ static void aspeed_intc_status_handler_multi_outpins(=
-AspeedINTCState *s,=0A=
-                 s->pending[inpin_idx] &=3D ~BIT(i);=0A=
-                 trace_aspeed_intc_trigger_irq(name, inpin_idx, outpin_idx =
-+ i,=0A=
-                                               s->regs[reg]);=0A=
--                aspeed_intc_update(s, inpin_idx, outpin_idx + i, 1);=0A=
-+                aspeed_intc_update(s, route, inpin_idx, outpin_idx + i, 1)=
++    if (!a->intc) {=0A=
++        error_setg(errp, TYPE_ASPEED27X0TSP_COPROCESSOR=0A=
++                   ": 'intc' link is not set");=0A=
++        return;=0A=
++    }=0A=
++=0A=
++    if (!a->intcio) {=0A=
++        error_setg(errp, TYPE_ASPEED27X0TSP_COPROCESSOR=0A=
++                   ": 'intcio' link is not set");=0A=
++        return;=0A=
++    }=0A=
++=0A=
++    intc =3D ASPEED_INTC_GET_CLASS(a->intc);=0A=
++    intcio =3D ASPEED_INTC_GET_CLASS(a->intcio);=0A=
++=0A=
+     /* AST27X0 TSP Core */=0A=
+     armv7m =3D DEVICE(&a->armv7m);=0A=
+     qdev_prop_set_uint32(armv7m, "num-irq", 256);=0A=
+@@ -250,39 +257,36 @@ static void aspeed_soc_ast27x0tsp_realize(DeviceState=
+ *dev_soc, Error **errp)=0A=
+     memory_region_add_subregion(&s->sdram, 0, &a->dram_remap[0]);=0A=
+ =0A=
+     /* INTC */=0A=
+-    if (!sysbus_realize(SYS_BUS_DEVICE(&a->intc[0]), errp)) {=0A=
+-        return;=0A=
+-    }=0A=
+-=0A=
+-    aspeed_mmio_map(s->memory, SYS_BUS_DEVICE(&a->intc[0]), 0,=0A=
+-                    sc->memmap[ASPEED_DEV_INTC]);=0A=
++    mr =3D sysbus_mmio_get_region(SYS_BUS_DEVICE(a->intc), 0);=0A=
++    memory_region_init_alias(&a->intc_alias, OBJECT(a), "intc.alias", mr, =
+0,=0A=
++                             memory_region_size(mr));=0A=
++    memory_region_add_subregion(s->memory, sc->memmap[ASPEED_DEV_INTC],=0A=
++                                &a->intc_alias);=0A=
+ =0A=
+     /* INTCIO */=0A=
+-    if (!sysbus_realize(SYS_BUS_DEVICE(&a->intc[1]), errp)) {=0A=
+-        return;=0A=
+-    }=0A=
++    mr =3D sysbus_mmio_get_region(SYS_BUS_DEVICE(a->intcio), 0);=0A=
++    memory_region_init_alias(&a->intcio_alias, OBJECT(a), "intcio.alias", =
+mr, 0,=0A=
++                             memory_region_size(mr));=0A=
++    memory_region_add_subregion(s->memory, sc->memmap[ASPEED_DEV_INTCIO],=
+=0A=
++                                &a->intcio_alias);=0A=
+ =0A=
+-    aspeed_mmio_map(s->memory, SYS_BUS_DEVICE(&a->intc[1]), 0,=0A=
+-                    sc->memmap[ASPEED_DEV_INTCIO]);=0A=
++    /* INTCIO -> INTC */=0A=
++    for (i =3D 0; i < intcio->num_outpin_groups; i++) {=0A=
++        irq =3D qdev_get_gpio_in_named(DEVICE(a->intc),=0A=
++                        intc->inpin_group_names[ASPEED_INTC_ROUTE_TSP], i)=
 ;=0A=
-             } else {=0A=
-                 /* clear irq for the specific bit */=0A=
-                 trace_aspeed_intc_clear_irq(name, inpin_idx, outpin_idx + =
-i, 0);=0A=
--                aspeed_intc_update(s, inpin_idx, outpin_idx + i, 0);=0A=
-+                aspeed_intc_update(s, route, inpin_idx, outpin_idx + i, 0)=
++        qdev_connect_gpio_out_named(DEVICE(a->intcio),=0A=
++                        intcio->outpin_group_names[ASPEED_INTC_ROUTE_TSP],=
+=0A=
++                        i, irq);=0A=
++    }=0A=
+ =0A=
+     /* INTC -> NVIC160 - NVIC169 */=0A=
+-    for (i =3D 0; i < ASPEED_INTC_GET_CLASS(&a->intc[0])->num_outpin_group=
+s;=0A=
+-         i++) {=0A=
++    for (i =3D 0; i < intc->num_outpin_groups; i++) {=0A=
+         assert(i < ARRAY_SIZE(ast2700_tsp_intcmap));=0A=
+-        irq =3D qdev_get_gpio_in(DEVICE(&a->armv7m), ast2700_tsp_intcmap[i=
+].irq);=0A=
+-        qdev_connect_gpio_out_named(DEVICE(&a->intc[0]),=0A=
++        irq =3D qdev_get_gpio_in(armv7m, ast2700_tsp_intcmap[i].irq);=0A=
++        qdev_connect_gpio_out_named(DEVICE(a->intc),=0A=
+                         intc->outpin_group_names[ASPEED_INTC_ROUTE_TSP],=
+=0A=
+                         i, irq);=0A=
+     }=0A=
+-    /* INTCIO -> INTC */=0A=
+-    for (i =3D 0; i < ASPEED_INTC_GET_CLASS(&a->intc[1])->num_outpin_group=
+s;=0A=
+-         i++) {=0A=
+-        irq =3D qdev_get_gpio_in_named(DEVICE(&a->intc[0]),=0A=
+-                        intc->inpin_group_names[ASPEED_INTC_ROUTE_TSP], i)=
 ;=0A=
-             }=0A=
-         }=0A=
-     }=0A=
-@@ -741,7 +749,7 @@ static void aspeed_intc_realize(DeviceState *dev, Error=
- **errp)=0A=
-     }=0A=
- =0A=
-     for (i =3D 0; i < aic->num_outpins; i++) {=0A=
--        sysbus_init_irq(sbd, &s->output_pins[i]);=0A=
-+        sysbus_init_irq(sbd, &s->output_pins[aic->irq_table[0].route][i]);=
+-        qdev_connect_gpio_out_named(DEVICE(&a->intc[1]),=0A=
+-                        intcio->outpin_group_names[ASPEED_INTC_ROUTE_TSP],=
 =0A=
-     }=0A=
- }=0A=
+-                        i, irq);=0A=
+-    }=0A=
  =0A=
-@@ -769,7 +777,8 @@ static void aspeed_intc_class_init(ObjectClass *klass, =
-const void *data)=0A=
- }=0A=
- =0A=
- static AspeedINTCIRQ aspeed_2700_intc_irqs[ASPEED_INTC_MAX_INPINS] =3D {=
-=0A=
--    {0, 0, 10, R_GICINT192_201_EN, R_GICINT192_201_STATUS},=0A=
-+    {0, 0, 10, R_GICINT192_201_EN, R_GICINT192_201_STATUS,=0A=
-+     ASPEED_INTC_ROUTE_PSP},=0A=
+     /* UART */=0A=
+     mr =3D sysbus_mmio_get_region(SYS_BUS_DEVICE(s->uart), 0);=0A=
+@@ -317,6 +321,10 @@ static const Property aspeed_27x0_coprocessor_properti=
+es[] =3D {=0A=
+                      AspeedSMCState *),=0A=
+     DEFINE_PROP_LINK("dram", Aspeed27x0CoprocessorState, dram,=0A=
+                      TYPE_MEMORY_REGION, MemoryRegion *),=0A=
++    DEFINE_PROP_LINK("intc", Aspeed27x0CoprocessorState, intc,=0A=
++                     TYPE_ASPEED_INTC, AspeedINTCState *),=0A=
++    DEFINE_PROP_LINK("intcio", Aspeed27x0CoprocessorState, intcio,=0A=
++                     TYPE_ASPEED_INTC, AspeedINTCState *),=0A=
  };=0A=
  =0A=
- static void aspeed_2700_intc_class_init(ObjectClass *klass, const void *da=
-ta)=0A=
-@@ -787,8 +796,8 @@ static void aspeed_2700_intc_class_init(ObjectClass *kl=
-ass, const void *data)=0A=
- }=0A=
- =0A=
- static AspeedINTCIRQ aspeed_2700_intcioexp2_irqs[ASPEED_INTC_MAX_INPINS] =
-=3D {=0A=
--    {0, 8, 1, R_GICINT192_EN, R_GICINT192_STATUS},=0A=
--    {1, 9, 1, R_GICINT193_EN, R_GICINT193_STATUS},=0A=
-+    {0, 8, 1, R_GICINT192_EN, R_GICINT192_STATUS, ASPEED_INTC_ROUTE_PSP},=
-=0A=
-+    {1, 9, 1, R_GICINT193_EN, R_GICINT193_STATUS, ASPEED_INTC_ROUTE_PSP},=
-=0A=
- };=0A=
- =0A=
- static void aspeed_2700_intcioexp2_class_init(ObjectClass *klass,=0A=
-@@ -808,8 +817,8 @@ static void aspeed_2700_intcioexp2_class_init(ObjectCla=
-ss *klass,=0A=
- }=0A=
- =0A=
- static AspeedINTCIRQ aspeed_2700_intcioexp1_irqs[ASPEED_INTC_MAX_INPINS] =
-=3D {=0A=
--    {0, 6, 1, R_GICINT192_EN, R_GICINT192_STATUS},=0A=
--    {1, 7, 1, R_GICINT193_EN, R_GICINT193_STATUS},=0A=
-+    {0, 6, 1, R_GICINT192_EN, R_GICINT192_STATUS, ASPEED_INTC_ROUTE_PSP},=
-=0A=
-+    {1, 7, 1, R_GICINT193_EN, R_GICINT193_STATUS, ASPEED_INTC_ROUTE_PSP},=
-=0A=
- };=0A=
- =0A=
- static void aspeed_2700_intcioexp1_class_init(ObjectClass *klass,=0A=
-@@ -829,12 +838,12 @@ static void aspeed_2700_intcioexp1_class_init(ObjectC=
-lass *klass,=0A=
- }=0A=
- =0A=
- static AspeedINTCIRQ aspeed_2700_intcio_irqs[ASPEED_INTC_MAX_INPINS] =3D {=
-=0A=
--    {0, 0, 1, R_GICINT192_EN, R_GICINT192_STATUS},=0A=
--    {1, 1, 1, R_GICINT193_EN, R_GICINT193_STATUS},=0A=
--    {2, 2, 1, R_GICINT194_EN, R_GICINT194_STATUS},=0A=
--    {3, 3, 1, R_GICINT195_EN, R_GICINT195_STATUS},=0A=
--    {4, 4, 1, R_GICINT196_EN, R_GICINT196_STATUS},=0A=
--    {5, 5, 1, R_GICINT197_EN, R_GICINT197_STATUS},=0A=
-+    {0, 0, 1, R_GICINT192_EN, R_GICINT192_STATUS, ASPEED_INTC_ROUTE_PSP},=
-=0A=
-+    {1, 1, 1, R_GICINT193_EN, R_GICINT193_STATUS, ASPEED_INTC_ROUTE_PSP},=
-=0A=
-+    {2, 2, 1, R_GICINT194_EN, R_GICINT194_STATUS, ASPEED_INTC_ROUTE_PSP},=
-=0A=
-+    {3, 3, 1, R_GICINT195_EN, R_GICINT195_STATUS, ASPEED_INTC_ROUTE_PSP},=
-=0A=
-+    {4, 4, 1, R_GICINT196_EN, R_GICINT196_STATUS, ASPEED_INTC_ROUTE_PSP},=
-=0A=
-+    {5, 5, 1, R_GICINT197_EN, R_GICINT197_STATUS, ASPEED_INTC_ROUTE_PSP},=
-=0A=
- };=0A=
- =0A=
- static void aspeed_2700_intcio_class_init(ObjectClass *klass, const void *=
-data)=0A=
-@@ -853,7 +862,8 @@ static void aspeed_2700_intcio_class_init(ObjectClass *=
-klass, const void *data)=0A=
- }=0A=
- =0A=
- static AspeedINTCIRQ aspeed_2700ssp_intc_irqs[ASPEED_INTC_MAX_INPINS] =3D =
-{=0A=
--    {0, 0, 10, R_SSPINT160_169_EN, R_SSPINT160_169_STATUS},=0A=
-+    {0, 0, 10, R_SSPINT160_169_EN, R_SSPINT160_169_STATUS,=0A=
-+     ASPEED_INTC_ROUTE_SSP},=0A=
- };=0A=
- =0A=
- static void aspeed_2700ssp_intc_class_init(ObjectClass *klass, const void =
-*data)=0A=
-@@ -872,12 +882,12 @@ static void aspeed_2700ssp_intc_class_init(ObjectClas=
-s *klass, const void *data)=0A=
- }=0A=
- =0A=
- static AspeedINTCIRQ aspeed_2700ssp_intcio_irqs[ASPEED_INTC_MAX_INPINS] =
-=3D {=0A=
--    {0, 0, 1, R_SSPINT160_EN, R_SSPINT160_STATUS},=0A=
--    {1, 1, 1, R_SSPINT161_EN, R_SSPINT161_STATUS},=0A=
--    {2, 2, 1, R_SSPINT162_EN, R_SSPINT162_STATUS},=0A=
--    {3, 3, 1, R_SSPINT163_EN, R_SSPINT163_STATUS},=0A=
--    {4, 4, 1, R_SSPINT164_EN, R_SSPINT164_STATUS},=0A=
--    {5, 5, 1, R_SSPINT165_EN, R_SSPINT165_STATUS},=0A=
-+    {0, 0, 1, R_SSPINT160_EN, R_SSPINT160_STATUS, ASPEED_INTC_ROUTE_SSP},=
-=0A=
-+    {1, 1, 1, R_SSPINT161_EN, R_SSPINT161_STATUS, ASPEED_INTC_ROUTE_SSP},=
-=0A=
-+    {2, 2, 1, R_SSPINT162_EN, R_SSPINT162_STATUS, ASPEED_INTC_ROUTE_SSP},=
-=0A=
-+    {3, 3, 1, R_SSPINT163_EN, R_SSPINT163_STATUS, ASPEED_INTC_ROUTE_SSP},=
-=0A=
-+    {4, 4, 1, R_SSPINT164_EN, R_SSPINT164_STATUS, ASPEED_INTC_ROUTE_SSP},=
-=0A=
-+    {5, 5, 1, R_SSPINT165_EN, R_SSPINT165_STATUS, ASPEED_INTC_ROUTE_SSP},=
-=0A=
- };=0A=
- =0A=
- static void aspeed_2700ssp_intcio_class_init(ObjectClass *klass,=0A=
-@@ -897,7 +907,8 @@ static void aspeed_2700ssp_intcio_class_init(ObjectClas=
-s *klass,=0A=
- }=0A=
- =0A=
- static AspeedINTCIRQ aspeed_2700tsp_intc_irqs[ASPEED_INTC_MAX_INPINS] =3D =
-{=0A=
--    {0, 0, 10, R_TSPINT160_169_EN, R_TSPINT160_169_STATUS},=0A=
-+    {0, 0, 10, R_TSPINT160_169_EN, R_TSPINT160_169_STATUS,=0A=
-+     ASPEED_INTC_ROUTE_TSP},=0A=
- };=0A=
- =0A=
- static void aspeed_2700tsp_intc_class_init(ObjectClass *klass, const void =
-*data)=0A=
-@@ -916,12 +927,12 @@ static void aspeed_2700tsp_intc_class_init(ObjectClas=
-s *klass, const void *data)=0A=
- }=0A=
- =0A=
- static AspeedINTCIRQ aspeed_2700tsp_intcio_irqs[ASPEED_INTC_MAX_INPINS] =
-=3D {=0A=
--    {0, 0, 1, R_TSPINT160_EN, R_TSPINT160_STATUS},=0A=
--    {1, 1, 1, R_TSPINT161_EN, R_TSPINT161_STATUS},=0A=
--    {2, 2, 1, R_TSPINT162_EN, R_TSPINT162_STATUS},=0A=
--    {3, 3, 1, R_TSPINT163_EN, R_TSPINT163_STATUS},=0A=
--    {4, 4, 1, R_TSPINT164_EN, R_TSPINT164_STATUS},=0A=
--    {5, 5, 1, R_TSPINT165_EN, R_TSPINT165_STATUS},=0A=
-+    {0, 0, 1, R_TSPINT160_EN, R_TSPINT160_STATUS, ASPEED_INTC_ROUTE_TSP},=
-=0A=
-+    {1, 1, 1, R_TSPINT161_EN, R_TSPINT161_STATUS, ASPEED_INTC_ROUTE_TSP},=
-=0A=
-+    {2, 2, 1, R_TSPINT162_EN, R_TSPINT162_STATUS, ASPEED_INTC_ROUTE_TSP},=
-=0A=
-+    {3, 3, 1, R_TSPINT163_EN, R_TSPINT163_STATUS, ASPEED_INTC_ROUTE_TSP},=
-=0A=
-+    {4, 4, 1, R_TSPINT164_EN, R_TSPINT164_STATUS, ASPEED_INTC_ROUTE_TSP},=
-=0A=
-+    {5, 5, 1, R_TSPINT165_EN, R_TSPINT165_STATUS, ASPEED_INTC_ROUTE_TSP},=
-=0A=
- };=0A=
- =0A=
- static void aspeed_2700tsp_intcio_class_init(ObjectClass *klass,=0A=
+ static void aspeed_soc_ast27x0tsp_class_init(ObjectClass *klass,=0A=
 -- =0A=
 2.43.0=0A=
 

@@ -1,45 +1,45 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 783E9606A31F
-	for <qemu-arm@archiver.kernel.org>; Wed, 30 Dec 2026 05:57:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEAD9606A31F
+	for <qemu-arm@archiver.kernel.org>; Wed, 30 Dec 2026 05:57:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=C9iSSo+W
+	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=Z7D7Jw38
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1ximcH-0007xi-Gp; Wed, 30 Dec 2026 00:52:53 -0500
+	id 1ximaX-0005VO-54; Wed, 30 Dec 2026 00:51:08 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jamin_lin@aspeedtech.com>)
- id 1xima1-00058D-RM; Wed, 30 Dec 2026 00:50:42 -0500
-Received: from mail-japaneastazlp170120005.outbound.protection.outlook.com
- ([2a01:111:f403:c405::5] helo=TYPPR03CU001.outbound.protection.outlook.com)
+ id 1ximZS-0004vN-4l; Wed, 30 Dec 2026 00:49:58 -0500
+Received: from mail-japanwestazlp170120003.outbound.protection.outlook.com
+ ([2a01:111:f403:c406::3] helo=OS8PR02CU002.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jamin_lin@aspeedtech.com>)
- id 1ximZk-00006P-AZ; Wed, 30 Dec 2026 00:50:19 -0500
+ id 1ximZO-0004SL-EZ; Wed, 30 Dec 2026 00:49:57 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bWvGm1iJ+VQF9z8O2LaCqgBRsJ1PfrkpSg5W+Mo6XMj/z4f6D2GGqi7nPSNdM//9ouZlvDDYQ7Gd9D2Xd3wK2udqZPgG7oVOBmv5bMPO8URBzip+bH6DJJzWphiiBH1IZSYbgVyCLMyvvETSNEdLTomQ3qiQxde2lDI/b1P84oWjTEeQMRtSmFP2nZPL+TYfNHMVtEt1gbK/1piZhirr/sf9DFDWDbdvPoLBlef7orN9mYfasSRpJGzTDmLWGmnk/n1ZXXbOXRnp/e0OINJAGU4zmvT4XYAbJE1c53RnCTLAAZYDu5O81VenkceSif8gtsvjcdYQXe0HiHhnwcvdOg==
+ b=AgW/gvmBDxgXpg9R5x7YmMFGMYQ0/uYaACw7oipCnT3fu2O9UDIevC9hYQUPwpEbPEcAAHnGcrPKS/Gve/6GAqTlRv7Ovqm4OWRawf4E7sbAj5PrWmfeF/DnS6W9LtFPKxrNLgUehlOOFqXWkgingfQAIL/VuxM3B3HDVkQ+c/op6+l3Nd0R1CIqpQEOcr0S1imiedMZz1hAKd6rk+gzEu+b4XhIZeKXeVroSrkCdr8J5ZKAQZmUsyWyDF9tOcrPTZzzBsa97ox8XT38WXuVPAR6hh3ATsV4o+45oXFSnyuWVPAgz3Wa1TMwjFPnxm1/e7mHJtFfJGYUGFUHeo3n3A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=bPZbX9g/X2kV1Nq176dFCFBAH5yvXOIoVUkMHkW8iHA=;
- b=A59cRwGkdr3A3+O6YS2vNvbEVkq+O/Wb0zA5UHD9nsCHQNB74QDIuo6vtvcZd7ryuihZH6+rgL8B5gs7AuTcdTospC37k2OuoqIBk24lqz55tfDk0eCvfxTz5JcSnv4UPW6wJ/dcOQCweN52rXiLSzmQFcAjVqfydmjz1hRML4RQ5s1vnKLOGlfdtMHOpwjv4ocVKWnpmKXFfYCzgaIyzL1lBBVgwmNVdbfIaEmaR58XaZ8x5SYOO+/g+gHmZs2ibp8wl3q8iXLA/KDzJeVdq8zzsmzdPN4wIMIDd4jwLUuy1v/86A3myVgfrxz2RC2C0O2IrmUYi95jH959cPdnzQ==
+ bh=NO39ROJGaajd/H0F63eUW8aV+KMwjaIp3+Exdg2Sd3M=;
+ b=Cpvzgeh7OpuICfcXokpIMzfHK5OfVLFqqO+zf4S966I2piNomEoZXx3yKoLqwqqyDLkykBBB3fbzSLEF0DVtFHpPle6uVSpw/sdy3ZSUOfNQ8gPE8aTItUs5fpvh2jDB8zhoOKpgPiVWrbAWnocCPHqurc+vr0/8m3EbgONFKOc0nS6SyNT5mZly2WXzHSBNUW7Muyhtv3AAo8Rc+zP0SmWMQE1tLbKrjy1cQ/65aqRv6x7HTncJ19HXvyYMx68gfQLoyPdMBrft0/BlPLvfs44+Xsj24Vv+k1rwlgMRTfp0EkifmJ9PiUkSZV48CvR4RJG6s/5gSdLdifjLB8W1Ww==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
  header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=bPZbX9g/X2kV1Nq176dFCFBAH5yvXOIoVUkMHkW8iHA=;
- b=C9iSSo+W1xkdIV9l7zes8upp9Ni3ylZboqhNz+NtW9oajRlUjt2P87M9hrsniNhBa5OpsJZZcqIPNXd3eXkMS0RR8E3pMF7Ead5yNE76ejIDbe2eVMPPT2BOVBHbKOispO2LIjmPcKKkh9amWNpkxVMSQinbnKa3VG1p09LJyfdxBNFFh3Hw3qFcMiOVf6jTW77J7hR2gHFozuNgsiFQlHG4buSFsNG7NJZwUN0wcb2dP0H+8wuM89CZkPSmf7dH/Lj7vLX/q/Gy8d1IsJWSDeSzFt5NtqQAQShMpEjWtj0Le6+1H9uSWKgh4z8OHC2190hETvxVYjMnBMsr54AViw==
+ bh=NO39ROJGaajd/H0F63eUW8aV+KMwjaIp3+Exdg2Sd3M=;
+ b=Z7D7Jw38YJ6WOOk2D6LZ5hAByw/rgaJTaSlI3hduKLDIb6gw/L9BDn6lI5NHBYZgeD0RiOPy32pBuQNw5OAH7u0t4Q70zgDMKwBRvpmg9ksdZKVa6c6OYyvGkvrQO8OkXJflqGkpzqzxwNPrK3SksQQfeYdi6ZHUADjzEyFiIiPCGehsBlC+lejGixUs4uNw7O4+3ZQCf5odiOImyMlK3nBijUVKGZzPEp+E+j7yu/S194r6gc+D9Ewld57zkd4COueIrxD17955xUGwncK5SQ43JFpaMzaEZFLBIpYhL8FWPzxDRTFKGxah0bKNsDy10FACA+g5pyKyXE3ElFa0nw==
 Received: from SEZPR06MB7362.apcprd06.prod.outlook.com (2603:1096:101:253::10)
- by KUXPR06MB8606.apcprd06.prod.outlook.com with HTTP via P2P;
- Wed, 30 Dec 2026 05:50:10 +0000
+ by SEZPR06MB5223.apcprd06.prod.outlook.com with HTTP via P2P;
+ Wed, 30 Dec 2026 05:49:47 +0000
 Received: from SEZPR06MB7362.apcprd06.prod.outlook.com
  ([fe80::cd2d:35d2:a702:1de6]) by SEZPR06MB7362.apcprd06.prod.outlook.com
  ([fe80::cd2d:35d2:a702:1de6%7]) with mapi id 15.21.0755.013; Wed, 30 Dec 2026
- 05:50:10 +0000
+ 05:49:47 +0000
 From: Jamin Lin <jamin_lin@aspeedtech.com>
 To: =?iso-8859-1?Q?C=E9dric_Le_Goater?= <clg@kaod.org>, Peter Maydell
  <peter.maydell@linaro.org>, Kane Chen <kane_chen@aspeedtech.com>, Pierrick
@@ -47,13 +47,13 @@ To: =?iso-8859-1?Q?C=E9dric_Le_Goater?= <clg@kaod.org>, Peter Maydell
  <qemu-arm@nongnu.org>, "open list:All patches CC here"
  <qemu-devel@nongnu.org>
 CC: Jamin Lin <jamin_lin@aspeedtech.com>, Troy Lee <troy_lee@aspeedtech.com>
-Subject: [PATCH v1 24/27] hw/intc/aspeed_intc: Use the AST2700 INTCIO model
- for the AST1700
-Thread-Topic: [PATCH v1 24/27] hw/intc/aspeed_intc: Use the AST2700 INTCIO
- model for the AST1700
-Thread-Index: AQHdmCGhj7sCKuu/IEyuvMoaj9ZRqg==
-Date: Wed, 30 Dec 2026 05:50:10 +0000
-Message-ID: <20261230054939.2760302-25-jamin_lin@aspeedtech.com>
+Subject: [PATCH v1 06/27] hw/intc/aspeed_intc: Keep enable, mask and pending
+ for each processor
+Thread-Topic: [PATCH v1 06/27] hw/intc/aspeed_intc: Keep enable, mask and
+ pending for each processor
+Thread-Index: AQHdmCGUl0llmVtxBU6II9CS4lH//A==
+Date: Wed, 30 Dec 2026 05:49:47 +0000
+Message-ID: <20261230054939.2760302-7-jamin_lin@aspeedtech.com>
 References: <20261230054939.2760302-1-jamin_lin@aspeedtech.com>
 In-Reply-To: <20261230054939.2760302-1-jamin_lin@aspeedtech.com>
 Accept-Language: zh-TW, en-US
@@ -62,52 +62,52 @@ X-MS-Has-Attach:
 X-MS-TNEF-Correlator: 
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=aspeedtech.com;
-x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|KUXPR06MB8606:EE_
+x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|SEZPR06MB5223:EE_
 x-ms-publictraffictype: Email
-client-request-id: be2e0484-4e11-4d94-9b3b-c4f7b9bbea5b
-request-id: 6abe0ea2-6580-46fe-0510-08df6638c41a
-x-ms-office365-filtering-correlation-id: 6abe0ea2-6580-46fe-0510-08df6638c41a
+client-request-id: 4b2b3b0b-318c-4608-9ff0-02a7bf1148b2
+request-id: bb2932d9-a179-420a-682c-08df6638b687
+x-ms-office365-filtering-correlation-id: bb2932d9-a179-420a-682c-08df6638b687
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam: BCL:0;
- ARA:13230040|261223233116899003|1800799024|23010399003|366016|376014|22082099003|18002099003|38070700021|10067099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261009221227099003|261102123227099003|261026140227099003|261028144727099003|56012099006|3023799007;
-x-microsoft-antispam-message-info: Z9ihe8wazVZlZNhJlSgFm3aQD2hrvciqsDVLPErWOgU/paR11L5kX1OqlGtN6scj4JaMSEMmPMcRHylDNxXrSIn7EsG4Gj3dC2u0UDGpeS24O5TJxtok035S1YPVh0KDHWsLRK96Oh/4w6I5JNjaFWU1fOx8vvwdrgl3AR2Ra7nIzwAkiVizTlgFLtdgnz7K/RCTBcsh1eum92+eHBCEJK8JptNOwh1N0ybqegxA9qVjMJjTI4KiGgihGOvHIa2v6ZIbQReCL4ZBaCbIbuIlMbfGfwWY2sYW99OEzbREAZD35WQuxrqrkdSv8TLxmYIpqMVnmuFXVG7+aij6lCY+tIRGis7NAlgHgws0h44kMfvR6ckt4MXL0nkqQo8y48qkSY0SzPFSzYZmAvdeW/dhMCUZ2RSYu+iKZEA1N1Auk1ISNzQlOWn/s/xj9D32Waq0es25IYjsYDuWmtT/xHtj9o/hPeXXCT7Ib4ZzTvQxjquAfvh1zwm45IcjhGVPdEaus8iXnpIyEEygRZRqv8UXT+2yAQHfpd9eYH12mKm4TWLlffYM9ToWPPSAPZUh15HOEYDsw8RLAQZCjXliZy2k6EJg7p3MDRThFBlu9HkTK49WGP3KVgC7I9UPgwFK/3tXbihqLvj3GvR7g9fCz49dFjt3UCf+BpFkIV1UriUoHitbiov5y+R6asyrpkDeOsSA/nUowpxpJeeev4DKfrCda0EEUNvN5xZzzE+RL2BKOBg=
+ ARA:13230040|376014|261223233116899003|1800799024|366016|23010399003|56012099006|6133799003|38070700021|22082099003|18002099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|261009221227099003|10067099003;
+x-microsoft-antispam-message-info: gI4j7amjrRipaWgxEfc0wYAr8ZZc5VB1qYDgzV2Whd3V4/3zG/z+y46lsWgsrgVHgPYuR6bmJKnoXHUDGgzohfL00k+us6NVRMQmdi6KQNLJ9meVzOUlHQtDWU+EVlGR1D7xtvEHnqsAyMWzNWk0sLrB4dKojqTAgR0w4PafFvIdX4OynrE3sz7L7D+On0sUGN5WYuk9VX9HBgtcEPcun4lUXR/segTDWVwS8sHntC+RkgnTd1tF3COL8l7XAG+VxEIcWZ+xY1oInd7+Dh3wpnwNByMxAYhCkqEzFUlN464qIqzxI+pJYBxUiB3zFl98AO8x2Erof+aSrCmSo9G+S9AlhPckNqLpsC92NYfSNkWTILQ1aZn+7aNnhGO1/7PcxrgyI+7s2qjvjoJkuyXXgXIZFO15Md2SvPOoMXCHzIrNZ0ZFiL2nypyf1lH+huHzFaLru0H5G7BPIV+4clPeRop0xgM+kKHrOxHbCYpeBzYaCz5bVKRPpf1GgK0I8r3CetSTfnlQoiopVwoXnorRR3tOa9g4+5zLkinFp/1oBz42yOHqdvlqCAR3tPBT6YQbNCxglahAKPZRkrnOnQN9uAz802o6V6/HhlkcYutQfUDOf1adhm/a/zdQ5z7GA2+918AqImsCAbhdnQF8Z4ZiVZOyP4f+SJQ7K9eYVrft+wcsVdpb7Jpo2OuQQIHE8WaS4KbEo1tDQvmePTHEaN/JzzgscqjxBaQMjj7yzppFYOs=
 x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(261223233116899003)(1800799024)(23010399003)(366016)(376014)(22082099003)(18002099003)(38070700021)(10067099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261009221227099003)(261102123227099003)(261026140227099003)(261028144727099003)(56012099006)(3023799007);
+ SFS:(13230040)(376014)(261223233116899003)(1800799024)(366016)(23010399003)(56012099006)(6133799003)(38070700021)(22082099003)(18002099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(261009221227099003)(10067099003);
  DIR:OUT; SFP:1102; 
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?6Vyuzwak4Vu4wBYQgSEljU2XboCUzvCFebq5fAvSRoA8WsEHVv5j+tBF6K?=
- =?iso-8859-1?Q?UYgb2tb9aI70MH/IAirCDrOuZ1gNO8AlWS08424cCZpE5f/wEBdLMGaumg?=
- =?iso-8859-1?Q?BDiL9r+jP0E1u2mIbggMpdOnpV9+zPPFWThxwCk8UABlepXHL3OnRlIKN3?=
- =?iso-8859-1?Q?1V4ZOjX2vOveXSwpkJOUzpQzkIIV4ukcDH20/SGiDTR4R3VXhoGp5PPJWd?=
- =?iso-8859-1?Q?WKuZIQM7OEn6kSO3S9KuBhRBRrCPqXLN1eznE4X0rOoPBFTvHiv17Noz5K?=
- =?iso-8859-1?Q?LKjshEr2fxUgTl9fdHNdIi3ZSa4vzlJz5wsx7TB/XDdeuUs3ZWCQLQoC1c?=
- =?iso-8859-1?Q?YXesDS3dX50tt+VgT3XX1jvkcT1+sDqobBrbVpm+qelqIdVUb2XP6d86vA?=
- =?iso-8859-1?Q?b7sJ7Cw9VP94GxDa+t/z+oiTid7JVkgk2lQzOHOIFvv3fiOc6ZQCEE3F2S?=
- =?iso-8859-1?Q?g+LYxQwRCo3rLMr0SfK/1LIK/NhkqRSaGBwPdbjuSOsOlrl25r0DxcFCUX?=
- =?iso-8859-1?Q?JW4ticOBSUEN0cSh912ev3g/ZFXPMIPVsS04StVlXe1oHMgCEvu3Qco+9U?=
- =?iso-8859-1?Q?oVscSqafPnMCkBiFqvftBDBKP3w7rrcGVekDvFN2VOLgGh6evMfo2Puo/M?=
- =?iso-8859-1?Q?p9WuLMg3zoiVIyV/vbctSEcT2HGKDMFgPCO0df21GImHO1LEPOUFrC3GuE?=
- =?iso-8859-1?Q?Lej4J6wIPxc/MdtiQ6GOMgftigpTjY+kxubu13Gr5DytoDaCsAYT7V1aJi?=
- =?iso-8859-1?Q?dXYtbrlB6MP/m6QlgP4qe6j4xTdtBxJw9Hhipj7j8lPKsVpYTNfrWnZMKr?=
- =?iso-8859-1?Q?aPgtwv3GZdEbtWBSs+HvOqNPpQn/2+K29uGeT7O7mfBMoKzQTRdUPkd2K0?=
- =?iso-8859-1?Q?DRackugUwWbjqRRogGm+oJvhfW9IZYiZw9ukhn9rfGk3rLnAdDBelq2osS?=
- =?iso-8859-1?Q?G/SuL8i20dR6VJZy1ot6mqiOjlJQKVM2WvNUkRR8lcIcK5lYAsrYtLTAKX?=
- =?iso-8859-1?Q?BLS5J7JtQcgvX+z6cs66qS6UjsReGchhPmp0IFKsKR5RmhpfU7Q8sxf4rF?=
- =?iso-8859-1?Q?AmFwnRqokgnlohq+F3DGJHzLue2VxdWhgtLCLanXG8rMjQtWMooINITEz6?=
- =?iso-8859-1?Q?MfzGb5HL/C5U0zpRRg6bc/gKEYPl3IJjnstTsq41xCn5lBBihAo9+gx0Su?=
- =?iso-8859-1?Q?p+bQuLwyL1yEoqqjSAwgDuEbcM/mgKVYfOKo8+VlH7KZ4WYhHFR3itm4eu?=
- =?iso-8859-1?Q?x5UXc4MWAI29nHsKhSQYlCHeeEMZCHMao42slYyNeAWG2k6gHcREuprsLG?=
- =?iso-8859-1?Q?MmoH4zwf+jZLC1i/jlf+8O1hI3sRu/VNqbOVEHx5qZZJOK2Wadxb1Rc7Q/?=
- =?iso-8859-1?Q?z/iEzfscAr/G3w5pX/r5hbTjjr9B+z+jzrscMoAptMhNFQdsEVqZhp3NDZ?=
- =?iso-8859-1?Q?CcBzeUXkahwZGspfiwvmzcJ9hRLGwLqtDlCXLcMi9k902APXX9ctlPtriM?=
- =?iso-8859-1?Q?IIUszxGvw7Lsgl8bB6rkm8pg38ZOc14qanxG9qypT8W9dWK6LdqLMQVC9a?=
- =?iso-8859-1?Q?fjWnKh3EquBwEQhlF2dnJoOzPFm0VGZU/J9A12uHI7lZwzGVR5bna/7ebF?=
- =?iso-8859-1?Q?ZJvqnBaJa06IYK8p8NHLHOkiwuzMcjzfSC1j8FJdRthClSU/FNPDMypJi3?=
- =?iso-8859-1?Q?0RnflL6ZvAQDIlyRTy+V6m0GhSGHbF43naeniXgAJ+jjky2pbRXXUk8KLF?=
- =?iso-8859-1?Q?OeIfMtcK6pnc9gqqQB+yckXniCB7EgCugIcImx/IhPTaAL6+BQM5Mj+HKQ?=
- =?iso-8859-1?Q?WtZfUwGJ2A=3D=3D?=
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?iduhtwTsLXR2wmCJy+8Y+l3OkA/9mTvrAMlmXLc6A0Zx75yTwXS43gNjDR?=
+ =?iso-8859-1?Q?tU0vk9Dg/5emlEchiOTkGQYFsnt/dgK3g9FJ0IqtAHervmVF9Fxo7MpTbH?=
+ =?iso-8859-1?Q?tyyq6SSY1ITbvINXKDuEv7sHj4MsP/rwve3bjST7DlwTqsL/e/G2W7ZjpA?=
+ =?iso-8859-1?Q?h0tAd5QdL9eV5HVuC2YCWG6pFjamGC6IqHUa71RNZbD8DxTJN79tjRF75+?=
+ =?iso-8859-1?Q?XOQc8nz+3DbsAVRnSvtC1JzsdIjx9rU/Ozrl3k+WZ9objqlAScz3cRSnmT?=
+ =?iso-8859-1?Q?nfU5ZDGSdjMceoDyW+HM24ihdSYPn9lEYhBotT4rQb16/+Lw11DFvnt0RB?=
+ =?iso-8859-1?Q?4Cdy7oZqEvJY2VdBLnoIytEVpAYJAIDURGiMg1ezDqKoiZ/KWQMN5swCco?=
+ =?iso-8859-1?Q?ZNJdivbfETT5gTOHGFUnXUNjM6LaMqbFK96IgnWSrHR6RLpJA99+WTc3rQ?=
+ =?iso-8859-1?Q?ukAz/80kn1Bgihl8X874eCjo86rFdg4xA5mthedRa17iQXZwoLRhvuRY95?=
+ =?iso-8859-1?Q?73QXcxaf7TXp9fwEDgPM75w2v4foFiA4ZCEpxuBfAwD9siZhNMHJTHMwxC?=
+ =?iso-8859-1?Q?l2rsb7viBxHcwPfTQxwTkVgGd8vLCIUhUxBebZ5BkIt7UR2ja/b1XC+uHG?=
+ =?iso-8859-1?Q?JmoeU9v4v5txm0mm95dYF3m0EyZeXvuqj1Q7uvXJCMVqQshznkivme4MfY?=
+ =?iso-8859-1?Q?17BAgOMhRF38qWTtyoRICCZM3Tw1gOQoUkcQWWLQ82s6LtJSEXEnLPPXJZ?=
+ =?iso-8859-1?Q?82WMVapsrbwcIICnmJFcQXhISdPHXk5tJUDcyxkBkmEn4LBWsb3b0Mh/87?=
+ =?iso-8859-1?Q?P/qKVSp9MToX/NND96J7I38Gl7kU1HUBiamcDV9HJNtJ37owU5sG4u1Bj/?=
+ =?iso-8859-1?Q?lwQUaChigZSjnw4qQPNLj09w176dLfb9t/UMapqPr2kkfZG0XagiYD49r0?=
+ =?iso-8859-1?Q?FUg2CXPekmaQRnTQm47EUW5uVvqq4RDlafiAw3jP4P9nz/cg8mvwCk9EQk?=
+ =?iso-8859-1?Q?YIb6+Q1FPGiLE9eYrngc9aByvSNfR2KpOAc5qOTY2bRllICZpp2SaWnrDs?=
+ =?iso-8859-1?Q?nJ/zBna0z6csMIZkjqA25hEZ5x9jxUQNr55sdGIaLt17ksnqtdaMLbwNc3?=
+ =?iso-8859-1?Q?0q3/cZycLq/PNqWDsQONAtXKKT8TR95tPda6QORhshNgmSgYB91EJPzyYY?=
+ =?iso-8859-1?Q?OEPP3Ih1EdIlfjvFwVzQOFhh7kIsdMREO80dAm9Q+Tw5XzorYaswRd/n7n?=
+ =?iso-8859-1?Q?Xa6ipBPJAV3+3rXE6rh/dW+c0ifs2A8WbBb4FV4H7egoRV82cVqwkBp4k7?=
+ =?iso-8859-1?Q?xfg51u/PwxxCEPjcwXMVPOaLhqL6S8ZyQpN+07cN84A+LI84040m9r4fHt?=
+ =?iso-8859-1?Q?YYORZXOiOFn/AH4gKlp+lW4A0wnZUJ/eA48Csyxmnbd/x+CI7ZpTTujMMo?=
+ =?iso-8859-1?Q?B4NBk3SyGiuTx3G3KQH2SKEhd36IWqXWhIupWc89XlXrXHwmJd7g9OsyKf?=
+ =?iso-8859-1?Q?yPxw7tCLu7jGzdZrzl42KJNy13vJsMzPKzgHgISzUnb9MTWhf79QJU/M4Y?=
+ =?iso-8859-1?Q?HYB4vkm2Zmuv5CIejnMDySj2pk/0pzFDDlGVgP+fF99IIjM3UXznGBwKpl?=
+ =?iso-8859-1?Q?GWkXCIXg+IqzA/wYU3r2r+8PELsxO+UOYgKRDRY6jhhwlD6lYzHH2PVhdA?=
+ =?iso-8859-1?Q?48iFxKBw8yvCGHTG8Uc6CBShOno3qKbIwvXyXd/xiK0iXaDoo1BISoJALJ?=
+ =?iso-8859-1?Q?UC3RGMvShNGZZAMxppxr8qFVi3dzSFRpzYgh4PXMFItyk6OwEe9G9DV90W?=
+ =?iso-8859-1?Q?rK1pBvnVsw=3D=3D?=
 Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
@@ -115,22 +115,21 @@ MIME-Version: 1.0
 X-OriginatorOrg: aspeedtech.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: SEZPR06MB7362.apcprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6abe0ea2-6580-46fe-0510-08df6638c41a
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Dec 2026 05:50:10.3718 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: bb2932d9-a179-420a-682c-08df6638b687
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Dec 2026 05:49:47.5959 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 3xnmTMeIrIkYinAEht+xFcbN9R9NOGj1MlQ3z54AX9lolsOReqnax/zAFeI7I3fLHdzg2RlVipIDOyMMEjUvi1rZNgS8Kf8NzNCfcbKTCUI=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUXPR06MB8606
-Received-SPF: pass client-ip=2a01:111:f403:c405::5;
+X-MS-Exchange-CrossTenant-userprincipalname: 41EPXBrLFoWziZ0fb+DkSslsr6k/xJ94e7yIhnv6S7AzdwP2BrP5lEAydN+rcoL6A/KABGH6YGoH+8Cw3+4C2ro88ZrpTuKF62WwSHmfo/U=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR06MB5223
+Received-SPF: pass client-ip=2a01:111:f403:c406::3;
  envelope-from=jamin_lin@aspeedtech.com;
- helo=TYPPR03CU001.outbound.protection.outlook.com
+ helo=OS8PR02CU002.outbound.protection.outlook.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -150,214 +149,267 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The AST2700 SoC has two IO expanders (AST1700). Each AST1700 has its own=0A=
-INTCIO, and it is the same hardware as the AST2700 INTCIO.=0A=
+In the datasheet, each processor has its own enable and status registers:=
 =0A=
-But QEMU has one AST2700 INTCIO model and two AST1700 INTCIO models. The tw=
-o=0A=
-AST1700 INTCIO models are the same. Only the AST2700 INTC pins are=0A=
-different:=0A=
 =0A=
-  AST1700 INTCIO 0 -> AST2700 INTC "psp-group-in" 6 and 7=0A=
-  AST1700 INTCIO 1 -> AST2700 INTC "psp-group-in" 8 and 9=0A=
+  INTC:=0A=
+    PSP    0x1B00, 0x1B04=0A=
+    SSP    0x2B00, 0x2B04=0A=
+    TSP    0x3B00, 0x3B04=0A=
 =0A=
-The AST2700 SoC code can connect these pins, so the two AST1700 INTCIO=0A=
-models are not needed. Remove them, and use the AST2700 INTCIO model.=0A=
+  INTCIO:=0A=
+    PSP    0x100 to 0x154=0A=
+    SSP    0x180 to 0x1D4=0A=
+    TSP    0x200 to 0x254=0A=
+=0A=
+In QEMU, each model supports only one processor, so it has only one enable,=
+=0A=
+mask and pending for each group:=0A=
+=0A=
+  enable[inpin_group_idx]=0A=
+  mask[inpin_group_idx]=0A=
+  pending[inpin_group_idx]=0A=
+=0A=
+When the PSP, SSP and TSP share one model, this is not enough. For example,=
+=0A=
+if the SSP disables an interrupt, the PSP cannot get it either.=0A=
+=0A=
+Give each processor its own enable, mask and pending:=0A=
+=0A=
+  enable[route][inpin_group_idx]=0A=
+  mask[route][inpin_group_idx]=0A=
+  pending[route][inpin_group_idx]=0A=
 =0A=
 Signed-off-by: Jamin Lin <jamin_lin@aspeedtech.com>=0A=
 ---=0A=
- include/hw/intc/aspeed_intc.h |  2 --=0A=
- hw/arm/aspeed_ast27x0.c       | 33 ++++++++++++++-------=0A=
- hw/intc/aspeed_intc.c         | 54 -----------------------------------=0A=
- 3 files changed, 23 insertions(+), 66 deletions(-)=0A=
+ include/hw/intc/aspeed_intc.h |  6 ++--=0A=
+ hw/intc/aspeed_intc.c         | 63 ++++++++++++++++++++---------------=0A=
+ 2 files changed, 39 insertions(+), 30 deletions(-)=0A=
 =0A=
 diff --git a/include/hw/intc/aspeed_intc.h b/include/hw/intc/aspeed_intc.h=
 =0A=
-index 0414e17a5e..d65b1f1c92 100644=0A=
+index ee8761aea9..09382ef92f 100644=0A=
 --- a/include/hw/intc/aspeed_intc.h=0A=
 +++ b/include/hw/intc/aspeed_intc.h=0A=
-@@ -14,8 +14,6 @@=0A=
- #define TYPE_ASPEED_INTC "aspeed.intc"=0A=
- #define TYPE_ASPEED_2700_INTC TYPE_ASPEED_INTC "-ast2700"=0A=
- #define TYPE_ASPEED_2700_INTCIO TYPE_ASPEED_INTC "io-ast2700"=0A=
--#define TYPE_ASPEED_2700_INTCIOEXP1 TYPE_ASPEED_INTC "-ast2700-ioexp1"=0A=
--#define TYPE_ASPEED_2700_INTCIOEXP2 TYPE_ASPEED_INTC "-ast2700-ioexp2"=0A=
+@@ -59,9 +59,9 @@ struct AspeedINTCState {=0A=
+     qemu_irq outpin_groups[ASPEED_INTC_ROUTE_NUM]=0A=
+                           [ASPEED_INTC_MAX_OUTPIN_GROUPS];=0A=
  =0A=
- OBJECT_DECLARE_TYPE(AspeedINTCState, AspeedINTCClass, ASPEED_INTC)=0A=
- =0A=
-diff --git a/hw/arm/aspeed_ast27x0.c b/hw/arm/aspeed_ast27x0.c=0A=
-index 2043ad0e73..5fbb0b740a 100644=0A=
---- a/hw/arm/aspeed_ast27x0.c=0A=
-+++ b/hw/arm/aspeed_ast27x0.c=0A=
-@@ -100,6 +100,13 @@ static const hwaddr aspeed_soc_ast2700_memmap[] =3D {=
+-    uint32_t enable[ASPEED_INTC_MAX_INPIN_GROUPS];=0A=
+-    uint32_t mask[ASPEED_INTC_MAX_INPIN_GROUPS];=0A=
+-    uint32_t pending[ASPEED_INTC_MAX_INPIN_GROUPS];=0A=
++    uint32_t enable[ASPEED_INTC_ROUTE_NUM][ASPEED_INTC_MAX_INPIN_GROUPS];=
 =0A=
- =0A=
- #define AST2700_MAX_IRQ 256=0A=
- =0A=
-+/*=0A=
-+ * AST2700 INTC input pin groups 6 to 9 (GIC198 to GIC201) are for the IO=
++    uint32_t mask[ASPEED_INTC_ROUTE_NUM][ASPEED_INTC_MAX_INPIN_GROUPS];=0A=
++    uint32_t pending[ASPEED_INTC_ROUTE_NUM][ASPEED_INTC_MAX_INPIN_GROUPS];=
 =0A=
-+ * expanders (AST1700). Each AST1700 uses two groups.=0A=
-+ */=0A=
-+#define AST2700_IOEXP_GROUP_BASE 6=0A=
-+#define AST2700_IOEXP_GROUP_NUM 2=0A=
-+=0A=
- /* Shared Peripheral Interrupt values below are offset by -32 from datashe=
-et */=0A=
- static const int aspeed_soc_ast2700a1_irqmap[] =3D {=0A=
-     [ASPEED_DEV_SDMC]      =3D 0,=0A=
-@@ -510,9 +517,9 @@ static void aspeed_soc_ast2700_init(Object *obj)=0A=
-     object_initialize_child(obj, "intcio", &a->intc[1],=0A=
-                             TYPE_ASPEED_2700_INTCIO);=0A=
-     object_initialize_child(obj, "intc-ioexp0", &a->intcioexp[0],=0A=
--                            TYPE_ASPEED_2700_INTCIOEXP1);=0A=
-+                            TYPE_ASPEED_2700_INTCIO);=0A=
-     object_initialize_child(obj, "intc-ioexp1", &a->intcioexp[1],=0A=
--                            TYPE_ASPEED_2700_INTCIOEXP2);=0A=
-+                            TYPE_ASPEED_2700_INTCIO);=0A=
- =0A=
-     snprintf(typename, sizeof(typename), "aspeed.adc-%s", socname);=0A=
-     object_initialize_child(obj, "adc", &s->adc, typename);=0A=
-@@ -699,13 +706,14 @@ static bool aspeed_soc_ast2700_pcie_realize(DeviceSta=
-te *dev, Error **errp)=0A=
- static void aspeed_soc_ast2700_realize(DeviceState *dev, Error **errp)=0A=
- {=0A=
-     int i;=0A=
-+    int j;=0A=
-     Aspeed27x0SoCState *a =3D ASPEED27X0_SOC(dev);=0A=
-     AspeedSoCState *s =3D ASPEED_SOC(dev);=0A=
-     AspeedSoCClass *sc =3D ASPEED_SOC_GET_CLASS(s);=0A=
-     AspeedINTCClass *ic =3D ASPEED_INTC_GET_CLASS(&a->intc[0]);=0A=
-     AspeedINTCClass *icio =3D ASPEED_INTC_GET_CLASS(&a->intc[1]);=0A=
-     g_autofree char *name =3D NULL;=0A=
--    const char *outpin_name;=0A=
-+    int group_base;=0A=
-     qemu_irq irq;=0A=
-     int uart;=0A=
- =0A=
-@@ -1097,14 +1105,19 @@ static void aspeed_soc_ast2700_realize(DeviceState =
-*dev, Error **errp)=0A=
-         aspeed_mmio_map(s->memory, SYS_BUS_DEVICE(&s->ioexp[i]), 0,=0A=
-                         sc->memmap[ASPEED_DEV_LTPI_IO0 + i]);=0A=
- =0A=
-+        /*=0A=
-+         * AST1700 INTCIO 0 -> AST2700 INTC input pin groups 6 and 7=0A=
-+         * AST1700 INTCIO 1 -> AST2700 INTC input pin groups 8 and 9=0A=
-+         */=0A=
-         icio =3D ASPEED_INTC_GET_CLASS(&a->intcioexp[i]);=0A=
--        /* INTC_IOEXP output[i] -> INTC0.input[i] */=0A=
--        outpin_name =3D icio->outpin_group_names[ASPEED_INTC_ROUTE_PSP];=
-=0A=
--        for (int j =3D 0; j < icio->num_outpin_groups; j++) {=0A=
-+        group_base =3D AST2700_IOEXP_GROUP_BASE + i * AST2700_IOEXP_GROUP_=
-NUM;=0A=
-+        for (j =3D 0; j < AST2700_IOEXP_GROUP_NUM; j++) {=0A=
-             irq =3D qdev_get_gpio_in_named(DEVICE(&a->intc[0]),=0A=
--                            ic->inpin_group_names[ASPEED_INTC_ROUTE_PSP], =
-j);=0A=
--            qdev_connect_gpio_out_named(DEVICE(&a->intcioexp[i]), outpin_n=
-ame,=0A=
--                                        j, irq);=0A=
-+                            ic->inpin_group_names[ASPEED_INTC_ROUTE_PSP],=
-=0A=
-+                            group_base + j);=0A=
-+            qdev_connect_gpio_out_named(DEVICE(&a->intcioexp[i]),=0A=
-+                            icio->outpin_group_names[ASPEED_INTC_ROUTE_PSP=
-],=0A=
-+                            j, irq);=0A=
-         }=0A=
- =0A=
-         /* ADC */=0A=
-@@ -1117,7 +1130,7 @@ static void aspeed_soc_ast2700_realize(DeviceState *d=
-ev, Error **errp)=0A=
- =0A=
-         /* I2C */=0A=
-         i2c_ctl =3D ASPEED_I2C_GET_CLASS(&s->ioexp[i].i2c);=0A=
--        for (int j =3D 0; j < i2c_ctl->num_busses; j++) {=0A=
-+        for (j =3D 0; j < i2c_ctl->num_busses; j++) {=0A=
-             /*=0A=
-              * For I2C on AST1700:=0A=
-              * I2C bus interrupts are connected to the input pins of GICIN=
-T192=0A=
-diff --git a/hw/intc/aspeed_intc.c b/hw/intc/aspeed_intc.c=0A=
-index 31c658786c..89b9dbeea4 100644=0A=
---- a/hw/intc/aspeed_intc.c=0A=
-+++ b/hw/intc/aspeed_intc.c=0A=
-@@ -950,50 +950,6 @@ static void aspeed_2700_intc_class_init(ObjectClass *k=
-lass, const void *data)=0A=
-     aic->outpin_names =3D aspeed_intc_outpin_names;=0A=
- }=0A=
- =0A=
--static AspeedINTCIRQ=0A=
--aspeed_2700_intcioexp2_irqs[ASPEED_INTC_MAX_INPIN_GROUPS] =3D {=0A=
--    {0, 8, 1, R_GICINT192_EN, R_GICINT192_STATUS, ASPEED_INTC_ROUTE_PSP},=
-=0A=
--    {1, 9, 1, R_GICINT193_EN, R_GICINT193_STATUS, ASPEED_INTC_ROUTE_PSP},=
-=0A=
--};=0A=
--=0A=
--static void aspeed_2700_intcioexp2_class_init(ObjectClass *klass,=0A=
--                                              const void *data)=0A=
--{=0A=
--    DeviceClass *dc =3D DEVICE_CLASS(klass);=0A=
--    AspeedINTCClass *aic =3D ASPEED_INTC_CLASS(klass);=0A=
--=0A=
--    dc->desc =3D "ASPEED 2700 IOEXP2 INTC Controller";=0A=
--    aic->num_lines =3D 32;=0A=
--    aic->num_inpin_groups =3D 2;=0A=
--    aic->num_outpin_groups =3D 10;=0A=
--    aic->nr_regs =3D 0x158 >> 2;=0A=
--    aic->reg_ops =3D &aspeed_intcio_ops;=0A=
--    aic->irq_table =3D aspeed_2700_intcioexp2_irqs;=0A=
--    aic->irq_table_count =3D ARRAY_SIZE(aspeed_2700_intcioexp2_irqs);=0A=
--}=0A=
--=0A=
--static AspeedINTCIRQ=0A=
--aspeed_2700_intcioexp1_irqs[ASPEED_INTC_MAX_INPIN_GROUPS] =3D {=0A=
--    {0, 6, 1, R_GICINT192_EN, R_GICINT192_STATUS, ASPEED_INTC_ROUTE_PSP},=
-=0A=
--    {1, 7, 1, R_GICINT193_EN, R_GICINT193_STATUS, ASPEED_INTC_ROUTE_PSP},=
-=0A=
--};=0A=
--=0A=
--static void aspeed_2700_intcioexp1_class_init(ObjectClass *klass,=0A=
--                                              const void *data)=0A=
--{=0A=
--    DeviceClass *dc =3D DEVICE_CLASS(klass);=0A=
--    AspeedINTCClass *aic =3D ASPEED_INTC_CLASS(klass);=0A=
--=0A=
--    dc->desc =3D "ASPEED 2700 IOEXP1 INTC Controller";=0A=
--    aic->num_lines =3D 32;=0A=
--    aic->num_inpin_groups =3D 2;=0A=
--    aic->num_outpin_groups =3D 10;=0A=
--    aic->nr_regs =3D 0x158 >> 2;=0A=
--    aic->reg_ops =3D &aspeed_intcio_ops;=0A=
--    aic->irq_table =3D aspeed_2700_intcioexp1_irqs;=0A=
--    aic->irq_table_count =3D ARRAY_SIZE(aspeed_2700_intcioexp1_irqs);=0A=
--}=0A=
--=0A=
- static AspeedINTCIRQ aspeed_2700_intcio_irqs[] =3D {=0A=
-     {0, 0, 1, R_GICINT192_EN, R_GICINT192_STATUS, ASPEED_INTC_ROUTE_PSP},=
-=0A=
-     {1, 1, 1, R_GICINT193_EN, R_GICINT193_STATUS, ASPEED_INTC_ROUTE_PSP},=
-=0A=
-@@ -1049,16 +1005,6 @@ static const TypeInfo aspeed_intc_types[] =3D {=0A=
-         .name =3D TYPE_ASPEED_2700_INTCIO,=0A=
-         .parent =3D TYPE_ASPEED_INTC,=0A=
-         .class_init =3D aspeed_2700_intcio_class_init,=0A=
--    },=0A=
--    {=0A=
--        .name =3D TYPE_ASPEED_2700_INTCIOEXP1,=0A=
--        .parent =3D TYPE_ASPEED_INTC,=0A=
--        .class_init =3D aspeed_2700_intcioexp1_class_init,=0A=
--    },=0A=
--    {=0A=
--        .name =3D TYPE_ASPEED_2700_INTCIOEXP2,=0A=
--        .parent =3D TYPE_ASPEED_INTC,=0A=
--        .class_init =3D aspeed_2700_intcioexp2_class_init,=0A=
-     }=0A=
  };=0A=
  =0A=
+ struct AspeedINTCClass {=0A=
+diff --git a/hw/intc/aspeed_intc.c b/hw/intc/aspeed_intc.c=0A=
+index a9c32e2583..3ac67f2ad8 100644=0A=
+--- a/hw/intc/aspeed_intc.c=0A=
++++ b/hw/intc/aspeed_intc.c=0A=
+@@ -116,10 +116,14 @@ static const AspeedINTCIRQ *aspeed_intc_get_irq(Aspee=
+dINTCClass *aic,=0A=
+ }=0A=
+ =0A=
+ static void aspeed_intc_drop_stale_pending(AspeedINTCState *s,=0A=
+-                                           int inpin_group_idx)=0A=
++                                           const AspeedINTCIRQ *intc_irq)=
+=0A=
+ {=0A=
+-    s->pending[inpin_group_idx] &=3D s->inpin_groups[inpin_group_idx].leve=
+ls &=0A=
+-                                   s->enable[inpin_group_idx];=0A=
++    int inpin_group_idx =3D intc_irq->inpin_group_idx;=0A=
++    int route =3D intc_irq->route;=0A=
++    uint32_t levels =3D s->inpin_groups[inpin_group_idx].levels;=0A=
++=0A=
++    s->pending[route][inpin_group_idx] &=3D levels &=0A=
++                                          s->enable[route][inpin_group_idx=
+];=0A=
+ }=0A=
+ =0A=
+ /*=0A=
+@@ -159,7 +163,8 @@ static void aspeed_intc_set_irq_handler(AspeedINTCState=
+ *s,=0A=
+     inpin_group_idx =3D intc_irq->inpin_group_idx;=0A=
+     route =3D intc_irq->route;=0A=
+ =0A=
+-    if ((s->mask[inpin_group_idx] & select) || (s->regs[status_reg] & sele=
+ct)) {=0A=
++    if ((s->mask[route][inpin_group_idx] & select) ||=0A=
++        (s->regs[status_reg] & select)) {=0A=
+         /*=0A=
+          * a. mask is not 0 means in ISR mode=0A=
+          * sources interrupt routine are executing.=0A=
+@@ -168,9 +173,9 @@ static void aspeed_intc_set_irq_handler(AspeedINTCState=
+ *s,=0A=
+          *=0A=
+          * save source interrupt to pending variable.=0A=
+          */=0A=
+-        s->pending[inpin_group_idx] |=3D select;=0A=
++        s->pending[route][inpin_group_idx] |=3D select;=0A=
+         trace_aspeed_intc_pending_irq(name, inpin_group_idx,=0A=
+-                                      s->pending[inpin_group_idx]);=0A=
++                                      s->pending[route][inpin_group_idx]);=
+=0A=
+     } else {=0A=
+         /*=0A=
+          * notify firmware which source interrupt are coming=0A=
+@@ -202,7 +207,7 @@ static void aspeed_intc_set_irq_handler_multi_outpins(A=
+speedINTCState *s,=0A=
+ =0A=
+     for (i =3D 0; i < num_outpin_groups; i++) {=0A=
+         if (select & BIT(i)) {=0A=
+-            if (s->mask[inpin_group_idx] & BIT(i) ||=0A=
++            if (s->mask[route][inpin_group_idx] & BIT(i) ||=0A=
+                 s->regs[status_reg] & BIT(i)) {=0A=
+                 /*=0A=
+                  * a. mask bit is not 0 means in ISR mode sources interrup=
+t=0A=
+@@ -212,9 +217,9 @@ static void aspeed_intc_set_irq_handler_multi_outpins(A=
+speedINTCState *s,=0A=
+                  *=0A=
+                  * save source interrupt to pending bit.=0A=
+                  */=0A=
+-                 s->pending[inpin_group_idx] |=3D BIT(i);=0A=
++                 s->pending[route][inpin_group_idx] |=3D BIT(i);=0A=
+                  trace_aspeed_intc_pending_irq(name, inpin_group_idx,=0A=
+-                                               s->pending[inpin_group_idx]=
+);=0A=
++                     s->pending[route][inpin_group_idx]);=0A=
+             } else {=0A=
+                 /*=0A=
+                  * notify firmware which source interrupt are coming=0A=
+@@ -245,8 +250,10 @@ static void aspeed_intc_set_irq(void *opaque, int irq,=
+ int level)=0A=
+     int line_idx =3D irq % aic->num_lines;=0A=
+     const AspeedINTCIRQ *intc_irq;=0A=
+     uint32_t select;=0A=
++    int route;=0A=
+ =0A=
+     intc_irq =3D &aic->irq_table[inpin_group_idx];=0A=
++    route =3D intc_irq->route;=0A=
+     trace_aspeed_intc_set_irq(name, inpin_group_idx, level);=0A=
+ =0A=
+     if (level) {=0A=
+@@ -255,9 +262,9 @@ static void aspeed_intc_set_irq(void *opaque, int irq, =
+int level)=0A=
+         inpin_group->levels &=3D ~BIT(line_idx);=0A=
+     }=0A=
+ =0A=
+-    aspeed_intc_drop_stale_pending(s, inpin_group_idx);=0A=
++    aspeed_intc_drop_stale_pending(s, intc_irq);=0A=
+ =0A=
+-    select =3D inpin_group->levels & s->enable[inpin_group_idx];=0A=
++    select =3D inpin_group->levels & s->enable[route][inpin_group_idx];=0A=
+     if (!select) {=0A=
+         return;=0A=
+     }=0A=
+@@ -280,9 +287,11 @@ static void aspeed_intc_enable_handler(AspeedINTCState=
+ *s, hwaddr offset,=0A=
+     uint32_t old_enable;=0A=
+     uint32_t change;=0A=
+     int inpin_group_idx;=0A=
++    int route;=0A=
+ =0A=
+     intc_irq =3D aspeed_intc_get_irq(aic, reg);=0A=
+     inpin_group_idx =3D intc_irq->inpin_group_idx;=0A=
++    route =3D intc_irq->route;=0A=
+ =0A=
+     assert(inpin_group_idx < aic->num_inpin_groups);=0A=
+ =0A=
+@@ -293,17 +302,17 @@ static void aspeed_intc_enable_handler(AspeedINTCStat=
+e *s, hwaddr offset,=0A=
+      */=0A=
+ =0A=
+     /* disable all source interrupt */=0A=
+-    if (!data && !s->enable[inpin_group_idx]) {=0A=
++    if (!data && !s->enable[route][inpin_group_idx]) {=0A=
+         s->regs[reg] =3D data;=0A=
+         return;=0A=
+     }=0A=
+ =0A=
+-    old_enable =3D s->enable[inpin_group_idx];=0A=
+-    s->enable[inpin_group_idx] |=3D data;=0A=
++    old_enable =3D s->enable[route][inpin_group_idx];=0A=
++    s->enable[route][inpin_group_idx] |=3D data;=0A=
+ =0A=
+     /* enable new source interrupt */=0A=
+-    if (old_enable !=3D s->enable[inpin_group_idx]) {=0A=
+-        trace_aspeed_intc_enable(name, s->enable[inpin_group_idx]);=0A=
++    if (old_enable !=3D s->enable[route][inpin_group_idx]) {=0A=
++        trace_aspeed_intc_enable(name, s->enable[route][inpin_group_idx]);=
+=0A=
+         s->regs[reg] =3D data;=0A=
+         return;=0A=
+     }=0A=
+@@ -311,11 +320,11 @@ static void aspeed_intc_enable_handler(AspeedINTCStat=
+e *s, hwaddr offset,=0A=
+     /* mask and unmask source interrupt */=0A=
+     change =3D s->regs[reg] ^ data;=0A=
+     if (change & data) {=0A=
+-        s->mask[inpin_group_idx] &=3D ~change;=0A=
+-        trace_aspeed_intc_unmask(name, change, s->mask[inpin_group_idx]);=
+=0A=
++        s->mask[route][inpin_group_idx] &=3D ~change;=0A=
++        trace_aspeed_intc_unmask(name, change, s->mask[route][inpin_group_=
+idx]);=0A=
+     } else {=0A=
+-        s->mask[inpin_group_idx] |=3D change;=0A=
+-        trace_aspeed_intc_mask(name, change, s->mask[inpin_group_idx]);=0A=
++        s->mask[route][inpin_group_idx] |=3D change;=0A=
++        trace_aspeed_intc_mask(name, change, s->mask[route][inpin_group_id=
+x]);=0A=
+     }=0A=
+ =0A=
+     s->regs[reg] =3D data;=0A=
+@@ -360,15 +369,15 @@ static void aspeed_intc_status_handler(AspeedINTCStat=
+e *s, hwaddr offset,=0A=
+     /* All source ISR execution are done */=0A=
+     if (!s->regs[reg]) {=0A=
+         trace_aspeed_intc_all_isr_done(name, inpin_group_idx);=0A=
+-        aspeed_intc_drop_stale_pending(s, inpin_group_idx);=0A=
+-        if (s->pending[inpin_group_idx]) {=0A=
++        aspeed_intc_drop_stale_pending(s, intc_irq);=0A=
++        if (s->pending[route][inpin_group_idx]) {=0A=
+             /*=0A=
+              * handle pending source interrupt=0A=
+              * notify firmware which source interrupt are pending=0A=
+              * by setting status register=0A=
+              */=0A=
+-            s->regs[reg] =3D s->pending[inpin_group_idx];=0A=
+-            s->pending[inpin_group_idx] =3D 0;=0A=
++            s->regs[reg] =3D s->pending[route][inpin_group_idx];=0A=
++            s->pending[route][inpin_group_idx] =3D 0;=0A=
+             trace_aspeed_intc_trigger_irq(name, inpin_group_idx,=0A=
+                                           outpin_group_idx, s->regs[reg]);=
+=0A=
+             aspeed_intc_update(s, route, inpin_group_idx, outpin_group_idx=
+, 1);=0A=
+@@ -423,15 +432,15 @@ static void aspeed_intc_status_handler_multi_outpins(=
+AspeedINTCState *s,=0A=
+         /* All source ISR executions are done from a specific bit */=0A=
+         if (data & BIT(i)) {=0A=
+             trace_aspeed_intc_all_isr_done_bit(name, inpin_group_idx, i);=
+=0A=
+-            aspeed_intc_drop_stale_pending(s, inpin_group_idx);=0A=
+-            if (s->pending[inpin_group_idx] & BIT(i)) {=0A=
++            aspeed_intc_drop_stale_pending(s, intc_irq);=0A=
++            if (s->pending[route][inpin_group_idx] & BIT(i)) {=0A=
+                 /*=0A=
+                  * Handle pending source interrupt.=0A=
+                  * Notify firmware which source interrupt is pending=0A=
+                  * by setting the status bit.=0A=
+                  */=0A=
+                 s->regs[reg] |=3D BIT(i);=0A=
+-                s->pending[inpin_group_idx] &=3D ~BIT(i);=0A=
++                s->pending[route][inpin_group_idx] &=3D ~BIT(i);=0A=
+                 trace_aspeed_intc_trigger_irq(name, inpin_group_idx,=0A=
+                                               outpin_group_idx + i,=0A=
+                                               s->regs[reg]);=0A=
 -- =0A=
 2.43.0=0A=
 

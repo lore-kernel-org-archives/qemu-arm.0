@@ -1,45 +1,45 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C141D606A31F
-	for <qemu-arm@archiver.kernel.org>; Thu, 31 Dec 2026 02:05:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C2F5606A31F
+	for <qemu-arm@archiver.kernel.org>; Thu, 31 Dec 2026 02:05:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=WD1dj7t7
+	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=RZ2lYL8E
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xj5SM-0002ve-Fh; Wed, 30 Dec 2026 20:59:54 -0500
+	id 1xj5SL-0002uH-Id; Wed, 30 Dec 2026 20:59:53 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jamin_lin@aspeedtech.com>)
- id 1xj5S9-0002oy-2F; Wed, 30 Dec 2026 20:59:41 -0500
-Received: from mail-koreacentralazlp170130006.outbound.protection.outlook.com
- ([2a01:111:f403:c40f::6] helo=SEYPR02CU001.outbound.protection.outlook.com)
+ id 1xj5SG-0002sD-K7; Wed, 30 Dec 2026 20:59:49 -0500
+Received: from mail-japanwestazlp170120003.outbound.protection.outlook.com
+ ([2a01:111:f403:c406::3] helo=OS8PR02CU002.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jamin_lin@aspeedtech.com>)
- id 1xj5S6-0007ER-2K; Wed, 30 Dec 2026 20:59:40 -0500
+ id 1xj5SE-0000Ku-E3; Wed, 30 Dec 2026 20:59:47 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ysCEgn+jAls927uJfC2a5uR9ywbLDpxyBZEyDQgmutY8NoWwE0D4jN2dhK10sfwt8evaUyUFovqRv+HJjloa5pSSGio9UuCEC8GU3dQ6/66J15ug4W2hK4ym2zkSXDONvHTnXCmO8Ykby4njx5dkcSbkzhE9W2Ent8PyLSr0JxROPy3HvRfPkAEkCzVGUzECpSJ2HJSmyGQPUal1QbaX1gFPrFjPMoOQyWJ8BgLnY3HSo1KuVicKsbO0Wx2+lCaxxM/RBUIIlfBgeERfiTvUu9Nn3SrEst7IgSoPkNpqlzzSQp7FFSnzqEHIaYiSULk3WJWn8j7k7Ri+K4PF/6y7Tw==
+ b=O8LY8K2JVB+ROCjIA46nd8cnhCq+Lok0N3vOelt5P/JQGW5VIHRTIxAo2NgYx/ppI0k9atzei173aGreOuVvDR/8U4LO+2Po/Iysf8mkL06TBzt3R8+1FeeMYbaCHTBExNxAntkGRJ64FGqse5bxRrhKmzqfTwWSN8R7WHgSkVYelZ7n+AYTZq2qJcY0PGvp7C0qixCX0fARmt5hxj/JaJq+3E9DelB2w/XrnkqnR6DnrVb+mRBZlWt3NKFUNYFZct7tzkRqLmM6HeQA1IVrFicULn+8qUrL8NqNi7cd1bGtYooELDVuc0o+6nAzJGSdoxF+lopvUe86a6cuagHaAg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=pZhxLWOiGtzSIS3y5lqmp6RYDkXXe68z2yd+BSuEbaw=;
- b=C5PkrHqeXkkVXiqEDGaIx2CGJEejFLF8KyQ+eItiEcOvQw6VVrkqkQfOQOaw7FCctgL3+mMtDoK4lW6wcL5DLvpnzoVq7R4KgSYDng9wdQndKX5J+04N2Wyl92LmefdbAvfym8vVZpebP5bgUIephKiDRghcUpHaN6wNEhFPY4o+zTHobyxSXwHxXSGPKldWWD7JoLC7WuZwb84JNoOOzfsgVPZF4SLYEjLBeoXVN0UEAhmeWjoYQtlnb4A1CZedUOyyoJa6gZ0n79X4pUaCTQHbg6/L4I+WyjbR9M2VMQOETwJdaRLX8Kz3HZVppVxJQ98WCsW2gkrEjcwLUxmjZA==
+ bh=JyKnVcNB9bb9Oppe6x9bCVeam2Cwo6wbpr3zl72AnQA=;
+ b=lTzV3HMSmy22rxutbJxeK0cI8v+c47cFrgZGPXvc+ydXyxyYVaG5XVcZTe3u4dLHjNRTxHkFnezNJTI+QE1DBbB1/En0Z88aKT8EEpUy9VHR2/2ZY2sWiZldZsHqNz0nycGXFdnatBwCagWu4cL7lLXY4TAcNax+mdXdY64zY8D6PKbh+/HCMUlN+xjvSIYkXrUXuyzaY2mOicfyBhufM12tfeMqh1SptfXbjNzLcshKkby4QPEgkpCSscjRmD4kq++SXN1V9WXHgseZD0Xyr2BV61Z2R5XdqEvi0dvpY9qgbbhEkoZq/IHYC4IZtP0/NhmohUvkFQ3IZUiCaTDUIQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
  header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=pZhxLWOiGtzSIS3y5lqmp6RYDkXXe68z2yd+BSuEbaw=;
- b=WD1dj7t7QptPaij0xyhlkUVMnAJIvFmmyk8REAFPItOMTxQobTmHGGfIpLOv/ho6ZWNmENPgGU2Mz0IP+9sL3lQvVwGVrFZ0dnyIU8eq70zPjd1qEvYVPJDO8wIJ6z6XgGPyfBQTF1CxRhCmo5eoUhjkzw8tMxULE38AKbIyjaGIGDoVxy6MzXzESWNCbxtRDY+yOwebRjFFWazl5MPXDmfIMMD/foeKzFuWTyhkl4X/zVcwTJUClAMXx1Jsgmxn77cmkcGDDgDHwR/3bIrwy/zG/lKoP83acy8DMw1AqwBHQYWE4B8vrIqCB6q9AgZt8z47IEml1y+KxRXcFEDQHw==
+ bh=JyKnVcNB9bb9Oppe6x9bCVeam2Cwo6wbpr3zl72AnQA=;
+ b=RZ2lYL8Etb6yu9Pc/FP8+TaL7Tj1qG8tRomac8AKW9i4oDJmKqbHVd0jdBfiuAxA+htVxRX2ltdtwNU4qneH09+l49FJWXDDgNk6mpVb4zdzx2200oAa35X7VmFHeOXtJqkBqq5krHlvlLoAju+skIc7ed6OxgGPlc+m2vCxlbjSd98xSRi+f8lZDgLMwyvg3OVw81VB4SP7DpERMsQ3k14jrhv/2Q4tVG0KK/DPLD5eF8XyAoahD/GRhdnAV2hFQN4E8XzGdULbrDV0uR1EOk1HrCmpDwdNbGivYx5tFl7KhZCxWkQm/oyEVMXIRcKpKK+FCjuMYy/PQm5nJEcUBg==
 Received: from SEZPR06MB7362.apcprd06.prod.outlook.com (2603:1096:101:253::10)
- by TYSPR06MB6945.apcprd06.prod.outlook.com with HTTP via P2P;
- Thu, 31 Dec 2026 01:59:25 +0000
+ by KU2PPF05820AE09.apcprd06.prod.outlook.com with HTTP via P2P;
+ Thu, 31 Dec 2026 01:59:40 +0000
 Received: from SEZPR06MB7362.apcprd06.prod.outlook.com
  ([fe80::cd2d:35d2:a702:1de6]) by SEZPR06MB7362.apcprd06.prod.outlook.com
  ([fe80::cd2d:35d2:a702:1de6%7]) with mapi id 15.21.0779.007; Thu, 31 Dec 2026
- 01:59:24 +0000
+ 01:59:40 +0000
 From: Jamin Lin <jamin_lin@aspeedtech.com>
 To: "junjie.cao@linux.dev" <junjie.cao@linux.dev>, "kraxel@redhat.com"
  <kraxel@redhat.com>, "marcandre.lureau@redhat.com"
@@ -55,11 +55,12 @@ To: "junjie.cao@linux.dev" <junjie.cao@linux.dev>, "kraxel@redhat.com"
  <qemu-devel@nongnu.org>, "open list:ASPEED BMCs" <qemu-arm@nongnu.org>, "open
  list:X86 Xen CPUs" <xen-devel@lists.xenproject.org>
 CC: Jamin Lin <jamin_lin@aspeedtech.com>, Troy Lee <troy_lee@aspeedtech.com>
-Subject: [PATCH v10 08/19] hw/arm/npcm7xx: Keep the automatic hub
-Thread-Topic: [PATCH v10 08/19] hw/arm/npcm7xx: Keep the automatic hub
-Thread-Index: AQHdmMqPWsls6IVQUEeKRUXivYKxng==
-Date: Thu, 31 Dec 2026 01:59:24 +0000
-Message-ID: <20261231015913.1659458-9-jamin_lin@aspeedtech.com>
+Subject: [PATCH v10 19/19] hw/arm/aspeed: Enable the usbredir server transport
+Thread-Topic: [PATCH v10 19/19] hw/arm/aspeed: Enable the usbredir server
+ transport
+Thread-Index: AQHdmMqYMnpbwQCUaUG/nOXxDQl18w==
+Date: Thu, 31 Dec 2026 01:59:40 +0000
+Message-ID: <20261231015913.1659458-20-jamin_lin@aspeedtech.com>
 References: <20261231015913.1659458-1-jamin_lin@aspeedtech.com>
 In-Reply-To: <20261231015913.1659458-1-jamin_lin@aspeedtech.com>
 Accept-Language: zh-TW, en-US
@@ -68,75 +69,75 @@ X-MS-Has-Attach:
 X-MS-TNEF-Correlator: 
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=aspeedtech.com;
-x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|TYSPR06MB6945:EE_
+x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|KU2PPF05820AE09:EE_
 x-ms-publictraffictype: Email
-client-request-id: 945189bd-385a-41b4-824d-617d405637eb
-request-id: 0c44ae3c-4e58-4fd6-64b1-08df66e1b1eb
-x-ms-office365-filtering-correlation-id: 0c44ae3c-4e58-4fd6-64b1-08df66e1b1eb
+client-request-id: 782c9433-e68e-4400-bd54-c23886491425
+request-id: 00fd3bc6-14bb-4dd1-d0b6-08df66e1bb09
+x-ms-office365-filtering-correlation-id: 00fd3bc6-14bb-4dd1-d0b6-08df66e1bb09
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam: BCL:0;
- ARA:13230040|261223233116899003|23010399003|366016|1800799024|376014|7416014|18002099003|22082099003|38070700021|921020|10067099003|261021121427099003|261102123227099003|261009223027099003|56012099006;
-x-microsoft-antispam-message-info: /Sx1Z1bZpcEUyVvQbRYXCOxwRKPszcrP/KlXAf2E4eEkka0RhY1HV9UwtpTgu9LjryXIKXI13yNO4kvoynlmeg5DzzSyyO1MipVIy03EHZha3OKy2eUVY/EVYidMnouHkibBjZfnBJZhe8WVNdf+cKMuE7frwTjmm/Y81e7nK9GMB7q0ikGEos1po1O4TsM8bkreBNMfFSb9ah/LoauToqELyHN4i5kXToTTEihbWL0X5scPGubYQkMwQfA3STWLoLkK4K/V7HQylW6rBK7pYDy5oWfxa+oUueS/RK34XUBGwtvGiLf5p+1YUVQD69XTfd02K2/APJoLzLpSW+MeJ0SXOFudgQkzXQcn2RLDhVoHu2yJoK53nGECnamdsTEuXwVcFpskdPi01q7uC/nTxaE+N37pazJwPM3Rmz/jW2t3r55+GLxFi+44SXTgGjvQCNAR6M54qetHdngnRwu22Votf23+7P8IHR9KcquVGmzdgfjcnCvyz4aSbfs+u56I2/rHAOAQNndnyYn22KIjD3BQJ53nLNAV5aycmkHX9g7sJWjGAW9NroBSIwJHfM4lbHmECSwYXTZL3Mt8JSWSkIJfmBrLPgbTjqM1Cr7czV7LWIq0a/I/ls2KJWQ7WRL7FAR2fEJDpxa4mPFqug2m0+2lJfpJ6j59051ixywRnsH84gEezF/v5Or19LpeVlEHAbJzYTScH7oaHJVG2swC3BpetkKGAb5xpjzojUreRaUawWadArslSmiM+YLNiGQg
+ ARA:13230040|1800799024|23010399003|366016|376014|7416014|261223233116899003|18002099003|22082099003|921020|38070700021|10067099003|261022105027099003|261028144727099003|261026121527099003|261021121427099003|261102123227099003|261102130727099003|261026140227099003|261009223027099003|56012099006;
+x-microsoft-antispam-message-info: wcdDxPWsDFdliMZwOU4DqANGmFK0zi8MlnIfxap80D8v6WP/izuh4jscwWe4wfw+WW8Ju3Vf9uINcuNzbfDEN5HdxCI43dl2kJgstlDohPimQmdEJA4KyGMTSWBkyU7beqkLSw8fKQneS9LfRgTP0a8CgMkxkYZ69vbImJKhWabtavllhZh6f0DjeD0KsDnCP4zAUtlxbefTLhW7iznRb5kQaW0X7PqcGwvhfT1WAb9inmXgpPRDiIP1ZHn4GEbY3w6vzfiLFIAUyOtFPB26teQah1ncNQnvuF+PR9vH7vpAE4TXKud3jjOSuZSoN44Qp4lFLDcONCj9PVTqqvlpnDXM0chZyiB+r2j3WnuQgFKvi5tXUZWRntpSFPkrOUAdPR56K3m5zbZzan5eWHbIt1SqhnQrflB6mV69mT7u+ryOlrSM0/lWR7UbUIf2R/Q2fPRCsj4UJ5qEItqwRpWjRmZt7uXGG8/H+vwDHpOiDAETJMN3eGdTyVELwb+yWEAxyQvwyPxrSRwOlC8cuNU+gaaP38aotSQaQMZW1NVUYhJ/X/mlcqJ0H3VC1kweaeVJF8d/x/XgmuN0pk0rUwJRUWkITcbgUjEkb2o+GC3BHyQD4/FYdCa95Vw2TBT9EjW550DRmehexBd8vwWkk6zJoHlug308+saNcwzhoYI0qCcc4MhOtuvYvMudWZe0tHeSuIjeh+6o1r0KElDVfwc7gSlns4I9LwtsmUVsd1btWRBfXZ6Q1sC1DEGNhPoZIvoX
 x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(261223233116899003)(23010399003)(366016)(1800799024)(376014)(7416014)(18002099003)(22082099003)(38070700021)(921020)(10067099003)(261021121427099003)(261102123227099003)(261009223027099003)(56012099006);
+ SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(7416014)(261223233116899003)(18002099003)(22082099003)(921020)(38070700021)(10067099003)(261022105027099003)(261028144727099003)(261026121527099003)(261021121427099003)(261102123227099003)(261102130727099003)(261026140227099003)(261009223027099003)(56012099006);
  DIR:OUT; SFP:1102; 
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?WkfI9sCL9/oq5Tc2aawKct4SwjrDKi8ZDalxTLpiWOOcUSZ7I1Vs2nPm9C?=
- =?iso-8859-1?Q?P3MEmThZ5O/HTEbIR41RrfFfEha4Vz/BYPebmUpSsqfmaQN2/CGYlYbcvW?=
- =?iso-8859-1?Q?6Gmh91UvYBkwz+MK+FCpqU3uJfTYvmfeQJNhkgudhourydNAI1ozRn0Y/R?=
- =?iso-8859-1?Q?0Kv7lxSBwcYtlT1iNMO+vDWPJAUW7UMMh2ggc1YPTI5PoGMLbrnYemaKQj?=
- =?iso-8859-1?Q?eEnbTEtwRXIIj1byn3gHxBistIXHZTCYf1d+IzOe+HskAd425zgHiV5RjW?=
- =?iso-8859-1?Q?heazulUEQZ2nDU1u01F4m6pEk6yUCk+QRFXJEj6QWvgeIJ5pk9hOW7gyPK?=
- =?iso-8859-1?Q?SISz7knd9gEQiP5urqV7THN8OBwTy3OzjODMUi3rInFP7NzEEvPoUqKY+B?=
- =?iso-8859-1?Q?0B9PeZcGqpv7jxk1zlQ2KuSGPDuxklzPqhPPe7rvI0kneoE6jgWbM2W9mr?=
- =?iso-8859-1?Q?U1spe2cl220D4GE0f4inDMjuxsFc5r6KDUTf4WzsIvnp4k3/yg3uMsWhuf?=
- =?iso-8859-1?Q?DkzNgtUUDkVr8vg8gGCmhznyUvO5J3aYcN7oQo8jIfLSwMv5V2LJ1qBAdJ?=
- =?iso-8859-1?Q?V1KG0JWc4bumzU4Ddn6AQ4c1pY0jAYwwibV1Zs2tkuJlV8j58XaHNJN2O6?=
- =?iso-8859-1?Q?kwwjQXOkz1fretIEsqOvwchAP1ZZ8Qx6nECSIoxBxOoEp2pNfhg69Fyf/w?=
- =?iso-8859-1?Q?HNzVwIQ9hxZwraQ2m7ohvrM2pEw9GCqmBIwMU5044kChkjr241R3JZt7lc?=
- =?iso-8859-1?Q?Ehe6bsfzTTOThtxCQ+HIDnr95q1ov+OMyXIELwDGiR8FeaxEob/N4qEhYn?=
- =?iso-8859-1?Q?r4YLUL2QrLcT9x/6RimRGt831nUbNs3rjfys2e5ZZodeZ4dgzo0BaIf0ci?=
- =?iso-8859-1?Q?Suw2jwHiJ2NSM8HRtxtm/BnlLlvYbMgHNUgdaRD6votsMq1b1XcRqMq9VO?=
- =?iso-8859-1?Q?jgjlJB1xIDPapotPZIXEYF8edXJEnF+nCJfFIXIIeZLayErm5SWgzXV8a0?=
- =?iso-8859-1?Q?WyZoMPgH1GxpkHaj7gwl2/PiTfvIdzKAcHmGLWHniiln1yHbNKWZV4V2Uh?=
- =?iso-8859-1?Q?XSAzO1ZbFFqXc18FVucdCLCW/eiXwCvlGntruc9JM0Xdd/YdOxj87YIKL+?=
- =?iso-8859-1?Q?qTkCSi066bxzojSFGlIbxoNxs2+b0mikdktdLhsnhkE91QGEzQDG65LJ54?=
- =?iso-8859-1?Q?asul1e5KA3dpUBy0O9/JNvQScU2H7qnqoMK2VF9OP1MFaAqqrt3ViYgZgj?=
- =?iso-8859-1?Q?ToJU/v82KG5SUUFHUeVSYyWJyN+jiyiZsFFlpXPDX1khARCkv7alXXXCkn?=
- =?iso-8859-1?Q?kA06H7NUzw7MeH3/tMnzo2Mbfa7F21BHaRMH+PGsiKrWeLpaswSbokJuzA?=
- =?iso-8859-1?Q?y26zY+tl7Gso7GVrdeyNTYfnpN9ERvq7/qTSD/gjIp2vRwfKuRvQNA7oBK?=
- =?iso-8859-1?Q?imAKJVjtfUx9/gH9/66OshrXwQbxplxJQjzSpQaYKYc7CzjkJSbz2m3jjY?=
- =?iso-8859-1?Q?ivecmQV8cq1OMI39a6Sr47BlJimbiDEmJaL5csXHpiB4XgOF+jPNjNQXZU?=
- =?iso-8859-1?Q?6ifFV+lqIhd5JMWjwsaxLAZKWDRRiape+W5V6ptEuPS28HjyyXLy2JcEde?=
- =?iso-8859-1?Q?SvnPrQq/XAR1urZyU2izlhSmsnUkksrNpWsgwHvsRP8QpQT90/+rx/PE0E?=
- =?iso-8859-1?Q?YNr1VkvkvuFX3sq2pb3SzKTRvh0yla76Pqs1F+Bj77fzTEZFD4am9UPAhv?=
- =?iso-8859-1?Q?PDSeMyV0Dfj1RJENZZK7R0IvY9kbX/t4FALknJarDINbz/TO39P3n4tzdh?=
- =?iso-8859-1?Q?tXWvDDTkzw=3D=3D?=
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?dmmMbMTw6Rl6inNePpvLdJ+yXfSR5+FFX8Pip1DDOil50OeQrmkerveLP+?=
+ =?iso-8859-1?Q?aJrNRRWEGM7XO/y3AL1a69bGFBibasgvx8o2q3v67L5MM+Itgcq1UECgS6?=
+ =?iso-8859-1?Q?RWbxfXEigeY5XUS8SBXDe3kegPJ7bXbtssWXoncp1IhF0h1lqEmLBLssBV?=
+ =?iso-8859-1?Q?0TXqpnACP74RFitvJC3/bfCBHULLhXeAkVOuMS24mEXSK0paDxr/QOBsfp?=
+ =?iso-8859-1?Q?4znL4Ca0kchB6ysimWEAd0IxXLohvyuGXMfLsy+zt4P87mkc3cBYpUZQ1l?=
+ =?iso-8859-1?Q?wZaos45xrAZycmtwdse+UdpalDSdYaPMjOxExuJxkc5Rf41uDRig1gk+Ut?=
+ =?iso-8859-1?Q?ZxXDhnhFGedRKn0yxXb84KhdRuawShNwP4Prf/64oh2gvxqtOF7Yft0GzQ?=
+ =?iso-8859-1?Q?urEsqpj68ao9FEXr+Lgx+DX6/7jO4OHTPHuCb7KNBDZF4XWMCwMc8lBG00?=
+ =?iso-8859-1?Q?WfBTsBApmOObiQSJQahZ2cd2p6bi7eZix/2eT7MzDcH0EYWkQwvXpvfXDO?=
+ =?iso-8859-1?Q?eRnTo8GulcmrTPEO80px7xCjpUYzyKb2H0u5s4Uxz4+nqEz1S/ZDehxLtd?=
+ =?iso-8859-1?Q?HnFxIMMG9bH2IAfphbZ/wt1JcA5ob3yYou5um5l2FSQotg64M8l3kxSUg6?=
+ =?iso-8859-1?Q?IW/Cl/VKjh15U5xUSEVt6X40v7ZSKJV3jxeZU4pBEK/BOCadmYKG8qmkiu?=
+ =?iso-8859-1?Q?8po4Sh2kNUL+8RDxfUkEZVtuZA+tPANgT4cFyPwepfKWZcEFiQUVPOC1VK?=
+ =?iso-8859-1?Q?mRIkoB9/4yt4ZajHWp1ilzWD+SfCkoRyZwdpHr26UcVz56xgysGPoEMeTy?=
+ =?iso-8859-1?Q?BaMuc6xUihT/AUeRydg0hMplCgcL6gGYx22NVWESs9Z7Fw/hh1jlx5geIW?=
+ =?iso-8859-1?Q?DUDgDmcANMhSI5KdjEd/hJV10Ufdt0cXAmcfCrDVsIZOdXFZJf7SuJqzU/?=
+ =?iso-8859-1?Q?1b3ar2FSzHHsN/BXbL6m7Jhv3wVyw0GoYGXOcEWtYyizCbQemKLS/39oi9?=
+ =?iso-8859-1?Q?ZWODL+1/UMzLrayeoFPVycgUH4iA2vegw+0qZWRYo12LbAGzunsyYp212s?=
+ =?iso-8859-1?Q?1QzFHOElRg4Q+uMEyIYwimWaljtzLWKypCFihHN4ADjKogelLxB6sNX+fB?=
+ =?iso-8859-1?Q?K2b6nl6trZGQb1SoHMEduIs7dxp6DcSkm916B7No7Jo9Jsk0ltDY/RM/bV?=
+ =?iso-8859-1?Q?8r+90He33JDECDCqHcQ8ogTmfDcDHI1BrR9NO+O5LfdtShsaoylihr4Bx3?=
+ =?iso-8859-1?Q?OQ6M3sEHqLwveJLvSMMIEC0dyFBoDHIUgIIg2MuvJ+jCRxtj5BvwHgKxPe?=
+ =?iso-8859-1?Q?UVPRPukVQyWea5WuzXxiYsHahcTr/uta/3a85SFw1+85KVCJAjFZt3g2OT?=
+ =?iso-8859-1?Q?/DlwiebVuYYqJHtNLorxfB46UYMiKHly7riqVCbT4aq1Oqsnv3rDN9ASAT?=
+ =?iso-8859-1?Q?RW6tDaeB7v61Gw2SyLpBVtb+xGhVV2Qqpkce8Ct+yZEGgH5F3yAGBO6Aoi?=
+ =?iso-8859-1?Q?LNqnnw96EkBRL27QrWsRdnRAIX1XfqzfMflJNJuRmTi0sqEgz/aGOROI3C?=
+ =?iso-8859-1?Q?yTSfFz1iPkD8BzraqAQNuhDBBSFF1VeV/U2RWDhjIVbBZAF5hE0D+g1x3i?=
+ =?iso-8859-1?Q?DvswsgR0ti+W0pV/YC2AXxlyz+6mPI548GPKQBrpeT5GKpznwQKAm3v3id?=
+ =?iso-8859-1?Q?T7ZuSKua7AYEgq6j9idEX9OwNV5XV8Ikw0QN5rNAfo3/P7kexR9chuO2SB?=
+ =?iso-8859-1?Q?1TG4Ga9QbPq6COkjbGFsT02ZOdHA+t25kYZopk1Ofyn7FisqiCGTZfE6JV?=
+ =?iso-8859-1?Q?CLXTRD5jpQ=3D=3D?=
 Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: aHz9IK2glEZG2pEkZlLKcu8/PUehdVzLNiZ1NlWki2cm9wqYKNziTcprKplMSd3oYGhUBClsx19fzRylBWTwkxPbj4aMLfORa/xJbb/8IYHA4KNVTgBRkGXxEX4JhFNfPRPX+2zFyrzERsfpoXHJ5aDega9to+W5h2Hf0fc9OGSrhN1zWLuTqpRFipJNT+sM8BZ6pQBOMHxDP9mWYElv3wu5K3/M8HSGP+NO04ZGYS/4yorVdz8qnr/UV2MKDDR4+GZhKj/T/TrUAzHwUjM9iKHMpd4gyttxfDycaizETOvvcklo+fMMcix346h48aYSZ5b/3dXSaeCp7iJ+1a86SQ==
+X-Exchange-RoutingPolicyChecked: hPe7+61urghpgYVhfUfygrgNHOYbFKi8iUbpFG7dlc7q26d0aWirEL+vwsdkoL45wj02uCjCrAahipWRJXs3eRCNnxDVZmrUOp9mYg7JSPDW8ubTmWkBMiRcHTLIm8MYF9jOA7yKA6aC9NXW7+oakPszPslhQO2M0iUByLpA7keKapBa1wNwhEOWzG0sPG70rYVnaO4+Aor+zIYtRbBhtUZ6sH67sbbFWr2bswEuy14+H7TCGocZkNrQtU/3M2kdG+xwGCyAleLH8JQq+cadHUVs0puG7TKsfrHQu5mk9UDhIBmMnL+U8f66+qw7XFF42VpIx+ok4wMtxIs0QQPocw==
 X-OriginatorOrg: aspeedtech.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: SEZPR06MB7362.apcprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0c44ae3c-4e58-4fd6-64b1-08df66e1b1eb
-X-MS-Exchange-CrossTenant-originalarrivaltime: 31 Dec 2026 01:59:24.7992 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 00fd3bc6-14bb-4dd1-d0b6-08df66e1bb09
+X-MS-Exchange-CrossTenant-originalarrivaltime: 31 Dec 2026 01:59:40.0992 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: Ep38OuuIIMMcLZvGDpWK9FmFENZ4DHvFMXE+ruJOWJavzmlPInn5j62/kgV+MDo4AtOEhVDDlKRoXxRjEDYx1IOf0OIo3T4EQobPJWZPTpQ=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYSPR06MB6945
-Received-SPF: pass client-ip=2a01:111:f403:c40f::6;
+X-MS-Exchange-CrossTenant-userprincipalname: /UGWNJJ3Ds2rDRrMOz3ea/L+mjltvHcXsFPlaQjtlSzx9s9UFxlpR3Fzkmwb+A5600DIg9kzmHjlzLYhEEvu+lmnRuK6RLMFvPbmnXaWtRY=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KU2PPF05820AE09
+Received-SPF: pass client-ip=2a01:111:f403:c406::3;
  envelope-from=jamin_lin@aspeedtech.com;
- helo=SEYPR02CU001.outbound.protection.outlook.com
+ helo=OS8PR02CU002.outbound.protection.outlook.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -156,37 +157,45 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The OHCI companion has one port, so a second device only fits behind=0A=
-the hub.=0A=
+Let the ASPEED machines accept "x-usb-redir-server" with -device, so a=0A=
+UDC gadget can be exported to a USB host running in another QEMU:=0A=
 =0A=
-npcm7xx has no versioned machine type, so compat cannot reach it. Turn=0A=
-the property on here instead. The companion shares the EHCI bus, so=0A=
-the EHCI carries the property.=0A=
+  -device x-usb-redir-server,id=3Dredirsrv,chardev=3D<chr>=0A=
+  -device aspeed.udc-gadget,bus=3Dredirsrv.0,udc=3D/machine/soc/udc=0A=
 =0A=
-Suggested-by: Gerd Hoffmann <kraxel@redhat.com>=0A=
+x-usb-redir-server sits on the main system bus so that the USB bus it=0A=
+provides can be found by "bus=3D<id>.0". That makes it a sysbus device, and=
+=0A=
+a sysbus device can only be created with -device if the machine lists it.=
+=0A=
+=0A=
 Signed-off-by: Jamin Lin <jamin_lin@aspeedtech.com>=0A=
 Reviewed-by: Marc-Andr=E9 Lureau <marcandre.lureau@redhat.com>=0A=
-Reviewed-by: Junjie Cao <junjie.cao@linux.dev>=0A=
-Tested-by: Junjie Cao <junjie.cao@linux.dev>=0A=
 ---=0A=
- hw/arm/npcm7xx.c | 2 ++=0A=
- 1 file changed, 2 insertions(+)=0A=
+ hw/arm/aspeed.c | 7 +++++++=0A=
+ 1 file changed, 7 insertions(+)=0A=
 =0A=
-diff --git a/hw/arm/npcm7xx.c b/hw/arm/npcm7xx.c=0A=
-index 695f30a0dc..3f5b33d7e3 100644=0A=
---- a/hw/arm/npcm7xx.c=0A=
-+++ b/hw/arm/npcm7xx.c=0A=
-@@ -628,6 +628,8 @@ static void npcm7xx_realize(DeviceState *dev, Error **e=
-rrp)=0A=
-     /* USB Host */=0A=
-     object_property_set_bool(OBJECT(&s->ehci), "companion-enable", true,=
+diff --git a/hw/arm/aspeed.c b/hw/arm/aspeed.c=0A=
+index a7cfbd6c5e..fc27ac1788 100644=0A=
+--- a/hw/arm/aspeed.c=0A=
++++ b/hw/arm/aspeed.c=0A=
+@@ -409,6 +409,13 @@ static void aspeed_machine_class_init(ObjectClass *oc,=
+ const void *data)=0A=
+     mc->no_cdrom =3D 1;=0A=
+     mc->no_parallel =3D 1;=0A=
+     mc->default_ram_id =3D "ram";=0A=
++    /*=0A=
++     * Lets a UDC gadget be exported to another QEMU instance over usbredi=
+r.=0A=
++     * The type name is spelled out rather than used through its macro so=
 =0A=
-                              &error_abort);=0A=
-+    object_property_set_bool(OBJECT(&s->ehci), "auto-hub", true,=0A=
-+                             &error_abort);=0A=
-     sysbus_realize(SYS_BUS_DEVICE(&s->ehci), &error_abort);=0A=
-     sysbus_mmio_map(SYS_BUS_DEVICE(&s->ehci), 0, NPCM7XX_EHCI_BA);=0A=
-     sysbus_connect_irq(SYS_BUS_DEVICE(&s->ehci), 0,=0A=
++     * that this still builds when the usbredir library is absent.=0A=
++     */=0A=
++    machine_class_allow_dynamic_sysbus_dev(mc,=0A=
++                                           "x-usb-redir-server");=0A=
+     amc->macs_mask =3D ASPEED_MAC0_ON;=0A=
+     amc->uart_default =3D ASPEED_DEV_UART5;=0A=
+ =0A=
 -- =0A=
 2.43.0=0A=
 

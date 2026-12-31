@@ -1,72 +1,75 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72337606A31F
-	for <qemu-arm@archiver.kernel.org>; Thu, 31 Dec 2026 21:41:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8CB7606A31F
+	for <qemu-arm@archiver.kernel.org>; Thu, 31 Dec 2026 21:41:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=mdGPwSYL
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=XzKrevtE
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xjNtF-000833-QK; Thu, 31 Dec 2026 16:40:53 -0500
+	id 1xjNtF-00082r-J8; Thu, 31 Dec 2026 16:40:53 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
- id 1xjNIH-0001QY-4T; Thu, 31 Dec 2026 16:02:41 -0500
-Received: from xmbghk7.mail.qq.com ([43.163.128.52])
+ id 1xjNIF-0001Q5-P2; Thu, 31 Dec 2026 16:02:39 -0500
+Received: from xmbghk7.mail.qq.com ([43.163.128.55])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
- id 1xjNI6-00032l-2x; Thu, 31 Dec 2026 16:02:40 -0500
+ id 1xjNI6-0002pR-2L; Thu, 31 Dec 2026 16:02:39 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
- s=s201512; t=1798750942;
- bh=LqO1V1GHNkEXyqaOnyGxOCXIklAFOCI02oLBpyeWe6c=;
+ s=s201512; t=1798750940;
+ bh=Mc3iCollX9KtGXdyY6bbLKQv1c+YS/TgqYy6iEww3VY=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=mdGPwSYLgY4xb4nXMIWJP/TRGYG+yxiY1TFU68VQ95joQUwN1vB2MFPVLNEmUVQuh
- epShugODq+8lYzJfCQL1i5T02WAaRZ3VmzWUo8V6iwQd/4H6foxWEfS/u/Usk+WUJu
- qCmaMn92z+uVrmfLg/pTgqH2oRirAwNsHW15t38o=
+ b=XzKrevtEPPGRXakVlp6mZ0yAKotxHD9mRDfy8k706MekCkzSy9bl3MSigxn/EKPzD
+ D2/+CRgozqRKbyxBqkxcSEF2kQ6+7eQ79cyU++rp0vKhZ2x6HS5TQiV2C2PNBwaTZg
+ NYl9TwNPO2zHq4+XnfbTcSNSgv5vubP6/s2UNudU=
 Received: from Dell265.tail216f96.ts.net ([198.137.20.39])
  by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
  id 90B2843; Fri, 01 Jan 2027 05:02:16 +0800
-X-QQ-mid: xmsmtpt1798750939twkefykgf
-Message-ID: <tencent_92CEE568F67B9356A134933B309C2D054909@qq.com>
-X-QQ-XMAILINFO: MllZffuBkEb50Qbrqr+WRAsJjw1u1aGfODQiaSFd4RMtRtdTaJ1wlDnyz1DkG9
- aaIGoSx+twzZUy0tFRQLS6SeV+/qxjggB5edUbRH+qT0K4zHVnXilLww0A2YUuwBfbeD6Vx1bb2f
- TEirdjRF/PsBtNFdt86SQBP2YQ2B3Cv4Q6CNZFBTafYpggmpAz1381kKsQM0yjNgWF0qo/xR9NgD
- 7CDmMmWk/K91D3PUjbOT1dz6QoBgSKOAJUfI8sbHIf5W/KAXIExn0kjGo0bV89aT5Qc8CWlqUPrp
- QsjwrnNgtKSV+duq3Wua6jVJ+9dOkeMUgeTh0Ky7i4B79qf5/zuDDpPOvSyTcztE9BkFvB4CW95i
- r7cAbZr59Mn9r2y0eLLkrWoM/aHm+/4uSYLeuXGCKZtk61bsHOcWoeMPTUIIOrt8ZMy7TYlIWjxj
- uhu58LXyZkP2wOoxDT/T1Sp4BjubEBSv6KGPDNGaiFt3plw7IA8Bwwu0k6RzJwMLdIp1dHUB8W3U
- p/jPAlzOpq3e9zIcNfdKa32GadvePoVb0C8qvUieGIaUnmqmMoaAzDvApXDhbNYUglXu8ITSVq5F
- JRcNqdaeZNdIwMW/NjfLgQMN7rZ37/1ExCqxSM8xCr/33gMzeQM1+iRByGUuUYiYpQym7YTqjSYu
- G/G5TvbR9ERp7Zx2lhcBsKEyfmrUAw/vx+gYNgngbSPq03Ey1eC6tMvAVP55KYqOqV26uVgvnONQ
- RBc9neUttCuu/cx7FXT5fKwIdBhVnWkutdNuwLnUttIGMfaVn7Gsb6AO3IeM5rKHzQ/yHC6/7Hul
- pOr/iL6/HKf3jX2oKEhum97OHWpCLyXEYX5378Nv9deV+MpJKr6QzT1WwptQqEnZ4dSeO/0w8P0x
- xXTnEEr766W0Rawj4aHx5FMlSAtGP2+HhZh/wO7BOWrTYTweXaTvZq4vSxpma7Wh+tUakd8eyx9K
- 2+OGQ0AjqzQwCbYg/FTqYmxj0AwzuuRNwTJsmWynUW+2isttJXqOEpvQP7JVOU8AiXWiXqr5TOtq
- Ey/t07ztMnKFrAHX/8IzOmtjejmBgN8wQ/zWS79ToFLEZLtdHJSph2TCXY6zmUhP2qk2Z60A==
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+X-QQ-mid: xmsmtpt1798750936t5iaclh28
+Message-ID: <tencent_3C0E6E670041A373009A915EA855044DB507@qq.com>
+X-QQ-XMAILINFO: M1rD3f8svNznkO9M2CZlXeIgVi7mwrGGn/0+gn5lDACpxQ4/L948hlRoGjHVun
+ S6QLbXmt2+CCWYJuAQn2+SbQgNUd9dD38Zr8FZOqZBf9QHXAT28wkwXkd2vsKnSgmzeE62IgdIfN
+ UELr2f+WSIPog2J+RAvvYq+Uxc9E/gKcLYJ/7FiV2vfx5uZtgtthuCzHNbiB1kFvZArNFyVM+xcn
+ Nyo3Pny19yFzkWkVuu0BQdanYlBIkNspw67yblqDhgS/BERuSjvUMx2/vby+lZbiIwaWVVyotESg
+ jWbmOH+ksBqYerGXtGZj/NO8J53BlMP9wCKlOD7sBA+A5pbeBEUKjdQ840quibdlsAyi5AGHGc8e
+ Q9H3WzdS39vgw5Be7Ptl+LEf6ygEFGCu08dR4c4jF6Qn+/kB3vczsNz8VcHxkKWwS1wci1rr2V2V
+ JneE5yvgpncDQY5TNy5MxpZ9eSmUkXRl2Y3E9JLELMHWKFLjf3lldUKs888WnRWfmXjxXbaviarr
+ 6M7UXszjKXWoWVBSA70IPF7SqMREWftFnaXmRwEIqapZJARR+h00gZuJzNDApnwTKuelg+98fGYf
+ /jOtCqGr9tsJ6u88HH6ZOPqr0flnj1VyITPJrWX/om92+uAOpbdha/l3Li83l3VAcjxy3K51sDoP
+ JJo9VRB7xdQbQQ3hCXUo8/PL1ROsqms8tXA1XA/Uq3o8/Zovxeq/04gLLhD8s2o2mV5oyPqeZLC5
+ MaVYXjm4GQFx4xQwi77rgLz9Dn/VJcfvl+rNfdNV455rHO6e3WGABP4DNKTQAZtNxvRoDedjDDSQ
+ hrvqqZASQQAulmIpezjDzfYQ86HgvvFbBncFs3i1zKq4t9EiprcNVOHg/uILVzDfvrz/o7ewzwzU
+ hDDmRCyZF4p//5XQj8zDm9tAdogXQ1SW7zNCT7sZIJc5BiA6R9xshhJ5ARv1ibFpAvErreAxvgqo
+ s1cwp3mcZagY1GbN+sjzMd5SHES1scGIYnIboFBbxlmVMEFQGT2aSVo7f1u2LRt+h6Jr9sLU9Bch
+ YKvHRbNNSqo3Ab+AbQvcBHV7qxm7mQTdjTBBDOsQBGSKtLpvm2y456qiyWkXyUIRfxv8QAXfdRo3
+ hBvpFXMwm0QyY9cp0NjdM1If9tr1hCxywSLYK4
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-USESPAMBG: true
 From: Quintin Kong <quintin.kong@foxmail.com>
 To: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org
 Cc: peter.maydell@linaro.org
-Subject: [PATCH 2/4] target/arm: Check the MTE tag of every SVE element
-Date: Thu, 31 Dec 2026 16:02:14 -0500
-X-OQ-MSGID: <20261231210216.4046631-2-quintin.kong@foxmail.com>
+Subject: [PATCH 1/4] target/arm: Check MTE tags for SVE accesses in user mode
+Date: Thu, 31 Dec 2026 16:02:13 -0500
+X-OQ-MSGID: <20261231210216.4046631-1-quintin.kong@foxmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <tencent_0D0E07E72E41E873311A875EACD55E4D9507@qq.com>
 References: <tencent_0D0E07E72E41E873311A875EACD55E4D9507@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=43.163.128.52;
+Received-SPF: pass client-ip=43.163.128.55;
  envelope-from=quintin.kong@foxmail.com; helo=xmbghk7.mail.qq.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_score_int: 49
+X-Spam_score: 4.9
+X-Spam_bar: ++++
+X-Spam_report: (4.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
+ DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_PBL=3.335, RCVD_IN_SBL_CSS=3.335, RCVD_IN_XBL=0.375,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-Mailman-Approved-At: Thu, 31 Dec 2026 16:40:51 -0500
 X-BeenThere: qemu-arm@nongnu.org
@@ -87,46 +90,41 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-QEMU should check the MTE tag of every active SVE element. However,
-sve_cont_ldst_mte_check() checks each element with the address of the
-first one. If a load covers two 16-byte blocks and only the second one
-has a different tag, it does not fault.
+In user mode, predicated SVE and SME loads and stores never check the MTE
+tags, so an access with a wrong tag does not fault.
 
-A correct program can also crash by mistake, if the first elements are
-inactive and only their block has a different tag.
+The reason is that sve_probe_page() looks for the page flags PAGE_ANON
+and PAGE_MTE in the result of probe_access_flags(), which holds only TLB
+flags. Get the page flags with page_get_flags() instead, but only if the
+program uses MTE, because the lookup takes time.
 
-The memory offset is counted for each element, but it is not used for
-the check. Add it to the address.
-
-Fixes: 206adacfb8d3 ("target/arm: Add mte helpers for sve scalar + int loads")
+Fixes: 95047cdeb3d6 ("target/arm: Record tagged bit for user-only in sve_probe_page")
 AI-used-for: code(partial)
 Signed-off-by: Quintin Kong <quintin.kong@foxmail.com>
 ---
- target/arm/tcg/sve_helper.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ target/arm/tcg/sve_helper.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/target/arm/tcg/sve_helper.c b/target/arm/tcg/sve_helper.c
-index 8650063..112a7a5 100644
+index c296fc8..8650063 100644
 --- a/target/arm/tcg/sve_helper.c
 +++ b/target/arm/tcg/sve_helper.c
-@@ -6308,7 +6308,7 @@ void sve_cont_ldst_mte_check(SVEContLdSt *info, CPUARMState *env,
-             uint64_t pg = vg[reg_off >> 6];
-             do {
-                 if ((pg >> (reg_off & 63)) & 1) {
--                    mte_check(env, mtedesc, addr, ra);
-+                    mte_check(env, mtedesc, addr + mem_off, ra);
-                 }
-                 reg_off += esize;
-                 mem_off += msize;
-@@ -6325,7 +6325,7 @@ void sve_cont_ldst_mte_check(SVEContLdSt *info, CPUARMState *env,
-             uint64_t pg = vg[reg_off >> 6];
-             do {
-                 if ((pg >> (reg_off & 63)) & 1) {
--                    mte_check(env, mtedesc, addr, ra);
-+                    mte_check(env, mtedesc, addr + mem_off, ra);
-                 }
-                 reg_off += esize;
-                 mem_off += msize;
+@@ -6054,8 +6054,13 @@ bool sve_probe_page(SVEHostPage *info, bool nofault, CPUARMState *env,
+ 
+ #ifdef CONFIG_USER_ONLY
+     memset(&info->attrs, 0, sizeof(info->attrs));
+-    /* Require both ANON and MTE; see allocation_tag_mem(). */
+-    info->tagged = (flags & PAGE_ANON) && (flags & PAGE_MTE);
++    info->tagged = false;
++    /* Tags are only checked if TCF0 is not 0. */
++    if (env->cp15.sctlr_el[1] & SCTLR_TCF0) {
++        /* Require both ANON and MTE; see allocation_tag_mem(). */
++        flags = page_get_flags(addr);
++        info->tagged = (flags & PAGE_ANON) && (flags & PAGE_MTE);
++    }
+ #else
+     info->attrs = full->attrs;
+     info->tagged = full->extra.arm.pte_attrs == 0xf0;
 -- 
 2.43.0
 

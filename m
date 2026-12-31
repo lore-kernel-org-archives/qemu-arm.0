@@ -1,45 +1,45 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB08606A31F
-	for <qemu-arm@archiver.kernel.org>; Thu, 31 Dec 2026 02:00:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFCCE606A31F
+	for <qemu-arm@archiver.kernel.org>; Thu, 31 Dec 2026 02:00:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=msi+JSe9
+	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=l+AQrS9A
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xj5S9-0002pW-W8; Wed, 30 Dec 2026 20:59:43 -0500
+	id 1xj5SC-0002qE-0x; Wed, 30 Dec 2026 20:59:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jamin_lin@aspeedtech.com>)
- id 1xj5S5-0002nD-PP; Wed, 30 Dec 2026 20:59:39 -0500
-Received: from mail-japanwestazlp170120003.outbound.protection.outlook.com
- ([2a01:111:f403:c406::3] helo=OS8PR02CU002.outbound.protection.outlook.com)
+ id 1xj5S2-0002mx-VV; Wed, 30 Dec 2026 20:59:35 -0500
+Received: from mail-japaneastazlp170120005.outbound.protection.outlook.com
+ ([2a01:111:f403:c405::5] helo=TYPPR03CU001.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jamin_lin@aspeedtech.com>)
- id 1xj5S2-0007Nm-EI; Wed, 30 Dec 2026 20:59:36 -0500
+ id 1xj5Rz-0006IE-8W; Wed, 30 Dec 2026 20:59:34 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=c4Pa+T4wF9mSvd4qAbp/pRyo/rBgJyzKDgNkXHcm0WPO1LbMcbDZQA5dF2G/Hfnad/VgKFOfZUkXybnjs4J8lTyYRANfBUhYIiqs1TNm2ELIxDZh2jUAinAW7WfzDhHPaKgiuMFQCmESnepqPBEUM4X61ldIQv/YaVeOs0/WLTPlFOhBwkC3PKt62/qtLYnxkdUxNmUG6FbfifJcHh9KhwFcCXBZIU5dlRA6AaTk98OVZ5m57n8370gsinZ+41UAVOSodJV45yjRwLD0uRY5gRFhPkja3V7mcqfFMW5bpknhfkEKWLmLI75lhZX28FDLFPjZLpqiLVnYsacR24AR+Q==
+ b=IkQl0p2oFqYTl0YmAII4EebKqDOAnx1mHZSXI6f2tQ5sGabvTEGS/2A+n5OGUurwmhoRfRiwU25nm1fOmvz8v1SMRRJon4Uxup0LMVl1Sm0Pwaa74n4GvWmrkJayin9lF8Wvgm9EXoBB+Dv2eJcFyIsQaGoEozcbGW/tHM3LV/1XHRIKbMl7dpJQA0gIzxe23nKJOGgFxRKcLX58BvIJ8mr4xHVK7aVVhesOuEeTcIszq0nbmCJHJy9AaWPlzeQcjfu/b2tezV/pY/KbcvJTIzg5TeV5mwureRGe+us/MQuUNDw3yIS+NmyCzFsGiQ8kKraqA2WQ2UDzEgfJfnNIlQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rRbCTK1HhJmlx3hjvm5PxnIoEpQui5upACdNSOlAEck=;
- b=f2CprPti6+BJOMLk+UiZh82ywiBZw0OEZGM/hZQuFW4EfkFMXJpQJZ16iwLeOdZ+s1vAbOTIEqL2ms3AJnvKQsRPpuLGWvRmAe02enW6nku+sHc2zXx0ydvFCkfRWGG2ZKQOZlDJR57o4wF68n/RrLzlWjozHLmPQT/uafkpuqjvvMPC9eyEXitdTQrtoNPg46ysMy1jJ5PON+vGuzxjUQbWlBeCTMwJQljUvfI5lPedHZsHiXgeybeaQljrPe8uD1HRzlercEXBaf31cCXr6rYdSBDnF6K32ctIjltugS7NhEwnGkVrqQCXzjkpu1K74LS7OClq4xj/WEXJd3zFAw==
+ bh=BK2fxsuZYB/UipE3nLNApoG4+noPNlaSVIWnceVqeoo=;
+ b=P2uEbTCCpSYqnAVSw2/NPgmsYJZeshgXyrH9n8m/su7OxFnPaVP9o4RCfVy5LBXGbC3sr+8xcPRWmD5Yk9uwcTULYfNAEiGNEgo9moSwn4r9vZc5G9QM+P/oVLAA8l/yMHMJn8uNChlDf45FsyB98tYicyATda+4GrjQ5JU8YJFQeqQOjOdVbkKxvGmYoKQgVP3yBmenoUSyHO40bAvIXbnIEcczAhAEwlP4PozRCTgYhYF7EYGrxOlgsMdW3TvqN8oDV9XExLRPaHPjEGihC4SXPQzu5UiHrWi51FWzGABQRwilA6UywtCfPjCKKubGe0WeyroKQIuOAK+9zU36Gg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
  header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rRbCTK1HhJmlx3hjvm5PxnIoEpQui5upACdNSOlAEck=;
- b=msi+JSe9TrWj8PphgHaleHFZIKdyynhms0z8i8bfejynXYcSi9m2w7nDCIIctIJ/8KMUiCfgFxuvM1ghSgjThc7f4qzQUziQ12ao51rov41RTNvMFuadOng+Qu0o8wJ8BUxkX2Y0M6GC+P4Pm+b+cYAevvAMtWFx/PCg/eWjxQgqkADqLv12fAmOC+Zhh8u9ernGcjTsIXt/wz09wjE5GhgmsD1Bp9GByS97Z5VWSQjCJwa0uUBnu6Hp9jCVhpILUIPQDeLWNbSY+bRY+CTpKVnsIfuH2BRos5IOpmXEwWAf2Sk2K1RPkJ1Qn3ktRNLec6MwBfO6sEv3Y12rmmKKBQ==
+ bh=BK2fxsuZYB/UipE3nLNApoG4+noPNlaSVIWnceVqeoo=;
+ b=l+AQrS9ARrKf8tkpu9p/ez3AYnSS0mDKEbvD7c7lj2O7SHVj+qA/HCAlXRqJ2tIx7elvURbs3Zi/WUlTIu1cfFx/CUoEUrRYuSNOGqOpUqMWJ4GwjLbFwVdDA9C+Xb4cDgqg6HlWuRuhvvJnCDgdCx9qaKf9rC2jpDVwf39RrfmX2Gm2tnddUWNuGbFkcaJ1yJV3fi6sd6cR4EgGTfp9WUu1K5yV9viW2LV7NIqQGKYnPO8Pd5kWbD5QDxAZIDFKPPRlvGua1QFIRQWNsFq3Vmtj7qCMK0ZqWLA7qH790eGasOkesUdiYeqSLmnG82BLjrBnaNyO0170Ucm0Z09/uQ==
 Received: from SEZPR06MB7362.apcprd06.prod.outlook.com (2603:1096:101:253::10)
- by PUZPR06MB6267.apcprd06.prod.outlook.com with HTTP via P2P;
- Thu, 31 Dec 2026 01:59:28 +0000
+ by KUXPR06MB8511.apcprd06.prod.outlook.com with HTTP via P2P;
+ Thu, 31 Dec 2026 01:59:19 +0000
 Received: from SEZPR06MB7362.apcprd06.prod.outlook.com
  ([fe80::cd2d:35d2:a702:1de6]) by SEZPR06MB7362.apcprd06.prod.outlook.com
  ([fe80::cd2d:35d2:a702:1de6%7]) with mapi id 15.21.0779.007; Thu, 31 Dec 2026
- 01:59:28 +0000
+ 01:59:19 +0000
 From: Jamin Lin <jamin_lin@aspeedtech.com>
 To: "junjie.cao@linux.dev" <junjie.cao@linux.dev>, "kraxel@redhat.com"
  <kraxel@redhat.com>, "marcandre.lureau@redhat.com"
@@ -55,12 +55,13 @@ To: "junjie.cao@linux.dev" <junjie.cao@linux.dev>, "kraxel@redhat.com"
  <qemu-devel@nongnu.org>, "open list:ASPEED BMCs" <qemu-arm@nongnu.org>, "open
  list:X86 Xen CPUs" <xen-devel@lists.xenproject.org>
 CC: Jamin Lin <jamin_lin@aspeedtech.com>, Troy Lee <troy_lee@aspeedtech.com>
-Subject: [PATCH v10 11/19] hw/usb/redirect-server: Add a usbredir server device
-Thread-Topic: [PATCH v10 11/19] hw/usb/redirect-server: Add a usbredir server
- device
-Thread-Index: AQHdmMqRf6GYmkQf+EuBc9lU6MB+Zg==
-Date: Thu, 31 Dec 2026 01:59:28 +0000
-Message-ID: <20261231015913.1659458-12-jamin_lin@aspeedtech.com>
+Subject: [PATCH v10 04/19] hw/usb/hcd-uhci: Add an auto-hub property and leave
+ it off
+Thread-Topic: [PATCH v10 04/19] hw/usb/hcd-uhci: Add an auto-hub property and
+ leave it off
+Thread-Index: AQHdmMqM16jUrca8RUOW22SwMg2TQQ==
+Date: Thu, 31 Dec 2026 01:59:19 +0000
+Message-ID: <20261231015913.1659458-5-jamin_lin@aspeedtech.com>
 References: <20261231015913.1659458-1-jamin_lin@aspeedtech.com>
 In-Reply-To: <20261231015913.1659458-1-jamin_lin@aspeedtech.com>
 Accept-Language: zh-TW, en-US
@@ -69,75 +70,76 @@ X-MS-Has-Attach:
 X-MS-TNEF-Correlator: 
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=aspeedtech.com;
-x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|PUZPR06MB6267:EE_
+x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|KUXPR06MB8511:EE_
 x-ms-publictraffictype: Email
-client-request-id: 9e873f96-de95-4ab3-bc29-5086fa3fb671
-request-id: ec8b0e1d-6df9-4915-ca14-08df66e1b43d
-x-ms-office365-filtering-correlation-id: ec8b0e1d-6df9-4915-ca14-08df66e1b43d
+client-request-id: 08aae8a8-3548-4fb5-86cb-8777087a1cb9
+request-id: 9b67b030-ef41-4e1e-a97a-08df66e1aead
+x-ms-office365-filtering-correlation-id: 9b67b030-ef41-4e1e-a97a-08df66e1aead
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam: BCL:0;
- ARA:13230040|366016|23010399003|376014|7416014|1800799024|261223233116899003|5023799004|56012099006|3023799007|38070700021|921020|18002099003|22082099003|261021123027099003|261021121427099003|260925022911599003|260925021911599003|260925021311599003|261102130727099003|261102123227099003|261028144727099003|261009223027099003|261022105027099003|261022075727099003|261026121527099003|261026140227099003|10067099003;
-x-microsoft-antispam-message-info: tyY5XQqkKfqUZwG/r+KTnJ6fc1A30X9pgpYZN3euiQdeb3J5Pf+MTsWDZoZlAeI0FPoGobaih9UsT72pym1Um9jcLSFt9s4cJPQMqp5qRnr2LEIjhHz4uNlSxjCDoJt0VRDLovHOqCXltJn0JkM/Hc+I8ggg6jf6GEYykVh//8XJc0GPc4Y3tX3lViBhlGYZOimy8cY69ADL4yD/71TO02mlAw9gVcKhyKjp3UeslfAy2sjdVafjgmtG2+XkwfL2f4uiFJp2HmXsz01AX3DpEtqghGlmpISqhbplW//WmlU05SpEE3lMQXzcJrUMnOehfcu+nenCdZ6k0Sw0gjWJzWv/SdVOmis2QipJzqv1N3UhwW2L1ZU1BiFqVJs7cj7MUD/IjGrgPNZ+pc4FJHjVbhSyf+gHbDPnof/6p2PyPgaugzYrdVV82il1Ia0nVjAAJQFHli0kFHmcWkdecT7LFmKGMJu5g/0h7GEOSFC5A9LonHnVL18jsJ6WBwId+M48vqaf16Kc2VSIisgE5Myemc37OIg4Uu+HN7A+D4lJ1ujbtq3PAHWtwmRYqSn60xWgzNabycfXR1Q+5w6tvbbmzedZCkthxN2vxa6J2ZRNYcp7280N7c6WgtvGx6vbG/A/6Hat+RnSVk877GTzw+LYBPKZlvgEWFw7PaLOSgkreGgBoGnw8Z5NPkOzftM9MFaehgZzTSCZw1htZNUaxmpgasKeZzXFSsBthL22U9VlLUYa5RIQxIe1KVtnF/ZQNUj/
+ ARA:13230040|23010399003|376014|7416014|261223233116899003|366016|1800799024|56012099006|38070700021|921020|18002099003|22082099003|261021121427099003|261022113327099003|261102123227099003|261009223027099003|261026121527099003|10067099003;
+x-microsoft-antispam-message-info: 3bBKr1zGk8m1qA5ZPUkzsOGzZHn/wfJq5A3NURoCwYGArnJHHSqU+dtm8lPJKAm72BIlrcx6I3efz9vMNda+in0fnZkA5EhA4VOKt7X5A8Qtp2TzZc0dLRpiWixbI0ADvjkZO+GKUE14ZVW/khJUnwk0NvYg4yLXAbrvWTZ1nUyTdMJu2zoW7P8sjy1sI8pWVZi4sGr4byQTdsGPuJ1aggeWlvVJTvQNagg9sOl/OW3lB+EOEU/rGM2nJWupOicwU/P6n4/9FyL4Tq6d2FuifCyZMvGWPYmi+f41+ap5e5HKenld1EwLzN7NDGoVn+msyA+Sbaf7V511HGDB70hri82eRaEcBrB3ybkghzzSGFVX6N3Z/w85n//CDgPPm92v1PFyml4NMnEiqbjtIQqCnEgKXHd5Y3xZt0jF22JzPKMw3+g4d5c2ApN5sJRygx3xMoEUzhZi5AZz6EGdds4/pL4s7bcOBZ/oVn++elU5eYyWs/S81+jTTRZgPz0akW+aVaTAIJibJL7iPtrvWULKh19xUdpAO/hO3TYcl7f6a2fN5Yp/G0i6jJWTTaXInAmMh5Q5wCNq9d6DKmPOzIg4hC+lWS+8I4bS1D40LPbVO829htbb9xiCkyL3vSpC9/In4qZXAn/EFwIX2IWvCK8qdq04VWqVm6S/LhKrpz2E3nawhf0A72XRKiLJFtinZY/mEuGEbWDzH0e2XhTjja9LpbAyvRBPyOZ3F15WdQ1FNKCGaBheiSrbV+PU/LYjgXrg
 x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(376014)(7416014)(1800799024)(261223233116899003)(5023799004)(56012099006)(3023799007)(38070700021)(921020)(18002099003)(22082099003)(261021123027099003)(261021121427099003)(260925022911599003)(260925021911599003)(260925021311599003)(261102130727099003)(261102123227099003)(261028144727099003)(261009223027099003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(10067099003);
+ SFS:(13230040)(23010399003)(376014)(7416014)(261223233116899003)(366016)(1800799024)(56012099006)(38070700021)(921020)(18002099003)(22082099003)(261021121427099003)(261022113327099003)(261102123227099003)(261009223027099003)(261026121527099003)(10067099003);
  DIR:OUT; SFP:1102; 
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?iD9wV7B1FfJ/Q2MIoC87u9gx+7lBIBKDisnJ8NPkV77f1NQsyJPxJM2pAl?=
- =?iso-8859-1?Q?i0deBT98xAAHBTncMpa8ehpuL/R6NtI5fvbgb2dQMrICAkTUfLQ+TqcqA4?=
- =?iso-8859-1?Q?Sl2sQVe86AaCZYt0LeuUsAQnNe03kRqNDQmeR1H3VoyQNy5vlQuEWw86cW?=
- =?iso-8859-1?Q?bXKmsa/vv3E2pZ/YwgM2UNKmTkjrXQWvbuVkYuQwfEQVOrMLupU1AZUxe0?=
- =?iso-8859-1?Q?kebQzl0ayEmLMR9YGQWbifo4lN5Whle5YVi4X6TTB6erFOEMfffkJGCa8r?=
- =?iso-8859-1?Q?UIn5IID6+EL/9+KkBi+yb8ily6aEp5FvhrWR8KN6mzybU6d3SdmOiEmnGW?=
- =?iso-8859-1?Q?aMyisE9RsycF77Ao4tjME9OdfNTUTsE0aYMDsz9KSZP/977Vun7gqdMaJ0?=
- =?iso-8859-1?Q?iwHXgFR5X7kev9nxZzA0DPw9GttgVbd6v3mNjFROkiQYXNAaNjz/4GJJdb?=
- =?iso-8859-1?Q?6zEUuXk3os6jDcy9mnhzeeV8azlWFFIcglIWmCHLGpIkxdmowp4C8ozYLC?=
- =?iso-8859-1?Q?LARO4ga+bHBfV2JieI6QfJ6w6VPAv4JhDEDQpUQ/bYwkNEi1X0rBn0/J6Q?=
- =?iso-8859-1?Q?9oa7qAJ3wWc4xXZ1BMPsy9PMeh2KHHvWyGUOj2X6wYV5+w7eBlsbYfZt93?=
- =?iso-8859-1?Q?fUdNcGBzpvKmaC44DWi1HnMHtcDvlkdF0bAaXnYj3vFfDZKBZaX003P/Dr?=
- =?iso-8859-1?Q?NSXuogL332/Qs6fgOtPWIYJIxRi45nu0SwKevQYfDsf4XwSMFlyTcVLxoO?=
- =?iso-8859-1?Q?0xhqezWICS0EmkjdVi1Qw5DyxtS6OT2gUuu9uP53/ylteIpf1n2YFENVUI?=
- =?iso-8859-1?Q?55PPle2B71KZJiTgcBIxpo6WkenJt0P+f92QpycqvWPyGrpz/iBv/Ar13G?=
- =?iso-8859-1?Q?9xjE1bnpVmZtBO+JKoGDcEYHqJGk3piYzx4YTe88SqcnxLN+J15w6ALnvr?=
- =?iso-8859-1?Q?vjghZJTCH004e3z+/dthiSoJnfbvURCDGmASDoUka+nMc+UinbfGYwRVhG?=
- =?iso-8859-1?Q?V3UlvXAGjkAzs/50jrGLIiWyt61cGAP6LTiaOIlzBKZRnCFTIpnvwQB6/n?=
- =?iso-8859-1?Q?QUPjwo0Dr9fex6eOz4LORgDXerhVF0oVYy+t50rNfUFysOoEjdF2Ijy9zP?=
- =?iso-8859-1?Q?SwuC/OZOC3+UpT8KZi+YpUn9rgH0IfM8rLOnW7icrjugoRpWabtVxCmpPM?=
- =?iso-8859-1?Q?VAM3vUuIFiN+Ikw1c8NLqqNQJE8BREJjHuYUBzxzctOKWuiu86quFK7AJT?=
- =?iso-8859-1?Q?tf4fxN9CfPTK6t21xuTh5nWcJ30SBZ0C5frVeMzN/KvOHC3HGaJUni/Nej?=
- =?iso-8859-1?Q?Yh5GOdbzjtYvRosT805oaDnfUfsMgYHPTFHNtp1IAL/B/i2GjLDolczb3L?=
- =?iso-8859-1?Q?HYjI+zgnwqksjydykjSW1YNZNc+R0XyT3F3T57JYZDrEq1PDi4wdql71Qe?=
- =?iso-8859-1?Q?q4IP+OevAm0i2Pr/6KgtFCqBSj5453L6aAQPO1g1U1/ts66zj4k5TEIyVT?=
- =?iso-8859-1?Q?DGlKzajRdNXXtxFNhrCfG55Nl0V43ytD+fLxbnD8FtIuC5Ryf1QNPfWArH?=
- =?iso-8859-1?Q?DcJsQPG+XUD10JDwbgAiZovyFo8jQL+Csaln0mMb7bd3ZBGiZ8E8kQhWhr?=
- =?iso-8859-1?Q?aOPYLePnqhHCnrSOKZX0c+q8SdFAN3/ShJj3hWJ4gg/5xBagHNCMbO7oZg?=
- =?iso-8859-1?Q?dcX3uueQpBEw8GgmFZAcF+6O/v/un8pNrcJom78abw77NTJ1T3h9hbdUd3?=
- =?iso-8859-1?Q?KOEzynu+dfVcXVAgvBcpoAkOOol9JxJwdztPcg8Vi25Zi7QW5lIX2p3vE2?=
- =?iso-8859-1?Q?hpDl6PETHw=3D=3D?=
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?lKgrcY6dRlA9g8UjmwNwJyzEMs3yNNyPWZOYyyk4t2e+5Xscv7FQEGiJNg?=
+ =?iso-8859-1?Q?T9X/rRAKQ1czHTmSsvb+MCqIherfoM3ggrxxNb1HdsbMF7Y6cDBbwZbrSl?=
+ =?iso-8859-1?Q?8auOYUPxBoDaMXL2aJCxfwsTLBe9u1/GRsGScQFlexEAUJwN+xLckcR2Uz?=
+ =?iso-8859-1?Q?qQHOWSJ1mbIc812oBP18bDl+9Gw8NHxT06G66Z0oPOtc8P/72WCmkxjmLj?=
+ =?iso-8859-1?Q?Y6ZRapJc4J7Ip6w8h6M6u0GwLjwGaD7aCOeEi1WiNqd+VY4xulKBSduh9Q?=
+ =?iso-8859-1?Q?NSTX9Eyw3n98Kzuh93rlmgpJZvYH9OVZUxCaPuqdESPUwOzdAHCGUOcPy2?=
+ =?iso-8859-1?Q?UmQAty27aC+JsELJ+OriRPRahUv6G5Vic2waXNqEaAc6d+Z519KHOwg8RY?=
+ =?iso-8859-1?Q?mvSdhWitBLG6W7tTFdP+Lpu/hh3/xfLzq282fn+9CAons2hr+m5z9TcoVD?=
+ =?iso-8859-1?Q?H+gJwDfDbmKLLwe8FzMvMYIms0y0v7A+u3PKR7xtzcerBBavGFQFvtQPXm?=
+ =?iso-8859-1?Q?eXcqGRnxZr0C065BZX3dn/L660zdCVZBoPLyirhALG+JrUzqWzrtYs2w7k?=
+ =?iso-8859-1?Q?H7l/q32afkbrodRf+B0N3t0BjNjGuP5PP+xJj6seRcdBUDe8UIw242OL3V?=
+ =?iso-8859-1?Q?VGimn0YV6LCd13UcpbxA7sWUfOxdwjDNRU2Duu9fDkdfp3mc2rwQF5etoz?=
+ =?iso-8859-1?Q?HBrfFvHFD6XbmN5hXELwyJFaAg5yj0EyiUXBuCHLpDjb1nyT8fm8zT/0M8?=
+ =?iso-8859-1?Q?UDfhJEW7t621RDINTC4RrDpfK+H1Pv0vadaLVnKP1aRByn+O+AcjuW3ABK?=
+ =?iso-8859-1?Q?0MS9aJYB0i4e49YcQbq+Ew104/v5alETqc96BpXStUw0oj8cNg/O5IOYVm?=
+ =?iso-8859-1?Q?3yYlf4e5AuPwwCz+92O0eo6bt4DEQdm1PkM9Dw1fyWUJtG2QhQi2Llmf5b?=
+ =?iso-8859-1?Q?f6zXVMPtInnAX4Mt84KvxV8p91U0osbq8H8Kg4y9AsjMJR39yRgpI1SGIL?=
+ =?iso-8859-1?Q?uKH8SiVq17AFI2SVany7N+CORR/dRzqhOZcZhQrK3EWxrKDT4fSO1MDiNY?=
+ =?iso-8859-1?Q?0l0uKPH0Au0TGZqL9BE17OqiZJtXX/fiWekhJHntQAk7INsEwav247Wmkh?=
+ =?iso-8859-1?Q?e4KCHzk9jiITjA52RZkOukSuacI5s9l2Y+7lO4L5vZ3/e/pBrxrMcKmWnA?=
+ =?iso-8859-1?Q?xFtYqbpN0IWDND+dd/BVltUAhCCpAu+hiIBBdWpeC57HdjscvWSAF37dDb?=
+ =?iso-8859-1?Q?EUA/JnpqpsGDi0EBNPjTLwyg2zmk8Nps9cBdAjHhtqsMAx0ojSHyicbeGL?=
+ =?iso-8859-1?Q?2XnTXKjO3wwwYklhcQfWN8nPYPav39GTn6MmQxkG1lV95W1aDXMKLP5J7a?=
+ =?iso-8859-1?Q?e6Mpwy/JTX7wOVLBDAOloNNVC2GyR3mF32wQYYKP5eM8k7CZlbq+ZAOj7H?=
+ =?iso-8859-1?Q?Nn0gmE/Z3+lvLn50lNleYCu57wINUU2ifH31ckYnGegXsiGSF/NVO9AxpT?=
+ =?iso-8859-1?Q?Ak9f/R1amxtx+y4XZVK7b2DA49ci+5+P9hHOxYAj1hBFgv4p2m9geF16jW?=
+ =?iso-8859-1?Q?nlYjosktnUrxd5e5ktvfQ6WQ1L/gsfi12PEi0ZG/veIt97KSPVvIQicOQ8?=
+ =?iso-8859-1?Q?GNB0lFdPm66KJPe7rlg33XY1yi44QtBdJSxnlq+ootQ07pGhMozmvRRtOP?=
+ =?iso-8859-1?Q?OydfmFvx2dV0AT38bkctIxhATgJqeJqD+z99MIMJprDqkbafXaGO0Gc27E?=
+ =?iso-8859-1?Q?lhmX/Om3naaBA7R1KO1/mLdJEPN7+XGopo2KJCkv2+YCA4ZEfLj1cWNM8l?=
+ =?iso-8859-1?Q?oajbV+14ew=3D=3D?=
 Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: VYdQqLHOaE2JrZOx4FYKe1Yk/M/WMDYjlg5F7j+/bvpzAMQmubElH4nc05oOonobFiPGUp5u2zVhbsVj4EUls8kpGa2rZF0g0/jARKRkCVWK2nVmY0B/hOecjFgs9paiBEWV3zV8Q+drdqDsnuOSFF21Xl71H1e8gM0/ggXoMdGWHeiDYy3h4WsNibhtLjSUK/jrYregnzfcZVBhzS7pot/6HXXdISoekqRXnTMFvzi4PNAkJ2WaBEf791lsFLM21BUZH4PVZq6TRVKGU2e8nxVnULgpYlC4Dc0VRxdoIu1ICx25vde1EY23PCt3p/rTUcHpRGlb7n1RNDWJVSH6lg==
+X-Exchange-RoutingPolicyChecked: LF3T26mgdz8cZZsMzRWmxnByk/0bU6ZHUq7DVv9XUNdaWJiSrbtmdNxUQux2Cs40QhG1jOAeOJExFzOn9EeEoDN7G2TEfwNH6SzmTzSrSTtcdF7dT+e7aDXuKVH7eglxgSXo4gYbMHXQBT24p7N+mEpnC2Uxg9Jm6O3I2nCGSWCJ8VqsVZxYjp8HEAP7GYeY7YgGxJAiObDPbRg40tZkIl4mqfKu0m6SBb2zDR0JOwfZJAPlfzByiXN1vT76C5eLD/rNrQI+cO3aYtJE4vEFbnjSuVkhJo5MCSj1z1WoNLAd4tMtDeFnpMs/MSR8HQ4g36bPzdjwl1O8C6Jizt0slA==
 X-OriginatorOrg: aspeedtech.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: SEZPR06MB7362.apcprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ec8b0e1d-6df9-4915-ca14-08df66e1b43d
-X-MS-Exchange-CrossTenant-originalarrivaltime: 31 Dec 2026 01:59:28.7391 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9b67b030-ef41-4e1e-a97a-08df66e1aead
+X-MS-Exchange-CrossTenant-originalarrivaltime: 31 Dec 2026 01:59:19.3458 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: CGSFOQwF5+X9IQGNtr8apIJUNDTv6E/qqNoD54A6tVT0AHaoxShr4qjA805X3qt8xJQfQ702VpnyYChLBvrpByakI30W6aLSpVcC4PpN/T4=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PUZPR06MB6267
-Received-SPF: pass client-ip=2a01:111:f403:c406::3;
+X-MS-Exchange-CrossTenant-userprincipalname: gs/f69Cw8v6lsniyvMR5M8UIGXjSs0hl9abA1g14kNA2lgap6Qr91Rfx4OVDc6XivkRKZLPqciwM6hTDQfhKQB+uj7dLxFz+wk+VkwTlX2c=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUXPR06MB8511
+Received-SPF: pass client-ip=2a01:111:f403:c405::5;
  envelope-from=jamin_lin@aspeedtech.com;
- helo=OS8PR02CU002.outbound.protection.outlook.com
+ helo=TYPPR03CU001.outbound.protection.outlook.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
@@ -153,212 +155,82 @@ Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add "x-usb-redir-server". It exports a USB device from this QEMU to a=0A=
-USB host in another QEMU, using the usbredir protocol. The other side is=0A=
-the existing "usb-redir" device.=0A=
+Add auto-hub and leave it off. hw_compat_11_2 turns it on, so an older=0A=
+machine type keeps the hub it has today and a guest saved by an older=0A=
+QEMU still loads.=0A=
 =0A=
-The name has an "x-" prefix because the device is experimental. It has=0A=
-to sit on the sysbus so that qdev can find the USB bus it provides, and=0A=
-that may change later, so the name is not fixed yet.=0A=
+A companion UHCI adds its ports to the EHCI bus instead of making one,=0A=
+so there the EHCI property decides. Both property lists still define=0A=
+auto-hub, because hw_compat_11_2 names pci-uhci-usb, and QEMU stops=0A=
+when a global names a property the device does not have.=0A=
 =0A=
-The exported device is plugged in with "-device <dev>,bus=3D<id>.0". So we=
-=0A=
-have to provide a USB bus. To find that bus, qdev starts at the main=0A=
-system bus and walks down the tree. A device that is not on a bus is not=0A=
-in the tree, so the bus it provides cannot be found. We have to sit on=0A=
-the main system bus. That makes this a sysbus device, even though it has=0A=
-no MMIO and no IRQ.=0A=
-=0A=
-usbredir carries one device, not a bus. A hub cannot be exported because=0A=
-the protocol has no device address field, so only the device on the=0A=
-first port is redirected. To export several devices, run one=0A=
-x-usb-redir-server per device, each with its own chardev.=0A=
-=0A=
-The link to the remote host is a chardev, so this device cannot be=0A=
-migrated. Its VMStateDescription says so with unmigratable.=0A=
-=0A=
+Suggested-by: Gerd Hoffmann <kraxel@redhat.com>=0A=
 Signed-off-by: Jamin Lin <jamin_lin@aspeedtech.com>=0A=
 Reviewed-by: Marc-Andr=E9 Lureau <marcandre.lureau@redhat.com>=0A=
-Reviewed-by: Junjie Cao <junjie.cao@linux.dev>=0A=
-Tested-by: Junjie Cao <junjie.cao@linux.dev>=0A=
 ---=0A=
- hw/usb/redirect-server.c | 143 +++++++++++++++++++++++++++++++++++++++=0A=
- hw/usb/meson.build       |   3 +-=0A=
- 2 files changed, 145 insertions(+), 1 deletion(-)=0A=
- create mode 100644 hw/usb/redirect-server.c=0A=
+ hw/usb/hcd-uhci.h | 1 +=0A=
+ hw/core/machine.c | 1 +=0A=
+ hw/usb/hcd-uhci.c | 3 +++=0A=
+ 3 files changed, 5 insertions(+)=0A=
 =0A=
-diff --git a/hw/usb/redirect-server.c b/hw/usb/redirect-server.c=0A=
-new file mode 100644=0A=
-index 0000000000..1423564d22=0A=
---- /dev/null=0A=
-+++ b/hw/usb/redirect-server.c=0A=
-@@ -0,0 +1,143 @@=0A=
-+/*=0A=
-+ * USB redirector, server side=0A=
-+ *=0A=
-+ * Copyright (c) 2026 ASPEED Technology Inc.=0A=
-+ *=0A=
-+ * SPDX-License-Identifier: GPL-2.0-or-later=0A=
-+ *=0A=
-+ * Exports a locally emulated USB device to a remote USB host over the=0A=
-+ * usbredir protocol, so a device emulated in one QEMU instance can be=0A=
-+ * enumerated by a host controller emulated in another one.=0A=
-+ *=0A=
-+ * Architecture. The left column is a request going to the device. The=0A=
-+ * right column is the answer coming back. The middle hop carries=0A=
-+ * usbredir messages over a socket. The top and bottom hops carry=0A=
-+ * USBPackets inside QEMU.=0A=
-+ *=0A=
-+ *     remote QEMU: guest driver -> EHCI/XHCI=0A=
-+ *              |                     ^=0A=
-+ *    USBPacket |                     | USBPacket=0A=
-+ *              v                     |=0A=
-+ *     "usb-redir" (the client)=0A=
-+ *              |                     ^=0A=
-+ *     usbredir |   chardev socket    | usbredir=0A=
-+ *              v                     |=0A=
-+ *     x-usb-redir-server (the server, this file)=0A=
-+ *              |                     ^=0A=
-+ *    USBPacket |                     | USBPacket=0A=
-+ *              v                     |=0A=
-+ *     any USBDevice, "-device <dev>,bus=3D<id>.0"=0A=
-+ *=0A=
-+ * "usb-redir" (hw/usb/redirect.c) is the client:=0A=
-+ *   - it takes a USBPacket from the remote guest and writes it to the=0A=
-+ *     socket as a usbredir message=0A=
-+ *   - it reads the answer from the socket and completes the USBPacket=0A=
-+ *=0A=
-+ * This file is the server. It does the same thing, but backwards:=0A=
-+ *   - it reads a usbredir message from the socket and runs it as a=0A=
-+ *     USBPacket on the bus below=0A=
-+ *   - it takes the result of that USBPacket and writes it back to the=0A=
-+ *     same socket as a usbredir message, for the client to read=0A=
-+ *=0A=
-+ * A USB device has to sit on a USB bus, and in QEMU a USB bus is always=
-=0A=
-+ * made by a host controller. So this file makes one and acts as the=0A=
-+ * host controller on this side. It models no real chip: its cable is=0A=
-+ * the chardev socket. The real host is in the other QEMU.=0A=
-+ *=0A=
-+ * usbredir carries one device, not a bus. A hub cannot be exported:=0A=
-+ * the protocol has no device address field. To export several devices,=0A=
-+ * run one x-usb-redir-server per device, each with its own chardev.=0A=
-+ */=0A=
-+=0A=
-+#include "qemu/osdep.h"=0A=
-+#include "qapi/error.h"=0A=
-+#include "qemu/module.h"=0A=
-+#include "migration/vmstate.h"=0A=
-+#include "hw/core/sysbus.h"=0A=
-+#include "hw/usb/usb.h"=0A=
-+#include "qom/object.h"=0A=
-+=0A=
-+#define TYPE_USB_REDIR_SERVER "x-usb-redir-server"=0A=
-+OBJECT_DECLARE_SIMPLE_TYPE(USBRedirServer, USB_REDIR_SERVER)=0A=
-+=0A=
-+struct USBRedirServer {=0A=
-+    SysBusDevice parent_obj;=0A=
-+=0A=
-+    /* USB bus */=0A=
-+    USBBus bus;=0A=
-+    USBPort port;=0A=
-+};=0A=
-+=0A=
-+/*=0A=
-+ * USB port ops=0A=
-+ */=0A=
-+=0A=
-+static void usbredir_server_port_child_detach(USBPort *port, USBDevice *ch=
-ild)=0A=
-+{=0A=
-+    /* We only export the device on our own port. Nothing to do. */=0A=
-+}=0A=
-+=0A=
-+static void usbredir_server_port_wakeup(USBPort *port)=0A=
-+{=0A=
-+    /* We do not pass remote wakeup to the host. Nothing to do. */=0A=
-+}=0A=
-+=0A=
-+static USBPortOps usbredir_server_port_ops =3D {=0A=
-+    .child_detach =3D usbredir_server_port_child_detach,=0A=
-+    .wakeup =3D usbredir_server_port_wakeup,=0A=
-+};=0A=
-+=0A=
-+/*=0A=
-+ * USB bus ops=0A=
-+ */=0A=
-+=0A=
-+static USBBusOps usbredir_server_bus_ops =3D {=0A=
-+};=0A=
-+=0A=
-+/*=0A=
-+ * Device registration=0A=
-+ */=0A=
-+=0A=
-+static void usbredir_server_realize(DeviceState *dev, Error **errp)=0A=
-+{=0A=
-+    USBRedirServer *s =3D USB_REDIR_SERVER(dev);=0A=
-+=0A=
-+    /* One port: usbredir carries a single device. */=0A=
-+    usb_bus_new(&s->bus, sizeof(s->bus), &usbredir_server_bus_ops, dev);=
-=0A=
-+    s->bus.auto_hub =3D false;=0A=
-+    usb_register_port(&s->bus, &s->port, s, 0, &usbredir_server_port_ops,=
-=0A=
-+                      USB_SPEED_MASK_LOW | USB_SPEED_MASK_FULL |=0A=
-+                      USB_SPEED_MASK_HIGH);=0A=
-+}=0A=
-+=0A=
-+/*=0A=
-+ * The link to the remote host is a chardev, and we cannot migrate=0A=
-+ * that. So this device cannot be migrated either.=0A=
-+ */=0A=
-+static const VMStateDescription vmstate_usbredir_server =3D {=0A=
-+    .name =3D TYPE_USB_REDIR_SERVER,=0A=
-+    .unmigratable =3D 1,=0A=
-+};=0A=
-+=0A=
-+static void usbredir_server_class_init(ObjectClass *klass, const void *dat=
-a)=0A=
-+{=0A=
-+    DeviceClass *dc =3D DEVICE_CLASS(klass);=0A=
-+=0A=
-+    dc->desc =3D "USB Redirection Server";=0A=
-+    dc->realize =3D usbredir_server_realize;=0A=
-+    dc->vmsd =3D &vmstate_usbredir_server;=0A=
-+    set_bit(DEVICE_CATEGORY_USB, dc->categories);=0A=
-+}=0A=
-+=0A=
-+static const TypeInfo usbredir_server_types[] =3D {=0A=
-+    {=0A=
-+        .name =3D TYPE_USB_REDIR_SERVER,=0A=
-+        .parent =3D TYPE_DYNAMIC_SYS_BUS_DEVICE,=0A=
-+        .instance_size =3D sizeof(USBRedirServer),=0A=
-+        .class_init =3D usbredir_server_class_init,=0A=
-+    },=0A=
-+};=0A=
-+module_obj(TYPE_USB_REDIR_SERVER);=0A=
-+module_kconfig(USB);=0A=
-+=0A=
-+DEFINE_TYPES(usbredir_server_types)=0A=
-diff --git a/hw/usb/meson.build b/hw/usb/meson.build=0A=
-index ef63bcc607..08b1c11248 100644=0A=
---- a/hw/usb/meson.build=0A=
-+++ b/hw/usb/meson.build=0A=
-@@ -79,7 +79,8 @@ endif=0A=
- if usbredir.found()=0A=
-   usbredir_ss =3D ss.source_set()=0A=
-   usbredir_ss.add(when: 'CONFIG_USB',=0A=
--                  if_true: [usbredir, files('redirect.c', 'quirks.c')])=0A=
-+                  if_true: [usbredir, files('redirect.c', 'quirks.c',=0A=
-+                                            'redirect-server.c')])=0A=
-   hw_usb_modules +=3D {'redirect': usbredir_ss}=0A=
- endif=0A=
+diff --git a/hw/usb/hcd-uhci.h b/hw/usb/hcd-uhci.h=0A=
+index 3154837f1d..06433ce3de 100644=0A=
+--- a/hw/usb/hcd-uhci.h=0A=
++++ b/hw/usb/hcd-uhci.h=0A=
+@@ -72,6 +72,7 @@ typedef struct UHCIState {=0A=
+     char *masterbus;=0A=
+     uint32_t firstport;=0A=
+     uint32_t maxframes;=0A=
++    bool auto_hub;=0A=
+ } UHCIState;=0A=
  =0A=
+ #define TYPE_UHCI "pci-uhci-usb"=0A=
+diff --git a/hw/core/machine.c b/hw/core/machine.c=0A=
+index f9cf5a2b49..cc716b7003 100644=0A=
+--- a/hw/core/machine.c=0A=
++++ b/hw/core/machine.c=0A=
+@@ -45,6 +45,7 @@ GlobalProperty hw_compat_11_2[] =3D {=0A=
+     { "base-xhci", "auto-hub", "on" },=0A=
+     { "sysbus-ehci-usb", "auto-hub", "on" },=0A=
+     { "pci-ehci-usb", "auto-hub", "on" },=0A=
++    { "pci-uhci-usb", "auto-hub", "on" },=0A=
+ };=0A=
+ const size_t hw_compat_11_2_len =3D G_N_ELEMENTS(hw_compat_11_2);=0A=
+ =0A=
+diff --git a/hw/usb/hcd-uhci.c b/hw/usb/hcd-uhci.c=0A=
+index cfeeee821e..f7be5dd10a 100644=0A=
+--- a/hw/usb/hcd-uhci.c=0A=
++++ b/hw/usb/hcd-uhci.c=0A=
+@@ -1211,6 +1211,7 @@ void usb_uhci_common_realize(PCIDevice *dev, Error **=
+errp)=0A=
+         }=0A=
+     } else {=0A=
+         usb_bus_new(&s->bus, sizeof(s->bus), &uhci_bus_ops, DEVICE(dev));=
+=0A=
++        s->bus.auto_hub =3D s->auto_hub;=0A=
+         for (i =3D 0; i < UHCI_PORTS; i++) {=0A=
+             usb_register_port(&s->bus, &s->ports[i].port, s, i, &uhci_port=
+_ops,=0A=
+                               USB_SPEED_MASK_LOW | USB_SPEED_MASK_FULL);=
+=0A=
+@@ -1258,10 +1259,12 @@ static const Property uhci_properties_companion[] =
+=3D {=0A=
+     DEFINE_PROP_UINT32("firstport", UHCIState, firstport, 0),=0A=
+     DEFINE_PROP_UINT32("bandwidth", UHCIState, frame_bandwidth, 1280),=0A=
+     DEFINE_PROP_UINT32("maxframes", UHCIState, maxframes, 128),=0A=
++    DEFINE_PROP_BOOL("auto-hub", UHCIState, auto_hub, false),=0A=
+ };=0A=
+ static const Property uhci_properties_standalone[] =3D {=0A=
+     DEFINE_PROP_UINT32("bandwidth", UHCIState, frame_bandwidth, 1280),=0A=
+     DEFINE_PROP_UINT32("maxframes", UHCIState, maxframes, 128),=0A=
++    DEFINE_PROP_BOOL("auto-hub", UHCIState, auto_hub, false),=0A=
+ };=0A=
+ =0A=
+ static void uhci_reset_hold(Object *obj, ResetType type)=0A=
 -- =0A=
 2.43.0=0A=
 

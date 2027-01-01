@@ -1,81 +1,82 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00446606A683
-	for <qemu-arm@archiver.kernel.org>; Fri,  1 Jan 2027 04:03:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 800CA606A31F
+	for <qemu-arm@archiver.kernel.org>; Fri,  1 Jan 2027 04:56:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vtazdAaH
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GxnhTAtR
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xjTqz-0001Xj-Uo; Thu, 31 Dec 2026 23:02:58 -0500
+	id 1xjUfw-0007tL-7z; Thu, 31 Dec 2026 23:55:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xjTqx-0001X2-T2
- for qemu-arm@nongnu.org; Thu, 31 Dec 2026 23:02:55 -0500
-Received: from mail-dy1-x1332.google.com ([2607:f8b0:4864:20::1332])
+ id 1xjUfs-0007sO-Tn
+ for qemu-arm@nongnu.org; Thu, 31 Dec 2026 23:55:33 -0500
+Received: from mail-dy1-x132b.google.com ([2607:f8b0:4864:20::132b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xjTqv-0004Dy-34
- for qemu-arm@nongnu.org; Thu, 31 Dec 2026 23:02:55 -0500
-Received: by mail-dy1-x1332.google.com with SMTP id
- 5a478bee46e88-38a2a394335so11370184eec.1
- for <qemu-arm@nongnu.org>; Thu, 31 Dec 2026 20:02:52 -0800 (PST)
+ id 1xjUfr-00088a-AS
+ for qemu-arm@nongnu.org; Thu, 31 Dec 2026 23:55:32 -0500
+Received: by mail-dy1-x132b.google.com with SMTP id
+ 5a478bee46e88-38ab58f2d41so20046954eec.0
+ for <qemu-arm@nongnu.org>; Thu, 31 Dec 2026 20:55:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1798776171; x=1799380971; darn=nongnu.org;
+ d=linaro.org; s=google; t=1798779329; x=1799384129; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=vm+orVPmDqJxPViX04AG1Jw3x2sCH+Mzgo8fPyl4SPI=;
- b=vtazdAaHVanpb6OjnhBrlRFWAOc2ysRNsVbyjVSYaK1zKbs54BN/J5TC6uQli8FmrQ
- w31VqbO01r0MfjSkII4SqmBR/oPX0k1Fz79AuZjRDC07fq2X6mCjZAVVnHze+cOWCw1K
- k2Y0Gkgv0LsB4+DAQ6etwDIhBXVT9F+fH9/NJA/ajFN/uvMHRnGRvO8RK3QwOgwKkluL
- tsNDP9jjX1GNNQ5HQkEP0fnzQ5knrJnjTb7x5xH5D5FMc7ctZiOKKdXe24EC4D/nmnQl
- N21ctAPGhtrNQg+X7Hj2LvlBdhzwwh4yg/5hxm5gnnt1XpxE/IYnBO+JSN9pQK+c/JBE
- 9ulA==
+ bh=7s8VRmzT3BbEFuv1ZQ+f4CBe+vjTqC/c72uv1C9kxAk=;
+ b=GxnhTAtRJmtOqXjmhYKxAru2w/nCX2jb70I6ji29fLbV87PSvMZ46ySNa841PHncgm
+ PJH+AQkuUe6sQ6/Wrfvh7AzQOxl8/lG4N/XS2Vvby8CPcdv20dTg0nVBwGIXFHUwfb9q
+ iYLje2Y19z1A0VnsORgtLZZPkXj39/9+nWj/LRhbiteWdTnZigR4ZgYBTUzv0sVfrKrg
+ bYwj+2pRR4FuZD25MxiZFnkS1UJ23Cl+1jjrTNr1KInjhFAgyKRgNYEz0TrZxgthc52l
+ XO1M3X8ROEuVFR7e2XCeU+bXUhPlQkmIiSBqyohUfQ0TakMuJewrdxPNS9OfjPEDg8Ce
+ zcjg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798776171; x=1799380971;
+ d=1e100.net; s=20260707; t=1798779329; x=1799384129;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=vm+orVPmDqJxPViX04AG1Jw3x2sCH+Mzgo8fPyl4SPI=;
- b=rqvDEbrtD7c/ZsEOqIcxO/r9HkBUvX12wd9pLduFZI7uMsn74fSiIHc5GcZjGCs3B4
- 3xQLsNfpeMShhx9te9I302wYjLOnkwzp6QCHua2bkMcpoNZQiMuzmu/eSPDM/zkPAOp8
- pgrf1Wq/5s9lrGjkDJti4jX8OqBB+xwU7+/TSkqyAThE+G5G54nzjtgtiRFvQ1SenRUB
- vZmHcv1Y0l8baTIkBlvao0L3YOsZTWnbxxGL6cmGSayvTMIswkOKXuT3tSkwOQpOdczr
- FVgSALMFPzBgrHhWE+ULS5yV/YOBnwQp77v28BaLGLAvBRFYeTJltnkUNXrBHncokHZO
- /26A==
-X-Gm-Message-State: AB4q+uHu59ozCh1duw2fmv+m+HpFJ/YpE73drtffmpl0fxj+4zYzg9Lk
- 9YR/riFrY0KGd0m5AImRMFskDqW9UPrsg7DUcgUKn+Q8x1eawjRzKIYG6EydRpFpR7U=
-X-Gm-Gg: AZFdTZdXPSnI9vQcPcaIDdFrA7AMph/3RS0LWuDJyp/5ccIHxGPzLRwgexcZGvrLpGm
- CIchoUj6ZNcBM77B3uoEm/hPwt6decBr3BtZD3nHhjZ7GToaRk8JBFl2RT4OnU9dy9O2nOMLdnX
- GXOEXB2Wc+vie6jSMffPt4m55cuHcj4NQIaD1DHeDeTytui/Ii09zngR9PKFRMv3a5MOn0jE3JK
- nn14V2H6pgR5bUQPIwgTyyM2/K4NhlpvlDiMmeVDOTRGW/+r3gLVoRWXtpqAwfo7hRNB8zLh5+m
- fFqASPCyHyZjXi31GNHeQmZfihvy0Ul0/nke0+RnV+3vV0wOJ04mqpxyY2D1u0tjSvoqzQljoTD
- 89yuU9oM9u6mBk/RIXYhgTTCUiezLxcsNr5gOqvpNhoSoftlCwsEo9m+EghlBXPWboH+Rv2NAET
- Nz9SxnoL0G0xBd6EyV7ZZmwV19fZNF4IplGKYUoENiNOejJl5qGF5OknATEbFjVeosKMGAszAWn
- Y3fZEen50uIBniwARrdy2/4LM6xb2oYSJdbuTTW5O4bdY7b/p17OL1xB/YkkMreqc1s/a8suoJt
- /EHL5ZAluvXXQldZtHqIXFc/F9KpV2ibrhGkM2VgcsPpttLWjgoQaq0=
-X-Received: by 2002:a05:7300:2d07:b0:38d:1577:6877 with SMTP id
- 5a478bee46e88-38d15778dfamr38469002eec.12.1798776170991; 
- Thu, 31 Dec 2026 20:02:50 -0800 (PST)
+ bh=7s8VRmzT3BbEFuv1ZQ+f4CBe+vjTqC/c72uv1C9kxAk=;
+ b=hwIn2FVqZS4r/hoJwrDqAWOlTq3sC7cCq/avNLPE7xAQyY4BPtlw5RRpfm2pWa1ktC
+ JFVxlGjHFPanyzxs04GXv+5x5L6+y/sDjwhS/bKyYMJKS1jrJA2dYPDZjAPrnfLGP4lV
+ 0PZWSfIn4fiv8P/+0Cg0DhoPuhbQ++8wUi8JEeLGfoSUe9GMfDJtVoXwbzZRdKQEFFIh
+ +p9uTMIUF9db+KOadQT+ySYEy8KwFmMYUng4iubfmkN3I2Mlg34OELa9bNIGQVgcEfRV
+ lb0x2+TCUiSX056kVzJUijzTtNUbVHBGvyZQZXHF35R15vXkyJL2+5LDpoljuwcxw7Hf
+ vh3w==
+X-Gm-Message-State: AB4q+uHQLLOhtU0/6h5Q4a52eLyNTH/q/0THMmGCIfiSt1bQ+11m9QGk
+ rUxoUhoKIS207GB646948xXygcHXTvbpIg0WQLLwJptfAySJqB7cdm+gQaz9kRo4ncs=
+X-Gm-Gg: AZFdTZe1xG7NUFPd8DM3CJcfP965clO1aiQhyBOHvSWzZOROxm/NqtyDACLoHn0mQRH
+ jmhCjRvnF2HrMB4ctDxv/gaApoKF60IMMSDuhT1A4ktnXO4F5PC0AVgqc4gQfKdJKAXlnzkacLE
+ Ldu+KIFxGUBtVgV0AF9njBS13VurRl+GZ6V+wrNNz1FLYPCaOhmWlT3CVOniCm5f/PdFg02L9oN
+ 6J9Sh9aw+JJ/7OSe42ZomV4r29um75b7R7sZWDEeO6Ratqy9zcHTKzohGkGJ9bDgZegQ4c4GZ9G
+ 4Owzyp8Vaw1SDSTD8osSmaU2Mgffm8asWSEIVjA6ZLHTiqG+UfB6uVeFcY0i+ynLTAY38gBgbxj
+ 7lKL8p/K1MgOFWj/xICBHAZM3bTK/vTOX/T6YnKyXdLrjyytvUMjdB7byttRpav3cR2uKxanrtY
+ snGYKfn3IoKKT4NPuTyHM3qEo4XcvGN4c39vkZL99UHfXpIG35//FsBdHs65/TP3KwbOSsOug6R
+ TtP6//3VPS3po+6XzIJlk8D/kdPlNn9XNqChuyraLaSnmcUwok4Qu21wFqhVY7zAwlec5dsPHJ1
+ XTx/Rg1rsuEULkH6OwK9xXb37WeisUft3nKLA8I4mC+pKZcKOZn3MJLeMXfZc9l6l6maOl0CnEW
+ i
+X-Received: by 2002:a05:7300:3b1a:b0:38d:8e2:1cae with SMTP id
+ 5a478bee46e88-38d08e2207fmr39824482eec.26.1798779328659; 
+ Thu, 31 Dec 2026 20:55:28 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38adaa0ad4fsm103192016eec.15.2026.12.31.20.02.48
+ 5a478bee46e88-38d2cc2384esm67000232eec.9.2026.12.31.20.55.26
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 20:02:50 -0800 (PST)
+ Thu, 31 Dec 2026 20:55:28 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org,
 	qemu-stable@nongnu.org
-Subject: [PATCH] target/arm: Fix GPT_NonSecureOnly test
-Date: Fri,  1 Jan 2027 15:02:45 +1100
-Message-ID: <20270101040245.948246-1-richard.henderson@linaro.org>
+Subject: [PATCH] target/arm: Flush tlb in gpccr_write
+Date: Fri,  1 Jan 2027 15:55:22 +1100
+Message-ID: <20270101045522.958602-1-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1332;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1332.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132b;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x132b.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -101,39 +102,28 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The complex return value is incorrect, as it fails to fill in
-the ARMMMUFaultInfo when returning false.
+Changes to GPCCR_EL3 affect whether any given translation
+may or may not be allowed, so we need to recheck everything.
 
 Cc: qemu-stable@nongnu.org
-Fixes: ee45f4b4e9e ("target/arm: Implement GPT_NonSecureOnly")
+Fixes: ef1febe758c ("target/arm: Add RME cpregs")
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- target/arm/ptw.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ target/arm/helper.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/target/arm/ptw.c b/target/arm/ptw.c
-index df6fb6ec58..868b12d5b6 100644
---- a/target/arm/ptw.c
-+++ b/target/arm/ptw.c
-@@ -622,11 +622,14 @@ bool arm_granule_protection_check(ARMGranuleProtectionConfig config,
-         break;
-     case 0b1101: /* non-secure only */
-         /* aa64_rme_gpc2 was checked in gpccr_write */
--        if (FIELD_EX64(gpccr, GPCCR, NSO)) {
--            return (pspace == ARMSS_NonSecure &&
--                    (ss == ARMSS_NonSecure || ss == ARMSS_Root));
-+        if (!FIELD_EX64(gpccr, GPCCR, NSO)) {
-+            goto fault_walk;
-         }
--        goto fault_walk;
-+        if (pspace == ARMSS_NonSecure &&
-+            (ss == ARMSS_NonSecure || ss == ARMSS_Root)) {
-+            return true;
-+        }
-+        break;
-     default:
-         goto fault_walk; /* reserved */
+diff --git a/target/arm/helper.c b/target/arm/helper.c
+index 5e1b867fed..44434e7d18 100644
+--- a/target/arm/helper.c
++++ b/target/arm/helper.c
+@@ -5207,6 +5207,7 @@ static void gpccr_write(CPUARMState *env, const ARMCPRegInfo *ri,
      }
+ 
+     env->cp15.gpccr_el3 = (value & rw_mask) | (env->cp15.gpccr_el3 & ~rw_mask);
++    tlb_flush(env_cpu(env));
+ }
+ 
+ static void gpccr_reset(CPUARMState *env, const ARMCPRegInfo *ri)
 -- 
 2.53.0
 

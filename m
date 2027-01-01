@@ -1,73 +1,88 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 061B0606A31F
-	for <qemu-arm@archiver.kernel.org>; Fri,  1 Jan 2027 01:21:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00446606A683
+	for <qemu-arm@archiver.kernel.org>; Fri,  1 Jan 2027 04:03:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=qLy2THp/
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vtazdAaH
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-arm-bounces@nongnu.org>)
-	id 1xjRJW-0007Pt-Pa; Thu, 31 Dec 2026 20:20:15 -0500
+	id 1xjTqz-0001Xj-Uo; Thu, 31 Dec 2026 23:02:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
- id 1xjRJT-0007M8-Sx; Thu, 31 Dec 2026 20:20:11 -0500
-Received: from xmbghk7.mail.qq.com ([43.163.128.47])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
- id 1xjRJP-0001Qb-2Q; Thu, 31 Dec 2026 20:20:11 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
- s=s201512; t=1798766398;
- bh=gBkjOlreovhHwx84bwnJFDGS7XwQBuVRq9LAL35M4vc=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=qLy2THp/S6zoRuuqTPfXFk90749D7jPfpt15bIjgXFdeWR4VI+sl7RdJETLJJbaws
- UfrEduOgecvJj+sb+LMMJ+BCDnFAGvLQcUBzMQi3SUXLrQHZGRlFuILV55T/r7WRMX
- 88RHjZxvEU2Dsbt1VKoIdMiKBf0OfjgnKjxrv32c=
-Received: from Dell265.tail216f96.ts.net ([198.137.20.39])
- by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
- id 4F4A7AA6; Fri, 01 Jan 2027 09:19:52 +0800
-X-QQ-mid: xmsmtpt1798766395twfeaby54
-Message-ID: <tencent_D380347DBD73ABCB9A581D32CECD82B5E708@qq.com>
-X-QQ-XMAILINFO: NnYhxYSyuBnL9fGEdd9lK7RdEaBFH56Trn2W/hfMi8ZRYol4XVNyWVbbQRdrYa
- Rey0y/b83+N9Q9p2M+OIhhy8tSgK16j8wM+tFOYmBsrfc+qcexAI/Pzqx8npP7h0001SUk+kobET
- 0VEZHKwme1puxBa0uS9fj8A8j1myIo4jQp5A0GkbknLpCpVE0UbsLtRw8NdkmzvDAfRaBaHeoO3W
- F9oAz9w6SxDAD4tK2fY6a8tfTXmADVawxyAqY9F1AKv+lJQCd/2+ZQsYwQ0XrjGHv5lFn/aC6wk9
- mrKp6YaiLQPJtx73oLF5Ol9sI5wg+HQUIKNh8yRAyVigm0y3b9lJm6573OijqF5Y+2Y3tXHUMOSx
- dx3/dqYks71mHUbNo3/u6/WORnF/3rgToFI20wEaHVrmB9qU529gb1LgrEYBedvnOR26oHDlBWZR
- hg/1uS+/ca3tra7YcxV1XyOSk/gQpM2l4zHVDvXCBDMje2SLF4AR+X3nrXhtrjgJUN7IrSm6UAaR
- tusaMz0o6xcK7wjBThGBE0L7lCIH8lPTlWLt+Mud6UtgnT8nkwesrZbo38pFOdwkqzIv0sqqN/kP
- Z4z/VWLKdNgTOwYuYPbdihcbSD6C1wRDFJyTuAyTd9SaSqy6HyQRq4SSDIDcFRJpSMPySUkrQ2uM
- PemiQ2ImkRYpEpayCiCmFi4DFGZAJYlTHpI6l60pb0eC7/aeerqcQwbI1lO2T4jIOp1oGgIu3puO
- UNsa/vArQMfLseuMqtzcJR2URGkWubNqtenTkEgcpGqzSm+Ir5zGppPYVindLXQuvS3zzCuNUi6n
- 9p5FOS7c8LexI37XttkMiHcR57sefvXInzG1CRZip4tL2yrcnvhRIH8cDFPRtLaHvzIW7i4D73AV
- GW6gYzvD0mDsDHjsLZ/0cWzzl53sLI8KwGScjDPmKrqCj/96E+buzFlvwc6nmisAHgEmC3Q2Kvc3
- rbhLB8w2V0wTsr2tk8MYI21OIehAPMG6tlGQgY92RXyqsKeRoCE/YHRC1QQSGZX1gza32zEH7Vpy
- +25d4Xb45a0Uv6MO+9npEAOuFDi0n7mF5ykoJV59F7zGW5YFlKwVP3W+8gm0zckrM+JoID6uPY4U
- mIqUScyQJkziOFihb92AAOZ2uq9CzeFYzyKK7t
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Quintin Kong <quintin.kong@foxmail.com>
-To: qemu-devel@nongnu.org,
-	qemu-arm@nongnu.org
-Cc: peter.maydell@linaro.org
-Subject: [PATCH 2/3] target/arm: Reject MRRC with PC as a destination
-Date: Thu, 31 Dec 2026 20:19:51 -0500
-X-OQ-MSGID: <20270101011952.3778996-2-quintin.kong@foxmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <tencent_A8C9AB259ADA1DB5CE278225E7C8345ABD08@qq.com>
-References: <tencent_A8C9AB259ADA1DB5CE278225E7C8345ABD08@qq.com>
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xjTqx-0001X2-T2
+ for qemu-arm@nongnu.org; Thu, 31 Dec 2026 23:02:55 -0500
+Received: from mail-dy1-x1332.google.com ([2607:f8b0:4864:20::1332])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xjTqv-0004Dy-34
+ for qemu-arm@nongnu.org; Thu, 31 Dec 2026 23:02:55 -0500
+Received: by mail-dy1-x1332.google.com with SMTP id
+ 5a478bee46e88-38a2a394335so11370184eec.1
+ for <qemu-arm@nongnu.org>; Thu, 31 Dec 2026 20:02:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1798776171; x=1799380971; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=vm+orVPmDqJxPViX04AG1Jw3x2sCH+Mzgo8fPyl4SPI=;
+ b=vtazdAaHVanpb6OjnhBrlRFWAOc2ysRNsVbyjVSYaK1zKbs54BN/J5TC6uQli8FmrQ
+ w31VqbO01r0MfjSkII4SqmBR/oPX0k1Fz79AuZjRDC07fq2X6mCjZAVVnHze+cOWCw1K
+ k2Y0Gkgv0LsB4+DAQ6etwDIhBXVT9F+fH9/NJA/ajFN/uvMHRnGRvO8RK3QwOgwKkluL
+ tsNDP9jjX1GNNQ5HQkEP0fnzQ5knrJnjTb7x5xH5D5FMc7ctZiOKKdXe24EC4D/nmnQl
+ N21ctAPGhtrNQg+X7Hj2LvlBdhzwwh4yg/5hxm5gnnt1XpxE/IYnBO+JSN9pQK+c/JBE
+ 9ulA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798776171; x=1799380971;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=vm+orVPmDqJxPViX04AG1Jw3x2sCH+Mzgo8fPyl4SPI=;
+ b=rqvDEbrtD7c/ZsEOqIcxO/r9HkBUvX12wd9pLduFZI7uMsn74fSiIHc5GcZjGCs3B4
+ 3xQLsNfpeMShhx9te9I302wYjLOnkwzp6QCHua2bkMcpoNZQiMuzmu/eSPDM/zkPAOp8
+ pgrf1Wq/5s9lrGjkDJti4jX8OqBB+xwU7+/TSkqyAThE+G5G54nzjtgtiRFvQ1SenRUB
+ vZmHcv1Y0l8baTIkBlvao0L3YOsZTWnbxxGL6cmGSayvTMIswkOKXuT3tSkwOQpOdczr
+ FVgSALMFPzBgrHhWE+ULS5yV/YOBnwQp77v28BaLGLAvBRFYeTJltnkUNXrBHncokHZO
+ /26A==
+X-Gm-Message-State: AB4q+uHu59ozCh1duw2fmv+m+HpFJ/YpE73drtffmpl0fxj+4zYzg9Lk
+ 9YR/riFrY0KGd0m5AImRMFskDqW9UPrsg7DUcgUKn+Q8x1eawjRzKIYG6EydRpFpR7U=
+X-Gm-Gg: AZFdTZdXPSnI9vQcPcaIDdFrA7AMph/3RS0LWuDJyp/5ccIHxGPzLRwgexcZGvrLpGm
+ CIchoUj6ZNcBM77B3uoEm/hPwt6decBr3BtZD3nHhjZ7GToaRk8JBFl2RT4OnU9dy9O2nOMLdnX
+ GXOEXB2Wc+vie6jSMffPt4m55cuHcj4NQIaD1DHeDeTytui/Ii09zngR9PKFRMv3a5MOn0jE3JK
+ nn14V2H6pgR5bUQPIwgTyyM2/K4NhlpvlDiMmeVDOTRGW/+r3gLVoRWXtpqAwfo7hRNB8zLh5+m
+ fFqASPCyHyZjXi31GNHeQmZfihvy0Ul0/nke0+RnV+3vV0wOJ04mqpxyY2D1u0tjSvoqzQljoTD
+ 89yuU9oM9u6mBk/RIXYhgTTCUiezLxcsNr5gOqvpNhoSoftlCwsEo9m+EghlBXPWboH+Rv2NAET
+ Nz9SxnoL0G0xBd6EyV7ZZmwV19fZNF4IplGKYUoENiNOejJl5qGF5OknATEbFjVeosKMGAszAWn
+ Y3fZEen50uIBniwARrdy2/4LM6xb2oYSJdbuTTW5O4bdY7b/p17OL1xB/YkkMreqc1s/a8suoJt
+ /EHL5ZAluvXXQldZtHqIXFc/F9KpV2ibrhGkM2VgcsPpttLWjgoQaq0=
+X-Received: by 2002:a05:7300:2d07:b0:38d:1577:6877 with SMTP id
+ 5a478bee46e88-38d15778dfamr38469002eec.12.1798776170991; 
+ Thu, 31 Dec 2026 20:02:50 -0800 (PST)
+Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38adaa0ad4fsm103192016eec.15.2026.12.31.20.02.48
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 31 Dec 2026 20:02:50 -0800 (PST)
+From: Richard Henderson <richard.henderson@linaro.org>
+To: qemu-devel@nongnu.org
+Cc: qemu-arm@nongnu.org,
+	qemu-stable@nongnu.org
+Subject: [PATCH] target/arm: Fix GPT_NonSecureOnly test
+Date: Fri,  1 Jan 2027 15:02:45 +1100
+Message-ID: <20270101040245.948246-1-richard.henderson@linaro.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=43.163.128.47;
- envelope-from=quintin.kong@foxmail.com; helo=xmbghk7.mail.qq.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1332;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1332.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-arm@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -79,51 +94,47 @@ List-Help: <mailto:qemu-arm-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-arm>,
  <mailto:qemu-arm-request@nongnu.org?subject=subscribe>
 Sender: qemu-arm-bounces+qemu-arm=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-MRRC reads a 64-bit system register into two registers. When one of the
-two is PC, QEMU can abort. For example, with -cpu max, this instruction
-reads the cycle counter into r1 and PC:
+The complex return value is incorrect, as it fails to fill in
+the ARMMMUFaultInfo when returning false.
 
-  mrrc p15, 0, r1, pc, c9
-
-  translate.c:266: gen_pc_plus_diff: Assertion `s->pc_save != -1' failed.
-
-The translation block is terminated after reading the counter, and for
-that QEMU needs the old PC value, which is already overwritten.
-
-PC as either register is UNPREDICTABLE, so treat it as undefined, for
-every system register. This covers the A32 and the T32 encoding.
-
-AI-used-for: code(partial)
-Signed-off-by: Quintin Kong <quintin.kong@foxmail.com>
+Cc: qemu-stable@nongnu.org
+Fixes: ee45f4b4e9e ("target/arm: Implement GPT_NonSecureOnly")
+Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- target/arm/tcg/translate.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ target/arm/ptw.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/target/arm/tcg/translate.c b/target/arm/tcg/translate.c
-index 5be7c18..59cbc98 100644
---- a/target/arm/tcg/translate.c
-+++ b/target/arm/tcg/translate.c
-@@ -2406,6 +2406,11 @@ static bool trans_MRRC(DisasContext *s, arg_MRRC *a)
-     if (!valid_cp(s, a->cp)) {
-         return false;
+diff --git a/target/arm/ptw.c b/target/arm/ptw.c
+index df6fb6ec58..868b12d5b6 100644
+--- a/target/arm/ptw.c
++++ b/target/arm/ptw.c
+@@ -622,11 +622,14 @@ bool arm_granule_protection_check(ARMGranuleProtectionConfig config,
+         break;
+     case 0b1101: /* non-secure only */
+         /* aa64_rme_gpc2 was checked in gpccr_write */
+-        if (FIELD_EX64(gpccr, GPCCR, NSO)) {
+-            return (pspace == ARMSS_NonSecure &&
+-                    (ss == ARMSS_NonSecure || ss == ARMSS_Root));
++        if (!FIELD_EX64(gpccr, GPCCR, NSO)) {
++            goto fault_walk;
+         }
+-        goto fault_walk;
++        if (pspace == ARMSS_NonSecure &&
++            (ss == ARMSS_NonSecure || ss == ARMSS_Root)) {
++            return true;
++        }
++        break;
+     default:
+         goto fault_walk; /* reserved */
      }
-+    /* Rt or Rt2 == PC is UNPREDICTABLE; we UNDEF. */
-+    if (a->rt == 15 || a->rt2 == 15) {
-+        unallocated_encoding(s);
-+        return true;
-+    }
-     do_coproc_insn(s, a->cp, true, a->opc1, 0, a->crm, 0,
-                    true, a->rt, a->rt2);
-     return true;
 -- 
-2.43.0
+2.53.0
 
 
